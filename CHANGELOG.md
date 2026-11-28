@@ -9,14 +9,9 @@ invalidates existing links or skill usage patterns.
 
 ## [Unreleased]
 
-### Added
-
-- Install the skills in Codex, Cursor, GitHub Copilot, Gemini CLI and other Agent Skills tools with one command, `npx skills add shoka-jp/automotive-ai-skills`, or with `gemini skills install … --path skills` (READMEs in EN/JA/ES, the integrations list and `llms.txt`). The Codex guide now starts with native skills in `~/.agents/skills`.
-- Claude.ai: the READMEs (EN/JA) suggest five skills to upload first.
-
 ### Changed
 
-- Every `SKILL.md` points to the online skill list when it is installed on its own without the collection's index, so handoffs to other skills still work.
+- Point the car-free obd2-mcp demo command (EN/JA) to v0.9.0, and mention its `read_monitor_tests` (the car's own self-test results and misfire counts per cylinder) in the OBD-II Diagnostic Assistant (EN/JA/ES).
 
 ## [1.6.0] - 2026-11-28
 
@@ -24,6 +19,7 @@ Use the skills in Claude.ai and Claude Desktop by uploading one ZIP per skill, r
 
 ### Changed
 
+- Every `SKILL.md` points to the online skill list when it is installed on its own without the collection's index, so handoffs to other skills still work.
 - Point the car-free obd2-mcp demo command (EN/JA) to v0.8.0, and mention its after-repair check and report comparison in the OBD-II Diagnostic Assistant and the test-drive comparison in Used Car Inspector (EN/JA/ES).
 - Update the Spanish translation counts to seven skills (README.es.md, its page description, the FAQ and the Japanese roadmap).
 - Spanish README: add the "Apoya el proyecto" (support the project) section that the English and Japanese READMEs already have.
@@ -38,6 +34,8 @@ Use the skills in Claude.ai and Claude Desktop by uploading one ZIP per skill, r
 
 ### Added
 
+- Install the skills in Codex, Cursor, GitHub Copilot, Gemini CLI and other Agent Skills tools with one command, `npx skills add shoka-jp/automotive-ai-skills`, or with `gemini skills install … --path skills` (READMEs in EN/JA/ES, the integrations list and `llms.txt`). The Codex guide now starts with native skills in `~/.agents/skills`.
+- Claude.ai: the READMEs (EN/JA) suggest five skills to upload first.
 - Claude.ai and Claude Desktop: `scripts/package_skills.py` packages each skill as a ZIP ready to upload (`<skill>/SKILL.md` with its English, Japanese and Spanish READMEs), reproducibly. Claude.ai limits descriptions to 200 characters, so each `skill.yaml` now has a `claude_ai_description` that the packaged `SKILL.md` uses when the original is longer; `validate_repo.py` checks that every skill can be packaged. The READMEs (EN/JA/ES) and the skill authoring guide explain how to upload.
 - Add a Spanish Vehicle Troubleshooting guide (`skills/vehicle-troubleshooting/README.es.md`) preserving safety boundaries and model-reference routing links.
 - Add a Spanish EV Assistant guide (`skills/ev-assistant/README.es.md`) preserving high-voltage safety boundaries, charging guidance, and limitations.
