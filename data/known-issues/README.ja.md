@@ -2,7 +2,7 @@
 
 [English](./README.md) | **日本語**
 
-**車種別の既知問題と確認事項を20件**収録しています。対象の型式・製作時期・仕向けを確認し、AIへの質問や購入前の確認に使うための資料です。
+**車種別の既知問題と確認事項を24件**収録しています。対象の型式・製作時期・仕向けを確認し、AIへの質問や購入前の確認に使うための資料です。
 
 各エントリは「1つのプラットフォーム(車種/世代/エンジン)の1つの問題」を1つのMarkdownファイルで記述します。AIとの会話にスキルと一緒に貼り付けて使うことも、購入検討者・オーナーがそのまま読むこともできます。
 
@@ -50,6 +50,10 @@
 | [トヨタ アクア NHP10/NHP10H — ブレーキアクチュエータのサービスキャンペーン](./toyota-aqua-nhp10-brake-actuator.ja.md)([EN](./toyota-aqua-nhp10-brake-actuator.md)) | 日本仕様：NHP10 / NHP10H（正確な製作範囲は本文参照） | 致命的 |
 | [トヨタ プリウス ZVW50/ZVW51/ZVW55 — 駐車ブレーキケーブルのリコール](./toyota-prius-zvw50-parking-brake.ja.md)([EN](./toyota-prius-zvw50-parking-brake.md)) | 日本仕様：ZVW50 / ZVW51 / ZVW55（正確な製作範囲は本文参照） | 致命的 |
 | [ホンダ フィット GK3〜GK6／GP5〜GP6 — 低圧燃料ポンプのリコール](./honda-fit-gk-gp-fuel-pump.ja.md)([EN](./honda-fit-gk-gp-fuel-pump.md)) | 日本仕様：GK3 / GK4 / GK5 / GK6 / GP5 / GP6（正確な製作範囲は本文参照） | 致命的 |
+| [ホンダ フリード／フリード+ GB5〜GB8 — 低圧燃料ポンプのリコール](./honda-freed-gb5-gb8-fuel-pump.ja.md)([EN](./honda-freed-gb5-gb8-fuel-pump.md)) | 日本仕様：GB5 / GB6 / GB7 / GB8（正確な製作範囲は本文参照） | 致命的 |
+| [ホンダ ヴェゼル RU1〜RU4 — 低圧燃料ポンプのリコール](./honda-vezel-ru-fuel-pump.ja.md)([EN](./honda-vezel-ru-fuel-pump.md)) | 日本仕様：RU1 / RU2 / RU3 / RU4（正確な製作範囲は本文参照） | 致命的 |
+| [ホンダ N-WGN JH1〜JH4 — 低圧燃料ポンプのリコール](./honda-nwgn-jh-fuel-pump.ja.md)([EN](./honda-nwgn-jh-fuel-pump.md)) | 日本仕様：JH1 / JH2（2017年7〜8月製のみ）／ JH3 / JH4（2019〜2020年）（正確な製作範囲は本文参照） | 致命的 |
+| [ホンダ ステップワゴン RP1〜RP5 — 低圧燃料ポンプのリコール](./honda-stepwgn-rp-fuel-pump.ja.md)([EN](./honda-stepwgn-rp-fuel-pump.md)) | 日本仕様：RP1 / RP2 / RP3 / RP4 / RP5（正確な製作範囲は本文参照） | 致命的 |
 
 *(この一覧は手動管理です — エントリ追加のPRでは同時にこの表にも行を追加してください。)*
 

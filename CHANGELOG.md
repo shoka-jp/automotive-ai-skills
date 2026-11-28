@@ -9,6 +9,10 @@ invalidates existing links or skill usage patterns.
 
 ## [Unreleased]
 
+### Added
+
+- Japan-market model checks for four more Honda models in fuel-pump recall 5423: Freed / Freed+ GB5–GB8, Vezel RU1–RU4, N-WGN JH1–JH4 (JH1/JH2 only for July–August 2017 builds) and Step WGN RP1–RP5. Each has a bilingual entry, a reviewed vehicle profile with code-specific production bounds, and regression cases, from Honda's table and the MLIT correction notice (checked 2026-11-29). The library now has 24 entries; 14 are source-reviewed and reachable from 15 Japan-market profiles.
+
 ### Changed
 
 - Point the car-free obd2-mcp demo command (EN/JA) to v0.9.0, and mention its `read_monitor_tests` (the car's own self-test results and misfire counts per cylinder) in the OBD-II Diagnostic Assistant (EN/JA/ES).

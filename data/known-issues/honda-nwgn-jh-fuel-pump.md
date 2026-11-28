@@ -1,0 +1,52 @@
+# Honda N-WGN JH1–JH4 — low-pressure fuel pump recall
+
+**English** | [日本語](./honda-nwgn-jh-fuel-pump.ja.md)
+
+## Scope
+
+- **Vehicles:** N-WGN and N-WGN Custom DBA-JH1/JH2 and 6BA-JH3/JH4 rows in recall 5423.
+- **Engines/components:** Low-pressure fuel pump impeller.
+- **Production window:** Two short windows. JH1/JH2 rows cover only 2017-07-07 to 2017-08-21; JH3/JH4 rows cover 2019-07-04 to 2020-02-27. Most JH1/JH2 cars, built 2013–2019, are outside these rows.
+- **Markets:** Japan. Do not extend this entry to JH1/JH2 built outside July–August 2017, to JH3/JH4 built after the listed rows, or to other Honda kei cars, whose rows differ.
+
+## The issue
+
+A deformed impeller can stop fuel delivery and stall the engine. The 2024-06-14 correction requires checking the pump identification mark and replacing applicable pumps: some vehicles inside the listed rows already have countermeasure pumps.
+
+## Symptoms an owner can detect
+
+- Honda lists difficult starting, poor acceleration, vibration and stalling as reasons to contact a dealer.
+- These symptoms alone do not identify the failed component. Do not keep driving to reproduce stalling; seek professional help.
+
+## Severity
+
+**Critical.** Loss of propulsion while driving is a safety concern.
+
+## Frequency (honest assessment)
+
+Neither the campaign population nor the vehicle's mileage establishes its failure probability. Do not describe all N-WGNs as defective.
+
+## Fix and cost
+
+- **Repair:** Ask Honda for applicability, pump-identification findings and the current remedy record. Fuel-system access and replacement are professional work.
+- **Typical cost:** Confirm the individual recall remedy and terms with Honda. No verified retail price or promise that unrelated repairs are free is provided.
+
+## Buyer checklist
+
+- Confirm the generation and build date first: a JH1/JH2 is a candidate only if built in July–August 2017.
+- Request the 5423 fuel-pump identification result and, where applicable, the replacement record.
+- Distinguish "countermeasure part identified," "replacement completed," and "not checked." A chassis-range match alone proves none of these.
+- Use the exact N-WGN row and current dealer information; old parts-supply announcements do not establish today's appointment or completion date.
+
+```text
+Japan-market N-WGN Custom JH3 built in November 2019: which recall 5423 records should I ask the seller for, and how do I confirm the pump check was done?
+```
+
+## Sources
+
+- [Honda: recall 5423, corrected 2024-06-14 and updated 2025-02-05](https://www.honda.co.jp/recall/auto/info/231208_5423.html)
+- [MLIT: correction to recall 5423, 2024-06-14](https://www.mlit.go.jp/report/press/jidosha08_hh_005150.html)
+
+Sources checked: 2026-11-29. Recheck current official status. Buyer questions are this project's evidence-review workflow.
+
+[Recall checks](../../skills/vehicle-recall-checker/) · [Used-car inspection](../../skills/used-car-inspector/)

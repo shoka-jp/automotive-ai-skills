@@ -354,3 +354,99 @@ entries:
     files:
       en: honda-fit-gk-gp-fuel-pump.md
       ja: honda-fit-gk-gp-fuel-pump.ja.md
+  - id: honda-freed-gb5-gb8-fuel-pump
+    title: Honda Freed / Freed+ GB5–GB8 — low-pressure fuel pump recall
+    make: Honda
+    platform: GB5 / GB6 / GB7 / GB8
+    models: Freed / Freed+ GB5-GB8
+    years: 2017-2019 (code-specific subranges only)
+    severity: critical
+    tags:
+    - fuel-system
+    - fuel-pump
+    - recall
+    - minivan
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '5423'
+    source_urls:
+    - https://www.honda.co.jp/recall/auto/info/231208_5423.html
+    - https://www.mlit.go.jp/report/press/jidosha08_hh_005150.html
+    last_verified: '2026-11-29'
+    files:
+      en: honda-freed-gb5-gb8-fuel-pump.md
+      ja: honda-freed-gb5-gb8-fuel-pump.ja.md
+  - id: honda-vezel-ru-fuel-pump
+    title: Honda Vezel RU1–RU4 — low-pressure fuel pump recall
+    make: Honda
+    platform: RU1 / RU2 / RU3 / RU4
+    models: Vezel RU1-RU4
+    years: 2017-2019 (code-specific subranges only)
+    severity: critical
+    tags:
+    - fuel-system
+    - fuel-pump
+    - recall
+    - suv
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '5423'
+    source_urls:
+    - https://www.honda.co.jp/recall/auto/info/231208_5423.html
+    - https://www.mlit.go.jp/report/press/jidosha08_hh_005150.html
+    last_verified: '2026-11-29'
+    files:
+      en: honda-vezel-ru-fuel-pump.md
+      ja: honda-vezel-ru-fuel-pump.ja.md
+  - id: honda-nwgn-jh-fuel-pump
+    title: Honda N-WGN JH1–JH4 — low-pressure fuel pump recall
+    make: Honda
+    platform: JH1 / JH2 / JH3 / JH4
+    models: N-WGN / N-WGN Custom JH1-JH4
+    years: 2017 (JH1/JH2) and 2019-2020 (JH3/JH4), listed subranges only
+    severity: critical
+    tags:
+    - fuel-system
+    - fuel-pump
+    - recall
+    - kei-car
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '5423'
+    source_urls:
+    - https://www.honda.co.jp/recall/auto/info/231208_5423.html
+    - https://www.mlit.go.jp/report/press/jidosha08_hh_005150.html
+    last_verified: '2026-11-29'
+    files:
+      en: honda-nwgn-jh-fuel-pump.md
+      ja: honda-nwgn-jh-fuel-pump.ja.md
+  - id: honda-stepwgn-rp-fuel-pump
+    title: Honda Step WGN RP1–RP5 — low-pressure fuel pump recall
+    make: Honda
+    platform: RP1 / RP2 / RP3 / RP4 / RP5
+    models: Step WGN RP1-RP5
+    years: 2017-2019 (code-specific subranges only)
+    severity: critical
+    tags:
+    - fuel-system
+    - fuel-pump
+    - recall
+    - minivan
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '5423'
+    source_urls:
+    - https://www.honda.co.jp/recall/auto/info/231208_5423.html
+    - https://www.mlit.go.jp/report/press/jidosha08_hh_005150.html
+    last_verified: '2026-11-29'
+    files:
+      en: honda-stepwgn-rp-fuel-pump.md
+      ja: honda-stepwgn-rp-fuel-pump.ja.md

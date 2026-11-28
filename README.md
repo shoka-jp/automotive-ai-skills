@@ -18,7 +18,7 @@ An open-source collection of **AI skills for automotive diagnostics, maintenance
 
 ---
 
-New vehicle checks: [Toyota Aqua NHP10/NHP10H](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html?vehicle=aqua&task=buy) · [Toyota Prius ZVW50/ZVW51/ZVW55](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html?vehicle=prius-50&task=buy) · [Honda Fit GK3–GK6 / GP5–GP6](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html?vehicle=fit-gk-gp&task=buy)
+New vehicle checks: [Honda Freed / Freed+ GB5–GB8](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html?vehicle=freed-gb&task=buy) · [Honda Vezel RU1–RU4](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html?vehicle=vezel-ru&task=buy) · [Honda N-WGN JH1–JH4](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html?vehicle=nwgn-jh&task=buy) · [Honda Step WGN RP1–RP5](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html?vehicle=stepwgn-rp&task=buy) · [Toyota Aqua NHP10/NHP10H](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html?vehicle=aqua&task=buy) · [Toyota Prius ZVW50/ZVW51/ZVW55](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html?vehicle=prius-50&task=buy) · [Honda Fit GK3–GK6 / GP5–GP6](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html?vehicle=fit-gk-gp&task=buy)
 
 ## Try it with your vehicle
 
@@ -40,7 +40,7 @@ node scripts/vehicle_brief.mjs --vehicle JF3 --market Japan --year 2019 --format
 
 `--omit-notes` replaces history and concern with explicit omission markers; vehicle details remain. The default output is still an AI prompt. [CLI options and examples](./docs/vehicle-brief-cli.md).
 
-Ten source-reviewed entries support eleven Japan-market profiles. Other vehicles can use the general workflow; the full library has 20 entries. [Quality and limits](./docs/quality.md) · [Request a vehicle](https://github.com/shoka-jp/automotive-ai-skills/issues/new?template=vehicle-request.yml)
+Fourteen source-reviewed entries support fifteen Japan-market profiles. Other vehicles can use the general workflow; the full library has 24 entries. [Quality and limits](./docs/quality.md) · [Request a vehicle](https://github.com/shoka-jp/automotive-ai-skills/issues/new?template=vehicle-request.yml)
 
 If this helps your next viewing or workshop visit, **Star** the repository to find it again and support its development. Documented findings and corrections are welcome.
 
@@ -243,7 +243,7 @@ Full annotated conversations live in [`examples/`](./examples/):
 - [x] Example integrations: Claude Project template and combined system prompt in [`integrations/`](./integrations/)
 - [x] Commercial Vehicle & Truck Assistant skill (air brakes, pre-trip inspection, load securing)
 - [x] Body & Paint Assistant skill (dent assessment, paint matching, DIY correction limits)
-- [x] Known-issues coverage expanded — 20 entries covering BMW, Toyota, Subaru, Honda, Nissan, Mazda, Suzuki, and Daihatsu, all bilingual — and growing; **community entries wanted, ongoing**
+- [x] Known-issues coverage expanded — 24 entries covering BMW, Toyota, Subaru, Honda, Nissan, Mazda, Suzuki, and Daihatsu, all bilingual — and growing; **community entries wanted, ongoing**
 - [x] Additional languages started — Spanish README ([README.es.md](./README.es.md)); skill-content translations community-driven
 - [x] Towing & Trailer Advisor skill (hitches, tongue weight, wiring, sway)
 - [x] Car Audio & Electronics Assistant skill (head units, 12V discipline, CAN awareness)
