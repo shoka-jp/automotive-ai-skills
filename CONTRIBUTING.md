@@ -129,7 +129,7 @@ docs(readme): add Japanese translation note
 
 ## Questions?
 
-Open a [discussion or issue](https://github.com/shoka-jp/automotive-ai-skills/issues). For conduct concerns, see [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md); for security concerns, see [SECURITY.md](./SECURITY.md).
+Ask in [Discussions](https://github.com/shoka-jp/automotive-ai-skills/discussions), or open an [issue](https://github.com/shoka-jp/automotive-ai-skills/issues) for an inaccuracy or a proposal. For conduct concerns, see [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md); for security concerns, see [SECURITY.md](./SECURITY.md).
 
 ## Improve a vehicle brief
 

@@ -1,5 +1,8 @@
 blank_issues_enabled: true
 contact_links:
+  - name: "💬 Questions, ideas and how you use the skills / 質問・アイデア・使い方の共有"
+    url: https://github.com/shoka-jp/automotive-ai-skills/discussions
+    about: "Ask how to use a skill, suggest ideas, or share a conversation that helped. Inaccuracies and new skills stay in issues."
   - name: "🔒 Private security / abuse report"
     url: https://github.com/shoka-jp/automotive-ai-skills/security/advisories/new
     about: "For sensitive matters that should not be public. See SECURITY.md."
