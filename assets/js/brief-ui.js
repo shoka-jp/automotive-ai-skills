@@ -46,7 +46,8 @@ function updateChecklist() {
 function variants() {
   const profile = data.profiles.find(p => p.id === $('vehicle').value);
   $('code').replaceChildren(new Option(t('Unknown / check the record', '不明・記録で確認'), ''));
-  for (const v of profile?.variants ?? []) $('code').add(new Option(v.code, v.code));
+  // A code can have several production windows (for example MK53S); list it once.
+  for (const code of new Set((profile?.variants ?? []).map(v => v.code))) $('code').add(new Option(code, code));
   $('custom-vehicle').hidden = $('vehicle').value !== 'other';
   $('code').disabled = !profile;
 }
