@@ -6,7 +6,7 @@ description: 国交省の新しいリコール届出と、出典を確認済み�
 
 [English](./recall-watch.md) | **日本語**
 
-毎週月曜（日本時間9時17分）に、[リコール監視ワークフロー](../.github/workflows/recall-watch.yml)が車種別資料の更新に必要な機械的な作業を行います。資料・車種プロフィール・チェックメーカーのデータは変更しません。代わりに `recall-watch` ラベルのIssueを作り、メンテナーが確認します。
+毎週月曜（日本時間9時17分）に、[リコール監視ワークフロー](https://github.com/shoka-jp/automotive-ai-skills/actions/workflows/recall-watch.yml)が車種別資料の更新に必要な機械的な作業を行います。資料・車種プロフィール・チェックメーカーのデータは変更しません。代わりに `recall-watch` ラベルのIssueを作り、メンテナーが確認します。
 
 ## 行うこと
 
