@@ -99,6 +99,31 @@ class Facts(unittest.TestCase):
         self.assertEqual(a, b)
         self.assertIn('count:289827', a)
 
+    def test_write_keeps_facts_of_unreachable_sources(self):
+        stored = {'https://a.example/1': {'entries': ['old-id'], 'digest': 'd1', 'facts': ['count:1']},
+                  'https://a.example/2': {'entries': ['x'], 'digest': 'd2', 'facts': ['count:2']},
+                  'https://a.example/gone': {'entries': ['y'], 'digest': 'd3', 'facts': ['count:3']}}
+        result = {'sources': [
+            {'url': 'https://a.example/1', 'entries': ['new-id'], 'status': 'error', 'error': 'RuntimeError: timeout'},
+            {'url': 'https://a.example/2', 'entries': ['x'], 'status': 'changed', 'digest': 'd4', 'facts': ['count:4']},
+            {'url': 'https://a.example/3', 'entries': ['z'], 'status': 'error', 'error': 'RuntimeError: 404'},
+        ], 'stale': []}
+        out = rw.facts_file(result, stored)
+        self.assertEqual(out['https://a.example/1'], {'entries': ['new-id'], 'digest': 'd1', 'facts': ['count:1']})
+        self.assertEqual(out['https://a.example/2']['facts'], ['count:4'])
+        self.assertNotIn('https://a.example/3', out)  # never read: nothing to keep
+        self.assertNotIn('https://a.example/gone', out)  # no longer a source of a reviewed entry
+
+    def test_sources_without_stored_facts_are_reported(self):
+        result = {'generated': '2026-11-29T00:00:00+00:00', 'stale': [], 'sources': [
+            {'url': 'https://a.example/1', 'entries': ['e1'], 'status': 'same', 'facts': []},
+            {'url': 'https://a.example/new', 'entries': ['e2'], 'status': 'new', 'facts': ['count:5']}]}
+        self.assertIn('https://a.example/new — entries: e2', rw.sources_report(result))
+        self.assertEqual(rw.publish_sources(result, 'owner/repo', dry_run=True),
+                         ['sources issue: 0 changed, 1 without stored facts, 0 stale'])
+        quiet = {**result, 'sources': result['sources'][:1]}
+        self.assertEqual(rw.publish_sources(quiet, 'owner/repo', dry_run=True), [])
+
     def test_listing_pages_only_checked_for_availability(self):
         self.assertTrue(rw.listing_page('https://www.nissan.co.jp/RECALL/'))
         self.assertFalse(rw.listing_page('https://www.nissan.co.jp/RECALL/DATA/report5350.html'))

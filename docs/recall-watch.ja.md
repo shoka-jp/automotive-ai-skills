@@ -26,7 +26,7 @@ description: 国交省の新しいリコール届出と、出典を確認済み�
 | 新しい届出に確認済みプロフィールの型式があり、製作期間が年式と重なり、届出番号が未収録 | 届出ごとにIssue（読み取った行と確認用チェックリスト付き、1回最大10件） |
 | 収録済みの届出番号に対する訂正報告 | 届出ごとにIssue |
 | その他の新しい届出 | 週次ダイジェストのIssueにコメント（台数の多い順。追加する車種を選ぶ参考） |
-| 確認済みの出典が変わった、表示できない、または確認から時間がたった資料がある | 「Reviewed sources changed」Issueにコメント（増えた情報・消えた情報を一覧） |
+| 確認済みの出典が変わった、表示できない、保存済みの情報がまだない、または確認から時間がたった資料がある | 「Reviewed sources changed」Issueにコメント（増えた情報・消えた情報を一覧） |
 
 報告済みの届出はIssueやコメント内の目印で判別するため、再実行しても重複しません。監視の仕組みを変更するプルリクエストでは、同じ確認を試行として実行し、Issueは作りません。
 
@@ -49,6 +49,6 @@ python scripts/recall_watch.py sources                    # 出典を保存済�
 python scripts/recall_watch.py publish --repo OWNER/REPO --dry-run
 ```
 
-変わった出典を確認し直したら、`python scripts/recall_watch.py sources --write` で保存済みの情報を更新し、index の `last_verified` も更新します。過去の届出までさかのぼる場合は、ワークフローを手動で実行し、`since` を早い日付に、`limit` を大きくします。アクセスの間隔を空けているため、1件あたり数秒かかります。
+変わった出典を確認し直したら、`python scripts/recall_watch.py sources --write` で保存済みの情報を更新し、index の `last_verified` も更新します。出典確認済みの資料を追加したときも同じコマンドを実行すると、それ以降その出典が比較されます。`--write` の実行時に読めなかった出典は、保存済みの情報をそのまま残します。過去の届出までさかのぼる場合は、ワークフローを手動で実行し、`since` を早い日付に、`limit` を大きくします。アクセスの間隔を空けているため、1件あたり数秒かかります。
 
 テストは `tests/fixtures/recall-watch/` に保存した実際の国交省の一覧表を使い、ネットワークなしで実行します：`python -m unittest discover -s tests -p "test_recall_watch.py"`。

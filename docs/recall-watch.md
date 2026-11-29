@@ -26,7 +26,7 @@ Every Monday (09:17 JST) the [Recall watch workflow](https://github.com/shoka-jp
 | A new notice lists a code of a reviewed profile, its period overlaps the profile years, and the notice number is not indexed | One issue per notice, with the extracted rows and a review checklist (up to 10 per run) |
 | A correction notice mentions a notice number that is already indexed | One issue per notice |
 | Any other new notice | A comment on the weekly digest issue, largest first, to help choose models to add |
-| A reviewed source changed or cannot be reached, or an entry is stale | A comment on the “Reviewed sources changed” issue, listing the facts that were added or removed |
+| A reviewed source changed or cannot be reached, has no stored facts yet, or an entry is stale | A comment on the “Reviewed sources changed” issue, listing the facts that were added or removed |
 
 Notices already reported are recognised by a hidden marker in the issue or comment, so re-runs do not duplicate them. On pull requests that change the watcher, the workflow runs the same checks as a dry run and opens nothing.
 
@@ -49,6 +49,6 @@ python scripts/recall_watch.py sources                    # compares sources wit
 python scripts/recall_watch.py publish --repo OWNER/REPO --dry-run
 ```
 
-After re-verifying a changed source, refresh the stored facts with `python scripts/recall_watch.py sources --write` and update `last_verified` in the index. To look further back, run the workflow manually with an earlier `since` date and a higher `limit`. Each notice takes a few seconds because requests are spaced out.
+After re-verifying a changed source, refresh the stored facts with `python scripts/recall_watch.py sources --write` and update `last_verified` in the index. Run the same command when you add a source-reviewed entry, so its sources are compared from then on. A source that cannot be read during `--write` keeps its stored facts. To look further back, run the workflow manually with an earlier `since` date and a higher `limit`. Each notice takes a few seconds because requests are spaced out.
 
 Tests run offline against real MLIT tables saved in `tests/fixtures/recall-watch/`: `python -m unittest discover -s tests -p "test_recall_watch.py"`.
