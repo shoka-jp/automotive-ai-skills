@@ -662,9 +662,18 @@ def check_sources(index: list[dict], stored: dict, today: dt.date) -> dict:
             'sources': results, 'stale': stale}
 
 
-def facts_file(result: dict) -> dict:
-    return {r['url']: {'entries': r['entries'], 'digest': r['digest'], 'facts': r['facts']}
-            for r in result['sources'] if 'facts' in r}
+def facts_file(result: dict, stored: dict | None = None) -> dict:
+    """Facts to store after a check. A source that could not be read this time
+    keeps its stored facts, so a temporary outage does not erase its baseline.
+    URLs that are no longer sources of a reviewed entry are dropped."""
+    stored = stored or {}
+    out = {}
+    for r in result['sources']:
+        if 'facts' in r:
+            out[r['url']] = {'entries': r['entries'], 'digest': r['digest'], 'facts': r['facts']}
+        elif r['status'] == 'error' and r['url'] in stored:
+            out[r['url']] = {**stored[r['url']], 'entries': r['entries']}
+    return out
 
 
 # ---------------------------------------------------------------- reports
@@ -732,6 +741,11 @@ def sources_report(result: dict) -> str:
                 lines.append('  - added: ' + ', '.join(s['added'][:30]))
             if s.get('removed'):
                 lines.append('  - removed: ' + ', '.join(s['removed'][:30]))
+    unbaselined = [s for s in result['sources'] if s['status'] == 'new']
+    if unbaselined:
+        # Without stored facts, later changes to these pages cannot be detected.
+        lines += ['', 'No stored facts yet, so changes cannot be detected (after verifying, run `sources --write`):', '']
+        lines += [f"- {s['url']} — entries: {', '.join(s['entries'])}" for s in unbaselined]
     if result['stale']:
         lines += ['', f'Entries last verified more than {STALE_DAYS} days ago:', '']
         lines += [f"- {s['id']} ({s['last_verified']})" for s in result['stale']]
@@ -830,11 +844,12 @@ def publish_scan(result: dict, repo: str, dry_run: bool, max_issues: int = 10) -
 
 def publish_sources(result: dict, repo: str, dry_run: bool) -> list[str]:
     changed = [s for s in result['sources'] if s['status'] in ('changed', 'error')]
-    if not changed and not result['stale']:
+    unbaselined = [s for s in result['sources'] if s['status'] == 'new']
+    if not changed and not unbaselined and not result['stale']:
         return []
     body = sources_report(result) + '\nAfter re-checking, refresh the stored facts with `python scripts/recall_watch.py sources --write` and update `last_verified`.\n'
     if dry_run:
-        return [f'sources issue: {len(changed)} changed, {len(result["stale"])} stale']
+        return [f'sources issue: {len(changed)} changed, {len(unbaselined)} without stored facts, {len(result["stale"])} stale']
     target = next((i for i in watch_issues(repo) if i['title'] == SOURCES_TITLE and i['state'] == 'OPEN'), None)
     if target is None:
         create_issue(repo, SOURCES_TITLE, body)
@@ -883,8 +898,9 @@ def main(argv=None) -> int:
         (out / 'sources.md').write_text(report, encoding='utf-8')
         print(report)
         if args.write:
-            FACTS.write_text(json.dumps(facts_file(result), ensure_ascii=False, indent=1, sort_keys=True) + '\n', encoding='utf-8')
-            print(f'wrote {FACTS.relative_to(ROOT)}')
+            FACTS.write_text(json.dumps(facts_file(result, stored), ensure_ascii=False, indent=1, sort_keys=True) + '\n', encoding='utf-8')
+            kept = [s['url'] for s in result['sources'] if s['status'] == 'error' and s['url'] in stored]
+            print(f'wrote {FACTS.relative_to(ROOT)}' + (f'; kept the stored facts of {len(kept)} unreachable source(s)' if kept else ''))
     elif args.cmd == 'publish':
         actions = []
         if (out / 'scan.json').exists():

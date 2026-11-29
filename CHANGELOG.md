@@ -21,6 +21,10 @@ invalidates existing links or skill usage patterns.
 
 - Point the car-free obd2-mcp demo command (EN/JA) to v0.9.0, and mention its `read_monitor_tests` (the car's own self-test results and misfire counts per cylinder) in the OBD-II Diagnostic Assistant (EN/JA/ES).
 
+### Fixed
+
+- Recall watch: `sources --write` no longer drops the stored facts of a source that could not be read in that run, so a temporary outage does not erase its baseline. Sources with no stored facts yet (for example of a newly added entry) are now listed in the weekly sources issue instead of being skipped silently ([docs](docs/recall-watch.md)).
+
 ## [1.6.0] - 2026-11-28
 
 Use the skills in Claude.ai and Claude Desktop by uploading one ZIP per skill, read your own car with obd2-mcp v0.8.0, and more of the collection in Spanish.
