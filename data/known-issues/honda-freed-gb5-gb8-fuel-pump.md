@@ -1,0 +1,52 @@
+# Honda Freed / Freed+ GB5–GB8 — low-pressure fuel pump recall
+
+**English** | [日本語](./honda-freed-gb5-gb8-fuel-pump.ja.md)
+
+## Scope
+
+- **Vehicles:** FREED and FREED+ DBA-GB5/GB6 and DAA-GB7/GB8 rows in recall 5423, including the hybrid GB7/GB8.
+- **Engines/components:** Low-pressure fuel pump impeller; not the hybrid transmission.
+- **Production window:** The Freed rows lie within 2017-07-07 to 2019-09-05: GB5 2017-07-07 to 2019-08-09, GB6 2017-07-18 to 2019-08-28, GB7 2017-07-11 to 2019-09-05 and GB8 2017-07-25 to 2019-09-04, each split into chassis-number rows. Use the exact row, not these outer dates.
+- **Markets:** Japan. Do not extend this entry to the earlier GB3/GB4 Freed, to GB5–GB8 built outside the listed rows, or to the later Freed generation.
+
+## The issue
+
+A deformed impeller can stop fuel delivery and stall the engine. The 2024-06-14 correction requires checking the pump identification mark and replacing applicable pumps: some vehicles inside the listed rows already have countermeasure pumps. Hybrid status or other repair history does not determine fuel-pump status.
+
+## Symptoms an owner can detect
+
+- Honda lists difficult starting, poor acceleration, vibration and stalling as reasons to contact a dealer.
+- These symptoms alone do not identify the failed component. Do not keep driving to reproduce stalling; seek professional help.
+
+## Severity
+
+**Critical.** Loss of propulsion while driving is a safety concern.
+
+## Frequency (honest assessment)
+
+Neither the campaign population nor the vehicle's mileage establishes its failure probability. Do not describe all GB5–GB8 Freeds as defective.
+
+## Fix and cost
+
+- **Repair:** Ask Honda for applicability, pump-identification findings and the current remedy record. Fuel-system access and replacement are professional work.
+- **Typical cost:** Confirm the individual recall remedy and terms with Honda. No verified retail price or promise that unrelated repairs are free is provided.
+
+## Buyer checklist
+
+- Request the 5423 fuel-pump identification result and, where applicable, the replacement record.
+- Distinguish "countermeasure part identified," "replacement completed," and "not checked." A chassis-range match alone proves none of these.
+- On GB7/GB8 hybrids, keep hybrid-transmission and software records separate from the fuel-pump remedy.
+- Use the exact Freed chassis row and current dealer information; old parts-supply announcements do not establish today's appointment or completion date.
+
+```text
+Japan-market 2018 Freed+ Hybrid GB7: the seller says "the recalls were done at the last inspection." What pump-identification and completion records should I request for recall 5423?
+```
+
+## Sources
+
+- [Honda: recall 5423, corrected 2024-06-14 and updated 2025-02-05](https://www.honda.co.jp/recall/auto/info/231208_5423.html)
+- [MLIT: correction to recall 5423, 2024-06-14](https://www.mlit.go.jp/report/press/jidosha08_hh_005150.html)
+
+Sources checked: 2026-11-29. Recheck current official status. Buyer questions are this project's evidence-review workflow.
+
+[Recall checks](../../skills/vehicle-recall-checker/) · [Used-car inspection](../../skills/used-car-inspector/)

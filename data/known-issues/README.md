@@ -50,6 +50,10 @@ Japanese-language entries are welcome — use [`TEMPLATE.ja.md`](./TEMPLATE.ja.m
 | [Toyota Aqua NHP10/NHP10H — brake actuator service campaign](./toyota-aqua-nhp10-brake-actuator.md) | Japan: NHP10 / NHP10H; 2011-2021; NHP10H from 2017 (listed subranges only) | Critical | [あり](./toyota-aqua-nhp10-brake-actuator.ja.md) |
 | [Toyota Prius ZVW50/ZVW51/ZVW55 — parking brake cable recall](./toyota-prius-zvw50-parking-brake.md) | Japan: ZVW50 / ZVW51 / ZVW55; 2015-2016 (listed subranges only) | Critical | [あり](./toyota-prius-zvw50-parking-brake.ja.md) |
 | [Honda Fit GK3–GK6 / GP5–GP6 — low-pressure fuel pump recall](./honda-fit-gk-gp-fuel-pump.md) | Japan: GK3 / GK4 / GK5 / GK6 / GP5 / GP6; 2017-2019 (code-specific subranges only) | Critical | [あり](./honda-fit-gk-gp-fuel-pump.ja.md) |
+| [Honda Freed / Freed+ GB5–GB8 — low-pressure fuel pump recall](./honda-freed-gb5-gb8-fuel-pump.md) | Japan: GB5 / GB6 / GB7 / GB8; 2017-2019 (code-specific subranges only) | Critical | [あり](./honda-freed-gb5-gb8-fuel-pump.ja.md) |
+| [Honda Vezel RU1–RU4 — low-pressure fuel pump recall](./honda-vezel-ru-fuel-pump.md) | Japan: RU1 / RU2 / RU3 / RU4; 2017-2019 (code-specific subranges only) | Critical | [あり](./honda-vezel-ru-fuel-pump.ja.md) |
+| [Honda N-WGN JH1–JH4 — low-pressure fuel pump recall](./honda-nwgn-jh-fuel-pump.md) | Japan: JH1 / JH2 (July–August 2017 only) / JH3 / JH4 (2019-2020); listed subranges only | Critical | [あり](./honda-nwgn-jh-fuel-pump.ja.md) |
+| [Honda Step WGN RP1–RP5 — low-pressure fuel pump recall](./honda-stepwgn-rp-fuel-pump.md) | Japan: RP1 / RP2 / RP3 / RP4 / RP5; 2017-2019 (code-specific subranges only) | Critical | [あり](./honda-stepwgn-rp-fuel-pump.ja.md) |
 
 *(This index is maintained by hand — add your entry to the table in the same PR.)*
 

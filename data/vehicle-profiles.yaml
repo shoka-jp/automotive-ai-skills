@@ -269,3 +269,137 @@ profiles:
     - 2019
   entry_ids:
   - honda-fit-gk-gp-fuel-pump
+- id: freed-gb
+  label:
+    en: Honda Freed / Freed+ GB5–GB8
+    ja: ホンダ フリード／フリード+ GB5〜GB8
+  aliases:
+  - Freed GB
+  - Freed+ GB
+  - フリードGB
+  - フリード+GB
+  - GB5
+  - GB6
+  - GB7
+  - GB8
+  market: Japan
+  variants:
+  - code: GB5
+    years:
+    - 2017
+    - 2019
+  - code: GB6
+    years:
+    - 2017
+    - 2019
+  - code: GB7
+    years:
+    - 2017
+    - 2019
+  - code: GB8
+    years:
+    - 2017
+    - 2019
+  entry_ids:
+  - honda-freed-gb5-gb8-fuel-pump
+- id: vezel-ru
+  label:
+    en: Honda Vezel RU1–RU4
+    ja: ホンダ ヴェゼル RU1〜RU4
+  aliases:
+  - Vezel RU
+  - ヴェゼルRU
+  - ベゼルRU
+  - RU1
+  - RU2
+  - RU3
+  - RU4
+  market: Japan
+  variants:
+  - code: RU1
+    years:
+    - 2017
+    - 2019
+  - code: RU2
+    years:
+    - 2017
+    - 2019
+  - code: RU3
+    years:
+    - 2017
+    - 2019
+  - code: RU4
+    years:
+    - 2017
+    - 2019
+  entry_ids:
+  - honda-vezel-ru-fuel-pump
+- id: nwgn-jh
+  label:
+    en: Honda N-WGN JH1–JH4
+    ja: ホンダ N-WGN JH1〜JH4
+  aliases:
+  - N-WGN
+  - NWGN
+  - エヌワゴン
+  - JH1
+  - JH2
+  - JH3
+  - JH4
+  market: Japan
+  variants:
+  - code: JH1
+    years:
+    - 2017
+    - 2017
+  - code: JH2
+    years:
+    - 2017
+    - 2017
+  - code: JH3
+    years:
+    - 2019
+    - 2020
+  - code: JH4
+    years:
+    - 2019
+    - 2020
+  entry_ids:
+  - honda-nwgn-jh-fuel-pump
+- id: stepwgn-rp
+  label:
+    en: Honda Step WGN RP1–RP5
+    ja: ホンダ ステップワゴン RP1〜RP5
+  aliases:
+  - Step WGN RP
+  - Stepwgn RP
+  - ステップワゴンRP
+  - RP1
+  - RP2
+  - RP3
+  - RP4
+  - RP5
+  market: Japan
+  variants:
+  - code: RP1
+    years:
+    - 2017
+    - 2019
+  - code: RP2
+    years:
+    - 2017
+    - 2019
+  - code: RP3
+    years:
+    - 2017
+    - 2019
+  - code: RP4
+    years:
+    - 2017
+    - 2019
+  - code: RP5
+    years:
+    - 2017
+    - 2019
+  entry_ids:
+  - honda-stepwgn-rp-fuel-pump

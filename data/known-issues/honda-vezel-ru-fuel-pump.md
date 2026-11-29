@@ -1,0 +1,52 @@
+# Honda Vezel RU1–RU4 — low-pressure fuel pump recall
+
+**English** | [日本語](./honda-vezel-ru-fuel-pump.ja.md)
+
+## Scope
+
+- **Vehicles:** VEZEL DBA-RU1/RU2 and DAA-RU3/RU4 rows in recall 5423, including the hybrid RU3/RU4.
+- **Engines/components:** Low-pressure fuel pump impeller; not the hybrid transmission.
+- **Production window:** The Vezel rows lie within 2017-07-07 to 2019-09-03: RU1 to 2019-09-03, RU2 to 2019-08-08, RU3 to 2019-08-08 and RU4 to 2019-08-08. Each code has separate rows with a gap around January 2018, so the outer dates are not continuous coverage; use the exact chassis row.
+- **Markets:** Japan. Do not extend this entry to RU1–RU4 built outside the listed rows, to the later RV Vezel, or to overseas HR-V models.
+
+## The issue
+
+A deformed impeller can stop fuel delivery and stall the engine. The 2024-06-14 correction requires checking the pump identification mark and replacing applicable pumps: some vehicles inside the listed rows already have countermeasure pumps. Hybrid status or other repair history does not determine fuel-pump status.
+
+## Symptoms an owner can detect
+
+- Honda lists difficult starting, poor acceleration, vibration and stalling as reasons to contact a dealer.
+- These symptoms alone do not identify the failed component. Do not keep driving to reproduce stalling; seek professional help.
+
+## Severity
+
+**Critical.** Loss of propulsion while driving is a safety concern.
+
+## Frequency (honest assessment)
+
+Neither the campaign population nor the vehicle's mileage establishes its failure probability. Do not describe all RU-series Vezels as defective.
+
+## Fix and cost
+
+- **Repair:** Ask Honda for applicability, pump-identification findings and the current remedy record. Fuel-system access and replacement are professional work.
+- **Typical cost:** Confirm the individual recall remedy and terms with Honda. No verified retail price or promise that unrelated repairs are free is provided.
+
+## Buyer checklist
+
+- Request the 5423 fuel-pump identification result and, where applicable, the replacement record.
+- Distinguish "countermeasure part identified," "replacement completed," and "not checked." A chassis-range match alone proves none of these.
+- On RU3/RU4 hybrids, keep hybrid-transmission clutch and software records separate from the fuel-pump remedy.
+- Check the build date against the exact Vezel row; a 2018 build can fall in the gap between rows.
+
+```text
+Japan-market 2018 Vezel Hybrid RU3, built in January 2018: is it inside a recall 5423 row, and what records should I ask the seller for?
+```
+
+## Sources
+
+- [Honda: recall 5423, corrected 2024-06-14 and updated 2025-02-05](https://www.honda.co.jp/recall/auto/info/231208_5423.html)
+- [MLIT: correction to recall 5423, 2024-06-14](https://www.mlit.go.jp/report/press/jidosha08_hh_005150.html)
+
+Sources checked: 2026-11-29. Recheck current official status. Buyer questions are this project's evidence-review workflow.
+
+[Recall checks](../../skills/vehicle-recall-checker/) · [Used-car inspection](../../skills/used-car-inspector/)

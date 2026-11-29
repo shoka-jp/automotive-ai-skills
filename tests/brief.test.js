@@ -201,6 +201,14 @@ test('new compact-car variants preserve production bounds with full type prefixe
     ...['ZVW50', 'ZVW51', 'ZVW55'].map(code => ['prius-50', `DAA-${code}`, 2015, 2016]),
     ...['GK3', 'GK4', 'GK5', 'GK6'].map(code => ['fit-gk-gp', `DBA-${code}`, 2017, 2019]),
     ...['GP5', 'GP6'].map(code => ['fit-gk-gp', `DAA-${code}`, 2017, 2019]),
+    ...['GB5', 'GB6'].map(code => ['freed-gb', `DBA-${code}`, 2017, 2019]),
+    ...['GB7', 'GB8'].map(code => ['freed-gb', `DAA-${code}`, 2017, 2019]),
+    ...['RU1', 'RU2'].map(code => ['vezel-ru', `DBA-${code}`, 2017, 2019]),
+    ...['RU3', 'RU4'].map(code => ['vezel-ru', `DAA-${code}`, 2017, 2019]),
+    ...['JH1', 'JH2'].map(code => ['nwgn-jh', `DBA-${code}`, 2017, 2017]),
+    ...['JH3', 'JH4'].map(code => ['nwgn-jh', `6BA-${code}`, 2019, 2020]),
+    ...['RP1', 'RP2', 'RP3', 'RP4'].map(code => ['stepwgn-rp', `DBA-${code}`, 2017, 2019]),
+    ['stepwgn-rp', '6AA-RP5', 2017, 2019],
   ];
   for (const [vehicle, code, first, last] of cases) {
     assert.equal(resolveProfile(data, code)?.id, vehicle, code);
@@ -215,12 +223,22 @@ test('new compact-car variants preserve production bounds with full type prefixe
       assert.equal(selectReferences(data, { vehicle, code, year: String(year), market: 'Japan' }).references.length, 0);
     }
   }
-  for (const code of ['ZVW30', 'ZVW52', 'MXPK11', 'GR3', 'GE6', 'Prius', 'Fit', 'Jazz', 'Prius c']) {
+  for (const code of ['ZVW30', 'ZVW52', 'MXPK11', 'GR3', 'GE6', 'Prius', 'Fit', 'Jazz', 'Prius c',
+    'GB3', 'GB4', 'Freed', 'フリード', 'RV3', 'Vezel', 'ヴェゼル', 'HR-V', 'RP6', 'RP8']) {
     assert.equal(resolveProfile(data, code), null, 'must not guess generation: ' + code);
   }
   assert.equal(selectReferences(data, { vehicle: 'aqua', code: 'MXPK11', market: 'Japan' }).status, 'code-mismatch');
   assert.equal(selectReferences(data, { vehicle: 'prius-50', code: 'ZVW30', market: 'Japan' }).status, 'code-mismatch');
   assert.equal(selectReferences(data, { vehicle: 'fit-gk-gp', code: 'GR3', market: 'Japan' }).status, 'code-mismatch');
+  assert.equal(selectReferences(data, { vehicle: 'freed-gb', code: 'GB3', market: 'Japan' }).status, 'code-mismatch');
+  assert.equal(selectReferences(data, { vehicle: 'vezel-ru', code: 'RV3', market: 'Japan' }).status, 'code-mismatch');
+  // RK and RP Step WGNs are different generations with different references.
+  assert.equal(resolveProfile(data, 'ステップワゴン')?.id, 'stepwgn');
+  assert.equal(selectReferences(data, { vehicle: 'stepwgn-rp', code: 'RK1', market: 'Japan' }).status, 'code-mismatch');
+  assert.equal(selectReferences(data, { vehicle: 'RP3', code: 'RK1', market: 'Japan' }).status, 'conflicting-codes');
+  // Most JH1/JH2 N-WGNs (2013-2019) are outside the July-August 2017 rows.
+  assert.equal(selectReferences(data, { vehicle: 'N-WGN', code: 'JH1', year: '2015', market: 'Japan' }).status, 'outside-years');
+  assert.equal(selectReferences(data, { vehicle: 'エヌワゴン', year: '2018', market: 'Japan' }).status, 'outside-years');
 });
 test('Aqua service campaign preserves conditional repair and asterisk uncertainty in both languages', () => {
   for (const lang of ['en', 'ja']) {

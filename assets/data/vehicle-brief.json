@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "library_entry_count": 20,
+  "library_entry_count": 24,
   "profiles": [
     {
       "id": "nbox",
@@ -417,6 +417,215 @@
       ],
       "entry_ids": [
         "honda-fit-gk-gp-fuel-pump"
+      ]
+    },
+    {
+      "id": "freed-gb",
+      "label": {
+        "en": "Honda Freed / Freed+ GB5–GB8",
+        "ja": "ホンダ フリード／フリード+ GB5〜GB8"
+      },
+      "aliases": [
+        "Freed GB",
+        "Freed+ GB",
+        "フリードGB",
+        "フリード+GB",
+        "GB5",
+        "GB6",
+        "GB7",
+        "GB8"
+      ],
+      "market": "Japan",
+      "variants": [
+        {
+          "code": "GB5",
+          "years": [
+            2017,
+            2019
+          ]
+        },
+        {
+          "code": "GB6",
+          "years": [
+            2017,
+            2019
+          ]
+        },
+        {
+          "code": "GB7",
+          "years": [
+            2017,
+            2019
+          ]
+        },
+        {
+          "code": "GB8",
+          "years": [
+            2017,
+            2019
+          ]
+        }
+      ],
+      "entry_ids": [
+        "honda-freed-gb5-gb8-fuel-pump"
+      ]
+    },
+    {
+      "id": "vezel-ru",
+      "label": {
+        "en": "Honda Vezel RU1–RU4",
+        "ja": "ホンダ ヴェゼル RU1〜RU4"
+      },
+      "aliases": [
+        "Vezel RU",
+        "ヴェゼルRU",
+        "ベゼルRU",
+        "RU1",
+        "RU2",
+        "RU3",
+        "RU4"
+      ],
+      "market": "Japan",
+      "variants": [
+        {
+          "code": "RU1",
+          "years": [
+            2017,
+            2019
+          ]
+        },
+        {
+          "code": "RU2",
+          "years": [
+            2017,
+            2019
+          ]
+        },
+        {
+          "code": "RU3",
+          "years": [
+            2017,
+            2019
+          ]
+        },
+        {
+          "code": "RU4",
+          "years": [
+            2017,
+            2019
+          ]
+        }
+      ],
+      "entry_ids": [
+        "honda-vezel-ru-fuel-pump"
+      ]
+    },
+    {
+      "id": "nwgn-jh",
+      "label": {
+        "en": "Honda N-WGN JH1–JH4",
+        "ja": "ホンダ N-WGN JH1〜JH4"
+      },
+      "aliases": [
+        "N-WGN",
+        "NWGN",
+        "エヌワゴン",
+        "JH1",
+        "JH2",
+        "JH3",
+        "JH4"
+      ],
+      "market": "Japan",
+      "variants": [
+        {
+          "code": "JH1",
+          "years": [
+            2017,
+            2017
+          ]
+        },
+        {
+          "code": "JH2",
+          "years": [
+            2017,
+            2017
+          ]
+        },
+        {
+          "code": "JH3",
+          "years": [
+            2019,
+            2020
+          ]
+        },
+        {
+          "code": "JH4",
+          "years": [
+            2019,
+            2020
+          ]
+        }
+      ],
+      "entry_ids": [
+        "honda-nwgn-jh-fuel-pump"
+      ]
+    },
+    {
+      "id": "stepwgn-rp",
+      "label": {
+        "en": "Honda Step WGN RP1–RP5",
+        "ja": "ホンダ ステップワゴン RP1〜RP5"
+      },
+      "aliases": [
+        "Step WGN RP",
+        "Stepwgn RP",
+        "ステップワゴンRP",
+        "RP1",
+        "RP2",
+        "RP3",
+        "RP4",
+        "RP5"
+      ],
+      "market": "Japan",
+      "variants": [
+        {
+          "code": "RP1",
+          "years": [
+            2017,
+            2019
+          ]
+        },
+        {
+          "code": "RP2",
+          "years": [
+            2017,
+            2019
+          ]
+        },
+        {
+          "code": "RP3",
+          "years": [
+            2017,
+            2019
+          ]
+        },
+        {
+          "code": "RP4",
+          "years": [
+            2017,
+            2019
+          ]
+        },
+        {
+          "code": "RP5",
+          "years": [
+            2017,
+            2019
+          ]
+        }
+      ],
+      "entry_ids": [
+        "honda-stepwgn-rp-fuel-pump"
       ]
     }
   ],
@@ -936,6 +1145,158 @@
             "「対策品と識別」「交換実施済み」「未点検」を区別する。車台番号範囲内というだけではどれも証明できない。",
             "特にGP5/GP6では、i-DCDのクラッチ・変速機・ソフト更新の記録と燃料ポンプの対策を混同しない。",
             "フィットの正確な行と現在の販売店の案内を使う。古い部品供給案内から現在の予約日・完了日を決めない。"
+          ]
+        }
+      }
+    },
+    "honda-freed-gb5-gb8-fuel-pump": {
+      "id": "honda-freed-gb5-gb8-fuel-pump",
+      "evidence_type": "recall",
+      "campaign_ids": [
+        "5423"
+      ],
+      "source_urls": [
+        "https://www.honda.co.jp/recall/auto/info/231208_5423.html",
+        "https://www.mlit.go.jp/report/press/jidosha08_hh_005150.html"
+      ],
+      "last_verified": "2026-11-29",
+      "localized": {
+        "en": {
+          "title": "Honda Freed / Freed+ GB5–GB8 — low-pressure fuel pump recall",
+          "path": "data/known-issues/honda-freed-gb5-gb8-fuel-pump.html",
+          "scope": "- **Vehicles:** FREED and FREED+ DBA-GB5/GB6 and DAA-GB7/GB8 rows in recall 5423, including the hybrid GB7/GB8.\n- **Engines/components:** Low-pressure fuel pump impeller; not the hybrid transmission.\n- **Production window:** The Freed rows lie within 2017-07-07 to 2019-09-05: GB5 2017-07-07 to 2019-08-09, GB6 2017-07-18 to 2019-08-28, GB7 2017-07-11 to 2019-09-05 and GB8 2017-07-25 to 2019-09-04, each split into chassis-number rows. Use the exact row, not these outer dates.\n- **Markets:** Japan. Do not extend this entry to the earlier GB3/GB4 Freed, to GB5–GB8 built outside the listed rows, or to the later Freed generation.",
+          "issue": "A deformed impeller can stop fuel delivery and stall the engine. The 2024-06-14 correction requires checking the pump identification mark and replacing applicable pumps: some vehicles inside the listed rows already have countermeasure pumps. Hybrid status or other repair history does not determine fuel-pump status.",
+          "checks": [
+            "Request the 5423 fuel-pump identification result and, where applicable, the replacement record.",
+            "Distinguish \"countermeasure part identified,\" \"replacement completed,\" and \"not checked.\" A chassis-range match alone proves none of these.",
+            "On GB7/GB8 hybrids, keep hybrid-transmission and software records separate from the fuel-pump remedy.",
+            "Use the exact Freed chassis row and current dealer information; old parts-supply announcements do not establish today's appointment or completion date."
+          ]
+        },
+        "ja": {
+          "title": "ホンダ フリード／フリード+ GB5〜GB8 — 低圧燃料ポンプのリコール",
+          "path": "data/known-issues/honda-freed-gb5-gb8-fuel-pump.ja.html",
+          "scope": "- **車種:** 届出5423のFREED／FREED+ DBA-GB5/GB6、DAA-GB7/GB8。ハイブリッドのGB7/GB8も含みます。\n- **エンジン/部位:** 低圧燃料ポンプのインペラ。ハイブリッドの変速機とは別です。\n- **生産時期:** フリードの掲載区間は2017年7月7日〜2019年9月5日の間です。GB5は2017年7月7日〜2019年8月9日、GB6は2017年7月18日〜2019年8月28日、GB7は2017年7月11日〜2019年9月5日、GB8は2017年7月25日〜2019年9月4日で、それぞれ車台番号の行に分かれています。外側の日付ではなく該当する行で判断します。\n- **仕向け:** 日本。旧型のGB3/GB4、掲載された行以外のGB5〜GB8、その後の新型フリードには拡大適用しません。",
+          "issue": "インペラの変形で燃料供給が止まり、エンストに至るおそれがあります。2024年6月14日の訂正は、掲載範囲内にも対策品装着車があるため識別マークを確認し、該当品を交換する内容です。ハイブリッドであることや他の修理歴だけで燃料ポンプの状態を判断しません。",
+          "checks": [
+            "5423の燃料ポンプ識別結果と、該当する場合の交換記録を求める。",
+            "「対策品と識別」「交換実施済み」「未点検」を区別する。車台番号範囲内というだけではどれも証明できない。",
+            "GB7/GB8のハイブリッドでは、変速機やソフト更新の記録と燃料ポンプの対策を混同しない。",
+            "フリードの正確な行と現在の販売店の案内を使う。古い部品供給案内から現在の予約日・完了日を決めない。"
+          ]
+        }
+      }
+    },
+    "honda-vezel-ru-fuel-pump": {
+      "id": "honda-vezel-ru-fuel-pump",
+      "evidence_type": "recall",
+      "campaign_ids": [
+        "5423"
+      ],
+      "source_urls": [
+        "https://www.honda.co.jp/recall/auto/info/231208_5423.html",
+        "https://www.mlit.go.jp/report/press/jidosha08_hh_005150.html"
+      ],
+      "last_verified": "2026-11-29",
+      "localized": {
+        "en": {
+          "title": "Honda Vezel RU1–RU4 — low-pressure fuel pump recall",
+          "path": "data/known-issues/honda-vezel-ru-fuel-pump.html",
+          "scope": "- **Vehicles:** VEZEL DBA-RU1/RU2 and DAA-RU3/RU4 rows in recall 5423, including the hybrid RU3/RU4.\n- **Engines/components:** Low-pressure fuel pump impeller; not the hybrid transmission.\n- **Production window:** The Vezel rows lie within 2017-07-07 to 2019-09-03: RU1 to 2019-09-03, RU2 to 2019-08-08, RU3 to 2019-08-08 and RU4 to 2019-08-08. Each code has separate rows with a gap around January 2018, so the outer dates are not continuous coverage; use the exact chassis row.\n- **Markets:** Japan. Do not extend this entry to RU1–RU4 built outside the listed rows, to the later RV Vezel, or to overseas HR-V models.",
+          "issue": "A deformed impeller can stop fuel delivery and stall the engine. The 2024-06-14 correction requires checking the pump identification mark and replacing applicable pumps: some vehicles inside the listed rows already have countermeasure pumps. Hybrid status or other repair history does not determine fuel-pump status.",
+          "checks": [
+            "Request the 5423 fuel-pump identification result and, where applicable, the replacement record.",
+            "Distinguish \"countermeasure part identified,\" \"replacement completed,\" and \"not checked.\" A chassis-range match alone proves none of these.",
+            "On RU3/RU4 hybrids, keep hybrid-transmission clutch and software records separate from the fuel-pump remedy.",
+            "Check the build date against the exact Vezel row; a 2018 build can fall in the gap between rows."
+          ]
+        },
+        "ja": {
+          "title": "ホンダ ヴェゼル RU1〜RU4 — 低圧燃料ポンプのリコール",
+          "path": "data/known-issues/honda-vezel-ru-fuel-pump.ja.html",
+          "scope": "- **車種:** 届出5423のVEZEL DBA-RU1/RU2、DAA-RU3/RU4。ハイブリッドのRU3/RU4も含みます。\n- **エンジン/部位:** 低圧燃料ポンプのインペラ。ハイブリッドの変速機とは別です。\n- **生産時期:** ヴェゼルの掲載区間は2017年7月7日〜2019年9月3日の間で、RU1は2019年9月3日まで、RU2・RU3・RU4は2019年8月8日までです。どの型式も2018年1月前後に区切りのある複数の行に分かれているため、外側の日付は連続した対象期間ではありません。該当する車台番号の行で判断します。\n- **仕向け:** 日本。掲載された行以外のRU1〜RU4、その後のRV系ヴェゼル、海外のHR-Vには拡大適用しません。",
+          "issue": "インペラの変形で燃料供給が止まり、エンストに至るおそれがあります。2024年6月14日の訂正は、掲載範囲内にも対策品装着車があるため識別マークを確認し、該当品を交換する内容です。ハイブリッドであることや他の修理歴だけで燃料ポンプの状態を判断しません。",
+          "checks": [
+            "5423の燃料ポンプ識別結果と、該当する場合の交換記録を求める。",
+            "「対策品と識別」「交換実施済み」「未点検」を区別する。車台番号範囲内というだけではどれも証明できない。",
+            "RU3/RU4のハイブリッドでは、変速機のクラッチやソフト更新の記録と燃料ポンプの対策を混同しない。",
+            "製作日をヴェゼルの正確な行と照合する。2018年製は行と行の間の期間に当たることがある。"
+          ]
+        }
+      }
+    },
+    "honda-nwgn-jh-fuel-pump": {
+      "id": "honda-nwgn-jh-fuel-pump",
+      "evidence_type": "recall",
+      "campaign_ids": [
+        "5423"
+      ],
+      "source_urls": [
+        "https://www.honda.co.jp/recall/auto/info/231208_5423.html",
+        "https://www.mlit.go.jp/report/press/jidosha08_hh_005150.html"
+      ],
+      "last_verified": "2026-11-29",
+      "localized": {
+        "en": {
+          "title": "Honda N-WGN JH1–JH4 — low-pressure fuel pump recall",
+          "path": "data/known-issues/honda-nwgn-jh-fuel-pump.html",
+          "scope": "- **Vehicles:** N-WGN and N-WGN Custom DBA-JH1/JH2 and 6BA-JH3/JH4 rows in recall 5423.\n- **Engines/components:** Low-pressure fuel pump impeller.\n- **Production window:** Two short windows. JH1/JH2 rows cover only 2017-07-07 to 2017-08-21; JH3/JH4 rows cover 2019-07-04 to 2020-02-27. Most JH1/JH2 cars, built 2013–2019, are outside these rows.\n- **Markets:** Japan. Do not extend this entry to JH1/JH2 built outside July–August 2017, to JH3/JH4 built after the listed rows, or to other Honda kei cars, whose rows differ.",
+          "issue": "A deformed impeller can stop fuel delivery and stall the engine. The 2024-06-14 correction requires checking the pump identification mark and replacing applicable pumps: some vehicles inside the listed rows already have countermeasure pumps.",
+          "checks": [
+            "Confirm the generation and build date first: a JH1/JH2 is a candidate only if built in July–August 2017.",
+            "Request the 5423 fuel-pump identification result and, where applicable, the replacement record.",
+            "Distinguish \"countermeasure part identified,\" \"replacement completed,\" and \"not checked.\" A chassis-range match alone proves none of these.",
+            "Use the exact N-WGN row and current dealer information; old parts-supply announcements do not establish today's appointment or completion date."
+          ]
+        },
+        "ja": {
+          "title": "ホンダ N-WGN JH1〜JH4 — 低圧燃料ポンプのリコール",
+          "path": "data/known-issues/honda-nwgn-jh-fuel-pump.ja.html",
+          "scope": "- **車種:** 届出5423のN-WGN／N-WGN Custom DBA-JH1/JH2、6BA-JH3/JH4。\n- **エンジン/部位:** 低圧燃料ポンプのインペラ。\n- **生産時期:** 2つの短い期間です。JH1/JH2は2017年7月7日〜2017年8月21日、JH3/JH4は2019年7月4日〜2020年2月27日の行だけです。2013〜2019年に作られたJH1/JH2の大半はこの行に入りません。\n- **仕向け:** 日本。2017年7〜8月以外のJH1/JH2、掲載された行より後のJH3/JH4、行の異なる他のホンダ軽自動車には拡大適用しません。",
+          "issue": "インペラの変形で燃料供給が止まり、エンストに至るおそれがあります。2024年6月14日の訂正は、掲載範囲内にも対策品装着車があるため識別マークを確認し、該当品を交換する内容です。",
+          "checks": [
+            "まず世代と製作日を確認する。JH1/JH2は2017年7〜8月製の場合だけ候補になる。",
+            "5423の燃料ポンプ識別結果と、該当する場合の交換記録を求める。",
+            "「対策品と識別」「交換実施済み」「未点検」を区別する。車台番号範囲内というだけではどれも証明できない。",
+            "N-WGNの正確な行と現在の販売店の案内を使う。古い部品供給案内から現在の予約日・完了日を決めない。"
+          ]
+        }
+      }
+    },
+    "honda-stepwgn-rp-fuel-pump": {
+      "id": "honda-stepwgn-rp-fuel-pump",
+      "evidence_type": "recall",
+      "campaign_ids": [
+        "5423"
+      ],
+      "source_urls": [
+        "https://www.honda.co.jp/recall/auto/info/231208_5423.html",
+        "https://www.mlit.go.jp/report/press/jidosha08_hh_005150.html"
+      ],
+      "last_verified": "2026-11-29",
+      "localized": {
+        "en": {
+          "title": "Honda Step WGN RP1–RP5 — low-pressure fuel pump recall",
+          "path": "data/known-issues/honda-stepwgn-rp-fuel-pump.html",
+          "scope": "- **Vehicles:** Step WGN (ステップワゴン) DBA-RP1/RP2/RP3/RP4 and 6AA-RP5 rows in recall 5423, including the RP5 hybrid.\n- **Engines/components:** Low-pressure fuel pump impeller; not the transmission or the hybrid system.\n- **Production window:** The RP rows lie within 2017-07-08 to 2019-09-05; RP5 rows start on 2017-09-05 and end on 2019-08-07. Each code is split into several chassis-number rows, so use the exact row rather than the outer dates.\n- **Markets:** Japan. This is a different generation and issue from the RK Step WGN entry; do not extend it to RK models, to RP1–RP5 built outside the listed rows, or to the later RP6–RP8.",
+          "issue": "A deformed impeller can stop fuel delivery and stall the engine. The 2024-06-14 correction requires checking the pump identification mark and replacing applicable pumps: some vehicles inside the listed rows already have countermeasure pumps. Hybrid status or other repair history does not determine fuel-pump status.",
+          "checks": [
+            "Confirm the model code first: RK and RP Step WGNs are different generations with different references.",
+            "Request the 5423 fuel-pump identification result and, where applicable, the replacement record.",
+            "Distinguish \"countermeasure part identified,\" \"replacement completed,\" and \"not checked.\" A chassis-range match alone proves none of these.",
+            "Use the exact Step WGN row and current dealer information; old parts-supply announcements do not establish today's appointment or completion date."
+          ]
+        },
+        "ja": {
+          "title": "ホンダ ステップワゴン RP1〜RP5 — 低圧燃料ポンプのリコール",
+          "path": "data/known-issues/honda-stepwgn-rp-fuel-pump.ja.html",
+          "scope": "- **車種:** 届出5423のステップワゴン DBA-RP1/RP2/RP3/RP4、6AA-RP5。ハイブリッドのRP5も含みます。\n- **エンジン/部位:** 低圧燃料ポンプのインペラ。変速機やハイブリッドシステムとは別です。\n- **生産時期:** RP系の掲載区間は2017年7月8日〜2019年9月5日の間で、RP5は2017年9月5日〜2019年8月7日です。各型式は複数の車台番号の行に分かれているため、外側の日付ではなく該当する行で判断します。\n- **仕向け:** 日本。RK系ステップワゴンの項目とは世代も内容も異なります。RK系、掲載された行以外のRP1〜RP5、その後のRP6〜RP8には拡大適用しません。",
+          "issue": "インペラの変形で燃料供給が止まり、エンストに至るおそれがあります。2024年6月14日の訂正は、掲載範囲内にも対策品装着車があるため識別マークを確認し、該当品を交換する内容です。ハイブリッドであることや他の修理歴だけで燃料ポンプの状態を判断しません。",
+          "checks": [
+            "まず型式を確認する。RK系とRP系は世代が異なり、参照する資料も異なる。",
+            "5423の燃料ポンプ識別結果と、該当する場合の交換記録を求める。",
+            "「対策品と識別」「交換実施済み」「未点検」を区別する。車台番号範囲内というだけではどれも証明できない。",
+            "ステップワゴンの正確な行と現在の販売店の案内を使う。古い部品供給案内から現在の予約日・完了日を決めない。"
           ]
         }
       }
