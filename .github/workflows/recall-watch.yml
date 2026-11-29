@@ -30,6 +30,10 @@ on:
 permissions:
   contents: read
 
+defaults:
+  run:
+    shell: bash # -eo pipefail, so a failing step is not hidden by tee
+
 concurrency:
   group: recall-watch-${{ github.event_name }}
   cancel-in-progress: false
@@ -59,12 +63,6 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r scripts/requirements-recall-watch.txt
-      - name: Print initial source facts (temporary, development only)
-        if: github.event_name == 'pull_request'
-        run: |
-          python scripts/recall_watch.py sources --out /tmp/facts --write > /dev/null
-          sed 's/^/FACTS /' data/known-issues/source-facts.json
-          git checkout -- data/known-issues/source-facts.json 2>/dev/null || rm -f data/known-issues/source-facts.json
       - name: Scan MLIT notices
         env:
           SINCE: ${{ inputs.since }}
@@ -74,6 +72,7 @@ jobs:
           if [ -n "$SINCE" ]; then args+=(--since "$SINCE"); fi
           python scripts/recall_watch.py scan "${args[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Re-check reviewed sources
+        if: success() || failure() # still check sources if MLIT's list was unreachable
         run: |
           python scripts/recall_watch.py sources | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Preview issues

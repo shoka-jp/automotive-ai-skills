@@ -493,7 +493,7 @@ def indexed_campaigns(index: list[dict]) -> dict[str, list[str]]:
 
 # ---------------------------------------------------------------- scan
 
-def scan(since: dt.date, today: dt.date, limit: int, known_ids: set[str]) -> dict:
+def scan(since: dt.date, today: dt.date, limit: int) -> dict:
     listing_ids = {}
     for page in year_pages(since, today):
         body, ctype = fetch(MLIT + page)
@@ -513,7 +513,7 @@ def scan(since: dt.date, today: dt.date, limit: int, known_ids: set[str]) -> dic
             older_streak += 1
             continue
         older_streak = 0
-        notice = {'id': press_id, 'url': url, **press, 'already_reported': press_id in known_ids}
+        notice = {'id': press_id, 'url': url, **press}
         if press['list_pdf'] and press['kind'] in ('recall', 'improvement', 'correction'):
             try:
                 pdf_body, _ = fetch(press['list_pdf'])
@@ -809,7 +809,7 @@ def main(argv=None) -> int:
     out = Path(getattr(args, 'out', 'recall-watch-out'))
     if args.cmd == 'scan':
         since = dt.date.fromisoformat(args.since) if args.since else today - dt.timedelta(days=14)
-        result = scan(since, today, args.limit, set())
+        result = scan(since, today, args.limit)
         out.mkdir(parents=True, exist_ok=True)
         (out / 'scan.json').write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding='utf-8')
         report = scan_report(result)

@@ -133,4 +133,4 @@ Ask in [Discussions](https://github.com/shoka-jp/automotive-ai-skills/discussion
 
 ## Improve a vehicle brief
 
-Use the [quality workflow](./docs/quality.md) to contribute evidence and outcomes. Vehicle coverage needs original-market sources, precise variants, bilingual entries, and a regression case. Rebuild `assets/data/vehicle-brief.json` from its source files; do not edit the generated bundle alone. Reports are reviewed before they become reference claims.
+Use the [quality workflow](./docs/quality.md) to contribute evidence and outcomes. Vehicle coverage needs original-market sources, precise variants, bilingual entries, and a regression case. Rebuild `assets/data/vehicle-brief.json` from its source files; do not edit the generated bundle alone. Reports are reviewed before they become reference claims. Issues labelled `recall-watch` come from the [weekly recall watch](./docs/recall-watch.md): they list rows read mechanically from MLIT tables and need the same review before any data changes.
