@@ -63,12 +63,6 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r scripts/requirements-recall-watch.txt
-      - name: Dump PDFs (temporary, development only)
-        if: github.event_name == 'pull_request'
-        run: |
-          for u in R5434_ichiranhyou 002047589 001720126 002021182 001909203 2.ichiranhyou; do
-            python scripts/recall_watch.py dump "https://www.mlit.go.jp/report/press/content/$u.pdf" | sed 's/^/DUMPJSON /' || echo "dump failed $u"
-          done
       - name: Scan MLIT notices
         env:
           SINCE: ${{ inputs.since }}

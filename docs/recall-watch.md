@@ -15,8 +15,8 @@ Every Monday (09:17 JST) the [Recall watch workflow](https://github.com/shoka-jp
    - the notice number, filing date, part, reported defects, accidents and how the problem was found;
    - every listed vehicle row: type, name, chassis range, production period, count and note.
 
-   It adds up the row counts and compares them with the total the notice states. A mismatch is flagged as a misread.
-3. **Matches reviewed profiles.** Each listed code is compared with the profiles in `data/vehicle-profiles.yaml`, including whether the production period overlaps the profile years. Each notice number is compared with the `campaign_ids` in `data/known-issues/index.yaml`.
+   Some PDFs hold more than one vehicle list, for example vehicles repaired under an earlier notice. For each list, it adds up the row counts and compares them with the total that list states. A mismatch is flagged as a misread.
+3. **Matches reviewed profiles.** Each listed code is compared with the profiles in `data/vehicle-profiles.yaml`, including whether the production period overlaps the profile years. The row's maker must agree with the profile's make, because some codes are used by more than one maker (Honda Fit GK3 and Subaru Impreza GK3). Each notice number is compared with the `campaign_ids` in `data/known-issues/index.yaml`.
 4. **Re-checks reviewed sources.** It reads every source URL of the source-reviewed entries and extracts their facts: dates, vehicle counts, defect counts, notice numbers and type codes. These are compared with `data/known-issues/source-facts.json`, so a page redesign does not raise an alert but a changed production date or count does. Index pages such as a manufacturer's recall top page are only checked for availability. Entries last verified more than a year ago are listed too.
 
 ## Issues it opens

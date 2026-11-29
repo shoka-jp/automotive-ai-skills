@@ -319,9 +319,10 @@ def header(text: str, tables: list | None = None) -> dict:
         m = re.search(r'事故の有無\s*[:：]?\s*(\S+?)(?:\s|発見|$)', flat, re.M)
         if m:
             out['accidents'] = m.group(1)
-    total = re.search(r'(?:合計|計)\s*([0-9,]+)\s*台', flat)
-    if total:
-        out['total'] = to_int(total.group(1))
+    totals = [to_int(t) for t in re.findall(r'(?:合計|計)\s*([0-9,]+)\s*台', flat)]
+    if totals:
+        out['total'] = totals[0]  # the headline list
+        out['totals'] = totals  # one per vehicle list in the PDF
     return out
 
 
@@ -361,13 +362,24 @@ def cell_ranges(text: str) -> list[tuple[str, str]]:
 
 
 def rows_from_tables(tables: list) -> list[dict]:
-    rows, cols, carry = [], None, {}
+    """Vehicle rows from the ruled tables.
+
+    Layouts seen in MLIT notices:
+    - chassis range and production period in one cell (most notices);
+    - the range (with the count) on one physical row and the period on the
+      next, with names and notes wrapping across both rows;
+    - more than one vehicle list in one PDF (for example vehicles repaired
+      under an earlier notice), each closed by its own "(計 N 台)" row.
+      Rows carry the index of their list.
+    """
+    rows, cols, carry, pending, list_no, closed = [], None, {}, None, 0, False
     for table in tables:
         width = max((len(r) for r in table), default=0)
         found_header = False
         for raw in table:
             found = column_map(raw)
-            if 'type' in found and ('range' in found or 'period' in found):
+            is_total = any('計' in squash(c) for c in raw)  # "(計4型式)" also mentions 型式 and 製作期間
+            if 'type' in found and ('range' in found or 'period' in found) and not is_total:
                 # Long lists repeat the header on every page; merged cells can
                 # continue across the page break, so keep what was carried.
                 cols, found_header = found, True
@@ -377,21 +389,39 @@ def rows_from_tables(tables: list) -> list[dict]:
             if not found_header and width <= max(cols.values()):
                 break  # a different table, not a continuation of the vehicle list
             cell = lambda key: raw[cols[key]] if key in cols and cols[key] < len(raw) else None
-            for key in ('maker', 'type', 'name', 'note'):
-                value = cell(key)
-                if value is not None:
-                    carry[key] = value
             range_text = nfkc(cell('range') or '')
             period_text = nfkc(cell('period') or range_text)
             if re.search(r'[(（]\s*計|合計|全体の範囲|[(（]\d+型式|[(（]\d+車種', squash(range_text) + squash(cell('type')) + squash(cell('count'))):
+                if re.search(r'計\s*[\d,]+\s*台', squash(cell('count')) + squash(range_text)):
+                    list_no += 1  # this list is closed; a later one may follow
+                pending, closed = None, True
                 continue
             periods = cell_periods(period_text)
-            if not periods:
-                continue
             ranges = cell_ranges(range_text)
+            if closed and not ranges:
+                continue  # the overall period of a closed list, printed on its own row
+            closed = False
+            continuation = bool(periods) and not ranges and pending is not None
+            for key in ('maker', 'type', 'name', 'note'):
+                value = cell(key)
+                # Merged cells come back as None or ''. A blank maker, type or
+                # name continues the one above; a blank note means no note.
+                if value is None or (key != 'note' and not squash(value)):
+                    continue
+                if continuation and key in ('name', 'note'):
+                    carry[key] = (carry.get(key) or '') + value  # wrapped text, e.g. 「エクストレ / イル」
+                else:
+                    carry[key] = value
             counts = [to_int(x) for x in re.findall(r'\d{1,3}(?:,\d{3})+|\d+', nfkc(cell('count') or ''))]
             types = TYPE_RE.findall(nfkc(carry.get('type') or '')) or \
                 [t for t in split_lines(carry.get('type') or '') if re.search(r'[0-9A-Za-z]', t)]
+            if not periods:
+                if ranges:  # the period follows on the next physical row
+                    pending = {'ranges': ranges, 'counts': counts, 'types': types}
+                continue
+            if continuation:
+                ranges, counts, types = pending['ranges'], pending['counts'], pending['types'] or types
+            pending = None
             for i, period in enumerate(periods):
                 rows.append({
                     'maker': joined(carry.get('maker')),
@@ -403,6 +433,7 @@ def rows_from_tables(tables: list) -> list[dict]:
                     'start': period[0], 'end': period[1],
                     'count': counts[i] if i < len(counts) else None,
                     'note': joined(carry.get('note')),
+                    'list': list_no,
                 })
     return rows
 
@@ -431,7 +462,7 @@ def rows_from_text(text: str) -> list[dict]:
         rows.append({'maker': '', 'type': last_type, 'types': [last_type] if last_type else [],
                      'code': code_of(last_type) if last_type else '', 'name': '',
                      'chassis': list(ranges[-1]) if ranges else None, 'start': p[0], 'end': p[1],
-                     'count': to_int(count.group(1)) if count else None, 'note': ''})
+                     'count': to_int(count.group(1)) if count else None, 'note': '', 'list': 0})
         pos = m.end()
     return rows
 
@@ -442,8 +473,9 @@ def parse_notice_pdf(text: str, tables: list) -> dict:
     out['rows'] = rows if rows else rows_from_text(text)
     out['row_source'] = 'table' if rows else 'text'
     listed = sum(r['count'] or 0 for r in out['rows'])
-    # The notice states its own total; a mismatch means the rows were misread.
-    out['count_check'] = None if not out.get('total') else ('ok' if listed == out['total'] else f'rows {listed} ≠ total {out["total"]}')
+    stated = sum(out.get('totals') or [])
+    # Each vehicle list states its own total; a mismatch means the rows were misread.
+    out['count_check'] = None if not stated else ('ok' if listed == stated else f'rows {listed} ≠ stated {stated}')
     return out
 
 
@@ -464,11 +496,35 @@ def repo_index() -> list[dict]:
     return data['entries'] if isinstance(data, dict) else data
 
 
-def match_profiles(rows: list[dict], profiles: list[dict]) -> list[dict]:
+MAKER_NAMES = {
+    'Honda': ('ホンダ', '本田', 'HONDA'), 'Toyota': ('トヨタ', 'TOYOTA'), 'Lexus': ('レクサス', 'LEXUS'),
+    'Nissan': ('ニッサン', '日産', 'NISSAN'), 'Suzuki': ('スズキ', 'SUZUKI'), 'Daihatsu': ('ダイハツ', 'DAIHATSU'),
+    'Mazda': ('マツダ', 'MAZDA'), 'Subaru': ('スバル', 'SUBARU'), 'Mitsubishi': ('ミツビシ', '三菱', 'MITSUBISHI'),
+    'Isuzu': ('いすゞ', 'イスズ', 'ISUZU'), 'Hino': ('日野', 'HINO'),
+}
+
+
+def makes_in(text) -> set[str]:
+    value = squash(text).upper()
+    return {make for make, names in MAKER_NAMES.items() if any(n.upper() in value for n in names)}
+
+
+def profile_make(profile: dict) -> str:
+    return (profile.get('label', {}).get('en') or '').split(' ')[0]
+
+
+def match_profiles(rows: list[dict], profiles: list[dict], filer: str = '') -> list[dict]:
+    """Match listed codes to reviewed profiles. Codes repeat across makers
+    (Honda Fit GK3 and Subaru Impreza GK3), so the row's maker must agree with
+    the profile's make when either is known."""
     hits = {}
+    filer_makes = makes_in(filer)
     for row in rows:
         codes = {code_of(t) for t in row.get('types') or []} | ({row['code']} if row.get('code') else set())
+        row_makes = makes_in(row.get('maker')) or filer_makes
         for profile in profiles:
+            if row_makes and profile_make(profile) in MAKER_NAMES and profile_make(profile) not in row_makes:
+                continue
             for variant in profile.get('variants', []):
                 if code_of(variant['code']) not in codes:
                     continue
@@ -522,7 +578,7 @@ def scan(since: dt.date, today: dt.date, limit: int) -> dict:
             except Exception as exc:  # keep going; report the failure on the notice
                 notice['error'] = f'{type(exc).__name__}: {exc}'
         rows = notice.get('rows', [])
-        notice['matches'] = match_profiles(rows, profiles)
+        notice['matches'] = match_profiles(rows, profiles, notice.get('maker', ''))
         number = str(notice.get('number') or '')
         lookup = [number] if notice['kind'] == 'recall' and number else []
         lookup += notice.get('mentions', []) if notice['kind'] == 'correction' else []
@@ -634,11 +690,14 @@ def notice_line(n: dict) -> str:
 
 
 def rows_table(rows: list[dict], limit: int = 40) -> str:
-    out = ['| Type | Name | Production | Count | Note |', '|---|---|---|---|---|']
+    many = len({r.get('list', 0) for r in rows}) > 1  # e.g. vehicles from an earlier notice in a second list
+    out = ['| ' + ('List | ' if many else '') + 'Maker | Type | Name | Production | Count | Note |',
+           '|' + ('---|' if many else '') + '---|---|---|---|---|---|']
     for r in rows[:limit]:
-        out.append(f"| {r['type'] or '?'} | {r['name']} | {r['start']} – {r['end']} | {r['count'] or ''} | {r['note'][:60]} |")
+        out.append('| ' + (f"{r.get('list', 0) + 1} | " if many else '') +
+                   f"{r['maker']} | {r['type'] or '?'} | {r['name']} | {r['start']} – {r['end']} | {r['count'] or ''} | {r['note'][:60]} |")
     if len(rows) > limit:
-        out.append(f'| … | {len(rows) - limit} more rows | | | |')
+        out.append(f'| … {len(rows) - limit} more rows |')
     return '\n'.join(out)
 
 

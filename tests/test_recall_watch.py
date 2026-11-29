@@ -58,6 +58,17 @@ class Matching(unittest.TestCase):
         self.assertEqual([(h['profile'], h['overlap']) for h in later], [('spacia-mk53s', False)])
         self.assertEqual(rw.match_profiles([self.row('6AA-E13', '2021-01-01', '2022-01-01')], self.profiles), [])
 
+    def test_same_code_from_another_maker_is_not_a_match(self):
+        subaru_gk3 = {**self.row('5AA-GK3', '2018-01-01', '2020-01-01'), 'maker': 'スバル'}
+        self.assertEqual(rw.match_profiles([subaru_gk3], self.profiles), [])
+        honda_gk3 = {**self.row('DAA-GK3', '2018-01-01', '2020-01-01'), 'maker': 'ﾎﾝﾀﾞ'}
+        self.assertEqual([h['profile'] for h in rw.match_profiles([honda_gk3], self.profiles)], ['fit-gk-gp'])
+        # Maker column blank: fall back to the filer named in the notice header.
+        self.assertEqual(rw.match_profiles([self.row('5AA-GK3', '2018-01-01', '2020-01-01')], self.profiles, '株式会社ＳＵＢＡＲＵ'), [])
+        # BRZ and 86 share ZC6/ZN6 lineage but are separate profiles by make.
+        brz = {**self.row('DBA-ZC6', '2016-01-01', '2016-12-31'), 'maker': 'スバル'}
+        self.assertEqual([h['profile'] for h in rw.match_profiles([brz], self.profiles)], ['brz'])
+
     def test_priority(self):
         campaigns = rw.indexed_campaigns(rw.repo_index())
         self.assertIn('nissan-epower-blowby-hose', campaigns['5350'])
@@ -131,10 +142,29 @@ class NoticeFixtures(unittest.TestCase):
         self.assertEqual({r['name'] for r in suzuki['rows']}, {'スペーシア', 'ハスラー', 'フレアワゴン', 'フレアクロスオーバー'})
         self.assertEqual(suzuki['total'], 500459)
 
+    def test_split_rows_and_wrapped_names(self):
+        _, xtrail = self.load('mlit-5714-001909203.json')
+        self.assertEqual([(r['code'], r['name'], r['chassis'][0], r['count']) for r in xtrail['rows']],
+                         [('T33', 'エクストレイル', 'T33-000202', 774), ('SNT33', 'エクストレイル', 'SNT33-000248', 8423)])
+        _, caravan = self.load('mlit-720-002021182.json')
+        self.assertEqual(caravan['rows'][0]['note'], '4N16エンジン搭載車')
+        self.assertEqual({r['maker'] for r in caravan['rows']}, {'ニッサン', 'いすゞ'})
+        self.assertEqual(caravan['accidents'], '有(物損:4件)')
+
+    def test_several_vehicle_lists_in_one_pdf(self):
+        _, subaru = self.load('mlit-5910-002047589.json')
+        self.assertEqual(subaru['totals'], [178007, 1651])
+        by_list = {}
+        for r in subaru['rows']:
+            by_list[r['list']] = by_list.get(r['list'], 0) + r['count']
+        self.assertEqual(by_list, {0: 178007, 1: 1651})
+        # Subaru's GK/GT codes must not be read as Honda Fit GK3/GK6.
+        self.assertEqual(rw.match_profiles(subaru['rows'], rw.repo_profiles(), subaru.get('maker', '')), [])
+
     def test_profile_matches_from_real_tables(self):
         profiles = rw.repo_profiles()
         _, honda = self.load('mlit-5423-001748521.json')
-        hits = {h['profile'] for h in rw.match_profiles(honda['rows'], profiles) if h['overlap']}
+        hits = {h['profile'] for h in rw.match_profiles(honda['rows'], profiles, honda.get('maker', '')) if h['overlap']}
         self.assertTrue({'nbox', 'fit-gk-gp', 'freed-gb', 'vezel-ru', 'nwgn-jh', 'stepwgn-rp'} <= hits, hits)
         _, suzuki = self.load('mlit-5843-002010778.json')
         hits = {h['profile'] for h in rw.match_profiles(suzuki['rows'], profiles) if h['overlap']}
