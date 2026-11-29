@@ -58,33 +58,19 @@ jobs:
       - name: Dump fixture PDFs (temporary, development only)
         if: github.event_name == 'pull_request'
         run: |
-          mkdir -p recall-watch-out
           for u in 001619790 002010778 001748521 001709337 002047361 001705894; do
-            python scripts/recall_watch.py dump "https://www.mlit.go.jp/report/press/content/$u.pdf" >> recall-watch-out/dump.jsonl || echo "dump failed $u"
+            python scripts/recall_watch.py dump "https://www.mlit.go.jp/report/press/content/$u.pdf" | sed 's/^/DUMPJSON /' || echo "dump failed $u"
           done
-          python - <<'PY'
-          import json
-          for line in open('recall-watch-out/dump.jsonl', encoding='utf-8'):
-              d = json.loads(line)
-              print('=====', d['url'], 'tables', len(d['tables']))
-              print(d['text'][:3000])
-              print('--- tables')
-              print(json.dumps(d['tables'], ensure_ascii=False)[:6000])
-              print('--- parsed')
-              print(json.dumps(d['parsed'], ensure_ascii=False)[:3000])
-          PY
       - name: Scan MLIT notices
         env:
           SINCE: ${{ inputs.since }}
         run: |
           args=()
           if [ -n "$SINCE" ]; then args+=(--since "$SINCE"); fi
-          python scripts/recall_watch.py scan "${args[@]}" > /dev/null
-          cat recall-watch-out/scan.md >> "$GITHUB_STEP_SUMMARY"
+          python scripts/recall_watch.py scan "${args[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Re-check reviewed sources
         run: |
-          python scripts/recall_watch.py sources > /dev/null
-          cat recall-watch-out/sources.md >> "$GITHUB_STEP_SUMMARY"
+          python scripts/recall_watch.py sources | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Preview issues
         run: python scripts/recall_watch.py publish --repo "$GITHUB_REPOSITORY" --dry-run | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v7

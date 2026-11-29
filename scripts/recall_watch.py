@@ -58,8 +58,14 @@ PREFIX_RE = re.compile(r'^[0-9A-Z]{2,4}-')
 COUNT_RE = re.compile(r'(\d{1,3}(?:,\d{3})+|\d+)\s*台')
 
 
+CIRCLED = {chr(0x2460 + i): f'({i + 1})' for i in range(20)}  # ①..⑳ -> (1)..(20), not bare digits
+
+
 def nfkc(value) -> str:
-    return unicodedata.normalize('NFKC', str(value or '')).replace('　', ' ')
+    text = str(value or '')
+    for circled, plain in CIRCLED.items():
+        text = text.replace(circled, plain)
+    return unicodedata.normalize('NFKC', text).replace('　', ' ')
 
 
 def one_line(value) -> str:
@@ -231,8 +237,9 @@ def squash(value) -> str:
 
 
 def joined(value) -> str:
-    """Japanese cell text wraps mid-word; drop the line breaks."""
-    return squash(value).strip('「」｢｣')
+    """Japanese cell text wraps mid-word; drop the line breaks. 「A」「B」 -> A/B."""
+    text = re.sub(r'[」｣]\s*[「｢]', '/', squash(value))
+    return text.strip('「」｢｣')
 
 
 LABELS = [
