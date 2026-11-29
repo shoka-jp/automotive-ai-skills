@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "library_entry_count": 29,
+  "library_entry_count": 30,
   "profiles": [
     {
       "id": "nbox",
@@ -737,7 +737,33 @@
         }
       ],
       "entry_ids": [
-        "suzuki-spacia-hustler-crank-pulley-bolt"
+        "suzuki-spacia-hustler-crank-pulley-bolt",
+        "suzuki-spacia-mk54s-mk94s-body-control-module"
+      ]
+    },
+    {
+      "id": "spacia-mk94s",
+      "label": {
+        "en": "Suzuki Spacia MK94S",
+        "ja": "スズキ スペーシア MK94S"
+      },
+      "aliases": [
+        "Spacia MK94S",
+        "スペーシアMK94S",
+        "MK94S"
+      ],
+      "market": "Japan",
+      "variants": [
+        {
+          "code": "MK94S",
+          "years": [
+            2024,
+            2024
+          ]
+        }
+      ],
+      "entry_ids": [
+        "suzuki-spacia-mk54s-mk94s-body-control-module"
       ]
     },
     {
@@ -1634,6 +1660,46 @@
             "型式と製作日を確認する。2020年1月〜2022年8月に作られたMK53Sは掲載された行に入らない。",
             "ボルトを替えたかだけでなく、プーリ等の損傷が見つかって交換したかも確認する。",
             "マツダのフレア ワゴン／フレア クロスオーバーは、この項目ではなくマツダの情報で確認する。"
+          ]
+        }
+      }
+    },
+    "suzuki-spacia-mk54s-mk94s-body-control-module": {
+      "id": "suzuki-spacia-mk54s-mk94s-body-control-module",
+      "evidence_type": "recall",
+      "campaign_ids": [
+        "5635"
+      ],
+      "source_urls": [
+        "https://www.suzuki.co.jp/recall/car/2025/0403a/",
+        "https://www.mlit.go.jp/report/press/content/001881653.pdf"
+      ],
+      "last_verified": "2026-11-29",
+      "localized": {
+        "en": {
+          "title": "Suzuki Spacia MK54S / MK94S — body control module recall",
+          "path": "data/known-issues/suzuki-spacia-mk54s-mk94s-body-control-module.html",
+          "scope": "- **Vehicles:** Suzuki rows in recall 5635: Spacia 4AA-MK54S (chassis MK54S-145741 to MK54S-147743) and Spacia 5AA-MK94S (chassis MK94S-235672 to MK94S-244920).\n- **Engines/components:** Electrical system: the body control module that controls the vehicle's power supply.\n- **Production window:** December 2024 builds only. MK54S: 2024-12-02 to 2024-12-18 (1,745 vehicles). MK94S: 2024-12-02 to 2024-12-27 (4,494 vehicles). The notices say a chassis range can include vehicles that are not covered, so use the chassis lookup, not the build date alone.\n- **Markets:** Japan. The same MLIT notification also lists Mazda-badged Flair Wagon rows (4AA-MM54S and 5AA-MM94S), which this entry does not cover. Other Spacia types and build dates are not in these rows.",
+          "issue": "Because of an inadequate manufacturing process, the internal circuit of some body control modules, which control the vehicle's power supply, is damaged. With continued use the module may stop starting up, and in the worst case the engine cannot be started.",
+          "checks": [
+            "Enter the chassis number in Suzuki's recall lookup and ask for the dealer record of the module replacement; a red sticker on the ID plate is a marker, not a complete record.",
+            "Confirm the type and build date: only MK54S and MK94S built in December 2024 are in the listed rows, and a chassis number inside the range is not proof that the car is covered.",
+            "An MK54S from these rows is also inside the recall 5843 (crank pulley bolt) rows; check that recall separately. MK94S is not in the 5843 rows.",
+            "If the repair is still to be done, ask how many keyless remotes come with the car; Suzuki asks owners to bring every remote because the repair re-registers them.",
+            "For a Mazda Flair Wagon, use Mazda's information instead of this entry."
+          ]
+        },
+        "ja": {
+          "title": "スズキ スペーシア MK54S／MK94S — ボディコントロールモジュールのリコール",
+          "path": "data/known-issues/suzuki-spacia-mk54s-mk94s-body-control-module.ja.html",
+          "scope": "- **車種:** 届出5635のスズキの行：スペーシア 4AA-MK54S（車台番号 MK54S-145741〜MK54S-147743）、スペーシア 5AA-MK94S（車台番号 MK94S-235672〜MK94S-244920）。\n- **エンジン/部位:** 電気装置。車両電源を制御するボディコントロールモジュール。\n- **生産時期:** 2024年12月製のみ。MK54Sは2024年12月2日〜12月18日（1,745台）、MK94Sは2024年12月2日〜12月27日（4,494台）です。車台番号の範囲には対象外の車両も含まれる場合があると届出に書かれているため、製作日だけでなく車台番号の個別照会で判断します。\n- **仕向け:** 日本。同じ国土交通省の届出にはマツダのフレア ワゴン（4AA-MM54S、5AA-MM94S）の行もありますが、この項目では扱いません。その他のスペーシアの型式や製作時期はこの行に含まれていません。",
+          "issue": "車両電源を制御するボディコントロールモジュールにおいて、製造工程が不適切なため、内部回路が損傷しているものがあります。そのまま使い続けると、モジュールが起動しなくなり、最悪の場合、エンジンを始動できなくなるおそれがあります。",
+          "checks": [
+            "スズキのリコール対象検索に車台番号を入力し、モジュール交換の販売店記録を確認する。IDプレートの赤色のシールは目印であり、記録の代わりにはならない。",
+            "型式と製作日を確認する。掲載された行は2024年12月製のMK54SとMK94Sだけで、車台番号が範囲内でも対象とは限らない。",
+            "この行のMK54Sは、リコール5843（クランクプーリボルト）の行にも入っている。そちらも別に確認する。MK94Sは5843の行に入っていない。",
+            "未実施なら、携帯リモコンが何個付くかを確認する。修理で再登録するため、スズキはすべての携帯リモコンの持参を求めている。",
+            "マツダのフレア ワゴンは、この項目ではなくマツダの情報で確認する。"
           ]
         }
       }

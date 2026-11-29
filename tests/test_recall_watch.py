@@ -58,6 +58,16 @@ class Matching(unittest.TestCase):
         self.assertEqual([(h['profile'], h['overlap']) for h in later], [('spacia-mk53s', False)])
         self.assertEqual(rw.match_profiles([self.row('6AA-E13', '2021-01-01', '2022-01-01')], self.profiles), [])
 
+    def test_mk94s_rows_match_the_mk94s_profile_only(self):
+        # Recall 5635: Suzuki MK94S built in December 2024; the Mazda MM94S rows are not profiled.
+        mk94s = {**self.row('5AA-MK94S', '2024-12-02', '2024-12-27'), 'maker': 'スズキ'}
+        self.assertEqual([(h['profile'], h['overlap']) for h in rw.match_profiles([mk94s], self.profiles)],
+                         [('spacia-mk94s', True)])
+        later = rw.match_profiles([{**self.row('5AA-MK94S', '2025-03-01', '2025-03-31'), 'maker': 'スズキ'}], self.profiles)
+        self.assertEqual([(h['profile'], h['overlap']) for h in later], [('spacia-mk94s', False)])
+        flair = {**self.row('5AA-MM94S', '2024-12-04', '2025-01-08'), 'maker': 'マツダ'}
+        self.assertEqual(rw.match_profiles([flair], self.profiles), [])
+
     def test_same_code_from_another_maker_is_not_a_match(self):
         subaru_gk3 = {**self.row('5AA-GK3', '2018-01-01', '2020-01-01'), 'maker': 'スバル'}
         self.assertEqual(rw.match_profiles([subaru_gk3], self.profiles), [])

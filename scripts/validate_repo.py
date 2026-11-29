@@ -240,8 +240,9 @@ COUNT_PHRASES = [
     ("reviewed", re.compile(r"出典を確認した\**(\d+)件")),
     # "entries" alone is too common, so only the phrasings that quote the whole library.
     ("library", re.compile(rf"(?:library has|index:|Browse|verification:) {NUM} (?:bilingual )?"
-                           rf"(?:model-specific )?entries|\b{NUM} entries covering", re.I)),
-    ("library", re.compile(r"資料全体は(\d+)件|(\d+)件収録|既知問題と確認事項：(\d+)件")),
+                           rf"(?:model-specific )?entries|\b{NUM} entries covering|"
+                           rf"collection of \**{NUM} model-specific", re.I)),
+    ("library", re.compile(r"資料全体は(\d+)件|(\d+)件収録|既知問題と確認事項[：を](\d+)件")),
 ]
 # Release notes keep the counts of their own date.
 COUNT_SKIP = {"CHANGELOG.md"}

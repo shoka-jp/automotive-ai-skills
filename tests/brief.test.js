@@ -245,6 +245,7 @@ test('Sienta 170 and Suzuki kei profiles keep recall-row windows and every type 
     ...['NSP170G', 'NSP172G', 'NCP175G'].flatMap(code => ['DBA', '5BA', '3BA'].map(p => ['sienta-170', `${p}-${code}`, 2015, 2021])),
     ...['DAA', '6AA'].map(p => ['sienta-170', `${p}-NHP170G`, 2015, 2021]),
     ['spacia-mk54s', '4AA-MK54S', 2023, 2025],
+    ['spacia-mk94s', '5AA-MK94S', 2024, 2024],
     ['spacia-base-mk33v', '5BD-MK33V', 2022, 2025],
     ['hustler-mr52s', '4AA-MR52S', 2022, 2025],
   ];
@@ -270,16 +271,28 @@ test('Sienta 170 and Suzuki kei profiles keep recall-row windows and every type 
       assert.equal(selectReferences(data, { vehicle: code, year, market: 'Japan' }).status, 'outside-years', code + '/' + year);
     }
   }
-  // The same notice is the only reference for all four Suzuki profiles.
-  for (const id of ['spacia-mk53s', 'spacia-mk54s', 'spacia-base-mk33v', 'hustler-mr52s']) {
-    const r = selectReferences(data, { vehicle: id, market: 'Japan' });
-    assert.deepEqual(r.references.map(x => x.id), ['suzuki-spacia-hustler-crank-pulley-bolt'], id);
+  // Recall 5843 is the only reference for three Suzuki profiles; MK54S also has 5635 and MK94S only 5635.
+  const ids = vehicle => selectReferences(data, { vehicle, market: 'Japan' }).references.map(x => x.id);
+  for (const id of ['spacia-mk53s', 'spacia-base-mk33v', 'hustler-mr52s']) {
+    assert.deepEqual(ids(id), ['suzuki-spacia-hustler-crank-pulley-bolt'], id);
   }
+  assert.deepEqual(ids('spacia-mk54s'), ['suzuki-spacia-hustler-crank-pulley-bolt', 'suzuki-spacia-mk54s-mk94s-body-control-module']);
+  assert.deepEqual(ids('spacia-mk94s'), ['suzuki-spacia-mk54s-mk94s-body-control-module']);
+  const mk94s = makeBrief(data, { vehicle: '5AA-MK94S', year: '2024', market: 'Japan', task: 'buy' });
+  assert.equal(mk94s.status, 'candidate');
+  assert.match(mk94s.text, /Notice IDs: 5635/);
+  assert.match(mk94s.text, /2024-12-02 to 2024-12-27/);
+  assert.doesNotMatch(mk94s.text, /Notice IDs: 5843/);
+  const mk54s = makeBrief(data, { vehicle: '4AA-MK54S', year: '2024', market: 'Japan', task: 'recall', lang: 'ja' });
+  for (const n of ['5843', '5635']) assert.match(mk54s.text, new RegExp('届出番号: ' + n));
+  // MK94S rows are December 2024 builds only.
+  assert.equal(selectReferences(data, { vehicle: 'スペーシアMK94S', year: '2023', market: 'Japan' }).status, 'outside-years');
+  assert.equal(selectReferences(data, { vehicle: 'MK94S', code: 'MK54S', market: 'Japan' }).status, 'conflicting-codes');
   assert.equal(resolveProfile(data, 'スペーシアベース')?.id, 'spacia-base-mk33v');
   assert.equal(resolveProfile(data, 'シエンタ 170系')?.id, 'sienta-170');
   // Generic names and other generations must not be guessed.
   for (const code of ['Sienta', 'シエンタ', 'MXPC10G', 'MXPL10G', 'NCP81G', 'Spacia', 'スペーシア',
-    'MK32S', 'MK94S', 'MK42S', 'Hustler', 'ハスラー', 'MR31S', 'MR41S', 'MR92S', 'Flair', 'MM53S']) {
+    'MK32S', 'MK42S', 'Hustler', 'ハスラー', 'MR31S', 'MR41S', 'MR92S', 'Flair', 'MM53S', 'MM54S', 'MM94S']) {
     assert.equal(resolveProfile(data, code), null, 'must not guess generation: ' + code);
   }
   assert.equal(selectReferences(data, { vehicle: 'sienta-170', code: 'MXPL10G', market: 'Japan' }).status, 'code-mismatch');
