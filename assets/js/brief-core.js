@@ -76,7 +76,20 @@ export function selectReferences(data, input) {
   if (year && !variants.some(v => year >= v.years[0] && year <= v.years[1])) {
     return { status: 'outside-years', profile, references: [] };
   }
-  return { status: 'candidate', profile, references: profile.entry_ids.map(id => data.entries[id]) };
+  const attached = profile.entry_ids.filter(id => entryApplies(profile, id, code, year));
+  return {
+    status: 'candidate', profile, references: attached.map(id => data.entries[id]),
+    omitted: profile.entry_ids.filter(id => !attached.includes(id)).map(id => data.entries[id]),
+  };
+}
+
+// A reference whose rows cover only some codes or years of the profile lists them in
+// entry_windows. It is left out only when the known code or year falls outside every window;
+// an unknown code or year never narrows the selection.
+function entryApplies(profile, id, code, year) {
+  const windows = profile.entry_windows?.[id];
+  if (!windows) return true;
+  return windows.some(w => (!code || w.code === code) && (!year || (year >= w.years[0] && year <= w.years[1])));
 }
 
 export const messages = {
@@ -165,6 +178,16 @@ export function makeBrief(data, input, options = {}) {
       ...(ageDays > 180 ? [ja ? '確認日から180日を超えています。最新の公式情報を再確認してください。' : 'More than 180 days since source review. Recheck the current official notice.'] : []),
       '', local.scope, '', local.issue, '', ...local.checks.map(c => `- ${c}`),
       '', `${ja ? '全文' : 'Full entry'}: ${SITE}${local.path}`, ...entry.source_urls.map(url => `- ${url}`));
+  }
+  const omitted = result.omitted ?? [];
+  if (omitted.length) {
+    // Named, not hidden: a registration year or an uncertain code can put the car in these rows.
+    references.push('', ja ? '### 添付していない資料' : '### Not attached',
+      ja ? '次の資料は、この車種のうち入力とは別の型式・製造年だけが対象です。入力した年が初度登録年やモデル年の場合や、型式が不確かな場合は、こちらも確認してください。'
+        : 'These references cover only other codes or production years of this vehicle, not the ones entered. If the year is a registration or model year, or the code is uncertain, check them as well.',
+      ...omitted.map(entry => `- ${entry.localized[lang].title}` +
+        (entry.campaign_ids.length ? (ja ? `（届出番号 ${entry.campaign_ids.join(', ')}）` : ` (notice ${entry.campaign_ids.join(', ')})`) : '') +
+        ` — ${SITE}${entry.localized[lang].path}`));
   }
   const about = ['', ja ? '## このメモについて' : '## About this brief',
     ja ? 'これは既存資料と入力から組み立てた質問文です。AI診断、公式の対象照会、実車点検は実行していません。個人情報を除いてから、選んだAIへ渡してください。' : 'This is a prompt assembled from repository references and your input. It does not run an AI diagnosis, official eligibility lookup, or vehicle inspection. Remove personal information before pasting into your chosen AI.',

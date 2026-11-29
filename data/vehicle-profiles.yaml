@@ -1,5 +1,8 @@
 # Curated discovery scopes, not vehicle-level recall eligibility.
 # Years are outer production-year bounds; exact dates and chassis checks remain required.
+# entry_windows (optional) lists the codes and production years for which a reference applies
+# when its rows cover only part of the profile. A reference without windows applies to every
+# variant. A window only narrows the selection when the code or year is known.
 schema_version: 1
 profiles:
 - id: nbox
@@ -28,6 +31,33 @@ profiles:
   - honda-n-series-egr-pipe
   - honda-fuel-pump-wrong-packing
   - honda-fuel-pump-recall-rework
+  entry_windows:
+    # 5423 rows: JF3 to 2020-02-14, JF4 to 2020-02-12.
+    honda-nbox-jf3-jf4-fuel-pump:
+    - code: JF3
+      years:
+      - 2017
+      - 2020
+    - code: JF4
+      years:
+      - 2017
+      - 2020
+    # 5667 has JF4 rows only (2017-07-28 to 2020-02-11).
+    honda-fuel-pump-wrong-packing:
+    - code: JF4
+      years:
+      - 2017
+      - 2020
+    # 5823 rows: JF3 to 2020-02-11, JF4 to 2019-12-12.
+    honda-fuel-pump-recall-rework:
+    - code: JF3
+      years:
+      - 2017
+      - 2020
+    - code: JF4
+      years:
+      - 2017
+      - 2019
 - id: nbox-jf5
   label:
     en: Honda N-BOX JF5/JF6
@@ -166,6 +196,13 @@ profiles:
   entry_ids:
   - toyota-86-subaru-brz-valve-spring
   - subaru-low-pressure-fuel-pump
+  entry_windows:
+    # 4361 rows: 2012-03-12 to 2013-07-02. 5434 also covers older cars fitted with a replacement pump, so it has no window.
+    toyota-86-subaru-brz-valve-spring:
+    - code: ZN6
+      years:
+      - 2012
+      - 2013
 - id: brz
   label:
     en: Subaru BRZ ZC6
@@ -187,6 +224,13 @@ profiles:
   entry_ids:
   - toyota-86-subaru-brz-valve-spring
   - subaru-low-pressure-fuel-pump
+  entry_windows:
+    # 4361 rows: 2012-03-09 to 2013-07-02. 5434 also covers older cars fitted with a replacement pump, so it has no window.
+    toyota-86-subaru-brz-valve-spring:
+    - code: ZC6
+      years:
+      - 2012
+      - 2013
 - id: stepwgn
   label:
     en: Honda Step WGN RK
@@ -312,6 +356,29 @@ profiles:
   entry_ids:
   - honda-fit-gk-gp-fuel-pump
   - honda-fuel-pump-recall-rework
+  entry_windows:
+    # 5823 has no GK6 row.
+    honda-fuel-pump-recall-rework:
+    - code: GK3
+      years:
+      - 2017
+      - 2019
+    - code: GK4
+      years:
+      - 2017
+      - 2019
+    - code: GK5
+      years:
+      - 2017
+      - 2019
+    - code: GP5
+      years:
+      - 2017
+      - 2019
+    - code: GP6
+      years:
+      - 2017
+      - 2019
 - id: freed-gb
   label:
     en: Honda Freed / Freed+ GB5–GB8
@@ -417,6 +484,59 @@ profiles:
   - honda-n-series-egr-pipe
   - honda-fuel-pump-wrong-packing
   - honda-fuel-pump-recall-rework
+  entry_windows:
+    # 5423 rows: JH1/JH2 2017-07-07 to 2017-08-21; JH3/JH4 2019-07-04 to 2020-02-27.
+    honda-nwgn-jh-fuel-pump:
+    - code: JH1
+      years:
+      - 2017
+      - 2017
+    - code: JH2
+      years:
+      - 2017
+      - 2017
+    - code: JH3
+      years:
+      - 2019
+      - 2020
+    - code: JH4
+      years:
+      - 2019
+      - 2020
+    # 5613 has JH3/JH4 rows only.
+    honda-n-series-egr-pipe:
+    - code: JH3
+      years:
+      - 2019
+      - 2024
+    - code: JH4
+      years:
+      - 2019
+      - 2024
+    # 5667 has JH4 rows only (2019-07-04 to 2020-02-25).
+    honda-fuel-pump-wrong-packing:
+    - code: JH4
+      years:
+      - 2019
+      - 2020
+    # 5823 rows: JH1/JH2 to 2019-04-24; JH3/JH4 2019-07-04 to 2020-02-10.
+    honda-fuel-pump-recall-rework:
+    - code: JH1
+      years:
+      - 2017
+      - 2019
+    - code: JH2
+      years:
+      - 2017
+      - 2019
+    - code: JH3
+      years:
+      - 2019
+      - 2020
+    - code: JH4
+      years:
+      - 2019
+      - 2020
 - id: stepwgn-rp
   label:
     en: Honda Step WGN RP1–RP5
@@ -532,6 +652,19 @@ profiles:
   - suzuki-spacia-hustler-crank-pulley-bolt
   - suzuki-spacia-mk54s-mk94s-body-control-module
   - suzuki-spacia-mk54s-mk94s-360-monitor-software
+  entry_windows:
+    # 5635: December 2024 builds only.
+    suzuki-spacia-mk54s-mk94s-body-control-module:
+    - code: MK54S
+      years:
+      - 2024
+      - 2024
+    # 5491: February 2024 builds only.
+    suzuki-spacia-mk54s-mk94s-360-monitor-software:
+    - code: MK54S
+      years:
+      - 2024
+      - 2024
 - id: spacia-mk94s
   label:
     en: Suzuki Spacia MK94S
@@ -608,6 +741,17 @@ profiles:
   entry_ids:
   - nissan-epower-blowby-hose
   - nissan-epower-vcm-cruise-control
+  entry_windows:
+    # 5352 rows: HE12 from 2017-08-21.
+    nissan-epower-vcm-cruise-control:
+    - code: HE12
+      years:
+      - 2017
+      - 2020
+    - code: SNE12
+      years:
+      - 2018
+      - 2020
 - id: serena-c27-epower
   label:
     en: Nissan Serena e-POWER C27 (HC27 / HFC27)
@@ -632,6 +776,27 @@ profiles:
   - nissan-epower-blowby-hose
   - nissan-serena-c27-epower-engine-harness
   - nissan-epower-vcm-cruise-control
+  entry_windows:
+    # 5350 rows: HC27 to 2020-12-09, HFC27 to 2021-04-13.
+    nissan-epower-blowby-hose:
+    - code: HC27
+      years:
+      - 2018
+      - 2020
+    - code: HFC27
+      years:
+      - 2017
+      - 2021
+    # 5351 rows: HC27 to 2021-08-23, HFC27 to 2021-08-25.
+    nissan-serena-c27-epower-engine-harness:
+    - code: HC27
+      years:
+      - 2018
+      - 2021
+    - code: HFC27
+      years:
+      - 2017
+      - 2021
 - id: kicks-p15
   label:
     en: Nissan Kicks P15

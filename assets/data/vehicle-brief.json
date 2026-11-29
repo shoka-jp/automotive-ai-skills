@@ -37,7 +37,50 @@
         "honda-n-series-egr-pipe",
         "honda-fuel-pump-wrong-packing",
         "honda-fuel-pump-recall-rework"
-      ]
+      ],
+      "entry_windows": {
+        "honda-nbox-jf3-jf4-fuel-pump": [
+          {
+            "code": "JF3",
+            "years": [
+              2017,
+              2020
+            ]
+          },
+          {
+            "code": "JF4",
+            "years": [
+              2017,
+              2020
+            ]
+          }
+        ],
+        "honda-fuel-pump-wrong-packing": [
+          {
+            "code": "JF4",
+            "years": [
+              2017,
+              2020
+            ]
+          }
+        ],
+        "honda-fuel-pump-recall-rework": [
+          {
+            "code": "JF3",
+            "years": [
+              2017,
+              2020
+            ]
+          },
+          {
+            "code": "JF4",
+            "years": [
+              2017,
+              2019
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "nbox-jf5",
@@ -244,7 +287,18 @@
       "entry_ids": [
         "toyota-86-subaru-brz-valve-spring",
         "subaru-low-pressure-fuel-pump"
-      ]
+      ],
+      "entry_windows": {
+        "toyota-86-subaru-brz-valve-spring": [
+          {
+            "code": "ZN6",
+            "years": [
+              2012,
+              2013
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "brz",
@@ -270,7 +324,18 @@
       "entry_ids": [
         "toyota-86-subaru-brz-valve-spring",
         "subaru-low-pressure-fuel-pump"
-      ]
+      ],
+      "entry_windows": {
+        "toyota-86-subaru-brz-valve-spring": [
+          {
+            "code": "ZC6",
+            "years": [
+              2012,
+              2013
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "stepwgn",
@@ -464,7 +529,46 @@
       "entry_ids": [
         "honda-fit-gk-gp-fuel-pump",
         "honda-fuel-pump-recall-rework"
-      ]
+      ],
+      "entry_windows": {
+        "honda-fuel-pump-recall-rework": [
+          {
+            "code": "GK3",
+            "years": [
+              2017,
+              2019
+            ]
+          },
+          {
+            "code": "GK4",
+            "years": [
+              2017,
+              2019
+            ]
+          },
+          {
+            "code": "GK5",
+            "years": [
+              2017,
+              2019
+            ]
+          },
+          {
+            "code": "GP5",
+            "years": [
+              2017,
+              2019
+            ]
+          },
+          {
+            "code": "GP6",
+            "years": [
+              2017,
+              2019
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "freed-gb",
@@ -620,7 +724,94 @@
         "honda-n-series-egr-pipe",
         "honda-fuel-pump-wrong-packing",
         "honda-fuel-pump-recall-rework"
-      ]
+      ],
+      "entry_windows": {
+        "honda-nwgn-jh-fuel-pump": [
+          {
+            "code": "JH1",
+            "years": [
+              2017,
+              2017
+            ]
+          },
+          {
+            "code": "JH2",
+            "years": [
+              2017,
+              2017
+            ]
+          },
+          {
+            "code": "JH3",
+            "years": [
+              2019,
+              2020
+            ]
+          },
+          {
+            "code": "JH4",
+            "years": [
+              2019,
+              2020
+            ]
+          }
+        ],
+        "honda-n-series-egr-pipe": [
+          {
+            "code": "JH3",
+            "years": [
+              2019,
+              2024
+            ]
+          },
+          {
+            "code": "JH4",
+            "years": [
+              2019,
+              2024
+            ]
+          }
+        ],
+        "honda-fuel-pump-wrong-packing": [
+          {
+            "code": "JH4",
+            "years": [
+              2019,
+              2020
+            ]
+          }
+        ],
+        "honda-fuel-pump-recall-rework": [
+          {
+            "code": "JH1",
+            "years": [
+              2017,
+              2019
+            ]
+          },
+          {
+            "code": "JH2",
+            "years": [
+              2017,
+              2019
+            ]
+          },
+          {
+            "code": "JH3",
+            "years": [
+              2019,
+              2020
+            ]
+          },
+          {
+            "code": "JH4",
+            "years": [
+              2019,
+              2020
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "stepwgn-rp",
@@ -793,7 +984,27 @@
         "suzuki-spacia-hustler-crank-pulley-bolt",
         "suzuki-spacia-mk54s-mk94s-body-control-module",
         "suzuki-spacia-mk54s-mk94s-360-monitor-software"
-      ]
+      ],
+      "entry_windows": {
+        "suzuki-spacia-mk54s-mk94s-body-control-module": [
+          {
+            "code": "MK54S",
+            "years": [
+              2024,
+              2024
+            ]
+          }
+        ],
+        "suzuki-spacia-mk54s-mk94s-360-monitor-software": [
+          {
+            "code": "MK54S",
+            "years": [
+              2024,
+              2024
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "spacia-mk94s",
@@ -906,7 +1117,25 @@
       "entry_ids": [
         "nissan-epower-blowby-hose",
         "nissan-epower-vcm-cruise-control"
-      ]
+      ],
+      "entry_windows": {
+        "nissan-epower-vcm-cruise-control": [
+          {
+            "code": "HE12",
+            "years": [
+              2017,
+              2020
+            ]
+          },
+          {
+            "code": "SNE12",
+            "years": [
+              2018,
+              2020
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "serena-c27-epower",
@@ -942,7 +1171,41 @@
         "nissan-epower-blowby-hose",
         "nissan-serena-c27-epower-engine-harness",
         "nissan-epower-vcm-cruise-control"
-      ]
+      ],
+      "entry_windows": {
+        "nissan-epower-blowby-hose": [
+          {
+            "code": "HC27",
+            "years": [
+              2018,
+              2020
+            ]
+          },
+          {
+            "code": "HFC27",
+            "years": [
+              2017,
+              2021
+            ]
+          }
+        ],
+        "nissan-serena-c27-epower-engine-harness": [
+          {
+            "code": "HC27",
+            "years": [
+              2018,
+              2021
+            ]
+          },
+          {
+            "code": "HFC27",
+            "years": [
+              2017,
+              2021
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "kicks-p15",

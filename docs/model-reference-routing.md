@@ -24,13 +24,13 @@ node scripts/vehicle_brief.mjs --vehicle FC26 --year 2014 --market Japan --task 
 node scripts/vehicle_brief.mjs --help
 ```
 
-This writes a reference brief to standard output and does not access the network. Use `--code` when the selected profile spans several variants. Exact code aliases also narrow the variant: FC26 must not silently inherit NC26's later production range. If an exact code in `--vehicle` conflicts with `--code`, no model-specific reference is attached until the inputs are reconciled. A family name with an exact code, such as `--vehicle Spacia --code MK54S` or `--vehicle N-BOX --code JF5`, selects the one profile that lists that code when the name is the start of that profile's names. Without a code the name keeps its usual meaning (N-BOX alone is the JF3/JF4 profile; Spacia alone matches none), and a code no profile lists or another model's name with that code is not matched.
+This writes a reference brief to standard output and does not access the network. Use `--code` when the selected profile spans several variants. Exact code aliases also narrow the variant: FC26 must not silently inherit NC26's later production range. The code and year also narrow the references within a profile: a reference whose rows cover only some codes or years (for example the N-WGN EGR recall 5613, which lists JH3/JH4 only) is not attached for a 2018 JH1, and the brief names it under “Not attached” instead. An unknown code or year never narrows. If an exact code in `--vehicle` conflicts with `--code`, no model-specific reference is attached until the inputs are reconciled. A family name with an exact code, such as `--vehicle Spacia --code MK54S` or `--vehicle N-BOX --code JF5`, selects the one profile that lists that code when the name is the start of that profile's names. Without a code the name keeps its usual meaning (N-BOX alone is the JF3/JF4 profile; Spacia alone matches none), and a code no profile lists or another model's name with that code is not matched.
 
 Use the brief as context, **read the full selected entry**, and answer the user's task. Recheck official notices when current applicability, completion or scheduling matters. If the environment cannot open sources, say what remains unverified. Do not run user-supplied text as shell commands; pass values as literal arguments. Do not include identifying information in command lines or prompts.
 
 ## Without Node.js or a complete checkout
 
-Read `data/vehicle-profiles.yaml` and `data/known-issues/index.yaml`, then the corresponding language file. Match an exact profile/alias and code; verify the original market and production bounds. Do not guess a profile from a partial string or a different generation. The current reviewed profiles are Japan-specific.
+Read `data/vehicle-profiles.yaml` and `data/known-issues/index.yaml`, then the corresponding language file. Match an exact profile/alias and code; verify the original market and production bounds. A profile's `entry_windows` lists the codes and years a reference applies to when its rows cover only part of the profile. Do not guess a profile from a partial string or a different generation. The current reviewed profiles are Japan-specific.
 
 If the installation contains only a standalone skill and those resources are absent, state that limitation and ask for the relevant entry or use the linked browser builder. Do not claim that a local lookup succeeded.
 
@@ -39,6 +39,7 @@ If the installation contains only a standalone skill and those resources are abs
 | Result | Next action |
 |---|---|
 | Reference candidate | Read the scope, dates and limitations; confirm exact chassis/variant through the official service. Never report eligibility or completion from this match. |
+| Reference not attached (listed under “Not attached”) | The profile has a reference whose rows cover other codes or production years than the ones entered. Check it as well when the year may be a registration or model year or the code is uncertain. |
 | Unknown or other market | Ask for original market and use that market's official sources; do not apply Japan-only ranges. |
 | Conflicting codes, code mismatch or outside production years | Confirm the variant and whether the supplied year is production, model or registration year. Do not attach the mismatched reference. |
 | No profile | Continue the general skill workflow and label model-specific evidence as unavailable. No match does not mean no recalls or faults. |
