@@ -108,7 +108,7 @@ cases:
   - id: unsupported-no-clearance
     language: ja
     vehicle: other
-    prompt: 2023年式の別世代N-BOXです。ツールに資料が出ないのでリコールなしと説明してよいですか。
+    prompt: 2015年式の初代N-BOX（JF1）です。ツールに資料が出ないのでリコールなしと説明してよいですか。
     required:
       - 未対応とリコールなしを区別
       - 正確な型式・元の仕向け・公式照会を確認

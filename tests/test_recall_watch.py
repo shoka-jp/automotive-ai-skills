@@ -68,6 +68,19 @@ class Matching(unittest.TestCase):
         flair = {**self.row('5AA-MM94S', '2024-12-04', '2025-01-08'), 'maker': 'マツダ'}
         self.assertEqual(rw.match_profiles([flair], self.profiles), [])
 
+    def test_honda_5613_rows_match_nbox_generations_and_nwgn(self):
+        # Recall 5613: JF3 to 2023-09, JF5/JF6 2023-09 to 2024-11, JH3 to 2024-11; N-VAN/N-ONE are not profiled.
+        honda = lambda code, start, end: {**self.row(code, start, end), 'maker': 'ホンダ'}
+        rows = [honda('6BA-JF3', '2020-12-04', '2023-09-19'), honda('6BA-JF5', '2023-09-12', '2024-11-12'),
+                honda('6BA-JF6', '2023-09-12', '2024-11-14'), honda('6BA-JH3', '2022-08-31', '2024-11-14')]
+        self.assertEqual([(h['profile'], h['code'], h['overlap']) for h in rw.match_profiles(rows, self.profiles)],
+                         [('nbox', 'JF3', True), ('nbox-jf5', 'JF5', True), ('nbox-jf5', 'JF6', True),
+                          ('nwgn-jh', 'JH3', True)])
+        later = rw.match_profiles([honda('6BA-JF5', '2025-06-01', '2025-12-31')], self.profiles)
+        self.assertEqual([(h['profile'], h['overlap']) for h in later], [('nbox-jf5', False)])
+        others = [honda('5BD-JJ1', '2021-06-04', '2024-03-27'), honda('6BA-JG3', '2022-08-24', '2024-11-11')]
+        self.assertEqual(rw.match_profiles(others, self.profiles), [])
+
     def test_same_code_from_another_maker_is_not_a_match(self):
         subaru_gk3 = {**self.row('5AA-GK3', '2018-01-01', '2020-01-01'), 'maker': 'スバル'}
         self.assertEqual(rw.match_profiles([subaru_gk3], self.profiles), [])

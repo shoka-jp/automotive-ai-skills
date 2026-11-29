@@ -58,7 +58,9 @@ try {
     assert.deepEqual(new Set(loadedVersions.keys()), versionedAssets);
     assert.equal(new Set(loadedVersions.values()).size, 1, 'UI, core, data and styles must share the deployment version');
     assert.ok((await page.locator('#output').inputValue()).includes('5423'));
-    assert.equal(await page.locator('.reference-card').count(), 1);
+    assert.ok((await page.locator('#output').inputValue()).includes('5613'));
+    // The 2019 JF3 sample attaches the fuel-pump (5423) and EGR (5613) recalls.
+    assert.equal(await page.locator('.reference-card').count(), 2);
     assert.equal(await page.locator('#workflow-checks li').count(), 4);
     await page.click('#copy-checklist');
     const checklist = await page.locator('#checklist-output').inputValue();

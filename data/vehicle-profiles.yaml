@@ -14,16 +14,42 @@ profiles:
   - JF4
   market: Japan
   variants:
+  # Recall 5423 rows run to February 2020; recall 5613 rows to September 2023.
   - code: JF3
     years:
     - 2017
-    - 2020
+    - 2023
   - code: JF4
     years:
     - 2017
-    - 2020
+    - 2023
   entry_ids:
   - honda-nbox-jf3-jf4-fuel-pump
+  - honda-n-series-egr-pipe
+- id: nbox-jf5
+  label:
+    en: Honda N-BOX JF5/JF6
+    ja: ホンダ N-BOX JF5/JF6
+  aliases:
+  - N-BOX JF5
+  - N-BOX JF6
+  - N-BOX JOY
+  - JF5
+  - JF6
+  market: Japan
+  variants:
+  # Recall 5613 lists 6BA-JF5/JF6 (N-BOX, N-BOX CUSTOM, N-BOX JOY) built
+  # 2023-09-12 to 2024-11-14.
+  - code: JF5
+    years:
+    - 2023
+    - 2024
+  - code: JF6
+    years:
+    - 2023
+    - 2024
+  entry_ids:
+  - honda-n-series-egr-pipe
 - id: wagon-r
   label:
     en: Suzuki Wagon R MH23S
@@ -356,16 +382,18 @@ profiles:
     years:
     - 2017
     - 2017
+  # Recall 5423 lists JH3/JH4 built 2019-2020; recall 5613 lists them to November 2024.
   - code: JH3
     years:
     - 2019
-    - 2020
+    - 2024
   - code: JH4
     years:
     - 2019
-    - 2020
+    - 2024
   entry_ids:
   - honda-nwgn-jh-fuel-pump
+  - honda-n-series-egr-pipe
 - id: stepwgn-rp
   label:
     en: Honda Step WGN RP1–RP5
