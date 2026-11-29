@@ -403,3 +403,112 @@ profiles:
     - 2019
   entry_ids:
   - honda-stepwgn-rp-fuel-pump
+- id: sienta-170
+  label:
+    en: Toyota Sienta 170 series
+    ja: トヨタ シエンタ 170系
+  aliases:
+  - Sienta 170
+  - Sienta 170 series
+  - シエンタ170
+  - シエンタ170系
+  - NSP170G
+  - NSP172G
+  - NCP175G
+  - NHP170G
+  - NSP170
+  - NSP172
+  - NCP175
+  - NHP170
+  market: Japan
+  variants:
+  - code: NSP170G
+    years:
+    - 2015
+    - 2021
+  - code: NSP172G
+    years:
+    - 2015
+    - 2021
+  - code: NCP175G
+    years:
+    - 2015
+    - 2021
+  - code: NHP170G
+    years:
+    - 2015
+    - 2021
+  entry_ids:
+  - toyota-sienta-170-parking-brake-pillar-clip
+- id: spacia-mk53s
+  label:
+    en: Suzuki Spacia MK53S
+    ja: スズキ スペーシア MK53S
+  aliases:
+  - Spacia MK53S
+  - スペーシアMK53S
+  - MK53S
+  market: Japan
+  variants:
+  # Recall 5843 lists DAA-MK53S built 2019-2020 and 5AA/4AA-MK53S built
+  # 2022-2023; MK53S built between those windows is not listed.
+  - code: MK53S
+    years:
+    - 2019
+    - 2020
+  - code: MK53S
+    years:
+    - 2022
+    - 2023
+  entry_ids:
+  - suzuki-spacia-hustler-crank-pulley-bolt
+- id: spacia-mk54s
+  label:
+    en: Suzuki Spacia MK54S
+    ja: スズキ スペーシア MK54S
+  aliases:
+  - Spacia MK54S
+  - スペーシアMK54S
+  - MK54S
+  market: Japan
+  variants:
+  - code: MK54S
+    years:
+    - 2023
+    - 2025
+  entry_ids:
+  - suzuki-spacia-hustler-crank-pulley-bolt
+- id: spacia-base-mk33v
+  label:
+    en: Suzuki Spacia Base MK33V
+    ja: スズキ スペーシア ベース MK33V
+  aliases:
+  - Spacia Base
+  - スペーシアベース
+  - Spacia Base MK33V
+  - スペーシアベースMK33V
+  - MK33V
+  market: Japan
+  variants:
+  - code: MK33V
+    years:
+    - 2022
+    - 2025
+  entry_ids:
+  - suzuki-spacia-hustler-crank-pulley-bolt
+- id: hustler-mr52s
+  label:
+    en: Suzuki Hustler MR52S
+    ja: スズキ ハスラー MR52S
+  aliases:
+  - Hustler MR52S
+  - ハスラーMR52S
+  - MR52S
+  market: Japan
+  variants:
+  - code: MR52S
+    years:
+    - 2022
+    - 2025
+  entry_ids:
+  - suzuki-spacia-hustler-crank-pulley-bolt

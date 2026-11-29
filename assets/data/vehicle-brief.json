@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "library_entry_count": 24,
+  "library_entry_count": 26,
   "profiles": [
     {
       "id": "nbox",
@@ -626,6 +626,170 @@
       ],
       "entry_ids": [
         "honda-stepwgn-rp-fuel-pump"
+      ]
+    },
+    {
+      "id": "sienta-170",
+      "label": {
+        "en": "Toyota Sienta 170 series",
+        "ja": "トヨタ シエンタ 170系"
+      },
+      "aliases": [
+        "Sienta 170",
+        "Sienta 170 series",
+        "シエンタ170",
+        "シエンタ170系",
+        "NSP170G",
+        "NSP172G",
+        "NCP175G",
+        "NHP170G",
+        "NSP170",
+        "NSP172",
+        "NCP175",
+        "NHP170"
+      ],
+      "market": "Japan",
+      "variants": [
+        {
+          "code": "NSP170G",
+          "years": [
+            2015,
+            2021
+          ]
+        },
+        {
+          "code": "NSP172G",
+          "years": [
+            2015,
+            2021
+          ]
+        },
+        {
+          "code": "NCP175G",
+          "years": [
+            2015,
+            2021
+          ]
+        },
+        {
+          "code": "NHP170G",
+          "years": [
+            2015,
+            2021
+          ]
+        }
+      ],
+      "entry_ids": [
+        "toyota-sienta-170-parking-brake-pillar-clip"
+      ]
+    },
+    {
+      "id": "spacia-mk53s",
+      "label": {
+        "en": "Suzuki Spacia MK53S",
+        "ja": "スズキ スペーシア MK53S"
+      },
+      "aliases": [
+        "Spacia MK53S",
+        "スペーシアMK53S",
+        "MK53S"
+      ],
+      "market": "Japan",
+      "variants": [
+        {
+          "code": "MK53S",
+          "years": [
+            2019,
+            2020
+          ]
+        },
+        {
+          "code": "MK53S",
+          "years": [
+            2022,
+            2023
+          ]
+        }
+      ],
+      "entry_ids": [
+        "suzuki-spacia-hustler-crank-pulley-bolt"
+      ]
+    },
+    {
+      "id": "spacia-mk54s",
+      "label": {
+        "en": "Suzuki Spacia MK54S",
+        "ja": "スズキ スペーシア MK54S"
+      },
+      "aliases": [
+        "Spacia MK54S",
+        "スペーシアMK54S",
+        "MK54S"
+      ],
+      "market": "Japan",
+      "variants": [
+        {
+          "code": "MK54S",
+          "years": [
+            2023,
+            2025
+          ]
+        }
+      ],
+      "entry_ids": [
+        "suzuki-spacia-hustler-crank-pulley-bolt"
+      ]
+    },
+    {
+      "id": "spacia-base-mk33v",
+      "label": {
+        "en": "Suzuki Spacia Base MK33V",
+        "ja": "スズキ スペーシア ベース MK33V"
+      },
+      "aliases": [
+        "Spacia Base",
+        "スペーシアベース",
+        "Spacia Base MK33V",
+        "スペーシアベースMK33V",
+        "MK33V"
+      ],
+      "market": "Japan",
+      "variants": [
+        {
+          "code": "MK33V",
+          "years": [
+            2022,
+            2025
+          ]
+        }
+      ],
+      "entry_ids": [
+        "suzuki-spacia-hustler-crank-pulley-bolt"
+      ]
+    },
+    {
+      "id": "hustler-mr52s",
+      "label": {
+        "en": "Suzuki Hustler MR52S",
+        "ja": "スズキ ハスラー MR52S"
+      },
+      "aliases": [
+        "Hustler MR52S",
+        "ハスラーMR52S",
+        "MR52S"
+      ],
+      "market": "Japan",
+      "variants": [
+        {
+          "code": "MR52S",
+          "years": [
+            2022,
+            2025
+          ]
+        }
+      ],
+      "entry_ids": [
+        "suzuki-spacia-hustler-crank-pulley-bolt"
       ]
     }
   ],
@@ -1297,6 +1461,82 @@
             "5423の燃料ポンプ識別結果と、該当する場合の交換記録を求める。",
             "「対策品と識別」「交換実施済み」「未点検」を区別する。車台番号範囲内というだけではどれも証明できない。",
             "ステップワゴンの正確な行と現在の販売店の案内を使う。古い部品供給案内から現在の予約日・完了日を決めない。"
+          ]
+        }
+      }
+    },
+    "toyota-sienta-170-parking-brake-pillar-clip": {
+      "id": "toyota-sienta-170-parking-brake-pillar-clip",
+      "evidence_type": "recall",
+      "campaign_ids": [
+        "5416"
+      ],
+      "source_urls": [
+        "https://toyota.jp/recall/2023/1122_2.html",
+        "https://www.mlit.go.jp/report/press/content/001709337.pdf"
+      ],
+      "last_verified": "2026-11-29",
+      "localized": {
+        "en": {
+          "title": "Toyota Sienta 170 series — parking brake pedal bolt and front pillar clip recall",
+          "path": "data/known-issues/toyota-sienta-170-parking-brake-pillar-clip.html",
+          "scope": "- **Vehicles:** Sienta NSP170G, NSP172G, NCP175G and NHP170G (hybrid) rows in recall 5416, with type prefixes DBA, 5BA, 3BA, DAA and 6AA.\n- **Engines/components:** (1) the foot-operated parking brake pedal's mounting bolt; (2) the front pillar garnish clips, interior water entry and electrical connectors, including the power sliding door control.\n- **Production window:** 2015-05-12 to 2021-06-17. Rows built up to 2019-06-18 are listed for both (1) and (2); rows from 2019-06-18 to 2021-06-16 (2021-06-17 for NHP170G) are listed for (1) only. Use the exact chassis row.\n- **Markets:** Japan. Do not extend this entry to the later Sienta (MXPC/MXPL, 2022 on), which has separate notices, or to the JPN TAXI rows in the same notice.",
+          "issue": "(1) The bolt fixing the parking brake pedal to the body may not be tightened enough and can loosen and fall out; in the worst case the parking brake cannot be operated. (2) The front pillar garnish clips may let water into the cabin over time, wetting and shorting connectors; electric door locks and other systems may misbehave and, in the worst case, a power sliding door could open while driving.",
+          "checks": [
+            "Ask for the recall 5416 completion record for both items, or the dealer's confirmation that only item (1) applies to this chassis.",
+            "Check the build date: a 2020 Sienta is listed for item (1) only, while a 2016 one is listed for both.",
+            "Look for water marks near the front pillars and footwells, and test door locks and power sliding doors before buying.",
+            "Treat the parking brake and the sliding-door program as separate checks; one completed item does not prove the other."
+          ]
+        },
+        "ja": {
+          "title": "トヨタ シエンタ 170系 — パーキングブレーキペダルのボルトとフロントピラーのクリップのリコール",
+          "path": "data/known-issues/toyota-sienta-170-parking-brake-pillar-clip.ja.html",
+          "scope": "- **車種:** 届出5416のシエンタ NSP170G、NSP172G、NCP175G、NHP170G（ハイブリッド）。型式の頭はDBA、5BA、3BA、DAA、6AAです。\n- **エンジン/部位:** (1) 足踏み式パーキングブレーキのペダルを固定するボルト。(2) フロントピラーガーニッシュの取付用クリップ、車内への浸水と電装品のコネクタ（電動スライドドアの制御を含む）。\n- **生産時期:** 2015年5月12日〜2021年6月17日。2019年6月18日までの行は(1)(2)の両方、2019年6月18日〜2021年6月16日（NHP170Gは6月17日）の行は(1)だけが対象です。該当する車台番号の行で判断します。\n- **仕向け:** 日本。2022年以降の新型シエンタ（MXPC/MXPL）は別の届出があり、同じ届出のJPN TAXIの行とともに、この項目を拡大適用しません。",
+          "issue": "(1) パーキングブレーキのペダルをボデーに固定するボルトの締結力が不足しているものがあり、使用中に緩んで脱落し、最悪の場合パーキングブレーキを操作できなくなるおそれがあります。(2) フロントピラーガーニッシュのクリップの防水耐久性が不十分で、経年で車内に浸水してコネクタが被水・短絡し、電動ドアロックなどの作動不良や、最悪の場合、電動スライドドア装着車では走行中にスライドドアが開くおそれがあります。",
+          "checks": [
+            "5416の両方の項目の実施記録、または(1)だけが対象であることの販売店の確認を求める。",
+            "製作日を確認する。2020年製のシエンタは(1)だけ、2016年製は両方が対象として掲載されている。",
+            "購入前にフロントピラーや足元の水跡を確認し、ドアロックと電動スライドドアの動作を試す。",
+            "パーキングブレーキとスライドドアのプログラムは別の確認事項として扱う。片方の実施でもう片方は証明できない。"
+          ]
+        }
+      }
+    },
+    "suzuki-spacia-hustler-crank-pulley-bolt": {
+      "id": "suzuki-spacia-hustler-crank-pulley-bolt",
+      "evidence_type": "recall",
+      "campaign_ids": [
+        "5843"
+      ],
+      "source_urls": [
+        "https://www.suzuki.co.jp/recall/car/2026/0709/",
+        "https://www.mlit.go.jp/report/press/content/002010778.pdf"
+      ],
+      "last_verified": "2026-11-29",
+      "localized": {
+        "en": {
+          "title": "Suzuki Spacia / Spacia Base / Hustler — crank pulley bolt recall",
+          "path": "data/known-issues/suzuki-spacia-hustler-crank-pulley-bolt.html",
+          "scope": "- **Vehicles:** Suzuki rows in recall 5843: Spacia DAA-MK53S, 5AA-MK53S, 4AA-MK53S and 4AA-MK54S; Spacia Base 5BD-MK33V; Hustler 4AA-MR52S.\n- **Engines/components:** The crank pulley bolt and the crank pulley carrying the crankshaft position plate.\n- **Production window:** MK53S rows: DAA from 2019-01-07 to 2020-01-10, then 5AA/4AA from 2022-08-22 to 2023-11-01; MK53S built between those windows is not listed. MK54S: 2023-01-12 to 2025-07-03. MK33V: 2022-08-22 to 2025-07-08. MR52S: 2022-08-22 to 2025-07-09. Use the exact chassis row.\n- **Markets:** Japan. The same MLIT notification also lists Mazda-badged Flair Wagon (MM53S, MM54S) and Flair Crossover (MS52S) rows, which this entry does not cover. Other Spacia and Hustler types (for example MK32S, MK94S and MR31S) are not in these rows.",
+          "issue": "The bolt's tightening and strength settings were inadequate, so some bolts lack durability. If the bolt breaks and the crank pulley, which carries the plate used to detect the crankshaft position, becomes loose or shifts, the engine computer cannot detect the position correctly and the engine can stall.",
+          "checks": [
+            "Check Suzuki's recall lookup: Suzuki marks completed vehicles as \"実施済\" (done) there.",
+            "Confirm the type and build date: an MK53S built between January 2020 and August 2022 is not in the listed rows.",
+            "Ask whether the pulley or other parts were found damaged and replaced, not only whether the bolt was changed.",
+            "For a Mazda Flair Wagon or Flair Crossover, use Mazda's information instead of this entry."
+          ]
+        },
+        "ja": {
+          "title": "スズキ スペーシア／スペーシア ベース／ハスラー — クランクプーリボルトのリコール",
+          "path": "data/known-issues/suzuki-spacia-hustler-crank-pulley-bolt.ja.html",
+          "scope": "- **車種:** 届出5843のスズキの行：スペーシア DAA-MK53S、5AA-MK53S、4AA-MK53S、4AA-MK54S、スペーシア ベース 5BD-MK33V、ハスラー 4AA-MR52S。\n- **エンジン/部位:** クランクプーリボルトと、クランクシャフト位相角度を検出するプレートが付いたクランクプーリ。\n- **生産時期:** MK53Sは、DAAが2019年1月7日〜2020年1月10日、5AA/4AAが2022年8月22日〜2023年11月1日の行で、その間に作られたMK53Sは掲載されていません。MK54Sは2023年1月12日〜2025年7月3日、MK33Vは2022年8月22日〜2025年7月8日、MR52Sは2022年8月22日〜2025年7月9日です。該当する車台番号の行で判断します。\n- **仕向け:** 日本。同じ国土交通省の届出にはマツダのフレア ワゴン（MM53S、MM54S）とフレア クロスオーバー（MS52S）の行もありますが、この項目では扱いません。その他のスペーシア・ハスラーの型式（MK32S、MK94S、MR31Sなど）はこの行に含まれていません。",
+          "issue": "ボルトの締付と強度の設定が不適切で、耐久性が不足しているものがあります。ボルトが折損し、クランクシャフト位相角度を検出するプレートが付いたクランクプーリにガタやずれが生じると、位相角度を正しく検出できず、エンストに至るおそれがあります。",
+          "checks": [
+            "スズキのリコール対象検索を確認する。改善が済んだ車両は「実施済」と表示される。",
+            "型式と製作日を確認する。2020年1月〜2022年8月に作られたMK53Sは掲載された行に入らない。",
+            "ボルトを替えたかだけでなく、プーリ等の損傷が見つかって交換したかも確認する。",
+            "マツダのフレア ワゴン／フレア クロスオーバーは、この項目ではなくマツダの情報で確認する。"
           ]
         }
       }

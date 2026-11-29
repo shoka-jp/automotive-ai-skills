@@ -11,6 +11,8 @@ invalidates existing links or skill usage patterns.
 
 ### Added
 
+- Japan-market model checks for the Toyota Sienta 170 series (recall 5416: parking brake pedal bolt and front pillar clips; NSP170G / NSP172G / NCP175G / NHP170G, 2015–2021) and Suzuki Spacia MK53S / MK54S, Spacia Base MK33V and Hustler MR52S (recall 5843: crank pulley bolt; code-specific windows, MK53S only 2019–2020 and 2022–2023). Each has a bilingual entry from the manufacturer's notice and the MLIT table (checked 2026-11-29), reviewed profiles and boundary cases. The library now has 26 entries; 16 are source-reviewed and reachable from 20 Japan-market profiles.
+- The vehicle selector now strips every current Japanese type prefix (for example 5BA-, 3BA-, 4AA-, 5AA-, 5BD-) before matching a chassis code, not only DBA-, 6BA-, LDA-, DAA- and 6AA-.
 - Japan-market model checks for four more Honda models in fuel-pump recall 5423: Freed / Freed+ GB5–GB8, Vezel RU1–RU4, N-WGN JH1–JH4 (JH1/JH2 only for July–August 2017 builds) and Step WGN RP1–RP5. Each has a bilingual entry, a reviewed vehicle profile with code-specific production bounds, and regression cases, from Honda's table and the MLIT correction notice (checked 2026-11-29). The library now has 24 entries; 14 are source-reviewed and reachable from 15 Japan-market profiles.
 
 ### Changed
