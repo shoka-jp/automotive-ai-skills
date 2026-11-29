@@ -197,6 +197,8 @@ def press_ids(listing_html: str) -> list[tuple[int, str]]:
 
 def classify(title: str) -> str:
     title = nfkc(title)
+    if '少数台数' in title:
+        return 'small-volume'  # monthly list of small recalls; different layout, not parsed
     if '訂正' in title:
         return 'correction'
     if '改善対策' in title:
@@ -366,7 +368,9 @@ def rows_from_tables(tables: list) -> list[dict]:
         for raw in table:
             found = column_map(raw)
             if 'type' in found and ('range' in found or 'period' in found):
-                cols, carry, found_header = found, {}, True
+                # Long lists repeat the header on every page; merged cells can
+                # continue across the page break, so keep what was carried.
+                cols, found_header = found, True
                 continue
             if cols is None:
                 continue
@@ -379,14 +383,15 @@ def rows_from_tables(tables: list) -> list[dict]:
                     carry[key] = value
             range_text = nfkc(cell('range') or '')
             period_text = nfkc(cell('period') or range_text)
-            if re.search(r'[(（]\s*計|合計|全体の範囲', squash(range_text) + squash(cell('type')) + squash(cell('count'))):
+            if re.search(r'[(（]\s*計|合計|全体の範囲|[(（]\d+型式|[(（]\d+車種', squash(range_text) + squash(cell('type')) + squash(cell('count'))):
                 continue
             periods = cell_periods(period_text)
             if not periods:
                 continue
             ranges = cell_ranges(range_text)
             counts = [to_int(x) for x in re.findall(r'\d{1,3}(?:,\d{3})+|\d+', nfkc(cell('count') or ''))]
-            types = TYPE_RE.findall(nfkc(carry.get('type') or '')) or split_lines(carry.get('type') or '')
+            types = TYPE_RE.findall(nfkc(carry.get('type') or '')) or \
+                [t for t in split_lines(carry.get('type') or '') if re.search(r'[0-9A-Za-z]', t)]
             for i, period in enumerate(periods):
                 rows.append({
                     'maker': joined(carry.get('maker')),
@@ -436,6 +441,9 @@ def parse_notice_pdf(text: str, tables: list) -> dict:
     rows = rows_from_tables(tables)
     out['rows'] = rows if rows else rows_from_text(text)
     out['row_source'] = 'table' if rows else 'text'
+    listed = sum(r['count'] or 0 for r in out['rows'])
+    # The notice states its own total; a mismatch means the rows were misread.
+    out['count_check'] = None if not out.get('total') else ('ok' if listed == out['total'] else f'rows {listed} ≠ total {out["total"]}')
     return out
 
 
@@ -610,11 +618,19 @@ def notice_line(n: dict) -> str:
     codes = sorted({r['code'] or r['type'] for r in rows if r.get('code') or r.get('type')})
     shown = ', '.join(codes[:10]) + (f' … (+{len(codes) - 10})' if len(codes) > 10 else '')
     total = n.get('total') or sum(r['count'] or 0 for r in rows) or None
-    bits = [f"**{n.get('number') or '—'}**", n.get('date') or '', n['title'],
+    kind = {'improvement': 'improvement measure', 'correction': 'correction'}.get(n['kind'], '')
+    bits = [f"**{n.get('number') or '—'}**", n.get('date') or '', n['title'], kind,
             f"{total:,} vehicles" if total else '', f"defects {n['defects']}" if n.get('defects') is not None else '',
             f"accidents {n['accidents']}" if n.get('accidents') else '', f'codes: {shown}' if shown else '']
     links = f"[press]({n['url']})" + (f" · [table (PDF)]({n['list_pdf']})" if n.get('list_pdf') else '')
-    return ' · '.join(b for b in bits if b) + f' — {links}'
+    warn = []
+    if n.get('count_check') not in (None, 'ok'):
+        warn.append('⚠ ' + n['count_check'])
+    if n.get('error'):
+        warn.append('⚠ ' + n['error'])
+    if n['kind'] == 'small-volume':
+        warn.append('monthly list of small recalls (not parsed)')
+    return ' · '.join(b for b in bits + warn if b) + f' — {links}'
 
 
 def rows_table(rows: list[dict], limit: int = 40) -> str:
@@ -640,7 +656,7 @@ def scan_report(result: dict) -> str:
     rest = sorted((n for n in notices if not priority(n)), key=lambda n: -(n.get('total') or 0))
     if rest:
         lines += ['## All other notices (largest first)', '']
-        lines += [f'- {notice_line(n)}' + (f" — ⚠ {n['error']}" if n.get('error') else '') for n in rest]
+        lines += [f'- {notice_line(n)}' for n in rest]
     return '\n'.join(lines) + '\n'
 
 
@@ -675,11 +691,6 @@ def gh(*args: str, stdin: str | None = None) -> str:
 
 def gh_json(*args: str):
     return json.loads(gh(*args) or 'null')
-
-
-def ensure_label(repo: str) -> None:
-    gh('label', 'create', LABEL, '--repo', repo, '--color', 'c5def5', '--force',
-       '--description', 'Leads from the weekly recall watch; a person reviews before any data changes')
 
 
 def watch_issues(repo: str) -> list[dict]:

@@ -55,12 +55,12 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r scripts/requirements-recall-watch.txt
-      - name: Dump fixture PDFs (temporary, development only)
+      - name: Print initial source facts (temporary, development only)
         if: github.event_name == 'pull_request'
         run: |
-          for u in 001619790 002010778 001748521 001709337 002047361 001705894; do
-            python scripts/recall_watch.py dump "https://www.mlit.go.jp/report/press/content/$u.pdf" | sed 's/^/DUMPJSON /' || echo "dump failed $u"
-          done
+          python scripts/recall_watch.py sources --out /tmp/facts --write > /dev/null
+          sed 's/^/FACTS /' data/known-issues/source-facts.json
+          git checkout -- data/known-issues/source-facts.json 2>/dev/null || rm -f data/known-issues/source-facts.json
       - name: Scan MLIT notices
         env:
           SINCE: ${{ inputs.since }}

@@ -41,6 +41,7 @@ class Helpers(unittest.TestCase):
         self.assertEqual(rw.classify('リコールの届出について（トヨタ　ダイナ　他）'), 'recall')
         self.assertEqual(rw.classify('改善対策の届出について（日野）'), 'improvement')
         self.assertEqual(rw.classify('リコール届出番号５４２３に係る訂正報告について'), 'correction')
+        self.assertEqual(rw.classify('少数台数のリコール届出の公表について(令和8年10月分)'), 'small-volume')
         self.assertEqual(rw.year_pages(dt.date(2025, 12, 20), dt.date(2026, 1, 5)), ['/jidosha/recall_R7.html', '/jidosha/recall.html'])
 
 
@@ -91,11 +92,38 @@ class NoticeFixtures(unittest.TestCase):
             data, parsed = self.load(path.name)
             expected = data['expected']
             with self.subTest(path.name):
-                self.assertEqual(parsed.get('number'), expected['number'])
-                self.assertEqual(parsed.get('defects'), expected.get('defects'))
-                self.assertEqual(parsed.get('total'), expected.get('total'))
-                got = [(r['code'], r['start'], r['end'], r['count']) for r in parsed['rows']]
-                self.assertEqual(got, [tuple(r) for r in expected['rows']])
+                for key in ('number', 'defects', 'total', 'count_check'):
+                    self.assertEqual(parsed.get(key), expected[key], key)
+                self.assertEqual(len(parsed['rows']), expected['row_count'])
+                self.assertEqual(sorted({r['code'] for r in parsed['rows']}), expected['codes'])
+                if 'rows' in expected:
+                    got = [[r['code'], r['start'], r['end'], r['count']] for r in parsed['rows']]
+                    self.assertEqual(got, expected['rows'])
+
+    def test_conditions_survive_in_notes(self):
+        _, nissan = self.load('mlit-5352-001705894.json')
+        notes = {r['code']: r['note'] for r in nissan['rows']}
+        self.assertEqual(notes['HE12'], 'インテリジェントクルーズコントロール付車')
+        self.assertEqual(notes['SNE12'], notes['HE12'])  # merged cell carried to the next row
+        self.assertEqual(notes['E13'], 'プロパイロット付車')
+        _, toyota = self.load('mlit-5416-001709337.json')
+        self.assertEqual(toyota['defects_text'], '(1)32件(2)4件')
+        self.assertEqual(toyota['defects'], 36)
+        self.assertEqual([r['note'] for r in toyota['rows']][:2], ['(1)、(2)', '(1)'])
+
+    def test_other_makers_rows_are_kept(self):
+        _, suzuki = self.load('mlit-5843-002010778.json')
+        self.assertEqual({r['name'] for r in suzuki['rows']}, {'スペーシア', 'ハスラー', 'フレアワゴン', 'フレアクロスオーバー'})
+        self.assertEqual(suzuki['total'], 500459)
+
+    def test_profile_matches_from_real_tables(self):
+        profiles = rw.repo_profiles()
+        _, honda = self.load('mlit-5423-001748521.json')
+        hits = {h['profile'] for h in rw.match_profiles(honda['rows'], profiles) if h['overlap']}
+        self.assertTrue({'nbox', 'fit-gk-gp', 'freed-gb', 'vezel-ru', 'nwgn-jh', 'stepwgn-rp'} <= hits, hits)
+        _, suzuki = self.load('mlit-5843-002010778.json')
+        hits = {h['profile'] for h in rw.match_profiles(suzuki['rows'], profiles) if h['overlap']}
+        self.assertEqual(hits, {'spacia-mk53s', 'spacia-mk54s', 'spacia-base-mk33v', 'hustler-mr52s'})
 
 
 if __name__ == '__main__':
