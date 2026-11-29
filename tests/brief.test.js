@@ -287,7 +287,8 @@ test('Honda EGR recall 5613 joins N-BOX and N-WGN, and the JF5/JF6 N-BOX is its 
   }
   assert.equal(selectReferences(data, { vehicle: 'JF5', code: 'JF3', market: 'Japan' }).status, 'conflicting-codes');
   assert.equal(selectReferences(data, { vehicle: 'nbox-jf5', code: 'JF3', market: 'Japan' }).status, 'code-mismatch');
-  assert.equal(selectReferences(data, { vehicle: 'nbox', code: 'JF5', market: 'Japan' }).status, 'code-mismatch');
+  // The family name with the exact JF5 code reaches the JF5/JF6 profile (see the family-name test).
+  assert.equal(selectReferences(data, { vehicle: 'nbox', code: 'JF5', market: 'Japan' }).profile.id, 'nbox-jf5');
   // JF3/JF4 now reach 2023 through 5613 rows; JH3/JH4 reach 2024.
   assert.equal(selectReferences(data, { vehicle: '6BA-JF4', year: '2022', market: 'Japan' }).status, 'candidate');
   assert.equal(selectReferences(data, { vehicle: '6BA-JH4', year: '2024', market: 'Japan' }).status, 'candidate');
@@ -439,4 +440,44 @@ test('Fit Hybrid brief requires fuel-pump evidence independently of transmission
   const cli = execFileSync(process.execPath, ['scripts/vehicle_brief.mjs', '--vehicle', 'DAA-GP5', '--year', '2018', '--market', 'Japan', '--lang', 'ja'], { encoding: 'utf8' });
   assert.match(cli, /フィット/);
   assert.match(cli, /対策品と識別/);
+});
+test('a family name with an exact model code reaches the profile that lists the code', () => {
+  const pick = (vehicle, code, year) => selectReferences(data, { vehicle, code, year, market: 'Japan' });
+  // Names that match no single profile, or a family's generic alias, plus an exact code.
+  for (const [vehicle, code, id] of [
+    ['Spacia', 'MK54S', 'spacia-mk54s'], ['スペーシア', '4AA-MK53S', 'spacia-mk53s'], ['Suzuki Spacia', 'MK94S', 'spacia-mk94s'],
+    ['Spacia', 'MK33V', 'spacia-base-mk33v'], ['Freed', 'GB5', 'freed-gb'], ['Freed+', 'GB7', 'freed-gb'],
+    ['Fit', 'GP5', 'fit-gk-gp'], ['Prius', 'ZVW50', 'prius-50'], ['Note', 'HE12', 'note-e12-epower'],
+    ['N-BOX', 'JF5', 'nbox-jf5'], ['Ｎ－ＢＯＸ', '6BA-JF6', 'nbox-jf5'], ['Serena', 'HC27', 'serena-c27-epower'],
+    ['セレナ', 'HFC27', 'serena-c27-epower'], ['Step WGN', 'RP3', 'stepwgn-rp'], ['ステップワゴン', 'RP1', 'stepwgn-rp'],
+    ['', 'MK54S', 'spacia-mk54s'], [undefined, 'GB7', 'freed-gb'],
+  ]) {
+    const result = pick(vehicle, code);
+    assert.equal(result.status, 'candidate', `${vehicle} ${code}`);
+    assert.equal(result.profile.id, id, `${vehicle} ${code}`);
+  }
+  // Year and market checks still apply to the profile the code selected.
+  assert.equal(pick('Spacia', 'MK94S', '2023').status, 'outside-years');
+  assert.equal(pick('N-BOX', 'JF5', '2022').status, 'outside-years');
+  assert.equal(selectReferences(data, { vehicle: 'Spacia', code: 'MK54S', market: 'unknown' }).status, 'unknown-market');
+  // The family name alone, a code no profile lists, or a name of another model is not matched.
+  assert.equal(pick('Spacia').status, 'no-profile');
+  assert.equal(pick('N-BOX').profile.id, 'nbox');
+  for (const [vehicle, code] of [['Spacia', 'MK32S'], ['Prius', 'ZVW30'], ['Note', 'E13'], ['Corolla', 'MK54S'], ['Honda', 'MK54S'], ['other', 'JF5']]) {
+    assert.equal(pick(vehicle, code).status, 'no-profile', `${vehicle} ${code}`);
+  }
+  for (const [vehicle, code] of [['Serena', 'HC26'], ['86', 'ZC6'], ['Spacia Base', 'MK54S'], ['N-BOX JF5', 'JF3'], ['stepwgn-rp', 'RK1']]) {
+    assert.equal(pick(vehicle, code).status, 'code-mismatch', `${vehicle} ${code}`);
+  }
+  // A code typed as the vehicle still conflicts with a different code.
+  for (const [vehicle, code] of [['JF5', 'JF3'], ['MK94S', 'MK54S'], ['RP3', 'RK1'], ['HC27', 'FC26']]) {
+    assert.equal(pick(vehicle, code).status, 'conflicting-codes', `${vehicle} ${code}`);
+  }
+  const brief = makeBrief(data, { vehicle: 'Spacia', code: 'MK54S', year: '2024', market: 'Japan', task: 'recall' }, options);
+  assert.match(brief.text, /Vehicle: Suzuki Spacia MK54S/);
+  for (const n of ['5843', '5635', '5491']) assert.match(brief.text, new RegExp('Notice IDs: ' + n));
+  const cli = execFileSync(process.execPath, ['scripts/vehicle_brief.mjs', '--vehicle', 'N-BOX', '--code', 'JF5', '--year', '2024', '--market', 'Japan', '--lang', 'ja'], { encoding: 'utf8' });
+  assert.match(cli, /車種: ホンダ N-BOX JF5\/JF6/);
+  assert.match(cli, /届出番号: 5613/);
+  assert.doesNotMatch(cli, /届出番号: 5423/);
 });

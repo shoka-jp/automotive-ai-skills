@@ -11,6 +11,7 @@ let omitNotes = false;
 if (!args.length || args.includes('--help')) {
   console.log('Usage: node scripts/vehicle_brief.mjs --vehicle JF3 --market Japan --year 2019 --task buy --lang ja');
   console.log('Optional: --code, --context, --concern. No API key or network call. Market must be explicit.');
+  console.log('Codes: an exact --code with a family name (--vehicle Spacia --code MK54S) selects the profile that lists that code.');
   console.log('Output: --format prompt|checklist (default: prompt). Redirect stdout to save a file.');
   console.log('Privacy: --omit-notes replaces history and concern in either output with omission markers. Vehicle details remain; review before sharing.');
   console.log('Vehicles: ' + data.profiles.map(p => p.id).join(', '));
