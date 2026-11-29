@@ -11,6 +11,10 @@ on:
       since:
         description: "Scan MLIT notices published on or after (YYYY-MM-DD). Empty = 14 days ago."
         required: false
+      limit:
+        description: "Maximum notices to read (raise for a backfill)"
+        required: false
+        default: "200"
       publish:
         description: "Open or update GitHub issues"
         type: boolean
@@ -48,7 +52,7 @@ jobs:
     name: Recall watch live run (non-blocking)
     needs: unit
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -64,8 +68,9 @@ jobs:
       - name: Scan MLIT notices
         env:
           SINCE: ${{ inputs.since }}
+          LIMIT: ${{ inputs.limit || '200' }}
         run: |
-          args=()
+          args=(--limit "$LIMIT")
           if [ -n "$SINCE" ]; then args+=(--since "$SINCE"); fi
           python scripts/recall_watch.py scan "${args[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Re-check reviewed sources

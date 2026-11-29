@@ -568,8 +568,8 @@ def source_urls(index: list[dict]) -> dict[str, list[str]]:
 def listing_page(url: str) -> bool:
     """Index pages change whenever anything new is posted; check them for
     availability only."""
-    path = urllib.parse.urlparse(url).path
-    return path.endswith('/') or path.endswith('/index.html')
+    segments = [seg for seg in urllib.parse.urlparse(url).path.split('/') if seg and seg != 'index.html']
+    return len(segments) <= 1
 
 
 def check_sources(index: list[dict], stored: dict, today: dt.date) -> dict:
@@ -713,15 +713,20 @@ def create_issue(repo: str, title: str, body: str) -> None:
     gh('issue', 'create', '--repo', repo, '--title', title, '--label', LABEL, '--body-file', '-', stdin=body)
 
 
-def publish_scan(result: dict, repo: str, dry_run: bool) -> list[str]:
+def publish_scan(result: dict, repo: str, dry_run: bool, max_issues: int = 10) -> list[str]:
     issues = [] if dry_run else watch_issues(repo)
     seen = set() if dry_run else known_markers(repo, issues)
-    actions, digest = [], []
+    actions, digest, overflow = [], [], []
+    opened = 0
     for n in result['notices']:
         if n['id'] in seen:
             continue
         kind = priority(n)
+        if kind and opened >= max_issues:
+            overflow.append(n)  # a long backfill: list the rest in the digest instead
+            continue
         if kind:
+            opened += 1
             subject = ', '.join(sorted({m['profile'] for m in n['matches'] if m['overlap']})) if kind == 'profile' \
                 else 'correction to ' + ', '.join(n['indexed_as'])
             title = f"[recall-watch] MLIT {n.get('number') or n['id']}: {n['title']} — {subject}"
@@ -742,11 +747,18 @@ def publish_scan(result: dict, repo: str, dry_run: bool) -> list[str]:
                 create_issue(repo, title[:250], body)
         else:
             digest.append(n)
-    if digest:
-        body = '\n'.join([MARKER.format(n['id']) for n in digest] + [
-            f"New MLIT notices since {result['since']} with no reviewed-profile match (largest first):", ''] +
-            [f'- {notice_line(n)}' for n in sorted(digest, key=lambda n: -(n.get('total') or 0))])
-        actions.append(f'digest comment: {len(digest)} notice(s)')
+    if digest or overflow:
+        lines = [MARKER.format(n['id']) for n in digest + overflow]
+        if overflow:
+            lines += [f'Needs review — matched a reviewed profile but not opened as an issue (limit {max_issues} per run):', '']
+            lines += [f'- {notice_line(n)}' for n in overflow] + ['']
+        if digest:
+            lines += [f"New MLIT notices since {result['since']} with no reviewed-profile match (largest first):", '']
+            lines += [f'- {notice_line(n)}' for n in sorted(digest, key=lambda n: -(n.get('total') or 0))]
+        body = '\n'.join(lines)
+        if len(body) > 60000:  # GitHub comment limit is 65,536 characters
+            body = body[:60000] + '\n\n… truncated; see the workflow artifact for the full list.'
+        actions.append(f'digest comment: {len(digest)} notice(s), {len(overflow)} over the issue limit')
         if not dry_run:
             target = next((i for i in issues if i['title'] == DIGEST_TITLE and i['state'] == 'OPEN'), None)
             if target is None:
@@ -788,6 +800,7 @@ def main(argv=None) -> int:
     p.add_argument('--repo', required=True)
     p.add_argument('--out', default='recall-watch-out')
     p.add_argument('--dry-run', action='store_true')
+    p.add_argument('--max-issues', type=int, default=10)
     d = sub.add_parser('dump')
     d.add_argument('urls', nargs='+')
     args = ap.parse_args(argv)
@@ -816,7 +829,7 @@ def main(argv=None) -> int:
     elif args.cmd == 'publish':
         actions = []
         if (out / 'scan.json').exists():
-            actions += publish_scan(json.loads((out / 'scan.json').read_text(encoding='utf-8')), args.repo, args.dry_run)
+            actions += publish_scan(json.loads((out / 'scan.json').read_text(encoding='utf-8')), args.repo, args.dry_run, args.max_issues)
         if (out / 'sources.json').exists():
             actions += publish_sources(json.loads((out / 'sources.json').read_text(encoding='utf-8')), args.repo, args.dry_run)
         print('\n'.join(actions) or 'nothing to publish')

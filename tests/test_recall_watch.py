@@ -67,6 +67,20 @@ class Matching(unittest.TestCase):
         self.assertEqual(rw.priority({'kind': 'correction', 'matches': [], 'indexed_as': ['x']}), 'correction')
 
 
+class Publishing(unittest.TestCase):
+    def notice(self, i, matched):
+        return {'id': f'jidosha08_hh_{i:06d}', 'url': 'https://www.mlit.go.jp/x', 'title': f'notice {i}', 'kind': 'recall',
+                'number': str(5000 + i), 'date': '2026-11-20', 'rows': [], 'list_pdf': None,
+                'matches': [{'profile': 'nbox', 'code': 'JF3', 'profile_years': [2017, 2023], 'overlap': True}] if matched else [],
+                'indexed_as': []}
+
+    def test_dry_run_caps_issues_and_lists_the_rest(self):
+        result = {'since': '2026-11-01', 'notices': [self.notice(i, i < 4) for i in range(6)]}
+        actions = rw.publish_scan(result, 'owner/repo', dry_run=True, max_issues=3)
+        self.assertEqual(sum(a.startswith('issue:') for a in actions), 3)
+        self.assertIn('digest comment: 2 notice(s), 1 over the issue limit', actions)
+
+
 class Facts(unittest.TestCase):
     def test_facts_ignore_layout(self):
         a = rw.facts('<p>DAA-HE12 平成28年8月25日～令和2年10月6日</p><p>289,827台</p>')
@@ -77,6 +91,7 @@ class Facts(unittest.TestCase):
     def test_listing_pages_only_checked_for_availability(self):
         self.assertTrue(rw.listing_page('https://www.nissan.co.jp/RECALL/'))
         self.assertFalse(rw.listing_page('https://www.nissan.co.jp/RECALL/DATA/report5350.html'))
+        self.assertFalse(rw.listing_page('https://www.suzuki.co.jp/recall/car/2026/0709/'))
 
 
 @unittest.skipUnless(any(FIXTURES.glob('*.json')), 'no PDF fixtures')
