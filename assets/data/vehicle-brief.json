@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "library_entry_count": 33,
+  "library_entry_count": 34,
   "profiles": [
     {
       "id": "nbox",
@@ -35,6 +35,7 @@
       "entry_ids": [
         "honda-nbox-jf3-jf4-fuel-pump",
         "honda-n-series-egr-pipe",
+        "honda-fuel-pump-wrong-packing",
         "honda-fuel-pump-recall-rework"
       ]
     },
@@ -608,6 +609,7 @@
       "entry_ids": [
         "honda-nwgn-jh-fuel-pump",
         "honda-n-series-egr-pipe",
+        "honda-fuel-pump-wrong-packing",
         "honda-fuel-pump-recall-rework"
       ]
     },
@@ -1193,6 +1195,44 @@
         }
       }
     },
+    "honda-fuel-pump-wrong-packing": {
+      "id": "honda-fuel-pump-wrong-packing",
+      "evidence_type": "recall",
+      "campaign_ids": [
+        "5667"
+      ],
+      "source_urls": [
+        "https://www.honda.co.jp/recall/auto/info/250619_5667.html",
+        "https://www.mlit.go.jp/report/press/content/001895222.pdf"
+      ],
+      "last_verified": "2026-11-29",
+      "localized": {
+        "en": {
+          "title": "Honda Odyssey, N-BOX JF4, N-WGN JH4 and others — wrong packing fitted during fuel-pump recall work (fuel may leak when the tank is full)",
+          "path": "data/known-issues/honda-fuel-pump-wrong-packing.html",
+          "scope": "- **Vehicles:** Recall 5667 lists 12,653 Honda vehicles (8 types, 7 models). Profiled here: N-BOX / N-BOX Custom DBA-JF4 and 6BA-JF4 (2,416) and N-WGN / N-WGN Custom 6BA-JH4 (93). The notice has no JF3, JF5, JF6 or JH1–JH3 row. The other 10,144 rows (Odyssey RC1/RC4, Jade FR4, N-VAN JJ2) are not profiled.\n- **Engines/components:** Fuel system: the packing (gasket) between a low-pressure fuel pump and the fuel tank, fitted during earlier fuel-pump recall work. Not a new pump defect.\n- **Production window:** 2017-07-08 to 2020-02-25 overall. Profiled subranges: N-BOX JF4 2017-07-28 to 2020-02-11 (DBA-JF4 to 2019-09-26, 6BA-JF4 from 2019-10-02); N-WGN JH4 2019-07-04 to 2020-02-25. Honda notes that the ranges include vehicles not subject to the repair.\n- **Markets:** Japan. Honda's remark says these vehicles were filed before as recalls 5395 (2023-10-13) and 5423 (2023-12-08), and are filed again because a wrong part was shipped as a remedy part. This library describes 5423 in separate entries; 5395 is not described.",
+          "issue": "When remedy parts for the earlier low-pressure fuel-pump recalls were packed, some kits contained a packing of the wrong type. On cars where that packing was fitted during the recall work, the seal between the fuel pump and the fuel tank is insufficient, and fuel may leak when the tank is full. Only cars that already had the earlier fuel-pump recall work can be concerned.",
+          "checks": [
+            "For an N-BOX JF4 or N-WGN JH4, run Honda's chassis-number lookup even if the seller says the fuel-pump recall was done: a completed 5423 record does not rule out 5667, and recall 5823 (a later redo of fuel-pump work) is a separate record again.",
+            "Ask for the 5667 dealer record separately: packing replaced with the correct part and the lock nut and other surrounding parts renewed.",
+            "Match the type and build date to the exact row; there is no JF3 or JH1–JH3 row, and the ranges include vehicles not subject to the repair. Honda notifies owners by direct mail, so rely on the lookup and the dealer record.",
+            "Ask whether anyone has noticed a smell of gasoline after refuelling and how it was handled. If the car smells of fuel, have it inspected before a test drive."
+          ]
+        },
+        "ja": {
+          "title": "ホンダ オデッセイ・N-BOX JF4・N-WGN JH4ほか — 燃料ポンプのリコール作業で異品のパッキン（満タン時に燃料漏れのおそれ）",
+          "path": "data/known-issues/honda-fuel-pump-wrong-packing.ja.html",
+          "scope": "- **車種:** 届出5667はホンダの12,653台（8型式・7車種）が対象です。この資料でプロフィールを持つのは、N-BOX／N-BOX Custom DBA-JF4・6BA-JF4（2,416台）と、N-WGN／N-WGN Custom 6BA-JH4（93台）です。JF3・JF5・JF6・JH1〜JH3の行はありません。残り10,144台の行（オデッセイ RC1/RC4、ジェイド FR4、N-VAN JJ2）はプロフィールを持ちません。\n- **エンジン/部位:** 燃料装置。以前の燃料ポンプのリコール作業で取り付けた、低圧燃料ポンプと燃料タンクの間のパッキン。ポンプの新たな不具合ではありません。\n- **生産時期:** 全体は2017年7月8日〜2020年2月25日。プロフィールを持つ車種の区間は、N-BOX JF4が2017年7月28日〜2020年2月11日（DBA-JF4は2019年9月26日まで、6BA-JF4は2019年10月2日から）、N-WGN JH4が2019年7月4日〜2020年2月25日です。範囲には改修対象ではない車両も含まれるとホンダは書いています。\n- **仕向け:** 日本。ホンダの備考によると、本件は届出5395（2023年10月13日）と5423（2023年12月8日）で届け出たもので、改善措置部品に異品を出荷したことが分かったため、組み付けられた可能性がある車両について再度届け出たものです。この資料集では5423を別資料で扱います。5395は扱っていません。",
+          "issue": "以前の低圧燃料ポンプのリコールで使う改善措置部品の梱包作業が不適切で、異品のパッキンを出荷したものがありました。リコール作業でそのパッキンを組み付けた車では、燃料ポンプと燃料タンクの間の気密が不十分になり、燃料が満タンのときに燃料が漏れるおそれがあります。対象になり得るのは、以前の燃料ポンプのリコール作業を受けた車だけです。",
+          "checks": [
+            "N-BOX JF4やN-WGN JH4では、売主が燃料ポンプのリコールは済んでいると言っても、ホンダの車台番号検索で確認する。5423が実施済みでも5667の対象外とは言えない。のちの燃料ポンプ作業のやり直しである5823も、さらに別の記録になる。",
+            "5667の販売店の作業記録（パッキンを正規品に交換し、ロックナットなどの周辺部品を新品にしたこと）を別に確認する。",
+            "型式と製作日を該当する行と照らし合わせる。JF3やJH1〜JH3の行はなく、範囲には改修対象ではない車両も含まれる。ホンダは使用者にダイレクトメール等で通知するため、対象検索と販売店の記録で確認する。",
+            "給油後にガソリンの臭いに気付いたことがあるか、どう対処したかを売主に聞く。燃料の臭いがする車は、試乗の前に点検を受けてもらう。"
+          ]
+        }
+      }
+    },
     "honda-fuel-pump-recall-rework": {
       "id": "honda-fuel-pump-recall-rework",
       "evidence_type": "recall",
@@ -1208,7 +1248,7 @@
         "en": {
           "title": "Honda N-BOX, Fit, Freed, N-WGN, Vezel, Step WGN and others — redo of faulty fuel-pump recall work (gasoline may leak)",
           "path": "data/known-issues/honda-fuel-pump-recall-rework.html",
-          "scope": "- **Vehicles:** Recall 5823 lists 3,364 Honda vehicles (55 types, 23 models). Profiled here: N-BOX JF3/JF4 (1,328), Fit GK3/GK4/GK5 and GP5/GP6 (362; no GK6 row), Freed / Freed+ GB5–GB8 (335), N-WGN JH1–JH4 (343), Vezel RU1–RU4 (212) and Step WGN RP1–RP5 (192). The other 592 rows (earlier N-BOX JF1/JF2, N-VAN, Shuttle, Odyssey, N-ONE, Grace, Accord, Jade, S660, Clarity, Legend, Civic) are not profiled.\n- **Engines/components:** Fuel system: the lock nut and packing that hold a low-pressure fuel pump fitted by earlier recall work. Not a new pump defect.\n- **Production window:** 2017-05-19 to 2020-06-17 overall. Profiled subranges: N-BOX JF3 2017-07-27 to 2020-02-11, JF4 2017-08-09 to 2019-12-12; Fit 2017-07-12 to 2019-08-30; Freed 2017-07-08 to 2019-09-03; N-WGN JH1/JH2 2017-05-19 to 2019-04-24, JH3/JH4 2019-07-04 to 2020-02-10; Vezel 2017-07-07 to 2019-09-03; Step WGN 2017-07-10 to 2019-09-03. Honda notes that the ranges include vehicles not subject to the repair.\n- **Markets:** Japan. Honda's remark says the matter was filed before as recalls 4751, 5159, 5328, 5423 and 5667, and is filed again because some replacement work was improper. This library describes only 5423, in separate entries.",
+          "scope": "- **Vehicles:** Recall 5823 lists 3,364 Honda vehicles (55 types, 23 models). Profiled here: N-BOX JF3/JF4 (1,328), Fit GK3/GK4/GK5 and GP5/GP6 (362; no GK6 row), Freed / Freed+ GB5–GB8 (335), N-WGN JH1–JH4 (343), Vezel RU1–RU4 (212) and Step WGN RP1–RP5 (192). The other 592 rows (earlier N-BOX JF1/JF2, N-VAN, Shuttle, Odyssey, N-ONE, Grace, Accord, Jade, S660, Clarity, Legend, Civic) are not profiled.\n- **Engines/components:** Fuel system: the lock nut and packing that hold a low-pressure fuel pump fitted by earlier recall work. Not a new pump defect.\n- **Production window:** 2017-05-19 to 2020-06-17 overall. Profiled subranges: N-BOX JF3 2017-07-27 to 2020-02-11, JF4 2017-08-09 to 2019-12-12; Fit 2017-07-12 to 2019-08-30; Freed 2017-07-08 to 2019-09-03; N-WGN JH1/JH2 2017-05-19 to 2019-04-24, JH3/JH4 2019-07-04 to 2020-02-10; Vezel 2017-07-07 to 2019-09-03; Step WGN 2017-07-10 to 2019-09-03. Honda notes that the ranges include vehicles not subject to the repair.\n- **Markets:** Japan. Honda's remark says the matter was filed before as recalls 4751, 5159, 5328, 5423 and 5667, and is filed again because some replacement work was improper. This library describes 5423 and 5667 in separate entries.",
           "issue": "Some low-pressure fuel pumps replaced as recall work were fitted improperly: the lock nut, a part meant to be replaced, was reused, and the parts were tightened after assembly without the specified tool. Used in this state, the seal can lose its tightness and gasoline can leak from the pump mounting. Only cars that already had earlier fuel-pump recall work are concerned.",
           "checks": [
             "Run Honda's chassis-number lookup even if the seller says the fuel-pump recall was done: a completed record for 5423 or an earlier fuel-pump notice does not rule out 5823.",
@@ -1220,7 +1260,7 @@
         "ja": {
           "title": "ホンダ N-BOX・フィット・フリード・N-WGN・ヴェゼル・ステップワゴンほか — 低圧燃料ポンプのリコール作業のやり直し（ガソリン漏れのおそれ）",
           "path": "data/known-issues/honda-fuel-pump-recall-rework.ja.html",
-          "scope": "- **車種:** 届出5823はホンダの3,364台（55型式・23車種）が対象です。この資料でプロフィールを持つのは、N-BOX JF3/JF4（1,328台）、フィット GK3/GK4/GK5・GP5/GP6（362台。GK6の行はありません）、フリード／フリード+ GB5〜GB8（335台）、N-WGN JH1〜JH4（343台）、ヴェゼル RU1〜RU4（212台）、ステップワゴン RP1〜RP5（192台）です。残り592台の行（先代N-BOXのJF1/JF2、N-VAN、シャトル、オデッセイ、N-ONE、グレイス、アコード、ジェイド、S660、クラリティ、レジェンド、シビック）はプロフィールを持ちません。\n- **エンジン/部位:** 燃料装置。以前のリコール作業で取り付けた低圧燃料ポンプを固定するロックナットとパッキン。ポンプの新たな不具合ではありません。\n- **生産時期:** 全体は2017年5月19日〜2020年6月17日。プロフィールを持つ車種の区間は、N-BOX JF3が2017年7月27日〜2020年2月11日、JF4が2017年8月9日〜2019年12月12日、フィットが2017年7月12日〜2019年8月30日、フリードが2017年7月8日〜2019年9月3日、N-WGN JH1/JH2が2017年5月19日〜2019年4月24日、JH3/JH4が2019年7月4日〜2020年2月10日、ヴェゼルが2017年7月7日〜2019年9月3日、ステップワゴンが2017年7月10日〜2019年9月3日です。範囲には対象とならない車両も含まれる場合があるとホンダは書いています。\n- **仕向け:** 日本。ホンダの備考によると、本件は届出4751・5159・5328・5423・5667で届け出たもので、一部の車両で部品の交換作業が不適切だったため再度届け出たものです。この資料集が扱うのは、別資料の5423だけです。",
+          "scope": "- **車種:** 届出5823はホンダの3,364台（55型式・23車種）が対象です。この資料でプロフィールを持つのは、N-BOX JF3/JF4（1,328台）、フィット GK3/GK4/GK5・GP5/GP6（362台。GK6の行はありません）、フリード／フリード+ GB5〜GB8（335台）、N-WGN JH1〜JH4（343台）、ヴェゼル RU1〜RU4（212台）、ステップワゴン RP1〜RP5（192台）です。残り592台の行（先代N-BOXのJF1/JF2、N-VAN、シャトル、オデッセイ、N-ONE、グレイス、アコード、ジェイド、S660、クラリティ、レジェンド、シビック）はプロフィールを持ちません。\n- **エンジン/部位:** 燃料装置。以前のリコール作業で取り付けた低圧燃料ポンプを固定するロックナットとパッキン。ポンプの新たな不具合ではありません。\n- **生産時期:** 全体は2017年5月19日〜2020年6月17日。プロフィールを持つ車種の区間は、N-BOX JF3が2017年7月27日〜2020年2月11日、JF4が2017年8月9日〜2019年12月12日、フィットが2017年7月12日〜2019年8月30日、フリードが2017年7月8日〜2019年9月3日、N-WGN JH1/JH2が2017年5月19日〜2019年4月24日、JH3/JH4が2019年7月4日〜2020年2月10日、ヴェゼルが2017年7月7日〜2019年9月3日、ステップワゴンが2017年7月10日〜2019年9月3日です。範囲には対象とならない車両も含まれる場合があるとホンダは書いています。\n- **仕向け:** 日本。ホンダの備考によると、本件は届出4751・5159・5328・5423・5667で届け出たもので、一部の車両で部品の交換作業が不適切だったため再度届け出たものです。この資料集では、5423と5667を別資料で扱います。",
           "issue": "リコール作業で交換した低圧燃料ポンプの一部で作業が不適切でした。交換部品であるロックナットを再利用し、部品の組付け後に指定工具を使わずに締め付けたものがあります。そのまま使い続けると気密保持力が下がり、ポンプの固定部からガソリンが漏れるおそれがあります。対象は、以前の燃料ポンプのリコール作業を受けた車だけです。",
           "checks": [
             "売主が燃料ポンプのリコールは済んでいると言っても、ホンダの車台番号検索で確認する。5423や以前の燃料ポンプの届出が実施済みでも、5823の対象外とは言えない。",

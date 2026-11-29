@@ -26,6 +26,7 @@ profiles:
   entry_ids:
   - honda-nbox-jf3-jf4-fuel-pump
   - honda-n-series-egr-pipe
+  - honda-fuel-pump-wrong-packing
   - honda-fuel-pump-recall-rework
 - id: nbox-jf5
   label:
@@ -400,6 +401,7 @@ profiles:
   entry_ids:
   - honda-nwgn-jh-fuel-pump
   - honda-n-series-egr-pipe
+  - honda-fuel-pump-wrong-packing
   - honda-fuel-pump-recall-rework
 - id: stepwgn-rp
   label:
