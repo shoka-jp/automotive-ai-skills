@@ -20,6 +20,9 @@ Checks:
   8. every skill can be packaged for Claude.ai (scripts/package_skills.py):
      a valid name and a description of at most 200 characters, from
      SKILL.md or skill.yaml `claude_ai_description`
+  9. counts quoted in pages, READMEs and site metadata ("23 Japan-market
+     profiles", "nineteen source-reviewed entries", "29件") match the
+     profiles, the entries they reference and the index
 
 Exit code 0 = all checks pass; 1 = at least one failure (each printed).
 """
@@ -207,6 +210,67 @@ def check_claude_ai_packaging() -> None:
                 fail(f"Claude.ai packaging: {folder.name}.zip lacks README.md, which SKILL.md asks Claude to read")
 
 
+SMALL_NUMBERS = {word: value for value, word in enumerate(
+    "zero one two three four five six seven eight nine ten eleven twelve thirteen "
+    "fourteen fifteen sixteen seventeen eighteen nineteen".split())}
+TENS = {"twenty": 20, "thirty": 30, "forty": 40, "fifty": 50,
+        "sixty": 60, "seventy": 70, "eighty": 80, "ninety": 90}
+
+
+def number_value(text: str) -> int | None:
+    """Read 29, 'Nineteen' or 'twenty-three'; None for other words."""
+    word = text.lower()
+    if word.isdigit():
+        return int(word)
+    if word in SMALL_NUMBERS:
+        return SMALL_NUMBERS[word]
+    tens, _, unit = word.partition("-")
+    if tens in TENS and (not unit or 0 < SMALL_NUMBERS.get(unit, 0) < 10):
+        return TENS[tens] + SMALL_NUMBERS.get(unit, 0)
+    return None
+
+
+NUM = r"(\d+|[A-Za-z]+(?:-[A-Za-z]+)?)"
+# (what is counted, pattern); each pattern's first group is the quoted number.
+COUNT_PHRASES = [
+    ("profiles", re.compile(rf"\b{NUM} Japan-market (?:vehicle )?profiles", re.I)),
+    ("profiles", re.compile(r"日本向け(\d+)車種")),
+    ("profiles", re.compile(r'class="brief-spec"><strong>(\d+) / ')),
+    ("reviewed", re.compile(rf"\b{NUM} source-reviewed entries", re.I)),
+    ("reviewed", re.compile(r"出典を確認した\**(\d+)件")),
+    # "entries" alone is too common, so only the phrasings that quote the whole library.
+    ("library", re.compile(rf"(?:library has|index:|Browse|verification:) {NUM} (?:bilingual )?"
+                           rf"(?:model-specific )?entries|\b{NUM} entries covering", re.I)),
+    ("library", re.compile(r"資料全体は(\d+)件|(\d+)件収録|既知問題と確認事項：(\d+)件")),
+]
+# Release notes keep the counts of their own date.
+COUNT_SKIP = {"CHANGELOG.md"}
+COUNT_SKIP_DIRS = {".git", ".github", "node_modules", "_site", "vendor"}
+
+
+def check_published_counts() -> None:
+    entries = yaml.safe_load((ROOT / "data/known-issues/index.yaml").read_text(encoding="utf-8"))["entries"]
+    profiles = yaml.safe_load((ROOT / "data/vehicle-profiles.yaml").read_text(encoding="utf-8"))["profiles"]
+    actual = {
+        "profiles": len(profiles),
+        "reviewed": len({key for profile in profiles for key in profile["entry_ids"]}),
+        "library": len(entries),
+    }
+    for path in sorted(ROOT.rglob("*")):
+        rel = path.relative_to(ROOT)
+        if (path.suffix not in {".md", ".html", ".yml", ".txt"} or not path.is_file()
+                or rel.name in COUNT_SKIP or COUNT_SKIP_DIRS & set(rel.parts)):
+            continue
+        for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            for kind, pattern in COUNT_PHRASES:
+                for match in pattern.finditer(line):
+                    quoted = next(g for g in match.groups() if g)
+                    value = number_value(quoted)
+                    if value is not None and value != actual[kind]:
+                        fail(f"{rel}:{number}: '{match.group(0)}' but the data has "
+                             f"{actual[kind]} ({kind}); update the quoted count")
+
+
 def main() -> int:
     check_known_issues_index()
     check_skill_folders()
@@ -214,6 +278,7 @@ def main() -> int:
     check_skill_tables()
     check_landing_languages()
     check_claude_ai_packaging()
+    check_published_counts()
     if ERRORS:
         print(f"FAIL: {len(ERRORS)} problem(s) found\n")
         for err in ERRORS:

@@ -38,7 +38,7 @@ The full library has 29 entries. The builder initially selects **19 source-revie
 
 1. Submit a [vehicle request](https://github.com/shoka-jp/automotive-ai-skills/issues/new?template=vehicle-request.yml) or a [documented finding](https://github.com/shoka-jp/automotive-ai-skills/issues/new?template=verified-finding.yml). Remove identifying details and separate observation, diagnosis, repair and outcome.
 2. A maintainer verifies public sources, original market, exact variant and dates. A report stays unverified until reviewed; one case does not establish a failure rate.
-3. Update both language entries and the structured index. Add a profile in `data/vehicle-profiles.yaml` only when evidence supports it.
+3. Update both language entries and the structured index. Add a profile in `data/vehicle-profiles.yaml` only when evidence supports it. When the counts change, update the pages that quote them; `python scripts/validate_repo.py` lists any quoted count that no longer matches the data.
 4. Add a regression case for the mistake or boundary. Rebuild with `python scripts/build_brief_data.py` and review the actual brief.
 5. Merge after checks and document the change. Recheck outdated sources before extending coverage.
 

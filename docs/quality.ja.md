@@ -40,7 +40,7 @@ npm test
 
 1. [車種リクエスト](https://github.com/shoka-jp/automotive-ai-skills/issues/new?template=vehicle-request.yml)または[根拠と確認結果](https://github.com/shoka-jp/automotive-ai-skills/issues/new?template=verified-finding.yml)を投稿します。個人・車両を特定する情報を除き、観察・診断・修理・結果を分けます。
 2. メンテナーが公開資料、元の仕向け、仕様、製作期間を確認します。確認前は未検証として扱い、1台の経験から発生率を推定しません。
-3. 日英の本文と構造化インデックスを更新します。根拠が揃った車種を `data/vehicle-profiles.yaml` に追加します。
+3. 日英の本文と構造化インデックスを更新します。根拠が揃った車種を `data/vehicle-profiles.yaml` に追加します。件数が変わったら、件数を書いたページも更新します。`python scripts/validate_repo.py` が、データと合わない件数の箇所を示します。
 4. 間違えやすい条件を再現テストに追加します。`python scripts/build_brief_data.py` で配信用データを作り直し、質問文を確認します。
 5. 検証後に統合し、変更履歴に記録します。対象を広げる前に古い出典を再確認します。
 
