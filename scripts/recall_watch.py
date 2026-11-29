@@ -217,47 +217,113 @@ def parse_press(html_text: str, url: str) -> dict:
 
 
 # ---------------------------------------------------------------- notice table
+#
+# MLIT notice PDFs ("リコール届出一覧表" / "改善対策届出一覧表") have two ruled
+# tables: a label/value block (number, filer, part, defects, accidents, ...)
+# and the list of vehicles (maker, type, name, chassis range + production
+# period, count, note). Labels are often spaced out ("不 具 合 件 数"), merged
+# cells come back as None, and long lists continue on the next page without a
+# header row.
 
-HEADER_FIELDS = {
-    'number': r'(?:届出番号|番\s*号)\s*[:：]?\s*((?:外|改)?\s*-?\s*[0-9]{1,5})',
-    'filed': r'届出日\s*[:：]?\s*((?:令和|平成)\s*(?:元|\d{1,2})\s*年\s*\d{1,2}\s*月\s*\d{1,2}\s*日)',
-    'maker': r'(?:届出者の氏名又は名称|製作者等の氏名又は名称|届出者)\s*[:：]?\s*(\S+)',
-    'part': r'不具合の部位\s*(?:[(（]部品名[)）])?\s*[:：]?\s*(.+)',
-    'defects': r'不具合件数\s*[:：]?\s*([0-9,]+)\s*件',
-    'accidents': r'事故の有無\s*[:：]?\s*(\S+?)(?:\s|発見|$)',
-    'motive': r'発見の動機\s*[:：]?\s*(.+?)(?:。|$)',
-}
+def squash(value) -> str:
+    """Remove all whitespace (labels are often letter-spaced)."""
+    return re.sub(r'\s+', '', nfkc(value))
 
 
-def header(text: str) -> dict:
-    text = nfkc(text)
+def joined(value) -> str:
+    """Japanese cell text wraps mid-word; drop the line breaks."""
+    return squash(value).strip('「」｢｣')
+
+
+LABELS = [
+    ('number', ('届出番号',)),
+    ('start_date', ('開始日',)),
+    ('maker', ('届出者の氏名又は名称', '届出者')),
+    ('part', ('不具合の部位',)),
+    ('defects', ('不具合件数',)),
+    ('accidents', ('事故の有無',)),
+    ('motive', ('発見の動機',)),
+]
+
+
+def label_key(cell) -> str | None:
+    text = squash(cell)
+    if not text or len(text) > 40:
+        return None
+    for key, words in LABELS:
+        if any(w in text for w in words):
+            return key
+    return None
+
+
+def header_from_tables(tables: list) -> dict:
     out = {}
-    for key, pattern in HEADER_FIELDS.items():
-        m = re.search(pattern, text, re.M)
-        if not m:
-            continue
-        value = one_line(m.group(1))
-        if key == 'number':
-            value = value.replace(' ', '')
-        elif key == 'filed':
-            value = dates_in(value)[0] if dates_in(value) else value
-        elif key == 'defects':
-            value = to_int(value)
-        out[key] = value
-    total = re.search(r'合計\s*([0-9,]+)\s*台', text)
+    for table in tables:
+        for row in table:
+            cells = [c for c in row if c is not None and squash(c)]
+            i = 0
+            while i < len(cells) - 1:
+                key = label_key(cells[i])
+                if key and key not in out and not label_key(cells[i + 1]):
+                    out[key] = cells[i + 1]
+                    i += 2
+                else:
+                    i += 1
+    clean = {}
+    if 'number' in out:
+        m = re.search(r'(外|改)?\s*-?\s*(\d{1,5})', squash(out['number']))
+        if m:
+            clean['number'] = (m.group(1) or '') + m.group(2) if not m.group(1) else f'{m.group(1)}-{m.group(2)}'
+    if 'start_date' in out:
+        d = dates_in(out['start_date'])
+        clean['start_date'] = d[0] if d else one_line(out['start_date'])
+    if 'maker' in out:
+        clean['maker'] = nfkc(out['maker']).split()[0] if nfkc(out['maker']).split() else ''
+    if 'part' in out:
+        clean['part'] = joined(out['part'])
+    if 'defects' in out:
+        clean['defects_text'] = squash(out['defects'])
+        nums = [int(n.replace(',', '')) for n in re.findall(r'(\d[\d,]*)件', squash(out['defects']))]
+        clean['defects'] = sum(nums) if nums else None
+    if 'accidents' in out:
+        clean['accidents'] = squash(out['accidents'])
+    if 'motive' in out:
+        clean['motive'] = joined(out['motive']).rstrip('。')
+    return clean
+
+
+def header(text: str, tables: list | None = None) -> dict:
+    out = header_from_tables(tables or [])
+    flat = nfkc(text)
+    if 'number' not in out:
+        m = re.search(r'届出番号\s*[:：]?\s*(\d{3,5})', flat)
+        if m:
+            out['number'] = m.group(1)
+    m = re.search(r'届出日\s*[:：]?\s*((?:令和|平成)\s*(?:元|\d{1,2})\s*年\s*\d{1,2}\s*月\s*\d{1,2}\s*日)', flat)
+    if m and dates_in(m.group(1)):
+        out['filed'] = dates_in(m.group(1))[0]
+    if 'defects' not in out:
+        m = re.search(r'不具合件数\s*[:：]?\s*([0-9,]+)\s*件', flat)
+        if m:
+            out['defects'] = to_int(m.group(1))
+    if 'accidents' not in out:
+        m = re.search(r'事故の有無\s*[:：]?\s*(\S+?)(?:\s|発見|$)', flat, re.M)
+        if m:
+            out['accidents'] = m.group(1)
+    total = re.search(r'(?:合計|計)\s*([0-9,]+)\s*台', flat)
     if total:
         out['total'] = to_int(total.group(1))
     return out
 
 
 COLUMN_KEYS = [('maker', ('車名',)), ('type', ('型式',)), ('name', ('通称名',)),
-               ('range', ('車台番号',)), ('period', ('製作期間',)), ('count', ('台数',)), ('note', ('備考',))]
+               ('range', ('車台番号', 'シリアル番号')), ('period', ('製作期間',)), ('count', ('台数',)), ('note', ('備考',))]
 
 
 def column_map(row: list) -> dict:
     cols = {}
     for i, cell in enumerate(row):
-        cell = one_line(cell)
+        cell = squash(cell)
         for key, words in COLUMN_KEYS:
             if key not in cols and any(w in cell for w in words):
                 cols[key] = i
@@ -265,48 +331,72 @@ def column_map(row: list) -> dict:
     return cols
 
 
-def split_lines(cell) -> list[str]:
-    return [line.strip() for line in nfkc(cell).split('\n') if line.strip()]
+SINGLE_RE = re.compile(f'^\\s*({CHASSIS})\\s*$', re.M)
+
+
+def cell_periods(text: str) -> list[tuple[str, str]]:
+    """Ranges like 平成29年7月8日～平成29年7月17日, or a single build date."""
+    found = periods_in(text)
+    if found:
+        return found
+    single = dates_in(text)
+    return [(single[0], single[0])] if len(single) == 1 else []
+
+
+def cell_ranges(text: str) -> list[tuple[str, str]]:
+    found = chassis_ranges(text)
+    if found:
+        return found
+    singles = [m for m in SINGLE_RE.findall(PERIOD_RE.sub(' ', nfkc(text))) if re.search(r'\d{3}', m)]
+    return [(singles[0], singles[0])] if singles else []
 
 
 def rows_from_tables(tables: list) -> list[dict]:
-    rows = []
+    rows, cols, carry = [], None, {}
     for table in tables:
-        cols, carry = None, {}
+        width = max((len(r) for r in table), default=0)
+        found_header = False
         for raw in table:
-            cells = ['' if c is None else c for c in raw]
+            found = column_map(raw)
+            if 'type' in found and ('range' in found or 'period' in found):
+                cols, carry, found_header = found, {}, True
+                continue
             if cols is None:
-                found = column_map(cells)
-                if 'type' in found and ('range' in found or 'period' in found):
-                    cols = found
                 continue
-            get = lambda key: cells[cols[key]] if key in cols and cols[key] < len(cells) else ''
-            for key in ('maker', 'type', 'name'):
-                if one_line(get(key)):
-                    carry[key] = get(key)
-            joined = '\n'.join(nfkc(c) for c in cells)
-            if re.search(r'合計|[(（]計', joined) and not chassis_ranges(get('range')):
+            if not found_header and width <= max(cols.values()):
+                break  # a different table, not a continuation of the vehicle list
+            cell = lambda key: raw[cols[key]] if key in cols and cols[key] < len(raw) else None
+            for key in ('maker', 'type', 'name', 'note'):
+                value = cell(key)
+                if value is not None:
+                    carry[key] = value
+            range_text = nfkc(cell('range') or '')
+            period_text = nfkc(cell('period') or range_text)
+            if re.search(r'[(（]\s*計|合計|全体の範囲', squash(range_text) + squash(cell('type')) + squash(cell('count'))):
                 continue
-            ranges = chassis_ranges(get('range') or joined)
-            periods = periods_in(get('period') or get('range') or joined)
+            periods = cell_periods(period_text)
             if not periods:
                 continue
-            counts = [to_int(x) for x in re.findall(r'\d{1,3}(?:,\d{3})+|\d+', nfkc(get('count')))]
-            types = [t for t in TYPE_RE.findall(nfkc(carry.get('type', '')))] or split_lines(carry.get('type', ''))
+            ranges = cell_ranges(range_text)
+            counts = [to_int(x) for x in re.findall(r'\d{1,3}(?:,\d{3})+|\d+', nfkc(cell('count') or ''))]
+            types = TYPE_RE.findall(nfkc(carry.get('type') or '')) or split_lines(carry.get('type') or '')
             for i, period in enumerate(periods):
-                type_code = types[min(i, len(types) - 1)] if types else ''
                 rows.append({
-                    'maker': one_line(carry.get('maker')),
-                    'type': one_line(type_code),
-                    'types': [one_line(t) for t in types],
-                    'code': code_of(type_code) if type_code else '',
-                    'name': one_line(carry.get('name')),
+                    'maker': joined(carry.get('maker')),
+                    'type': types[min(i, len(types) - 1)] if types else '',
+                    'types': types,
+                    'code': code_of(types[min(i, len(types) - 1)]) if types else '',
+                    'name': joined(carry.get('name')),
                     'chassis': list(ranges[i]) if i < len(ranges) else None,
                     'start': period[0], 'end': period[1],
                     'count': counts[i] if i < len(counts) else None,
-                    'note': one_line(get('note')),
+                    'note': joined(carry.get('note')),
                 })
     return rows
+
+
+def split_lines(cell) -> list[str]:
+    return [line.strip() for line in nfkc(cell).split('\n') if line.strip()]
 
 
 def rows_from_text(text: str) -> list[dict]:
@@ -317,10 +407,12 @@ def rows_from_text(text: str) -> list[dict]:
     pos = 0
     for m in PERIOD_RE.finditer(text):
         window = text[pos:m.start()]
-        types = TYPE_RE.findall(window)
+        types = [t for t in TYPE_RE.findall(window) if not CHASSIS_RE.search(t)]
+        ranges = chassis_ranges(window)
+        range_ends = {b for _, b in ranges} | {a for a, _ in ranges}
+        types = [t for t in types if t not in range_ends]
         if types:
             last_type = types[-1]
-        ranges = chassis_ranges(window)
         after = text[m.end():m.end() + 30]
         count = re.match(r'\s*(\d{1,3}(?:,\d{3})+|\d+)', after)
         p = periods_in(m.group(0))[0]
@@ -333,7 +425,7 @@ def rows_from_text(text: str) -> list[dict]:
 
 
 def parse_notice_pdf(text: str, tables: list) -> dict:
-    out = header(text)
+    out = header(text, tables)
     rows = rows_from_tables(tables)
     out['rows'] = rows if rows else rows_from_text(text)
     out['row_source'] = 'table' if rows else 'text'
