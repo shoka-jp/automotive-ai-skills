@@ -120,6 +120,27 @@ class Matching(unittest.TestCase):
         self.assertEqual(rw.match_profiles(others, self.profiles), [])
         self.assertEqual(rw.indexed_campaigns(rw.repo_index())['5667'], ['honda-fuel-pump-wrong-packing'])
 
+    def test_subaru_5434_rows_match_only_the_brz_and_86_profiles(self):
+        # Recall 5434 (low-pressure fuel pump), filed by Subaru: the BRZ rows are Subaru's and the
+        # 86 rows Toyota's; the XV, Impreza, Forester, Levorg, Legacy and WRX rows are not profiled.
+        maker = lambda name: lambda code, start, end: {**self.row(code, start, end), 'maker': name}
+        subaru, toyota = maker('スバル'), maker('トヨタ')
+        rows = [subaru('DBA-ZC6', '2017-07-10', '2019-04-02'), subaru('４ＢＡ－ＺＣ６', '2019-04-03', '2019-08-07'),
+                toyota('DBA-ZN6', '2017-07-10', '2019-04-02'), toyota('4BA-ZN6', '2019-04-03', '2019-08-09')]
+        self.assertEqual([(h['profile'], h['code'], h['overlap']) for h in rw.match_profiles(rows, self.profiles)],
+                         [('86', 'ZN6', True), ('brz', 'ZC6', True)])
+        # The BRZ cars that may have an affected replacement pump fall inside the BRZ window; the 86
+        # has no row for 2014-2016 builds, so such a row would be outside both of its windows.
+        self.assertTrue(rw.match_profiles([subaru('DBA-ZC6', '2012-03-13', '2017-06-19')], self.profiles)[0]['overlap'])
+        self.assertFalse(rw.match_profiles([toyota('DBA-ZN6', '2014-01-01', '2016-12-31')], self.profiles)[0]['overlap'])
+        others = [subaru('DBA-GT7', '2017-07-05', '2019-07-31'), subaru('5AA-GTE', '2018-09-12', '2019-07-31'),
+                  subaru('5BA-SK9', '2018-07-03', '2019-08-01'), subaru('DBA-SJG', '2017-07-07', '2018-04-20'),
+                  subaru('DBA-GK3', '2017-07-13', '2019-07-31'), subaru('DBA-VM4', '2017-07-12', '2020-01-08'),
+                  subaru('DBA-BS9', '2017-07-12', '2019-08-07'), subaru('DBA-VAG', '2017-07-07', '2019-08-08')]
+        # Subaru's GK3 Impreza row must not reach the Honda Fit GK3 profile.
+        self.assertEqual(rw.match_profiles(others, self.profiles), [])
+        self.assertEqual(rw.indexed_campaigns(rw.repo_index())['5434'], ['subaru-low-pressure-fuel-pump'])
+
     def test_same_code_from_another_maker_is_not_a_match(self):
         subaru_gk3 = {**self.row('5AA-GK3', '2018-01-01', '2020-01-01'), 'maker': 'スバル'}
         self.assertEqual(rw.match_profiles([subaru_gk3], self.profiles), [])

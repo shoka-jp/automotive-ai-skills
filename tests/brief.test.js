@@ -398,6 +398,46 @@ test('Honda recall 5667 (wrong packing fitted during fuel-pump recall work) join
     assert.equal(resolveProfile(data, code), null, 'must not guess: ' + code);
   }
 });
+test('Subaru recall 5434 (low-pressure fuel pump) joins the 86 and BRZ profiles with its own windows', () => {
+  const ids = vehicle => selectReferences(data, { vehicle, market: 'Japan' }).references.map(x => x.id);
+  const entry = 'subaru-low-pressure-fuel-pump';
+  // Filing order: 4361 (valve springs), then 5434.
+  for (const vehicle of ['86', 'brz']) assert.deepEqual(ids(vehicle), ['toyota-86-subaru-brz-valve-spring', entry], vehicle);
+  for (const profile of data.profiles.filter(p => !['86', 'brz'].includes(p.id))) {
+    assert.ok(!profile.entry_ids.includes(entry), profile.id);
+  }
+  // 5434 lists DBA/4BA-ZN6 built 2017-07-10 to 2019-08-09 and DBA/4BA-ZC6 to 2019-08-07; the BRZ
+  // also has 64 DBA-ZC6 built 2012-03-13 to 2017-06-19 that may have an affected replacement pump.
+  const inside = [['DBA-ZN6', 2012], ['DBA-ZN6', 2013], ['DBA-ZN6', 2017], ['4BA-ZN6', 2019], ['ZN6', 2018],
+    ['DBA-ZC6', 2012], ['DBA-ZC6', 2015], ['DBA-ZC6', 2017], ['4BA-ZC6', 2019]];
+  for (const [code, year] of inside) {
+    const r = selectReferences(data, { vehicle: code, year: String(year), market: 'Japan' });
+    assert.equal(r.status, 'candidate', code + '/' + year);
+    assert.ok(r.references.some(x => x.id === entry), code + '/' + year);
+  }
+  // The 86 has no row in either table for 2014-2016 builds, and neither model has a row after 2019.
+  for (const [code, year] of [['DBA-ZN6', 2014], ['DBA-ZN6', 2016], ['4BA-ZN6', 2020], ['4BA-ZC6', 2020], ['DBA-ZC6', 2011]]) {
+    assert.equal(selectReferences(data, { vehicle: code, year: String(year), market: 'Japan' }).status, 'outside-years', code + '/' + year);
+  }
+  assert.equal(selectReferences(data, { vehicle: '86', code: 'ZN6', year: '2015', market: 'Japan' }).status, 'outside-years');
+  const brz = makeBrief(data, { vehicle: '4BA-ZC6', year: '2019', market: 'Japan', task: 'buy' }, options);
+  for (const n of ['4361', '5434']) assert.match(brz.text, new RegExp('Notice IDs: ' + n));
+  assert.match(brz.text, /4BA-ZC6 2019-04-03 to 2019-08-07/);
+  // The scope names the earlier recall 4994 and the replacement-pump rows.
+  assert.match(brz.text, /recall 4994 \(2021-07-29\)/);
+  assert.match(brz.text, /64 BRZ DBA-ZC6 built 2012-03-13 to 2017-06-19/);
+  const gt86 = makeBrief(data, { vehicle: 'DBA-ZN6', year: '2018', market: 'Japan', task: 'recall', lang: 'ja' }, options);
+  assert.match(gt86.text, /届出番号: 5434/);
+  assert.match(gt86.text, /インペラ/);
+  assert.match(gt86.text, /86 DBA-ZN6が2017年7月10日〜2019年4月2日/);
+  assert.equal(selectReferences(data, { vehicle: 'DBA-ZN6', year: '2018', market: 'other' }).references.length, 0);
+  // The XV, Impreza, Forester, Levorg, Legacy and WRX rows are in the entry but are not profiled.
+  // (GK2/GK3/GK6/GK7 Impreza codes are left out: GK3 is also a Honda Fit code.)
+  for (const code of ['XV', 'Impreza', 'インプレッサ', 'Forester', 'フォレスター', 'Levorg', 'レヴォーグ', 'Legacy', 'WRX',
+    'DBA-GT7', 'DBA-GT3', '5AA-GTE', '5BA-SK9', '5AA-SKE', 'DBA-SJG', 'DBA-VM4', 'DBA-VMG', 'DBA-BS9', 'DBA-BN9', 'DBA-VAG']) {
+    assert.equal(resolveProfile(data, code), null, 'must not guess: ' + code);
+  }
+});
 test('Sienta 170 and Suzuki kei profiles keep recall-row windows and every type prefix', () => {
   const cases = [
     ...['NSP170G', 'NSP172G', 'NCP175G'].flatMap(code => ['DBA', '5BA', '3BA'].map(p => ['sienta-170', `${p}-${code}`, 2015, 2021])),

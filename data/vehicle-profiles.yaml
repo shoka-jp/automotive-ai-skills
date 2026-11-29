@@ -151,12 +151,21 @@ profiles:
   - ZN6
   market: Japan
   variants:
+  # Recall 4361 lists ZN6 built 2012-03-12 to 2013-07-02; recall 5434 lists
+  # DBA-ZN6 and 4BA-ZN6 built 2017-07-10 to 2019-08-09. ZN6 built between those
+  # windows is in neither table (5434 also covers replacement pumps that cannot
+  # be traced to a car; see the entry).
   - code: ZN6
     years:
     - 2012
     - 2013
+  - code: ZN6
+    years:
+    - 2017
+    - 2019
   entry_ids:
   - toyota-86-subaru-brz-valve-spring
+  - subaru-low-pressure-fuel-pump
 - id: brz
   label:
     en: Subaru BRZ ZC6
@@ -167,12 +176,17 @@ profiles:
   - ZC6
   market: Japan
   variants:
+  # Recall 4361 lists ZC6 built 2012-03-09 to 2013-07-02; recall 5434 lists
+  # DBA-ZC6 and 4BA-ZC6 built 2017-07-10 to 2019-08-07, and 64 DBA-ZC6 built
+  # 2012-03-13 to 2017-06-19 identified as possibly fitted with an affected
+  # replacement pump.
   - code: ZC6
     years:
     - 2012
-    - 2013
+    - 2019
   entry_ids:
   - toyota-86-subaru-brz-valve-spring
+  - subaru-low-pressure-fuel-pump
 - id: stepwgn
   label:
     en: Honda Step WGN RK
