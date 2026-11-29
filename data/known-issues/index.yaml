@@ -501,6 +501,31 @@ entries:
     files:
       en: suzuki-spacia-hustler-crank-pulley-bolt.md
       ja: suzuki-spacia-hustler-crank-pulley-bolt.ja.md
+  - id: suzuki-spacia-mk54s-mk94s-body-control-module
+    title: Suzuki Spacia MK54S / MK94S — body control module recall
+    make: Suzuki
+    platform: MK54S / MK94S
+    models: Spacia MK54S, Spacia MK94S
+    years: 2024 (December 2024 builds only; code-specific subranges)
+    severity: major
+    tags:
+    - electrical
+    - body-control-module
+    - no-start
+    - recall
+    - kei-car
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '5635'
+    source_urls:
+    - https://www.suzuki.co.jp/recall/car/2025/0403a/
+    - https://www.mlit.go.jp/report/press/content/001881653.pdf
+    last_verified: '2026-11-29'
+    files:
+      en: suzuki-spacia-mk54s-mk94s-body-control-module.md
+      ja: suzuki-spacia-mk54s-mk94s-body-control-module.ja.md
   - id: nissan-epower-blowby-hose
     title: Nissan Note e-POWER E12, Serena e-POWER C27 and Kicks P15 — blow-by hose recall
     make: Nissan
