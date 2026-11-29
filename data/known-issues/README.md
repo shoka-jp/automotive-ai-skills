@@ -2,7 +2,7 @@
 
 **English** | [日本語](./README.ja.md)
 
-A collection of **32 model-specific issue and verification entries**. Match the platform, production period, and market before using them to inform an AI conversation or a pre-purchase check.
+A collection of **33 model-specific issue and verification entries**. Match the platform, production period, and market before using them to inform an AI conversation or a pre-purchase check.
 
 Each entry is one Markdown file describing one issue on one platform (model/generation/engine). Entries are designed to be pasted into an AI session alongside a skill, or read directly by a buyer or owner.
 
@@ -62,6 +62,7 @@ Japanese-language entries are welcome — use [`TEMPLATE.ja.md`](./TEMPLATE.ja.m
 | [Nissan Serena e-POWER C27 — engine room harness recall](./nissan-serena-c27-epower-engine-harness.md) | Japan: HC27 / HFC27 (e-POWER); 2017-2021 (code-specific subranges only) | Critical | [あり](./nissan-serena-c27-epower-engine-harness.ja.md) |
 | [Nissan e-POWER models and Leaf — vehicle control module recall (acceleration after cruise control)](./nissan-epower-vcm-cruise-control.md) | Japan: HE12 / SNE12 / E13 / SNE13 / FE13 / FSNE13 / HC27 / HFC27 / ZE1 / P15; 2017-2023 (code- and equipment-specific) | Critical | [あり](./nissan-epower-vcm-cruise-control.ja.md) |
 | [Honda N-BOX, N-WGN, N-VAN and N-ONE — EGR recall (engine may stall)](./honda-n-series-egr-pipe.md) | Japan: JF3 / JF4 / JF5 / JF6 / JH3 / JH4 / JJ1 / JJ2 / JG3 / JG4; 2017-2024 (code-specific subranges only) | Critical | [あり](./honda-n-series-egr-pipe.ja.md) |
+| [Honda N-BOX, Fit, Freed, N-WGN, Vezel, Step WGN and others — redo of faulty fuel-pump recall work (gasoline may leak)](./honda-fuel-pump-recall-rework.md) | Japan: JF3 / JF4 / GK3–GK5 / GP5 / GP6 / GB5–GB8 / JH1–JH4 / RU1–RU4 / RP1–RP5 and other Honda types; 2017-2020 (cars that had earlier fuel-pump recall work; code-specific subranges only) | Critical | [あり](./honda-fuel-pump-recall-rework.ja.md) |
 
 *(This index is maintained by hand — add your entry to the table in the same PR.)*
 

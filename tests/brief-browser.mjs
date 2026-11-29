@@ -59,8 +59,9 @@ try {
     assert.equal(new Set(loadedVersions.values()).size, 1, 'UI, core, data and styles must share the deployment version');
     assert.ok((await page.locator('#output').inputValue()).includes('5423'));
     assert.ok((await page.locator('#output').inputValue()).includes('5613'));
-    // The 2019 JF3 sample attaches the fuel-pump (5423) and EGR (5613) recalls.
-    assert.equal(await page.locator('.reference-card').count(), 2);
+    // The 2019 JF3 sample attaches the fuel-pump (5423), EGR (5613) and fuel-pump rework (5823) recalls.
+    assert.equal(await page.locator('.reference-card').count(), 3);
+    assert.ok((await page.locator('#output').inputValue()).includes('5823'));
     assert.equal(await page.locator('#workflow-checks li').count(), 4);
     await page.click('#copy-checklist');
     const checklist = await page.locator('#checklist-output').inputValue();
@@ -182,16 +183,17 @@ try {
     await page.click('#generate');
     assert.equal(await page.locator('.reference-card').count(), 3);
     for (const n of ['5350', '5351', '5352']) assert.ok((await page.locator('#output').inputValue()).includes(n), n);
-    for (const [vehicle, code, year, marker] of [
-      ['aqua', 'NHP10H', '2020', lang === 'ja' ? 'サービスキャンペーン（リコールではありません）' : 'Service campaign — not a recall'],
-      ['prius-50', 'ZVW51', '2016', '3905'],
-      ['fit-gk-gp', 'GP5', '2018', '5423'],
+    for (const [vehicle, code, year, marker, cards] of [
+      ['aqua', 'NHP10H', '2020', lang === 'ja' ? 'サービスキャンペーン（リコールではありません）' : 'Service campaign — not a recall', 1],
+      ['prius-50', 'ZVW51', '2016', '3905', 1],
+      // Fuel-pump recall 5423 and its rework recall 5823.
+      ['fit-gk-gp', 'GP5', '2018', '5823', 2],
     ]) {
       await page.selectOption('#vehicle', vehicle);
       await page.selectOption('#code', code);
       await page.fill('#year', year);
       await page.click('#generate');
-      assert.equal(await page.locator('.reference-card').count(), 1);
+      assert.equal(await page.locator('.reference-card').count(), cards);
       assert.ok((await page.locator('#output').inputValue()).includes(marker));
       if (vehicle === 'aqua') {
         assert.equal(await page.locator('.reference-kind').textContent(), marker);

@@ -656,3 +656,26 @@ entries:
     files:
       en: honda-n-series-egr-pipe.md
       ja: honda-n-series-egr-pipe.ja.md
+  - id: honda-fuel-pump-recall-rework
+    title: Honda N-BOX, Fit, Freed, N-WGN, Vezel, Step WGN and others — redo of faulty fuel-pump recall work (gasoline may leak)
+    make: Honda
+    platform: JF3 / JF4 / GK3 / GK4 / GK5 / GP5 / GP6 / GB5 / GB6 / GB7 / GB8 / JH1 / JH2 / JH3 / JH4 / RU1 / RU2 / RU3 / RU4 / RP1 / RP2 / RP3 / RP4 / RP5 and other Honda types
+    models: N-BOX JF3/JF4, Fit GK3-GK5/GP5-GP6, Freed / Freed+ GB5-GB8, N-WGN JH1-JH4, Vezel RU1-RU4, Step WGN RP1-RP5 and other Honda models (55 types in all)
+    years: 2017-2020 (code-specific subranges)
+    severity: critical
+    tags:
+    - fuel-system
+    - fuel-pump
+    - recall
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '5823'
+    source_urls:
+    - https://www.honda.co.jp/recall/auto/info/260528_5823.html
+    - https://www.mlit.go.jp/report/press/content/002002842.pdf
+    last_verified: '2026-11-29'
+    files:
+      en: honda-fuel-pump-recall-rework.md
+      ja: honda-fuel-pump-recall-rework.ja.md
