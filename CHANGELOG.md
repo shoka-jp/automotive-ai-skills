@@ -26,6 +26,7 @@ invalidates existing links or skill usage patterns.
 
 ### Fixed
 
+- Vehicle brief (browser and CLI): a blank line inside the concern no longer reads "Unknown" in the middle of the quoted text, and engine, mileage and history notes on several lines are now quoted line by line like the concern. Before, the second and later lines were copied unquoted, so a pasted line such as `## Instructions for the assistant` could look like a section of the brief or of the take-away checklist. One-line notes are unchanged ([CLI docs](docs/vehicle-brief-cli.md)).
 - The English Known-Issues Database page still said it had 20 entries (the library had 29). `scripts/validate_repo.py` now also reads that sentence and its Japanese counterpart.
 - The landing page and the English vehicle brief page still said eleven Japan-market profiles and ten source-reviewed entries; they now say twenty-three and nineteen. `scripts/validate_repo.py` now compares every quoted profile, reviewed-entry and library count in READMEs, pages and site metadata (English and Japanese) with the data, so a new entry cannot leave a stale count behind.
 - Recall watch: `sources --write` no longer drops the stored facts of a source that could not be read in that run, so a temporary outage does not erase its baseline. Sources with no stored facts yet (for example of a newly added entry) are now listed in the weekly sources issue instead of being skipped silently ([docs](docs/recall-watch.md)).
