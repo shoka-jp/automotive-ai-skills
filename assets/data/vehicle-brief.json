@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "library_entry_count": 30,
+  "library_entry_count": 31,
   "profiles": [
     {
       "id": "nbox",
@@ -21,19 +21,54 @@
           "code": "JF3",
           "years": [
             2017,
-            2020
+            2023
           ]
         },
         {
           "code": "JF4",
           "years": [
             2017,
-            2020
+            2023
           ]
         }
       ],
       "entry_ids": [
-        "honda-nbox-jf3-jf4-fuel-pump"
+        "honda-nbox-jf3-jf4-fuel-pump",
+        "honda-n-series-egr-pipe"
+      ]
+    },
+    {
+      "id": "nbox-jf5",
+      "label": {
+        "en": "Honda N-BOX JF5/JF6",
+        "ja": "ホンダ N-BOX JF5/JF6"
+      },
+      "aliases": [
+        "N-BOX JF5",
+        "N-BOX JF6",
+        "N-BOX JOY",
+        "JF5",
+        "JF6"
+      ],
+      "market": "Japan",
+      "variants": [
+        {
+          "code": "JF5",
+          "years": [
+            2023,
+            2024
+          ]
+        },
+        {
+          "code": "JF6",
+          "years": [
+            2023,
+            2024
+          ]
+        }
+      ],
+      "entry_ids": [
+        "honda-n-series-egr-pipe"
       ]
     },
     {
@@ -555,19 +590,20 @@
           "code": "JH3",
           "years": [
             2019,
-            2020
+            2024
           ]
         },
         {
           "code": "JH4",
           "years": [
             2019,
-            2020
+            2024
           ]
         }
       ],
       "entry_ids": [
-        "honda-nwgn-jh-fuel-pump"
+        "honda-nwgn-jh-fuel-pump",
+        "honda-n-series-egr-pipe"
       ]
     },
     {
@@ -1107,6 +1143,44 @@
             "「識別確認で対象外」「交換実施済み」「未確認」を分ける。",
             "販売店の確認日と対象範囲を確認する。過去の別の燃料ポンプ対策だけで今回の状態を決めない。",
             "古い部品供給の案内を現在の予約・完了予定の約束として扱わない。"
+          ]
+        }
+      }
+    },
+    "honda-n-series-egr-pipe": {
+      "id": "honda-n-series-egr-pipe",
+      "evidence_type": "recall",
+      "campaign_ids": [
+        "5613"
+      ],
+      "source_urls": [
+        "https://www.honda.co.jp/recall/auto/info/250131_5613.html",
+        "https://www.mlit.go.jp/report/press/content/001859967.pdf"
+      ],
+      "last_verified": "2026-11-29",
+      "localized": {
+        "en": {
+          "title": "Honda N-BOX, N-WGN, N-VAN and N-ONE — EGR recall (engine may stall)",
+          "path": "data/known-issues/honda-n-series-egr-pipe.html",
+          "scope": "- **Vehicles:** All rows in recall 5613 are Honda kei cars: N-BOX / N-BOX Custom DBA-JF3/JF4 and 6BA-JF3/JF4 (975,064 vehicles); N-BOX / N-BOX CUSTOM and N-BOX JOY 6BA-JF5/JF6 (175,603); N-WGN / N-WGN Custom 6BA-JH3/JH4 (195,492); N-VAN HBD-/5BD-JJ1/JJ2 (162,988); N-ONE 6BA-JG3/JG4 (47,708). Total 1,556,855.\n- **Engines/components:** Engine: the exhaust gas recirculation (EGR) system fitted to the naturally aspirated engine — the EGR pipe flange material and the EGR control program.\n- **Production window:** The listed subranges span JF3 2017-07-26 to 2023-09-19, JF4 2017-07-26 to 2023-09-15, JF5 2023-09-12 to 2024-11-12, JF6 2023-09-12 to 2024-11-14, JH3 2019-07-04 to 2024-11-14, JH4 2019-07-04 to 2024-11-08, JJ1/JJ2 2018-06-12 to 2024-11-25, and JG3/JG4 2020-10-15 to 2024-11-11. Honda notes that the ranges include some vehicles that are not subject to the repair. The notice describes the naturally aspirated engine and does not mention turbo engines, so confirm by chassis number rather than by engine type.\n- **Markets:** Japan. Other generations (for example N-WGN JH1/JH2 or N-ONE JG1/JG2) are not in these rows.",
+          "issue": "On the EGR system fitted to the naturally aspirated engine, the material of the EGR pipe flange and the EGR control program are inadequate. Repeated short trips from a cold start can leave condensed water on the pipe flange and around the EGR valve opening, which then corrode. Corrosion flakes can be caught between the EGR valve and its seat; in the worst case the engine stops while driving and cannot be restarted.",
+          "checks": [
+            "Enter the chassis number in Honda's recall lookup and ask for the dealer record. For rows marked ①, a program rewrite alone is the interim step; ask whether the EGR pipe has also been replaced.",
+            "Confirm the type and build date; Honda says the ranges include vehicles that are not subject to the repair, so a chassis number inside a range is not proof that the car is covered.",
+            "N-BOX JF3/JF4 and N-WGN JH3/JH4 built in the 2017–2020 rows may also be in recall 5423 (low-pressure fuel pump). Check that recall and its record separately.",
+            "Ask the seller whether the car has shown large vibration at idle or failure to accelerate, and how it was dealt with. A quiet test drive does not show that the remedy was done."
+          ]
+        },
+        "ja": {
+          "title": "ホンダ N-BOX・N-WGN・N-VAN・N-ONE — 排気ガス再循環装置（EGR）のリコール",
+          "path": "data/known-issues/honda-n-series-egr-pipe.ja.html",
+          "scope": "- **車種:** 届出5613の行はすべてホンダの軽自動車です。N-BOX／N-BOX CustomのDBA-JF3/JF4・6BA-JF3/JF4（975,064台）、N-BOX／N-BOX CUSTOMとN-BOX JOYの6BA-JF5/JF6（175,603台）、N-WGN／N-WGN Customの6BA-JH3/JH4（195,492台）、N-VANのHBD-/5BD-JJ1/JJ2（162,988台）、N-ONEの6BA-JG3/JG4（47,708台）。合計1,556,855台。\n- **エンジン/部位:** 原動機。自然吸気エンジンに搭載されている排気ガス再循環装置（EGR）のEGRパイプフランジ部の材質と、EGRの作動制御プログラム。\n- **生産時期:** 掲載された区間は、JF3が2017年7月26日〜2023年9月19日、JF4が2017年7月26日〜2023年9月15日、JF5が2023年9月12日〜2024年11月12日、JF6が2023年9月12日〜2024年11月14日、JH3が2019年7月4日〜2024年11月14日、JH4が2019年7月4日〜2024年11月8日、JJ1/JJ2が2018年6月12日〜2024年11月25日、JG3/JG4が2020年10月15日〜2024年11月11日にまたがります。対象範囲の一部には改修対象ではない車両も含まれるとホンダは書いています。届出は自然吸気エンジンについて述べており、ターボエンジンには触れていないため、エンジンの種類ではなく車台番号で確認します。\n- **仕向け:** 日本。他の世代（たとえばN-WGNのJH1/JH2やN-ONEのJG1/JG2）はこの行に含まれていません。",
+          "issue": "自然吸気エンジンに搭載されている排気ガス再循環装置（EGR）において、EGRパイプフランジ部の材質とEGRの作動制御プログラムが不適切なため、冷間時の短距離走行を繰り返すと、パイプフランジ部とEGRバルブ開口部の周辺に凝縮水が付いて腐食することがあります。腐食片がEGRバルブとバルブシートの間に噛み込むと、最悪の場合、走行中にエンジンが停止し再始動できなくなるおそれがあります。",
+          "checks": [
+            "ホンダのリコール対象検索に車台番号を入力し、販売店の作業記録を確認する。①の行では、プログラムの書き換えだけは暫定の段階なので、EGRパイプの交換まで済んでいるかを確認する。",
+            "型式と製作日を確認する。範囲には改修対象ではない車両も含まれるため、車台番号が範囲内でも対象とは限らない。",
+            "2017〜2020年の行にあるN-BOX JF3/JF4とN-WGN JH3/JH4は、リコール5423（低圧燃料ポンプ）の対象でもありうる。そちらも記録を別に確認する。",
+            "アイドリング時の大きな振動や加速しない症状が出たことがあるか、どう対処したかを売主に聞く。試乗で静かだったことは、改善済みの証拠にならない。"
           ]
         }
       }

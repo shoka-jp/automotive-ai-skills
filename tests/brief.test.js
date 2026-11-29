@@ -24,12 +24,12 @@ test('N-BOX spelling and full-width aliases resolve without fuzzy generation mat
   for (const value of ['JF1', 'JF30', 'C27', 'HC26', 'GR86', 'KF2P', 'MH34S', 'Honda', '']) assert.equal(resolveProfile(data, value), null, value);
 });
 test('production-year outer boundaries are only candidates, never eligibility', () => {
-  for (const year of ['2017', '2020', '']) {
+  for (const year of ['2017', '2023', '']) {
     const r = makeBrief(data, { ...inputs, year }, options);
     assert.equal(r.status, 'candidate');
     assert.match(r.text, /does not confirm recall eligibility or completion/);
   }
-  for (const year of ['2016', '2021']) assert.equal(selectReferences(data, { ...inputs, year }).status, 'outside-years');
+  for (const year of ['2016', '2024']) assert.equal(selectReferences(data, { ...inputs, year }).status, 'outside-years');
 });
 test('a later FC26 is not confused with a later NC26', () => {
   const common = { market: 'Japan', year: '2014' };
@@ -206,7 +206,7 @@ test('new compact-car variants preserve production bounds with full type prefixe
     ...['RU1', 'RU2'].map(code => ['vezel-ru', `DBA-${code}`, 2017, 2019]),
     ...['RU3', 'RU4'].map(code => ['vezel-ru', `DAA-${code}`, 2017, 2019]),
     ...['JH1', 'JH2'].map(code => ['nwgn-jh', `DBA-${code}`, 2017, 2017]),
-    ...['JH3', 'JH4'].map(code => ['nwgn-jh', `6BA-${code}`, 2019, 2020]),
+    ...['JH3', 'JH4'].map(code => ['nwgn-jh', `6BA-${code}`, 2019, 2024]),
     ...['RP1', 'RP2', 'RP3', 'RP4'].map(code => ['stepwgn-rp', `DBA-${code}`, 2017, 2019]),
     ['stepwgn-rp', '6AA-RP5', 2017, 2019],
   ];
@@ -239,6 +239,43 @@ test('new compact-car variants preserve production bounds with full type prefixe
   // Most JH1/JH2 N-WGNs (2013-2019) are outside the July-August 2017 rows.
   assert.equal(selectReferences(data, { vehicle: 'N-WGN', code: 'JH1', year: '2015', market: 'Japan' }).status, 'outside-years');
   assert.equal(selectReferences(data, { vehicle: 'エヌワゴン', year: '2018', market: 'Japan' }).status, 'outside-years');
+});
+test('Honda EGR recall 5613 joins N-BOX and N-WGN, and the JF5/JF6 N-BOX is its own profile', () => {
+  const ids = vehicle => selectReferences(data, { vehicle, market: 'Japan' }).references.map(x => x.id);
+  assert.deepEqual(ids('nbox'), ['honda-nbox-jf3-jf4-fuel-pump', 'honda-n-series-egr-pipe']);
+  assert.deepEqual(ids('nwgn-jh'), ['honda-nwgn-jh-fuel-pump', 'honda-n-series-egr-pipe']);
+  assert.deepEqual(ids('nbox-jf5'), ['honda-n-series-egr-pipe']);
+  for (const value of ['JF5', '6BA-JF5', '6BA-JF6', 'N-BOX JOY', 'N-BOX JF5', 'Ｎ－ＢＯＸ ＪＯＹ']) {
+    assert.equal(resolveProfile(data, value)?.id, 'nbox-jf5', value);
+  }
+  // The generic name keeps its earlier meaning; the JF5/JF6 generation needs its code or name.
+  assert.equal(resolveProfile(data, 'N-BOX')?.id, 'nbox');
+  for (const [code, first, last] of [['JF5', 2023, 2024], ['JF6', 2023, 2024]]) {
+    for (const year of [first, last]) {
+      assert.equal(selectReferences(data, { vehicle: `6BA-${code}`, year: String(year), market: 'Japan' }).status, 'candidate', code + '/' + year);
+    }
+    for (const year of [first - 1, last + 1]) {
+      assert.equal(selectReferences(data, { vehicle: `6BA-${code}`, year: String(year), market: 'Japan' }).status, 'outside-years', code + '/' + year);
+    }
+  }
+  assert.equal(selectReferences(data, { vehicle: 'JF5', code: 'JF3', market: 'Japan' }).status, 'conflicting-codes');
+  assert.equal(selectReferences(data, { vehicle: 'nbox-jf5', code: 'JF3', market: 'Japan' }).status, 'code-mismatch');
+  assert.equal(selectReferences(data, { vehicle: 'nbox', code: 'JF5', market: 'Japan' }).status, 'code-mismatch');
+  // JF3/JF4 now reach 2023 through 5613 rows; JH3/JH4 reach 2024.
+  assert.equal(selectReferences(data, { vehicle: '6BA-JF4', year: '2022', market: 'Japan' }).status, 'candidate');
+  assert.equal(selectReferences(data, { vehicle: '6BA-JH4', year: '2024', market: 'Japan' }).status, 'candidate');
+  assert.equal(selectReferences(data, { vehicle: 'DBA-JH1', year: '2019', market: 'Japan' }).status, 'outside-years');
+  const jf5 = makeBrief(data, { vehicle: '6BA-JF5', year: '2024', market: 'Japan', task: 'buy' }, options);
+  assert.match(jf5.text, /Notice IDs: 5613/);
+  assert.match(jf5.text, /JF5 2023-09-12 to 2024-11-12/);
+  assert.doesNotMatch(jf5.text, /Notice IDs: 5423/);
+  const jf3 = makeBrief(data, { vehicle: '6BA-JF3', year: '2021', market: 'Japan', task: 'recall', lang: 'ja' }, options);
+  for (const n of ['5423', '5613']) assert.match(jf3.text, new RegExp('届出番号: ' + n));
+  assert.equal(selectReferences(data, { vehicle: '6BA-JF5', year: '2024', market: 'other' }).references.length, 0);
+  // N-VAN and N-ONE rows are in the entry but are not profiled, and older generations are not guessed.
+  for (const code of ['N-VAN', 'JJ1', 'HBD-JJ2', 'N-ONE', 'JG3', '6BA-JG4', 'JG1', 'JF1', 'JF2', 'JOY']) {
+    assert.equal(resolveProfile(data, code), null, 'must not guess: ' + code);
+  }
 });
 test('Sienta 170 and Suzuki kei profiles keep recall-row windows and every type prefix', () => {
   const cases = [

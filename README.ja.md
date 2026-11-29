@@ -17,7 +17,7 @@
 
 ---
 
-追加した車種で試す：[スズキ スペーシア MK94S](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.ja.html?vehicle=spacia-mk94s&task=buy) · [日産 ノート e-POWER E12](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.ja.html?vehicle=note-e12-epower&task=buy) · [日産 セレナ e-POWER C27](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.ja.html?vehicle=serena-c27-epower&task=buy) · [日産 キックス P15](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.ja.html?vehicle=kicks-p15&task=buy) · [トヨタ シエンタ 170系](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.ja.html?vehicle=sienta-170&task=buy) · [スズキ スペーシア MK53S](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.ja.html?vehicle=spacia-mk53s&task=buy) · [スズキ スペーシア ベース MK33V](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.ja.html?vehicle=spacia-base-mk33v&task=buy) · [スズキ ハスラー MR52S](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.ja.html?vehicle=hustler-mr52s&task=buy) · [ホンダ フリード／フリード+ GB5〜GB8](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.ja.html?vehicle=freed-gb&task=buy)
+追加した車種で試す：[ホンダ N-BOX JF5/JF6](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.ja.html?vehicle=nbox-jf5&task=buy) · [スズキ スペーシア MK94S](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.ja.html?vehicle=spacia-mk94s&task=buy) · [日産 ノート e-POWER E12](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.ja.html?vehicle=note-e12-epower&task=buy) · [日産 セレナ e-POWER C27](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.ja.html?vehicle=serena-c27-epower&task=buy) · [日産 キックス P15](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.ja.html?vehicle=kicks-p15&task=buy) · [トヨタ シエンタ 170系](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.ja.html?vehicle=sienta-170&task=buy) · [スズキ スペーシア MK53S](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.ja.html?vehicle=spacia-mk53s&task=buy) · [スズキ スペーシア ベース MK33V](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.ja.html?vehicle=spacia-base-mk33v&task=buy) · [スズキ ハスラー MR52S](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.ja.html?vehicle=hustler-mr52s&task=buy) · [ホンダ フリード／フリード+ GB5〜GB8](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.ja.html?vehicle=freed-gb&task=buy)
 
 ## 車種を選んで、すぐ試す
 
@@ -39,7 +39,7 @@ node scripts/vehicle_brief.mjs --vehicle JF3 --market Japan --year 2019 --lang j
 
 `--omit-notes` は履歴・相談内容を省略した旨の表示に置き換えます。車種や型式などは残ります。出力形式を指定しない場合は従来どおりAI質問文です。[CLIの使い方とオプション](./docs/vehicle-brief-cli.ja.md)。
 
-メーカー等の出典を確認した20件を日本向け24車種から参照できます。他の車にも共通手順を利用でき、資料全体は30件です。[品質と限界](./docs/quality.ja.md) · [車種をリクエスト](https://github.com/shoka-jp/automotive-ai-skills/issues/new?template=vehicle-request.yml)
+メーカー等の出典を確認した21件を日本向け25車種から参照できます。他の車にも共通手順を利用でき、資料全体は31件です。[品質と限界](./docs/quality.ja.md) · [車種をリクエスト](https://github.com/shoka-jp/automotive-ai-skills/issues/new?template=vehicle-request.yml)
 
 役立ったら、GitHubの **Star** で保存・応援していただけると嬉しいです。確認できた事例や訂正も歓迎します。
 
@@ -201,7 +201,7 @@ automotive-ai-skills/
 - [x] 連携サンプル（[`integrations/`](./integrations/)：Claude Projectテンプレート、統合システムプロンプト）
 - [x] 商用車・トラックスキル（エアブレーキ、運行前点検、固縛）
 - [x] 板金・塗装スキル（へこみ評価、色合わせ、DIYの限界）
-- [x] 既知問題データベースの拡充 — 30件収録（BMW・トヨタ・スバル・ホンダ・日産・マツダ・スズキ・ダイハツ）、すべて日英対応・拡充中。**投稿は継続募集中**
+- [x] 既知問題データベースの拡充 — 31件収録（BMW・トヨタ・スバル・ホンダ・日産・マツダ・スズキ・ダイハツ）、すべて日英対応・拡充中。**投稿は継続募集中**
 - [x] 他言語への展開開始 — スペイン語README（[README.es.md](./README.es.md)）。スキル本文の翻訳はコミュニティ主導
 - [x] 牽引・トレーラースキル（ヒッチ、垂直荷重、配線、蛇行予防）
 - [x] カーオーディオ・電装スキル（ヘッドユニット、12V配線の規律、CANの基礎）

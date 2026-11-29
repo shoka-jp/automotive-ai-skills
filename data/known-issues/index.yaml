@@ -606,3 +606,28 @@ entries:
     files:
       en: nissan-epower-vcm-cruise-control.md
       ja: nissan-epower-vcm-cruise-control.ja.md
+  - id: honda-n-series-egr-pipe
+    title: Honda N-BOX, N-WGN, N-VAN and N-ONE — EGR recall (engine may stall)
+    make: Honda
+    platform: JF3 / JF4 / JF5 / JF6 / JH3 / JH4 / JJ1 / JJ2 / JG3 / JG4
+    models: N-BOX JF3/JF4, N-BOX and N-BOX JOY JF5/JF6, N-WGN JH3/JH4, N-VAN JJ1/JJ2, N-ONE JG3/JG4
+    years: 2017-2024 (code-specific subranges)
+    severity: critical
+    tags:
+    - engine
+    - egr
+    - stalling
+    - recall
+    - kei-car
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '5613'
+    source_urls:
+    - https://www.honda.co.jp/recall/auto/info/250131_5613.html
+    - https://www.mlit.go.jp/report/press/content/001859967.pdf
+    last_verified: '2026-11-29'
+    files:
+      en: honda-n-series-egr-pipe.md
+      ja: honda-n-series-egr-pipe.ja.md

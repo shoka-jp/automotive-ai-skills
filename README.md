@@ -18,7 +18,7 @@ An open-source collection of **AI skills for automotive diagnostics, maintenance
 
 ---
 
-New vehicle checks: [Suzuki Spacia MK94S](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html?vehicle=spacia-mk94s&task=buy) · [Nissan Note e-POWER E12](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html?vehicle=note-e12-epower&task=buy) · [Nissan Serena e-POWER C27](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html?vehicle=serena-c27-epower&task=buy) · [Nissan Kicks P15](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html?vehicle=kicks-p15&task=buy) · [Toyota Sienta 170 series](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html?vehicle=sienta-170&task=buy) · [Suzuki Spacia MK53S](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html?vehicle=spacia-mk53s&task=buy) · [Suzuki Spacia Base MK33V](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html?vehicle=spacia-base-mk33v&task=buy) · [Suzuki Hustler MR52S](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html?vehicle=hustler-mr52s&task=buy) · [Honda Freed / Freed+ GB5–GB8](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html?vehicle=freed-gb&task=buy)
+New vehicle checks: [Honda N-BOX JF5/JF6](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html?vehicle=nbox-jf5&task=buy) · [Suzuki Spacia MK94S](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html?vehicle=spacia-mk94s&task=buy) · [Nissan Note e-POWER E12](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html?vehicle=note-e12-epower&task=buy) · [Nissan Serena e-POWER C27](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html?vehicle=serena-c27-epower&task=buy) · [Nissan Kicks P15](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html?vehicle=kicks-p15&task=buy) · [Toyota Sienta 170 series](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html?vehicle=sienta-170&task=buy) · [Suzuki Spacia MK53S](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html?vehicle=spacia-mk53s&task=buy) · [Suzuki Spacia Base MK33V](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html?vehicle=spacia-base-mk33v&task=buy) · [Suzuki Hustler MR52S](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html?vehicle=hustler-mr52s&task=buy) · [Honda Freed / Freed+ GB5–GB8](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html?vehicle=freed-gb&task=buy)
 
 ## Try it with your vehicle
 
@@ -40,7 +40,7 @@ node scripts/vehicle_brief.mjs --vehicle JF3 --market Japan --year 2019 --format
 
 `--omit-notes` replaces history and concern with explicit omission markers; vehicle details remain. The default output is still an AI prompt. [CLI options and examples](./docs/vehicle-brief-cli.md).
 
-Twenty source-reviewed entries support twenty-four Japan-market profiles. Other vehicles can use the general workflow; the full library has 30 entries. [Quality and limits](./docs/quality.md) · [Request a vehicle](https://github.com/shoka-jp/automotive-ai-skills/issues/new?template=vehicle-request.yml)
+Twenty-one source-reviewed entries support twenty-five Japan-market profiles. Other vehicles can use the general workflow; the full library has 31 entries. [Quality and limits](./docs/quality.md) · [Request a vehicle](https://github.com/shoka-jp/automotive-ai-skills/issues/new?template=vehicle-request.yml)
 
 If this helps your next viewing or workshop visit, **Star** the repository to find it again and support its development. Documented findings and corrections are welcome.
 
@@ -243,7 +243,7 @@ Full annotated conversations live in [`examples/`](./examples/):
 - [x] Example integrations: Claude Project template and combined system prompt in [`integrations/`](./integrations/)
 - [x] Commercial Vehicle & Truck Assistant skill (air brakes, pre-trip inspection, load securing)
 - [x] Body & Paint Assistant skill (dent assessment, paint matching, DIY correction limits)
-- [x] Known-issues coverage expanded — 30 entries covering BMW, Toyota, Subaru, Honda, Nissan, Mazda, Suzuki, and Daihatsu, all bilingual — and growing; **community entries wanted, ongoing**
+- [x] Known-issues coverage expanded — 31 entries covering BMW, Toyota, Subaru, Honda, Nissan, Mazda, Suzuki, and Daihatsu, all bilingual — and growing; **community entries wanted, ongoing**
 - [x] Additional languages started — Spanish README ([README.es.md](./README.es.md)); skill-content translations community-driven
 - [x] Towing & Trailer Advisor skill (hitches, tongue weight, wiring, sway)
 - [x] Car Audio & Electronics Assistant skill (head units, 12V discipline, CAN awareness)
