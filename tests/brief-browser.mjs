@@ -162,6 +162,24 @@ try {
     assert.equal(await page.locator('.reference-card').count(), 0);
     await page.click('[data-demo=cx5]');
     assert.ok((await page.locator('#output').inputValue()).includes('3997'));
+    // A code with two production windows is offered once, and the gap year attaches nothing.
+    await page.selectOption('#vehicle', 'spacia-mk53s');
+    assert.deepEqual(await page.locator('#code option').evaluateAll(o => o.map(x => x.value)), ['', 'MK53S']);
+    await page.selectOption('#code', 'MK53S');
+    await page.fill('#year', '2021');
+    await page.click('#generate');
+    assert.equal(await page.locator('.reference-card').count(), 0);
+    await page.fill('#year', '2022');
+    await page.click('#generate');
+    assert.equal(await page.locator('.reference-card').count(), 1);
+    assert.ok((await page.locator('#output').inputValue()).includes('5843'));
+    // A profile with several notices shows one card per notice.
+    await page.selectOption('#vehicle', 'serena-c27-epower');
+    await page.selectOption('#code', 'HFC27');
+    await page.fill('#year', '2019');
+    await page.click('#generate');
+    assert.equal(await page.locator('.reference-card').count(), 3);
+    for (const n of ['5350', '5351', '5352']) assert.ok((await page.locator('#output').inputValue()).includes(n), n);
     for (const [vehicle, code, year, marker] of [
       ['aqua', 'NHP10H', '2020', lang === 'ja' ? 'サービスキャンペーン（リコールではありません）' : 'Service campaign — not a recall'],
       ['prius-50', 'ZVW51', '2016', '3905'],
