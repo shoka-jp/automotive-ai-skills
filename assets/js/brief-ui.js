@@ -104,7 +104,9 @@ function generate() {
     $('result-title').textContent = current.profile?.label[lang] ?? t('Your vehicle brief', '車両確認メモ');
     $('result-task').textContent = current.workflow.label[lang];
     $('selection-status').textContent = messages[lang][current.status];
-    $('reference-count').textContent = t(`${current.references.length} reviewed reference(s)`, `確認済み資料 ${current.references.length}件`);
+    const omittedCount = current.omitted?.length ?? 0;
+    $('reference-count').textContent = t(`${current.references.length} reviewed reference(s)`, `確認済み資料 ${current.references.length}件`) +
+      (omittedCount ? t(` · ${omittedCount} for other codes/years named in the text`, `・別の型式・年の${omittedCount}件は本文に記載`) : '');
     referenceCards(current);
     $('result').hidden = false;
     $('empty').hidden = true;

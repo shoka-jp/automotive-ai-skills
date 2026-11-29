@@ -19,6 +19,32 @@ def section(text, heading):
     return match.group(1).strip()
 
 
+def check_entry_windows(profile):
+    """entry_windows narrows a reference to some codes and years of the profile. Each window
+    must lie inside a variant with that code, and every year of every variant must keep at
+    least one reference, so a candidate is never empty."""
+    windows = profile.get('entry_windows') or {}
+    pid = profile['id']
+    for key, rows in windows.items():
+        assert key in profile['entry_ids'], f'{pid}: entry_windows names {key}, which is not in entry_ids'
+        assert isinstance(rows, list) and rows, f'{pid}/{key}: needs at least one window'
+        for row in rows:
+            assert set(row) == {'code', 'years'}, f'{pid}/{key}: a window has code and years only'
+            first, last = row['years']
+            assert first <= last, f'{pid}/{key}: {row}'
+            assert any(v['code'] == row['code'] and v['years'][0] <= first and last <= v['years'][1]
+                       for v in profile['variants']), f'{pid}/{key}: {row} is outside the profile variants'
+
+    def applies(key, code, year):
+        rows = windows.get(key)
+        return not rows or any(r['code'] == code and r['years'][0] <= year <= r['years'][1] for r in rows)
+
+    for variant in profile['variants']:
+        for year in range(variant['years'][0], variant['years'][1] + 1):
+            assert any(applies(key, variant['code'], year) for key in profile['entry_ids']), \
+                f"{pid}: no reference applies to {variant['code']} {year}"
+
+
 def build():
     rows = yaml.safe_load((ROOT / 'data/known-issues/index.yaml').read_text())['entries']
     index = {r['id']: r for r in rows}
@@ -29,6 +55,7 @@ def build():
         assert profile['market'] == 'Japan'
         for variant in profile['variants']:
             assert len(variant['years']) == 2 and variant['years'][0] <= variant['years'][1]
+        check_entry_windows(profile)
         for key in profile['entry_ids']:
             row = index[key]
             assert row.get('source_urls') and row.get('last_verified'), f'{key}: needs reviewed sources'

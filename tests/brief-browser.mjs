@@ -59,10 +59,12 @@ try {
     assert.equal(new Set(loadedVersions.values()).size, 1, 'UI, core, data and styles must share the deployment version');
     assert.ok((await page.locator('#output').inputValue()).includes('5423'));
     assert.ok((await page.locator('#output').inputValue()).includes('5613'));
-    // The 2019 JF3 sample attaches the fuel-pump (5423), EGR (5613), wrong-packing (5667; its rows are JF4
-    // only, as the scope says) and fuel-pump rework (5823) recalls.
-    assert.equal(await page.locator('.reference-card').count(), 4);
-    for (const n of ['5667', '5823']) assert.ok((await page.locator('#output').inputValue()).includes(n), n);
+    // The 2019 JF3 sample attaches the fuel-pump (5423), EGR (5613) and fuel-pump rework (5823) recalls.
+    // Wrong-packing recall 5667 lists JF4 rows only, so it is named in the text but gets no card.
+    assert.equal(await page.locator('.reference-card').count(), 3);
+    assert.ok((await page.locator('#output').inputValue()).includes('5823'));
+    assert.ok((await page.locator('#output').inputValue()).includes(lang === 'ja' ? '（届出番号 5667）' : '(notice 5667)'));
+    assert.match(await page.locator('#reference-count').textContent(), lang === 'ja' ? /別の型式・年の1件/ : /1 for other codes\/years/);
     assert.equal(await page.locator('#workflow-checks li').count(), 4);
     await page.click('#copy-checklist');
     const checklist = await page.locator('#checklist-output').inputValue();
