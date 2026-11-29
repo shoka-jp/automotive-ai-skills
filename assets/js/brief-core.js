@@ -104,6 +104,13 @@ export const messages = {
   },
 };
 
+// The calendar date where the brief is made (YYYY-MM-DD). toISOString() gives the UTC date,
+// which in Japan reads as the previous day until 09:00.
+export function localDate(date = new Date()) {
+  const pad = n => String(n).padStart(2, '0');
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+}
+
 export function makeBrief(data, input, options = {}) {
   const lang = input.lang === 'ja' ? 'ja' : 'en';
   const ja = lang === 'ja';
@@ -111,7 +118,7 @@ export function makeBrief(data, input, options = {}) {
   if (result.status === 'invalid-year') throw new Error(messages[lang]['invalid-year']);
   const workflow = data.workflows.find(w => w.id === input.task) ?? data.workflows[0];
   const vehicle = result.profile?.label[lang] ?? (clean(input.vehicleName || input.vehicle, 120) || (ja ? '車種未確認' : 'Vehicle unknown'));
-  const today = options.today ?? new Date().toISOString().slice(0, 10);
+  const today = options.today ?? localDate();
   const unknown = ja ? '未確認' : 'Unknown';
   const market = ({ Japan: ja ? '日本' : 'Japan', other: ja ? '日本以外（元の市場を確認）' : 'Outside Japan (identify original market)' })[input.market] ?? unknown;
   const skillPath = `skills/${workflow.skill}/${ja ? 'README.ja.html' : ''}`;

@@ -42,6 +42,22 @@ test('existing CLI calls still emit an AI prompt and keep supplied notes', () =>
   assert.match(result.stdout, /MY QUESTION/);
 });
 
+test('the CLI dates the brief with the local date of the computer it runs on', () => {
+  // UTC+14 and UTC-11: at any moment the local date differs from the UTC date in at least one of them.
+  const dateIn = zone => new Intl.DateTimeFormat('en-CA', { timeZone: zone }).format(new Date());
+  for (const zone of ['Pacific/Kiritimati', 'Pacific/Pago_Pago']) {
+    for (const [lang, label] of [['en', 'Prepared'], ['ja', '作成日']]) {
+      const before = dateIn(zone);
+      const result = spawnSync(process.execPath, [script, ...common, '--lang', lang, '--format', 'checklist'],
+        { encoding: 'utf8', env: { ...process.env, TZ: zone } });
+      const after = dateIn(zone);
+      assert.equal(result.status, 0, result.stderr);
+      const prepared = result.stdout.match(new RegExp(`^${label}: (\\d{4}-\\d{2}-\\d{2})$`, 'm'))?.[1];
+      assert.ok([before, after].includes(prepared), `${zone} ${lang}: ${prepared}`);
+    }
+  }
+});
+
 test('checklist format preserves market exclusions and general guidance', () => {
   const result = cli(['--vehicle', 'JF3', '--market', 'other', '--format', 'checklist']);
   assert.equal(result.status, 0, result.stderr);
