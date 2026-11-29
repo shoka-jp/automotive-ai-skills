@@ -1,0 +1,120 @@
+# Weekly recall watch: reads new MLIT recall/improvement notices and the
+# reviewed sources mechanically, then opens GitHub issues for a person to
+# review. It never edits entries or profiles. See docs/recall-watch.md.
+name: Recall watch
+
+on:
+  schedule:
+    - cron: "17 0 * * 1" # Monday 09:17 JST
+  workflow_dispatch:
+    inputs:
+      since:
+        description: "Scan MLIT notices published on or after (YYYY-MM-DD). Empty = 14 days ago."
+        required: false
+      publish:
+        description: "Open or update GitHub issues"
+        type: boolean
+        default: true
+  pull_request:
+    paths:
+      - scripts/recall_watch.py
+      - scripts/requirements-recall-watch.txt
+      - tests/test_recall_watch.py
+      - tests/fixtures/recall-watch/**
+      - .github/workflows/recall-watch.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: recall-watch-${{ github.event_name }}
+  cancel-in-progress: false
+
+jobs:
+  unit:
+    name: Recall watch unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -r scripts/requirements-recall-watch.txt
+      - run: python -m unittest discover -s tests -p "test_recall_watch.py" -v
+
+  watch:
+    # Reads live MLIT and manufacturer pages, so it can fail for reasons
+    # outside this repository; on pull requests it reports but never blocks.
+    name: Recall watch live run (non-blocking)
+    needs: unit
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -r scripts/requirements-recall-watch.txt
+      - name: Dump fixture PDFs (temporary, development only)
+        if: github.event_name == 'pull_request'
+        run: |
+          mkdir -p recall-watch-out
+          for u in 001619790 002010778 001748521 001709337 002047361 001705894; do
+            python scripts/recall_watch.py dump "https://www.mlit.go.jp/report/press/content/$u.pdf" >> recall-watch-out/dump.jsonl || echo "dump failed $u"
+          done
+          python - <<'PY'
+          import json
+          for line in open('recall-watch-out/dump.jsonl', encoding='utf-8'):
+              d = json.loads(line)
+              print('=====', d['url'], 'tables', len(d['tables']))
+              print(d['text'][:3000])
+              print('--- tables')
+              print(json.dumps(d['tables'], ensure_ascii=False)[:6000])
+              print('--- parsed')
+              print(json.dumps(d['parsed'], ensure_ascii=False)[:3000])
+          PY
+      - name: Scan MLIT notices
+        env:
+          SINCE: ${{ inputs.since }}
+        run: |
+          args=()
+          if [ -n "$SINCE" ]; then args+=(--since "$SINCE"); fi
+          python scripts/recall_watch.py scan "${args[@]}" > /dev/null
+          cat recall-watch-out/scan.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Re-check reviewed sources
+        run: |
+          python scripts/recall_watch.py sources > /dev/null
+          cat recall-watch-out/sources.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Preview issues
+        run: python scripts/recall_watch.py publish --repo "$GITHUB_REPOSITORY" --dry-run | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: recall-watch-out
+          path: recall-watch-out/
+          retention-days: 30
+
+  publish:
+    name: Open recall watch issues
+    needs: watch
+    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.publish)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -r scripts/requirements-recall-watch.txt
+      - uses: actions/download-artifact@v8
+        with:
+          name: recall-watch-out
+          path: recall-watch-out/
+      - name: Open or update issues
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create recall-watch --repo "$GITHUB_REPOSITORY" --color c5def5 --force \
+            --description "Leads from the weekly recall watch; a person reviews before any data changes"
+          python scripts/recall_watch.py publish --repo "$GITHUB_REPOSITORY"
