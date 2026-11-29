@@ -54,6 +54,8 @@ Japanese-language entries are welcome — use [`TEMPLATE.ja.md`](./TEMPLATE.ja.m
 | [Honda Vezel RU1–RU4 — low-pressure fuel pump recall](./honda-vezel-ru-fuel-pump.md) | Japan: RU1 / RU2 / RU3 / RU4; 2017-2019 (code-specific subranges only) | Critical | [あり](./honda-vezel-ru-fuel-pump.ja.md) |
 | [Honda N-WGN JH1–JH4 — low-pressure fuel pump recall](./honda-nwgn-jh-fuel-pump.md) | Japan: JH1 / JH2 (July–August 2017 only) / JH3 / JH4 (2019-2020); listed subranges only | Critical | [あり](./honda-nwgn-jh-fuel-pump.ja.md) |
 | [Honda Step WGN RP1–RP5 — low-pressure fuel pump recall](./honda-stepwgn-rp-fuel-pump.md) | Japan: RP1 / RP2 / RP3 / RP4 / RP5; 2017-2019 (code-specific subranges only) | Critical | [あり](./honda-stepwgn-rp-fuel-pump.ja.md) |
+| [Toyota Sienta 170 series — parking brake pedal bolt and front pillar clip recall](./toyota-sienta-170-parking-brake-pillar-clip.md) | Japan: NSP170G / NSP172G / NCP175G / NHP170G; 2015-2021 (item 2 only to mid-2019) | Critical | [あり](./toyota-sienta-170-parking-brake-pillar-clip.ja.md) |
+| [Suzuki Spacia / Spacia Base / Hustler — crank pulley bolt recall](./suzuki-spacia-hustler-crank-pulley-bolt.md) | Japan: MK53S / MK54S / MK33V / MR52S; 2019-2020 and 2022-2025 (code-specific subranges only) | Critical | [あり](./suzuki-spacia-hustler-crank-pulley-bolt.ja.md) |
 
 *(This index is maintained by hand — add your entry to the table in the same PR.)*
 

@@ -240,6 +240,55 @@ test('new compact-car variants preserve production bounds with full type prefixe
   assert.equal(selectReferences(data, { vehicle: 'N-WGN', code: 'JH1', year: '2015', market: 'Japan' }).status, 'outside-years');
   assert.equal(selectReferences(data, { vehicle: 'エヌワゴン', year: '2018', market: 'Japan' }).status, 'outside-years');
 });
+test('Sienta 170 and Suzuki kei profiles keep recall-row windows and every type prefix', () => {
+  const cases = [
+    ...['NSP170G', 'NSP172G', 'NCP175G'].flatMap(code => ['DBA', '5BA', '3BA'].map(p => ['sienta-170', `${p}-${code}`, 2015, 2021])),
+    ...['DAA', '6AA'].map(p => ['sienta-170', `${p}-NHP170G`, 2015, 2021]),
+    ['spacia-mk54s', '4AA-MK54S', 2023, 2025],
+    ['spacia-base-mk33v', '5BD-MK33V', 2022, 2025],
+    ['hustler-mr52s', '4AA-MR52S', 2022, 2025],
+  ];
+  for (const [vehicle, code, first, last] of cases) {
+    assert.equal(resolveProfile(data, code)?.id, vehicle, code);
+    for (const year of [first, last]) {
+      const input = { vehicle, code, year: String(year), market: 'Japan' };
+      assert.equal(selectReferences(data, input).status, 'candidate', code + '/' + year);
+      assert.equal(selectReferences(data, { ...input, vehicle: code, code: '' }).status, 'candidate', code);
+      assert.equal(selectReferences(data, { ...input, market: 'other' }).references.length, 0);
+    }
+    for (const year of [first - 1, last + 1]) {
+      assert.equal(selectReferences(data, { vehicle: code, year: String(year), market: 'Japan' }).status, 'outside-years', code + '/' + year);
+    }
+  }
+  // MK53S rows cover 2019-2020 (DAA) and 2022-2023 (5AA/4AA); 2021 builds are not listed.
+  for (const code of ['DAA-MK53S', '5AA-MK53S', '4AA-MK53S']) {
+    assert.equal(resolveProfile(data, code)?.id, 'spacia-mk53s', code);
+    for (const year of ['2019', '2020', '2022', '2023']) {
+      assert.equal(selectReferences(data, { vehicle: code, year, market: 'Japan' }).status, 'candidate', code + '/' + year);
+    }
+    for (const year of ['2018', '2021', '2024']) {
+      assert.equal(selectReferences(data, { vehicle: code, year, market: 'Japan' }).status, 'outside-years', code + '/' + year);
+    }
+  }
+  // The same notice is the only reference for all four Suzuki profiles.
+  for (const id of ['spacia-mk53s', 'spacia-mk54s', 'spacia-base-mk33v', 'hustler-mr52s']) {
+    const r = selectReferences(data, { vehicle: id, market: 'Japan' });
+    assert.deepEqual(r.references.map(x => x.id), ['suzuki-spacia-hustler-crank-pulley-bolt'], id);
+  }
+  assert.equal(resolveProfile(data, 'スペーシアベース')?.id, 'spacia-base-mk33v');
+  assert.equal(resolveProfile(data, 'シエンタ 170系')?.id, 'sienta-170');
+  // Generic names and other generations must not be guessed.
+  for (const code of ['Sienta', 'シエンタ', 'MXPC10G', 'MXPL10G', 'NCP81G', 'Spacia', 'スペーシア',
+    'MK32S', 'MK94S', 'MK42S', 'Hustler', 'ハスラー', 'MR31S', 'MR41S', 'MR92S', 'Flair', 'MM53S']) {
+    assert.equal(resolveProfile(data, code), null, 'must not guess generation: ' + code);
+  }
+  assert.equal(selectReferences(data, { vehicle: 'sienta-170', code: 'MXPL10G', market: 'Japan' }).status, 'code-mismatch');
+  assert.equal(selectReferences(data, { vehicle: 'hustler-mr52s', code: 'MR92S', market: 'Japan' }).status, 'code-mismatch');
+  assert.equal(selectReferences(data, { vehicle: 'MK53S', code: 'MK54S', market: 'Japan' }).status, 'conflicting-codes');
+  // Two-letter model names with hyphens are not type prefixes.
+  assert.equal(resolveProfile(data, 'HR-V'), null);
+  assert.equal(resolveProfile(data, 'ＤＡＡ－ＮＨＰ１７０Ｇ')?.id, 'sienta-170');
+});
 test('Aqua service campaign preserves conditional repair and asterisk uncertainty in both languages', () => {
   for (const lang of ['en', 'ja']) {
     const r = makeBrief(data, { vehicle: '6AA-NHP10H', year: '2020', market: 'Japan', task: 'recall', lang }, { today: '2026-11-03' });

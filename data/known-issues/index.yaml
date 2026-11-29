@@ -450,3 +450,54 @@ entries:
     files:
       en: honda-stepwgn-rp-fuel-pump.md
       ja: honda-stepwgn-rp-fuel-pump.ja.md
+  - id: toyota-sienta-170-parking-brake-pillar-clip
+    title: Toyota Sienta 170 series — parking brake pedal bolt and front pillar clip recall
+    make: Toyota
+    platform: NSP170G / NSP172G / NCP175G / NHP170G
+    models: Sienta 170 series (NSP170G, NSP172G, NCP175G, NHP170G)
+    years: 2015-2021 (item 2 only to 2019-06-18; listed rows only)
+    severity: critical
+    tags:
+    - brakes
+    - parking-brake
+    - electrical
+    - sliding-door
+    - recall
+    - minivan
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '5416'
+    source_urls:
+    - https://toyota.jp/recall/2023/1122_2.html
+    - https://www.mlit.go.jp/report/press/content/001709337.pdf
+    last_verified: '2026-11-29'
+    files:
+      en: toyota-sienta-170-parking-brake-pillar-clip.md
+      ja: toyota-sienta-170-parking-brake-pillar-clip.ja.md
+  - id: suzuki-spacia-hustler-crank-pulley-bolt
+    title: Suzuki Spacia / Spacia Base / Hustler — crank pulley bolt recall
+    make: Suzuki
+    platform: MK53S / MK54S / MK33V / MR52S
+    models: Spacia MK53S / MK54S, Spacia Base MK33V, Hustler MR52S
+    years: 2019-2020 and 2022-2025 (code-specific subranges only)
+    severity: critical
+    tags:
+    - engine
+    - crank-pulley
+    - stall
+    - recall
+    - kei-car
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '5843'
+    source_urls:
+    - https://www.suzuki.co.jp/recall/car/2026/0709/
+    - https://www.mlit.go.jp/report/press/content/002010778.pdf
+    last_verified: '2026-11-29'
+    files:
+      en: suzuki-spacia-hustler-crank-pulley-bolt.md
+      ja: suzuki-spacia-hustler-crank-pulley-bolt.ja.md

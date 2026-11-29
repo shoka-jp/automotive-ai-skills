@@ -2,19 +2,23 @@
 export const SITE = 'https://shoka-jp.github.io/automotive-ai-skills/';
 export const REPO = 'https://github.com/shoka-jp/automotive-ai-skills';
 
+// Japanese emissions/type prefixes printed before the chassis code (DBA-, 5BA-, 6AA-, 5BD-, ...).
+// Explicit three-character forms only, so names such as HR-V or CX-5 are never stripped.
+const TYPE_PREFIX = /^(?:DBA|CBA|ABA|DAA|LDA|HBD|EBD|[3-6](?:BA|AA|DA|BD))[-‐‑–—－]/i;
+
 export function normalize(value) {
   return String(value ?? '').normalize('NFKC').toLowerCase().replace(/[\s_‐‑–—-]+/g, '');
 }
 
 export function resolveProfile(data, value) {
-  const q = normalize(String(value ?? '').normalize('NFKC').replace(/^(DBA|6BA|LDA|DAA|6AA)-/i, ''));
+  const q = normalize(String(value ?? '').normalize('NFKC').replace(TYPE_PREFIX, ''));
   if (!q) return null;
   const hits = data.profiles.filter(p => [p.id, ...p.aliases, ...Object.values(p.label)].some(x => normalize(x) === q));
   return hits.length === 1 ? hits[0] : null;
 }
 
 const clean = (value, limit = 2000) => String(value ?? '').replace(/[\u0000-\u0008\u000B-\u001F\u007F]/g, '').slice(0, limit).trim();
-const normalizeCode = value => clean(value, 24).normalize('NFKC').toUpperCase().replace(/^(DBA|6BA|LDA|DAA|6AA)-/, '');
+const normalizeCode = value => clean(value, 24).normalize('NFKC').toUpperCase().replace(TYPE_PREFIX, '');
 // Resolve exact variant aliases using the same normalization as profile lookup.
 const variantCode = (profile, value) => profile?.variants.find(v => normalize(v.code) === normalize(normalizeCode(value)))?.code ?? '';
 const vehicleCode = (profile, input) => variantCode(profile, input.vehicle);

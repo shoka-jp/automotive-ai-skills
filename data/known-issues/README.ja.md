@@ -2,7 +2,7 @@
 
 [English](./README.md) | **日本語**
 
-**車種別の既知問題と確認事項を24件**収録しています。対象の型式・製作時期・仕向けを確認し、AIへの質問や購入前の確認に使うための資料です。
+**車種別の既知問題と確認事項を26件**収録しています。対象の型式・製作時期・仕向けを確認し、AIへの質問や購入前の確認に使うための資料です。
 
 各エントリは「1つのプラットフォーム(車種/世代/エンジン)の1つの問題」を1つのMarkdownファイルで記述します。AIとの会話にスキルと一緒に貼り付けて使うことも、購入検討者・オーナーがそのまま読むこともできます。
 
@@ -54,6 +54,8 @@
 | [ホンダ ヴェゼル RU1〜RU4 — 低圧燃料ポンプのリコール](./honda-vezel-ru-fuel-pump.ja.md)([EN](./honda-vezel-ru-fuel-pump.md)) | 日本仕様：RU1 / RU2 / RU3 / RU4（正確な製作範囲は本文参照） | 致命的 |
 | [ホンダ N-WGN JH1〜JH4 — 低圧燃料ポンプのリコール](./honda-nwgn-jh-fuel-pump.ja.md)([EN](./honda-nwgn-jh-fuel-pump.md)) | 日本仕様：JH1 / JH2（2017年7〜8月製のみ）／ JH3 / JH4（2019〜2020年）（正確な製作範囲は本文参照） | 致命的 |
 | [ホンダ ステップワゴン RP1〜RP5 — 低圧燃料ポンプのリコール](./honda-stepwgn-rp-fuel-pump.ja.md)([EN](./honda-stepwgn-rp-fuel-pump.md)) | 日本仕様：RP1 / RP2 / RP3 / RP4 / RP5（正確な製作範囲は本文参照） | 致命的 |
+| [トヨタ シエンタ 170系 — パーキングブレーキペダルのボルトとフロントピラーのクリップのリコール](./toyota-sienta-170-parking-brake-pillar-clip.ja.md)([EN](./toyota-sienta-170-parking-brake-pillar-clip.md)) | 日本仕様：NSP170G / NSP172G / NCP175G / NHP170G（2015〜2021年、(2)は2019年6月まで。正確な製作範囲は本文参照） | 致命的 |
+| [スズキ スペーシア／スペーシア ベース／ハスラー — クランクプーリボルトのリコール](./suzuki-spacia-hustler-crank-pulley-bolt.ja.md)([EN](./suzuki-spacia-hustler-crank-pulley-bolt.md)) | 日本仕様：MK53S / MK54S / MK33V / MR52S（2019〜2020年、2022〜2025年。正確な製作範囲は本文参照） | 致命的 |
 
 *(この一覧は手動管理です — エントリ追加のPRでは同時にこの表にも行を追加してください。)*
 

@@ -1,0 +1,53 @@
+# Toyota Sienta 170 series — parking brake pedal bolt and front pillar clip recall
+
+**English** | [日本語](./toyota-sienta-170-parking-brake-pillar-clip.ja.md)
+
+## Scope
+
+- **Vehicles:** Sienta NSP170G, NSP172G, NCP175G and NHP170G (hybrid) rows in recall 5416, with type prefixes DBA, 5BA, 3BA, DAA and 6AA.
+- **Engines/components:** (1) the foot-operated parking brake pedal's mounting bolt; (2) the front pillar garnish clips, interior water entry and electrical connectors, including the power sliding door control.
+- **Production window:** 2015-05-12 to 2021-06-17. Rows built up to 2019-06-18 are listed for both (1) and (2); rows from 2019-06-18 to 2021-06-16 (2021-06-17 for NHP170G) are listed for (1) only. Use the exact chassis row.
+- **Markets:** Japan. Do not extend this entry to the later Sienta (MXPC/MXPL, 2022 on), which has separate notices, or to the JPN TAXI rows in the same notice.
+
+## The issue
+
+(1) The bolt fixing the parking brake pedal to the body may not be tightened enough and can loosen and fall out; in the worst case the parking brake cannot be operated. (2) The front pillar garnish clips may let water into the cabin over time, wetting and shorting connectors; electric door locks and other systems may misbehave and, in the worst case, a power sliding door could open while driving.
+
+## Symptoms an owner can detect
+
+- A parking brake pedal that feels loose or does not hold as before.
+- Water marks or dampness near the front pillars or footwells, and door locks or power sliding doors that behave erratically.
+- These signs do not prove which defect is present. Do not drive with a sliding door that opens unexpectedly or a parking brake that does not hold; seek professional help.
+
+## Severity
+
+**Critical.** A parking brake that cannot be applied and a sliding door that can open while driving are safety concerns.
+
+## Frequency (honest assessment)
+
+The cited notices do not establish a failure probability for an individual vehicle. The recall population (about 571,000 Sienta and 9,498 JPN TAXI) is not a count of failed vehicles.
+
+## Fix and cost
+
+- **Repair:** Toyota inspects the bolt (retightening it, or replacing the pedal if the bolt has come off) and, for rows listed for (2), replaces the clips, updates the power sliding door program and greases wetted connectors. This is dealer work; this entry gives no procedure.
+- **Typical cost:** The recall remedy is carried out by Toyota dealers; confirm the individual vehicle's status. No verified price for unrelated water damage is provided.
+
+## Buyer checklist
+
+- Ask for the recall 5416 completion record for both items, or the dealer's confirmation that only item (1) applies to this chassis.
+- Check the build date: a 2020 Sienta is listed for item (1) only, while a 2016 one is listed for both.
+- Look for water marks near the front pillars and footwells, and test door locks and power sliding doors before buying.
+- Treat the parking brake and the sliding-door program as separate checks; one completed item does not prove the other.
+
+```text
+Japan-market 2017 Sienta Hybrid NHP170G with power sliding doors: what recall 5416 records should I ask for, and what should I check on a test drive?
+```
+
+## Sources
+
+- [Toyota: Sienta and JPN TAXI recall 5416, 2023-11-22](https://toyota.jp/recall/2023/1122_2.html)
+- [MLIT: recall notification table for 5416 (PDF)](https://www.mlit.go.jp/report/press/content/001709337.pdf)
+
+Sources checked: 2026-11-29. Recheck current official status. Buyer questions are this project's evidence-review workflow.
+
+[Recall checks](../../skills/vehicle-recall-checker/) · [Used-car inspection](../../skills/used-car-inspector/)
