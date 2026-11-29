@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { makeBrief, selectReferences, resolveProfile, shareURL, readPreset } from '../assets/js/brief-core.js';
+import { localDate, makeBrief, selectReferences, resolveProfile, shareURL, readPreset } from '../assets/js/brief-core.js';
 
 const data = JSON.parse(readFileSync(new URL('../assets/data/vehicle-brief.json', import.meta.url), 'utf8'));
 const inputs = { vehicle: 'nbox', code: 'JF3', year: '2019', market: 'Japan', task: 'buy', lang: 'en' };
@@ -150,6 +150,34 @@ test('aging sources are flagged without inventing a new verification date', () =
   const r = makeBrief(data, inputs, { today: '2027-10-30' });
   assert.match(r.text, /More than 180 days/);
   assert.match(r.text, /Sources checked: 2026-10-30/);
+});
+test('the prepared date is the local calendar date, not the UTC date', () => {
+  const saved = process.env.TZ;
+  try {
+    // 2026-11-28 16:30 UTC is 01:30 on 29 November in Tokyo; 2026-11-29 05:00 UTC is still 28 November in Los Angeles.
+    for (const [zone, instant, expected] of [
+      ['Asia/Tokyo', Date.UTC(2026, 10, 28, 16, 30), '2026-11-29'],
+      ['America/Los_Angeles', Date.UTC(2026, 10, 29, 5, 0), '2026-11-28'],
+      ['UTC', Date.UTC(2026, 10, 29, 5, 0), '2026-11-29'],
+    ]) {
+      process.env.TZ = zone;
+      assert.equal(localDate(new Date(instant)), expected, zone);
+    }
+    // UTC+14 and UTC-11: at any moment the local date differs from the UTC date in at least one of them.
+    const dateIn = zone => new Intl.DateTimeFormat('en-CA', { timeZone: zone }).format(new Date());
+    for (const zone of ['Pacific/Kiritimati', 'Pacific/Pago_Pago']) {
+      process.env.TZ = zone;
+      const before = dateIn(zone);
+      const r = makeBrief(data, inputs);
+      const after = dateIn(zone);
+      const prepared = r.text.match(/^Prepared: (\d{4}-\d{2}-\d{2})$/m)?.[1];
+      assert.ok([before, after].includes(prepared), `${zone}: ${prepared}`);
+      assert.ok(r.worksheetText.includes(`Prepared: ${prepared}`), zone);
+    }
+  } finally {
+    if (saved === undefined) delete process.env.TZ;
+    else process.env.TZ = saved;
+  }
 });
 test('a shared link contains only approved vehicle and task identifiers', () => {
   const secret = 'PRIVATE-VIN-CUSTOMER-NOTE';

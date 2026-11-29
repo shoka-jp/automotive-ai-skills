@@ -6,7 +6,7 @@ const assetURL = path => {
   if (version) url.searchParams.set('v', version);
   return url.href;
 };
-const { makeBrief, messages, readPreset, shareURL } = await import(assetURL('./brief-core.js'));
+const { localDate, makeBrief, messages, readPreset, shareURL } = await import(assetURL('./brief-core.js'));
 
 const lang = document.documentElement.lang === 'ja' ? 'ja' : 'en';
 const ja = lang === 'ja';
@@ -92,7 +92,7 @@ function generate() {
   if (!form.reportValidity()) return;
   try {
     const values = input();
-    const today = new Date().toISOString().slice(0, 10);
+    const today = localDate();
     const brief = makeBrief(data, values, { today });
     const omitted = t('[Omitted for sharing]', '【共有用に省略】');
     checklistWithoutNotes = makeBrief(data, { ...values, context: omitted, concern: omitted }, { today }).worksheetText;

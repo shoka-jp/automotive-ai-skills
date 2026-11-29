@@ -230,8 +230,21 @@ try {
     assert.equal(await page.locator('#print-output').textContent(), '');
     assert.equal(await page.locator('#result').isVisible(), false);
   }
+  // The prepared date is the visitor's local date: 01:30 on 29 November in Tokyo is still 28 November in UTC.
+  const tokyo = await browser.newContext({ timezoneId: 'Asia/Tokyo' });
+  try {
+    const tokyoPage = await tokyo.newPage();
+    await tokyoPage.clock.setFixedTime(new Date('2026-11-28T16:30:00Z'));
+    await tokyoPage.goto(base + 'tools/vehicle-brief.ja.html');
+    await tokyoPage.waitForFunction(() => !document.querySelector('[data-demo=nbox]').disabled);
+    await tokyoPage.click('[data-demo=nbox]');
+    assert.match(await tokyoPage.locator('#output').inputValue(), /^作成日: 2026-11-29$/m);
+    assert.match(await tokyoPage.locator('#checklist-output').inputValue(), /^作成日: 2026-11-29$/m);
+  } finally {
+    await tokyo.close();
+  }
   for (const lang of ['en', 'ja']) {
-    const preview = `tools/obd2-preview${lang === 'ja' ? '.ja' : ''}.html`;
+    const preview =`tools/obd2-preview${lang === 'ja' ? '.ja' : ''}.html`;
     for (const width of [390, 1365]) {
       await page.setViewportSize({ width, height: 844 });
       await page.goto(base + preview);
