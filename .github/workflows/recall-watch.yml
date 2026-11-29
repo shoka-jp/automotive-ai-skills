@@ -1,0 +1,110 @@
+# Weekly recall watch: reads new MLIT recall/improvement notices and the
+# reviewed sources mechanically, then opens GitHub issues for a person to
+# review. It never edits entries or profiles. See docs/recall-watch.md.
+name: Recall watch
+
+on:
+  schedule:
+    - cron: "17 0 * * 1" # Monday 09:17 JST
+  workflow_dispatch:
+    inputs:
+      since:
+        description: "Scan MLIT notices published on or after (YYYY-MM-DD). Empty = 14 days ago."
+        required: false
+      limit:
+        description: "Maximum notices to read (raise for a backfill)"
+        required: false
+        default: "200"
+      publish:
+        description: "Open or update GitHub issues"
+        type: boolean
+        default: true
+  pull_request:
+    paths:
+      - scripts/recall_watch.py
+      - scripts/requirements-recall-watch.txt
+      - tests/test_recall_watch.py
+      - tests/fixtures/recall-watch/**
+      - .github/workflows/recall-watch.yml
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash # -eo pipefail, so a failing step is not hidden by tee
+
+concurrency:
+  group: recall-watch-${{ github.event_name }}
+  cancel-in-progress: false
+
+jobs:
+  unit:
+    name: Recall watch unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -r scripts/requirements-recall-watch.txt
+      - run: python -m unittest discover -s tests -p "test_recall_watch.py" -v
+
+  watch:
+    # Reads live MLIT and manufacturer pages, so it can fail for reasons
+    # outside this repository; on pull requests it reports but never blocks.
+    name: Recall watch live run (non-blocking)
+    needs: unit
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -r scripts/requirements-recall-watch.txt
+      - name: Scan MLIT notices
+        env:
+          SINCE: ${{ inputs.since }}
+          LIMIT: ${{ inputs.limit || '200' }}
+        run: |
+          args=(--limit "$LIMIT")
+          if [ -n "$SINCE" ]; then args+=(--since "$SINCE"); fi
+          python scripts/recall_watch.py scan "${args[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Re-check reviewed sources
+        if: success() || failure() # still check sources if MLIT's list was unreachable
+        run: |
+          python scripts/recall_watch.py sources | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Preview issues
+        run: python scripts/recall_watch.py publish --repo "$GITHUB_REPOSITORY" --dry-run | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: recall-watch-out
+          path: recall-watch-out/
+          retention-days: 30
+
+  publish:
+    name: Open recall watch issues
+    needs: watch
+    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.publish)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -r scripts/requirements-recall-watch.txt
+      - uses: actions/download-artifact@v8
+        with:
+          name: recall-watch-out
+          path: recall-watch-out/
+      - name: Open or update issues
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create recall-watch --repo "$GITHUB_REPOSITORY" --color c5def5 --force \
+            --description "Leads from the weekly recall watch; a person reviews before any data changes"
+          python scripts/recall_watch.py publish --repo "$GITHUB_REPOSITORY"

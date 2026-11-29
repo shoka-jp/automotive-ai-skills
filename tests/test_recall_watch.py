@@ -1,0 +1,145 @@
+"""Offline tests for scripts/recall_watch.py (no network)."""
+import datetime as dt
+import json
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'scripts'))
+import recall_watch as rw  # noqa: E402
+
+FIXTURES = ROOT / 'tests/fixtures/recall-watch'
+
+
+class Helpers(unittest.TestCase):
+    def test_dates_and_periods(self):
+        self.assertEqual(rw.dates_in('平成31年1月7日 令和元年5月1日 令和２年１２月９日 2023年7月14日'),
+                         ['2019-01-07', '2019-05-01', '2020-12-09', '2023-07-14'])
+        self.assertEqual(rw.periods_in('MK53S-180362～MK53S-251708 平成31年1月7日～令和2年1月10日'),
+                         [('2019-01-07', '2020-01-10')])
+
+    def test_codes(self):
+        self.assertEqual(rw.code_of('DAA-HE12'), 'HE12')
+        self.assertEqual(rw.code_of('６ＡＡ－ＨＣ２７'), 'HC27')
+        self.assertEqual(rw.code_of('ZN6'), 'ZN6')
+
+    def test_text_fallback_pairs_type_range_and_count(self):
+        rows = rw.rows_from_text('スズキ DAA-MK53S スペーシア MK53S-180362～MK53S-251708 平成31年1月7日～令和2年1月10日 69,807')
+        self.assertEqual(rows[0]['code'], 'MK53S')
+        self.assertEqual(rows[0]['chassis'], ['MK53S-180362', 'MK53S-251708'])
+        self.assertEqual(rows[0]['count'], 69807)
+
+    def test_header_fields(self):
+        h = rw.header('届出番号 5350 届出日 令和5年7月14日\n不具合件数：53件 事故の有無：無し 発見の動機：市場からの情報による。\n合計 484,025台')
+        self.assertEqual((h['number'], h['filed'], h['defects'], h['accidents'], h['total']),
+                         ('5350', '2023-07-14', 53, '無し', 484025))
+
+    def test_press_listing_and_classification(self):
+        html = '<a href="/report/press/jidosha08_hh_005905.html">x</a> <a href="/report/press/jidosha08_hh_005900.html">y</a>'
+        self.assertEqual([n for n, _ in rw.press_ids(html)], [5905, 5900])
+        self.assertEqual(rw.classify('リコールの届出について（トヨタ　ダイナ　他）'), 'recall')
+        self.assertEqual(rw.classify('改善対策の届出について（日野）'), 'improvement')
+        self.assertEqual(rw.classify('リコール届出番号５４２３に係る訂正報告について'), 'correction')
+        self.assertEqual(rw.classify('少数台数のリコール届出の公表について(令和8年10月分)'), 'small-volume')
+        self.assertEqual(rw.year_pages(dt.date(2025, 12, 20), dt.date(2026, 1, 5)), ['/jidosha/recall_R7.html', '/jidosha/recall.html'])
+
+
+class Matching(unittest.TestCase):
+    profiles = rw.repo_profiles()
+
+    def row(self, type_code, start, end):
+        return {'types': [type_code], 'code': rw.code_of(type_code), 'start': start, 'end': end}
+
+    def test_profile_match_uses_code_and_years(self):
+        hits = rw.match_profiles([self.row('DAA-HE12', '2016-08-25', '2020-10-06')], self.profiles)
+        self.assertEqual([(h['profile'], h['overlap']) for h in hits], [('note-e12-epower', True)])
+        later = rw.match_profiles([self.row('6AA-MK53S', '2024-01-01', '2025-06-30')], self.profiles)
+        self.assertEqual([(h['profile'], h['overlap']) for h in later], [('spacia-mk53s', False)])
+        self.assertEqual(rw.match_profiles([self.row('6AA-E13', '2021-01-01', '2022-01-01')], self.profiles), [])
+
+    def test_priority(self):
+        campaigns = rw.indexed_campaigns(rw.repo_index())
+        self.assertIn('nissan-epower-blowby-hose', campaigns['5350'])
+        hit = {'kind': 'recall', 'matches': [{'overlap': True}], 'indexed_as': []}
+        self.assertEqual(rw.priority(hit), 'profile')
+        self.assertIsNone(rw.priority({**hit, 'indexed_as': ['x']}))
+        self.assertEqual(rw.priority({'kind': 'correction', 'matches': [], 'indexed_as': ['x']}), 'correction')
+
+
+class Publishing(unittest.TestCase):
+    def notice(self, i, matched):
+        return {'id': f'jidosha08_hh_{i:06d}', 'url': 'https://www.mlit.go.jp/x', 'title': f'notice {i}', 'kind': 'recall',
+                'number': str(5000 + i), 'date': '2026-11-20', 'rows': [], 'list_pdf': None,
+                'matches': [{'profile': 'nbox', 'code': 'JF3', 'profile_years': [2017, 2023], 'overlap': True}] if matched else [],
+                'indexed_as': []}
+
+    def test_dry_run_caps_issues_and_lists_the_rest(self):
+        result = {'since': '2026-11-01', 'notices': [self.notice(i, i < 4) for i in range(6)]}
+        actions = rw.publish_scan(result, 'owner/repo', dry_run=True, max_issues=3)
+        self.assertEqual(sum(a.startswith('issue:') for a in actions), 3)
+        self.assertIn('digest comment: 2 notice(s), 1 over the issue limit', actions)
+
+
+class Facts(unittest.TestCase):
+    def test_facts_ignore_layout(self):
+        a = rw.facts('<p>DAA-HE12 平成28年8月25日～令和2年10月6日</p><p>289,827台</p>')
+        b = rw.facts('DAA-HE12\n2016/8/25 ～ 2020/10/6\n 289,827 台 ')
+        self.assertEqual(a, b)
+        self.assertIn('count:289827', a)
+
+    def test_listing_pages_only_checked_for_availability(self):
+        self.assertTrue(rw.listing_page('https://www.nissan.co.jp/RECALL/'))
+        self.assertFalse(rw.listing_page('https://www.nissan.co.jp/RECALL/DATA/report5350.html'))
+        self.assertFalse(rw.listing_page('https://www.suzuki.co.jp/recall/car/2026/0709/'))
+
+
+@unittest.skipUnless(any(FIXTURES.glob('*.json')), 'no PDF fixtures')
+class NoticeFixtures(unittest.TestCase):
+    """Fixtures are pdfplumber output of real MLIT notice tables (see docs/recall-watch.md)."""
+
+    def load(self, name):
+        data = json.loads((FIXTURES / name).read_text(encoding='utf-8'))
+        return data, rw.parse_notice_pdf(data['text'], data['tables'])
+
+    def test_fixtures_match_expected(self):
+        for path in sorted(FIXTURES.glob('*.json')):
+            data, parsed = self.load(path.name)
+            expected = data['expected']
+            with self.subTest(path.name):
+                for key in ('number', 'defects', 'total', 'count_check'):
+                    self.assertEqual(parsed.get(key), expected[key], key)
+                self.assertEqual(len(parsed['rows']), expected['row_count'])
+                self.assertEqual(sorted({r['code'] for r in parsed['rows']}), expected['codes'])
+                if 'rows' in expected:
+                    got = [[r['code'], r['start'], r['end'], r['count']] for r in parsed['rows']]
+                    self.assertEqual(got, expected['rows'])
+
+    def test_conditions_survive_in_notes(self):
+        _, nissan = self.load('mlit-5352-001705894.json')
+        notes = {r['code']: r['note'] for r in nissan['rows']}
+        self.assertEqual(notes['HE12'], 'インテリジェントクルーズコントロール付車')
+        self.assertEqual(notes['SNE12'], notes['HE12'])  # merged cell carried to the next row
+        self.assertEqual(notes['E13'], 'プロパイロット付車')
+        _, toyota = self.load('mlit-5416-001709337.json')
+        self.assertEqual(toyota['defects_text'], '(1)32件(2)4件')
+        self.assertEqual(toyota['defects'], 36)
+        self.assertEqual([r['note'] for r in toyota['rows']][:2], ['(1)、(2)', '(1)'])
+
+    def test_other_makers_rows_are_kept(self):
+        _, suzuki = self.load('mlit-5843-002010778.json')
+        self.assertEqual({r['name'] for r in suzuki['rows']}, {'スペーシア', 'ハスラー', 'フレアワゴン', 'フレアクロスオーバー'})
+        self.assertEqual(suzuki['total'], 500459)
+
+    def test_profile_matches_from_real_tables(self):
+        profiles = rw.repo_profiles()
+        _, honda = self.load('mlit-5423-001748521.json')
+        hits = {h['profile'] for h in rw.match_profiles(honda['rows'], profiles) if h['overlap']}
+        self.assertTrue({'nbox', 'fit-gk-gp', 'freed-gb', 'vezel-ru', 'nwgn-jh', 'stepwgn-rp'} <= hits, hits)
+        _, suzuki = self.load('mlit-5843-002010778.json')
+        hits = {h['profile'] for h in rw.match_profiles(suzuki['rows'], profiles) if h['overlap']}
+        self.assertEqual(hits, {'spacia-mk53s', 'spacia-mk54s', 'spacia-base-mk33v', 'hustler-mr52s'})
+
+
+if __name__ == '__main__':
+    unittest.main()
