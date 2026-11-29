@@ -2,7 +2,7 @@
 
 [English](./README.md) | **日本語**
 
-**車種別の既知問題と確認事項を26件**収録しています。対象の型式・製作時期・仕向けを確認し、AIへの質問や購入前の確認に使うための資料です。
+**車種別の既知問題と確認事項を29件**収録しています。対象の型式・製作時期・仕向けを確認し、AIへの質問や購入前の確認に使うための資料です。
 
 各エントリは「1つのプラットフォーム(車種/世代/エンジン)の1つの問題」を1つのMarkdownファイルで記述します。AIとの会話にスキルと一緒に貼り付けて使うことも、購入検討者・オーナーがそのまま読むこともできます。
 
@@ -56,6 +56,9 @@
 | [ホンダ ステップワゴン RP1〜RP5 — 低圧燃料ポンプのリコール](./honda-stepwgn-rp-fuel-pump.ja.md)([EN](./honda-stepwgn-rp-fuel-pump.md)) | 日本仕様：RP1 / RP2 / RP3 / RP4 / RP5（正確な製作範囲は本文参照） | 致命的 |
 | [トヨタ シエンタ 170系 — パーキングブレーキペダルのボルトとフロントピラーのクリップのリコール](./toyota-sienta-170-parking-brake-pillar-clip.ja.md)([EN](./toyota-sienta-170-parking-brake-pillar-clip.md)) | 日本仕様：NSP170G / NSP172G / NCP175G / NHP170G（2015〜2021年、(2)は2019年6月まで。正確な製作範囲は本文参照） | 致命的 |
 | [スズキ スペーシア／スペーシア ベース／ハスラー — クランクプーリボルトのリコール](./suzuki-spacia-hustler-crank-pulley-bolt.ja.md)([EN](./suzuki-spacia-hustler-crank-pulley-bolt.md)) | 日本仕様：MK53S / MK54S / MK33V / MR52S（2019〜2020年、2022〜2025年。正確な製作範囲は本文参照） | 致命的 |
+| [日産 ノート e-POWER（E12）、セレナ e-POWER（C27）、キックス（P15）— ブローバイホースのリコール](./nissan-epower-blowby-hose.ja.md)([EN](./nissan-epower-blowby-hose.md)) | 日本仕様：HE12 / SNE12 / HC27 / HFC27 / P15（2016〜2022年。正確な製作範囲は本文参照） | 致命的 |
+| [日産 セレナ e-POWER（C27）— エンジンルームハーネスのリコール](./nissan-serena-c27-epower-engine-harness.ja.md)([EN](./nissan-serena-c27-epower-engine-harness.md)) | 日本仕様：HC27 / HFC27（e-POWER、2017〜2021年。正確な製作範囲は本文参照） | 致命的 |
+| [日産 e-POWER車・リーフ — ビークルコントロールモジュールのリコール（クルーズコントロール終了後の加速）](./nissan-epower-vcm-cruise-control.ja.md)([EN](./nissan-epower-vcm-cruise-control.md)) | 日本仕様：HE12 / SNE12 / E13 / SNE13 / FE13 / FSNE13 / HC27 / HFC27 / ZE1 / P15（2017〜2023年。型式・装備ごとの範囲は本文参照） | 致命的 |
 
 *(この一覧は手動管理です — エントリ追加のPRでは同時にこの表にも行を追加してください。)*
 

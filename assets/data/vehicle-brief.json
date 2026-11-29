@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "library_entry_count": 26,
+  "library_entry_count": 29,
   "profiles": [
     {
       "id": "nbox",
@@ -791,6 +791,103 @@
       "entry_ids": [
         "suzuki-spacia-hustler-crank-pulley-bolt"
       ]
+    },
+    {
+      "id": "note-e12-epower",
+      "label": {
+        "en": "Nissan Note e-POWER E12 (HE12 / SNE12)",
+        "ja": "日産 ノート e-POWER E12（HE12／SNE12）"
+      },
+      "aliases": [
+        "Note e-POWER E12",
+        "ノートe-POWER E12",
+        "ノート e-POWER E12",
+        "HE12",
+        "SNE12"
+      ],
+      "market": "Japan",
+      "variants": [
+        {
+          "code": "HE12",
+          "years": [
+            2016,
+            2020
+          ]
+        },
+        {
+          "code": "SNE12",
+          "years": [
+            2018,
+            2020
+          ]
+        }
+      ],
+      "entry_ids": [
+        "nissan-epower-blowby-hose",
+        "nissan-epower-vcm-cruise-control"
+      ]
+    },
+    {
+      "id": "serena-c27-epower",
+      "label": {
+        "en": "Nissan Serena e-POWER C27 (HC27 / HFC27)",
+        "ja": "日産 セレナ e-POWER C27（HC27／HFC27）"
+      },
+      "aliases": [
+        "Serena e-POWER C27",
+        "セレナe-POWER C27",
+        "セレナ e-POWER C27",
+        "HC27",
+        "HFC27"
+      ],
+      "market": "Japan",
+      "variants": [
+        {
+          "code": "HC27",
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        {
+          "code": "HFC27",
+          "years": [
+            2017,
+            2022
+          ]
+        }
+      ],
+      "entry_ids": [
+        "nissan-epower-blowby-hose",
+        "nissan-serena-c27-epower-engine-harness",
+        "nissan-epower-vcm-cruise-control"
+      ]
+    },
+    {
+      "id": "kicks-p15",
+      "label": {
+        "en": "Nissan Kicks P15",
+        "ja": "日産 キックス P15"
+      },
+      "aliases": [
+        "Kicks P15",
+        "キックスP15",
+        "P15"
+      ],
+      "market": "Japan",
+      "variants": [
+        {
+          "code": "P15",
+          "years": [
+            2020,
+            2022
+          ]
+        }
+      ],
+      "entry_ids": [
+        "nissan-epower-blowby-hose",
+        "nissan-epower-vcm-cruise-control"
+      ]
     }
   ],
   "workflows": [
@@ -1537,6 +1634,123 @@
             "型式と製作日を確認する。2020年1月〜2022年8月に作られたMK53Sは掲載された行に入らない。",
             "ボルトを替えたかだけでなく、プーリ等の損傷が見つかって交換したかも確認する。",
             "マツダのフレア ワゴン／フレア クロスオーバーは、この項目ではなくマツダの情報で確認する。"
+          ]
+        }
+      }
+    },
+    "nissan-epower-blowby-hose": {
+      "id": "nissan-epower-blowby-hose",
+      "evidence_type": "recall",
+      "campaign_ids": [
+        "5350"
+      ],
+      "source_urls": [
+        "https://www.nissan.co.jp/RECALL/DATA/report5350.html",
+        "https://www.mlit.go.jp/report/press/content/001619790.pdf",
+        "https://www.nissan.co.jp/RECALL/"
+      ],
+      "last_verified": "2026-11-29",
+      "localized": {
+        "en": {
+          "title": "Nissan Note e-POWER E12, Serena e-POWER C27 and Kicks P15 — blow-by hose recall",
+          "path": "data/known-issues/nissan-epower-blowby-hose.html",
+          "scope": "- **Vehicles:** Nissan rows in recall 5350: Note e-POWER DAA-HE12 and DAA-SNE12, Serena e-POWER DAA-HC27 / 6AA-HC27 and DAA-HFC27 / 6AA-HFC27, and Kicks 6AA-P15.\n- **Engines/components:** The blow-by hose that carries blow-by gas from the generating engine to the intake pipe, and the protector that shields its surface.\n- **Production window:** HE12 from 2016-08-25 to 2020-10-06; SNE12 from 2018-06-11 to 2020-10-05; HC27 from 2018-01-30 to 2020-12-09; HFC27 from 2017-12-27 to 2021-04-13; P15 from 2020-05-18 to 2022-03-23. Use the exact chassis row.\n- **Markets:** Japan. Only e-POWER rows are listed; Note and Serena types without e-POWER are not covered. The later Note E13 and Note Aura are not in this notice.",
+          "issue": "The hose was not evaluated enough during development, and the protector that keeps its surface from deteriorating is too short. In use, the part of the hose the protector does not cover can crack. In the worst case the engine does not start and the motor stops while driving, so the vehicle cannot be driven.",
+          "checks": [
+            "Enter the chassis number in Nissan's recall lookup. Nissan says the listed chassis ranges also contain vehicles that are not covered, so a number inside a range is not proof either way.",
+            "For repairs made on or after 2026-04-01, Nissan uses \"実施済\" (done) in that lookup as the identification. Earlier repairs were marked on the vehicle (for example with paint), and Nissan stopped applying recall stickers on 2020-11-01. If the lookup is unclear, ask a Nissan dealer for the record.",
+            "Nissan sent some owners this notice together with recalls 5351 and 5352; check each number separately, because one completed recall does not prove the others.",
+            "Confirm the type on the inspection certificate: a Note or Serena without e-POWER is not covered by this entry."
+          ]
+        },
+        "ja": {
+          "title": "日産 ノート e-POWER（E12）、セレナ e-POWER（C27）、キックス（P15）— ブローバイホースのリコール",
+          "path": "data/known-issues/nissan-epower-blowby-hose.ja.html",
+          "scope": "- **車種:** 届出5350の日産の行：ノート e-POWER DAA-HE12、DAA-SNE12、セレナ e-POWER DAA-HC27／6AA-HC27、DAA-HFC27／6AA-HFC27、キックス 6AA-P15。\n- **エンジン/部位:** 発電用エンジンのブローバイガスを吸気管に導くブローバイホースと、その表面を保護するプロテクタ。\n- **生産時期:** HE12は2016年8月25日〜2020年10月6日、SNE12は2018年6月11日〜2020年10月5日、HC27は2018年1月30日〜2020年12月9日、HFC27は2017年12月27日〜2021年4月13日、P15は2020年5月18日〜2022年3月23日です。該当する車台番号の行で判断します。\n- **仕向け:** 日本。掲載されているのはe-POWER車の行だけで、e-POWERでないノート・セレナは対象外です。後継のノート E13とノート オーラはこの届出に含まれていません。",
+          "issue": "開発時の評価が不十分で、ホース表面の劣化を防ぐプロテクタの寸法が不足しています。使用過程でプロテクタに覆われていない部分のホース表面に亀裂が生じ、最悪の場合、エンジンが始動せず、走行中にモーターが停止して走行できなくなるおそれがあります。",
+          "checks": [
+            "日産のリコール対象車両検索に車台番号を入力する。日産は、掲載した車台番号の範囲に対象外の車両も含まれると説明しているため、範囲内であることだけでは判断しない。",
+            "2026年4月1日以降に修理した場合、日産は検索結果の「実施済」を識別としている。それより前の修理は車両への識別（ペイントの塗布等）で、リコールステッカーは2020年11月1日から貼付を廃止している。検索結果が分からない場合は日産販売会社に記録を確認する。",
+            "日産はこの届出を5351・5352とあわせて案内している場合がある。1件の実施で他の届出は証明できないため、届出番号ごとに確認する。",
+            "車検証の型式を確認する。e-POWERでないノート・セレナはこの項目の対象外。"
+          ]
+        }
+      }
+    },
+    "nissan-epower-vcm-cruise-control": {
+      "id": "nissan-epower-vcm-cruise-control",
+      "evidence_type": "recall",
+      "campaign_ids": [
+        "5352"
+      ],
+      "source_urls": [
+        "https://www.nissan.co.jp/RECALL/DATA/report5352.html",
+        "https://www.mlit.go.jp/report/press/content/001705894.pdf",
+        "https://www.nissan.co.jp/RECALL/"
+      ],
+      "last_verified": "2026-11-29",
+      "localized": {
+        "en": {
+          "title": "Nissan e-POWER models and Leaf — vehicle control module recall (acceleration after cruise control)",
+          "path": "data/known-issues/nissan-epower-vcm-cruise-control.html",
+          "scope": "- **Vehicles:** Nissan rows in recall 5352: Note e-POWER DAA-HE12 and DAA-SNE12 with Intelligent Cruise Control; Note 6AA-E13 and 6AA-SNE13 and Note Aura 6AA-FE13 and 6AA-FSNE13 with ProPilot; Serena e-POWER DAA-HC27 / 6AA-HC27 and DAA-HFC27 / 6AA-HFC27; Leaf ZAA-ZE1; and Kicks 6AA-P15.\n- **Engines/components:** The motor output control program in the vehicle control module (VCM).\n- **Production window:** HE12 from 2017-08-21 to 2020-10-05; SNE12 from 2018-06-11 to 2020-10-05; E13 from 2020-11-12 to 2022-08-31; SNE13 from 2021-02-26 to 2022-08-22; FE13 from 2021-05-14 to 2022-08-22; FSNE13 from 2021-05-17 to 2022-08-08; HC27 from 2018-01-30 to 2022-08-24; HFC27 from 2017-12-27 to 2022-08-23; ZE1 from 2017-08-23 to 2023-03-06; P15 from 2020-05-18 to 2022-03-23. Use the exact chassis row and equipment.\n- **Markets:** Japan. This project's vehicle profiles currently attach this entry to Note e-POWER E12, Serena e-POWER C27 and Kicks P15. The Note E13, Note Aura and Leaf rows are listed here for reference, but those models have other notices that are not reviewed in this project.",
+          "issue": "The motor output control program was not evaluated enough during development and has a flaw. If the driver makes a specific operation immediately after ending cruise control (Intelligent Cruise Control and ProPilot included), the vehicle may accelerate unintentionally.",
+          "checks": [
+            "Enter the chassis number in Nissan's recall lookup. Nissan says the listed chassis ranges also contain vehicles that are not covered, so a number inside a range is not proof either way.",
+            "For repairs made on or after 2026-04-01, Nissan uses \"実施済\" (done) in that lookup as the identification. Earlier repairs were marked on the vehicle (for example with paint), and Nissan stopped applying recall stickers on 2020-11-01. If the lookup is unclear, ask a Nissan dealer for the record.",
+            "Check the build date and equipment: an HE12 built before 2017-08-21 is not in this notice, and the Note rows are limited to cars with Intelligent Cruise Control (E12) or ProPilot (E13, Aura).",
+            "A program update leaves no visible part; rely on the lookup or the dealer's record."
+          ]
+        },
+        "ja": {
+          "title": "日産 e-POWER車・リーフ — ビークルコントロールモジュールのリコール（クルーズコントロール終了後の加速）",
+          "path": "data/known-issues/nissan-epower-vcm-cruise-control.ja.html",
+          "scope": "- **車種:** 届出5352の日産の行：インテリジェントクルーズコントロール付きのノート e-POWER DAA-HE12、DAA-SNE12、プロパイロット付きのノート 6AA-E13、6AA-SNE13、ノート オーラ 6AA-FE13、6AA-FSNE13、セレナ e-POWER DAA-HC27／6AA-HC27、DAA-HFC27／6AA-HFC27、リーフ ZAA-ZE1、キックス 6AA-P15。\n- **エンジン/部位:** ビークルコントロールモジュール（VCM）のモーター出力制御プログラム。\n- **生産時期:** HE12は2017年8月21日〜2020年10月5日、SNE12は2018年6月11日〜2020年10月5日、E13は2020年11月12日〜2022年8月31日、SNE13は2021年2月26日〜2022年8月22日、FE13は2021年5月14日〜2022年8月22日、FSNE13は2021年5月17日〜2022年8月8日、HC27は2018年1月30日〜2022年8月24日、HFC27は2017年12月27日〜2022年8月23日、ZE1は2017年8月23日〜2023年3月6日、P15は2020年5月18日〜2022年3月23日です。該当する車台番号の行と装備で判断します。\n- **仕向け:** 日本。本プロジェクトの車種プロフィールでは、現在ノート e-POWER（E12）、セレナ e-POWER（C27）、キックス（P15）にこの項目を付けています。ノート E13、ノート オーラ、リーフの行も参考として記載していますが、これらの車種には本プロジェクトで確認していない別の届出があります。",
+          "issue": "開発時にモーター出力制御プログラムの評価が不十分で、プログラムに不備があります。クルーズコントロール（インテリジェントクルーズコントロール、プロパイロットを含む）による走行を終了した直後に特定の操作をすると、意図しない加速をするおそれがあります。",
+          "checks": [
+            "日産のリコール対象車両検索に車台番号を入力する。日産は、掲載した車台番号の範囲に対象外の車両も含まれると説明しているため、範囲内であることだけでは判断しない。",
+            "2026年4月1日以降に修理した場合、日産は検索結果の「実施済」を識別としている。それより前の修理は車両への識別（ペイントの塗布等）で、リコールステッカーは2020年11月1日から貼付を廃止している。検索結果が分からない場合は日産販売会社に記録を確認する。",
+            "製作日と装備を確認する。2017年8月21日より前に作られたHE12はこの届出に入らず、ノートの行はインテリジェントクルーズコントロール付き（E12）またはプロパイロット付き（E13、オーラ）に限られる。",
+            "プログラムの修正は見える部品が残らない。検索結果か販売会社の記録で確認する。"
+          ]
+        }
+      }
+    },
+    "nissan-serena-c27-epower-engine-harness": {
+      "id": "nissan-serena-c27-epower-engine-harness",
+      "evidence_type": "recall",
+      "campaign_ids": [
+        "5351"
+      ],
+      "source_urls": [
+        "https://www.nissan.co.jp/RECALL/DATA/report5351.html",
+        "https://www.mlit.go.jp/report/press/content/001619804.pdf",
+        "https://www.nissan.co.jp/RECALL/"
+      ],
+      "last_verified": "2026-11-29",
+      "localized": {
+        "en": {
+          "title": "Nissan Serena e-POWER C27 — engine room harness recall",
+          "path": "data/known-issues/nissan-serena-c27-epower-engine-harness.html",
+          "scope": "- **Vehicles:** Serena e-POWER rows in recall 5351: DAA-HC27 / 6AA-HC27 and DAA-HFC27 / 6AA-HFC27.\n- **Engines/components:** The engine room harness where it passes the bolt that fixes the engine control unit, and the harness protector.\n- **Production window:** HC27 from 2018-01-30 to 2021-08-23; HFC27 from 2017-12-27 to 2021-08-25. Use the exact chassis row.\n- **Markets:** Japan. Only e-POWER rows are listed; Serena types without e-POWER and other Serena generations are not covered.",
+          "issue": "Verification during development was insufficient and the harness routing is flawed. If the tip of the bolt fixing the engine control unit sits at the slit of the harness protector, it can get inside the protector and touch the wiring directly. With continued use the insulation can be damaged and the bolt can touch the core wire and short-circuit; in the worst case the motor stops while driving and the vehicle cannot be driven.",
+          "checks": [
+            "Enter the chassis number in Nissan's recall lookup. Nissan says the listed chassis ranges also contain vehicles that are not covered, so a number inside a range is not proof either way.",
+            "For repairs made on or after 2026-04-01, Nissan uses \"実施済\" (done) in that lookup as the identification. Earlier repairs were marked on the vehicle (for example with paint), and Nissan stopped applying recall stickers on 2020-11-01. If the lookup is unclear, ask a Nissan dealer for the record.",
+            "Ask whether harness damage was found and repaired, not only whether the cap was fitted.",
+            "Serena e-POWER C27 is also listed in recalls 5350 and 5352; check each number separately."
+          ]
+        },
+        "ja": {
+          "title": "日産 セレナ e-POWER（C27）— エンジンルームハーネスのリコール",
+          "path": "data/known-issues/nissan-serena-c27-epower-engine-harness.ja.html",
+          "scope": "- **車種:** 届出5351のセレナ e-POWERの行：DAA-HC27／6AA-HC27、DAA-HFC27／6AA-HFC27。\n- **エンジン/部位:** エンジン制御用コントロールユニットの固定ボルト付近を通るエンジンルームハーネスと、ハーネス保護材。\n- **生産時期:** HC27は2018年1月30日〜2021年8月23日、HFC27は2017年12月27日〜2021年8月25日です。該当する車台番号の行で判断します。\n- **仕向け:** 日本。掲載されているのはe-POWER車の行だけで、e-POWERでないセレナや他の世代のセレナは対象外です。",
+          "issue": "開発時の検証不足でハーネスの配策に不備があります。エンジン制御用コントロールユニットの固定ボルトの先端がハーネス保護材のスリット部に位置すると、保護材の内側に入り込み、電線に直接接触しているものがあります。使用を続けると被覆が損傷し、ボルトの先端が芯線に接触して短絡し、最悪の場合、走行中にモーターが停止して走行できなくなるおそれがあります。",
+          "checks": [
+            "日産のリコール対象車両検索に車台番号を入力する。日産は、掲載した車台番号の範囲に対象外の車両も含まれると説明しているため、範囲内であることだけでは判断しない。",
+            "2026年4月1日以降に修理した場合、日産は検索結果の「実施済」を識別としている。それより前の修理は車両への識別（ペイントの塗布等）で、リコールステッカーは2020年11月1日から貼付を廃止している。検索結果が分からない場合は日産販売会社に記録を確認する。",
+            "キャップを付けたかだけでなく、ハーネスの損傷が見つかって修理したかも確認する。",
+            "セレナ e-POWER（C27）は届出5350と5352にも掲載されている。届出番号ごとに確認する。"
           ]
         }
       }

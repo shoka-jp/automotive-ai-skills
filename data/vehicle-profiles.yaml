@@ -512,3 +512,67 @@ profiles:
     - 2025
   entry_ids:
   - suzuki-spacia-hustler-crank-pulley-bolt
+- id: note-e12-epower
+  label:
+    en: Nissan Note e-POWER E12 (HE12 / SNE12)
+    ja: 日産 ノート e-POWER E12（HE12／SNE12）
+  aliases:
+  - Note e-POWER E12
+  - ノートe-POWER E12
+  - ノート e-POWER E12
+  - HE12
+  - SNE12
+  market: Japan
+  variants:
+  - code: HE12
+    years:
+    - 2016
+    - 2020
+  - code: SNE12
+    years:
+    - 2018
+    - 2020
+  entry_ids:
+  - nissan-epower-blowby-hose
+  - nissan-epower-vcm-cruise-control
+- id: serena-c27-epower
+  label:
+    en: Nissan Serena e-POWER C27 (HC27 / HFC27)
+    ja: 日産 セレナ e-POWER C27（HC27／HFC27）
+  aliases:
+  - Serena e-POWER C27
+  - セレナe-POWER C27
+  - セレナ e-POWER C27
+  - HC27
+  - HFC27
+  market: Japan
+  variants:
+  - code: HC27
+    years:
+    - 2018
+    - 2022
+  - code: HFC27
+    years:
+    - 2017
+    - 2022
+  entry_ids:
+  - nissan-epower-blowby-hose
+  - nissan-serena-c27-epower-engine-harness
+  - nissan-epower-vcm-cruise-control
+- id: kicks-p15
+  label:
+    en: Nissan Kicks P15
+    ja: 日産 キックス P15
+  aliases:
+  - Kicks P15
+  - キックスP15
+  - P15
+  market: Japan
+  variants:
+  - code: P15
+    years:
+    - 2020
+    - 2022
+  entry_ids:
+  - nissan-epower-blowby-hose
+  - nissan-epower-vcm-cruise-control

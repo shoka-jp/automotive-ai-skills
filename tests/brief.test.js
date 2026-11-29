@@ -289,6 +289,47 @@ test('Sienta 170 and Suzuki kei profiles keep recall-row windows and every type 
   assert.equal(resolveProfile(data, 'HR-V'), null);
   assert.equal(resolveProfile(data, 'ＤＡＡ－ＮＨＰ１７０Ｇ')?.id, 'sienta-170');
 });
+test('Nissan e-POWER profiles attach every listed 2023 recall and keep e-POWER-only codes', () => {
+  const cases = [
+    ['note-e12-epower', 'DAA-HE12', 2016, 2020], ['note-e12-epower', 'DAA-SNE12', 2018, 2020],
+    ...['DAA-HC27', '6AA-HC27'].map(code => ['serena-c27-epower', code, 2018, 2022]),
+    ...['DAA-HFC27', '6AA-HFC27'].map(code => ['serena-c27-epower', code, 2017, 2022]),
+    ['kicks-p15', '6AA-P15', 2020, 2022],
+  ];
+  for (const [vehicle, code, first, last] of cases) {
+    assert.equal(resolveProfile(data, code)?.id, vehicle, code);
+    for (const year of [first, last]) {
+      const input = { vehicle, code, year: String(year), market: 'Japan' };
+      assert.equal(selectReferences(data, input).status, 'candidate', code + '/' + year);
+      assert.equal(selectReferences(data, { ...input, vehicle: code, code: '' }).status, 'candidate', code);
+      assert.equal(selectReferences(data, { ...input, market: 'other' }).references.length, 0);
+    }
+    for (const year of [first - 1, last + 1]) {
+      assert.equal(selectReferences(data, { vehicle: code, year: String(year), market: 'Japan' }).status, 'outside-years', code + '/' + year);
+    }
+  }
+  const ids = vehicle => selectReferences(data, { vehicle, market: 'Japan' }).references.map(x => x.id);
+  assert.deepEqual(ids('HE12'), ['nissan-epower-blowby-hose', 'nissan-epower-vcm-cruise-control']);
+  assert.deepEqual(ids('HFC27'), ['nissan-epower-blowby-hose', 'nissan-serena-c27-epower-engine-harness', 'nissan-epower-vcm-cruise-control']);
+  assert.deepEqual(ids('P15'), ['nissan-epower-blowby-hose', 'nissan-epower-vcm-cruise-control']);
+  // Each reference keeps its own campaign number in the brief.
+  const brief = makeBrief(data, { vehicle: '6AA-HFC27', year: '2019', market: 'Japan', task: 'recall' });
+  assert.equal(brief.status, 'candidate');
+  for (const n of ['5350', '5351', '5352']) assert.match(brief.text, new RegExp('Notice IDs: ' + n));
+  assert.equal(resolveProfile(data, 'セレナ e-POWER C27')?.id, 'serena-c27-epower');
+  assert.equal(resolveProfile(data, 'ノートe-POWER E12')?.id, 'note-e12-epower');
+  // The older generic Serena alias still points to the C26 profile; C27 needs its own code or name.
+  assert.equal(resolveProfile(data, 'セレナ')?.id, 'serena');
+  // Gasoline and S-Hybrid types, later generations and ambiguous names must not be guessed.
+  for (const code of ['Note', 'ノート', 'Note e-POWER', 'ノートe-POWER', 'E12', 'NE12', 'E13', 'SNE13', 'FE13',
+    'Serena e-POWER', 'C27', 'GC27', 'GFC27', 'GNC27', 'GFNC27', 'C28', 'GC28', 'Kicks', 'キックス', 'RP15', 'ZE1', 'Leaf']) {
+    assert.equal(resolveProfile(data, code), null, 'must not guess generation: ' + code);
+  }
+  assert.equal(selectReferences(data, { vehicle: 'serena-c27-epower', code: 'GC27', market: 'Japan' }).status, 'code-mismatch');
+  assert.equal(selectReferences(data, { vehicle: 'note-e12-epower', code: 'E13', market: 'Japan' }).status, 'code-mismatch');
+  assert.equal(selectReferences(data, { vehicle: 'HE12', code: 'SNE12', market: 'Japan' }).status, 'conflicting-codes');
+  assert.equal(selectReferences(data, { vehicle: 'HC27', code: 'FC26', market: 'Japan' }).status, 'conflicting-codes');
+});
 test('Aqua service campaign preserves conditional repair and asterisk uncertainty in both languages', () => {
   for (const lang of ['en', 'ja']) {
     const r = makeBrief(data, { vehicle: '6AA-NHP10H', year: '2020', market: 'Japan', task: 'recall', lang }, { today: '2026-11-03' });
