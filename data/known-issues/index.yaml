@@ -501,3 +501,83 @@ entries:
     files:
       en: suzuki-spacia-hustler-crank-pulley-bolt.md
       ja: suzuki-spacia-hustler-crank-pulley-bolt.ja.md
+  - id: nissan-epower-blowby-hose
+    title: Nissan Note e-POWER E12, Serena e-POWER C27 and Kicks P15 — blow-by hose recall
+    make: Nissan
+    platform: HE12 / SNE12 / HC27 / HFC27 / P15
+    models: Note e-POWER E12 (HE12, SNE12), Serena e-POWER C27 (HC27, HFC27), Kicks P15
+    years: 2016-2022 (code-specific subranges only)
+    severity: critical
+    tags:
+    - engine
+    - e-power
+    - hybrid
+    - blow-by-hose
+    - recall
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '5350'
+    source_urls:
+    - https://www.nissan.co.jp/RECALL/DATA/report5350.html
+    - https://www.mlit.go.jp/report/press/content/001619790.pdf
+    - https://www.nissan.co.jp/RECALL/
+    last_verified: '2026-11-29'
+    files:
+      en: nissan-epower-blowby-hose.md
+      ja: nissan-epower-blowby-hose.ja.md
+  - id: nissan-serena-c27-epower-engine-harness
+    title: Nissan Serena e-POWER C27 — engine room harness recall
+    make: Nissan
+    platform: HC27 / HFC27
+    models: Serena e-POWER C27 (HC27, HFC27)
+    years: 2017-2021 (code-specific subranges only)
+    severity: critical
+    tags:
+    - electrical
+    - e-power
+    - hybrid
+    - wiring-harness
+    - recall
+    - minivan
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '5351'
+    source_urls:
+    - https://www.nissan.co.jp/RECALL/DATA/report5351.html
+    - https://www.mlit.go.jp/report/press/content/001619804.pdf
+    - https://www.nissan.co.jp/RECALL/
+    last_verified: '2026-11-29'
+    files:
+      en: nissan-serena-c27-epower-engine-harness.md
+      ja: nissan-serena-c27-epower-engine-harness.ja.md
+  - id: nissan-epower-vcm-cruise-control
+    title: Nissan e-POWER models and Leaf — vehicle control module recall (acceleration after cruise control)
+    make: Nissan
+    platform: HE12 / SNE12 / E13 / SNE13 / FE13 / FSNE13 / HC27 / HFC27 / ZE1 / P15
+    models: Note e-POWER E12, Note E13, Note Aura, Serena e-POWER C27, Leaf ZE1, Kicks P15
+    years: 2017-2023 (code- and equipment-specific subranges only)
+    severity: critical
+    tags:
+    - electronics
+    - e-power
+    - ev
+    - cruise-control
+    - software
+    - recall
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '5352'
+    source_urls:
+    - https://www.nissan.co.jp/RECALL/DATA/report5352.html
+    - https://www.mlit.go.jp/report/press/content/001705894.pdf
+    - https://www.nissan.co.jp/RECALL/
+    last_verified: '2026-11-29'
+    files:
+      en: nissan-epower-vcm-cruise-control.md
+      ja: nissan-epower-vcm-cruise-control.ja.md

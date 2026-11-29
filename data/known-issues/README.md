@@ -56,6 +56,9 @@ Japanese-language entries are welcome — use [`TEMPLATE.ja.md`](./TEMPLATE.ja.m
 | [Honda Step WGN RP1–RP5 — low-pressure fuel pump recall](./honda-stepwgn-rp-fuel-pump.md) | Japan: RP1 / RP2 / RP3 / RP4 / RP5; 2017-2019 (code-specific subranges only) | Critical | [あり](./honda-stepwgn-rp-fuel-pump.ja.md) |
 | [Toyota Sienta 170 series — parking brake pedal bolt and front pillar clip recall](./toyota-sienta-170-parking-brake-pillar-clip.md) | Japan: NSP170G / NSP172G / NCP175G / NHP170G; 2015-2021 (item 2 only to mid-2019) | Critical | [あり](./toyota-sienta-170-parking-brake-pillar-clip.ja.md) |
 | [Suzuki Spacia / Spacia Base / Hustler — crank pulley bolt recall](./suzuki-spacia-hustler-crank-pulley-bolt.md) | Japan: MK53S / MK54S / MK33V / MR52S; 2019-2020 and 2022-2025 (code-specific subranges only) | Critical | [あり](./suzuki-spacia-hustler-crank-pulley-bolt.ja.md) |
+| [Nissan Note e-POWER E12, Serena e-POWER C27 and Kicks P15 — blow-by hose recall](./nissan-epower-blowby-hose.md) | Japan: HE12 / SNE12 / HC27 / HFC27 / P15; 2016-2022 (code-specific subranges only) | Critical | [あり](./nissan-epower-blowby-hose.ja.md) |
+| [Nissan Serena e-POWER C27 — engine room harness recall](./nissan-serena-c27-epower-engine-harness.md) | Japan: HC27 / HFC27 (e-POWER); 2017-2021 (code-specific subranges only) | Critical | [あり](./nissan-serena-c27-epower-engine-harness.ja.md) |
+| [Nissan e-POWER models and Leaf — vehicle control module recall (acceleration after cruise control)](./nissan-epower-vcm-cruise-control.md) | Japan: HE12 / SNE12 / E13 / SNE13 / FE13 / FSNE13 / HC27 / HFC27 / ZE1 / P15; 2017-2023 (code- and equipment-specific) | Critical | [あり](./nissan-epower-vcm-cruise-control.ja.md) |
 
 *(This index is maintained by hand — add your entry to the table in the same PR.)*
 
