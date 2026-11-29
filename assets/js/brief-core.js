@@ -29,8 +29,33 @@ const vehicleCode = (profile, input) => variantCode(profile, input.vehicle);
 const selectedCode = (profile, input) => (variantCode(profile, input.code) || normalizeCode(input.code)) ||
   vehicleCode(profile, input);
 
+// The one profile that lists this exact model code, or null.
+function profileForCode(data, value) {
+  const code = normalize(normalizeCode(value));
+  if (!code) return null;
+  const hits = data.profiles.filter(p => p.variants.some(v => normalize(v.code) === code));
+  return hits.length === 1 ? hits[0] : null;
+}
+
+// A family name agrees with a profile when one of the profile's names starts with it
+// ("Spacia" and "Spacia MK54S", "N-BOX" and "N-BOX JF5"). A blank name agrees.
+function nameAgrees(profile, value) {
+  const name = normalize(String(value ?? '').normalize('NFKC').replace(TYPE_PREFIX, ''));
+  return !name || [profile.id, ...profile.aliases, ...Object.values(profile.label)].some(x => normalize(x).startsWith(name));
+}
+
+// The vehicle name alone never selects a generation by partial match. An exact model code
+// selects the one profile that lists it when the name is blank, matches no profile, or is
+// that profile's family name; a code typed as the vehicle keeps its conflict check.
+export function resolveVehicle(data, input) {
+  const named = resolveProfile(data, input.vehicle);
+  if (named && (variantCode(named, input.code) || variantCode(named, input.vehicle))) return named;
+  const coded = profileForCode(data, input.code);
+  return coded && nameAgrees(coded, input.vehicle) ? coded : named;
+}
+
 export function selectReferences(data, input) {
-  const profile = resolveProfile(data, input.vehicle);
+  const profile = resolveVehicle(data, input);
   const yearText = String(input.year ?? '').trim();
   const year = yearText ? Number(yearText) : null;
   if (yearText && (!/^\d{4}$/.test(yearText) || !Number.isInteger(year) || year < 1900 || year > 2100)) {

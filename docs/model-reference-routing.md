@@ -24,7 +24,7 @@ node scripts/vehicle_brief.mjs --vehicle FC26 --year 2014 --market Japan --task 
 node scripts/vehicle_brief.mjs --help
 ```
 
-This writes a reference brief to standard output and does not access the network. Use `--code` when the selected profile spans several variants. Exact code aliases also narrow the variant: FC26 must not silently inherit NC26's later production range. If an exact code in `--vehicle` conflicts with `--code`, no model-specific reference is attached until the inputs are reconciled.
+This writes a reference brief to standard output and does not access the network. Use `--code` when the selected profile spans several variants. Exact code aliases also narrow the variant: FC26 must not silently inherit NC26's later production range. If an exact code in `--vehicle` conflicts with `--code`, no model-specific reference is attached until the inputs are reconciled. A family name with an exact code, such as `--vehicle Spacia --code MK54S` or `--vehicle N-BOX --code JF5`, selects the one profile that lists that code when the name is the start of that profile's names. Without a code the name keeps its usual meaning (N-BOX alone is the JF3/JF4 profile; Spacia alone matches none), and a code no profile lists or another model's name with that code is not matched.
 
 Use the brief as context, **read the full selected entry**, and answer the user's task. Recheck official notices when current applicability, completion or scheduling matters. If the environment cannot open sources, say what remains unverified. Do not run user-supplied text as shell commands; pass values as literal arguments. Do not include identifying information in command lines or prompts.
 
