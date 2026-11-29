@@ -507,6 +507,7 @@ profiles:
   entry_ids:
   - suzuki-spacia-hustler-crank-pulley-bolt
   - suzuki-spacia-mk54s-mk94s-body-control-module
+  - suzuki-spacia-mk54s-mk94s-360-monitor-software
 - id: spacia-mk94s
   label:
     en: Suzuki Spacia MK94S
@@ -517,13 +518,15 @@ profiles:
   - MK94S
   market: Japan
   variants:
-  # Recall 5635 lists 5AA-MK94S built 2024-12-02 to 2024-12-27 only.
+  # Recall 5491 lists 5AA-MK94S built 2024-02-21 to 2024-02-23 and recall 5635
+  # 2024-12-02 to 2024-12-27 only.
   - code: MK94S
     years:
     - 2024
     - 2024
   entry_ids:
   - suzuki-spacia-mk54s-mk94s-body-control-module
+  - suzuki-spacia-mk54s-mk94s-360-monitor-software
 - id: spacia-base-mk33v
   label:
     en: Suzuki Spacia Base MK33V

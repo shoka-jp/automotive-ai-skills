@@ -32,7 +32,7 @@ Browser checks use a real Jekyll build in [CI](https://github.com/shoka-jp/autom
 
 Passing software tests is **not diagnostic accuracy**, an AI benchmark score, or clinical/safety validation. The downstream AI, its version, and the user's vehicle evidence vary. [Answer review cases](../evals/answer-cases.yaml) specify questions, required distinctions and unacceptable claims for reviewing actual AI outputs. They are authored scenarios, not confirmed real-world repairs; no model accuracy percentage is claimed.
 
-The full library has 31 entries. The builder initially selects **21 source-reviewed entries through 25 Japan-market vehicle profiles**. Older community entries remain readable in the [full database](../data/known-issues/) but are not automatically injected until their sources and scope are reviewed. Other vehicles can use the general workflows without model-specific references.
+The full library has 32 entries. The builder initially selects **22 source-reviewed entries through 25 Japan-market vehicle profiles**. Older community entries remain readable in the [full database](../data/known-issues/) but are not automatically injected until their sources and scope are reviewed. Other vehicles can use the general workflows without model-specific references.
 
 ## How a finding becomes an improvement
 
