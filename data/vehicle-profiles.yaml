@@ -26,6 +26,7 @@ profiles:
   entry_ids:
   - honda-nbox-jf3-jf4-fuel-pump
   - honda-n-series-egr-pipe
+  - honda-fuel-pump-recall-rework
 - id: nbox-jf5
   label:
     en: Honda N-BOX JF5/JF6
@@ -295,6 +296,7 @@ profiles:
     - 2019
   entry_ids:
   - honda-fit-gk-gp-fuel-pump
+  - honda-fuel-pump-recall-rework
 - id: freed-gb
   label:
     en: Honda Freed / Freed+ GB5–GB8
@@ -328,6 +330,7 @@ profiles:
     - 2019
   entry_ids:
   - honda-freed-gb5-gb8-fuel-pump
+  - honda-fuel-pump-recall-rework
 - id: vezel-ru
   label:
     en: Honda Vezel RU1–RU4
@@ -360,6 +363,7 @@ profiles:
     - 2019
   entry_ids:
   - honda-vezel-ru-fuel-pump
+  - honda-fuel-pump-recall-rework
 - id: nwgn-jh
   label:
     en: Honda N-WGN JH1–JH4
@@ -374,14 +378,16 @@ profiles:
   - JH4
   market: Japan
   variants:
+  # Recall 5423 lists JH1/JH2 built July-August 2017 only; recall 5823 (redo of
+  # earlier fuel-pump recall work) lists them built 2017-05-19 to 2019-04-24.
   - code: JH1
     years:
     - 2017
-    - 2017
+    - 2019
   - code: JH2
     years:
     - 2017
-    - 2017
+    - 2019
   # Recall 5423 lists JH3/JH4 built 2019-2020; recall 5613 lists them to November 2024.
   - code: JH3
     years:
@@ -394,6 +400,7 @@ profiles:
   entry_ids:
   - honda-nwgn-jh-fuel-pump
   - honda-n-series-egr-pipe
+  - honda-fuel-pump-recall-rework
 - id: stepwgn-rp
   label:
     en: Honda Step WGN RP1–RP5
@@ -431,6 +438,7 @@ profiles:
     - 2019
   entry_ids:
   - honda-stepwgn-rp-fuel-pump
+  - honda-fuel-pump-recall-rework
 - id: sienta-170
   label:
     en: Toyota Sienta 170 series

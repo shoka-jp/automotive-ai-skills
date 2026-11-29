@@ -91,6 +91,21 @@ class Matching(unittest.TestCase):
         others = [honda('5BD-JJ1', '2021-06-04', '2024-03-27'), honda('6BA-JG3', '2022-08-24', '2024-11-11')]
         self.assertEqual(rw.match_profiles(others, self.profiles), [])
 
+    def test_honda_5823_rows_match_the_six_fuel_pump_profiles(self):
+        # Recall 5823 (redo of earlier fuel-pump recall work): the JH2 rows (2018-02 to 2019-04) now fall
+        # inside the N-WGN profile; Shuttle, Odyssey and Civic rows are not profiled.
+        honda = lambda code, start, end: {**self.row(code, start, end), 'maker': 'ホンダ'}
+        rows = [honda('DBA-JF3', '2017-07-27', '2019-09-30'), honda('DAA-GP5', '2017-07-18', '2019-06-28'),
+                honda('DAA-GB7', '2017-07-12', '2019-09-03'), honda('DBA-JH2', '2018-02-08', '2019-04-24'),
+                honda('DAA-RU3', '2018-01-31', '2019-08-05'), honda('6AA-RP5', '2017-09-06', '2019-07-15')]
+        self.assertEqual([(h['profile'], h['code'], h['overlap']) for h in rw.match_profiles(rows, self.profiles)],
+                         [('fit-gk-gp', 'GP5', True), ('freed-gb', 'GB7', True), ('nbox', 'JF3', True),
+                          ('nwgn-jh', 'JH2', True), ('stepwgn-rp', 'RP5', True), ('vezel-ru', 'RU3', True)])
+        others = [honda('DBA-GK8', '2017-11-03', '2018-05-25'), honda('DBA-RC1', '2017-11-09', '2019-08-21'),
+                  honda('DBA-FC1', '2018-03-09', '2018-07-11')]
+        self.assertEqual(rw.match_profiles(others, self.profiles), [])
+        self.assertEqual(rw.indexed_campaigns(rw.repo_index())['5823'], ['honda-fuel-pump-recall-rework'])
+
     def test_same_code_from_another_maker_is_not_a_match(self):
         subaru_gk3 = {**self.row('5AA-GK3', '2018-01-01', '2020-01-01'), 'maker': 'スバル'}
         self.assertEqual(rw.match_profiles([subaru_gk3], self.profiles), [])
