@@ -679,3 +679,26 @@ entries:
     files:
       en: honda-fuel-pump-recall-rework.md
       ja: honda-fuel-pump-recall-rework.ja.md
+  - id: honda-fuel-pump-wrong-packing
+    title: Honda Odyssey, N-BOX JF4, N-WGN JH4 and others — wrong packing fitted during fuel-pump recall work (fuel may leak when the tank is full)
+    make: Honda
+    platform: JF4 / JH4 / RC1 / RC4 / FR4 / JJ2
+    models: N-BOX / N-BOX Custom JF4, N-WGN / N-WGN Custom JH4, Odyssey RC1/RC4, Jade FR4, N-VAN JJ2
+    years: 2017-2020 (code-specific subranges)
+    severity: critical
+    tags:
+    - fuel-system
+    - fuel-pump
+    - recall
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '5667'
+    source_urls:
+    - https://www.honda.co.jp/recall/auto/info/250619_5667.html
+    - https://www.mlit.go.jp/report/press/content/001895222.pdf
+    last_verified: '2026-11-29'
+    files:
+      en: honda-fuel-pump-wrong-packing.md
+      ja: honda-fuel-pump-wrong-packing.ja.md

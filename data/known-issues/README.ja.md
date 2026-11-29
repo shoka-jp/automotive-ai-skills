@@ -2,7 +2,7 @@
 
 [English](./README.md) | **日本語**
 
-**車種別の既知問題と確認事項を33件**収録しています。対象の型式・製作時期・仕向けを確認し、AIへの質問や購入前の確認に使うための資料です。
+**車種別の既知問題と確認事項を34件**収録しています。対象の型式・製作時期・仕向けを確認し、AIへの質問や購入前の確認に使うための資料です。
 
 各エントリは「1つのプラットフォーム(車種/世代/エンジン)の1つの問題」を1つのMarkdownファイルで記述します。AIとの会話にスキルと一緒に貼り付けて使うことも、購入検討者・オーナーがそのまま読むこともできます。
 
@@ -63,6 +63,7 @@
 | [日産 e-POWER車・リーフ — ビークルコントロールモジュールのリコール（クルーズコントロール終了後の加速）](./nissan-epower-vcm-cruise-control.ja.md)([EN](./nissan-epower-vcm-cruise-control.md)) | 日本仕様：HE12 / SNE12 / E13 / SNE13 / FE13 / FSNE13 / HC27 / HFC27 / ZE1 / P15（2017〜2023年。型式・装備ごとの範囲は本文参照） | 致命的 |
 | [ホンダ N-BOX・N-WGN・N-VAN・N-ONE — 排気ガス再循環装置（EGR）のリコール](./honda-n-series-egr-pipe.ja.md)([EN](./honda-n-series-egr-pipe.md)) | 日本仕様：JF3 / JF4 / JF5 / JF6 / JH3 / JH4 / JJ1 / JJ2 / JG3 / JG4（2017〜2024年。正確な製作範囲は本文参照） | 致命的 |
 | [ホンダ N-BOX・フィット・フリード・N-WGN・ヴェゼル・ステップワゴンほか — 低圧燃料ポンプのリコール作業のやり直し（ガソリン漏れのおそれ）](./honda-fuel-pump-recall-rework.ja.md)([EN](./honda-fuel-pump-recall-rework.md)) | 日本仕様：JF3 / JF4 / GK3〜GK5 / GP5 / GP6 / GB5〜GB8 / JH1〜JH4 / RU1〜RU4 / RP1〜RP5 ほか（2017〜2020年。以前の燃料ポンプのリコール作業を受けた車。正確な製作範囲は本文参照） | 致命的 |
+| [ホンダ オデッセイ・N-BOX JF4・N-WGN JH4ほか — 燃料ポンプのリコール作業で異品のパッキン（満タン時に燃料漏れのおそれ）](./honda-fuel-pump-wrong-packing.ja.md)([EN](./honda-fuel-pump-wrong-packing.md)) | 日本仕様：JF4 / JH4 / RC1 / RC4 / FR4 / JJ2（2017〜2020年。以前の燃料ポンプのリコール作業を受けた車。正確な製作範囲は本文参照） | 致命的 |
 
 *(この一覧は手動管理です — エントリ追加のPRでは同時にこの表にも行を追加してください。)*
 

@@ -106,6 +106,20 @@ class Matching(unittest.TestCase):
         self.assertEqual(rw.match_profiles(others, self.profiles), [])
         self.assertEqual(rw.indexed_campaigns(rw.repo_index())['5823'], ['honda-fuel-pump-recall-rework'])
 
+    def test_honda_5667_rows_match_only_the_jf4_and_jh4_profiles(self):
+        # Recall 5667 (wrong packing fitted during fuel-pump recall work): N-BOX JF4 and N-WGN JH4 rows
+        # match; the Odyssey, Jade and N-VAN rows are not profiled.
+        honda = lambda code, start, end: {**self.row(code, start, end), 'maker': 'ホンダ'}
+        rows = [honda('DBA-JF4', '2017-07-28', '2019-09-26'), honda('6BA-JF4', '2019-10-03', '2020-02-11'),
+                honda('6BA-JH4', '2019-07-04', '2020-02-25')]
+        # The DBA-JF4 and 6BA-JF4 rows give one N-BOX JF4 hit.
+        self.assertEqual([(h['profile'], h['code'], h['overlap']) for h in rw.match_profiles(rows, self.profiles)],
+                         [('nbox', 'JF4', True), ('nwgn-jh', 'JH4', True)])
+        others = [honda('6AA-RC4', '2017-10-23', '2019-08-26'), honda('DBA-RC1', '2017-11-27', '2019-08-19'),
+                  honda('DAA-FR4', '2018-04-20', '2019-08-09'), honda('HBD-JJ2', '2018-06-15', '2020-01-13')]
+        self.assertEqual(rw.match_profiles(others, self.profiles), [])
+        self.assertEqual(rw.indexed_campaigns(rw.repo_index())['5667'], ['honda-fuel-pump-wrong-packing'])
+
     def test_same_code_from_another_maker_is_not_a_match(self):
         subaru_gk3 = {**self.row('5AA-GK3', '2018-01-01', '2020-01-01'), 'maker': 'スバル'}
         self.assertEqual(rw.match_profiles([subaru_gk3], self.profiles), [])

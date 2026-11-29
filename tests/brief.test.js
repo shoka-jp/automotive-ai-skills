@@ -272,8 +272,10 @@ test('new compact-car variants preserve production bounds with full type prefixe
 });
 test('Honda EGR recall 5613 joins N-BOX and N-WGN, and the JF5/JF6 N-BOX is its own profile', () => {
   const ids = vehicle => selectReferences(data, { vehicle, market: 'Japan' }).references.map(x => x.id);
-  assert.deepEqual(ids('nbox'), ['honda-nbox-jf3-jf4-fuel-pump', 'honda-n-series-egr-pipe', 'honda-fuel-pump-recall-rework']);
-  assert.deepEqual(ids('nwgn-jh'), ['honda-nwgn-jh-fuel-pump', 'honda-n-series-egr-pipe', 'honda-fuel-pump-recall-rework']);
+  assert.deepEqual(ids('nbox'), ['honda-nbox-jf3-jf4-fuel-pump', 'honda-n-series-egr-pipe', 'honda-fuel-pump-wrong-packing',
+    'honda-fuel-pump-recall-rework']);
+  assert.deepEqual(ids('nwgn-jh'), ['honda-nwgn-jh-fuel-pump', 'honda-n-series-egr-pipe', 'honda-fuel-pump-wrong-packing',
+    'honda-fuel-pump-recall-rework']);
   assert.deepEqual(ids('nbox-jf5'), ['honda-n-series-egr-pipe']);
   for (const value of ['JF5', '6BA-JF5', '6BA-JF6', 'N-BOX JOY', 'N-BOX JF5', 'Ｎ－ＢＯＸ ＪＯＹ']) {
     assert.equal(resolveProfile(data, value)?.id, 'nbox-jf5', value);
@@ -334,6 +336,37 @@ test('Honda recall 5823 (redo of faulty fuel-pump recall work) joins the six fue
   // Other models in the 5823 rows are not profiled, and no GK6 row exists (GK6 keeps only 5423 in its text).
   for (const code of ['Shuttle', 'シャトル', 'GK8', 'GP7', 'Odyssey', 'オデッセイ', 'RC1', 'RC4', 'N-ONE', 'JG1', 'Grace', 'GM4',
     'Accord', 'CR7', 'Jade', 'FR4', 'S660', 'JW5', 'Clarity', 'ZC5', 'Legend', 'KC2', 'Civic', 'FC1', 'FK7', 'FK8', 'N-VAN', 'JJ1']) {
+    assert.equal(resolveProfile(data, code), null, 'must not guess: ' + code);
+  }
+});
+test('Honda recall 5667 (wrong packing fitted during fuel-pump recall work) joins the N-BOX and N-WGN profiles', () => {
+  const ids = vehicle => selectReferences(data, { vehicle, market: 'Japan' }).references.map(x => x.id);
+  const entry = 'honda-fuel-pump-wrong-packing';
+  // Filing order: 5423, 5613, 5667, 5823.
+  assert.deepEqual(ids('nbox').slice(-2), [entry, 'honda-fuel-pump-recall-rework']);
+  assert.deepEqual(ids('nwgn-jh').slice(-2), [entry, 'honda-fuel-pump-recall-rework']);
+  // 5667 has no JF5/JF6 row and no Fit, Freed, Vezel or Step WGN row.
+  for (const vehicle of ['nbox-jf5', 'fit-gk-gp', 'freed-gb', 'vezel-ru', 'stepwgn-rp']) {
+    assert.ok(!ids(vehicle).includes(entry), vehicle);
+  }
+  // 5667 lists JF4 built 2017-07-28 to 2020-02-11 and JH4 built 2019-07-04 to 2020-02-25.
+  for (const [code, year] of [['DBA-JF4', 2017], ['6BA-JF4', 2020], ['6BA-JH4', 2019], ['6BA-JH4', 2020]]) {
+    const r = selectReferences(data, { vehicle: code, year: String(year), market: 'Japan' });
+    assert.equal(r.status, 'candidate', code + '/' + year);
+    assert.ok(r.references.some(x => x.id === entry), code + '/' + year);
+  }
+  assert.equal(selectReferences(data, { vehicle: '6BA-JH4', year: '2018', market: 'Japan' }).status, 'outside-years');
+  const jf4 = makeBrief(data, { vehicle: 'DBA-JF4', year: '2018', market: 'Japan', task: 'buy' }, options);
+  assert.match(jf4.text, /Notice IDs: 5667/);
+  assert.match(jf4.text, /N-BOX JF4 2017-07-28 to 2020-02-11/);
+  // The profile also covers JF3, so the scope must say that 5667 has no JF3 row.
+  assert.match(jf4.text, /no JF3, JF5, JF6 or JH1–JH3 row/);
+  const jh4 = makeBrief(data, { vehicle: '6BA-JH4', year: '2019', market: 'Japan', task: 'recall', lang: 'ja' }, options);
+  for (const n of ['5423', '5613', '5667', '5823']) assert.match(jh4.text, new RegExp('届出番号: ' + n));
+  assert.match(jh4.text, /異品のパッキン/);
+  assert.equal(selectReferences(data, { vehicle: 'DBA-JF4', year: '2018', market: 'other' }).references.length, 0);
+  // Odyssey, Jade and N-VAN rows are in the entry but are not profiled.
+  for (const code of ['Odyssey', 'オデッセイ', '6AA-RC4', 'DAA-RC4', 'DBA-RC1', 'Jade', 'ジェイド', 'DAA-FR4', 'N-VAN', 'HBD-JJ2']) {
     assert.equal(resolveProfile(data, code), null, 'must not guess: ' + code);
   }
 });
