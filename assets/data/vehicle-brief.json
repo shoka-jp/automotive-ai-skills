@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "library_entry_count": 34,
+  "library_entry_count": 35,
   "profiles": [
     {
       "id": "nbox",
@@ -232,10 +232,18 @@
             2012,
             2013
           ]
+        },
+        {
+          "code": "ZN6",
+          "years": [
+            2017,
+            2019
+          ]
         }
       ],
       "entry_ids": [
-        "toyota-86-subaru-brz-valve-spring"
+        "toyota-86-subaru-brz-valve-spring",
+        "subaru-low-pressure-fuel-pump"
       ]
     },
     {
@@ -255,12 +263,13 @@
           "code": "ZC6",
           "years": [
             2012,
-            2013
+            2019
           ]
         }
       ],
       "entry_ids": [
-        "toyota-86-subaru-brz-valve-spring"
+        "toyota-86-subaru-brz-valve-spring",
+        "subaru-low-pressure-fuel-pump"
       ]
     },
     {
@@ -1444,6 +1453,46 @@
             "車台番号を非公開でトヨタ・スバルの届出と公式照会に突き合わせる。",
             "「リコール済み」という一言ではなく、対象の届出番号・実施日・工場の記録を取得する。",
             "現在の症状は別に診断対象として整理する。対策済みでもエンジン全体の状態を保証しない。"
+          ]
+        }
+      }
+    },
+    "subaru-low-pressure-fuel-pump": {
+      "id": "subaru-low-pressure-fuel-pump",
+      "evidence_type": "recall",
+      "campaign_ids": [
+        "5434"
+      ],
+      "source_urls": [
+        "https://www.subaru.co.jp/pdf/recall/2024_0126_1r_2024-01-22-110344_2024-02-02-113531.pdf",
+        "https://toyota.jp/recall/2024/0126.html",
+        "https://www.mlit.go.jp/report/press/content/R5434_ichiranhyou.pdf",
+        "https://www.mlit.go.jp/report/press/content/001416826.pdf"
+      ],
+      "last_verified": "2026-11-29",
+      "localized": {
+        "en": {
+          "title": "Subaru BRZ ZC6, Toyota 86 ZN6, XV, Impreza, Forester and others — low-pressure fuel pump recall (engine may stall)",
+          "path": "data/known-issues/subaru-low-pressure-fuel-pump.html",
+          "scope": "- **Vehicles:** Recall 5434, filed by Subaru, lists 229,843 vehicles (22 types, 8 models). Profiled here: Subaru BRZ DBA-ZC6 (1,930) and 4BA-ZC6 (587), and Toyota 86 DBA-ZN6 (5,449) and 4BA-ZN6 (1,675). The notice lists the 86 rows under Toyota, and Toyota publishes them (7,124) on its 86 recall page; Subaru's own notice totals its seven models (222,719). The other rows (XV, Impreza, Forester, Levorg, Legacy and WRX; GT2/GT3/GT6/GT7/GTE, GK2/GK3/GK6/GK7, SK9/SKE/SJ5/SJG, VM4/VMG, BS9/BN9, VAG) are not profiled.\n- **Engines/components:** Fuel system: the low-pressure fuel pump in the fuel tank (its resin impeller).\n- **Production window:** 2017-07-03 to 2020-01-08 overall. Profiled subranges: BRZ DBA-ZC6 2017-07-10 to 2019-04-02 and 4BA-ZC6 2019-04-03 to 2019-08-07; 86 DBA-ZN6 2017-07-10 to 2019-04-02 and 4BA-ZN6 2019-04-03 to 2019-08-09. In addition, the notice lists 343 older vehicles (built 2012-03-13 to 2017-06-28) identified as possibly fitted with an affected pump shipped as a replacement part, among them 64 BRZ DBA-ZC6 built 2012-03-13 to 2017-06-19 (there is no 86 row), and replacement pumps that cannot be traced to a vehicle, among them the BRZ/86 pump module 42021CA010 and pump 42022CA000. Toyota's 86 page lists these two parts as shipped from June or July 2017 to 2019-08-31 and says cars fitted with them get the same remedy. Subaru and Toyota note that the ranges include vehicles that are not covered.\n- **Markets:** Japan. Subaru's and Toyota's remark says the matter was filed before as recall 4994 (2021-07-29) and is filed again because further checks showed that the scope had to be extended. MLIT's 4994 table lists BRZ DBA-ZC6 (820) and 86 DBA-ZN6 (3,108) built 2018-04-06 to 2018-11-05, inside the 5434 ranges; this library does not describe 4994 separately. The valve-spring recall 4361 (2012–2013 builds) has its own entry; 5434 has no 86 row for those years.",
+          "issue": "The resin impeller of the low-pressure fuel pump was molded under improper conditions, so its resin density is low and it can swell and deform in fuel. The impeller can then touch the pump case and the pump stops working properly; in the worst case the engine stalls while driving.",
+          "checks": [
+            "For a BRZ ZC6 or 86 ZN6 built July 2017 to August 2019, run the maker's chassis-number lookup (Subaru for the BRZ, Toyota for the 86) and ask for the 5434 dealer record: low-pressure fuel pump replaced with the improved part.",
+            "A car built April to November 2018 may also have a 4994 record. The 5434 notices do not say how cars repaired under 4994 are treated, so confirm with the lookup or the dealer instead of assuming either way.",
+            "For a BRZ built 2012 to June 2017, or any 86 or BRZ whose fuel pump was replaced between June 2017 and August 2019, ask for the invoice and have a dealer check whether an affected replacement pump was fitted. The valve-spring recall 4361 is a separate record for 2012–2013 cars.",
+            "The makers notify the registered owner (by direct mail or through dealers), which may not reach a later buyer; rely on the lookup and the dealer record. Ask the seller about hard starting, a warning light, hesitation or stalling and how it was handled."
+          ]
+        },
+        "ja": {
+          "title": "スバル BRZ ZC6・トヨタ 86 ZN6・XV・インプレッサ・フォレスターほか — 低圧燃料ポンプのリコール（走行中にエンストのおそれ）",
+          "path": "data/known-issues/subaru-low-pressure-fuel-pump.ja.html",
+          "scope": "- **車種:** スバルが届け出た届出5434は229,843台（22型式・8車種）が対象です。この資料でプロフィールを持つのは、スバル BRZ DBA-ZC6（1,930台）・4BA-ZC6（587台）と、トヨタ 86 DBA-ZN6（5,449台）・4BA-ZN6（1,675台）です。届出では86の行の車名はトヨタで、トヨタは86のリコールページにこれらの行（7,124台）を掲載しています。スバル自身の資料の合計は自社の7車種で222,719台です。そのほかの行（XV・インプレッサ・フォレスター・レヴォーグ・レガシィ・WRX。GT2/GT3/GT6/GT7/GTE、GK2/GK3/GK6/GK7、SK9/SKE/SJ5/SJG、VM4/VMG、BS9/BN9、VAG）はプロフィールを持ちません。\n- **エンジン/部位:** 燃料装置。燃料タンク内の低圧燃料ポンプ（樹脂製のインペラ）。\n- **生産時期:** 全体は2017年7月3日〜2020年1月8日。プロフィールを持つ車種の区間は、BRZ DBA-ZC6が2017年7月10日〜2019年4月2日、4BA-ZC6が2019年4月3日〜2019年8月7日、86 DBA-ZN6が2017年7月10日〜2019年4月2日、4BA-ZN6が2019年4月3日〜2019年8月9日です。このほか届出には、対象のポンプが交換修理用部品として組み付けられた可能性があると特定できた古い車343台（製作は2012年3月13日〜2017年6月28日。うちBRZ DBA-ZC6は2012年3月13日〜2017年6月19日製作の64台で、86の行はありません）と、車両を特定できない交換修理用部品（BRZ／86用の燃料ポンプモジュール 42021CA010と低圧燃料ポンプ 42022CA000を含む）が含まれます。トヨタの86のページは、この2部品の出荷期間を2017年6月または7月〜2019年8月31日とし、組み付けられた車も同様に改善するとしています。範囲には対象にならない車両も含まれるとスバルとトヨタは書いています。\n- **仕向け:** 日本。スバルとトヨタの備考によると、本件は届出4994（2021年7月29日）で届け出たもので、検証を進めた結果、対象拡大が必要と分かったため新たに届け出たものです。国土交通省の4994の一覧表には、2018年4月6日〜2018年11月5日製作のBRZ DBA-ZC6（820台）と86 DBA-ZN6（3,108台）があり、5434の範囲の中に入ります。この資料集では4994を別資料として扱っていません。バルブスプリングのリコール4361（2012〜2013年製）は別資料です。5434には、その年の86の行はありません。",
+          "issue": "低圧燃料ポンプの樹脂製のインペラ（羽根車）は成形条件が不適切なため樹脂密度が低く、燃料で膨潤して変形することがあります。するとインペラがポンプケースに接触して燃料ポンプが作動不良になり、最悪の場合、走行中にエンストするおそれがあります。",
+          "checks": [
+            "2017年7月〜2019年8月製のBRZ ZC6や86 ZN6では、メーカーの車台番号検索（BRZはスバル、86はトヨタ）で確認し、5434の販売店の作業記録（低圧燃料ポンプを対策品に交換したこと）を求める。",
+            "2018年4月〜11月製の車には4994の記録もあり得る。5434の資料は4994で修理した車の扱いを書いていないため、どちらとも決めつけず、対象検索か販売店で確認する。",
+            "2012年〜2017年6月製のBRZや、2017年6月〜2019年8月に燃料ポンプを交換した86・BRZでは、請求書を見せてもらい、対象の交換修理用部品が付いているかを販売店に確認してもらう。2012〜2013年製の車のバルブスプリングのリコール4361は別の記録になる。",
+            "メーカーは登録上の使用者に（ダイレクトメールや販売店から）知らせるため、後の購入者には届かないことがある。対象検索と販売店の記録で確認する。始動しにくい、警告灯、加速の息つき、エンストがあったか、どう対処したかを売主に聞く。"
           ]
         }
       }

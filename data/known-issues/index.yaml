@@ -702,3 +702,29 @@ entries:
     files:
       en: honda-fuel-pump-wrong-packing.md
       ja: honda-fuel-pump-wrong-packing.ja.md
+  - id: subaru-low-pressure-fuel-pump
+    title: Subaru BRZ ZC6, Toyota 86 ZN6, XV, Impreza, Forester and others — low-pressure fuel pump recall (engine may stall)
+    make: Subaru / Toyota
+    platform: ZC6 / ZN6 / GT2 / GT3 / GT6 / GT7 / GTE / GK2 / GK3 / GK6 / GK7 / SK9 / SKE / SJ5 / SJG / VM4 / VMG / BS9 / BN9 / VAG
+    models: Subaru BRZ ZC6; Toyota 86 ZN6; Subaru XV, Impreza, Forester, Levorg, Legacy and WRX
+    years: 2017-2020 (code-specific subranges; also older cars fitted with an affected replacement pump)
+    severity: critical
+    tags:
+    - fuel-system
+    - fuel-pump
+    - recall
+    - sports-car
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '5434'
+    source_urls:
+    - https://www.subaru.co.jp/pdf/recall/2024_0126_1r_2024-01-22-110344_2024-02-02-113531.pdf
+    - https://toyota.jp/recall/2024/0126.html
+    - https://www.mlit.go.jp/report/press/content/R5434_ichiranhyou.pdf
+    - https://www.mlit.go.jp/report/press/content/001416826.pdf
+    last_verified: '2026-11-29'
+    files:
+      en: subaru-low-pressure-fuel-pump.md
+      ja: subaru-low-pressure-fuel-pump.ja.md

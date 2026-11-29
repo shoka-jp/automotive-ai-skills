@@ -2,7 +2,7 @@
 
 [English](./README.md) | **日本語**
 
-**車種別の既知問題と確認事項を34件**収録しています。対象の型式・製作時期・仕向けを確認し、AIへの質問や購入前の確認に使うための資料です。
+**車種別の既知問題と確認事項を35件**収録しています。対象の型式・製作時期・仕向けを確認し、AIへの質問や購入前の確認に使うための資料です。
 
 各エントリは「1つのプラットフォーム(車種/世代/エンジン)の1つの問題」を1つのMarkdownファイルで記述します。AIとの会話にスキルと一緒に貼り付けて使うことも、購入検討者・オーナーがそのまま読むこともできます。
 
@@ -64,6 +64,7 @@
 | [ホンダ N-BOX・N-WGN・N-VAN・N-ONE — 排気ガス再循環装置（EGR）のリコール](./honda-n-series-egr-pipe.ja.md)([EN](./honda-n-series-egr-pipe.md)) | 日本仕様：JF3 / JF4 / JF5 / JF6 / JH3 / JH4 / JJ1 / JJ2 / JG3 / JG4（2017〜2024年。正確な製作範囲は本文参照） | 致命的 |
 | [ホンダ N-BOX・フィット・フリード・N-WGN・ヴェゼル・ステップワゴンほか — 低圧燃料ポンプのリコール作業のやり直し（ガソリン漏れのおそれ）](./honda-fuel-pump-recall-rework.ja.md)([EN](./honda-fuel-pump-recall-rework.md)) | 日本仕様：JF3 / JF4 / GK3〜GK5 / GP5 / GP6 / GB5〜GB8 / JH1〜JH4 / RU1〜RU4 / RP1〜RP5 ほか（2017〜2020年。以前の燃料ポンプのリコール作業を受けた車。正確な製作範囲は本文参照） | 致命的 |
 | [ホンダ オデッセイ・N-BOX JF4・N-WGN JH4ほか — 燃料ポンプのリコール作業で異品のパッキン（満タン時に燃料漏れのおそれ）](./honda-fuel-pump-wrong-packing.ja.md)([EN](./honda-fuel-pump-wrong-packing.md)) | 日本仕様：JF4 / JH4 / RC1 / RC4 / FR4 / JJ2（2017〜2020年。以前の燃料ポンプのリコール作業を受けた車。正確な製作範囲は本文参照） | 致命的 |
+| [スバル BRZ ZC6・トヨタ 86 ZN6・XV・インプレッサ・フォレスターほか — 低圧燃料ポンプのリコール（走行中にエンストのおそれ）](./subaru-low-pressure-fuel-pump.ja.md)([EN](./subaru-low-pressure-fuel-pump.md)) | 日本仕様：ZC6 / ZN6 / GT2 / GT3 / GT6 / GT7 / GTE / GK2 / GK3 / GK6 / GK7 / SK9 / SKE / SJ5 / SJG / VM4 / VMG / BS9 / BN9 / VAG（2017〜2020年。対象の交換修理用部品が付いた古い車も含む。正確な製作範囲は本文参照） | 致命的 |
 
 *(この一覧は手動管理です — エントリ追加のPRでは同時にこの表にも行を追加してください。)*
 
