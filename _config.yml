@@ -565,8 +565,8 @@ defaults:
   - scope:
       path: data/known-issues/README.md
     values:
-      title: 'Model-specific known issues and verification: 31 entries'
-      description: Browse 31 bilingual model-specific entries, including N-BOX, Wagon R, Tanto, Serena, CX-5, 86 and
+      title: 'Model-specific known issues and verification: 32 entries'
+      description: Browse 32 bilingual model-specific entries, including N-BOX, Wagon R, Tanto, Serena, CX-5, 86 and
         BRZ; verify production scope and official evidence.
       lang: en
       locale: en_US
@@ -580,7 +580,7 @@ defaults:
   - scope:
       path: data/known-issues/README.ja.md
     values:
-      title: 車種別の既知問題と確認事項：31件
+      title: 車種別の既知問題と確認事項：32件
       description: N-BOX、ワゴンR、タント、セレナ、CX-5、86／BRZなど、型式・製作範囲・仕向け別の購入前チェックと公式情報。
       lang: ja
       locale: ja_JP

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "library_entry_count": 31,
+  "library_entry_count": 32,
   "profiles": [
     {
       "id": "nbox",
@@ -774,7 +774,8 @@
       ],
       "entry_ids": [
         "suzuki-spacia-hustler-crank-pulley-bolt",
-        "suzuki-spacia-mk54s-mk94s-body-control-module"
+        "suzuki-spacia-mk54s-mk94s-body-control-module",
+        "suzuki-spacia-mk54s-mk94s-360-monitor-software"
       ]
     },
     {
@@ -799,7 +800,8 @@
         }
       ],
       "entry_ids": [
-        "suzuki-spacia-mk54s-mk94s-body-control-module"
+        "suzuki-spacia-mk54s-mk94s-body-control-module",
+        "suzuki-spacia-mk54s-mk94s-360-monitor-software"
       ]
     },
     {
@@ -1773,6 +1775,46 @@
             "型式と製作日を確認する。掲載された行は2024年12月製のMK54SとMK94Sだけで、車台番号が範囲内でも対象とは限らない。",
             "この行のMK54Sは、リコール5843（クランクプーリボルト）の行にも入っている。そちらも別に確認する。MK94Sは5843の行に入っていない。",
             "未実施なら、携帯リモコンが何個付くかを確認する。修理で再登録するため、スズキはすべての携帯リモコンの持参を求めている。",
+            "マツダのフレア ワゴンは、この項目ではなくマツダの情報で確認する。"
+          ]
+        }
+      }
+    },
+    "suzuki-spacia-mk54s-mk94s-360-monitor-software": {
+      "id": "suzuki-spacia-mk54s-mk94s-360-monitor-software",
+      "evidence_type": "recall",
+      "campaign_ids": [
+        "5491"
+      ],
+      "source_urls": [
+        "https://www.suzuki.co.jp/recall/car/2024/0613/",
+        "https://www.mlit.go.jp/report/press/content/001748438.pdf"
+      ],
+      "last_verified": "2026-11-29",
+      "localized": {
+        "en": {
+          "title": "Suzuki Spacia MK54S / MK94S — 360-degree view monitor controller software recall",
+          "path": "data/known-issues/suzuki-spacia-mk54s-mk94s-360-monitor-software.html",
+          "scope": "- **Vehicles:** Suzuki rows in recall 5491: Spacia 4AA-MK54S (chassis MK54S-111997 to MK54S-112584; vehicles with the 360-degree view monitor only) and Spacia 5AA-MK94S (chassis MK94S-134784 to MK94S-135962).\n- **Engines/components:** Electrical system: the controller for the 360-degree view monitor (全方位モニター).\n- **Production window:** February 2024 builds only: both types 2024-02-21 to 2024-02-23. MK54S: 356 vehicles. MK94S: 633 vehicles. Suzuki's notice prints the \"360-degree view monitor only\" remark on the MK54S row and none on the MK94S row. The notices say a chassis range can include vehicles that are not covered, so use the chassis lookup, not the build date alone.\n- **Markets:** Japan. The same MLIT notification also lists Mazda-badged Flair Wagon rows (4AA-MM54S and 5AA-MM94S), which this entry does not cover. Other Spacia types and build dates are not in these rows.",
+          "issue": "When the software of the 360-degree view monitor controller was changed, its software version information was not updated. As a result the vehicles do not meet the software update management requirements of UN Regulation No. 156. The notices describe this compliance problem only; they do not describe a monitor or driving fault.",
+          "checks": [
+            "Enter the chassis number in Suzuki's recall lookup and ask for the dealer record of the software rewrite; a blue sticker on the ID plate is a marker, not a complete record.",
+            "Confirm the type, build date and equipment: only MK54S and MK94S built 2024-02-21 to 2024-02-23 are in the listed rows, the MK54S row is limited to cars with the 360-degree view monitor, and a chassis number inside the range is not proof that the car is covered.",
+            "An MK54S from these rows is also inside the recall 5843 (crank pulley bolt) rows; check that recall separately. These February 2024 builds are not in the recall 5635 (body control module) rows, which list December 2024 builds only.",
+            "A completed rewrite is not a check of the cameras; look at each camera view on the monitor during the viewing, as on any car.",
+            "For a Mazda Flair Wagon, use Mazda's information instead of this entry."
+          ]
+        },
+        "ja": {
+          "title": "スズキ スペーシア MK54S／MK94S — 全方位モニター用制御コントローラのソフトウェアのリコール",
+          "path": "data/known-issues/suzuki-spacia-mk54s-mk94s-360-monitor-software.ja.html",
+          "scope": "- **車種:** 届出5491のスズキの行：スペーシア 4AA-MK54S（車台番号 MK54S-111997〜MK54S-112584、全方位モニター装着車のみ）、スペーシア 5AA-MK94S（車台番号 MK94S-134784〜MK94S-135962）。\n- **エンジン/部位:** 電気装置。全方位モニター用制御コントローラ。\n- **生産時期:** 2024年2月製のみ。両型式とも2024年2月21日〜2月23日です。MK54Sは356台、MK94Sは633台です。スズキの案内では「全方位モニター装着車のみ」の備考はMK54Sの行にあり、MK94Sの行にはありません。車台番号の範囲には対象外の車両も含まれる場合があると届出に書かれているため、製作日だけでなく車台番号の個別照会で判断します。\n- **仕向け:** 日本。同じ国土交通省の届出にはマツダのフレア ワゴン（4AA-MM54S、5AA-MM94S）の行もありますが、この項目では扱いません。その他のスペーシアの型式や製作時期はこの行に含まれていません。",
+          "issue": "全方位モニター用制御コントローラのソフトウェアを変更した際に、ソフトウェアのバージョン情報が更新されていません。そのため、協定規則第156号で定めるソフトウェア更新管理の要件に適合しません。届出に書かれているのはこの基準不適合だけで、モニターや走行の不具合は書かれていません。",
+          "checks": [
+            "スズキのリコール対象検索に車台番号を入力し、ソフトウェア書き換えの販売店記録を確認する。IDプレートの青色のシールは目印であり、記録の代わりにはならない。",
+            "型式・製作日・装備を確認する。掲載された行は2024年2月21日〜23日製のMK54SとMK94Sだけで、MK54Sの行は全方位モニター装着車に限られる。車台番号が範囲内でも対象とは限らない。",
+            "この行のMK54Sは、リコール5843（クランクプーリボルト）の行にも入っている。そちらも別に確認する。この2024年2月製は、2024年12月製だけを掲載したリコール5635（ボディコントロールモジュール）の行には入っていない。",
+            "書き換えが済んでいても、カメラの点検をしたことにはならない。現車確認では、ほかの車と同じく各カメラの映像をモニターで確かめる。",
             "マツダのフレア ワゴンは、この項目ではなくマツダの情報で確認する。"
           ]
         }

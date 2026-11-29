@@ -526,6 +526,31 @@ entries:
     files:
       en: suzuki-spacia-mk54s-mk94s-body-control-module.md
       ja: suzuki-spacia-mk54s-mk94s-body-control-module.ja.md
+  - id: suzuki-spacia-mk54s-mk94s-360-monitor-software
+    title: Suzuki Spacia MK54S / MK94S — 360-degree view monitor controller software recall
+    make: Suzuki
+    platform: MK54S / MK94S
+    models: Spacia MK54S, Spacia MK94S
+    years: 2024 (February 2024 builds only; MK54S with the 360-degree view monitor)
+    severity: annoyance
+    tags:
+    - electrical
+    - camera
+    - software
+    - recall
+    - kei-car
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '5491'
+    source_urls:
+    - https://www.suzuki.co.jp/recall/car/2024/0613/
+    - https://www.mlit.go.jp/report/press/content/001748438.pdf
+    last_verified: '2026-11-29'
+    files:
+      en: suzuki-spacia-mk54s-mk94s-360-monitor-software.md
+      ja: suzuki-spacia-mk54s-mk94s-360-monitor-software.ja.md
   - id: nissan-epower-blowby-hose
     title: Nissan Note e-POWER E12, Serena e-POWER C27 and Kicks P15 — blow-by hose recall
     make: Nissan

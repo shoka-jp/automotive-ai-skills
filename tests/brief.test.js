@@ -308,21 +308,27 @@ test('Sienta 170 and Suzuki kei profiles keep recall-row windows and every type 
       assert.equal(selectReferences(data, { vehicle: code, year, market: 'Japan' }).status, 'outside-years', code + '/' + year);
     }
   }
-  // Recall 5843 is the only reference for three Suzuki profiles; MK54S also has 5635 and MK94S only 5635.
+  // Recall 5843 is the only reference for three Suzuki profiles; MK54S also has 5635 and 5491,
+  // MK94S only 5635 and 5491.
   const ids = vehicle => selectReferences(data, { vehicle, market: 'Japan' }).references.map(x => x.id);
   for (const id of ['spacia-mk53s', 'spacia-base-mk33v', 'hustler-mr52s']) {
     assert.deepEqual(ids(id), ['suzuki-spacia-hustler-crank-pulley-bolt'], id);
   }
-  assert.deepEqual(ids('spacia-mk54s'), ['suzuki-spacia-hustler-crank-pulley-bolt', 'suzuki-spacia-mk54s-mk94s-body-control-module']);
-  assert.deepEqual(ids('spacia-mk94s'), ['suzuki-spacia-mk54s-mk94s-body-control-module']);
+  assert.deepEqual(ids('spacia-mk54s'), ['suzuki-spacia-hustler-crank-pulley-bolt',
+    'suzuki-spacia-mk54s-mk94s-body-control-module', 'suzuki-spacia-mk54s-mk94s-360-monitor-software']);
+  assert.deepEqual(ids('spacia-mk94s'), ['suzuki-spacia-mk54s-mk94s-body-control-module',
+    'suzuki-spacia-mk54s-mk94s-360-monitor-software']);
   const mk94s = makeBrief(data, { vehicle: '5AA-MK94S', year: '2024', market: 'Japan', task: 'buy' });
   assert.equal(mk94s.status, 'candidate');
-  assert.match(mk94s.text, /Notice IDs: 5635/);
+  for (const n of ['5635', '5491']) assert.match(mk94s.text, new RegExp('Notice IDs: ' + n));
   assert.match(mk94s.text, /2024-12-02 to 2024-12-27/);
+  assert.match(mk94s.text, /2024-02-21 to 2024-02-23/);
   assert.doesNotMatch(mk94s.text, /Notice IDs: 5843/);
   const mk54s = makeBrief(data, { vehicle: '4AA-MK54S', year: '2024', market: 'Japan', task: 'recall', lang: 'ja' });
-  for (const n of ['5843', '5635']) assert.match(mk54s.text, new RegExp('届出番号: ' + n));
-  // MK94S rows are December 2024 builds only.
+  for (const n of ['5843', '5635', '5491']) assert.match(mk54s.text, new RegExp('届出番号: ' + n));
+  // Recall 5491 limits the MK54S row to cars with the 360-degree view monitor.
+  assert.match(mk54s.text, /全方位モニター装着車のみ/);
+  // MK94S rows are February and December 2024 builds only.
   assert.equal(selectReferences(data, { vehicle: 'スペーシアMK94S', year: '2023', market: 'Japan' }).status, 'outside-years');
   assert.equal(selectReferences(data, { vehicle: 'MK94S', code: 'MK54S', market: 'Japan' }).status, 'conflicting-codes');
   assert.equal(resolveProfile(data, 'スペーシアベース')?.id, 'spacia-base-mk33v');

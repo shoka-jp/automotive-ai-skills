@@ -68,6 +68,16 @@ class Matching(unittest.TestCase):
         flair = {**self.row('5AA-MM94S', '2024-12-04', '2025-01-08'), 'maker': 'マツダ'}
         self.assertEqual(rw.match_profiles([flair], self.profiles), [])
 
+    def test_spacia_5491_rows_match_suzuki_profiles_only(self):
+        # Recall 5491: Suzuki MK54S/MK94S built 2024-02-21 to 2024-02-23; the Mazda MM54S/MM94S rows are not profiled.
+        suzuki = lambda code: {**self.row(code, '2024-02-21', '2024-02-23'), 'maker': 'スズキ'}
+        mazda = lambda code: {**self.row(code, '2024-02-21', '2024-02-23'), 'maker': 'マツダ'}
+        hits = rw.match_profiles([suzuki('4AA-MK54S'), suzuki('5AA-MK94S')], self.profiles)
+        self.assertEqual([(h['profile'], h['overlap']) for h in hits], [('spacia-mk54s', True), ('spacia-mk94s', True)])
+        self.assertEqual(rw.match_profiles([mazda('4AA-MM54S'), mazda('5AA-MM94S')], self.profiles), [])
+        self.assertIn('suzuki-spacia-mk54s-mk94s-360-monitor-software',
+                      rw.indexed_campaigns(rw.repo_index())['5491'])
+
     def test_honda_5613_rows_match_nbox_generations_and_nwgn(self):
         # Recall 5613: JF3 to 2023-09, JF5/JF6 2023-09 to 2024-11, JH3 to 2024-11; N-VAN/N-ONE are not profiled.
         honda = lambda code, start, end: {**self.row(code, start, end), 'maker': 'ホンダ'}
