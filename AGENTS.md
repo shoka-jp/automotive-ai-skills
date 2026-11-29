@@ -52,4 +52,4 @@ When editing or adding content here:
 - **Links are relative** so they work on GitHub and on the GitHub Pages site (`.md` links are auto-converted to `.html`).
 - Commit messages follow Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`).
 
-- **Builder data:** after changing reviewed model entries, profiles, or brief workflows, run `python scripts/build_brief_data.py` and `npm test`. Commit the generated `assets/data/vehicle-brief.json` with its sources. Add a regression case for each new model boundary or corrected behavior.
+- **Builder data:** after changing reviewed model entries, profiles, or brief workflows, run `python scripts/build_brief_data.py` and `npm test`. Commit the generated `assets/data/vehicle-brief.json` with its sources. Add a regression case for each new model boundary or corrected behavior. `python scripts/validate_repo.py` also checks the profile and entry counts quoted in READMEs, pages and `_config.yml`.
