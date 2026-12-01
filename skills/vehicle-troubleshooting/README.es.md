@@ -78,5 +78,5 @@ Para comprobaciones específicas de un modelo, sigue la [guía de enrutamiento d
 
 - [OBD-II Diagnostic Assistant](../obd2-diagnostic-assistant/) — cuando una luz de advertencia o un código almacenado acompaña al síntoma
 - [Mechanic Assistant](../mechanic-assistant/) — para ejecutar la reparación una vez diagnosticada
-- [Motorcycle Mechanic](../motorcycle-mechanic/) — diagnóstico de síntomas en vehículos de dos ruedas
+- [Motorcycle Mechanic](../motorcycle-mechanic/README.es.md) — diagnóstico de síntomas en vehículos de dos ruedas
 - [Service Intake Assistant](../service-intake-assistant/) — preparar un traspaso factual para el taller

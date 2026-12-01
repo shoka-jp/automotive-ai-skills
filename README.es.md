@@ -29,7 +29,7 @@ Las habilidades son **independientes de la plataforma**: funcionan con Claude, C
 
 ## Habilidades (20)
 
-Dieciocho habilidades están **disponibles en español** — sigue los enlaces de la columna derecha.
+Diecinueve habilidades están **disponibles en español** — sigue los enlaces de la columna derecha.
 
 | Habilidad | Qué hace | ES |
 |---|---|---|
@@ -40,7 +40,7 @@ Dieciocho habilidades están **disponibles en español** — sigue los enlaces d
 | 🩺 [Vehicle Troubleshooting](./skills/vehicle-troubleshooting/) | Diagnóstico por síntomas: ruidos, fugas, vibraciones | [✔](./skills/vehicle-troubleshooting/README.es.md) |
 | 🏁 [Vehicle Customization Advisor](./skills/vehicle-customization-advisor/) | Planificación de modificaciones, cálculos de compatibilidad | — |
 | ⚡ [EV Assistant](./skills/ev-assistant/) | Carga, salud de la batería, autonomía, mantenimiento de VE | [✔](./skills/ev-assistant/README.es.md) |
-| 🏍️ [Motorcycle Mechanic](./skills/motorcycle-mechanic/) | Mantenimiento de motocicletas, carburadores, válvulas | — |
+| 🏍️ [Motorcycle Mechanic](./skills/motorcycle-mechanic/) | Mantenimiento de motocicletas, carburadores, válvulas | [✔](./skills/motorcycle-mechanic/README.es.md) |
 | 🛢️ [Diesel Specialist](./skills/diesel-specialist/) | Common rail, DPF/EGR/SCR (AdBlue), calentadores | [✔](./skills/diesel-specialist/README.es.md) |
 | 🕰️ [Classic Car Restorer](./skills/classic-car-restorer/) | Encendido por platinos, carburadores, óxido, piezas descatalogadas | [✔](./skills/classic-car-restorer/README.es.md) |
 | 🚛 [Fleet Manager](./skills/fleet-manager/) | Gestión de flotas: calendarios, costes, tiempo de inactividad | [✔](./skills/fleet-manager/README.es.md) |
@@ -84,7 +84,7 @@ Estas habilidades ofrecen información general, **no asesoramiento profesional**
 
 ## Estado de la traducción
 
-Dieciocho habilidades ya están traducidas al español (ver la tabla); las demás están en **inglés y japonés**. Las traducciones al español de las habilidades restantes son bienvenidas — consulta [CONTRIBUTING.md](./CONTRIBUTING.md) y abre un issue para coordinar.
+Diecinueve habilidades ya están traducidas al español (ver la tabla); la restante está en **inglés y japonés**. La traducción al español de la habilidad restante es bienvenida — consulta [CONTRIBUTING.md](./CONTRIBUTING.md) y abre un issue para coordinar.
 
 ## Apoya el proyecto
 

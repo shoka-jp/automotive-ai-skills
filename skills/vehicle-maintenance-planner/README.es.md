@@ -71,4 +71,4 @@ Honda CR-V 2020 (40.000 km) y una furgoneta 2011 (220.000 km).
 
 - [Used Car Inspector](../used-car-inspector/README.es.md) — evaluar el estado antes de planificar un vehículo recién comprado
 - [Mechanic Assistant](../mechanic-assistant/README.es.md) — ejecutar los servicios de bricolaje del plan
-- [EV Assistant](../ev-assistant/) — los calendarios de VE difieren sustancialmente (inglés/japonés)
+- [EV Assistant](../ev-assistant/README.es.md) — los calendarios de VE difieren sustancialmente

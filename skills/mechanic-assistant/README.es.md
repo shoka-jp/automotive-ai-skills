@@ -69,5 +69,5 @@ durante un cambio de embrague.
 ## Habilidades relacionadas
 
 - [OBD-II Diagnostic Assistant](../obd2-diagnostic-assistant/README.es.md) — diagnóstico electrónico basado en códigos de falla
-- [Vehicle Troubleshooting](../vehicle-troubleshooting/) — triaje por síntomas antes de reparar (inglés/japonés)
-- [Motorcycle Mechanic](../motorcycle-mechanic/) — el equivalente para motocicletas (inglés/japonés)
+- [Vehicle Troubleshooting](../vehicle-troubleshooting/README.es.md) — triaje por síntomas antes de reparar
+- [Motorcycle Mechanic](../motorcycle-mechanic/README.es.md) — el equivalente para motocicletas
