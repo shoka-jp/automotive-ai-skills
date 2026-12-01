@@ -236,7 +236,7 @@ Full annotated conversations live in [`examples/`](./examples/):
 - [x] **Classic Car Restorer** skill (points ignition, carburetors, rust assessment, parts sourcing)
 - [x] **Fleet Manager** skill (multi-vehicle scheduling, cost tracking, downtime planning)
 - [x] **Tire & Wheel Advisor** skill (deeper sizing, seasonal strategy, TPMS)
-- [x] Translated skill content — Japanese versions of all 12 skills (`README.ja.md` in each skill folder)
+- [x] Translated skill content — Japanese versions of all 20 skills (`README.ja.md` in each skill folder)
 - [x] Structured skill definitions (`skill.yaml` per skill) for direct agent-framework consumption
 - [x] Japanese translations of example conversations
 - [x] Community known-issue database — structure, template, and first entry in [`data/known-issues/`](./data/known-issues/); **entries wanted!**
