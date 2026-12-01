@@ -109,6 +109,13 @@ defaults:
       lang: en
       locale: en_US
   - scope:
+      path: skills/car-audio-electronics/README.es.md
+    values:
+      title: Car Audio & Electronics Assistant — audio y electrónica de 12 V
+      description: Una habilidad de IA para el audio no original y la electrónica de 12 V — sustitución de la radio, instalación de altavoces y amplificadores, dash cams y cableado de accesorios, alimentación y masa bien hechas, y saber dónde los vehículos modernos con bus CAN dicen que no.
+      lang: es
+      locale: es_ES
+  - scope:
       path: skills/car-audio-electronics/README.ja.md
     values:
       description: 社外オーディオと12V電装のためのAIスキルです。ヘッドユニット(カーナビ/ディスプレイオーディオ)交換、スピーカーとアンプの取り付け、ドライブレコーダーなどのアクセサリー配線、正しい電源・アース・ヒューズの取り方、そして現代のCANバス車が「ノー」と言う境界線を扱います。
@@ -387,7 +394,7 @@ defaults:
       path: README.es.md
     values:
       title: Habilidades de IA para diagnóstico y mantenimiento de vehículos
-      description: 20 guías de trabajo con IA para diagnóstico, mantenimiento y compra de vehículos. Catorce
+      description: 20 guías de trabajo con IA para diagnóstico, mantenimiento y compra de vehículos. Quince
         habilidades en español, ejemplos y límites de uso. Código abierto, licencia MIT.
       lang: es
       locale: es_ES

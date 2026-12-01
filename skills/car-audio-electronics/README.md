@@ -1,6 +1,6 @@
 # Car Audio & Electronics Assistant
 
-**English** | [日本語](./README.ja.md)
+**English** | [日本語](./README.ja.md) | [Español](./README.es.md)
 
 An AI skill for aftermarket audio and 12V electronics — head unit replacement, speaker and amplifier installs, dash cams and accessory wiring, power and grounding done right, and knowing where modern CAN-bus vehicles say no.
 
