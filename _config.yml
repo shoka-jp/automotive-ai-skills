@@ -171,6 +171,13 @@ defaults:
       lang: en
       locale: en_US
   - scope:
+      path: skills/diesel-specialist/README.es.md
+    values:
+      title: Diesel Specialist — especialista en motores diésel
+      description: Una habilidad de IA para motores diésel modernos y antiguos — sistemas common rail, postratamiento de emisiones (DPF/EGR/SCR), calentadores, turbocompresores y el diagnóstico y mantenimiento propios del diésel.
+      lang: es
+      locale: es_ES
+  - scope:
       path: skills/diesel-specialist/README.ja.md
     values:
       description: 現代および旧世代のディーゼルエンジンのためのAIスキルです。コモンレールシステム、排ガス後処理装置(DPF/EGR/SCR)、グロープラグ、ターボチャージャー、ディーゼル特有の診断と整備をカバーします。
@@ -401,7 +408,7 @@ defaults:
       path: README.es.md
     values:
       title: Habilidades de IA para diagnóstico y mantenimiento de vehículos
-      description: 20 guías de trabajo con IA para diagnóstico, mantenimiento y compra de vehículos. Dieciséis
+      description: 20 guías de trabajo con IA para diagnóstico, mantenimiento y compra de vehículos. Diecisiete
         habilidades en español, ejemplos y límites de uso. Código abierto, licencia MIT.
       lang: es
       locale: es_ES
