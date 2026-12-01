@@ -73,4 +73,4 @@ hasta mandarlas fabricar de nuevo?
 
 - [Mechanic Assistant](../mechanic-assistant/README.es.md) — reparaciones de vehículos modernos y fundamentos compartidos
 - [Used Car Inspector](../used-car-inspector/README.es.md) — métodos de inspección de compra, adaptados aquí a los clásicos
-- [Vehicle Customization Advisor](../vehicle-customization-advisor/) — la planificación de un restomod comparte su disciplina de orden de montaje
+- [Vehicle Customization Advisor](../vehicle-customization-advisor/README.es.md) — la planificación de un restomod comparte su disciplina de orden de montaje

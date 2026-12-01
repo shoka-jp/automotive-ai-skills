@@ -71,4 +71,4 @@ dicen las cifras sobre la dureza del muelle?
 
 - [Mechanic Assistant](../mechanic-assistant/README.es.md) — el equivalente de cuatro ruedas, con fundamentos compartidos
 - [Vehicle Troubleshooting](../vehicle-troubleshooting/README.es.md) — método general de diagnóstico a partir de los síntomas
-- [Vehicle Customization Advisor](../vehicle-customization-advisor/) — principios de planificación de modificaciones que también se aplican a las motos
+- [Vehicle Customization Advisor](../vehicle-customization-advisor/README.es.md) — principios de planificación de modificaciones que también se aplican a las motos

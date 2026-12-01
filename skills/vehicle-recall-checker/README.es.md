@@ -71,6 +71,6 @@ Para comprobaciones específicas de un modelo, sigue el [enrutamiento de referen
 
 ## Habilidades relacionadas
 
-- [Used Car Inspector](../used-car-inspector/) — incluye las pruebas sobre llamadas a revisión en las comprobaciones de compra
-- [Service Intake Assistant](../service-intake-assistant/) — traslada al taller un aviso y los síntomas
-- [Vehicle Maintenance Planner](../vehicle-maintenance-planner/) — guarda los registros verificados de finalización junto al historial de servicio
+- [Used Car Inspector](../used-car-inspector/README.es.md) — incluye las pruebas sobre llamadas a revisión en las comprobaciones de compra
+- [Service Intake Assistant](../service-intake-assistant/README.es.md) — traslada al taller un aviso y los síntomas
+- [Vehicle Maintenance Planner](../vehicle-maintenance-planner/README.es.md) — guarda los registros verificados de finalización junto al historial de servicio

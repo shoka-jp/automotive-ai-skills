@@ -1,6 +1,6 @@
 # Vehicle Customization Advisor(カスタマイズアドバイザー)
 
-[English](./README.md) | **日本語**
+[English](./README.md) | **日本語** | [Español](./README.es.md)
 
 車のカスタマイズ・改造を計画するためのAIスキルです。パフォーマンス、足回り、ホイール&タイヤ、オーディオ、ライティング、外装を、適合性・施工順序・予算・法規適合に配慮しながら組み立てます。
 

@@ -66,11 +66,11 @@ roto o sigo con ellos?
 - **La placa del vehículo y las homologaciones del fabricante son la referencia.** Las medidas alternativas que el cálculo permite pueden no estar homologadas para tu vehículo o ser ilegales en tu jurisdicción (p. ej., índice de carga insuficiente, normas de cobertura de las aletas).
 - **Los modelos de neumáticos cambian constantemente** — la habilidad aconseja con seguridad sobre categorías y criterios de selección, pero los modelos y precios concretos del momento deben verificarse con pruebas recientes y la disponibilidad local.
 - **No puede ver el neumático.** Los daños en el flanco, la posición de un pinchazo y las lonas a la vista requieren una inspección física; ante la duda sobre si es reparable, manda el criterio de un taller de neumáticos.
-- **El diagnóstico de vibraciones se solapa con la suspensión** — el equilibrado de las ruedas es una causa entre varias; una vibración persistente corresponde a [Vehicle Troubleshooting](../vehicle-troubleshooting/).
+- **El diagnóstico de vibraciones se solapa con la suspensión** — el equilibrado de las ruedas es una causa entre varias; una vibración persistente corresponde a [Vehicle Troubleshooting](../vehicle-troubleshooting/README.es.md).
 - **Los dispositivos de tracción invernal** (cadenas, clavos) y su legalidad varían según la región — verifica las normas locales.
 
 ## Habilidades relacionadas
 
-- [Vehicle Customization Advisor](../vehicle-customization-advisor/) — mejoras de llantas estéticas y de rendimiento dentro de un proyecto de preparación
-- [Vehicle Troubleshooting](../vehicle-troubleshooting/) — vibraciones y ruidos que van más allá de los propios neumáticos
-- [EV Assistant](../ev-assistant/) — por qué los vehículos eléctricos gastan tanto los neumáticos y qué hacer al respecto
+- [Vehicle Customization Advisor](../vehicle-customization-advisor/README.es.md) — mejoras de llantas estéticas y de rendimiento dentro de un proyecto de preparación
+- [Vehicle Troubleshooting](../vehicle-troubleshooting/README.es.md) — vibraciones y ruidos que van más allá de los propios neumáticos
+- [EV Assistant](../ev-assistant/README.es.md) — por qué los vehículos eléctricos gastan tanto los neumáticos y qué hacer al respecto

@@ -84,12 +84,12 @@ Consulta la [comparación detallada de alcance y crédito](../../examples/repair
 ## Limitaciones
 
 - Los precios dependen del lugar, la fecha, la variante del vehículo, las piezas y el alcance de la mano de obra. Ningún presupuesto es «justo» o «fraudulento» solo por su total.
-- Un presupuesto no prueba el diagnóstico. Deriva las averías a [Vehicle Troubleshooting](../vehicle-troubleshooting/) y a una inspección cualificada.
+- Un presupuesto no prueba el diagnóstico. Deriva las averías a [Vehicle Troubleshooting](../vehicle-troubleshooting/README.es.md) y a una inspección cualificada.
 - Verifica la compatibilidad, las especificaciones y los procedimientos con la documentación del fabricante. El trabajo práctico crítico para la seguridad corresponde a profesionales cualificados.
 - Las normas fiscales, los derechos del consumidor y las condiciones de garantía varían y cambian. Usa fuentes primarias vigentes de la jurisdicción correspondiente; consulta las [fuentes de verificación](../../docs/vehicle-service-sources.md). Esta habilidad no resuelve disputas legales ni decide coberturas.
 
 ## Habilidades relacionadas
 
-- [Service Intake Assistant](../service-intake-assistant/) — conserva la consulta original y el alcance de la aprobación
-- [Mechanic Assistant](../mechanic-assistant/) — entiende las operaciones propuestas
-- [Vehicle Maintenance Planner](../vehicle-maintenance-planner/) — distingue el servicio programado del trabajo correctivo
+- [Service Intake Assistant](../service-intake-assistant/README.es.md) — conserva la consulta original y el alcance de la aprobación
+- [Mechanic Assistant](../mechanic-assistant/README.es.md) — entiende las operaciones propuestas
+- [Vehicle Maintenance Planner](../vehicle-maintenance-planner/README.es.md) — distingue el servicio programado del trabajo correctivo

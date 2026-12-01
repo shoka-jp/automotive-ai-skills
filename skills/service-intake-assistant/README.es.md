@@ -85,6 +85,6 @@ Por ejemplo: «El cliente indica ahora que la refrigeración suele funcionar; la
 
 ## Habilidades relacionadas
 
-- [Vehicle Troubleshooting](../vehicle-troubleshooting/) — investigar síntomas después de la recepción
-- [Repair Estimate Reviewer](../repair-estimate-reviewer/) — comparar el trabajo propuesto cuando haya un presupuesto
+- [Vehicle Troubleshooting](../vehicle-troubleshooting/README.es.md) — investigar síntomas después de la recepción
+- [Repair Estimate Reviewer](../repair-estimate-reviewer/README.es.md) — comparar el trabajo propuesto cuando haya un presupuesto
 - [Fleet Manager](../fleet-manager/README.es.md) — coordinar el tiempo fuera de servicio de varios vehículos

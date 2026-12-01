@@ -72,6 +72,6 @@ el bus CAN?
 
 ## Habilidades relacionadas
 
-- [Vehicle Customization Advisor](../vehicle-customization-advisor/) — el audio como parte de un plan de modificación más amplio
+- [Vehicle Customization Advisor](../vehicle-customization-advisor/README.es.md) — el audio como parte de un plan de modificación más amplio
 - [Vehicle Troubleshooting](../vehicle-troubleshooting/README.es.md) — diagnóstico de síntomas eléctricos más allá de la propia instalación
 - [Mechanic Assistant](../mechanic-assistant/README.es.md) — técnica de desmontaje y montaje del interior

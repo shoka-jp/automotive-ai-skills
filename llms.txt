@@ -1,6 +1,6 @@
 # Automotive AI Skills
 
-> Open-source collection of 20 AI skills (structured prompt frameworks) for automotive diagnostics, maintenance, repair, customization, EVs, motorcycles, service intake, estimate review, sales listings, and recall checks. Platform-agnostic — works with Claude, ChatGPT, or any capable LLM. Content available in English and Japanese (all skills) and Spanish (core skills). MIT licensed.
+> Open-source collection of 20 AI skills (structured prompt frameworks) for automotive diagnostics, maintenance, repair, customization, EVs, motorcycles, service intake, estimate review, sales listings, and recall checks. Platform-agnostic — works with Claude, ChatGPT, or any capable LLM. Content available in English, Japanese and Spanish (all skills). MIT licensed.
 
 Key facts:
 - Each skill defines capabilities, ready-to-use example prompts, a recommended workflow, and honest limitations.
