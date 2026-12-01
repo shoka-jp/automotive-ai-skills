@@ -14,6 +14,7 @@ tags:
 languages:
   en: README.md
   ja: README.ja.md
+  es: README.es.md
 related:
 - used-car-inspector
 - vehicle-recall-checker

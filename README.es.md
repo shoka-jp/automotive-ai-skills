@@ -29,7 +29,7 @@ Las habilidades son **independientes de la plataforma**: funcionan con Claude, C
 
 ## Habilidades (20)
 
-Nueve habilidades están **disponibles en español** — sigue los enlaces de la columna derecha.
+Diez habilidades están **disponibles en español** — sigue los enlaces de la columna derecha.
 
 | Habilidad | Qué hace | ES |
 |---|---|---|
@@ -51,7 +51,7 @@ Nueve habilidades están **disponibles en español** — sigue los enlaces de la
 | 🔊 [Car Audio & Electronics Assistant](./skills/car-audio-electronics/) | Radios, amplificadores, dash cams, disciplina de cableado 12V | — |
 | 📝 [Service Intake Assistant](./skills/service-intake-assistant/) | Recepción de síntomas, registro de evidencias y comunicación con el taller | [✔](./skills/service-intake-assistant/README.es.md) |
 | 🧾 [Repair Estimate Reviewer](./skills/repair-estimate-reviewer/) | Comparación del alcance, las evidencias y los cálculos de presupuestos de reparación | [✔](./skills/repair-estimate-reviewer/README.es.md) |
-| 🏷️ [Used Car Listing Assistant](./skills/used-car-listing-assistant/) | Anuncios de vehículos usados con datos documentados, estado y desglose de precio | — |
+| 🏷️ [Used Car Listing Assistant](./skills/used-car-listing-assistant/) | Anuncios de vehículos usados con datos documentados, estado y desglose de precio | [✔](./skills/used-car-listing-assistant/README.es.md) |
 | 📣 [Vehicle Recall Checker](./skills/vehicle-recall-checker/) | Consultas oficiales de campañas, aplicabilidad al vehículo y pruebas de reparación | [✔](./skills/vehicle-recall-checker/README.es.md) |
 
 ## Uso
@@ -84,7 +84,7 @@ Estas habilidades ofrecen información general, **no asesoramiento profesional**
 
 ## Estado de la traducción
 
-Nueve habilidades ya están traducidas al español (ver la tabla); las demás están en **inglés y japonés**. Las traducciones al español de las habilidades restantes son bienvenidas — consulta [CONTRIBUTING.md](./CONTRIBUTING.md) y abre un issue para coordinar.
+Diez habilidades ya están traducidas al español (ver la tabla); las demás están en **inglés y japonés**. Las traducciones al español de las habilidades restantes son bienvenidas — consulta [CONTRIBUTING.md](./CONTRIBUTING.md) y abre un issue para coordinar.
 
 ## Apoya el proyecto
 

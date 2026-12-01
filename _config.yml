@@ -359,7 +359,7 @@ defaults:
       path: README.es.md
     values:
       title: Habilidades de IA para diagnóstico y mantenimiento de vehículos
-      description: 20 guías de trabajo con IA para diagnóstico, mantenimiento y compra de vehículos. Nueve
+      description: 20 guías de trabajo con IA para diagnóstico, mantenimiento y compra de vehículos. Diez
         habilidades en español, ejemplos y límites de uso. Código abierto, licencia MIT.
       lang: es
       locale: es_ES
@@ -455,6 +455,13 @@ defaults:
       description: 裏付けのある仕様・状態・価格内訳から中古車の掲載原稿を作成
       lang: ja
       locale: ja_JP
+  - scope:
+      path: skills/used-car-listing-assistant/README.es.md
+    values:
+      title: Used Car Listing Assistant — anuncios de vehículos usados
+      description: Redacta anuncios de vehículos usados a partir de datos documentados, con los defectos conocidos a la vista y un desglose de precio claro, sin afirmaciones sin respaldo.
+      lang: es
+      locale: es_ES
   - scope:
       path: skills/vehicle-recall-checker/README.md
     values:
