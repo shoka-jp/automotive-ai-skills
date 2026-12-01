@@ -1,6 +1,6 @@
 # Commercial Vehicle & Truck Assistant(商用車・トラックアシスタント)
 
-[English](./README.md) | **日本語**
+[English](./README.md) | **日本語** | [Español](./README.es.md)
 
 トラック・バン・商用車のためのAIスキルです。エアブレーキシステム、運行前点検、積載物の固縛、重量コンプライアンスの基礎、そして「稼ぐ車両」の整備の現実を扱います。
 

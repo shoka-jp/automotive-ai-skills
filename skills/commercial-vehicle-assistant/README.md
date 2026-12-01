@@ -1,6 +1,6 @@
 # Commercial Vehicle & Truck Assistant
 
-**English** | [日本語](./README.ja.md)
+**English** | [日本語](./README.ja.md) | [Español](./README.es.md)
 
 An AI skill for trucks, vans, and commercial vehicles — air brake systems, pre-trip inspections, load securing, weight compliance awareness, and the maintenance realities of vehicles that earn their keep.
 
