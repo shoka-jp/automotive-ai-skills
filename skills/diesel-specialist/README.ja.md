@@ -1,6 +1,6 @@
 # Diesel Specialist(ディーゼル専門アシスタント)
 
-[English](./README.md) | **日本語**
+[English](./README.md) | **日本語** | [Español](./README.es.md)
 
 現代および旧世代のディーゼルエンジンのためのAIスキルです。コモンレールシステム、排ガス後処理装置(DPF/EGR/SCR)、グロープラグ、ターボチャージャー、ディーゼル特有の診断と整備をカバーします。
 

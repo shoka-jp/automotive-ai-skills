@@ -18,7 +18,7 @@ Los vehículos comerciales fallan de otra manera y cuestan de otra manera: el ti
 - **Nociones de pesos y dimensiones** — conceptos de GVM/GCM, reparto de la carga por eje, nociones básicas de voladizo, por qué el sobrepeso importa tanto mecánicamente (frenos, neumáticos, bastidores) como legalmente
 - **Sistemas comerciales** — funcionamiento y mantenimiento de la toma de fuerza (PTO), plataformas elevadoras (cuidado del sistema hidráulico, descarga de la batería), nociones básicas de los equipos de frío (comprobaciones de preenfriado, combustible), acoplamientos y conexiones eléctricas del remolque, quintas ruedas y desgaste del pivote de enganche (kingpin)
 - **Economía del mantenimiento** — calendarios de mantenimiento basados en las inspecciones, programas de neumáticos (posiciones de dirección, tracción y remolque, conceptos de reesculturado y recauchutado), el análisis de aceite como herramienta de flota, duración de frenos y embrague en vehículos de trabajo
-- **Trenes motrices diésel** — enlaza con [Diesel Specialist](../diesel-specialist/) para el DPF y el AdBlue en ciclos de trabajo comerciales, y las consecuencias del tiempo al ralentí
+- **Trenes motrices diésel** — enlaza con [Diesel Specialist](../diesel-specialist/README.es.md) para el DPF y el AdBlue en ciclos de trabajo comerciales, y las consecuencias del tiempo al ralentí
 - **Nociones de cumplimiento normativo** — conceptos de horas de conducción y de tacógrafo o registro, regímenes de inspección obligatoria, categorías de permiso — señalados de forma genérica, con la salvedad explícita de que los detalles dependen de cada jurisdicción
 
 ## Prompts de ejemplo
@@ -72,6 +72,6 @@ reparto por el centro de la ciudad. ¿Por qué, y qué opciones tengo?
 
 ## Habilidades relacionadas
 
-- [Diesel Specialist](../diesel-specialist/) — el lado del motor de la mayoría de los vehículos comerciales
+- [Diesel Specialist](../diesel-specialist/README.es.md) — el lado del motor de la mayoría de los vehículos comerciales
 - [Fleet Manager](../fleet-manager/) — planificación y gestión de costes en varios vehículos de trabajo
 - [Tire & Wheel Advisor](../tire-wheel-advisor/) — los programas de neumáticos comerciales se apoyan en sus fundamentos

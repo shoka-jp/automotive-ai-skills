@@ -1,6 +1,6 @@
 # Diesel Specialist
 
-**English** | [日本語](./README.ja.md)
+**English** | [日本語](./README.ja.md) | [Español](./README.es.md)
 
 An AI skill for modern and older diesel engines — common rail systems, emissions aftertreatment (DPF/EGR/SCR), glow plugs, turbochargers, and diesel-specific diagnosis and maintenance.
 
