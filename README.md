@@ -247,7 +247,7 @@ Full annotated conversations live in [`examples/`](./examples/):
 - [x] Additional languages started — Spanish README ([README.es.md](./README.es.md)); skill-content translations community-driven
 - [x] Towing & Trailer Advisor skill (hitches, tongue weight, wiring, sway)
 - [x] Car Audio & Electronics Assistant skill (head units, 12V discipline, CAN awareness)
-- [x] Spanish skill translations started — 14 skills available (Mechanic, OBD-II, Maintenance Planner, Used Car Inspector, Vehicle Troubleshooting, EV Assistant, Tire & Wheel, Commercial Vehicle & Truck, Body & Paint, Towing & Trailer, Service Intake, Repair Estimate Reviewer, Used Car Listing, Vehicle Recall Checker); **remaining 6 welcome from contributors**
+- [x] Spanish skill translations started — 15 skills available (Mechanic, OBD-II, Maintenance Planner, Used Car Inspector, Vehicle Troubleshooting, EV Assistant, Tire & Wheel, Commercial Vehicle & Truck, Body & Paint, Towing & Trailer, Car Audio & Electronics, Service Intake, Repair Estimate Reviewer, Used Car Listing, Vehicle Recall Checker); **remaining 5 welcome from contributors**
 - [x] Structured known-issues data format — [`data/known-issues/index.yaml`](./data/known-issues/index.yaml)
 - [ ] Complete Spanish coverage of all skills
 - [ ] Motorhome/RV habitation systems skill (water, gas, leisure batteries, solar)

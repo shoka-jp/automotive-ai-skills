@@ -11,5 +11,6 @@ tags: [car-audio, head-unit, amplifier, dashcam, wiring, can-bus]
 languages:
   en: README.md
   ja: README.ja.md
+  es: README.es.md
 related: [vehicle-customization-advisor, vehicle-troubleshooting, mechanic-assistant]
 safety_notes: "Verify all safety-critical specifications against factory documentation. See docs/safety-disclaimer.md."
