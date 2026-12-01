@@ -10,5 +10,6 @@ tags: [classic, restoration, carburetor, points-ignition, rust]
 languages:
   en: README.md
   ja: README.ja.md
+  es: README.es.md
 related: [mechanic-assistant, used-car-inspector, vehicle-customization-advisor]
 safety_notes: "Verify all safety-critical specifications against factory documentation. See docs/safety-disclaimer.md."

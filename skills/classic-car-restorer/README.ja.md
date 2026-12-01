@@ -1,6 +1,6 @@
 # Classic Car Restorer(旧車レストアアシスタント)
 
-[English](./README.md) | **日本語**
+[English](./README.md) | **日本語** | [Español](./README.es.md)
 
 クラシックカー・旧車のためのAIスキルです。ポイント点火、キャブレター、錆の診断、絶版部品の調達、そして「レストアか保存か」の判断を支援します。
 
