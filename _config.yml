@@ -212,6 +212,13 @@ defaults:
       lang: en
       locale: en_US
   - scope:
+      path: skills/fleet-manager/README.es.md
+    values:
+      title: Fleet Manager — gestor de flotas
+      description: Una habilidad de IA para gestionar varios vehículos — planificación del mantenimiento de toda una flota, seguimiento de costes y análisis del TCO, planificación del tiempo de inactividad, rutinas de comprobación para los conductores y momento de la sustitución.
+      lang: es
+      locale: es_ES
+  - scope:
       path: skills/fleet-manager/README.ja.md
     values:
       description: 複数車両の管理のためのAIスキルです。車両群をまたいだ整備スケジュール、コスト追跡とTCO分析、稼働停止(ダウンタイム)の計画、ドライバー点検ルーチン、入れ替え時期の判断を支援します。
@@ -408,7 +415,7 @@ defaults:
       path: README.es.md
     values:
       title: Habilidades de IA para diagnóstico y mantenimiento de vehículos
-      description: 20 guías de trabajo con IA para diagnóstico, mantenimiento y compra de vehículos. Diecisiete
+      description: 20 guías de trabajo con IA para diagnóstico, mantenimiento y compra de vehículos. Dieciocho
         habilidades en español, ejemplos y límites de uso. Código abierto, licencia MIT.
       lang: es
       locale: es_ES

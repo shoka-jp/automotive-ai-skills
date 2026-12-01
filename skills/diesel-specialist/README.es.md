@@ -72,4 +72,4 @@ acostumbrado?
 
 - [Mechanic Assistant](../mechanic-assistant/README.es.md) — procedimientos generales de reparación compartidos con los vehículos de gasolina
 - [OBD-II Diagnostic Assistant](../obd2-diagnostic-assistant/README.es.md) — interpretación de los DTC y de los datos en vivo de un diésel
-- [Fleet Manager](../fleet-manager/) — gestión del mantenimiento diésel en varios vehículos
+- [Fleet Manager](../fleet-manager/README.es.md) — gestión del mantenimiento diésel en varios vehículos
