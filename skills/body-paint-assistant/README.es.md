@@ -73,5 +73,5 @@ bien hecha?
 ## Habilidades relacionadas
 
 - [Used Car Inspector](../used-car-inspector/README.es.md) — detectar trabajos de carrocería anteriores antes de la compra
-- [Classic Car Restorer](../classic-car-restorer/) — óxido y repintado en el contexto de una restauración
+- [Classic Car Restorer](../classic-car-restorer/README.es.md) — óxido y repintado en el contexto de una restauración
 - [Vehicle Customization Advisor](../vehicle-customization-advisor/) — planificación de vinilos, aerodinámica y modificaciones estéticas

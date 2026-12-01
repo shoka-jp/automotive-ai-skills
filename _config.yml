@@ -130,6 +130,13 @@ defaults:
       lang: en
       locale: en_US
   - scope:
+      path: skills/classic-car-restorer/README.es.md
+    values:
+      title: Classic Car Restorer — restauración de coches clásicos
+      description: Una habilidad de IA para vehículos clásicos y de época — encendido por platinos, carburadores, evaluación del óxido, búsqueda de piezas descatalogadas y las decisiones de criterio entre restaurar y preservar.
+      lang: es
+      locale: es_ES
+  - scope:
       path: skills/classic-car-restorer/README.ja.md
     values:
       description: クラシックカー・旧車のためのAIスキルです。ポイント点火、キャブレター、錆の診断、絶版部品の調達、そして「レストアか保存か」の判断を支援します。
@@ -394,7 +401,7 @@ defaults:
       path: README.es.md
     values:
       title: Habilidades de IA para diagnóstico y mantenimiento de vehículos
-      description: 20 guías de trabajo con IA para diagnóstico, mantenimiento y compra de vehículos. Quince
+      description: 20 guías de trabajo con IA para diagnóstico, mantenimiento y compra de vehículos. Dieciséis
         habilidades en español, ejemplos y límites de uso. Código abierto, licencia MIT.
       lang: es
       locale: es_ES

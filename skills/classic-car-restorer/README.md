@@ -1,6 +1,6 @@
 # Classic Car Restorer
 
-**English** | [日本語](./README.ja.md)
+**English** | [日本語](./README.ja.md) | [Español](./README.es.md)
 
 An AI skill for classic and vintage vehicles — points ignition, carburetors, rust assessment, obsolete parts sourcing, and the judgment calls of restoration versus preservation.
 
