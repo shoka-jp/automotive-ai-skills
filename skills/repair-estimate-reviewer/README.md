@@ -1,6 +1,6 @@
 # Repair Estimate Reviewer
 
-**English** | [日本語](./README.ja.md)
+**English** | [日本語](./README.ja.md) | [Español](./README.es.md)
 
 Compare written repair estimates on scope, evidence, arithmetic, and unanswered questions before authorizing work.
 
