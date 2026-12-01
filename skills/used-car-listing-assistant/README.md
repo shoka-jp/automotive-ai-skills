@@ -1,6 +1,6 @@
 # Used Car Listing Assistant
 
-**English** | [日本語](./README.ja.md)
+**English** | [日本語](./README.ja.md) | [Español](./README.es.md)
 
 Prepare a used-vehicle listing from documented facts, with visible condition disclosures and a clear price breakdown.
 

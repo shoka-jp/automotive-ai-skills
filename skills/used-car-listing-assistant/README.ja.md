@@ -1,6 +1,6 @@
 # Used Car Listing Assistant（中古車販売説明アシスタント）
 
-[English](./README.md) | **日本語**
+[English](./README.md) | **日本語** | [Español](./README.es.md)
 
 記録で裏付けられる情報から、状態の説明と価格内訳が明確な中古車の掲載原稿を作成します。
 
