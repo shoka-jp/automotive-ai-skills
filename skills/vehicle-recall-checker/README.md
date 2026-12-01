@@ -1,6 +1,6 @@
 # Vehicle Recall Checker
 
-**English** | [日本語](./README.ja.md)
+**English** | [日本語](./README.ja.md) | [Español](./README.es.md)
 
 Guide a vehicle-specific recall check using current official sources and document what remains unconfirmed.
 

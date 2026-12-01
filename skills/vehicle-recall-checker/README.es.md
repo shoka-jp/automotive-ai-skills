@@ -1,0 +1,76 @@
+# Vehicle Recall Checker
+
+[English](./README.md) | [日本語](./README.ja.md) | **Español**
+
+Guía una comprobación de llamadas a revisión específica del vehículo con fuentes oficiales vigentes y documenta lo que queda sin confirmar.
+
+## Descripción
+
+Un aviso de llamada a revisión a nivel de modelo no prueba que un vehículo concreto esté afectado ni que su reparación esté completada. Esta habilidad separa la localización de campañas, la aplicabilidad al vehículo y las pruebas de que se completó. Ayuda a propietarios y concesionarios a preparar una consulta oficial y una pregunta útil al fabricante o al concesionario; no proporciona acceso garantizado a ninguna base de datos.
+
+**Destinatarios:** propietarios, compradores y vendedores de vehículos usados, asesores de servicio y coordinadores de flotas.
+
+## Capacidades
+
+- Seleccionar las fuentes del organismo regulador y del fabricante adecuadas al mercado de origen del vehículo y a su ubicación actual.
+- Distinguir las llamadas a revisión de seguridad, otras campañas, los boletines técnicos y las quejas.
+- Registrar los identificadores de campaña, las variantes afectadas, las fechas de publicación y de consulta, las instrucciones oficiales y la aplicabilidad sin resolver.
+- Interpretar un resultado de consulta oficial aportado por el usuario sin exagerar el alcance de «sin llamadas a revisión pendientes».
+- Separar los estados: pendiente confirmada, completada confirmada, posible coincidencia y sin verificar.
+- Redactar una consulta al concesionario y un registro de las pruebas necesarias para cerrar la comprobación.
+
+## Prompts de ejemplo
+
+```text
+Toyota Prius 2018 1.8 híbrido, 90.000 km, Japón. Tengo su código de modelo
+y su número de chasis. Muéstrame la ruta de consulta oficial sin pedirme
+que publique el número completo; no des por hecho que se aplica una
+llamada a revisión.
+```
+
+```text
+Honda Civic 2016 2.0 gasolina, 100.000 millas, EE. UU. Mi consulta oficial
+actual por VIN indica cero llamadas a revisión sin reparar. Explica los
+límites del resultado y qué pruebas permitirían afirmar que una campaña
+anterior se completó.
+```
+
+```text
+Mazda MX-5 2015 1.5 gasolina, 70.000 km, originalmente del mercado japonés
+y ahora en el Reino Unido. Su identificador de chasis japonés no es un VIN
+de 17 caracteres. Prepara las comprobaciones de fuentes y las preguntas
+para el importador o el fabricante.
+```
+
+```text
+Nissan Leaf 2020 40 kWh, 65.000 km, Japón. Un vendedor dice «todas las
+llamadas a revisión están hechas», pero solo tiene un aviso general de
+campaña, no un resultado específico del vehículo. Crea una tabla de
+evidencias y una consulta al concesionario sin certificar que se completó.
+```
+
+## Flujo de trabajo recomendado
+
+Para comprobaciones específicas de un modelo, sigue el [enrutamiento de referencias](../../docs/model-reference-routing.md) usando la variante, el año de producción y el mercado de origen. El [generador en el navegador](../../tools/vehicle-brief.html) puede preparar el prompt. Una coincidencia en las referencias no establece una avería, la inclusión en una campaña ni que esta se haya completado.
+
+**Instalación independiente:** si faltan la guía de enrutamiento o los archivos de datos relativos al repositorio, usa la [guía de enrutamiento en línea](https://shoka-jp.github.io/automotive-ai-skills/docs/model-reference-routing.html) o el [generador en el navegador](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html). Pide la variante exacta, el año de producción y el mercado de origen; revisa la referencia completa y las fuentes oficiales vigentes. Si no se puede acceder a los recursos o ningún perfil coincide, indica que no hay evidencia específica del modelo y continúa solo con orientación general. Una coincidencia no es un diagnóstico, ni la inclusión en una llamada a revisión, ni una prueba de que se haya completado.
+
+1. **Identifica el alcance, no el historial personal.** Reúne el año, la marca, el modelo, el tren motriz, el mercado de origen, el país actual, la situación de importación y el aviso o el resultado de consulta disponible. Distingue el año de primera matriculación del año del modelo cuando sea relevante.
+2. **Usa el identificador correcto en privado.** Deja que el propietario introduzca el VIN o el número de chasis directamente en un sitio oficial. Pide un resultado con los datos ocultos cuando baste para interpretarlo; no incluyas identificadores completos en informes públicos. No rellenes, recortes ni inventes un VIN para un mercado que usa otro identificador de chasis.
+3. **Busca fuentes primarias vigentes.** Empieza por la [guía de fuentes oficiales](../../docs/vehicle-service-sources.md) (en inglés) y continúa con el fabricante. Las búsquedas generales por año y modelo identifican posibles campañas; la confirmación del fabricante específica del vehículo establece la aplicabilidad. En vehículos importados, comprueba la información del mercado de origen y pregunta al representante autorizado local qué asistencia ofrece.
+4. **Registra las evidencias y sus límites.** Devuelve una tabla: identificador/tipo de campaña; fuente oficial; fecha de consulta; evidencia de coincidencia con el vehículo; estado; siguiente paso prescrito. Usa «completada» solo cuando lo respalde un registro oficial específico del vehículo o un registro de reparación creíble. Si las fuentes se contradicen, conserva ambas y busca confirmación.
+5. **Interpreta de forma estricta los resultados nulos o ausentes.** Indica exactamente qué fuente se consultó y qué devolvió. «Esta consulta no muestra llamadas a revisión pendientes» no significa que no haya habido llamadas a revisión anteriores, que no existan otras campañas ni que el vehículo sea seguro. Si no hay acceso a la consulta, marca la comprobación como sin verificar en lugar de deducir un resultado a partir de fragmentos de búsqueda.
+6. **Sigue el aviso real.** Muestra de forma exacta y destacada cualquier instrucción oficial de no conducir, de estacionamiento o de carga. No inventes ninguna ni suavices ninguna. Gestiona con el fabricante o el concesionario la confirmación de la disponibilidad del remedio y de que se completó; no prometas cobertura de costes, inclusión ni disponibilidad de cita sin evidencia vigente.
+
+## Limitaciones
+
+- Las bases de datos pueden omitir campañas recientes, reparaciones completadas, avisos antiguos o vehículos de fuera de su mercado. Comprueba la cobertura que declara la herramienta actual en lugar de tratar los datos como exhaustivos.
+- Un rango de números de chasis o una coincidencia de modelo puede incluir vehículos que no están afectados. Un boletín técnico o una queja no es automáticamente una llamada a revisión ni da derecho a una reparación gratuita.
+- Una búsqueda de llamadas a revisión no es una inspección del estado del vehículo y no autoriza a conducirlo. Los trabajos de frenos, dirección, SRS, sistema de combustible y alta tensión de vehículos eléctricos corresponden a profesionales cualificados según el procedimiento de fábrica aplicable.
+- Si no hay acceso a la navegación web o al fabricante, proporciona solo la ruta de consulta y las preguntas sin responder. No inventes una campaña, un estado, una cita ni un registro de finalización.
+
+## Habilidades relacionadas
+
+- [Used Car Inspector](../used-car-inspector/) — incluye las pruebas sobre llamadas a revisión en las comprobaciones de compra
+- [Service Intake Assistant](../service-intake-assistant/) — traslada al taller un aviso y los síntomas
+- [Vehicle Maintenance Planner](../vehicle-maintenance-planner/) — guarda los registros verificados de finalización junto al historial de servicio

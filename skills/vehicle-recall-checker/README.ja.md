@@ -1,6 +1,6 @@
 # Vehicle Recall Checker（リコール確認アシスタント）
 
-[English](./README.md) | **日本語**
+[English](./README.md) | **日本語** | [Español](./README.es.md)
 
 最新の公式情報を使って個別車両のリコール確認を進め、未確認の範囲を記録します。
 
