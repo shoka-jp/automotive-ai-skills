@@ -129,6 +129,13 @@ defaults:
       lang: en
       locale: en_US
   - scope:
+      path: skills/commercial-vehicle-assistant/README.es.md
+    values:
+      title: Commercial Vehicle & Truck Assistant — camiones y vehículos comerciales
+      description: Una habilidad de IA para camiones, furgonetas y vehículos comerciales — frenos neumáticos, inspecciones previas al viaje, sujeción de la carga, nociones de cumplimiento de pesos y mantenimiento de vehículos de trabajo.
+      lang: es
+      locale: es_ES
+  - scope:
       path: skills/commercial-vehicle-assistant/README.ja.md
     values:
       description: トラック・バン・商用車のためのAIスキルです。エアブレーキシステム、運行前点検、積載物の固縛、重量コンプライアンスの基礎、そして「稼ぐ車両」の整備の現実を扱います。
@@ -373,7 +380,7 @@ defaults:
       path: README.es.md
     values:
       title: Habilidades de IA para diagnóstico y mantenimiento de vehículos
-      description: 20 guías de trabajo con IA para diagnóstico, mantenimiento y compra de vehículos. Doce
+      description: 20 guías de trabajo con IA para diagnóstico, mantenimiento y compra de vehículos. Trece
         habilidades en español, ejemplos y límites de uso. Código abierto, licencia MIT.
       lang: es
       locale: es_ES
