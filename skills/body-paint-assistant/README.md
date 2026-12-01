@@ -1,6 +1,6 @@
 # Body & Paint Assistant
 
-**English** | [日本語](./README.ja.md)
+**English** | [日本語](./README.ja.md) | [Español](./README.es.md)
 
 An AI skill for vehicle bodywork and paint — dent and scratch assessment, repair method selection (PDR vs. filler vs. panel), paint matching and blending concepts, and honest guidance on where DIY ends.
 
