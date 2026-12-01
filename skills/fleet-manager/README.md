@@ -1,6 +1,6 @@
 # Fleet Manager
 
-**English** | [日本語](./README.ja.md)
+**English** | [日本語](./README.ja.md) | [Español](./README.es.md)
 
 An AI skill for managing multiple vehicles — maintenance scheduling across a fleet, cost tracking and TCO analysis, downtime planning, driver check routines, and replacement timing.
 
