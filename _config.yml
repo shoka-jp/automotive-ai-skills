@@ -88,6 +88,13 @@ defaults:
       lang: es
       locale: es_ES
   - scope:
+      path: skills/body-paint-assistant/README.es.md
+    values:
+      title: Body & Paint Assistant — carrocería y pintura
+      description: Una habilidad de IA para la carrocería y la pintura del vehículo — evaluación de abolladuras y arañazos, elección del método de reparación (PDR, masilla o panel), conceptos de igualación y difuminado del color, y una orientación honesta sobre dónde termina el bricolaje.
+      lang: es
+      locale: es_ES
+  - scope:
       path: skills/body-paint-assistant/README.ja.md
     values:
       description: 車のボディと塗装のためのAIスキルです。へこみ・傷の評価、修理方法の選択(デントリペア/パテ/パネル交換)、色合わせとぼかしの考え方、そして「DIYの限界はどこか」の正直なガイダンスを提供します。
@@ -380,7 +387,7 @@ defaults:
       path: README.es.md
     values:
       title: Habilidades de IA para diagnóstico y mantenimiento de vehículos
-      description: 20 guías de trabajo con IA para diagnóstico, mantenimiento y compra de vehículos. Trece
+      description: 20 guías de trabajo con IA para diagnóstico, mantenimiento y compra de vehículos. Catorce
         habilidades en español, ejemplos y límites de uso. Código abierto, licencia MIT.
       lang: es
       locale: es_ES
