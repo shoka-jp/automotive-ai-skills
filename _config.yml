@@ -246,6 +246,13 @@ defaults:
       lang: en
       locale: en_US
   - scope:
+      path: skills/tire-wheel-advisor/README.es.md
+    values:
+      title: Tire & Wheel Advisor — neumáticos y llantas
+      description: Una habilidad de IA dedicada a neumáticos y llantas — cálculo de medidas y compatibilidad, estrategia estacional, índices de carga y velocidad, TPMS, desgaste y almacenamiento.
+      lang: es
+      locale: es_ES
+  - scope:
       path: skills/tire-wheel-advisor/README.ja.md
     values:
       description: タイヤとホイール専門のAIスキルです。サイズとフィッティングの計算、季節戦略(夏冬履き替え)、ロードインデックスと速度記号、TPMS(空気圧センサー)、摩耗診断、保管方法を扱います。
@@ -359,7 +366,7 @@ defaults:
       path: README.es.md
     values:
       title: Habilidades de IA para diagnóstico y mantenimiento de vehículos
-      description: 20 guías de trabajo con IA para diagnóstico, mantenimiento y compra de vehículos. Diez
+      description: 20 guías de trabajo con IA para diagnóstico, mantenimiento y compra de vehículos. Once
         habilidades en español, ejemplos y límites de uso. Código abierto, licencia MIT.
       lang: es
       locale: es_ES

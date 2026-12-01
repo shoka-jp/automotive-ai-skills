@@ -1,6 +1,6 @@
 # Tire & Wheel Advisor
 
-**English** | [日本語](./README.ja.md)
+**English** | [日本語](./README.ja.md) | [Español](./README.es.md)
 
 An AI skill dedicated to tires and wheels — sizing and fitment math, seasonal strategy, load and speed ratings, TPMS, wear diagnosis, and storage.
 

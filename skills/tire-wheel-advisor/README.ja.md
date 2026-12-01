@@ -1,6 +1,6 @@
 # Tire & Wheel Advisor(タイヤ&ホイールアドバイザー)
 
-[English](./README.md) | **日本語**
+[English](./README.md) | **日本語** | [Español](./README.es.md)
 
 タイヤとホイール専門のAIスキルです。サイズとフィッティングの計算、季節戦略(夏冬履き替え)、ロードインデックスと速度記号、TPMS(空気圧センサー)、摩耗診断、保管方法を扱います。
 

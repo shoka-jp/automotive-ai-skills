@@ -11,6 +11,7 @@ invalidates existing links or skill usage patterns.
 
 ### Added
 
+- Add a Spanish Tire & Wheel Advisor guide (`skills/tire-wheel-advisor/README.es.md`) keeping the rule that the vehicle placard and manufacturer approvals are authoritative, the torque re-check and placard-pressure steps and the limitations, and update the Spanish coverage counts to eleven skills (READMEs, FAQ, page descriptions, plugin manifests).
 - Add a Spanish Used Car Listing Assistant guide (`skills/used-car-listing-assistant/README.es.md`) keeping the evidence ledger, the rule that an unknown status is never written as “none”, the price-arithmetic and known-defect disclosure rules, the claim-revision steps and the limitations, and update the Spanish coverage counts to ten skills (READMEs, FAQ, page descriptions, plugin manifests).
 - Add a Spanish Vehicle Recall Checker guide (`skills/vehicle-recall-checker/README.es.md`) keeping the private-identifier rule, the narrow reading of zero or missing lookup results, the official stop-driving/parking/charging instruction rule and the limitations, and update the Spanish coverage counts to nine skills (READMEs, FAQ, page descriptions, plugin manifests).
 - Add a Spanish Repair Estimate Reviewer guide (`skills/repair-estimate-reviewer/README.es.md`) keeping the arithmetic, payment/credit and authorization rules, the safety-repair boundary and the limitations, and update the Spanish coverage counts to eight skills (READMEs, FAQ, page descriptions, plugin manifests). The landing page description, which still said four, now says eight.
