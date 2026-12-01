@@ -72,6 +72,6 @@ Con [obd2-mcp](https://github.com/shoka-jp/obd2-mcp) (v0.7.0 o posterior) y un a
 
 ## Habilidades relacionadas
 
-- [Vehicle Troubleshooting](../vehicle-troubleshooting/) — cuando no hay código, solo un síntoma (inglés/japonés)
+- [Vehicle Troubleshooting](../vehicle-troubleshooting/README.es.md) — cuando no hay código, solo un síntoma
 - [Mechanic Assistant](../mechanic-assistant/README.es.md) — para ejecutar la reparación una vez diagnosticada
-- [EV Assistant](../ev-assistant/) — los VE usan el puerto OBD de forma diferente (inglés/japonés)
+- [EV Assistant](../ev-assistant/README.es.md) — los VE usan el puerto OBD de forma diferente

@@ -79,5 +79,5 @@ una fuga leve de aceite. Piden 9.500 €. Ayúdame a armar la negociación.
 
 - [Vehicle Maintenance Planner](../vehicle-maintenance-planner/README.es.md) — planificación posterior a la compra
 - [OBD-II Diagnostic Assistant](../obd2-diagnostic-assistant/README.es.md) — interpretar códigos, freeze frame y monitores de un escaneo
-- [Vehicle Troubleshooting](../vehicle-troubleshooting/) — investigar síntomas de la prueba de conducción (inglés/japonés)
-- [EV Assistant](../ev-assistant/) — la compra de un VE usado depende de la salud de la batería (inglés/japonés)
+- [Vehicle Troubleshooting](../vehicle-troubleshooting/README.es.md) — investigar síntomas de la prueba de conducción
+- [EV Assistant](../ev-assistant/README.es.md) — la compra de un VE usado depende de la salud de la batería

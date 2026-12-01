@@ -254,6 +254,13 @@ defaults:
       lang: en
       locale: en_US
   - scope:
+      path: skills/motorcycle-mechanic/README.es.md
+    values:
+      title: Motorcycle Mechanic — mecánico de motocicletas
+      description: Una habilidad de IA para el mantenimiento, el diagnóstico y la reparación de motocicletas — cadena y piñones, carburación e inyección electrónica, reglaje de válvulas, neumáticos y suspensión, y almacenamiento estacional.
+      lang: es
+      locale: es_ES
+  - scope:
       path: skills/motorcycle-mechanic/README.ja.md
     values:
       description: バイクの整備・診断・修理のためのAIスキルです。チェーンとスプロケットの整備、キャブレターとFIシステム、バルブクリアランス調整、タイヤとサスペンションのセッティング、冬季保管までをカバーします。
@@ -415,7 +422,7 @@ defaults:
       path: README.es.md
     values:
       title: Habilidades de IA para diagnóstico y mantenimiento de vehículos
-      description: 20 guías de trabajo con IA para diagnóstico, mantenimiento y compra de vehículos. Dieciocho
+      description: 20 guías de trabajo con IA para diagnóstico, mantenimiento y compra de vehículos. Diecinueve
         habilidades en español, ejemplos y límites de uso. Código abierto, licencia MIT.
       lang: es
       locale: es_ES
