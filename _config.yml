@@ -266,6 +266,13 @@ defaults:
       lang: en
       locale: en_US
   - scope:
+      path: skills/towing-trailer-advisor/README.es.md
+    values:
+      title: Towing & Trailer Advisor — remolques y enganches
+      description: Una habilidad de IA para remolcar con seguridad — elección y capacidades del enganche, peso en punta y reparto de la carga, cableado y controladores de freno, prevención del serpenteo y mantenimiento del remolque.
+      lang: es
+      locale: es_ES
+  - scope:
       path: skills/towing-trailer-advisor/README.ja.md
     values:
       description: 安全に牽引するためのAIスキルです。ヒッチの選定と定格、垂直荷重(ヒッチ荷重)と積載配分、トレーラーの配線とブレーキコントローラー、スウェイ(蛇行)の予防、トレーラーの整備を扱います。
@@ -366,7 +373,7 @@ defaults:
       path: README.es.md
     values:
       title: Habilidades de IA para diagnóstico y mantenimiento de vehículos
-      description: 20 guías de trabajo con IA para diagnóstico, mantenimiento y compra de vehículos. Once
+      description: 20 guías de trabajo con IA para diagnóstico, mantenimiento y compra de vehículos. Doce
         habilidades en español, ejemplos y límites de uso. Código abierto, licencia MIT.
       lang: es
       locale: es_ES

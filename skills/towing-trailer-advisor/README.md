@@ -1,6 +1,6 @@
 # Towing & Trailer Advisor
 
-**English** | [日本語](./README.ja.md)
+**English** | [日本語](./README.ja.md) | [Español](./README.es.md)
 
 An AI skill for towing safely — hitch selection and ratings, tongue weight and load distribution, trailer wiring and brake controllers, sway prevention, and trailer maintenance.
 
