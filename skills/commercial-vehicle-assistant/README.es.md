@@ -74,4 +74,4 @@ reparto por el centro de la ciudad. ¿Por qué, y qué opciones tengo?
 
 - [Diesel Specialist](../diesel-specialist/README.es.md) — el lado del motor de la mayoría de los vehículos comerciales
 - [Fleet Manager](../fleet-manager/README.es.md) — planificación y gestión de costes en varios vehículos de trabajo
-- [Tire & Wheel Advisor](../tire-wheel-advisor/) — los programas de neumáticos comerciales se apoyan en sus fundamentos
+- [Tire & Wheel Advisor](../tire-wheel-advisor/README.es.md) — los programas de neumáticos comerciales se apoyan en sus fundamentos

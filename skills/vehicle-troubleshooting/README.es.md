@@ -64,7 +64,7 @@ Para comprobaciones específicas de un modelo, sigue la [guía de enrutamiento d
 3. **Obtén el diagnóstico diferencial ordenado.** Pide las causas ordenadas por probabilidad junto con un veredicto de urgencia.
 4. **Realiza las pruebas discriminatorias.** Haz las comprobaciones seguras sugeridas e informa de los resultados; cada respuesta recorta la lista.
 5. **Confirma antes de comprar piezas.** Pregunta «¿qué prueba confirma que esta es la causa?» antes de gastar dinero.
-6. **Deriva a la reparación.** Una vez confirmada la causa, utiliza [Mechanic Assistant](../mechanic-assistant/) para ejecutar el arreglo o lleva el diagnóstico confirmado a un taller.
+6. **Deriva a la reparación.** Una vez confirmada la causa, utiliza [Mechanic Assistant](../mechanic-assistant/README.es.md) para ejecutar el arreglo o lleva el diagnóstico confirmado a un taller.
 
 ## Limitaciones
 
@@ -76,7 +76,7 @@ Para comprobaciones específicas de un modelo, sigue la [guía de enrutamiento d
 
 ## Habilidades relacionadas
 
-- [OBD-II Diagnostic Assistant](../obd2-diagnostic-assistant/) — cuando una luz de advertencia o un código almacenado acompaña al síntoma
-- [Mechanic Assistant](../mechanic-assistant/) — para ejecutar la reparación una vez diagnosticada
+- [OBD-II Diagnostic Assistant](../obd2-diagnostic-assistant/README.es.md) — cuando una luz de advertencia o un código almacenado acompaña al síntoma
+- [Mechanic Assistant](../mechanic-assistant/README.es.md) — para ejecutar la reparación una vez diagnosticada
 - [Motorcycle Mechanic](../motorcycle-mechanic/README.es.md) — diagnóstico de síntomas en vehículos de dos ruedas
-- [Service Intake Assistant](../service-intake-assistant/) — preparar un traspaso factual para el taller
+- [Service Intake Assistant](../service-intake-assistant/README.es.md) — preparar un traspaso factual para el taller

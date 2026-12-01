@@ -69,6 +69,6 @@ eléctrico principal es de 100 A y mi compañía ofrece tarifa nocturna económi
 
 ## Habilidades relacionadas
 
-- [Used Car Inspector](../used-car-inspector/) — inspección general de vehículos usados para combinar con la evaluación de batería de un VE
-- [Vehicle Maintenance Planner](../vehicle-maintenance-planner/) — planificar el mantenimiento específico que sí conserva un VE
-- [Vehicle Troubleshooting](../vehicle-troubleshooting/) — síntomas del sistema de 12 V y del chasis compartidos con vehículos de combustión
+- [Used Car Inspector](../used-car-inspector/README.es.md) — inspección general de vehículos usados para combinar con la evaluación de batería de un VE
+- [Vehicle Maintenance Planner](../vehicle-maintenance-planner/README.es.md) — planificar el mantenimiento específico que sí conserva un VE
+- [Vehicle Troubleshooting](../vehicle-troubleshooting/README.es.md) — síntomas del sistema de 12 V y del chasis compartidos con vehículos de combustión

@@ -29,7 +29,7 @@ Las habilidades son **independientes de la plataforma**: funcionan con Claude, C
 
 ## Habilidades (20)
 
-Diecinueve habilidades están **disponibles en español** — sigue los enlaces de la columna derecha.
+Las 20 habilidades están **disponibles en español** — sigue los enlaces de la columna derecha.
 
 | Habilidad | Qué hace | ES |
 |---|---|---|
@@ -38,7 +38,7 @@ Diecinueve habilidades están **disponibles en español** — sigue los enlaces 
 | 📅 [Vehicle Maintenance Planner](./skills/vehicle-maintenance-planner/) | Planes de mantenimiento preventivo personalizados | [✔](./skills/vehicle-maintenance-planner/README.es.md) |
 | 🔍 [Used Car Inspector](./skills/used-car-inspector/) | Listas de inspección precompra y apoyo en la negociación | [✔](./skills/used-car-inspector/README.es.md) |
 | 🩺 [Vehicle Troubleshooting](./skills/vehicle-troubleshooting/) | Diagnóstico por síntomas: ruidos, fugas, vibraciones | [✔](./skills/vehicle-troubleshooting/README.es.md) |
-| 🏁 [Vehicle Customization Advisor](./skills/vehicle-customization-advisor/) | Planificación de modificaciones, cálculos de compatibilidad | — |
+| 🏁 [Vehicle Customization Advisor](./skills/vehicle-customization-advisor/) | Planificación de modificaciones, cálculos de compatibilidad | [✔](./skills/vehicle-customization-advisor/README.es.md) |
 | ⚡ [EV Assistant](./skills/ev-assistant/) | Carga, salud de la batería, autonomía, mantenimiento de VE | [✔](./skills/ev-assistant/README.es.md) |
 | 🏍️ [Motorcycle Mechanic](./skills/motorcycle-mechanic/) | Mantenimiento de motocicletas, carburadores, válvulas | [✔](./skills/motorcycle-mechanic/README.es.md) |
 | 🛢️ [Diesel Specialist](./skills/diesel-specialist/) | Common rail, DPF/EGR/SCR (AdBlue), calentadores | [✔](./skills/diesel-specialist/README.es.md) |
@@ -84,7 +84,7 @@ Estas habilidades ofrecen información general, **no asesoramiento profesional**
 
 ## Estado de la traducción
 
-Diecinueve habilidades ya están traducidas al español (ver la tabla); la restante está en **inglés y japonés**. La traducción al español de la habilidad restante es bienvenida — consulta [CONTRIBUTING.md](./CONTRIBUTING.md) y abre un issue para coordinar.
+Las 20 habilidades están traducidas al español (ver la tabla), además de en **inglés y japonés**. Las correcciones y mejoras de las traducciones son bienvenidas — consulta [CONTRIBUTING.md](./CONTRIBUTING.md) y abre un issue para coordinar.
 
 ## Apoya el proyecto
 

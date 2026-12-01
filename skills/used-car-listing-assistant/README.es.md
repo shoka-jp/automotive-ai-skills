@@ -88,6 +88,6 @@ Por ejemplo, cambia «historial completo; todas las llamadas a revisión hechas�
 
 ## Habilidades relacionadas
 
-- [Used Car Inspector](../used-car-inspector/) — organiza las comprobaciones independientes del estado
-- [Vehicle Recall Checker](../vehicle-recall-checker/) — verifica el estado de las campañas sin afirmar «todo en orden» sin respaldo
-- [Repair Estimate Reviewer](../repair-estimate-reviewer/) — revisa los trabajos de reacondicionamiento propuestos
+- [Used Car Inspector](../used-car-inspector/README.es.md) — organiza las comprobaciones independientes del estado
+- [Vehicle Recall Checker](../vehicle-recall-checker/README.es.md) — verifica el estado de las campañas sin afirmar «todo en orden» sin respaldo
+- [Repair Estimate Reviewer](../repair-estimate-reviewer/README.es.md) — revisa los trabajos de reacondicionamiento propuestos

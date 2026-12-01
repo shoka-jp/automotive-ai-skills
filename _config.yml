@@ -356,6 +356,13 @@ defaults:
       lang: en
       locale: en_US
   - scope:
+      path: skills/vehicle-customization-advisor/README.es.md
+    values:
+      title: Vehicle Customization Advisor — asesor de personalización de vehículos
+      description: Una habilidad de IA para planificar modificaciones de vehículos — rendimiento, suspensión, llantas y neumáticos, audio, iluminación y estética — con atención a la compatibilidad, el orden de montaje, el presupuesto y la legalidad.
+      lang: es
+      locale: es_ES
+  - scope:
       path: skills/vehicle-customization-advisor/README.ja.md
     values:
       description: 車のカスタマイズ・改造を計画するためのAIスキルです。パフォーマンス、足回り、ホイール&タイヤ、オーディオ、ライティング、外装を、適合性・施工順序・予算・法規適合に配慮しながら組み立てます。
@@ -422,7 +429,7 @@ defaults:
       path: README.es.md
     values:
       title: Habilidades de IA para diagnóstico y mantenimiento de vehículos
-      description: 20 guías de trabajo con IA para diagnóstico, mantenimiento y compra de vehículos. Diecinueve
+      description: 20 guías de trabajo con IA para diagnóstico, mantenimiento y compra de vehículos. Todas las
         habilidades en español, ejemplos y límites de uso. Código abierto, licencia MIT.
       lang: es
       locale: es_ES

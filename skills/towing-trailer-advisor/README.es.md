@@ -72,6 +72,6 @@ con vida.
 
 ## Habilidades relacionadas
 
-- [Commercial Vehicle & Truck Assistant](../commercial-vehicle-assistant/) — sujeción de la carga y conceptos de peso a escala comercial
-- [Tire & Wheel Advisor](../tire-wheel-advisor/) — reglas de edad e índices de carga de los neumáticos de remolque
-- [Vehicle Maintenance Planner](../vehicle-maintenance-planner/) — integrar el servicio del remolque en el calendario del hogar
+- [Commercial Vehicle & Truck Assistant](../commercial-vehicle-assistant/README.es.md) — sujeción de la carga y conceptos de peso a escala comercial
+- [Tire & Wheel Advisor](../tire-wheel-advisor/README.es.md) — reglas de edad e índices de carga de los neumáticos de remolque
+- [Vehicle Maintenance Planner](../vehicle-maintenance-planner/README.es.md) — integrar el servicio del remolque en el calendario del hogar
