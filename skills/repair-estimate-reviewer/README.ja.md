@@ -1,6 +1,6 @@
 # Repair Estimate Reviewer（修理見積もりレビュー）
 
-[English](./README.md) | **日本語**
+[English](./README.md) | **日本語** | [Español](./README.es.md)
 
 修理を承認する前に、見積書の作業範囲、根拠、計算、未確認事項を比較します。
 
