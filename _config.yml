@@ -434,6 +434,13 @@ defaults:
       lang: ja
       locale: ja_JP
   - scope:
+      path: skills/repair-estimate-reviewer/README.es.md
+    values:
+      title: Repair Estimate Reviewer — revisión de presupuestos
+      description: Compara presupuestos de reparación por su alcance, evidencias y cálculos, y prepara preguntas para el taller antes de autorizar el trabajo.
+      lang: es
+      locale: es_ES
+  - scope:
       path: skills/used-car-listing-assistant/README.md
     values:
       title: Used Car Listing Assistant
@@ -464,6 +471,13 @@ defaults:
       lang: ja
       locale: ja_JP
 
+  - scope:
+      path: skills/vehicle-recall-checker/README.es.md
+    values:
+      title: Vehicle Recall Checker — llamadas a revisión
+      description: Guía las consultas oficiales de llamadas a revisión, separa los avisos por modelo de la aplicabilidad al vehículo y documenta las pruebas de reparación o lo que queda sin confirmar.
+      lang: es
+      locale: es_ES
   - scope:
       path: data/known-issues/toyota-86-subaru-brz-valve-spring.md
     values:
