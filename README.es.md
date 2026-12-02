@@ -76,7 +76,7 @@ Estas habilidades son la capa de *conocimiento*. El proyecto hermano [**obd2-mcp
 
 **Con un coche real:** conecta el adaptador, pon el contacto y pide a Claude que se conecte; no hace falta saber el nombre del puerto. No todos los adaptadores funcionan en un ordenador (los que solo usan Bluetooth LE no), así que consulta antes [qué tipo comprar](https://github.com/shoka-jp/obd2-mcp/blob/main/docs/adapters.md) (en inglés y japonés).
 
-La documentación de obd2-mcp está en inglés y japonés.
+En español hay una [introducción breve para probarlo con el vehículo simulado](https://github.com/shoka-jp/obd2-mcp/blob/main/docs/try-mock.es.md); el resto de la documentación de obd2-mcp está en inglés y japonés.
 
 ## Aviso de seguridad
 
