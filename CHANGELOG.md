@@ -11,6 +11,7 @@ invalidates existing links or skill usage patterns.
 
 ### Added
 
+- Link the Spanish README's obd2-mcp section to the short Spanish connection troubleshooting page that obd2-mcp now has (`docs/troubleshooting.es.md`). The Spanish text is not reviewed by a native speaker.
 - Point the adapter link in the Spanish README's obd2-mcp section at the short Spanish adapter guide that obd2-mcp now has (`docs/adapters.es.md`) instead of the English page. The Spanish text is not reviewed by a native speaker.
 - Link the Spanish README's obd2-mcp section to the short Spanish mock-vehicle introduction that obd2-mcp now has (`docs/try-mock.es.md`), and say that the rest of the obd2-mcp documentation is in English and Japanese. The sentence previously said all of it was English and Japanese only.
 - Add a Spanish Vehicle Customization Advisor guide (`skills/vehicle-customization-advisor/README.es.md`) keeping the statement that the advisor cannot guarantee legality, the refusal to advise on defeating emissions controls or safety systems, the note that test fitting still matters, and the other limitations. This completes Spanish coverage: all 20 skills now have English, Japanese and Spanish guides, so the coverage wording (READMEs, skills index, FAQ, page descriptions, plugin manifests, `llms.txt`) and the roadmap item are updated, and related-skill links in the Spanish guides now all point at the Spanish versions.
