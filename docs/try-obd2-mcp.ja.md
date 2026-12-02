@@ -68,6 +68,8 @@ node examples/mock-demo.mjs
 
 実車での作業は[安全上の限界と確認事項](./safety-disclaimer.md)に従ってください。実車を読むときは、アダプタを挿してイグニッションをONにし、Claudeに「つないで」と頼みます。購入前に[パソコンで使えるアダプタの種類](https://github.com/shoka-jp/obd2-mcp/blob/main/docs/adapters.md#日本語)を確認してください。
 
+スペイン語で読みたい方へ: obd2-mcpには短いスペイン語のページが3つあります（[モック車両の入門](https://github.com/shoka-jp/obd2-mcp/blob/main/docs/try-mock.es.md)・[アダプタの案内](https://github.com/shoka-jp/obd2-mcp/blob/main/docs/adapters.es.md)・[接続トラブルの案内](https://github.com/shoka-jp/obd2-mcp/blob/main/docs/troubleshooting.es.md)）。それ以外のドキュメントは英語と日本語で、スペイン語の文章はネイティブによる確認を受けていません。
+
 ## プロジェクトの改善に参加する
 
 [開発者をフォロー](https://github.com/shoka-jp)して更新を確認する、[説明の修正に参加](../CONTRIBUTING.md)する、[GitHub Sponsorsで支援](https://github.com/sponsors/shoka-jp)する方法があります。
