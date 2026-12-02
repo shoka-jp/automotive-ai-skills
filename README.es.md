@@ -11,7 +11,7 @@ Una colección de código abierto de **habilidades de IA para diagnóstico, mant
 
 [English](./README.md) | [日本語](./README.ja.md) | **Español**
 
-**¿Quieres colaborar?** [Busca una tarea para empezar](https://github.com/shoka-jp/automotive-ai-skills/contribute) o [comparte una pregunta o sugerencia](https://github.com/shoka-jp/automotive-ai-skills/issues/new?template=first-experience.yml). La publicación será un issue público en GitHub. Para preguntas y conversaciones, usa [Discussions](https://github.com/shoka-jp/automotive-ai-skills/discussions).
+**¿Quieres colaborar?** [Busca una tarea para empezar](https://github.com/shoka-jp/automotive-ai-skills/contribute) o [comparte una pregunta o sugerencia](https://github.com/shoka-jp/automotive-ai-skills/issues/new?template=first-experience.yml). La publicación será un issue público en GitHub. Para preguntas y conversaciones, usa [Discussions](https://github.com/shoka-jp/automotive-ai-skills/discussions). Puedes escribir en español, inglés o japonés.
 
 ---
 
