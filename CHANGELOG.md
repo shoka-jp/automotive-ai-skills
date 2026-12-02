@@ -38,6 +38,7 @@ invalidates existing links or skill usage patterns.
 
 ### Changed
 
+- README (English, Japanese, Spanish), CONTRIBUTING and the landing page description now reflect the Spanish coverage: questions and translation fixes are welcome in Spanish, and the landing page says the 20 skills are in English, Japanese and Spanish. The contribution guide itself is still English and Japanese only.
 - Point the car-free obd2-mcp demo command (EN/JA) to v0.9.0, and mention its `read_monitor_tests` (the car's own self-test results and misfire counts per cylinder) in the OBD-II Diagnostic Assistant (EN/JA/ES).
 
 ### Fixed
