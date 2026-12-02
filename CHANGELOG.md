@@ -11,6 +11,7 @@ invalidates existing links or skill usage patterns.
 
 ### Added
 
+- Point Spanish readers of the obd2-mcp demo guide (`docs/try-obd2-mcp.md`, English and Japanese) and of the Spanish OBD-II Diagnostic Assistant guide at the three short Spanish pages obd2-mcp now has (mock-vehicle introduction, adapter guide, connection troubleshooting). The demo guide itself stays English and Japanese only, and the Spanish text is not reviewed by a native speaker.
 - Link the Spanish README's obd2-mcp section to the short Spanish connection troubleshooting page that obd2-mcp now has (`docs/troubleshooting.es.md`). The Spanish text is not reviewed by a native speaker.
 - Point the adapter link in the Spanish README's obd2-mcp section at the short Spanish adapter guide that obd2-mcp now has (`docs/adapters.es.md`) instead of the English page. The Spanish text is not reviewed by a native speaker.
 - Link the Spanish README's obd2-mcp section to the short Spanish mock-vehicle introduction that obd2-mcp now has (`docs/try-mock.es.md`), and say that the rest of the obd2-mcp documentation is in English and Japanese. The sentence previously said all of it was English and Japanese only.
