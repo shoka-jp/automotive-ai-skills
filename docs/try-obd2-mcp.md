@@ -60,6 +60,8 @@ Freeze frame records conditions when a fault was stored. Live data describes the
 2. For the source build, if `dist/index.js` is missing, complete `npm ci` and `npm run build` first.
 3. If an install or build fails, keep the first error and your OS and Node.js version. [Report a reproducible issue](https://github.com/shoka-jp/obd2-mcp/issues/new?template=bug_report.md), removing credentials and vehicle identifiers.
 
+If the demo runs in a terminal but the server does not start in Claude Desktop, or no tools appear, follow obd2-mcp's [Claude Desktop troubleshooting section](https://github.com/shoka-jp/obd2-mcp/blob/main/docs/troubleshooting.md#the-server-does-not-start-in-claude-desktop-or-no-tools-appear). It covers a full restart, where the MCP logs are and the Node.js version check. Those steps come from the MCP documentation and have not been tried in Claude Desktop by this project.
+
 ## Use the data with an assistant
 
 Install the Claude Desktop extension from the [latest release](https://github.com/shoka-jp/obd2-mcp/releases/latest), or read the [MCP client setup guide](https://github.com/shoka-jp/obd2-mcp/blob/main/docs/try-mock.md). Once a client is connected in mock mode, combine it with the [OBD-II Diagnostic Assistant](../skills/obd2-diagnostic-assistant/):
