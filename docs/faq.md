@@ -25,6 +25,10 @@ Yes — MIT licensed. Attribution is appreciated but the license only requires p
 
 The skills are prompt frameworks and cannot connect to a vehicle by themselves. The companion [obd2-mcp](https://github.com/shoka-jp/obd2-mcp) project supplies MCP tools for diagnostic data. Start with the [hardware-free demo](./try-obd2-mcp.md) to inspect simulated responses before considering a vehicle connection.
 
+### How is this different from other automotive skill collections?
+
+This repository is written for people who own, maintain, buy, sell or repair vehicles. Most other public projects that call themselves automotive skills serve a different reader: engineering teams at car makers and suppliers, or developers who need vehicle data through an API. The [comparison page](./alternatives.md) lists the ones we could read first-hand and says which to choose for which job. It relies only on each project's own description; none of them was installed or run.
+
 ### Are the example conversations real test results?
 
 The [example conversations](../examples/) are teaching scenarios. Their dialogue, repair costs and outcomes should not be treated as verified customer results. The [MCP demo guide](./try-obd2-mcp.md) separately identifies program output captured from simulated data and links to the script and test run.
