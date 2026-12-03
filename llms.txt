@@ -42,6 +42,7 @@ Key facts:
 - [ほかの自動車向けスキル集との違い（日本語）](https://shoka-jp.github.io/automotive-ai-skills/docs/alternatives.ja.html): 用途ごとの使い分け
 - [Otras colecciones de habilidades para automoción (Español)](https://shoka-jp.github.io/automotive-ai-skills/docs/alternatives.es.html): versión breve en español de la comparación
 - [FAQ](https://shoka-jp.github.io/automotive-ai-skills/docs/faq.html): trust, accuracy, platform, and usage questions answered directly
+- [よくある質問（日本語）](https://shoka-jp.github.io/automotive-ai-skills/docs/faq.ja.html): スキルの使い方、正確さの限界、貢献のしかた
 - [Safety Disclaimer](https://shoka-jp.github.io/automotive-ai-skills/docs/safety-disclaimer.html): verification rules and professional-territory boundaries
 - [Skill Authoring Guide](https://shoka-jp.github.io/automotive-ai-skills/docs/skill-authoring-guide.html): required structure and quality bar for new skills
 - [Japan Guide (日本語)](https://shoka-jp.github.io/automotive-ai-skills/docs/ja/japan-guide.html): US-to-Japan reading table, kei cars, terminology glossary

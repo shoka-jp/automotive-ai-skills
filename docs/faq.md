@@ -1,5 +1,7 @@
 # Frequently Asked Questions
 
+**English** | [日本語](./faq.ja.md)
+
 ## General
 
 ### What exactly is a "skill" in this repository?
