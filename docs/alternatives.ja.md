@@ -22,9 +22,20 @@ locale: ja_JP
 | [drivly/auto-dev-skill](https://github.com/drivly/auto-dev-skill)（20スター） | 車両データを必要とする開発者やエージェント | Auto.devのデータAPI（販売中の車両、VINの解析、写真、諸元、リコール、支払い計算）を使うスキルと、CLI・MCPサーバー・SDK | 必要。READMEには無料プラン（VIN解析・販売車両・写真、月1,000回まで）と、その他のAPI向けの有料プランが記載されている | MIT |
 | [personamanagmentlayer/pcl](https://github.com/personamanagmentlayer/pcl) の `automotive-expert`（リポジトリ全体で47スター） | 自動車向けソフトウェアの開発者 | 大きなライブラリの中の1スキル。コネクテッドカー、車両管理、テレマティクス、ADAS、車載ソフトウェアを扱う | スキルファイルに記載なし | Apache-2.0 |
 
+## 汎用のスキル集に含まれる、持ち主向けのスキル
+
+大きな汎用スキル集の中には、車の持ち主向けのスキルをいくつか含むものがあります。上の表のプロジェクトよりも、このリポジトリの題材に近いものです。確認の方法は同じで、スキルファイルとリポジトリ情報（2026年12月3日時点）だけを読み、インストールも実行もしていません。
+
+| スキル集 | 車に関する部分 | ライセンス |
+|---|---|---|
+| [jeffreytse/grimoire-core](https://github.com/jeffreytse/grimoire-core/tree/main/skills/automotive)（9スター） | `automotive` という分野に16スキル（購入、EV、メンテナンス、故障診断）。例：`diagnose-check-engine-light`、`diagnose-brake-system-problem`、`run-pre-purchase-inspection`、`design-ev-charging-setup`。READMEは、grimoireというツールの公式スキルパッケージで、多くの分野にわたる1,000以上のスキルがあると説明している。このページのために読んだ1つのスキルファイル（エンジン警告灯のもの）には、根拠とする規格や団体の名前が書かれている | MIT |
+| [clawic/skills](https://github.com/clawic/skills/tree/main/skills/car) の `car`（リポジトリ全体で23スター） | 「Car」という1スキル。説明文によると購入、メンテナンス、車のトラブル時の対応を扱い、警告灯の一覧表と長距離運転前のチェックリストがある。リポジトリはOpenClaw向けのスキル集と自己説明している | MIT |
+| [mohitagw15856/pm-claude-skills](https://github.com/mohitagw15856/pm-claude-skills)（約1,600スター） | リポジトリの説明にある約1,300スキルのうち、車に関するものが数個。主にお金と書類の話題：`auto-repair-estimate-decoder`、`mechanic-quote-decoder`、`used-car-decoder`、`car-lease-decoder`、`car-buying-negotiation`、`car-tco`、`vehicle-maintenance-schedule`。見積もり用スキルのファイルには、見積もりの文面をもとに作業し、車の診断はしないと書かれている | MIT |
+
 ## どれを選ぶか
 
 - **目の前の車について相談したい**（警告灯、異音、整備計画、中古車の確認、修理見積もりの確認など）：このリポジトリが向いています。[はじめに](./getting-started.md)（英語）からどうぞ。
+- **上の汎用スキル集をすでに使っていて、車の話題は1つだけ必要**：そのスキル集に入っている車向けスキルで足りるかもしれません。そこに無い話題は、このリポジトリのスキルを足して補えます。どれを使う場合も、安全に関わる作業（ブレーキ、エアバッグ、ステアリング、EVの高電圧系）はメーカーの整備書や資格のある整備士に確認してください。
 - **自動車メーカーや部品メーカーで、安全論証、FMEA、サイバーセキュリティ分析などの開発成果物を作る**：上の開発者向けスキル集がその用途のために作られています。このリポジトリは扱っていません。
 - **販売車両やVIN、価格のデータをAPIで取得するアプリを作る**：Auto.devのようなデータAPI型のスキルが合います。このリポジトリのスキルは外部サービスを呼び出しません。あなたが伝えた内容と、あなた自身が調べた資料をもとに進めます。
 - **自分の車の故障コードやライブデータをAIに読ませたい**：スキルだけでなく道具が必要です。姉妹プロジェクトの[obd2-mcp](https://github.com/shoka-jp/obd2-mcp/blob/main/README.ja.md)と、その[OBD-IIのMCPサーバーの選び方](https://github.com/shoka-jp/obd2-mcp/blob/main/docs/alternatives.md#日本語)をご覧ください。
@@ -39,4 +50,4 @@ locale: ja_JP
 
 ## 掲載していないもの
 
-第三者のカタログにだけ掲載されていて、2026年12月3日に元のリポジトリを開けなかったスキルは、一次資料で内容を確認できないため載せていません。
+第三者のカタログにだけ掲載されていて、2026年12月3日に元のリポジトリを開けなかったスキルや、カタログに書かれたスキルファイルがリポジトリ内に見つからなかったスキルは、一次資料で内容を確認できないため載せていません。

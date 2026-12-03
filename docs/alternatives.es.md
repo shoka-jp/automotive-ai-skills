@@ -22,9 +22,20 @@ Este repositorio está pensado para quienes tienen, mantienen, compran, venden o
 | [drivly/auto-dev-skill](https://github.com/drivly/auto-dev-skill) (20 estrellas) | Desarrolladores y agentes que necesitan datos de vehículos | Una habilidad más una CLI, un servidor MCP y un SDK para las API de datos de Auto.dev: anuncios, decodificación de VIN, fotos, especificaciones, llamadas a revisión, pagos | Sí. Su README indica un plan gratuito (VIN, anuncios y fotos, 1.000 llamadas al mes) y planes de pago para el resto | MIT |
 | [personamanagmentlayer/pcl](https://github.com/personamanagmentlayer/pcl) `automotive-expert` (47 estrellas para todo el repositorio) | Desarrolladores de software de automoción | Una habilidad dentro de una biblioteca mayor, sobre vehículos conectados, gestión de flotas, telemática, ADAS y software de automoción | El archivo de la habilidad no lo menciona | Apache-2.0 |
 
+## Habilidades para propietarios dentro de bibliotecas generales
+
+Algunas bibliotecas generales de habilidades incluyen unas pocas para propietarios de coches. Se acercan más al tema de este repositorio que los proyectos de la tabla anterior. Se comprobaron del mismo modo: solo los archivos de habilidad y los datos del repositorio a fecha de 2026-12-03, sin instalar ni ejecutar nada.
+
+| Biblioteca | Parte dedicada al coche | Licencia |
+|---|---|---|
+| [jeffreytse/grimoire-core](https://github.com/jeffreytse/grimoire-core/tree/main/skills/automotive) (9 estrellas) | 16 habilidades en un dominio `automotive` (compra, vehículos eléctricos, mantenimiento, diagnóstico de averías), por ejemplo `diagnose-check-engine-light`, `diagnose-brake-system-problem`, `run-pre-purchase-inspection` y `design-ev-charging-setup`. Su README describe la biblioteca como el paquete oficial de habilidades de la herramienta grimoire, con más de 1.000 habilidades de muchos dominios. El único archivo de habilidad leído para esta página (el del testigo de avería del motor) nombra las normas y organismos en los que dice basarse | MIT |
+| [clawic/skills](https://github.com/clawic/skills/tree/main/skills/car) `car` (23 estrellas para todo el repositorio) | Una habilidad, «Car», cuya descripción abarca compra, mantenimiento y emergencias con el coche, con una tabla de testigos y una lista de comprobación antes de un viaje. El repositorio se describe como una colección de habilidades para OpenClaw | MIT |
+| [mohitagw15856/pm-claude-skills](https://github.com/mohitagw15856/pm-claude-skills) (unas 1.600 estrellas) | Unas pocas habilidades sobre coches entre las cerca de 1.300 que el repositorio dice contener, sobre todo de dinero y papeleo: `auto-repair-estimate-decoder`, `mechanic-quote-decoder`, `used-car-decoder`, `car-lease-decoder`, `car-buying-negotiation`, `car-tco` y `vehicle-maintenance-schedule`. El archivo de la habilidad de presupuestos dice que trabaja a partir del texto del presupuesto y que nunca diagnostica el coche | MIT |
+
 ## Cuál elegir
 
 - **Quieres ayuda con un coche real que tienes delante** (un testigo encendido, un ruido, un plan de mantenimiento, un coche de segunda mano que revisar, un presupuesto de reparación que comprobar): usa este repositorio. Empieza por el [README en español](../README.es.md).
+- **Ya usas una de las bibliotecas generales anteriores y solo necesitas un tema del coche**: puede bastarte la habilidad que trae, y puedes añadir habilidades de este repositorio para los temas que no tenga. Uses la que uses, comprueba los pasos críticos para la seguridad (frenos, airbags, dirección, sistemas de alta tensión de vehículos eléctricos) con el manual de taller del fabricante o con un técnico cualificado.
 - **Redactas casos de seguridad, AMFE, análisis de ciberseguridad u otros entregables de ingeniería en un fabricante o proveedor**: las colecciones de ingeniería de la tabla están hechas para ese trabajo. Este repositorio no lo cubre.
 - **Estás creando una aplicación que necesita anuncios, datos de VIN o precios mediante una API**: encaja una habilidad de API de datos como la de Auto.dev. Las habilidades de este repositorio no llaman a ningún servicio externo; trabajan con lo que tú les cuentas y con los documentos que tú consultas.
 - **Quieres que la IA lea los códigos de avería y los datos en vivo de tu propio coche**: eso requiere una herramienta, no solo una habilidad. Consulta el servidor [obd2-mcp](https://github.com/shoka-jp/obd2-mcp/blob/main/docs/README.es.md) (guías breves en español) y su [comparación de servidores MCP de OBD-II](https://github.com/shoka-jp/obd2-mcp/blob/main/docs/alternatives.md) (en inglés y japonés).
@@ -39,4 +50,4 @@ Estos proyectos no se excluyen entre sí. Las habilidades son instrucciones en t
 
 ## No incluidos
 
-Se omiten las habilidades que solo aparecen en catálogos de terceros y cuyo repositorio de origen no pudo abrirse el 2026-12-03, porque no había una fuente de primera mano con la que describirlas.
+Se omiten las habilidades que solo aparecen en catálogos de terceros y cuyo repositorio de origen no pudo abrirse el 2026-12-03 o no contenía el archivo de habilidad que indicaba el catálogo, porque no había una fuente de primera mano con la que describirlas.
