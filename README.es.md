@@ -25,7 +25,7 @@ Cada habilidad define:
 - **Cómo usarla** (flujo de trabajo recomendado y contexto a proporcionar)
 - **Prompts de ejemplo listos para usar**, que puedes copiar y adaptar
 
-Las habilidades son **independientes de la plataforma**: funcionan con Claude, ChatGPT, modelos locales o cualquier asistente de IA capaz. No requieren instalación ni código.
+Las habilidades son **independientes de la plataforma**: funcionan con Claude, ChatGPT, modelos locales o cualquier asistente de IA capaz. No requieren instalación ni código. Si estás comparando con otras colecciones de habilidades para automoción, consulta [en qué se diferencia esta](./docs/alternatives.md) (en inglés y japonés).
 
 ## Habilidades (20)
 

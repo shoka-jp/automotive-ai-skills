@@ -54,7 +54,7 @@ Each skill defines:
 - **How to use it** (recommended workflow and context to provide)
 - **Ready-to-use example prompts** you can copy and adapt
 
-The skills are **platform-agnostic**: they work with Claude, ChatGPT, local models, or any capable AI assistant. Use the browser builder or copy a skill directly; no code is required for either.
+The skills are **platform-agnostic**: they work with Claude, ChatGPT, local models, or any capable AI assistant. Use the browser builder or copy a skill directly; no code is required for either. Looking at other automotive skill sets too? See [how this one differs](./docs/alternatives.md).
 
 ## Features
 
