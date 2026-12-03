@@ -1,0 +1,42 @@
+---
+title: Otras colecciones de habilidades de IA para automoción y en qué se diferencia esta
+description: Versión breve en español de la comparación, fechada y basada solo en la descripción que cada proyecto hace de sí mismo, entre Automotive AI Skills y otras colecciones públicas de habilidades para automoción.
+lang: es
+locale: es_ES
+---
+# Otras colecciones de habilidades para automoción
+
+[English](./alternatives.md) | [日本語](./alternatives.ja.md) | **Español**
+
+Este repositorio está pensado para quienes tienen, mantienen, compran, venden o reparan vehículos. Otros proyectos públicos también se presentan como habilidades para automoción, y la mayoría se dirige a otro lector: ingenieros de fabricantes y proveedores, o desarrolladores que necesitan datos de vehículos. Esta página te ayuda a elegir.
+
+> **Cómo se escribió esta página.** Es una versión breve de la [página en inglés](./alternatives.md). Las filas se basan solo en el README o el archivo de habilidad de cada proyecto y en los datos de su repositorio de GitHub a fecha de 2026-12-03. Ninguno de los otros proyectos se instaló ni se ejecutó, así que nada de lo que sigue es una valoración de su calidad. El número de estrellas cambia; tómalo como una indicación aproximada. El texto en español no ha sido revisado por un hablante nativo. Si una fila es incorrecta o está desactualizada, [abre un issue](https://github.com/shoka-jp/automotive-ai-skills/issues) (puedes escribir en español).
+
+## De un vistazo
+
+| Proyecto | Para quién dice ser | Qué contiene | Necesita cuenta o clave | Licencia |
+|---|---|---|---|---|
+| **Automotive AI Skills** (este repositorio) | Propietarios, aficionados al bricolaje, compradores y vendedores, mecánicos, gestores de flotas | 20 habilidades de diagnóstico, mantenimiento, reparación, compra, vehículos eléctricos y más, en inglés, japonés y español | No | MIT |
+| [jherrodthomas/automotive-skills-suite](https://github.com/jherrodthomas/automotive-skills-suite) (unas 2.900 estrellas) | Equipos de ingeniería de automoción | 152 habilidades (76 que elaboran, cada una con su revisora) que producen los entregables en hoja de cálculo de ISO 26262, ISO/SAE 21434, SOTIF, calidad AIAG-VDA, Automotive SPICE, AUTOSAR, diseño de diagnóstico UDS y trabajos afines | Su README no lo menciona | MIT |
+| [shawnsehy/AutomotiveClaudeSkills](https://github.com/shawnsehy/AutomotiveClaudeSkills) (5 estrellas) | Fabricantes, proveedores Tier 1 y Tier 2, socios de AWS, ingenieros de plataforma | Definiciones de habilidades, diseños de agentes y flujos de trabajo organizados en siete dominios de AWS para automoción y fabricación | Los diseños dan por hecho servicios de AWS | MIT |
+| [drivly/auto-dev-skill](https://github.com/drivly/auto-dev-skill) (20 estrellas) | Desarrolladores y agentes que necesitan datos de vehículos | Una habilidad más una CLI, un servidor MCP y un SDK para las API de datos de Auto.dev: anuncios, decodificación de VIN, fotos, especificaciones, llamadas a revisión, pagos | Sí. Su README indica un plan gratuito (VIN, anuncios y fotos, 1.000 llamadas al mes) y planes de pago para el resto | MIT |
+| [personamanagmentlayer/pcl](https://github.com/personamanagmentlayer/pcl) `automotive-expert` (47 estrellas para todo el repositorio) | Desarrolladores de software de automoción | Una habilidad dentro de una biblioteca mayor, sobre vehículos conectados, gestión de flotas, telemática, ADAS y software de automoción | El archivo de la habilidad no lo menciona | Apache-2.0 |
+
+## Cuál elegir
+
+- **Quieres ayuda con un coche real que tienes delante** (un testigo encendido, un ruido, un plan de mantenimiento, un coche de segunda mano que revisar, un presupuesto de reparación que comprobar): usa este repositorio. Empieza por el [README en español](../README.es.md).
+- **Redactas casos de seguridad, AMFE, análisis de ciberseguridad u otros entregables de ingeniería en un fabricante o proveedor**: las colecciones de ingeniería de la tabla están hechas para ese trabajo. Este repositorio no lo cubre.
+- **Estás creando una aplicación que necesita anuncios, datos de VIN o precios mediante una API**: encaja una habilidad de API de datos como la de Auto.dev. Las habilidades de este repositorio no llaman a ningún servicio externo; trabajan con lo que tú les cuentas y con los documentos que tú consultas.
+- **Quieres que la IA lea los códigos de avería y los datos en vivo de tu propio coche**: eso requiere una herramienta, no solo una habilidad. Consulta el servidor [obd2-mcp](https://github.com/shoka-jp/obd2-mcp/blob/main/docs/README.es.md) (guías breves en español) y su [comparación de servidores MCP de OBD-II](https://github.com/shoka-jp/obd2-mcp/blob/main/docs/alternatives.md) (en inglés y japonés).
+
+Estos proyectos no se excluyen entre sí. Las habilidades son instrucciones en texto, así que puedes instalar una colección de ingeniería para el trabajo y estas habilidades para tu propio coche.
+
+## Lo que este repositorio no hace
+
+- No se conecta a un vehículo, a una herramienta de diagnóstico ni a una base de datos de llamadas a revisión. Los códigos, los síntomas y los registros los aportas tú.
+- No sustituye al manual de taller del fabricante, a la consulta oficial de llamadas a revisión ni a un técnico cualificado. Lee el [aviso de seguridad](./safety-disclaimer.md) (en inglés).
+- No cubre normas de ingeniería de vehículos, homologación ni fabricación.
+
+## No incluidos
+
+Se omiten las habilidades que solo aparecen en catálogos de terceros y cuyo repositorio de origen no pudo abrirse el 2026-12-03, porque no había una fuente de primera mano con la que describirlas.
