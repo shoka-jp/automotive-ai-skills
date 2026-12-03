@@ -68,7 +68,7 @@ Install the Claude Desktop extension from the [latest release](https://github.co
 
 For real work, follow the [safety and verification limits](./safety-disclaimer.md). To read a real car, plug in the adapter, turn the ignition on and ask Claude to connect; check [which adapter kind works on a computer](https://github.com/shoka-jp/obd2-mcp/blob/main/docs/adapters.md) before buying one.
 
-Reading in Spanish? obd2-mcp has three short Spanish pages: the [mock-vehicle introduction](https://github.com/shoka-jp/obd2-mcp/blob/main/docs/try-mock.es.md), the [adapter guide](https://github.com/shoka-jp/obd2-mcp/blob/main/docs/adapters.es.md) and [connection troubleshooting](https://github.com/shoka-jp/obd2-mcp/blob/main/docs/troubleshooting.es.md). The rest of its documentation is in English and Japanese, and the Spanish text is not reviewed by a native speaker.
+Reading in Spanish? obd2-mcp has four short Spanish pages: the [mock-vehicle introduction](https://github.com/shoka-jp/obd2-mcp/blob/main/docs/try-mock.es.md), the [adapter guide](https://github.com/shoka-jp/obd2-mcp/blob/main/docs/adapters.es.md), [connection troubleshooting](https://github.com/shoka-jp/obd2-mcp/blob/main/docs/troubleshooting.es.md) and the [used-car check](https://github.com/shoka-jp/obd2-mcp/blob/main/docs/used-car-check.es.md). The rest of its documentation is in English and Japanese, and the Spanish text is not reviewed by a native speaker.
 
 ## Help improve the projects
 
