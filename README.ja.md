@@ -133,13 +133,13 @@ ZIPを自分で作る場合は `python scripts/package_skills.py`(Python 3とPyY
 
 ### Codex・Cursor・GitHub Copilot・Gemini CLIなどのエージェント
 
-スキルはオープンな[Agent Skills](https://agentskills.io)形式に沿っているため、多くのコーディングエージェントで読み込めます。次の1行で、パソコンにあるエージェントにまとめて導入できます(Node.jsが必要)。
+スキルはオープンな[Agent Skills](https://agentskills.io)形式に沿っているため、多くのコーディングエージェントで読み込めます。次の1行で、パソコンにあるエージェントにまとめて導入できます(Node.js 22.20以降が必要)。
 
 ```bash
 npx skills add shoka-jp/automotive-ai-skills
 ```
 
-[skills CLI](https://github.com/vercel-labs/skills)が導入先のエージェントとスキルを尋ねます。今のプロジェクトではなくユーザー全体に入れるには `-g`、1つだけ入れるには `--skill obd2-diagnostic-assistant` を付けます。各スキルのフォルダは単体で完結しているので(`SKILL.md` とREADME)、1つだけでも使えます。
+[skills CLI](https://github.com/vercel-labs/skills)が導入先のエージェントとスキルを尋ねます。今のプロジェクトではなくユーザー全体に入れるには `-g`、1つだけ入れるには `--skill obd2-diagnostic-assistant` を付けます。各スキルのフォルダは単体で完結しているので(`SKILL.md` とREADME)、1つだけでも使えます。このCLIは別のプロジェクトで、匿名の利用データを収集します。止めるには環境変数 `DISABLE_TELEMETRY=1` または `DO_NOT_TRACK=1` を設定します([収集される内容](https://github.com/vercel-labs/skills/blob/main/docs/troubleshooting.md#telemetry)、英語)。
 
 - **OpenAI Codex：** 上のコマンド(`-a codex`)を使うか、スキルのフォルダを `~/.agents/skills/` にコピーします。クローン内で `codex` を起動すると `AGENTS.md` も読み込まれます。詳しくは[Codexガイド](./integrations/codex.md)(英語)。
 - **Gemini CLI：** `gemini skills install https://github.com/shoka-jp/automotive-ai-skills.git --path skills`
