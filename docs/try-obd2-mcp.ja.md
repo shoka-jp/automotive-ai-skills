@@ -60,6 +60,8 @@ node examples/mock-demo.mjs
 2. ソースからビルドした場合、`dist/index.js`がなければ、先に`npm ci`と`npm run build`を完了させます。
 3. インストールやビルドに失敗した場合は、最初のエラー・OS・Node.jsのバージョンを記録し、[再現手順をIssueで共有](https://github.com/shoka-jp/obd2-mcp/issues/new?template=bug_report.md)してください。認証情報や車台番号は取り除いてください。
 
+ターミナルではデモが動くのに、Claude Desktopでサーバーが起動しない、ツールが表示されないときは、obd2-mcpの[Claude Desktop向けの対処手順](https://github.com/shoka-jp/obd2-mcp/blob/main/docs/troubleshooting.md#claude-desktopでサーバーが起動しないツールが表示されない)を確認してください。アプリの完全な再起動、MCPログの場所、Node.jsのバージョン確認を説明しています。この手順はMCPの公式ドキュメントに基づくもので、このプロジェクトではClaude Desktop上で試していません。
+
 ## AIと組み合わせる
 
 [最新リリース](https://github.com/shoka-jp/obd2-mcp/releases/latest)からClaude Desktop拡張機能を導入するか、[MCPクライアントの設定手順](https://github.com/shoka-jp/obd2-mcp/blob/main/docs/try-mock.md)に沿ってモックモードで接続し、[OBD-II診断アシスタント](../skills/obd2-diagnostic-assistant/README.ja.md)と組み合わせます。

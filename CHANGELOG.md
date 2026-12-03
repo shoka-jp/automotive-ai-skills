@@ -11,6 +11,7 @@ invalidates existing links or skill usage patterns.
 
 ### Added
 
+- Link the "If the demo fails" section of the obd2-mcp demo guide (`docs/try-obd2-mcp.md`, English and Japanese) to obd2-mcp's troubleshooting section for when the server does not start in Claude Desktop or no tools appear. The guide says those steps come from the MCP documentation and have not been tried in Claude Desktop.
 - Link the Spanish README's obd2-mcp section and the obd2-mcp demo guide (`docs/try-obd2-mcp.md`, English and Japanese) to the short Spanish used-car check page that obd2-mcp now has (`docs/used-car-check.es.md`), so the demo guide now lists four Spanish pages. The Spanish text is not reviewed by a native speaker.
 - Point Spanish readers of the obd2-mcp demo guide (`docs/try-obd2-mcp.md`, English and Japanese) and of the Spanish OBD-II Diagnostic Assistant guide at the three short Spanish pages obd2-mcp now has (mock-vehicle introduction, adapter guide, connection troubleshooting). The demo guide itself stays English and Japanese only, and the Spanish text is not reviewed by a native speaker.
 - Link the Spanish README's obd2-mcp section to the short Spanish connection troubleshooting page that obd2-mcp now has (`docs/troubleshooting.es.md`). The Spanish text is not reviewed by a native speaker.
