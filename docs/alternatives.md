@@ -4,7 +4,7 @@ description: A dated, self-description-only comparison of Automotive AI Skills w
 ---
 # Other automotive skill collections
 
-**English** | [日本語](./alternatives.ja.md)
+**English** | [日本語](./alternatives.ja.md) | [Español](./alternatives.es.md)
 
 This repository is for people who own, maintain, buy, sell or repair vehicles. Several other public projects also call themselves automotive skills, and most of them serve a different reader: engineers at car makers and suppliers, or developers who need vehicle data. This page helps you pick.
 

@@ -40,6 +40,7 @@ Key facts:
 - [Getting Started](https://shoka-jp.github.io/automotive-ai-skills/docs/getting-started.html): five-minute walkthrough from finding the repo to a productive session
 - [Other automotive skill collections](https://shoka-jp.github.io/automotive-ai-skills/docs/alternatives.html): how this owner- and mechanic-focused collection differs from engineering-standard suites and data-API skills, based only on their own descriptions as of 2026-12-03
 - [ほかの自動車向けスキル集との違い（日本語）](https://shoka-jp.github.io/automotive-ai-skills/docs/alternatives.ja.html): 用途ごとの使い分け
+- [Otras colecciones de habilidades para automoción (Español)](https://shoka-jp.github.io/automotive-ai-skills/docs/alternatives.es.html): versión breve en español de la comparación
 - [FAQ](https://shoka-jp.github.io/automotive-ai-skills/docs/faq.html): trust, accuracy, platform, and usage questions answered directly
 - [Safety Disclaimer](https://shoka-jp.github.io/automotive-ai-skills/docs/safety-disclaimer.html): verification rules and professional-territory boundaries
 - [Skill Authoring Guide](https://shoka-jp.github.io/automotive-ai-skills/docs/skill-authoring-guide.html): required structure and quality bar for new skills
