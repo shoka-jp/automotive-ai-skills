@@ -126,13 +126,13 @@ To build every ZIP yourself: `python scripts/package_skills.py` (Python 3 with P
 
 ### Codex, Cursor, GitHub Copilot, Gemini CLI and other agents
 
-The skills follow the open [Agent Skills](https://agentskills.io) format, so most coding agents can load them. One command installs them for the agents on your computer (Node.js required):
+The skills follow the open [Agent Skills](https://agentskills.io) format, so most coding agents can load them. One command installs them for the agents on your computer (Node.js 22.20 or later):
 
 ```bash
 npx skills add shoka-jp/automotive-ai-skills
 ```
 
-The [skills CLI](https://github.com/vercel-labs/skills) asks which agents and skills to install; add `-g` to install for your user instead of the current project, or `--skill obd2-diagnostic-assistant` for a single skill. Each skill folder is self-contained (its `SKILL.md` and READMEs), so it also works on its own.
+The [skills CLI](https://github.com/vercel-labs/skills) asks which agents and skills to install; add `-g` to install for your user instead of the current project, or `--skill obd2-diagnostic-assistant` for a single skill. Each skill folder is self-contained (its `SKILL.md` and READMEs), so it also works on its own. The CLI is a separate project and collects anonymous usage data; set `DISABLE_TELEMETRY=1` or `DO_NOT_TRACK=1` to turn that off ([what it collects](https://github.com/vercel-labs/skills/blob/main/docs/troubleshooting.md#telemetry)).
 
 - **OpenAI Codex:** the command above (`-a codex`), or copy skill folders to `~/.agents/skills/`. Running `codex` inside a clone also picks up `AGENTS.md`. See the [Codex guide](./integrations/codex.md).
 - **Gemini CLI:** `gemini skills install https://github.com/shoka-jp/automotive-ai-skills.git --path skills`

@@ -4,7 +4,7 @@ Codex supports [Agent Skills](https://learn.chatgpt.com/docs/build-skills): it l
 
 ## 1. Native skills (recommended)
 
-Install with the [skills CLI](https://github.com/vercel-labs/skills) (Node.js required):
+Install with the [skills CLI](https://github.com/vercel-labs/skills) (Node.js 22.20 or later; it collects anonymous usage data unless you set `DISABLE_TELEMETRY=1` or `DO_NOT_TRACK=1`):
 
 ```bash
 # all 20 skills, for your user (every project)
