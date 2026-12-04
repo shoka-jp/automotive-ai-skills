@@ -74,3 +74,4 @@ Key facts:
 - [Quality and evidence](https://shoka-jp.github.io/automotive-ai-skills/docs/quality.html): deterministic and browser checks, answer-review cases, limitations, and evidence contribution loop
 - [Calidad y límites (Español)](https://shoka-jp.github.io/automotive-ai-skills/docs/quality.es.html): qué se comprueba automáticamente, qué no demuestran las comprobaciones y cómo un hallazgo se convierte en una mejora
 - [Model-reference routing](https://shoka-jp.github.io/automotive-ai-skills/docs/model-reference-routing.html): shared CLI/browser lookup with exact profile, code, production-year, and market boundaries
+- [Cómo elegir las referencias por modelo (Español)](https://shoka-jp.github.io/automotive-ai-skills/docs/model-reference-routing.es.html): la consulta compartida del navegador y la línea de comandos, con los mismos límites de perfil, código, año de producción y mercado

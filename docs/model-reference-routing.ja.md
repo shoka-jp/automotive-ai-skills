@@ -6,7 +6,7 @@ locale: ja_JP
 ---
 # 車両の質問に合う資料の選び方
 
-[English](./model-reference-routing.md) | **日本語**
+[English](./model-reference-routing.md) | **日本語** | [Español](./model-reference-routing.es.md)
 
 購入、症状、整備計画、見積もり、販売説明、リコールの相談で、車種特有の主張をする前に使います。車種・世代、分かる場合は正確な型式、製造年、元の仕向け、エンジン・変速機、関連する記録を確認してください。初度登録年と製造年は同じとは限りません。
 
