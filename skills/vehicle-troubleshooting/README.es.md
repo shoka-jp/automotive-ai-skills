@@ -55,7 +55,7 @@ dan bien en las pruebas. ¿Cómo busco una descarga parásita?
 
 ## Flujo de trabajo recomendado
 
-Para comprobaciones específicas de un modelo, sigue la [guía de enrutamiento de referencias](../../docs/model-reference-routing.md) utilizando la variante exacta, el año de fabricación y el mercado original. El [generador en navegador](../../tools/vehicle-brief.html) permite preparar el prompt. Una coincidencia de referencia no demuestra por sí sola una avería, elegibilidad ni reparación completada.
+Para comprobaciones específicas de un modelo, sigue la [guía de enrutamiento de referencias](../../docs/model-reference-routing.es.md) utilizando la variante exacta, el año de fabricación y el mercado original. El [generador en navegador](../../tools/vehicle-brief.html) permite preparar el prompt. Una coincidencia de referencia no demuestra por sí sola una avería, elegibilidad ni reparación completada.
 
 **Instalación independiente:** Si faltan la guía de enrutamiento relativa del repositorio o los archivos de datos, utiliza la [guía de enrutamiento en línea](https://shoka-jp.github.io/automotive-ai-skills/docs/model-reference-routing.html) o el [generador en navegador](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html). Pide la variante exacta, el año de fabricación y el mercado original; revisa la referencia completa y las fuentes oficiales vigentes. Si no es posible acceder a los recursos o ningún perfil coincide, indica que no hay evidencia específica del modelo disponible y continúa solo con orientación general. Una coincidencia no constituye un diagnóstico, elegibilidad de campaña ni prueba de reparación completada.
 

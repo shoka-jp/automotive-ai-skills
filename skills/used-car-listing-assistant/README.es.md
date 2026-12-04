@@ -54,7 +54,7 @@ entrega que faltan y verifica las directrices de publicidad vigentes.
 
 ## Flujo de trabajo recomendado
 
-Para comprobaciones específicas de un modelo, sigue el [enrutamiento de referencias](../../docs/model-reference-routing.md) usando la variante, el año de producción y el mercado de origen. El [generador en el navegador](../../tools/vehicle-brief.html) puede preparar el prompt. Una coincidencia en las referencias no establece una avería, la inclusión en una campaña ni que esta se haya completado.
+Para comprobaciones específicas de un modelo, sigue el [enrutamiento de referencias](../../docs/model-reference-routing.es.md) usando la variante, el año de producción y el mercado de origen. El [generador en el navegador](../../tools/vehicle-brief.html) puede preparar el prompt. Una coincidencia en las referencias no establece una avería, la inclusión en una campaña ni que esta se haya completado.
 
 **Instalación independiente:** si faltan la guía de enrutamiento o los archivos de datos relativos al repositorio, usa la [guía de enrutamiento en línea](https://shoka-jp.github.io/automotive-ai-skills/docs/model-reference-routing.html) o el [generador en el navegador](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html). Pide la variante exacta, el año de producción y el mercado de origen; revisa la referencia completa y las fuentes oficiales vigentes. Si no se puede acceder a los recursos o ningún perfil coincide, indica que no hay evidencia específica del modelo y continúa solo con orientación general. Una coincidencia no es un diagnóstico, ni la inclusión en una llamada a revisión, ni una prueba de que se haya completado.
 
