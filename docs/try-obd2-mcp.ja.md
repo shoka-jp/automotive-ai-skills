@@ -68,7 +68,7 @@ node examples/mock-demo.mjs
 
 > モック車両の故障コード・フリーズフレーム・ライブデータを読み、観測した事実と仮説を分けて、不足している確認事項を整理して。コードは消去しないで。
 
-実車での作業は[安全上の限界と確認事項](./safety-disclaimer.md)に従ってください。実車を読むときは、アダプタを挿してイグニッションをONにし、Claudeに「つないで」と頼みます。購入前に[パソコンで使えるアダプタの種類](https://github.com/shoka-jp/obd2-mcp/blob/main/docs/adapters.md#日本語)を確認してください。
+実車での作業は[安全上の限界と確認事項](./safety-disclaimer.ja.md)に従ってください。実車を読むときは、アダプタを挿してイグニッションをONにし、Claudeに「つないで」と頼みます。購入前に[パソコンで使えるアダプタの種類](https://github.com/shoka-jp/obd2-mcp/blob/main/docs/adapters.md#日本語)を確認してください。
 
 スペイン語で読みたい方へ: obd2-mcpには短いスペイン語のページ（モック車両の入門・アダプタの案内・接続トラブルの案内・中古車チェック）があり、[スペイン語の目次](https://github.com/shoka-jp/obd2-mcp/blob/main/docs/README.es.md)から読めます。それ以外のドキュメントは英語と日本語で、スペイン語の文章はネイティブによる確認を受けていません。
 

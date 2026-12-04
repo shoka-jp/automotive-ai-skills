@@ -8,7 +8,7 @@ Guides for getting the most out of the skills in this repository.
 | [Car-free OBD-II MCP demo](./try-obd2-mcp.md) / [日本語](./try-obd2-mcp.ja.md) | Run the companion server with simulated data; compare freeze frame and live readings |
 | [Other automotive skill collections](./alternatives.md) / [日本語](./alternatives.ja.md) / [Español](./alternatives.es.md) | How this repository differs from engineering-standard suites and data-API skills, from their own descriptions |
 | [FAQ](./faq.md) / [日本語](./faq.ja.md) / [Español](./faq.es.md) | Common questions about what skills are, how to use them, and contributing |
-| [Safety Disclaimer](./safety-disclaimer.md) | Read this before acting on any advice produced with these skills |
+| [Safety Disclaimer](./safety-disclaimer.md) / [日本語](./safety-disclaimer.ja.md) | Read this before acting on any advice produced with these skills |
 | [Skill Authoring Guide](./skill-authoring-guide.md) | Required structure and quality bar for creating or changing skills |
 
 ## 日本語ガイド / Japanese guides

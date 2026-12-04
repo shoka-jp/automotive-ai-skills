@@ -45,6 +45,7 @@ Key facts:
 - [よくある質問（日本語）](https://shoka-jp.github.io/automotive-ai-skills/docs/faq.ja.html): スキルの使い方、正確さの限界、貢献のしかた
 - [Preguntas frecuentes (Español)](https://shoka-jp.github.io/automotive-ai-skills/docs/faq.es.html): uso de las habilidades, límites de exactitud y cómo contribuir
 - [Safety Disclaimer](https://shoka-jp.github.io/automotive-ai-skills/docs/safety-disclaimer.html): verification rules and professional-territory boundaries
+- [安全に関する免責事項（日本語）](https://shoka-jp.github.io/automotive-ai-skills/docs/safety-disclaimer.ja.html): 整備書で確認する項目と、専門家に任せる範囲
 - [Skill Authoring Guide](https://shoka-jp.github.io/automotive-ai-skills/docs/skill-authoring-guide.html): required structure and quality bar for new skills
 - [Japan Guide (日本語)](https://shoka-jp.github.io/automotive-ai-skills/docs/ja/japan-guide.html): US-to-Japan reading table, kei cars, terminology glossary
 - [Shaken Checklist (車検, 日本語)](https://shoka-jp.github.io/automotive-ai-skills/docs/ja/shaken-checklist.html): pre-inspection self-check for Japan's vehicle inspection
