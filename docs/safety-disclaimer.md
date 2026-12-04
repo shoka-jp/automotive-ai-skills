@@ -1,6 +1,6 @@
 # Safety Disclaimer
 
-**English** | [日本語](./safety-disclaimer.ja.md)
+**English** | [日本語](./safety-disclaimer.ja.md) | [Español](./safety-disclaimer.es.md)
 
 **Read this before acting on any advice produced with these skills.**
 

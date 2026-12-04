@@ -6,7 +6,7 @@ locale: ja_JP
 ---
 # 安全に関する免責事項
 
-[English](./safety-disclaimer.md) | **日本語**
+[English](./safety-disclaimer.md) | **日本語** | [Español](./safety-disclaimer.es.md)
 
 **これらのスキルを使って得た助言をもとに行動する前に、必ずお読みください。**
 

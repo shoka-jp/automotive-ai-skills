@@ -46,7 +46,7 @@ Estos proyectos no se excluyen entre sí. Las habilidades son instrucciones en t
 ## Lo que este repositorio no hace
 
 - No se conecta a un vehículo, a una herramienta de diagnóstico ni a una base de datos de llamadas a revisión. Los códigos, los síntomas y los registros los aportas tú.
-- No sustituye al manual de taller del fabricante, a la consulta oficial de llamadas a revisión ni a un técnico cualificado. Lee el [aviso de seguridad](./safety-disclaimer.md) (en inglés).
+- No sustituye al manual de taller del fabricante, a la consulta oficial de llamadas a revisión ni a un técnico cualificado. Lee el [aviso de seguridad](./safety-disclaimer.es.md).
 - No cubre normas de ingeniería de vehículos, homologación ni fabricación.
 
 ## No incluidos
