@@ -55,7 +55,7 @@ No. Significa que el selector no tiene ningún perfil revisado que coincida; no 
 
 ### ¿Puedo fiarme de los pares de apriete y las capacidades que me da la IA?
 
-**No: trátalos solo como estimaciones de partida.** Los modelos de lenguaje recuerdan valores verosímiles, y eso es justo lo que hace peligrosos los valores equivocados. Todas las habilidades te indican que verifiques las especificaciones con la documentación del fabricante, y esa indicación es la parte de la que depende todo lo demás. Consulta el [aviso de seguridad](./safety-disclaimer.md) (en inglés).
+**No: trátalos solo como estimaciones de partida.** Los modelos de lenguaje recuerdan valores verosímiles, y eso es justo lo que hace peligrosos los valores equivocados. Todas las habilidades te indican que verifiques las especificaciones con la documentación del fabricante, y esa indicación es la parte de la que depende todo lo demás. Consulta el [aviso de seguridad](./safety-disclaimer.es.md).
 
 ### La IA diagnosticó mal mi coche. ¿Está rota la habilidad?
 
