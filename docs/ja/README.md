@@ -14,7 +14,8 @@
 - [既知問題データベース(日本語ガイド)](../../data/known-issues/README.ja.md) — 車種別の既知問題の投稿方法
 - 実践会話例 — [整備受付の更新](../../examples/service-intake-intermittent.ja.md)、[診断料充当と見積比較](../../examples/repair-estimate-scope-credit.ja.md)、[販売文の修正](../../examples/used-car-listing-evidence.ja.md)。架空の入力から出力・追加確認までを追えます。
 - [よくある質問](../faq.ja.md) — スキルの使い方、正確さの限界、貢献のしかた
-- [英語ドキュメント](../README.md) — Getting Started、安全免責事項など
+- [安全に関する免責事項](../safety-disclaimer.ja.md) — 整備書で確認する項目と、専門家に任せる範囲
+- [英語ドキュメント](../README.md) — Getting Started、スキルの書き方など
 
 ## ブラウザーで試す
 

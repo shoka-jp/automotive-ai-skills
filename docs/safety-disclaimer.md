@@ -1,5 +1,7 @@
 # Safety Disclaimer
 
+**English** | [日本語](./safety-disclaimer.ja.md)
+
 **Read this before acting on any advice produced with these skills.**
 
 ## General
