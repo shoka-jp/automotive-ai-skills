@@ -21,6 +21,7 @@ locale: ja_JP
 | [shawnsehy/AutomotiveClaudeSkills](https://github.com/shawnsehy/AutomotiveClaudeSkills)（5スター） | 自動車メーカー、Tier 1・Tier 2の部品メーカー、AWSパートナー、基盤エンジニア | AWSの自動車・製造業向け7分野（コネクテッド、製造、サプライチェーンなど）に沿ったスキル定義、エージェント設計、ワークフロー | AWSのサービスを前提とした設計 | MIT |
 | [drivly/auto-dev-skill](https://github.com/drivly/auto-dev-skill)（20スター） | 車両データを必要とする開発者やエージェント | Auto.devのデータAPI（販売中の車両、VINの解析、写真、諸元、リコール、支払い計算）を使うスキルと、CLI・MCPサーバー・SDK | 必要。READMEには無料プラン（VIN解析・販売車両・写真、月1,000回まで）と、その他のAPI向けの有料プランが記載されている | MIT |
 | [personamanagmentlayer/pcl](https://github.com/personamanagmentlayer/pcl) の `automotive-expert`（リポジトリ全体で47スター） | 自動車向けソフトウェアの開発者 | 大きなライブラリの中の1スキル。コネクテッドカー、車両管理、テレマティクス、ADAS、車載ソフトウェアを扱う | スキルファイルに記載なし | Apache-2.0 |
+| [a5c-ai/babysitter](https://github.com/a5c-ai/babysitter/tree/main/library/specializations/domains/science/automotive-engineering) の `automotive-engineering`（リポジトリ全体で約1,950スター。2026-12-04 に確認） | 車両とそのサブシステムを開発するエンジニア | エージェントを統制するツールのプロセス集に含まれる1分野。プロセス定義が25本（ISO 26262 の機能安全、AUTOSAR の実装、ADAS 機能の開発、バッテリーシステムの設計、型式認証など）、エージェント定義が15、スキルファイルが25 | この分野の README に記載なし | MIT |
 
 ## 汎用のスキル集に含まれる、持ち主向けのスキル
 
