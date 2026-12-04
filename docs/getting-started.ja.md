@@ -6,7 +6,7 @@ locale: ja_JP
 ---
 # はじめに
 
-[English](./getting-started.md) | **日本語**
+[English](./getting-started.md) | **日本語** | [Español](./getting-started.es.md)
 
 このガイドは、「このリポジトリを見つけた」ところから、AIと一緒に車の相談を進められるようになるまでを、5分ほどで案内します。
 
