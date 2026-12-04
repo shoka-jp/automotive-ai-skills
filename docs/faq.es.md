@@ -47,11 +47,11 @@ Las [conversaciones de ejemplo](../examples/) (en inglés) son escenarios didác
 
 ### ¿Que un perfil de vehículo coincida demuestra que una llamada a revisión le corresponde o que ya se hizo?
 
-No. Una coincidencia selecciona una referencia candidata, no un resultado para un vehículo concreto. La variante exacta y el mercado de origen importan; comprueba si le corresponde en la consulta oficial adecuada y confirma que se realizó con los registros del vehículo. Consulta [calidad y límites](./quality.es.md) y [selección de referencias](./model-reference-routing.md) (esta última en inglés).
+No. Una coincidencia selecciona una referencia candidata, no un resultado para un vehículo concreto. La variante exacta y el mercado de origen importan; comprueba si le corresponde en la consulta oficial adecuada y confirma que se realizó con los registros del vehículo. Consulta [calidad y límites](./quality.es.md) y [selección de referencias](./model-reference-routing.es.md).
 
 ### ¿Que ningún perfil coincida significa que no hay llamadas a revisión ni averías?
 
-No. Significa que el selector no tiene ningún perfil revisado que coincida; no establece que un vehículo esté libre de averías ni que no tenga llamadas a revisión. Comprueba la variante exacta y el mercado de origen, y después usa la consulta oficial correspondiente y los registros de mantenimiento. Consulta [calidad y límites](./quality.es.md) y [selección de referencias](./model-reference-routing.md) (esta última en inglés).
+No. Significa que el selector no tiene ningún perfil revisado que coincida; no establece que un vehículo esté libre de averías ni que no tenga llamadas a revisión. Comprueba la variante exacta y el mercado de origen, y después usa la consulta oficial correspondiente y los registros de mantenimiento. Consulta [calidad y límites](./quality.es.md) y [selección de referencias](./model-reference-routing.es.md).
 
 ### ¿Puedo fiarme de los pares de apriete y las capacidades que me da la IA?
 

@@ -4,7 +4,7 @@ description: A shared browser and CLI lookup with exact model aliases, explicit 
 ---
 # Route vehicle questions to model references
 
-**English** | [日本語](./model-reference-routing.ja.md)
+**English** | [日本語](./model-reference-routing.ja.md) | [Español](./model-reference-routing.es.md)
 
 Use this workflow before making model-specific claims in a buying, symptom, maintenance, estimate, listing or recall conversation. Ask for the model/generation, exact code when known, production year, original market, engine/transmission and relevant records. Registration year is not necessarily production year.
 
