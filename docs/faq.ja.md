@@ -6,7 +6,7 @@ locale: ja_JP
 ---
 # よくある質問
 
-[English](./faq.md) | **日本語**
+[English](./faq.md) | **日本語** | [Español](./faq.es.md)
 
 ## 全般
 
