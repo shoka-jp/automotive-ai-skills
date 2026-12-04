@@ -1,6 +1,6 @@
 # Getting Started
 
-**English** | [日本語](./getting-started.ja.md)
+**English** | [日本語](./getting-started.ja.md) | [Español](./getting-started.es.md)
 
 This guide takes you from "I found this repository" to a productive AI-assisted automotive session in about five minutes.
 
