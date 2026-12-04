@@ -84,7 +84,7 @@ Estas habilidades ofrecen información general, **no asesoramiento profesional**
 
 ## Estado de la traducción
 
-Las 20 habilidades están traducidas al español (ver la tabla), además de en **inglés y japonés**. Las correcciones y mejoras de las traducciones son bienvenidas — consulta [CONTRIBUTING.md](./CONTRIBUTING.md) y abre un issue para coordinar.
+Las 20 habilidades están traducidas al español (ver la tabla), además de en **inglés y japonés**. Las páginas de documentación que tienen versión en español están reunidas en el [índice en español](./docs/README.es.md). Las correcciones y mejoras de las traducciones son bienvenidas — consulta [CONTRIBUTING.md](./CONTRIBUTING.md) y abre un issue para coordinar.
 
 ## Apoya el proyecto
 

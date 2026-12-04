@@ -15,6 +15,10 @@ Guides for getting the most out of the skills in this repository.
 
 Japan-specific guides (market notes, shaken inspection checklist) live in [`docs/ja/`](./ja/README.md).
 
+## Páginas en español / Spanish pages
+
+The pages that have a Spanish version, and the Spanish skill guides, are listed in the [Spanish index](./README.es.md).
+
 ## See also
 
 - [Skills index](../skills/README.md) — all 20 skills with a selection guide
