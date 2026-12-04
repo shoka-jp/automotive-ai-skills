@@ -32,7 +32,7 @@ El servidor complementario obd2-mcp tiene su propio [índice en español](https:
 
 ## Solo en inglés o japonés
 
-El resto de la documentación no está traducido al español: la [guía de redacción de habilidades](./skill-authoring-guide.md), las [conversaciones de ejemplo](../examples/README.md), las [integraciones](../integrations/README.md), la [base de problemas conocidos](../data/known-issues/README.md), el [Vehicle Brief Builder](../tools/vehicle-brief.html) y las [guías para Japón](./ja/README.md) (en japonés).
+El resto de la documentación no está traducido al español: la [guía de redacción de habilidades](./skill-authoring-guide.md), las [conversaciones de ejemplo](../examples/README.md), las [integraciones](../integrations/README.md), la [base de problemas conocidos](../data/known-issues/README.md), el [Vehicle Brief Builder](../tools/vehicle-brief.html), las [fuentes de verificación para taller y venta](./vehicle-service-sources.md) (una sola página en inglés y japonés), la [vigilancia semanal de llamadas a revisión](./recall-watch.md) y las [guías para Japón](./ja/README.md) (en japonés). La vigilancia semanal es una automatización de mantenimiento de este repositorio: lee los avisos nuevos del ministerio japonés (MLIT) y abre issues para que los revise una persona; no comprueba tu vehículo. Para saber si tu coche tiene una llamada a revisión pendiente, consulta al fabricante o la fuente oficial de tu país.
 
 ## Antes de actuar
 
