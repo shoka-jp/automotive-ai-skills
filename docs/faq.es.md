@@ -33,7 +33,7 @@ Sí. La licencia es MIT. Se agradece la atribución, pero la licencia solo exige
 
 ### ¿Puede este repositorio leer mi coche directamente?
 
-Las habilidades son marcos de prompts y no pueden conectarse a un vehículo por sí solas. El proyecto complementario [obd2-mcp](https://github.com/shoka-jp/obd2-mcp) aporta herramientas MCP para los datos de diagnóstico. Empieza por la [demostración sin hardware](./try-obd2-mcp.md) (en inglés) para ver respuestas simuladas antes de plantearte conectar un vehículo.
+Las habilidades son marcos de prompts y no pueden conectarse a un vehículo por sí solas. El proyecto complementario [obd2-mcp](https://github.com/shoka-jp/obd2-mcp) aporta herramientas MCP para los datos de diagnóstico. Empieza por la [demostración sin hardware](./try-obd2-mcp.es.md) para ver respuestas simuladas antes de plantearte conectar un vehículo.
 
 ### ¿En qué se diferencia de otras colecciones de habilidades para automoción?
 
@@ -41,7 +41,7 @@ Este repositorio está escrito para quienes tienen, mantienen, compran, venden o
 
 ### ¿Las conversaciones de ejemplo son resultados de pruebas reales?
 
-Las [conversaciones de ejemplo](../examples/) (en inglés) son escenarios didácticos. Sus diálogos, costes de reparación y resultados no deben tomarse como resultados verificados de clientes. La [guía de la demostración MCP](./try-obd2-mcp.md) identifica por separado la salida del programa obtenida con datos simulados y enlaza el script y la ejecución de las pruebas.
+Las [conversaciones de ejemplo](../examples/) (en inglés) son escenarios didácticos. Sus diálogos, costes de reparación y resultados no deben tomarse como resultados verificados de clientes. La [guía de la demostración MCP](./try-obd2-mcp.es.md) identifica por separado la salida del programa obtenida con datos simulados y enlaza el script y la ejecución de las pruebas.
 
 ## Confianza y exactitud
 
