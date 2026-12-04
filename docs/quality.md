@@ -4,7 +4,7 @@ description: What the builder tests, what remains unmeasured, and how model requ
 ---
 # How we check quality
 
-**English** | [日本語](./quality.ja.md)
+**English** | [日本語](./quality.ja.md) | [Español](./quality.es.md)
 
 The [Vehicle Brief Builder](../tools/vehicle-brief.html) assembles questions and references. It does not run an AI model, diagnose a car, or query an official recall database. Our goal is to make the next conversation more specific and easier to verify.
 

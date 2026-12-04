@@ -1,0 +1,57 @@
+---
+title: Cómo mejora Automotive AI Skills con evidencias
+description: Qué comprueba el Vehicle Brief Builder, qué queda sin medir y cómo las solicitudes de modelos y los hallazgos documentados mejoran la base de conocimiento.
+lang: es
+locale: es_ES
+---
+# Cómo comprobamos la calidad
+
+[English](./quality.md) | [日本語](./quality.ja.md) | **Español**
+
+> Esta página es una traducción de la [versión en inglés](./quality.md). Si las dos difieren, prevalece la versión en inglés. El texto en español no ha sido revisado por un hablante nativo; las correcciones son bienvenidas.
+
+El [Vehicle Brief Builder](../tools/vehicle-brief.html) (en inglés) reúne preguntas y referencias. No ejecuta un modelo de IA, no diagnostica un coche y no consulta ninguna base de datos oficial de llamadas a revisión. Nuestro objetivo es que la siguiente conversación sea más concreta y más fácil de verificar.
+
+## Qué se comprueba automáticamente
+
+- Los alias exactos del vehículo, las diferencias de código de modelo, los límites de años de producción y el mercado de origen. Una coincidencia es siempre una **referencia candidata**, nunca una prueba de que al vehículo le corresponda ni de que la intervención se haya realizado.
+- La distinción entre llamada a revisión, campaña de servicio, extensión de garantía y corrección o cambio de especificación; las fuentes con fecha de más de 180 días reciben un aviso de nueva comprobación. Una fecha reciente tampoco sustituye a la consulta oficial actual.
+- La salida del navegador y de la línea de comandos, los flujos de trabajo bilingües (inglés y japonés) y los enlaces predefinidos, que excluyen las notas personales, el historial, el año y el código de modelo.
+- Preguntas específicas para cada uno de los seis objetivos, también para vehículos sin referencias de modelo. La lista de comprobación para copiar o imprimir conserva los límites de las referencias y las fuentes, y no requiere ningún servicio de IA.
+- El funcionamiento en un navegador real en inglés y japonés: ejemplos, portapapeles y alternativa de copia manual, descargas separadas de la lista de comprobación y del prompt para la IA, cambios en los campos, exclusiones de fuentes, borrado y desbordamiento en pantallas de móvil.
+- Un paquete de datos generado que debe coincidir con los archivos fuente revisados, además de las comprobaciones existentes del repositorio, de los metadatos del sitio y de los enlaces.
+- Cada semana, una [vigilancia de llamadas a revisión](./recall-watch.md) (en inglés) lee los nuevos avisos del MLIT (el ministerio de transporte de Japón) y vuelve a leer las fuentes revisadas. Abre issues cuando un aviso incluye un código de modelo revisado o cuando cambian las fechas o las cifras de una fuente. No modifica los datos; una persona revisa cada indicio.
+
+Puedes ejecutar las mismas comprobaciones en local con Python + PyYAML y Node.js 22 o posterior:
+
+```bash
+python scripts/build_brief_data.py --check
+python scripts/validate_repo.py
+npm test
+```
+
+Las comprobaciones de navegador usan una compilación real de Jekyll en [CI](https://github.com/shoka-jp/automotive-ai-skills/actions/workflows/ci.yml). Las capturas de pantalla se adjuntan a cada ejecución. La herramienta en sí no tiene dependencias y no requiere Node.js ni Python en el navegador de quien la visita.
+
+## Qué no demuestran estas comprobaciones
+
+Superar las pruebas de software **no es precisión diagnóstica**, ni una puntuación de evaluación de IA, ni una validación clínica o de seguridad. La IA que se use después, su versión y las evidencias del vehículo del usuario varían. Los [casos de revisión de respuestas](../evals/answer-cases.yaml) (en inglés) especifican preguntas, distinciones obligatorias y afirmaciones inaceptables para revisar respuestas reales de una IA. Son escenarios redactados para la revisión, no reparaciones reales confirmadas; no se afirma ningún porcentaje de acierto de ningún modelo.
+
+La biblioteca completa tiene 35 entradas. El selector usa inicialmente **25 entradas con fuentes revisadas a través de 25 perfiles de vehículos del mercado japonés**. Las entradas antiguas de la comunidad siguen disponibles en la [base de datos completa](../data/known-issues/) (en inglés y japonés), pero no se insertan automáticamente hasta que se revisen sus fuentes y su alcance. Los demás vehículos pueden usar los flujos de trabajo generales sin referencias específicas del modelo.
+
+## Cómo un hallazgo se convierte en una mejora
+
+1. Envía una [solicitud de vehículo](https://github.com/shoka-jp/automotive-ai-skills/issues/new?template=vehicle-request.yml) o un [hallazgo documentado](https://github.com/shoka-jp/automotive-ai-skills/issues/new?template=verified-finding.yml) (los formularios están en inglés y japonés; puedes escribir en español). Elimina los datos identificativos y separa observación, diagnóstico, reparación y resultado.
+2. Un mantenedor verifica las fuentes públicas, el mercado de origen, la variante exacta y las fechas. Un informe sigue sin verificar hasta que se revisa; un solo caso no establece una tasa de fallos.
+3. Se actualizan las entradas en los dos idiomas (inglés y japonés) y el índice estructurado. Solo se añade un perfil en `data/vehicle-profiles.yaml` cuando las evidencias lo respaldan. Cuando cambian las cifras, se actualizan las páginas que las citan; `python scripts/validate_repo.py` enumera cualquier cifra citada que ya no coincida con los datos.
+4. Se añade un caso de regresión para el error o el límite. Se regenera con `python scripts/build_brief_data.py` y se revisa el resultado real.
+5. Se fusiona tras las comprobaciones y se documenta el cambio. Las fuentes desactualizadas se vuelven a comprobar antes de ampliar la cobertura.
+
+Los datos permanecen en la página del usuario mientras se redacta. No se envían a este proyecto ni se guardan en el almacenamiento del navegador. Compartir un issue o pegar el texto generado en una IA es una acción aparte del usuario y puede poner su contenido a disposición de ese servicio.
+
+## Qué construir a continuación
+
+- Más perfiles de modelos con fuentes revisadas, priorizados según solicitudes concretas y evidencias disponibles.
+- Más límites entre variantes y más casos de revisión de respuestas para los errores encontrados en el uso.
+- Evaluaciones medidas de las respuestas de la IA, publicando juntos el modelo y su versión, los prompts, la rúbrica y los fallos antes de afirmar ninguna mejora.
+
+Si esto te ayuda a preparar una visita para ver un coche o una conversación con el taller, [marca el proyecto con una estrella](https://github.com/shoka-jp/automotive-ai-skills) para volver a encontrarlo. La estrella guarda el proyecto; si quieres notificaciones, usa por separado los controles de Watch de GitHub. [GitHub explica las estrellas aquí](https://docs.github.com/en/get-started/exploring-projects-on-github/saving-repositories-with-stars) (en inglés).

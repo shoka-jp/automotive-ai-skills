@@ -6,7 +6,7 @@ locale: ja_JP
 ---
 # 品質の確かめ方と育て方
 
-[English](./quality.md) | **日本語**
+[English](./quality.md) | **日本語** | [Español](./quality.es.md)
 
 [車種別チェックメーカー](../tools/vehicle-brief.ja.html)は、確認事項と根拠をまとめて質問文を作るツールです。AI診断、実車点検、公式のリコール照会は実行しません。次の相談を具体的にし、後から根拠を確認できることを目指しています。
 

@@ -29,6 +29,6 @@ Japan-specific guides (market notes, shaken inspection checklist) live in [`docs
 ## Start in your browser
 
 - [Vehicle Brief Builder](../tools/vehicle-brief.html) — vehicle-specific questions and source links, ready to copy, save or print.
-- [Quality and evidence](./quality.md) — what is tested and how findings improve the project.
+- [Quality and evidence](./quality.md) / [日本語](./quality.ja.md) / [Español](./quality.es.md) — what is tested and how findings improve the project.
 - [Model-reference routing](./model-reference-routing.md) — the shared browser, CLI and agent workflow.
 - [Weekly recall watch](./recall-watch.md) — new MLIT notices and source changes, turned into review issues (EN/JA).
