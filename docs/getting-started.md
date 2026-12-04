@@ -1,5 +1,7 @@
 # Getting Started
 
+**English** | [日本語](./getting-started.ja.md)
+
 This guide takes you from "I found this repository" to a productive AI-assisted automotive session in about five minutes.
 
 ## What these skills are (and aren't)
