@@ -1,6 +1,6 @@
 # Frequently Asked Questions
 
-**English** | [日本語](./faq.ja.md)
+**English** | [日本語](./faq.ja.md) | [Español](./faq.es.md)
 
 ## General
 
