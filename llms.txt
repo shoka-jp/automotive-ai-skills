@@ -36,6 +36,7 @@ Key facts:
 
 - [Hardware-free MCP demo](https://shoka-jp.github.io/automotive-ai-skills/docs/try-obd2-mcp.html): one release-package command (no Git or build; source build also covered), captured simulated output, test provenance and limitations; no AI subscription required
 - [MCPデモ（日本語）](https://shoka-jp.github.io/automotive-ai-skills/docs/try-obd2-mcp.ja.html): 車なしで故障コードとセンサー値を読む
+- [Demostración MCP sin coche (Español)](https://shoka-jp.github.io/automotive-ai-skills/docs/try-obd2-mcp.es.html): ejecutar la demostración de obd2-mcp con datos simulados, salida observada y límites
 
 - [Getting Started](https://shoka-jp.github.io/automotive-ai-skills/docs/getting-started.html): five-minute walkthrough from finding the repo to a productive session
 - [はじめに（日本語）](https://shoka-jp.github.io/automotive-ai-skills/docs/getting-started.ja.html): スキルの選び方、伝える車両情報、やり取りの進め方、作業前の確認

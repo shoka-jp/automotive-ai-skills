@@ -82,7 +82,7 @@ Lee el [aviso de seguridad](./safety-disclaimer.es.md) completo.
 
 ## Prueba una herramienta de lectura de datos sin coche
 
-La [demostración de obd2-mcp](./try-obd2-mcp.md) (en inglés), el proyecto complementario, muestra códigos de avería, datos congelados (freeze frame) y datos en vivo simulados. Es una integración opcional; los marcos de prompts de arriba funcionan sin ella.
+La [demostración de obd2-mcp](./try-obd2-mcp.es.md), el proyecto complementario, muestra códigos de avería, datos congelados (freeze frame) y datos en vivo simulados. Es una integración opcional; los marcos de prompts de arriba funcionan sin ella.
 
 ## Siguientes pasos
 
