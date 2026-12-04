@@ -140,7 +140,8 @@ def check_site(root):
     for description, count in Counter(skill_snippets).items():
         if count > 1:
             fail('skills', f'{count} pages share one description: {description}')
-    for required in ('docs/try-obd2-mcp.html', 'docs/try-obd2-mcp.ja.html'):
+    for required in ('docs/try-obd2-mcp.html', 'docs/try-obd2-mcp.ja.html',
+                     'docs/try-obd2-mcp.es.html'):
         if required not in pages:
             fail(required, 'demo guide was not built')
     home = pages['index.html']
