@@ -4,7 +4,7 @@ Guides for getting the most out of the skills in this repository.
 
 | Guide | What it covers |
 |---|---|
-| [Getting Started](./getting-started.md) | From "I found this repository" to a productive AI-assisted session in about five minutes |
+| [Getting Started](./getting-started.md) / [日本語](./getting-started.ja.md) | From "I found this repository" to a productive AI-assisted session in about five minutes |
 | [Car-free OBD-II MCP demo](./try-obd2-mcp.md) / [日本語](./try-obd2-mcp.ja.md) | Run the companion server with simulated data; compare freeze frame and live readings |
 | [Other automotive skill collections](./alternatives.md) / [日本語](./alternatives.ja.md) / [Español](./alternatives.es.md) | How this repository differs from engineering-standard suites and data-API skills, from their own descriptions |
 | [FAQ](./faq.md) / [日本語](./faq.ja.md) / [Español](./faq.es.md) | Common questions about what skills are, how to use them, and contributing |
