@@ -68,7 +68,7 @@ P0300(ランダム失火)のフリーズフレームデータです:[データ�
 
 ## obd2-mcpで自分の車を読む
 
-[obd2-mcp](https://github.com/shoka-jp/obd2-mcp/blob/main/README.ja.md)（v0.7.0以降）とELM327アダプタがあれば、故障コード・フリーズフレーム・ライブデータを貼り付けなくても、Claudeが直接読み取れます。`check_engine_light` プロンプトは上のワークフローに沿って進み、`inspection_check` は排出ガス検査前のレディネスを確認し、`watch_live_data` は停車中に水温などの値がどう変わるかを示します。v0.8.0からは、`after_repair_check` で修理後に故障が再び検出されていないかを確認でき、`compare_diagnostic_reports` で2回の読み取り（修理の前後など）の違いを確認できます。v0.9.0からは、`read_monitor_tests` で車自身の自己診断の結果（許容範囲つき）と気筒ごとの失火回数がわかり、失火（P0300〜P0312）・触媒・O2センサー・EVAPのコードの確認に役立ちます。車がなくても[模擬車両](../../docs/try-obd2-mcp.ja.md)で試せます。
+[obd2-mcp](https://github.com/shoka-jp/obd2-mcp/blob/main/README.ja.md)（v0.7.0以降）とELM327アダプタがあれば、故障コード・フリーズフレーム・ライブデータを貼り付けなくても、Claudeが直接読み取れます。`check_engine_light` プロンプトは上のワークフローに沿って進み、`inspection_check` は排出ガス検査前のレディネスを確認し、`watch_live_data` は停車中に水温などの値がどう変わるかを示します。v0.8.0からは、`after_repair_check` で修理後に故障が再び検出されていないかを確認でき、`compare_diagnostic_reports` で2回の読み取り（修理の前後など）の違いを確認できます。v0.9.0からは、`read_monitor_tests` で車自身の自己診断の結果（許容範囲つき）と気筒ごとの失火回数がわかり、失火（P0300〜P0312）・触媒・O2センサー・EVAPのコードの確認に役立ちます。整備工場に持ち込むときは、`workshop_handover` プロンプトが時刻つきのレポートを1回まとめて読み取り（`read_diagnostic_report`）、診断を加えずに整備士向けの短いメモを作ります。v0.9.0からは、`format_diagnostic_report` でそのレポートを読みやすいMarkdown（英語または日本語）にでき、取得できなかった値やエラーはそのまま残り、VINは含まれません。渡す前に内容を確認してください。車がなくても[模擬車両](../../docs/try-obd2-mcp.ja.md)で試せます。
 
 ## 関連スキル
 
