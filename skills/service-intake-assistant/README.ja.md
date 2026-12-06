@@ -85,3 +85,4 @@ EV担当整備士に渡す申告内容と未確認事項を分けてください
 - [Vehicle Troubleshooting](../vehicle-troubleshooting/README.ja.md) — 受付後の症状調査
 - [Repair Estimate Reviewer](../repair-estimate-reviewer/README.ja.md) — 見積書が出た後の比較
 - [Fleet Manager](../fleet-manager/README.ja.md) — 複数車両の休車・入庫調整
+- [OBD-II Diagnostic Assistant](../obd2-diagnostic-assistant/README.ja.md) — [obd2-mcp](https://github.com/shoka-jp/obd2-mcp/blob/main/README.ja.md)（v0.9.0以降）で読み取り済みの場合、`workshop_handover` プロンプトで診断レポートを整備士向けの短いメモにできます（不明点とエラーは残し、VINと個人情報は含めません）。受付メモには出典・日付付きの既存のスキャン結果として記録し、診断結果としては扱いません。

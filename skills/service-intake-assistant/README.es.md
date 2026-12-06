@@ -88,3 +88,4 @@ Por ejemplo: «El cliente indica ahora que la refrigeración suele funcionar; la
 - [Vehicle Troubleshooting](../vehicle-troubleshooting/README.es.md) — investigar síntomas después de la recepción
 - [Repair Estimate Reviewer](../repair-estimate-reviewer/README.es.md) — comparar el trabajo propuesto cuando haya un presupuesto
 - [Fleet Manager](../fleet-manager/README.es.md) — coordinar el tiempo fuera de servicio de varios vehículos
+- [OBD-II Diagnostic Assistant](../obd2-diagnostic-assistant/README.es.md) — si el coche ya se ha leído con [obd2-mcp](https://github.com/shoka-jp/obd2-mcp/blob/main/docs/README.es.md) (v0.9.0 o posterior), su prompt `workshop_handover` convierte el informe de diagnóstico en una nota breve para el mecánico, que mantiene visibles las incógnitas y los errores y omite el VIN y los datos personales. Regístrala en la recepción como resultado de escaneo existente, con su fuente y fecha; no es un diagnóstico.
