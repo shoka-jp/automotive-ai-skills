@@ -1,0 +1,48 @@
+---
+title: Vehicle brief desde la línea de comandos
+description: Cómo generar con Node.js una lista de comprobación o un prompt para un vehículo concreto a partir de las referencias incluidas, sin red ni clave de API. La salida del programa está en inglés o japonés.
+lang: es
+locale: es_ES
+---
+# Vehicle brief desde la línea de comandos
+
+[English](./vehicle-brief-cli.md) | [日本語](./vehicle-brief-cli.ja.md) | **Español** | [README](../README.es.md)
+
+> Esta página es una traducción de la [versión en inglés](./vehicle-brief-cli.md). Si las dos difieren, prevalece la versión en inglés. El texto en español no ha sido revisado por un hablante nativo; las correcciones son bienvenidas. La salida del programa no está traducida: solo se genera en inglés o en japonés, y `--lang es` se rechaza con el código de salida 2.
+
+Usa Node.js 22 o posterior desde una copia de este repositorio. El programa lee las referencias incluidas sin llamadas de red, sin un servicio de IA y sin clave de API. No actualiza la información de las fuentes, no realiza una inspección y no comprueba si un vehículo concreto está afectado por una llamada a revisión.
+
+## Crear una lista de comprobación para el taller
+
+```sh
+node scripts/vehicle_brief.mjs --vehicle JF3 --market Japan --year 2019 --task buy --format checklist > checklist.txt
+```
+
+Esto guarda en un archivo de texto el contexto del vehículo, las preguntas para la visita, las referencias candidatas aplicables y sus límites. Omite las instrucciones destinadas a un asistente de IA. Las preguntas no son inspecciones realizadas ni conclusiones de seguridad. Revisa el texto guardado antes de compartirlo.
+
+Para obtener la salida en japonés, añade `--lang ja`. Los datos del vehículo son de ejemplo; sustitúyelos por información que hayas confirmado. El año de producción no es el año de matriculación.
+
+## Elegir qué incluir
+
+| Opción | Comportamiento |
+|---|---|
+| `--format prompt` | Valor por defecto. Genera el prompt para IA de siempre. |
+| `--format checklist` | Genera una lista de comprobación pensada para que la lea una persona. |
+| `--omit-notes` | Sustituye el campo de motor, kilometraje e historial y la consulta por `[Omitted for sharing]` en el formato de salida elegido. No lleva valor. |
+| `--code MK54S` | Indica el código de modelo exacto. Con un nombre de familia como `--vehicle Spacia` o `--vehicle N-BOX`, selecciona el único perfil que incluye ese código. Opcional. |
+| `--context "..."` | Indica el motor, el kilometraje y el historial que conozcas. Opcional; un texto de varias líneas se cita igual que la consulta. |
+| `--concern "..."` | Indica la pregunta o la preocupación. Opcional; se trata como dato citado. |
+| `--lang en` / `--lang ja` | Elige el idioma de la salida; el inglés es el valor por defecto. |
+| `--help` | Muestra los vehículos predefinidos, los objetivos y las opciones. |
+
+El vehículo, el código de modelo, el año de producción y el mercado se mantienen aunque uses `--omit-notes`. No es una herramienta de anonimización. No escribas números de bastidor (VIN), nombres ni datos de contacto en los argumentos del comando; el historial de tu terminal puede conservarlos. La opción se aplica a cualquiera de los dos formatos de la línea de comandos. La casilla de omisión del navegador solo se aplica a su lista de comprobación.
+
+```sh
+node scripts/vehicle_brief.mjs --vehicle JF3 --market Japan --year 2019 --lang ja --format checklist --omit-notes > checklist-ja.txt
+```
+
+Las llamadas existentes sin `--format` siguen generando un prompt para IA. Un formato no válido, un valor que falta, una opción repetida o un año no válido terminan con el código de salida 2 y sin salida generada. La redirección `>` de la terminal puede crear o vaciar el archivo de destino antes de que el comando falle, así que usa un nombre de archivo nuevo y comprueba el código de salida.
+
+## Mantener visible la incertidumbre
+
+Usa `--market Japan` solo para un vehículo que hayas confirmado que es del mercado japonés. Con `other` y `unknown` se conservan las preguntas generales sin adjuntar referencias exclusivas de Japón. Los códigos de modelo y los límites de año de producción usan el mismo selector que el navegador. Que una referencia coincida no demuestra un defecto, que el vehículo esté afectado por una llamada a revisión, que una reparación esté hecha ni que el vehículo sea seguro; que no haya coincidencia no significa que el vehículo no tenga problemas. Consulta [cómo elegir las referencias por modelo](./model-reference-routing.es.md) y [calidad y límites](./quality.es.md).

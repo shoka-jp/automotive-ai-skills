@@ -20,6 +20,7 @@ locale: es_ES
 | [Demostración MCP sin coche](./try-obd2-mcp.es.md) | Ejecutar obd2-mcp con datos simulados y ver qué devuelve; incluye un ejemplo para practicar una nota para el taller; la salida del programa está en inglés |
 | [Calidad y límites](./quality.es.md) | Qué se comprueba automáticamente y qué no demuestran esas comprobaciones |
 | [Cómo elegir las referencias por modelo](./model-reference-routing.es.md) | La consulta compartida del navegador y la línea de comandos; los perfiles revisados son de Japón y su contenido está en inglés y japonés |
+| [Vehicle brief desde la línea de comandos](./vehicle-brief-cli.es.md) | Generar con Node.js una lista de comprobación o un prompt para un vehículo concreto; la salida del programa está en inglés o japonés |
 | [Otras colecciones de habilidades para automoción](./alternatives.es.md) | En qué se diferencia este repositorio de otras colecciones, según sus propias descripciones |
 
 ## Habilidades
