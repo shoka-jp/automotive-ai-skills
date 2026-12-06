@@ -17,7 +17,7 @@ locale: es_ES
 | [Primeros pasos](./getting-started.es.md) | Cómo elegir la habilidad, qué datos del vehículo dar, cómo llevar la conversación y qué verificar antes de actuar |
 | [Preguntas frecuentes](./faq.es.md) | Uso de las habilidades, límites de exactitud, idiomas y cómo contribuir |
 | [Aviso de seguridad](./safety-disclaimer.es.md) | Qué verificar en el manual de taller y qué dejar a un profesional. Léelo antes de actuar |
-| [Demostración MCP sin coche](./try-obd2-mcp.es.md) | Ejecutar obd2-mcp con datos simulados y ver qué devuelve; la salida del programa está en inglés |
+| [Demostración MCP sin coche](./try-obd2-mcp.es.md) | Ejecutar obd2-mcp con datos simulados y ver qué devuelve; incluye un ejemplo para practicar una nota para el taller; la salida del programa está en inglés |
 | [Calidad y límites](./quality.es.md) | Qué se comprueba automáticamente y qué no demuestran esas comprobaciones |
 | [Cómo elegir las referencias por modelo](./model-reference-routing.es.md) | La consulta compartida del navegador y la línea de comandos; los perfiles revisados son de Japón y su contenido está en inglés y japonés |
 | [Otras colecciones de habilidades para automoción](./alternatives.es.md) | En qué se diferencia este repositorio de otras colecciones, según sus propias descripciones |
