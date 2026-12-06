@@ -85,3 +85,4 @@ For example: “The customer now says cooling usually works; today's observation
 - [Vehicle Troubleshooting](../vehicle-troubleshooting/) — investigate symptoms after intake
 - [Repair Estimate Reviewer](../repair-estimate-reviewer/) — compare the proposed work once an estimate exists
 - [Fleet Manager](../fleet-manager/) — coordinate downtime across vehicles
+- [OBD-II Diagnostic Assistant](../obd2-diagnostic-assistant/) — if the car was already scanned with [obd2-mcp](https://github.com/shoka-jp/obd2-mcp) (v0.9.0 or later), its `workshop_handover` prompt turns the diagnostic report into a short note for the mechanic, with unknowns and errors kept visible and the VIN and personal details left out. Record it in the intake as existing scan evidence with its source and date; it is not a diagnosis.
