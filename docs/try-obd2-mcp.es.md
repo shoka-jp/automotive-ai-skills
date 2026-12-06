@@ -74,7 +74,7 @@ Para practicar una nota para el taller, usa el prompt `workshop_handover` de obd
 
 > Recoge un informe de diagnóstico del vehículo simulado y dale formato de nota que pueda entregar a un mecánico. Mantén visibles los valores desconocidos o que fallaron. No añadas un diagnóstico y no borres los códigos.
 
-La nota se genera con datos simulados, así que sirve para practicar el formato; no es una nota sobre un coche real. Este proyecto no ha probado esta petición en un cliente de IA, y el informe con formato de obd2-mcp está en inglés o japonés.
+La nota se genera con datos simulados, así que sirve para practicar el formato; no es una nota sobre un coche real. Este proyecto no ha probado esta petición en un cliente de IA, y el informe con formato de obd2-mcp está en inglés o japonés. La guía en español de obd2-mcp explica qué pide el prompt en [«Practicar una nota para el taller»](https://github.com/shoka-jp/obd2-mcp/blob/main/docs/try-mock.es.md#practicar-una-nota-para-el-taller).
 
 Para un trabajo real, respeta los [límites de seguridad y verificación](./safety-disclaimer.es.md). Para leer un coche real, enchufa el adaptador, pon el contacto y pide a Claude que se conecte; antes de comprar uno, comprueba [qué tipo de adaptador funciona con un ordenador](https://github.com/shoka-jp/obd2-mcp/blob/main/docs/adapters.es.md).
 
