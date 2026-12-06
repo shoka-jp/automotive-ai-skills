@@ -70,6 +70,12 @@ Instala la extensión para Claude Desktop desde la [última versión publicada](
 
 > Lee los códigos, el freeze frame y los datos en vivo del vehículo simulado. Separa las observaciones de las hipótesis y enumera lo que aún hay que verificar. No borres los códigos.
 
+Para practicar una nota para el taller, usa el prompt `workshop_handover` de obd2-mcp (v0.9.0 o posterior), o pídelo con tus propias palabras:
+
+> Recoge un informe de diagnóstico del vehículo simulado y dale formato de nota que pueda entregar a un mecánico. Mantén visibles los valores desconocidos o que fallaron. No añadas un diagnóstico y no borres los códigos.
+
+La nota se genera con datos simulados, así que sirve para practicar el formato; no es una nota sobre un coche real. Este proyecto no ha probado esta petición en un cliente de IA, y el informe con formato de obd2-mcp está en inglés o japonés.
+
 Para un trabajo real, respeta los [límites de seguridad y verificación](./safety-disclaimer.es.md). Para leer un coche real, enchufa el adaptador, pon el contacto y pide a Claude que se conecte; antes de comprar uno, comprueba [qué tipo de adaptador funciona con un ordenador](https://github.com/shoka-jp/obd2-mcp/blob/main/docs/adapters.es.md).
 
 Las guías breves en español de obd2-mcp (vehículo simulado, adaptadores, problemas de conexión y revisión de un coche de segunda mano) están reunidas en su [índice en español](https://github.com/shoka-jp/obd2-mcp/blob/main/docs/README.es.md). El resto de su documentación está en inglés y japonés.

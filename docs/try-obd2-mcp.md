@@ -68,6 +68,12 @@ Install the Claude Desktop extension from the [latest release](https://github.co
 
 > Read the mock vehicle's codes, freeze frame and live data. Separate observations from hypotheses and list what still needs verification. Do not clear codes.
 
+To practise a note for a workshop, use obd2-mcp's `workshop_handover` prompt (v0.9.0 or later), or ask in your own words:
+
+> Collect a diagnostic report from the mock vehicle and format it as a note I could hand to a mechanic. Keep unknown or failed values visible. Do not add a diagnosis and do not clear codes.
+
+The note is built from simulated data, so it is practice for the format, not a note about a real car. This project has not tried this request in an AI client.
+
 For real work, follow the [safety and verification limits](./safety-disclaimer.md). To read a real car, plug in the adapter, turn the ignition on and ask Claude to connect; check [which adapter kind works on a computer](https://github.com/shoka-jp/obd2-mcp/blob/main/docs/adapters.md) before buying one.
 
 Reading in Spanish? obd2-mcp has a [Spanish index](https://github.com/shoka-jp/obd2-mcp/blob/main/docs/README.es.md) that lists its short Spanish pages (mock-vehicle introduction, adapter guide, connection troubleshooting and used-car check). The rest of its documentation is in English and Japanese, and the Spanish text is not reviewed by a native speaker.
