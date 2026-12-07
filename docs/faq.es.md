@@ -83,6 +83,10 @@ Los flujos de trabajo son universales; los detalles varían. OBD-II se aplica a 
 
 No. Las habilidades trabajan con la información que tú aportas. Obtén por tu cuenta los informes de historial, los datos de las bases de llamadas a revisión (por ejemplo, la NHTSA o la autoridad de tu país) y los boletines técnicos de servicio (TSB); después el asistente puede ayudarte a interpretarlos.
 
+### ¿Puedo preparar un resumen del vehículo sin el navegador ni un servicio de IA?
+
+Sí. La [CLI de vehicle brief](./vehicle-brief-cli.es.md) (`scripts/vehicle_brief.mjs`) genera el mismo prompt para la IA o una lista de comprobación legible a partir de una copia de este repositorio. Necesita Node.js 22 o posterior y no hace llamadas de red; no interviene ningún servicio de IA ni clave de API. La salida está solo en inglés o japonés. No realiza una inspección ni comprueba si a un vehículo concreto le corresponde una llamada a revisión, y que una referencia coincida no demuestra un defecto, una reparación terminada ni la seguridad. Revisa el texto guardado antes de compartirlo.
+
 ## Contribuir
 
 ### Soy mecánico, no escritor. ¿Puedo contribuir igualmente?
