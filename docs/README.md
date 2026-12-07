@@ -33,6 +33,7 @@ The pages that have a Spanish version, and the Spanish skill guides, are listed 
 ## Start in your browser
 
 - [Vehicle Brief Builder](../tools/vehicle-brief.html) — vehicle-specific questions and source links, ready to copy, save or print.
+- [Vehicle brief CLI](./vehicle-brief-cli.md) / [日本語](./vehicle-brief-cli.ja.md) / [Español](./vehicle-brief-cli.es.md) — the same brief or a workshop checklist from the command line with Node.js 22 or later; no network calls, AI service or API key. Not an inspection or a recall-eligibility check.
 - [Quality and evidence](./quality.md) / [日本語](./quality.ja.md) / [Español](./quality.es.md) — what is tested and how findings improve the project.
 - [Model-reference routing](./model-reference-routing.md) / [日本語](./model-reference-routing.ja.md) / [Español](./model-reference-routing.es.md) — the shared browser, CLI and agent workflow.
 - [Weekly recall watch](./recall-watch.md) — new MLIT notices and source changes, turned into review issues (EN/JA).
