@@ -21,6 +21,7 @@ locale: es_ES
 | [Calidad y límites](./quality.es.md) | Qué se comprueba automáticamente y qué no demuestran esas comprobaciones |
 | [Cómo elegir las referencias por modelo](./model-reference-routing.es.md) | La consulta compartida del navegador y la línea de comandos; los perfiles revisados son de Japón y su contenido está en inglés y japonés |
 | [Vehicle brief desde la línea de comandos](./vehicle-brief-cli.es.md) | Generar con Node.js una lista de comprobación o un prompt para un vehículo concreto; la salida del programa está en inglés o japonés |
+| [Vigilancia semanal de llamadas a revisión](./recall-watch.es.md) | Automatización de mantenimiento de este repositorio: lee los avisos nuevos del ministerio japonés (MLIT) y abre issues para que los revise una persona. No comprueba tu vehículo; para eso consulta al fabricante o la fuente oficial de tu país |
 | [Otras colecciones de habilidades para automoción](./alternatives.es.md) | En qué se diferencia este repositorio de otras colecciones, según sus propias descripciones |
 
 ## Habilidades
@@ -33,7 +34,7 @@ El servidor complementario obd2-mcp tiene su propio [índice en español](https:
 
 ## Solo en inglés o japonés
 
-El resto de la documentación no está traducido al español: la [guía de redacción de habilidades](./skill-authoring-guide.md), las [conversaciones de ejemplo](../examples/README.md), las [integraciones](../integrations/README.md), la [base de problemas conocidos](../data/known-issues/README.md), el [Vehicle Brief Builder](../tools/vehicle-brief.html), las [fuentes de verificación para taller y venta](./vehicle-service-sources.md) (una sola página en inglés y japonés), la [vigilancia semanal de llamadas a revisión](./recall-watch.md) y las [guías para Japón](./ja/README.md) (en japonés). La vigilancia semanal es una automatización de mantenimiento de este repositorio: lee los avisos nuevos del ministerio japonés (MLIT) y abre issues para que los revise una persona; no comprueba tu vehículo. Para saber si tu coche tiene una llamada a revisión pendiente, consulta al fabricante o la fuente oficial de tu país.
+El resto de la documentación no está traducido al español: la [guía de redacción de habilidades](./skill-authoring-guide.md), las [conversaciones de ejemplo](../examples/README.md), las [integraciones](../integrations/README.md), la [base de problemas conocidos](../data/known-issues/README.md), el [Vehicle Brief Builder](../tools/vehicle-brief.html), las [fuentes de verificación para taller y venta](./vehicle-service-sources.md) (una sola página en inglés y japonés) y las [guías para Japón](./ja/README.md) (en japonés).
 
 ## Antes de actuar
 

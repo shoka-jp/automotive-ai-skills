@@ -1,0 +1,60 @@
+---
+title: Vigilancia semanal de llamadas a revisión
+description: Cómo el repositorio lee automáticamente los avisos nuevos de llamadas a revisión del ministerio japonés (MLIT) y vuelve a comprobar las fuentes revisadas, y qué sigue necesitando a una persona.
+lang: es
+locale: es_ES
+---
+# Vigilancia semanal de llamadas a revisión
+
+[English](./recall-watch.md) | [日本語](./recall-watch.ja.md) | **Español** | [README](../README.es.md)
+
+> Esta página es una traducción de la [versión en inglés](./recall-watch.md). Si las dos difieren, prevalece la versión en inglés. El texto en español no ha sido revisado por un hablante nativo; las correcciones son bienvenidas. Los issues que abre la automatización, la salida de los comandos y los avisos originales del MLIT no están traducidos: están en inglés o en japonés.
+
+> Esta vigilancia es una automatización de mantenimiento de este repositorio. No comprueba tu vehículo. Para saber si tu coche tiene una llamada a revisión pendiente, consulta al fabricante o la fuente oficial de tu país.
+
+Cada lunes (09:17 JST), el [flujo de trabajo Recall watch](https://github.com/shoka-jp/automotive-ai-skills/actions/workflows/recall-watch.yml) hace la parte mecánica de mantener al día las referencias por modelo. Nunca edita las entradas, los perfiles ni los datos del Builder. Abre issues de GitHub con la etiqueta `recall-watch` para que los revise un mantenedor.
+
+## Qué hace
+
+1. **Busca avisos nuevos del MLIT.** Lee la lista anual de avisos de llamadas a revisión y de medidas de mejora del MLIT y abre la página de cada aviso nuevo de los últimos 14 días.
+2. **Lee la tabla de cada aviso.** De la lista en PDF adjunta a cada aviso extrae:
+   - el número de aviso, la fecha de presentación, la pieza, los defectos comunicados, los accidentes y cómo se detectó el problema;
+   - cada fila de vehículos de la lista: tipo, nombre, rango de números de chasis, periodo de producción, número de unidades y nota.
+
+   Algunos PDF contienen más de una lista de vehículos, por ejemplo los vehículos reparados en un aviso anterior. Para cada lista suma las unidades de las filas y compara el resultado con el total que indica esa lista. Si no coinciden, se marca como un error de lectura.
+3. **Compara con los perfiles revisados.** Cada código de la lista se compara con los perfiles de `data/vehicle-profiles.yaml`, incluido si el periodo de producción se solapa con los años del perfil. El fabricante de la fila debe coincidir con la marca del perfil, porque algunos códigos los usa más de un fabricante (Honda Fit GK3 y Subaru Impreza GK3). Cada número de aviso se compara con los `campaign_ids` de `data/known-issues/index.yaml`.
+4. **Vuelve a comprobar las fuentes revisadas.** Lee todas las URL de origen de las entradas cuyas fuentes se han revisado y extrae sus datos: fechas, número de vehículos, número de defectos, números de aviso y códigos de tipo. Estos datos se comparan con `data/known-issues/source-facts.json`, de modo que un rediseño de la página no genera una alerta, pero sí un cambio en una fecha de producción o en una cifra. De las páginas de índice, como la página principal de llamadas a revisión de un fabricante, solo se comprueba que estén disponibles. También se enumeran las entradas verificadas por última vez hace más de un año.
+
+## Issues que abre
+
+| Situación | Resultado |
+|---|---|
+| Un aviso nuevo incluye un código de un perfil revisado, su periodo se solapa con los años del perfil y el número de aviso no está en el índice | Un issue por aviso, con las filas extraídas y una lista de comprobación para la revisión (hasta 10 por ejecución) |
+| Un aviso de corrección menciona un número de aviso que ya está en el índice | Un issue por aviso |
+| Cualquier otro aviso nuevo | Un comentario en el issue del resumen semanal, de mayor a menor, para ayudar a elegir qué modelos añadir |
+| Una fuente revisada ha cambiado o no se puede consultar, todavía no tiene datos guardados, o una entrada está desactualizada | Un comentario en el issue «Reviewed sources changed», con los datos añadidos o eliminados |
+
+Los avisos ya comunicados se reconocen por un marcador oculto en el issue o en el comentario, así que las ejecuciones repetidas no los duplican. En los pull requests que modifican la vigilancia, el flujo de trabajo ejecuta las mismas comprobaciones como simulación y no abre nada.
+
+## Qué sigue necesitando a una persona
+
+Las filas extraídas son pistas, no una fuente. Antes de cambiar cualquier dato, un mantenedor:
+
+- abre el aviso del fabricante y compara códigos, fechas de producción, cifras y condiciones. Hay que prestar atención al alcance limitado a un equipamiento, a los rangos parciales de chasis, a los vehículos de otros fabricantes en el mismo aviso y a las correcciones posteriores;
+- decide si cambia una entrada existente o si hacen falta una entrada y un perfil nuevos, y añade pruebas de los límites;
+- redacta la entrada bilingüe (inglés y japonés) a partir del texto oficial, regenera los datos del brief y ejecuta las pruebas.
+
+Así se mantiene lo prometido en [calidad y límites](./quality.es.md): cada referencia que adjunta el Builder ha sido comprobada con sus fuentes por una persona.
+
+## Ejecutarla por tu cuenta
+
+```bash
+pip install -r scripts/requirements-recall-watch.txt
+python scripts/recall_watch.py scan --since 2026-11-01   # writes recall-watch-out/scan.md and scan.json
+python scripts/recall_watch.py sources                    # compares sources with the stored facts
+python scripts/recall_watch.py publish --repo OWNER/REPO --dry-run
+```
+
+Después de volver a verificar una fuente que ha cambiado, actualiza los datos guardados con `python scripts/recall_watch.py sources --write` y actualiza `last_verified` en el índice. Ejecuta el mismo comando cuando añadas una entrada con fuentes revisadas, para que sus fuentes se comparen a partir de ese momento. Una fuente que no se puede leer durante `--write` conserva sus datos guardados. Para mirar más atrás, ejecuta el flujo de trabajo manualmente con una fecha `since` anterior y un `limit` más alto. Cada aviso tarda unos segundos porque las peticiones se espacian.
+
+Las pruebas se ejecutan sin conexión con tablas reales del MLIT guardadas en `tests/fixtures/recall-watch/`: `python -m unittest discover -s tests -p "test_recall_watch.py"`.
