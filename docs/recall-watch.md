@@ -4,7 +4,7 @@ description: How the repository reads new MLIT recall notices and re-checks revi
 ---
 # Weekly recall watch
 
-**English** | [日本語](./recall-watch.ja.md)
+**English** | [日本語](./recall-watch.ja.md) | [Español](./recall-watch.es.md)
 
 Every Monday (09:17 JST) the [Recall watch workflow](https://github.com/shoka-jp/automotive-ai-skills/actions/workflows/recall-watch.yml) does the mechanical part of keeping model references current. It never edits entries, profiles or the builder data. It opens GitHub issues labelled `recall-watch` for a maintainer to review.
 
