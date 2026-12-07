@@ -72,6 +72,9 @@ Key facts:
 
 - [Vehicle Brief Builder](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html): browser-only source-linked checklist and AI prompt builder; twenty-five Japan-market profiles and six tasks; no AI inference or official eligibility lookup
 - [車種別チェックメーカー](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.ja.html): 日本語版。入力はページ内だけで処理し、質問文のコピー・保存・印刷が可能
+- [Vehicle brief CLI](https://shoka-jp.github.io/automotive-ai-skills/docs/vehicle-brief-cli.html): the same brief from the command line with Node.js 22 or later (`node scripts/vehicle_brief.mjs`); AI prompt or human-readable checklist, English or Japanese output; no network calls, AI service or API key; not an inspection or a recall-eligibility check
+- [車両確認メモのCLI（日本語）](https://shoka-jp.github.io/automotive-ai-skills/docs/vehicle-brief-cli.ja.html): コマンドライン版の日本語ページ。`--lang ja` で日本語出力。通信・AIサービス・APIキーは不要
+- [Vehicle brief desde la línea de comandos (Español)](https://shoka-jp.github.io/automotive-ai-skills/docs/vehicle-brief-cli.es.html): la página en español de la línea de comandos; la salida del programa está en inglés o japonés
 - [Quality and evidence](https://shoka-jp.github.io/automotive-ai-skills/docs/quality.html): deterministic and browser checks, answer-review cases, limitations, and evidence contribution loop
 - [Calidad y límites (Español)](https://shoka-jp.github.io/automotive-ai-skills/docs/quality.es.html): qué se comprueba automáticamente, qué no demuestran las comprobaciones y cómo un hallazgo se convierte en una mejora
 - [Model-reference routing](https://shoka-jp.github.io/automotive-ai-skills/docs/model-reference-routing.html): shared CLI/browser lookup with exact profile, code, production-year, and market boundaries
