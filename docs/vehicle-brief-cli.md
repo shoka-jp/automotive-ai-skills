@@ -1,6 +1,6 @@
 # Vehicle brief CLI
 
-[日本語](./vehicle-brief-cli.ja.md) | [README](../README.md)
+[日本語](./vehicle-brief-cli.ja.md) | [Español](./vehicle-brief-cli.es.md) | [README](../README.md)
 
 Use Node.js 22 or later from a copy of this repository. The CLI reads the bundled references without network calls, an AI service or an API key. It does not refresh source information, perform an inspection or check an individual vehicle's recall eligibility.
 

@@ -1,6 +1,6 @@
 # 車両確認メモのCLI
 
-[English](./vehicle-brief-cli.md) | [README](../README.ja.md)
+[English](./vehicle-brief-cli.md) | [Español](./vehicle-brief-cli.es.md) | [README](../README.ja.md)
 
 本リポジトリを取得し、Node.js 22以降で実行します。同梱資料を読み込むため、通信・AIサービス・APIキーは不要です。出典の最新情報への更新、実車点検、車台番号によるリコール個別照会は行いません。
 
