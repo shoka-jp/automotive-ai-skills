@@ -75,6 +75,10 @@ The workflows are universal; specifics vary. OBD-II applies to 1996+ US vehicles
 
 No. The skills work with information you provide. Pull history reports, recall databases (e.g., NHTSA, your national authority), and TSBs yourself — the assistant can then help interpret them.
 
+### Can I prepare a vehicle brief without the browser or an AI service?
+
+Yes. The [vehicle brief CLI](./vehicle-brief-cli.md) (`scripts/vehicle_brief.mjs`) creates the same AI prompt or a human-readable checklist from a copy of this repository. It needs Node.js 22 or later and makes no network calls; no AI service or API key is involved. It does not perform an inspection or check an individual vehicle's recall eligibility, and a matching reference does not establish a defect, repair completion or safety. Review the saved text before sharing it.
+
 ## Contributing
 
 ### I'm a mechanic, not a writer. Can I still contribute?
