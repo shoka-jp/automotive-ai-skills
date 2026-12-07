@@ -13,6 +13,14 @@ Una colección de código abierto de **habilidades de IA para diagnóstico, mant
 
 **¿Quieres colaborar?** [Busca una tarea para empezar](https://github.com/shoka-jp/automotive-ai-skills/contribute) o [comparte una pregunta o sugerencia](https://github.com/shoka-jp/automotive-ai-skills/issues/new?template=first-experience.yml). La publicación será un issue público en GitHub. Para preguntas y conversaciones, usa [Discussions](https://github.com/shoka-jp/automotive-ai-skills/discussions). Puedes escribir en español, inglés o japonés.
 
+**¿Prefieres la terminal?** Con Node.js 22 o posterior y este repositorio puedes generar, sin conexión, una lista de comprobación para un vehículo concreto a partir de las referencias incluidas:
+
+```sh
+node scripts/vehicle_brief.mjs --vehicle JF3 --market Japan --year 2019 --format checklist --omit-notes > checklist.txt
+```
+
+`--omit-notes` sustituye el historial y la consulta por marcas de omisión explícitas; los datos del vehículo se mantienen. Sin `--format`, la salida sigue siendo un prompt para IA. La salida del programa solo se genera en inglés o japonés, y no es una inspección ni una comprobación de si un vehículo está afectado por una llamada a revisión. [Opciones y ejemplos de la CLI](./docs/vehicle-brief-cli.es.md). Es la versión de terminal del [Vehicle Brief Builder](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html), disponible en inglés y japonés.
+
 ---
 
 ## Descripción general
