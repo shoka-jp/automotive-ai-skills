@@ -28,7 +28,7 @@ The pages that have a Spanish version, and the Spanish skill guides, are listed 
 
 ## Service and sales sources / 整備・販売の確認資料
 
-- [Vehicle service and sales verification sources](./vehicle-service-sources.md) — official recall lookups, repair-estimate guidance, and Japanese used-car advertising references (EN/JA).
+- [Vehicle service and sales verification sources](./vehicle-service-sources.md) — official recall lookups, repair-estimate guidance, and Japanese used-car advertising references (EN/JA on one page; [Español](./vehicle-service-sources.es.md)).
 
 ## Start in your browser
 

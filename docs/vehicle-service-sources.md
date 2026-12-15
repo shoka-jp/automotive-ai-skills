@@ -1,5 +1,7 @@
 # Vehicle service and sales verification sources / 整備・販売の確認資料
 
+**English / 日本語** | [Español](./vehicle-service-sources.es.md)
+
 Use these primary sources when a workflow needs current recall, estimate, or advertising information. Reopen the source for the relevant market at the time of use; this page is a starting point, not a statement that every vehicle or seller is covered. Links checked: 2026-10-29.
 
 リコール、見積もり、広告表示を確認するための一次資料です。利用時に対象市場の最新情報と適用範囲を確認してください。特定車両や販売者への適用を保証する一覧ではありません。リンク確認日: 2026-10-29。
