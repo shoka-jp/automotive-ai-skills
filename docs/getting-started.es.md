@@ -93,3 +93,5 @@ La [demostración de obd2-mcp](./try-obd2-mcp.es.md), el proyecto complementario
 ## Empieza sin elegir una habilidad
 
 El [Vehicle Brief Builder](../tools/vehicle-brief.html) (en inglés) selecciona un flujo de trabajo según tu objetivo y adjunta referencias de modelo revisadas cuando el alcance coincide. Copia el prompt generado en la IA que prefieras, o guárdalo o imprímelo para hablar con el taller. No hace falta cuenta ni clave de API. [Lee sus límites de calidad](./quality.es.md).
+
+¿Prefieres la línea de comandos? La [CLI de vehicle brief](./vehicle-brief-cli.es.md) genera el mismo prompt o una lista de comprobación a partir de una copia de este repositorio. Necesita Node.js 22 o posterior y no hace llamadas de red; la salida está solo en inglés o japonés. No realiza una inspección ni comprueba si a un vehículo concreto le corresponde una llamada a revisión.

@@ -83,3 +83,5 @@ The companion [obd2-mcp demo](./try-obd2-mcp.md) prints simulated trouble codes,
 ## Start without choosing a skill
 
 The [Vehicle Brief Builder](../tools/vehicle-brief.html) selects a workflow for your goal and attaches reviewed model references when the scope matches. Copy the generated prompt into your preferred AI, or save/print it for a workshop conversation. No account or API key is needed. [Read its quality limits](./quality.md).
+
+Prefer the command line? The [vehicle brief CLI](./vehicle-brief-cli.md) creates the same prompt or a checklist from a copy of this repository. It needs Node.js 22 or later and makes no network calls. It does not perform an inspection or check an individual vehicle's recall eligibility.
