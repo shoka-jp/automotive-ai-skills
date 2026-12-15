@@ -81,7 +81,7 @@ Por ejemplo: «El cliente indica ahora que la refrigeración suele funcionar; la
 - Los textos, grabaciones y fotos no pueden determinar si es seguro circular ni confirmar una avería. No conviertas «no se informó de ninguna luz de aviso» en «no hay averías».
 - La habilidad no realiza pruebas de taller ni aprueba reparaciones. Deja los trabajos de frenos, dirección, SRS, sistema de combustible y alto voltaje de vehículos eléctricos a profesionales cualificados y a los procedimientos de fábrica del vehículo.
 - La disponibilidad de citas, el tiempo de diagnóstico, los precios, la cobertura de garantía y el consentimiento del cliente deben proceder de registros actuales, no de suposiciones.
-- La terminología y los requisitos de autorización varían según el mercado. Consulta la orientación local vigente cuando surjan estas cuestiones; véanse las [fuentes de verificación](../../docs/vehicle-service-sources.md).
+- La terminología y los requisitos de autorización varían según el mercado. Consulta la orientación local vigente cuando surjan estas cuestiones; véanse las [fuentes de verificación](../../docs/vehicle-service-sources.es.md).
 
 ## Habilidades relacionadas
 

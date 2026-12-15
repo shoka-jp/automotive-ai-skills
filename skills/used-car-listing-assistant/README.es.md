@@ -81,7 +81,7 @@ Por ejemplo, cambia «historial completo; todas las llamadas a revisión hechas�
 ## Limitaciones
 
 - La IA no puede inspeccionar el vehículo, autenticar registros, determinar la titularidad legal ni certificar el historial. La inspección cualificada y los documentos originales tienen prioridad.
-- El «historial de reparaciones» japonés (修復歴), las reparaciones estéticas ordinarias y el historial de accidentes no son intercambiables. No los deduzcas ni los traduzcas como afirmaciones más fuertes; consulta las [fuentes de verificación](../../docs/vehicle-service-sources.md) (en inglés) y a un evaluador adecuado.
+- El «historial de reparaciones» japonés (修復歴), las reparaciones estéticas ordinarias y el historial de accidentes no son intercambiables. No los deduzcas ni los traduzcas como afirmaciones más fuertes; consulta las [fuentes de verificación](../../docs/vehicle-service-sources.es.md) y a un evaluador adecuado.
 - No ocultes averías conocidas, no falsees el kilometraje, no inventes testimonios ni borres daños de las fotografías de venta. Un estado desconocido no debe presentarse como «ninguno».
 - Los precios, las normas de declaración y las obligaciones de garantía varían según el vendedor, la jurisdicción y la fecha. Este flujo de trabajo no es una certificación legal ni un servicio de tasación.
 - Cualquier problema de frenos, dirección, SRS, combustible o alta tensión requiere una evaluación profesional; un anuncio atractivo no establece que el vehículo sea apto para circular.
