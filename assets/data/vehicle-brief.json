@@ -4436,7 +4436,9 @@
           "scope": "- **Vehicles:** Tanto DBA-LA600S/LA610S in the 2019-04-11 notice. Other Daihatsu models have their own ranges.\n- **Engines/components:** Water sealing at the cowl/dash-panel joint and the brake booster.\n- **Production window:** LA600S: 2013-09-26 to 2016-10-04; LA610S: 2013-09-27 to 2016-10-04. Check the actual chassis range and status.\n- **Markets:** Japan; do not generalize the notice to later Tanto generations.",
           "issue": "Water reaching the booster can cause corrosion and, if it progresses to perforation, reduced brake assistance. Recall 4471 addresses both the water-sealing cause and the condition of the booster.",
           "checks": [
+            "Enter the chassis number in Daihatsu's recall lookup and look for recall 4471. A repair done since 2026-04-01 is shown there as \"実施済\" (done).",
             "Ask for the dealer record of recall 4471. It should show both the new water seal and the result of the brake booster inspection; a receipt for the seal alone is not enough.",
+            "For a repair before April 2026, Daihatsu's page names a mark: yellow paint above the end of the chassis number that is stamped at the front below the driver's seat. Paint below the end belongs to recall 4470. Repairs up to 2020-10-31 also left a recall sticker with the recall number, usually near the striker of the driver's door.",
             "If brake feel is abnormal, have the workshop decide safe transport before any purchase test drive.",
             "Rust elsewhere on the car is a separate question; it does not show the condition of the brake booster.",
             "This recall lists Tantos built up to 2016-10-04. Those built from November 2016 to May 2017 can be in recall 4470 instead, which was filed on the same day and is about the automatic adjuster of the rear drum brakes. Ask for the recall number, not only for \"the brake recall\"."
@@ -4448,7 +4450,9 @@
           "scope": "- **車種:** 2019年4月11日の届出にあるタント DBA-LA600S/LA610S。他のダイハツ車はそれぞれ別の範囲です。\n- **エンジン/部位:** カウルルーバーとダッシュパネルの合わせ部の止水、およびブレーキブースタ。\n- **生産時期:** LA600Sは2013年9月26日〜2016年10月4日、LA610Sは2013年9月27日〜2016年10月4日。車台番号と実施状況を個別に確認します。\n- **仕向け:** 日本。後の世代のタントへ一律に適用しません。",
           "issue": "ブースタへ水がかかって腐食が進むと、穴があき制動の補助が低下するおそれがあります。4471の対策は、水の侵入原因とブースタの状態の両方を扱います。",
           "checks": [
+            "ダイハツのリコール等情報対象車両検索に車台番号を入力し、4471を探す。2026年4月1日以降に行った改善は「実施済」と表示される。",
             "販売店の作業記録で、リコール4471として止水シールを交換したことと、ブレーキブースタの点検の結果の両方を確認する。シールだけの交換記録では足りない。",
+            "2026年3月までに行った改善には、ダイハツのページに目印が示されている。運転席シートの下前方に打刻された車台番号の、末尾の上に塗った黄色いペイントである。末尾の下の黄色いペイントは、4470の目印である。2020年10月31日までの改善では、届出番号の書かれたリコールステッカーも貼られた。代表的な位置は、運転席ドアの開口部にある金具（ドアストライカー）の近くである。",
             "ブレーキの感触に異常があれば、試乗前に整備工場へ安全な搬送方法を相談する。",
             "車のほかの場所の錆は別の問題で、ブレーキブースタの状態を示すものではない。",
             "このリコールに載っているタントは、2016年10月4日までに作られた車である。2016年11月〜2017年5月に作られた車は、同じ日に届け出られた4470（後輪ドラムブレーキの自動調整機構）の対象になりうる。「ブレーキのリコール」というだけでなく、届出番号を聞く。"
@@ -4891,8 +4895,9 @@
           "scope": "- **Vehicles:** Toyota 86 DBA-ZN6 and Subaru BRZ DBA-ZC6; this entry does not cover the other Subaru models in the same notice.\n- **Engines/components:** Valve springs in the engines fitted to the listed ZN6/ZC6 vehicles.\n- **Production window:** 86: 2012-03-12 to 2013-07-02; BRZ: 2012-03-09 to 2013-07-02. These are production windows, not proof that every vehicle in the interval is affected.\n- **Markets:** Japan. Confirm a Japanese-market import with its original-market manufacturer; do not reuse these ranges as overseas campaign coverage.",
           "issue": "Recall 4361, filed on 2018-11-01, concerns springs that can fracture. Engine noise or poor running can progress to a stall. Identify applicability and repair completion separately; a model-year match is insufficient.",
           "checks": [
-            "Compare the chassis identifier privately against the Toyota or Subaru notice and official lookup.",
+            "Check the chassis number privately in the maker's recall lookup (Toyota for the 86, Subaru for the BRZ) and look for recall 4361. A repair done since 2026-04-01 is shown there as \"実施済\" (done); in Subaru's lookup, it can take two weeks or more to appear.",
             "Obtain the workshop record with the recall number (4361) and the completion date, rather than a general “recalls done” statement.",
+            "For a repair before April 2026, both makers' drawings show a mark: yellow paint on the right side of the right strut tower, the upper mount of the front suspension under the hood. Repairs up to 2020-10-31 also left a recall sticker with the recall number, usually near the striker of the driver's door.",
             "Ask the seller about engine noise, rough running or stalling, and have any of them diagnosed separately; recall completion does not certify overall engine condition."
           ]
         },
@@ -4902,8 +4907,9 @@
           "scope": "- **車種:** トヨタ86 DBA-ZN6、スバルBRZ DBA-ZC6。同じ届出に含まれる他のスバル車はこの記事の対象外です。\n- **エンジン/部位:** 掲載されたZN6/ZC6のエンジンのバルブスプリング。\n- **生産時期:** 86は2012年3月12日〜2013年7月2日、BRZは2012年3月9日〜2013年7月2日。製作期間であり、期間内の全車が対象という意味ではありません。\n- **仕向け:** 日本。日本仕様の並行輸入車は元の市場のメーカーにも確認し、この範囲を海外向け届出の対象範囲として流用しません。",
           "issue": "2018年11月1日届出の4361では、バルブスプリングが折損し、異音・エンジン不調からエンストにつながるおそれが示されています。対象かどうかと、対策済みかどうかは別々に確認します。年式の一致だけでは確定できません。",
           "checks": [
-            "車台番号を非公開でトヨタ・スバルの届出と公式照会に突き合わせる。",
+            "車台番号を人に公開せずに、メーカーのリコール対象検索（86はトヨタ、BRZはスバル）に自分で入力し、届出4361を探す。2026年4月1日以降に行った改善は「実施済」と表示される。スバルの検索では、表示されるまでに2週間以上かかることがある。",
             "「リコール済み」という一言ではなく、届出番号（4361）と実施日の入った工場の記録を取得する。",
+            "2026年3月までに行った改善には、両社の図に目印が示されている。右ストラットタワー（ボンネットの中にある、前輪サスペンションの上側の取り付け部）の右側に塗った黄色いペイントである。2020年10月31日までの改善では、届出番号の書かれたリコールステッカーも貼られた。代表的な位置は、運転席ドアの開口部にある金具（ドアストライカー）の近くである。",
             "エンジンの異音・不調・エンストがあったかを売主に聞き、あれば別に診断を受ける。対策済みでもエンジン全体の状態を保証しない。"
           ]
         }
@@ -5008,7 +5014,7 @@
       "source_urls": [
         "https://toyota.jp/recall/campaign/250620.html"
       ],
-      "last_verified": "2026-11-03",
+      "last_verified": "2026-12-23",
       "filed": {},
       "localized": {
         "en": {
@@ -5018,7 +5024,7 @@
           "issue": "Frequent brake operation can wear the actuator's hydraulic-control valves earlier than expected. Several warning lights may remain on; continued use can lead to a warning buzzer and reduced braking assistance. This is a service campaign, not a recall notice or automatic authorization to replace every listed vehicle's parts.",
           "checks": [
             "Keep service campaign distinct from recall and warranty extension.",
-            "An asterisk (*) in Toyota's completion-status field is not proof of repair completion; request the actual inspection and repair records.",
+            "Toyota's recall lookup shows whether the campaign covers the car, but not whether the repair was done. Parts are replaced only when the warning lights stay on, so the completion-status field shows an asterisk (*). It is not proof of repair completion; request the actual inspection and repair records.",
             "Ask whether several brake-related warning lights have ever stayed on and what was diagnosed. Driving on with them can weaken the braking assistance. No warning today is not a repair receipt.",
             "Confirm the exact type designation, production date and current campaign conditions privately with Toyota. Do not post a full chassis number in a public prompt."
           ]
@@ -5030,7 +5036,7 @@
           "issue": "ブレーキ操作の頻度によって油圧制御用バルブが想定より早く摩耗し、複数の警告灯が点灯したままになることがあります。使用を続けると警告音や制動補助の低下に至るおそれがあります。これはサービスキャンペーンであり、リコールの届出や全掲載車の無条件交換を意味しません。",
           "checks": [
             "サービスキャンペーンとリコール・保証延長を区別する。",
-            "実施状況の「*」表示は修理完了の証明ではない。実際の点検・修理記録を求める。",
+            "トヨタのリコール等情報対象車両検索では、キャンペーンの対象かどうかは分かるが、修理が済んだかどうかは分からない。警告灯がついたままになったときだけ部品を交換するので、「実施状況」の欄には「*」と出る。この「*」は修理完了の証明ではない。実際の点検・修理記録を求める。",
             "ブレーキ関連の複数の警告灯がついたままになったことがあるかと、その診断内容を確認する。そのまま使い続けると、ブレーキの補助が弱まるおそれがある。現在消灯していることと修理実施は別。",
             "正確な型式・製作日・現在の条件をトヨタへ個別確認する。公開する質問に車台番号全体を記載しない。"
           ]
@@ -5105,7 +5111,8 @@
           "issue": "Vibration can detach the inadequately retained parking brake cable from its lever, leaving the parking brake inoperative. Toyota's remedy adds a retaining clip. This is separate from hydraulic brake actuator campaigns or other Prius recalls.",
           "checks": [
             "Ask specifically for the recall 3905 parking-cable remedy, not just a generic \"brake recall done\" statement. Do not try the parking brake on a slope; if you doubt that it holds, have a workshop check it.",
-            "Enter the chassis number in Toyota's recall lookup and look for recall 3905; a listed range can include vehicles outside the recall.",
+            "Enter the chassis number in Toyota's recall lookup and look for recall 3905. A repair done since 2026-04-01 is shown there as \"実施済\" (done). A listed range can include vehicles outside the recall.",
+            "For a repair before April 2026, Toyota's drawing shows a mark: yellow paint to the left of the chassis number stamped on the car. The position matters: yellow paint below the end of the number belongs to recall 4327 (engine-bay wiring), and above its fifth character to recall 4649 (seat belt warning). Repairs up to 2020-10-31 also left a recall sticker with the recall number, usually near the striker of the driver's door.",
             "Separate the parking-cable record from actuator, software, or other campaign records.",
             "Do not treat a 2017 registration as proof of 2017 production: recall 3905 covers cars built up to 2016-10-03. A car outside it can still have other recalls."
           ]
@@ -5117,7 +5124,8 @@
           "issue": "固定が不適切なケーブルが振動で作動レバーから外れ、駐車ブレーキが作動できなくなるおそれがあります。対策は固定用クリップの追加です。油圧ブレーキアクチュエータの対策や他のプリウスのリコールとは別に確認します。",
           "checks": [
             "「ブレーキのリコール済み」だけでなく、3905の駐車ケーブル対策の記録を求める。坂道で効きを試さない。保持に不安があれば、専門家に見てもらう。",
-            "トヨタのリコール対象検索に車台番号を入力し、届出3905を探す。届出の範囲には、対象外の車両も含まれる。",
+            "トヨタのリコール対象検索に車台番号を入力し、届出3905を探す。2026年4月1日以降に行った改善は「実施済」と表示される。届出の範囲には、対象外の車両も含まれる。",
+            "2026年3月までに行った改善には、トヨタの図に目印が示されている。車に打刻された車台番号の左側に塗った黄色いペイントである。位置まで確かめる。番号の末尾の下の黄色は4327（エンジンルームの配線）、5桁目の上の黄色は4649（シートベルトの警報）の目印である。2020年10月31日までの改善では、届出番号の書かれたリコールステッカーも貼られた。代表的な位置は、運転席ドアの開口部にある金具（ドアストライカー）の近くである。",
             "ケーブルの対策記録と、アクチュエータ・ソフト更新・他の対策の記録を分ける。",
             "2017年の初度登録から2017年製と決めない。3905の対象は、2016年10月3日までに作られた車である。対象外でも、ほかのリコールがないとは言えない。"
           ]
@@ -5147,7 +5155,7 @@
           "issue": "At worst, wiring in the engine bay can set the car on fire. That can happen when wires with damaged insulation short-circuit, heat up and burn. The damage comes from vibration on the road, on cars where the wiring touches the parts next to it. One stretch of the wiring has no protective cover, and whether it touches anything there depends on how the car was put together. Toyota says that it did not consider this variation well enough.",
           "checks": [
             "Enter the chassis number in Toyota's recall lookup and look for recall 4327. A repair done since 2026-04-01 is shown there as \"実施済\" (done), also for older notices like this one.",
-            "For an earlier repair, Toyota's drawing for this recall shows a mark: yellow paint below the end of the stamped chassis number. The position matters: on the same Prius, yellow paint to the left of the number belongs to recall 3905 (parking brake), and above its fifth character to recall 4649 (seat belt warning).",
+            "For a repair before April 2026, Toyota's drawing for this recall shows a mark: yellow paint below the end of the stamped chassis number. The position matters: on the same Prius, yellow paint to the left of the number belongs to recall 3905 (parking brake), and above its fifth character to recall 4649 (seat belt warning). Repairs up to 2020-10-31 also left a recall sticker with the recall number, usually near the striker of the driver's door.",
             "Ask for the dealer record of recall 4327, and whether protective material was added or the wiring was replaced. \"Inspected, no fault found\" does not show that the material was added.",
             "If the recall is still open, ask the dealer when you book whether the car should be used until then. The notice does not say.",
             "Go by the build date. A car first registered in the second half of 2018 can still be in range, and a chassis number inside a range is not proof that the car is covered.",
@@ -5161,7 +5169,7 @@
           "issue": "最悪の場合、エンジンルームの配線がもとで車が燃えるおそれがあります。危ないのは、被覆の傷ついた線どうしがショートし、熱を持って焼けることです。被覆を傷つけるのは走行中の振動で、配線が隣の部品に当たっている車で起こります。この配線には保護カバーのない部分があり、そこが当たるかどうかは、車ごとの組み付けの差によります。トヨタは、この差の検討が足りなかったとしています。",
           "checks": [
             "トヨタのリコール対象検索に車台番号を入力し、届出4327を探す。2026年4月1日以降に行った改善は、この届出のような以前のものでも「実施済」と表示される。",
-            "それより前の改善には、この届出の図に目印が示されている。車台番号の打刻の末尾の下に付ける、黄色のペイントである。位置まで確かめる。同じプリウスでも、打刻の左側の黄色は3905（駐車ブレーキ）、5桁目の上の黄色は4649（シートベルトの警報）の目印である。",
+            "2026年3月までに行った改善には、この届出の図に目印が示されている。車台番号の打刻の末尾の下に付ける、黄色のペイントである。位置まで確かめる。同じプリウスでも、打刻の左側の黄色は3905（駐車ブレーキ）、5桁目の上の黄色は4649（シートベルトの警報）の目印である。2020年10月31日までの改善では、届出番号の書かれたリコールステッカーも貼られた。代表的な位置は、運転席ドアの開口部にある金具（ドアストライカー）の近くである。",
             "販売店の作業記録で、4327として保護材を付けたのか、配線を取り替えたのかを確認する。「点検済み・異常なし」だけでは、保護材が付いたかどうか分からない。",
             "改善がまだなら、予約のときに、それまで車を使ってよいかを販売店に尋ねる。届出には書かれていない。",
             "製作日で判断する。初度登録が2018年の後半でも、範囲に入ることがある。車台番号が範囲内でも、対象とは限らない。",
@@ -5473,10 +5481,12 @@
           "scope": "- **Vehicles:** Sienta NSP170G, NSP172G, NCP175G and NHP170G (hybrid) rows in recall 5416, with type prefixes DBA, 5BA, 3BA, DAA and 6AA.\n- **Engines/components:** (1) the foot-operated parking brake pedal's mounting bolt; (2) the front pillar garnish clips, interior water entry and electrical connectors, including the power sliding door control.\n- **Production window:** 2015-05-12 to 2021-06-17. Rows built up to 2019-06-18 are listed for both (1) and (2); rows from 2019-06-18 to 2021-06-16 (2021-06-17 for NHP170G) are listed for (1) only. Use the exact chassis row.\n- **Markets:** Japan. Do not extend this entry to the later Sienta (MXPC/MXPL, 2022 on), which has separate notices, or to the JPN TAXI rows in the same notice.",
           "issue": "(1) The bolt fixing the parking brake pedal to the body may not be tightened enough and can loosen and fall out; in the worst case the parking brake cannot be operated. (2) The front pillar garnish clips may let water into the cabin over time, wetting and shorting connectors; electric door locks and other systems may misbehave and, in the worst case, a power sliding door could open while driving.",
           "checks": [
+            "Enter the chassis number in Toyota's recall lookup and look for recall 5416. A repair done since 2026-04-01 is shown there as \"実施済\" (done).",
             "Recall 5416 covers two faults: the bolt of the parking brake pedal, and front pillar clips that let in water, which can make a power sliding door open while driving. Ask for the completion record of both repairs, or the dealer's confirmation that only the bolt applies to this chassis number.",
             "Check the build date: a 2020 Sienta is listed for the bolt only, while a 2016 one is listed for both faults.",
             "Look for water marks near the front pillars and footwells, and test door locks and power sliding doors before buying.",
-            "Check the parking brake repair and the pillar clip repair, which includes a new program for the power sliding door, separately; a record for one does not prove the other."
+            "Check the parking brake repair and the pillar clip repair, which includes a new program for the power sliding door, separately; a record for one does not prove the other.",
+            "For a repair before April 2026, Toyota's drawings show a mark of its own for each of the two, yellow paint at the chassis number stamped on the car: above the first digit after the hyphen for the parking brake, and at the lower left of the number for the pillar clips. On a Sienta Hybrid, paint at the hyphen itself belongs to recall 5131 (water in the engine)."
           ]
         },
         "ja": {
@@ -5485,10 +5495,12 @@
           "scope": "- **車種:** 届出5416のシエンタ NSP170G、NSP172G、NCP175G、NHP170G（ハイブリッド）。型式の頭はDBA、5BA、3BA、DAA、6AAです。\n- **エンジン/部位:** (1) 足踏み式パーキングブレーキのペダルを固定するボルト。(2) フロントピラーガーニッシュの取付用クリップ、車内への浸水と電装品のコネクタ（電動スライドドアの制御を含む）。\n- **生産時期:** 2015年5月12日〜2021年6月17日。2019年6月18日までの行は(1)(2)の両方、2019年6月18日〜2021年6月16日（NHP170Gは6月17日）の行は(1)だけが対象です。該当する車台番号の行で判断します。\n- **仕向け:** 日本。2022年以降の新型シエンタ（MXPC/MXPL）は別の届出があり、同じ届出のJPN TAXIの行とともに、この項目を拡大適用しません。",
           "issue": "(1) パーキングブレーキのペダルをボデーに固定するボルトの締結力が不足しているものがあり、使用中に緩んで脱落し、最悪の場合パーキングブレーキを操作できなくなるおそれがあります。(2) フロントピラーガーニッシュのクリップの防水耐久性が不十分で、経年で車内に浸水してコネクタが被水・短絡し、電動ドアロックなどの作動不良や、最悪の場合、電動スライドドア装着車では走行中にスライドドアが開くおそれがあります。",
           "checks": [
+            "トヨタのリコール対象検索に車台番号を入力し、届出5416を探す。2026年4月1日以降に行った改善は「実施済」と表示される。",
             "リコール5416は、2つの不具合をまとめた届出である。1つはパーキングブレーキのペダルを固定するボルト、もう1つはフロントピラーのクリップで、そこから車内に水が入ると、走行中に電動スライドドアが開くおそれがある。両方の実施記録か、ボルトだけが対象であるという販売店の確認を求める。",
             "製作日を確認する。2020年製のシエンタはボルトだけ、2016年製は両方が対象として届出に載っている。",
             "購入前にフロントピラーや足元の水跡を確認し、ドアロックと電動スライドドアの動作を試す。",
-            "パーキングブレーキの修理と、ピラーのクリップの修理（電動スライドドアのプログラムの修正を含む）は、別々に確認する。一方の記録は、もう一方が済んだ証拠にならない。"
+            "パーキングブレーキの修理と、ピラーのクリップの修理（電動スライドドアのプログラムの修正を含む）は、別々に確認する。一方の記録は、もう一方が済んだ証拠にならない。",
+            "2026年3月までに行った改善には、トヨタの図に、2つの修理それぞれの目印が示されている。車に打刻された車台番号のところに塗った黄色いペイントで、パーキングブレーキはハイフンの次の数字の上、ピラーのクリップは番号の左下である。シエンタ ハイブリッドで、ハイフンの上にあるペイントは、別のリコール5131（エンジンへの浸水）の目印である。"
           ]
         }
       }
@@ -5870,7 +5882,7 @@
           "scope": "- **Vehicles:** All rows in recall 5910 are Subaru cars with the e-BOXER hybrid system: Forester 5AA-SKE (67,937 vehicles); Crosstrek 5AA-GUE (42,345) and 5AA-GUD (19,558); Impreza 5AA-GUE (8,382), 5AA-GUD (7,470) and 5AA-GTE (4,260); XV 5AA-GTE (28,055). Total 178,007 (4 types, 4 models). A second list names 1,651 older cars that may have been fitted with an affected tensioner as a replacement part: Forester 5AA-SKE (1,111) and XV 5AA-GTE (540).\n- **Engines/components:** Engine: the tensioner of the accessory belt.\n- **Production window:** 2020-06-12 to 2026-09-21 overall. Listed subranges: Forester SKE 2020-06-12 to 2025-06-02; Crosstrek GUE 2023-01-17 to 2026-09-04 and GUD 2023-01-17 to 2026-09-07; Impreza GUE 2023-04-03 to 2026-09-21, GUD 2023-04-04 to 2026-09-01 and GTE 2020-09-14 to 2023-03-08; XV GTE 2020-06-12 to 2022-12-17. Second list: Forester SKE 2018-08-28 to 2020-06-10, XV GTE 2018-09-13 to 2020-06-12. The notice says that the chassis ranges can include vehicles that are not covered.\n- **Markets:** Japan. Both lists are limited to cars with e-BOXER, and no other type code has a row. In addition, 462 belt tensioners shipped as service parts are covered (part number 23769AA090, shipped 2020-06-02 to 2026-09-23), because the cars they were fitted to could not be identified. The notice does not say which models these parts are for.",
           "issue": "The worst outcome is an engine that stops and will not start again. It begins at the tensioner that keeps the accessory belt tight. Subaru says that its design was not examined well enough: its components are too weak for the pull of the belt when the engine is started, so it can break. The same belt turns the water pump. If the car is driven on and the belt comes off, the pump stops, and that is when the coolant temperature warning light comes on.",
           "checks": [
-            "Enter the chassis number in Subaru's recall lookup. According to the notice, a completed car is shown there as \"実施済\" (done).",
+            "Enter the chassis number in Subaru's recall lookup. According to the notice, a completed car is shown there as \"実施済\" (done). This recall leaves no mark on the car: since 2026-04-01, Subaru uses the lookup instead. A finished repair can take two weeks or more to appear there.",
             "Ask for the dealer record of recall 5910 and check that it shows a replaced belt tensioner. A new belt alone does not show that the improved tensioner was fitted.",
             "Confirm the type on the inspection certificate: 5AA-SKE, 5AA-GUE, 5AA-GUD or 5AA-GTE. A chassis number inside a range is not proof that the car is covered. Of the Forester SKE and XV GTE built before mid-June 2020, the notice lists only 1,651 identified cars; others can still be covered if an affected tensioner was fitted later as a replacement part.",
             "If the car's belt tensioner was replaced from June 2020 on, ask the dealer whether part 23769AA090 was used. Such a car can be covered even though it is outside the listed ranges.",
@@ -5884,7 +5896,7 @@
           "scope": "- **車種:** 届出5910の行は、すべてe-BOXERを搭載したスバル車です。フォレスター 5AA-SKE（67,937台）、クロストレック 5AA-GUE（42,345台）・5AA-GUD（19,558台）、インプレッサ 5AA-GUE（8,382台）・5AA-GUD（7,470台）・5AA-GTE（4,260台）、XV 5AA-GTE（28,055台）。合計178,007台（4型式・4車種）。もう1つの表には、該当するテンショナーが交換部品として付いた可能性のある古い車1,651台が載っています（フォレスター 5AA-SKEが1,111台、XV 5AA-GTEが540台）。\n- **エンジン/部位:** 原動機。エンジンの補機ベルトの張りを保つベルトテンショナー。\n- **生産時期:** 全体では2020年6月12日〜2026年9月21日。掲載された区間は、フォレスターSKEが2020年6月12日〜2025年6月2日、クロストレックGUEが2023年1月17日〜2026年9月4日・GUDが2023年1月17日〜2026年9月7日、インプレッサGUEが2023年4月3日〜2026年9月21日・GUDが2023年4月4日〜2026年9月1日・GTEが2020年9月14日〜2023年3月8日、XV GTEが2020年6月12日〜2022年12月17日です。もう1つの表は、フォレスターSKEが2018年8月28日〜2020年6月10日、XV GTEが2018年9月13日〜2020年6月12日です。範囲に入る車台番号でも、対象でない車がありうると注記されています。\n- **仕向け:** 日本。どちらの表もe-BOXER搭載車に限られ、ほかの型式の行はありません。このほか、修理用の交換部品として出荷され、取り付け先の車両を特定できないベルトテンショナー462個（部品番号23769AA090、2020年6月2日〜2026年9月23日出荷）も対象です。どの車種用の部品かは書かれていません。",
           "issue": "最も悪いケースでは、エンジンが止まり、かけ直そうとしてもかからなくなるおそれがあります。発端は、補機ベルトの張りを保つテンショナーです。スバルは設計の検討が足りなかったとしており、エンジンをかけたときにベルトから伝わる力に対して部品の強度が足りず、壊れることがあります。同じベルトがウォーターポンプも回しています。壊れたまま乗り続けてベルトが外れると、ポンプが止まり、水温警告灯がつきます。",
           "checks": [
-            "スバルのリコール対象検索に車台番号を入力する。届出の資料によると、改善が済んだ車両は検索結果に「実施済」と表示される。",
+            "スバルのリコール対象検索に車台番号を入力する。届出の資料によると、改善が済んだ車両は検索結果に「実施済」と表示される。このリコールでは、車に目印が付かない。2026年4月1日以降、スバルは代わりに検索結果の表示を使っている。表示されるまでに2週間以上かかることがある。",
             "販売店の作業記録で、リコール5910としてベルトテンショナーを交換したことを確認する。ベルトだけの交換は、対策品が付いている証拠にならない。",
             "車検証の型式が5AA-SKE・5AA-GUE・5AA-GUD・5AA-GTEのどれかを確認する。車台番号が範囲内でも対象とは限らない。2020年6月中旬より前に作られたフォレスターSKEとXV GTEのうち、届出に載っているのは特定された1,651台だけだが、ほかの車も、対象の交換部品が後から付けられていれば対象になりうる。",
             "2020年6月以降にベルトテンショナーを交換したことがある車は、部品番号23769AA090が使われていないか販売店に確認する。届出の範囲の外でも対象になりうる。",

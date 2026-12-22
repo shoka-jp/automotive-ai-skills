@@ -34,7 +34,7 @@ The notice does not establish an individual failure probability. Listed vehicles
 ## Buyer checklist
 
 - Keep service campaign distinct from recall and warranty extension.
-- An asterisk (*) in Toyota's completion-status field is not proof of repair completion; request the actual inspection and repair records.
+- Toyota's recall lookup shows whether the campaign covers the car, but not whether the repair was done. Parts are replaced only when the warning lights stay on, so the completion-status field shows an asterisk (*). It is not proof of repair completion; request the actual inspection and repair records.
 - Ask whether several brake-related warning lights have ever stayed on and what was diagnosed. Driving on with them can weaken the braking assistance. No warning today is not a repair receipt.
 - Confirm the exact type designation, production date and current campaign conditions privately with Toyota. Do not post a full chassis number in a public prompt.
 
@@ -45,8 +45,9 @@ Japan-market 2015 Aqua NHP10: the seller calls a '*' campaign result proof that 
 ## Sources
 
 - [Toyota: service campaign started 2025-06-20, including warning-light conditions and the asterisk status](https://toyota.jp/recall/campaign/250620.html)
+- [Toyota: chassis-number lookup](https://www.toyota.co.jp/recall-search/dc/search)
 
-Sources checked: 2026-11-03. Recheck current official terms. Buyer questions are this project's evidence-review workflow, not a manufacturer repair procedure.
+Sources checked: 2026-12-23. Recheck current official terms. Buyer questions are this project's evidence-review workflow, not a manufacturer repair procedure.
 
 Related entries: [recall 4522, DC-DC converter of cars built in 2018](./toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter.md)
 

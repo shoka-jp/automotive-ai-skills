@@ -314,7 +314,7 @@ entries:
     campaign_ids: []
     source_urls:
     - https://toyota.jp/recall/campaign/250620.html
-    last_verified: '2026-11-03'
+    last_verified: '2026-12-23'
     files:
       en: toyota-aqua-nhp10-brake-actuator.md
       ja: toyota-aqua-nhp10-brake-actuator.ja.md
