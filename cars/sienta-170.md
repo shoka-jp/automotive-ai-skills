@@ -1,0 +1,7 @@
+---
+# Made by scripts/build_brief_data.py. Do not edit.
+layout: "car"
+car: "sienta-170"
+title: "Toyota Sienta 170 series: recalls and checks before buying"
+description: "Toyota Sienta 170 series for the Japanese market, built 2015–2021: recalls 5416 and 4522. What can happen, which codes and years, what to check before buying, and the official list."
+---

@@ -58,8 +58,24 @@
       </span>
     </div>
   </div>
+  {%- comment -%} An entry links to the pages of its cars, below its heading (_data/cars.json). {%- endcomment -%}
+  {%- assign entry_cars = nil -%}
+  {%- if langkey contains 'data/known-issues/' -%}
+    {%- assign entry_key = langkey | remove_first: 'data/known-issues/' -%}
+    {%- assign entry_cars = site.data.cars.entries[entry_key].on -%}
+  {%- endif %}
   <main class="doc">
+    {%- if entry_cars %}
+    {%- assign t = site.data.car_texts[pagelang] %}
+    {%- capture below_heading %}</h1>
+    <p class="car-note">{{ t.pages }}{{ t.colon }}
+      {%- for id in entry_cars %}
+      <a href="{{ '/cars/' | append: id | relative_url }}{% if pagelang == 'ja' %}.ja{% endif %}.html">{{ site.data.cars.cars[id].label[pagelang] }}</a>{% unless forloop.last %} · {% endunless %}
+      {%- endfor %}</p>{% endcapture %}
+    {{ content | replace_first: '</h1>', below_heading }}
+    {%- else %}
     {{ content }}
+    {%- endif %}
   </main>
   <footer class="shell-footer">
     <div class="bar">

@@ -1,0 +1,5 @@
+{%- comment -%} Codes with their build years: "JF3, JF4 (built 2017–2020); JH4 (built 2019–2024, 2026)" or 「JF3・JF4（2017〜2020年製）」.
+rows: from _data/cars.json; t: the words of the page language. {%- endcomment -%}
+{%- for row in include.rows -%}
+  {{ row.codes | join: include.t.joiner }}{{ include.t.open }}{% include car-years.html years=row.years t=include.t %}{{ include.t.close }}{% unless forloop.last %}{{ include.t.between }}{% endunless %}
+{%- endfor -%}

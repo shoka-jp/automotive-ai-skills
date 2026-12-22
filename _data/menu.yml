@@ -8,6 +8,7 @@ en:
   - {text: Try the builder, url: /tools/vehicle-brief.html}
   - {text: Skills, url: /skills/}
   - {text: Docs, url: /docs/}
+  - {text: Recalls by car, url: /cars/}
   - {text: Known issues, url: /data/known-issues/}
   - {text: Examples, url: /examples/}
   footer:
@@ -20,7 +21,7 @@ ja:
   menu:
   - {text: チェックメーカー, url: /tools/vehicle-brief.ja.html}
   - {text: 日本語ガイド, url: /docs/ja/}
-  - {text: 車種別の資料, url: /data/known-issues/README.ja.html}
+  - {text: 車種別のリコール, url: /cars/README.ja.html}
   - {text: スキル, url: /skills/README.ja.html}
   - {text: 会話の実例, url: /examples/README.ja.html}
   footer:

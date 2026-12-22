@@ -1,0 +1,7 @@
+{%- comment -%} "built 2019–2024, 2026" or 「2019〜2024・2026年製」 {%- endcomment -%}
+{{ include.t.built }}
+{%- for pair in include.years -%}
+  {{ pair[0] }}{% if pair[1] != pair[0] %}{{ include.t.dash }}{{ pair[1] }}{% endif %}{% unless forloop.last %}{{ include.t.joiner }}{% endunless %}
+{%- endfor -%}
+{{ include.t.built_after }}
+{%- comment -%} no line break at the end {%- endcomment -%}

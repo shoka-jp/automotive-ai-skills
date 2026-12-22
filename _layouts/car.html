@@ -1,0 +1,75 @@
+---
+layout: default
+---
+{%- comment -%} The page of a car: cars/<profile>.md has only front matter. scripts/build_car_pages.py makes it and
+_data/cars.json from the reviewed entries and profiles; the words are in _data/car_texts.yml. {%- endcomment -%}
+{%- assign lang = 'en' -%}{%- if page.path contains '.ja.' -%}{%- assign lang = 'ja' -%}{%- endif -%}
+{%- assign t = site.data.car_texts[lang] -%}
+{%- assign cars = site.data.cars -%}
+{%- assign car = cars.cars[page.car] -%}
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+  {"@type": "ListItem", "position": 1, "name": {{ t.index | jsonify }}, "item": {{ t.index_url | absolute_url | jsonify }}},
+  {"@type": "ListItem", "position": 2, "name": {{ car.label[lang] | jsonify }}}
+]}
+</script>
+<p class="car-crumbs"><a href="{{ t.index_url | relative_url }}">{{ t.index }}</a> › {{ car.maker[lang] }}</p>
+<h1>{{ page.title | escape | replace: '/', '/<wbr>' }}</h1>
+<p>{% if car.filed %}{{ t.lead }}{% else %}{{ t.lead_none }}{% endif %}</p>
+<div class="car-official">
+  <p><strong>{{ t.official }}</strong></p>
+  <ul>
+    {%- for row in car.codes %}
+    <li>{% for code in row.codes %}<a class="code" href="{{ cars.official | escape }}{{ code }}">{{ code }}</a> {% endfor %}<span>{% include car-years.html years=row.years t=t %}</span></li>
+    {%- endfor %}
+  </ul>
+  <p class="car-note">{{ t.official_text }}</p>
+</div>
+<p><a class="btn btn-primary" href="{{ t.builder | relative_url }}?vehicle={{ page.car }}&amp;task=buy">{{ t.brief }} →</a></p>
+
+<h2>{% if car.filed %}{{ t.notices }}{% else %}{{ t.notices_none }}{% endif %}</h2>
+<ol class="car-notices">
+  {%- for item in car.items %}
+  {%- assign entry = cars.entries[item.entry] %}
+  {%- assign text = entry[lang] %}
+  <li id="{{ item.entry }}">
+    <h3><a href="{{ text.url | relative_url }}">{{ text.event | escape }}</a></h3>
+    <ul>
+      {%- for notice in item.notices %}
+      <li><strong>{{ t.kinds[entry.kind] }} {{ notice.id }}</strong>{{ t.filed }}{% if lang == 'ja' %}{{ notice.filed | date: '%Y年%-m月%-d日' }}{% else %}{{ notice.filed }}{% endif %}{{ t.filed_after }}<br>{% include car-rows.html rows=notice.rows t=t %}</li>
+      {%- else %}
+      <li><strong>{{ t.kinds[entry.kind] }}</strong><br>{% include car-rows.html rows=item.rows t=t %}</li>
+      {%- endfor %}
+    </ul>
+    {%- if t.notes[entry.kind] %}
+    <p class="car-note">{{ t.notes[entry.kind] }}</p>
+    {%- endif %}
+    {%- if text.cars != car.label[lang] %}
+    <p><strong>{{ t.about }}{{ t.colon }}</strong>{{ text.cars | escape }}</p>
+    {%- endif %}
+    <p><strong>{{ t.first }}{{ t.colon }}</strong>{{ text.check | escape }}</p>
+    <p><a href="{{ text.url | relative_url }}">{{ t.full }} →</a></p>
+  </li>
+  {%- endfor %}
+</ol>
+
+<h2>{{ t.check }}</h2>
+<ul>
+  {%- for step in t.steps %}
+  <li>{{ step }}</li>
+  {%- endfor %}
+</ul>
+{%- if car.related.size > 0 %}
+
+<h2>{{ t.related }}</h2>
+<ul>
+  {%- for other in car.related %}
+  <li><a href="{{ '/cars/' | append: other | relative_url }}{% if lang == 'ja' %}.ja{% endif %}.html">{{ cars.cars[other].label[lang] }}</a></li>
+  {%- endfor %}
+</ul>
+{%- endif %}
+<p class="car-note">{{ t.checked }}{{ t.colon }}
+  {%- for day in car.checked -%}
+    {%- if lang == 'ja' -%}{{ day | date: '%Y年%-m月%-d日' }}{%- else -%}{{ day }}{%- endif -%}{%- unless forloop.last -%}{{ t.until }}{%- endunless -%}
+  {%- endfor -%}
+</p>

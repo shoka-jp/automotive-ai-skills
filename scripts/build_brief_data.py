@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Build the browser/CLI knowledge bundle from reviewed repository sources."""
+"""Build what the site makes of the reviewed entries and profiles: the bundle for the browser and the CLI
+(assets/data/vehicle-brief.json) and the pages of the cars (scripts/build_car_pages.py)."""
 import argparse
 import datetime
 import json
@@ -7,6 +8,9 @@ import re
 from pathlib import Path
 
 import yaml
+
+import build_car_pages
+import build_page_languages
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / 'assets/data/vehicle-brief.json'
@@ -138,13 +142,15 @@ def main():
     data = build()
     output = json.dumps(data, ensure_ascii=False, indent=2) + '\n'
     if args.check:
-        if not OUTPUT.is_file() or OUTPUT.read_text() != output:
+        if not OUTPUT.is_file() or OUTPUT.read_text() != output or build_car_pages.outdated(data):
             raise SystemExit('Stale brief data: run python scripts/build_brief_data.py')
     else:
         OUTPUT.parent.mkdir(parents=True, exist_ok=True)
         OUTPUT.write_text(output)
+        if build_car_pages.write(data):  # a page was added or removed
+            build_page_languages.write()
     print(f"OK: {len(data['profiles'])} vehicle profiles, {len(data['entries'])} reviewed references, "
-          f"{len(data['workflows'])} workflows; bundle {'checked' if args.check else 'written'}.")
+          f"{len(data['workflows'])} workflows; bundle and car pages {'checked' if args.check else 'written'}.")
 
 
 if __name__ == '__main__':

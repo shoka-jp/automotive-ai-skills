@@ -399,6 +399,26 @@ try {
       assert.equal(await staticPage.locator('#copy-handover').isVisible(), false);
     } finally { await noScript.close(); }
   }
+  // The pages of the cars: from the list to each page on a phone, and from a page to the builder with this car.
+  await page.setViewportSize({ width: 390, height: 844 });
+  const fits = () => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
+  for (const [lang, index, suffix] of [['en', 'cars/index.html', '.html'], ['ja', 'cars/README.ja.html', '.ja.html']]) {
+    await page.goto(base + index);
+    assert.ok(await fits(), index);
+    const links = await page.locator('.car-list a').evaluateAll(list => list.map(a => a.href));
+    assert.ok(links.length >= 34 && links.every(link => link.endsWith(suffix)), index);
+    for (const link of links) {
+      await page.goto(link);
+      assert.ok(await fits(), link);
+      assert.equal(await page.locator('html').getAttribute('lang'), lang);
+      assert.ok(await page.locator('.car-notices > li').count(), link);
+    }
+    await page.goto(base + 'cars/wagon-r' + suffix);
+    await page.screenshot({ path: `browser-artifacts/car-page-${lang}-390.png`, fullPage: true });
+    await page.locator('main .btn-primary').click();
+    await page.waitForFunction(() => document.querySelector('#generate') && !document.querySelector('#generate').disabled);
+    assert.equal(await page.locator('#vehicle').inputValue(), 'wagon-r');
+  }
   assert.deepEqual(errors, []);
-  console.log('OK: bilingual builders and OBD previews; copy/fallback, downloads, privacy, language switching, no-JS use, and mobile layout.');
+  console.log('OK: bilingual builders, car pages and OBD previews; copy/fallback, downloads, privacy, language switching, no-JS use, and mobile layout.');
 } finally { await browser.close(); server.close(); }
