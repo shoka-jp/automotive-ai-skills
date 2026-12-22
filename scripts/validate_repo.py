@@ -239,7 +239,7 @@ def check_published_counts() -> None:
         match = re.search(pattern, (ROOT / path).read_text(encoding="utf-8"))
         quoted = {kind: int(number) for kind, number in match.groupdict().items()} if match else None
         if quoted != actual:
-            fail(f"{path}: quotes {quoted}, but the data has {actual}")
+            fail(f"{path}: the sentence with the numbers says {quoted or 'nothing (not found)'}, but the data has {actual}")
 
 
 def main() -> int:

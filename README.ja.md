@@ -39,7 +39,7 @@ node scripts/vehicle_brief.mjs --vehicle JF3 --market Japan --year 2019 --lang j
 
 `--omit-notes` は履歴・相談内容を省略した旨の表示に置き換えます。車種や型式などは残ります。出力形式を指定しない場合は従来どおりAI質問文です。[CLIの使い方とオプション](./docs/vehicle-brief-cli.ja.md)。
 
-日本の中古車でよく見る車種では、メーカーと国土交通省の公式ページで確認したリコールなどの資料が付きます。それ以外の車でも、共通の手順と、型式ごとの公式リコール一覧へのリンクを使えます。[品質と限界](./docs/quality.ja.md) · [車種をリクエスト](https://github.com/shoka-jp/automotive-ai-skills/issues/new?template=vehicle-request.yml)
+日本の中古車でよく見る車種の一部には、メーカーと国土交通省の公式ページで確認したリコールなどの資料が付きます（順次追加中）。それ以外の車でも、共通の手順と、型式ごとの公式リコール一覧へのリンクを使えます。[品質と限界](./docs/quality.ja.md) · [車種をリクエスト](https://github.com/shoka-jp/automotive-ai-skills/issues/new?template=vehicle-request.yml)
 
 役立ったら、GitHubの **Star** で保存・応援していただけると嬉しいです。確認できた事例や訂正も歓迎します。
 
