@@ -20,7 +20,7 @@ El [Vehicle Brief Builder](../tools/vehicle-brief.html) (en inglés) reúne preg
 - Preguntas específicas para cada uno de los seis objetivos, también para vehículos sin referencias de modelo. La lista de comprobación para copiar o imprimir conserva los límites de las referencias y las fuentes, y no requiere ningún servicio de IA.
 - El funcionamiento en un navegador real en inglés y japonés: ejemplos, portapapeles y alternativa de copia manual, descargas separadas de la lista de comprobación y del prompt para la IA, cambios en los campos, exclusiones de fuentes, borrado y desbordamiento en pantallas de móvil.
 - Un paquete de datos generado que debe coincidir con los archivos fuente revisados, además de las comprobaciones existentes del repositorio, de los metadatos del sitio y de los enlaces.
-- Cada semana, una [vigilancia de llamadas a revisión](./recall-watch.es.md) lee los nuevos avisos del MLIT (el ministerio de transporte de Japón) y vuelve a leer las fuentes revisadas. Abre un issue cuando un aviso incluye un código de modelo revisado con años de producción que el perfil cubre, o cuando cambian las fechas o las cifras de una fuente. Un código revisado con otros años de producción aparece al principio de un resumen semanal para que alguien decida. No modifica los datos; una persona revisa cada indicio.
+- Cada semana, una [vigilancia de llamadas a revisión](./recall-watch.es.md) lee los nuevos avisos del MLIT (el ministerio de transporte de Japón) y vuelve a leer las fuentes revisadas. Abre un issue cuando un aviso incluye un código de modelo revisado con años de producción que el perfil cubre, o cuando cambian las fechas o las cifras de una fuente. Un código revisado con otros años de producción aparece al principio de un resumen semanal para que alguien decida. No modifica los datos; cada indicio se compara con el aviso oficial antes de cambiar una entrada.
 
 Puedes ejecutar las mismas comprobaciones en local con Python + PyYAML y Node.js 22 o posterior:
 
@@ -37,6 +37,12 @@ Las comprobaciones de navegador usan una compilación real de Jekyll en [CI](htt
 Superar las pruebas de software **no es precisión diagnóstica**, ni una puntuación de evaluación de IA, ni una validación clínica o de seguridad. La IA que se use después, su versión y las evidencias del vehículo del usuario varían. Los [casos de revisión de respuestas](../evals/answer-cases.yaml) (en inglés) especifican preguntas, distinciones obligatorias y afirmaciones inaceptables para revisar respuestas reales de una IA. Son escenarios redactados para la revisión, no reparaciones reales confirmadas; no se afirma ningún porcentaje de acierto de ningún modelo.
 
 La biblioteca completa tiene 35 entradas. El selector usa inicialmente **25 entradas con fuentes revisadas a través de 25 perfiles de vehículos del mercado japonés**. Las entradas antiguas de la comunidad siguen disponibles en la [base de datos completa](../data/known-issues/) (en inglés y japonés), pero no se insertan automáticamente hasta que se revisen sus fuentes y su alcance. Los demás vehículos pueden usar los flujos de trabajo generales sin referencias específicas del modelo.
+
+## Quién comprueba las referencias
+
+Cada entrada con fuentes revisadas se compara, antes de publicarse, con los avisos oficiales que enlaza: códigos, fechas de producción, cifras y condiciones. Gran parte de este trabajo, también en las entradas recientes y en su comprobación, se hace con ayuda de IA por encargo del mantenedor, que es responsable de lo que se publica. «Con fuentes revisadas» no significa que un mecánico o el fabricante hayan confirmado la entrada.
+
+Puede haber errores. Cada entrada enlaza sus fuentes e indica la fecha en que se comprobaron. Abre el aviso oficial antes de confiar en un código, una fecha o una cifra, y [avisa si algo no coincide](https://github.com/shoka-jp/automotive-ai-skills/issues/new?template=inaccuracy-report.yml) (el formulario está en inglés y japonés; puedes escribir en español).
 
 ## Cómo un hallazgo se convierte en una mejora
 
