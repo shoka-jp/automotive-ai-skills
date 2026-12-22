@@ -78,6 +78,9 @@ try {
       return rect.top >= 0 && rect.top < window.innerHeight / 2;
     }, null, { timeout: 5000 });
     assert.match(await card.locator('.small').textContent(), /5823/);
+    assert.equal(await page.getByRole('article', { name: await card.locator('h3').textContent() }).count(), 1, 'A screen reader names the card');
+    await page.goBack();
+    assert.equal(await lines.last().evaluate(node => document.activeElement === node), true, 'Back returns the keyboard position to the line');
     assert.equal(await page.locator('#result').isVisible(), true, 'The brief stays open');
     await page.setViewportSize({ width: 1365, height: 1000 });
     assert.ok((await page.locator('#output').inputValue()).includes('5823'));

@@ -170,27 +170,27 @@ test('all six goals provide a human checklist with or without model references',
     }
   }
 });
-// The checklist is read on a phone or printed, so it carries only what is needed on the spot. The scope, the problem and
-// the sources, almost half of the text before, are behind the link to the full entry; the assistant still gets them all.
-test('human checklists keep the points to check, the review date and the full entry, and leave scope and sources to it', () => {
+// The checklist is read on a phone or printed, so it carries only what is needed on the spot. The scope and the problem,
+// almost half of the text before, are behind the link to the full entry; the assistant still gets them.
+test('human checklists keep the points to check, the review date and all links, and leave the scope to the full entry', () => {
   for (const profile of data.profiles) for (const lang of ['en', 'ja']) {
     const { references, text, worksheetText } = makeBrief(data, { vehicle: profile.id, market: 'Japan', task: 'buy', lang }, options);
     for (const entry of references) {
       const { title, path, scope, issue, checks } = entry.localized[lang];
       for (const value of [`### ${title}\n${messages[lang][entry.evidence_type]}\n`, `: ${entry.last_verified}\n`, `: https://shoka-jp.github.io/automotive-ai-skills/${path}\n`,
-        ...entry.campaign_ids, ...checks.map(check => `- ${check}\n`)]) {
+        ...entry.campaign_ids, ...checks.map(check => `- ${check}\n`), ...entry.source_urls.map(url => `- ${url}\n`)]) {
         for (const kind of [text, worksheetText]) assert.ok(kind.includes(value), `${entry.id} ${lang}: ${value}`);
       }
-      for (const value of [scope, issue, ...entry.source_urls.map(url => `- ${url}\n`)]) {
+      for (const value of [scope, issue]) {
         assert.ok(text.includes(value) && !worksheetText.includes(value), `${entry.id} ${lang}: ${value}`);
       }
     }
     assert.ok(worksheetText.includes(messages[lang].details) && !text.includes(messages[lang].details), profile.id);
   }
 });
-test('the references start with one line for each attached entry, the most serious first', () => {
+test('the references start with one line for each attached entry, by severity', () => {
   for (const [lang, ...lines] of [
-    ['en', '1. Recall 3765, 3162: Suzuki Wagon R MH23S — two air conditioner recalls', '2. Recall 2673: ', '3. Recall 4154: ', '4. Warranty extension: Suzuki Wagon R MH23S — evaporator'],
+    ['en', '1. Recalls 3765, 3162: Suzuki Wagon R MH23S — two air conditioner recalls', '2. Recall 2673: ', '3. Recall 4154: ', '4. Warranty extension: Suzuki Wagon R MH23S — evaporator'],
     ['ja', '1. リコール 3765, 3162：スズキ ワゴンR MH23S — エアコンのリコール2件', '2. リコール 2673：', '3. リコール 4154：', '4. 保証期間延長：スズキ・ワゴンR MH23S — エバポレータ']]) {
     const brief = makeBrief(data, { vehicle: 'wagon-r', code: 'MH23S', year: '2010', market: 'Japan', task: 'buy', lang }, options);
     for (const text of [brief.text, brief.worksheetText]) {

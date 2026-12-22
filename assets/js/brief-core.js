@@ -83,7 +83,7 @@ export function selectReferences(data, input) {
   if (year && !variants.some(v => year >= v.years[0] && year <= v.years[1])) {
     return { status: 'outside-years', profile, references: [] };
   }
-  // The most serious first; entries of the same severity keep the order of the profile.
+  // By severity; entries of the same severity, which is the usual case, keep the order of the profile.
   const entries = profile.entry_ids.map(id => data.entries[id]).sort((a, b) => SEVERITIES.indexOf(a.severity) - SEVERITIES.indexOf(b.severity));
   const applies = entry => entryApplies(profile, entry.id, code, year);
   return { status: 'candidate', profile, references: entries.filter(applies), omitted: entries.filter(entry => !applies(entry)) };
@@ -118,8 +118,8 @@ export const messages = {
   en: {
     candidate: 'Reference candidates only. Exact production dates, variant and chassis lookup are still required; this does not confirm recall eligibility or completion.',
     'not-complete': 'This is not a complete list: it contains only the notices this project has reviewed, and the car can have other recalls. Compare it with the official list.',
-    overview: 'Recalls and other notices to ask about, most serious first',
-    details: 'The full entry linked below each one tells which cars and build dates it covers, describes the problem and names the official sources.',
+    overview: 'Recalls and other notices to ask about',
+    details: 'The full entry linked below each one tells which cars and build dates it covers and describes the problem.',
     official: 'Official recall list (Japanese)',
     'official-note': 'The transport ministry lists recalls and improvement measures for cars sold in Japan. Wait until rows appear or the page says 該当するリコール届出情報はありません (nothing found); before that it shows 0 件 (0 results). Check the model name in each row, because other vehicles with a similar code appear too. In the notice number, リ stands for a recall and 改 for an improvement measure. The first page shows ten rows, and recent notices may still be missing. Nothing found does not mean that there is no recall: ask the manufacturer with the chassis number.',
     'official-code': 'Notices for model code', 'official-search': 'Search with the full model code from the registration (with DBA- or similar)',
@@ -137,8 +137,8 @@ export const messages = {
   ja: {
     candidate: '関連資料の候補です。正確な製作日・仕様・車台番号の個別照会が必要であり、リコール対象や対策完了の判定ではありません。',
     'not-complete': 'この車のリコールをすべて載せたものではありません。このプロジェクトが確認した届出だけなので、ほかにもリコールがありえます。公式の一覧と見比べてください。',
-    overview: '確認したいリコールなど（重大なものから順に）',
-    details: '対象の車と製造期間、問題の詳しい内容、公式の出典は、それぞれの「全文」のリンク先にあります。',
+    overview: '確認したいリコールなど',
+    details: '対象の車と製造期間、問題の詳しい内容は、それぞれの「全文」のリンク先にあります。',
     official: '公式のリコール一覧',
     'official-note': '日本で販売された車のリコールと改善対策は、国土交通省の一覧で確認できます。表が出るか「該当するリコール届出情報はありません」と出るまで待ってください（それまでは「0 件」と表示されます）。似た型式の別の車も載るので、通称名（車名）を確かめてください。届出番号の「リ」はリコール、「改」は改善対策です。1ページ目は10件までで、最近の届出はまだ載っていないことがあります。見つからなくても、リコールがないとは言えません。車台番号を伝えてメーカーに確認してください。',
     'official-code': '型式ごとの届出一覧', 'official-search': '車検証の型式で検索（「DBA-」なども含めて入力）',
@@ -155,9 +155,10 @@ export const messages = {
   },
 };
 
-/** What to ask for: "Recall 3765, 3162", or only the kind when there is no notice number. */
+/** What to ask for: "Recalls 3765, 3162", or only the kind when there is no notice number. */
 export function noticeName(entry, lang) {
-  return [NOTICE_KINDS[lang][entry.evidence_type], entry.campaign_ids.join(', ')].filter(Boolean).join(' ');
+  const kind = NOTICE_KINDS[lang][entry.evidence_type] + (lang === 'en' && entry.campaign_ids.length > 1 ? 's' : '');
+  return [kind, entry.campaign_ids.join(', ')].filter(Boolean).join(' ');
 }
 const NOTICE_KINDS = {
   en: { recall: 'Recall', improvement_measure: 'Improvement measure', service_campaign: 'Service campaign', warranty_extension: 'Warranty extension', manufacturer_specification: 'Manufacturer information' },
@@ -223,7 +224,7 @@ export function makeBrief(data, input, options = {}) {
   // One line for each attached entry comes first, so that the reader sees at once what to ask about.
   const overview = result.references.length ? ['', `### ${messages[lang].overview}`,
     ...result.references.map((entry, i) => `${i + 1}. ${noticeName(entry, lang)}${ja ? '：' : ': '}${entry.localized[lang].title}`)] : [];
-  // On the spot a reader needs the points to check; the assistant also gets the scope, the problem and every source.
+  // On the spot a reader needs the points to check and the maker's pages; the assistant also gets the scope and the problem.
   const reference = (entry, full) => {
     const local = entry.localized[lang];
     const ageDays = (Date.parse(today) - Date.parse(entry.last_verified)) / 86400000;
@@ -232,7 +233,7 @@ export function makeBrief(data, input, options = {}) {
       ...(entry.campaign_ids.length ? [`${ja ? '届出番号' : 'Notice IDs'}: ${entry.campaign_ids.join(', ')}`] : []),
       ...(ageDays > 180 ? [ja ? '確認日から180日を超えています。最新の公式情報を再確認してください。' : 'More than 180 days since source review. Recheck the current official notice.'] : []),
       ...(full ? ['', local.scope, '', local.issue] : []), '', ...local.checks.map(c => `- ${c}`),
-      '', `${ja ? '全文' : 'Full entry'}: ${SITE}${local.path}`, ...(full ? entry.source_urls.map(url => `- ${url}`) : [])];
+      '', `${ja ? '全文' : 'Full entry'}: ${SITE}${local.path}`, ...entry.source_urls.map(url => `- ${url}`)];
   };
   const omitted = result.omitted ?? [];
   // Named, not hidden: a registration year or an uncertain code can put the car in these rows.

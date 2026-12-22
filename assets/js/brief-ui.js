@@ -89,6 +89,12 @@ function overview(result) {
   $('overview').append(box);
 }
 
+// "Back" from a card returns to the overview; so does the keyboard position, to the line that led there.
+addEventListener('hashchange', event => {
+  const card = new URL(event.oldURL).hash;
+  if (card && !location.hash) [...$('overview').querySelectorAll('a')].find(line => line.hash === card)?.focus({ preventScroll: true });
+});
+
 function referenceCards(result) {
   $('references').replaceChildren();
   if (result.official) {
@@ -108,7 +114,10 @@ function referenceCards(result) {
     article.id = entry.id;
     article.tabIndex = -1; // the overview moves the keyboard and screen-reader position here
     article.append(element('p', messages[lang][entry.evidence_type], 'reference-kind'));
-    article.append(element('h3', local.title));
+    const heading = element('h3', local.title);
+    heading.id = entry.id + '-title';
+    article.setAttribute('aria-labelledby', heading.id);
+    article.append(heading);
     const ids = entry.campaign_ids.length ? t('Notice IDs: ', '届出番号：') + entry.campaign_ids.join(', ') + ' · ' : '';
     article.append(element('p', ids + t('Sources checked: ', '出典確認日：') + entry.last_verified, 'muted small'));
     const list = element('ul', undefined, 'check-list');
