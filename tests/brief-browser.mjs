@@ -4,9 +4,17 @@ import { readFile, mkdir } from 'node:fs/promises';
 import { resolve, extname } from 'node:path';
 import { createRequire } from 'node:module';
 import assert from 'node:assert/strict';
+import { selectReferences } from '../assets/js/brief-core.js';
 const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const root = resolve(process.argv[2] || '_site');
+// The page must show one card for each reference that the selection gives; which ones these are is tested in brief.test.js.
+const data = JSON.parse(await readFile(resolve(root, 'assets/data/vehicle-brief.json'), 'utf8'));
+const cardsFor = (vehicle, code, year) => {
+  const { length } = selectReferences(data, { vehicle, code, year, market: 'Japan', chosen: true }).references;
+  assert.ok(length > 0, `${vehicle} ${code} ${year}: the example needs a reference`);
+  return length;
+};
 const server = createServer(async (req, res) => {
   try {
     const pathname = decodeURIComponent(new URL(req.url, 'http://local').pathname);
@@ -251,7 +259,7 @@ try {
     await page.fill('#year', '2013');
     await page.click('#generate');
     assert.equal(await page.locator('#code').inputValue(), '');
-    assert.equal(await page.locator('.reference-card').count(), 2);
+    assert.equal(await page.locator('.reference-card').count(), cardsFor('wagon-r', '', '2013'));
     assert.equal(await page.locator('.reference-kind').last().textContent(), lang === 'ja'
       ? '保証期間延長（リコールではありません）。2012年までに製造された車が対象' : 'Warranty extension — not a recall; for cars built in 2012 or earlier');
     // A profile with several notices shows one card per notice.
@@ -261,18 +269,16 @@ try {
     await page.click('#generate');
     assert.equal(await page.locator('.reference-card').count(), 3);
     for (const n of ['5350', '5351', '5352']) assert.ok((await page.locator('#output').inputValue()).includes(n), n);
-    for (const [vehicle, code, year, marker, cards] of [
-      ['aqua', 'NHP10H', '2020', lang === 'ja' ? 'サービスキャンペーン（リコールではありません）' : 'Service campaign — not a recall', 1],
-      // Parking brake recall 3905 and wiring recall 4327.
-      ['prius-50', 'ZVW51', '2016', '3905', 2],
-      // Fuel-pump recall 5423, its rework recall 5823 and brake measure 683.
-      ['fit-gk-gp', 'GP5', '2018', '5823', 3],
+    for (const [vehicle, code, year, marker] of [
+      ['aqua', 'NHP10H', '2020', lang === 'ja' ? 'サービスキャンペーン（リコールではありません）' : 'Service campaign — not a recall'],
+      ['prius-50', 'ZVW51', '2016', '3905'],
+      ['fit-gk-gp', 'GP5', '2018', '5823'],
     ]) {
       await page.selectOption('#vehicle', vehicle);
       await page.selectOption('#code', code);
       await page.fill('#year', year);
       await page.click('#generate');
-      assert.equal(await page.locator('.reference-card').count(), cards);
+      assert.equal(await page.locator('.reference-card').count(), cardsFor(vehicle, code, year));
       assert.ok((await page.locator('#output').inputValue()).includes(marker));
       if (vehicle === 'aqua') {
         assert.equal(await page.locator('.reference-kind').textContent(), marker);
