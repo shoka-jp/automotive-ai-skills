@@ -4,7 +4,7 @@
 
 ## Scope
 
-- **Vehicles:** Fit DBA-GK3/GK4/GK5/GK6 and DAA-GP5/GP6 rows in recall 5423, including the hybrid variants.
+- **Vehicles:** Fit DBA-GK3/GK4/GK5/GK6 and DAA-GP5/GP6 rows in recall 5423 (filed 2023-12-08), including the hybrid variants.
 - **Engines/components:** Low-pressure fuel pump impeller; not the i-DCD transmission.
 - **Production window:** The Fit rows contain separate subranges within 2017-06-20 to 2019-09-10. All six codes have listed production in 2017–2019, but their exact dates and chassis ranges differ.
 - **Markets:** Japan. Do not reuse N-BOX ranges, or extend this entry to GE/GR Fit or overseas Jazz.
@@ -45,7 +45,7 @@ Japan-market 2018 Fit Hybrid GP5: the seller has a transmission repair invoice a
 ## Sources
 
 - [Honda: recall 5423, corrected 2024-06-14 and updated 2025-02-05](https://www.honda.co.jp/recall/auto/info/231208_5423.html)
-- [MLIT: correction to recall 5423, 2024-06-14](https://www.mlit.go.jp/report/press/jidosha08_hh_005150.html)
+- [MLIT: correction of 2024-06-14 to recall 5423](https://www.mlit.go.jp/report/press/jidosha08_hh_005150.html)
 
 Sources checked: 2026-11-03. Recheck current official status. Buyer questions are this project's evidence-review workflow.
 

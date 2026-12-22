@@ -4,7 +4,7 @@
 
 ## Scope
 
-- **Vehicles:** FREED and FREED+ DBA-GB5/GB6 and DAA-GB7/GB8 rows in recall 5423, including the hybrid GB7/GB8.
+- **Vehicles:** FREED and FREED+ DBA-GB5/GB6 and DAA-GB7/GB8 rows in recall 5423 (filed 2023-12-08), including the hybrid GB7/GB8.
 - **Engines/components:** Low-pressure fuel pump impeller; not the hybrid transmission.
 - **Production window:** The Freed rows lie within 2017-07-07 to 2019-09-05: GB5 2017-07-07 to 2019-08-09, GB6 2017-07-18 to 2019-08-28, GB7 2017-07-11 to 2019-09-05 and GB8 2017-07-25 to 2019-09-04, each split into chassis-number rows. Use the exact row, not these outer dates.
 - **Markets:** Japan. Do not extend this entry to the earlier GB3/GB4 Freed, to GB5–GB8 built outside the listed rows, or to the later Freed generation.
@@ -45,7 +45,7 @@ Japan-market 2018 Freed+ Hybrid GB7: the seller says "the recalls were done at t
 ## Sources
 
 - [Honda: recall 5423, corrected 2024-06-14 and updated 2025-02-05](https://www.honda.co.jp/recall/auto/info/231208_5423.html)
-- [MLIT: correction to recall 5423, 2024-06-14](https://www.mlit.go.jp/report/press/jidosha08_hh_005150.html)
+- [MLIT: correction of 2024-06-14 to recall 5423](https://www.mlit.go.jp/report/press/jidosha08_hh_005150.html)
 
 Sources checked: 2026-11-29. Recheck current official status. Buyer questions are this project's evidence-review workflow.
 

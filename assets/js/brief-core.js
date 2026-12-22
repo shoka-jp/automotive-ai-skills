@@ -83,21 +83,39 @@ export function selectReferences(data, input) {
   if (year && !variants.some(v => year >= v.years[0] && year <= v.years[1])) {
     return { status: 'outside-years', profile, references: [] };
   }
-  // By severity; entries of the same severity, which is the usual case, keep the order of the profile.
-  const entries = profile.entry_ids.map(id => data.entries[id]).sort((a, b) => SEVERITIES.indexOf(a.severity) - SEVERITIES.indexOf(b.severity));
-  const applies = entry => entryApplies(profile, entry.id, code, year);
-  return { status: 'candidate', profile, references: entries.filter(applies), omitted: entries.filter(entry => !applies(entry)) };
+  const references = [], omitted = [];
+  for (const id of profile.entry_ids) {
+    const entry = data.entries[id];
+    // A reference that is left out is named with all the notices that have a row for this vehicle.
+    if (entryApplies(profile, id, code, year)) references.push({ ...entry, notices: noticesFor(profile, entry, code, year) });
+    else omitted.push({ ...entry, notices: noticesFor(profile, entry) });
+  }
+  return { status: 'candidate', profile, references: references.sort(seriousAndNewFirst), omitted: omitted.sort(seriousAndNewFirst) };
 }
-const SEVERITIES = ['critical', 'major', 'annoyance'];
+
+// An unknown code or year never narrows the selection.
+const covers = (windows, code, year, late = 0) =>
+  windows.some(w => (!code || w.code === code) && (!year || (year >= w.years[0] && year <= w.years[1] + late)));
 
 // A reference whose rows cover only some codes or years of the profile lists them in
-// entry_windows. It is left out only when the known code or year falls outside every window;
-// an unknown code or year never narrows the selection.
-function entryApplies(profile, id, code, year) {
-  const windows = profile.entry_windows?.[id];
-  if (!windows) return true;
-  return windows.some(w => (!code || w.code === code) && (!year || (year >= w.years[0] && year <= w.years[1])));
+// entry_windows. It is left out only when the known code or year falls outside every window.
+const entryApplies = (profile, id, code, year) => !profile.entry_windows?.[id] || covers(profile.entry_windows[id], code, year);
+
+// The notices of a reference that can apply, newest first. If it has several, notice_windows lists the codes and
+// years of each. Many people enter the year of registration, and a car can be registered in the year after it was
+// built. A number that is left out is easier to miss than a whole reference, so it stays for one more year.
+function noticesFor(profile, entry, code, year) {
+  const windows = profile.notice_windows?.[entry.id];
+  return entry.campaign_ids.filter(id => !windows || covers(windows[id], code, year, 1))
+    .map(id => ({ id, filed: entry.filed[id] })).sort((a, b) => newestFirst(a.filed, b.filed));
 }
+
+// ISO dates compare as text. A reference without a notice number has no date and comes last within its severity;
+// equal ones keep the order of the profile.
+const newestFirst = (a = '', b = '') => (a < b) - (a > b);
+const SEVERITIES = ['critical', 'major', 'annoyance'];
+const seriousAndNewFirst = (a, b) => SEVERITIES.indexOf(a.severity) - SEVERITIES.indexOf(b.severity) ||
+  newestFirst(a.notices[0]?.filed, b.notices[0]?.filed);
 
 // The transport ministry's own list of notices for each model code, whether or not this project covers the car.
 // Its search finds every code that contains the text. A hyphen in front stands for a prefix that was not given:
@@ -118,7 +136,8 @@ export const messages = {
   en: {
     candidate: 'Reference candidates only. Exact production dates, variant and chassis lookup are still required; this does not confirm recall eligibility or completion.',
     'not-complete': 'This is not a complete list: it contains only the notices this project has reviewed, and the car can have other recalls. Compare it with the official list.',
-    overview: 'Recalls and other notices to ask about',
+    overview: 'Recalls and other notices to ask about', 'newest-first': ' (newest first)', 'serious-first': ' (most serious first, then newest)',
+    'other-notices': 'Other notices in this entry, for other cars or build dates',
     details: 'The full entry linked below each one tells which cars and build dates it covers and describes the problem.',
     official: 'Official recall list (Japanese)',
     'official-note': 'The transport ministry lists recalls and improvement measures for cars sold in Japan. Wait until rows appear or the page says 該当するリコール届出情報はありません (nothing found); before that it shows 0 件 (0 results). Check the model name in each row, because other vehicles with a similar code appear too. In the notice number, リ stands for a recall and 改 for an improvement measure. The first page shows ten rows, and recent notices may still be missing. Nothing found does not mean that there is no recall: ask the manufacturer with the chassis number.',
@@ -137,7 +156,8 @@ export const messages = {
   ja: {
     candidate: '関連資料の候補です。正確な製作日・仕様・車台番号の個別照会が必要であり、リコール対象や対策完了の判定ではありません。',
     'not-complete': 'この車のリコールをすべて載せたものではありません。このプロジェクトが確認した届出だけなので、ほかにもリコールがありえます。公式の一覧と見比べてください。',
-    overview: '確認したいリコールなど',
+    overview: '確認したいリコールなど', 'newest-first': '（新しい順）', 'serious-first': '（重大なものが先、同じ程度なら新しい順）',
+    'other-notices': 'この資料のほかの届出（別の車や製造時期が対象）',
     details: '対象の車と製造期間、問題の詳しい内容は、それぞれの「全文」のリンク先にあります。',
     official: '公式のリコール一覧',
     'official-note': '日本で販売された車のリコールと改善対策は、国土交通省の一覧で確認できます。表が出るか「該当するリコール届出情報はありません」と出るまで待ってください（それまでは「0 件」と表示されます）。似た型式の別の車も載るので、通称名（車名）を確かめてください。届出番号の「リ」はリコール、「改」は改善対策です。1ページ目は10件までで、最近の届出はまだ載っていないことがあります。見つからなくても、リコールがないとは言えません。車台番号を伝えてメーカーに確認してください。',
@@ -155,15 +175,34 @@ export const messages = {
   },
 };
 
-/** What to ask for: "Recalls 3765, 3162", or only the kind when there is no notice number. */
+/** The numbers that can apply, with their filing dates: "4594, 4595 (filed 2019-10-31), 3769 (2016-02-19)". */
+export function noticeNumbers(entry, lang) {
+  const ja = lang === 'ja', days = new Map();
+  for (const { id, filed } of entry.notices) days.set(filed, [...days.get(filed) ?? [], id]);
+  // Notices of the same day share one date, and only the first date says what it is.
+  return [...days].map(([filed, ids], i) => ja
+    ? `${ids.join('・')}（${filed.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, '$1年$2月$3日')}${i ? '' : '届出'}）`
+    : `${ids.join(', ')} (${i ? '' : 'filed '}${filed})`).join(ja ? '、' : ', ');
+}
+
+/** The numbers of an entry that were left out: its points to check still mention them. */
+export const otherNotices = entry => entry.campaign_ids.filter(id => !entry.notices.some(notice => notice.id === id));
+
+/** What to ask for: "Recalls 3765 (filed 2016-03-03), 3162 (2013-06-06)", or only the kind when there is no notice number. */
 export function noticeName(entry, lang) {
-  const kind = NOTICE_KINDS[lang][entry.evidence_type] + (lang === 'en' && entry.campaign_ids.length > 1 ? 's' : '');
-  return [kind, entry.campaign_ids.join(', ')].filter(Boolean).join(' ');
+  const kind = NOTICE_KINDS[lang][entry.evidence_type] + (lang === 'en' && entry.notices.length > 1 ? 's' : '');
+  return [kind, noticeNumbers(entry, lang)].filter(Boolean).join(' ');
 }
 const NOTICE_KINDS = {
   en: { recall: 'Recall', improvement_measure: 'Improvement measure', service_campaign: 'Service campaign', warranty_extension: 'Warranty extension', manufacturer_specification: 'Manufacturer information' },
   ja: { recall: 'リコール', improvement_measure: '改善対策', service_campaign: 'サービスキャンペーン', warranty_extension: '保証期間延長', manufacturer_specification: 'メーカー資料' },
 };
+
+/** The heading of the overview names the order that is true for this car. Most cars have only equally serious entries. */
+export function overviewTitle(references, lang) {
+  const order = new Set(references.map(entry => entry.severity)).size > 1 ? 'serious-first' : 'newest-first';
+  return messages[lang].overview + (references.length > 1 ? messages[lang][order] : '');
+}
 
 // The calendar date where the brief is made (YYYY-MM-DD). toISOString() gives the UTC date,
 // which in Japan reads as the previous day until 09:00.
@@ -222,26 +261,29 @@ export function makeBrief(data, input, options = {}) {
   const notes = [messages[lang][result.status], ...(partial ? [messages[lang]['not-complete']] : []),
     ...(result.listed ? [messages[lang]['listed-code'].replace('CODE', normalizeCode(input.code)).replace('NAME', result.listed.label[lang])] : [])];
   // One line for each attached entry comes first, so that the reader sees at once what to ask about.
-  const overview = result.references.length ? ['', `### ${messages[lang].overview}`,
+  const overview = result.references.length ? ['', `### ${overviewTitle(result.references, lang)}`,
     ...result.references.map((entry, i) => `${i + 1}. ${noticeName(entry, lang)}${ja ? '：' : ': '}${entry.localized[lang].title}`)] : [];
   // On the spot a reader needs the points to check and the maker's pages; the assistant also gets the scope and the problem.
   const reference = (entry, full) => {
     const local = entry.localized[lang];
     const ageDays = (Date.parse(today) - Date.parse(entry.last_verified)) / 86400000;
+    const others = otherNotices(entry);
     return ['', `### ${local.title}`, `${messages[lang][entry.evidence_type]}`,
       `${ja ? '出典確認日' : 'Sources checked'}: ${entry.last_verified}`,
-      ...(entry.campaign_ids.length ? [`${ja ? '届出番号' : 'Notice IDs'}: ${entry.campaign_ids.join(', ')}`] : []),
+      ...(entry.notices.length ? [`${ja ? '届出番号' : 'Notice IDs'}: ${noticeNumbers(entry, lang)}`] : []),
+      ...(others.length ? [`${messages[lang]['other-notices']}: ${others.join(', ')}`] : []),
       ...(ageDays > 180 ? [ja ? '確認日から180日を超えています。最新の公式情報を再確認してください。' : 'More than 180 days since source review. Recheck the current official notice.'] : []),
       ...(full ? ['', local.scope, '', local.issue] : []), '', ...local.checks.map(c => `- ${c}`),
       '', `${ja ? '全文' : 'Full entry'}: ${SITE}${local.path}`, ...entry.source_urls.map(url => `- ${url}`)];
   };
   const omitted = result.omitted ?? [];
+  const numbers = entry => entry.notices.map(notice => notice.id).join(', ');
   // Named, not hidden: a registration year or an uncertain code can put the car in these rows.
   const notAttached = omitted.length ? ['', ja ? '### 添付していない資料' : '### Not attached',
     ja ? '次の資料は、この車種のうち入力とは別の型式・製造年だけが対象です。入力した年が初度登録年やモデル年の場合や、型式が不確かな場合は、こちらも確認してください。'
       : 'These references cover only other codes or production years of this vehicle, not the ones entered. If the year is a registration or model year, or the code is uncertain, check them as well.',
     ...omitted.map(entry => `- ${entry.localized[lang].title}` +
-      (entry.campaign_ids.length ? (ja ? `（届出番号 ${entry.campaign_ids.join(', ')}）` : ` (notice ${entry.campaign_ids.join(', ')})`) : '') +
+      (entry.notices.length ? (ja ? `（届出番号 ${numbers(entry)}）` : ` (notice ${numbers(entry)})`) : '') +
       ` — ${SITE}${entry.localized[lang].path}`)] : [];
   const references = full => ['', ja ? '## 車種別資料の選択結果' : '## Reference selection', ...notes,
     ...overview, ...(overview.length && !full ? ['', messages[lang].details] : []),

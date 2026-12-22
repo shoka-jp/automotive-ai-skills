@@ -7,8 +7,11 @@ Run from the repository root (CI runs it on every push/PR):
 
 Checks:
   1. data/known-issues/index.yaml <-> entry files are in sync (both directions)
-  2. index.yaml rows carry the required fields with a valid severity; the entry of a
-     notice has the same title in its heading, in index.yaml and in the README table
+  2. index.yaml rows carry the required fields with a valid severity, and `filed`
+     has the filing date of each notice number: the one that the entry states
+     beside the number in both languages, and that data/known-issues/source-facts.json
+     has for a source with exactly this notice; the entry of a notice has the same
+     title in its heading, in index.yaml and in the README table
   3. every skill folder has README.md / README.ja.md / SKILL.md / skill.yaml,
      and skill.yaml `name` matches the folder name
   4. skill.yaml `languages.es` is declared iff README.es.md exists
@@ -29,6 +32,7 @@ Checks:
 Exit code 0 = all checks pass; 1 = at least one failure (each printed).
 """
 
+import datetime
 import json
 import re
 import sys
@@ -53,6 +57,61 @@ def fail(message: str) -> None:
     ERRORS.append(message)
 
 
+# How an entry states the filing date of a notice: "3765 (filed 2016-03-03", "4361, filed on 2018-11-01" or, as the text
+# of a source link, "recall 5416, 2023-11-22]"; in Japanese "3765（2016年3月3日届出", "2016年10月12日届出のリコール3905" or
+# "届出番号5416（2023年11月22日）". The first day of the work or a correction is worded differently and cannot pass for it.
+ISO_DATE = r"(\d{4})-(\d\d)-(\d\d)"
+JAPANESE_DATE = r"(\d{4})年(\d{1,2})月(\d{1,2})日"
+FILING_DATE = {
+    "en": [rf"NUMBER,? \(?filed (?:on )?{ISO_DATE}", rf"NUMBER(?: \([^()\n]*\))?, {ISO_DATE}\]"],
+    "ja": [rf"NUMBER（{JAPANESE_DATE}届出", rf"{JAPANESE_DATE}届出の[^\d\n]{{0,10}}NUMBER",
+           rf"NUMBER（(?:[^（）\d\n]*、)?{JAPANESE_DATE}）"],
+}
+# The Consumer Affairs Agency gives the first day of the work (対応開始日) and not the filing date.
+WITHOUT_FILING_DATE = "https://www.recall.caa.go.jp/"
+
+
+def filing_dates(text: str, number: str, lang: str) -> set[str]:
+    own = rf"(?<!\d){re.escape(number.removeprefix('改-'))}(?!\d)"
+    return {f"{year}-{int(month):02d}-{int(day):02d}" for pattern in FILING_DATE[lang]
+            for year, month, day in re.findall(pattern.replace("NUMBER", own), text)}
+
+
+def is_iso_date(text: str) -> bool:
+    try:
+        return datetime.date.fromisoformat(text).isoformat() == text
+    except ValueError:
+        return False
+
+
+def notice_date_problems(row: dict, texts: dict[str, str], facts: dict) -> list[str]:
+    """Compare the filing dates of an index row with the entry's texts and with the stored facts of its sources."""
+    # Without quotes, YAML reads a notice number as a number and a date as a date.
+    numbers = [str(number) for number in row.get("campaign_ids") or []]
+    filed = {str(number): str(date) for number, date in (row.get("filed") or {}).items()}
+    problems = []
+    if sorted(filed) != sorted(numbers):
+        problems.append(f"filed must have the filing date of each notice ({', '.join(numbers) or 'none'}), "
+                        f"but it has {', '.join(filed) or 'none'}")
+    for number, date in filed.items():
+        if not is_iso_date(date):
+            problems.append(f"filed: '{date}' for notice {number} is not a date (YYYY-MM-DD)")
+            continue
+        for lang, text in texts.items():
+            stated = filing_dates(text, number, lang)
+            if stated != {date}:
+                example = "3765 (filed 2016-03-03)" if lang == "en" else "3765（2016年3月3日届出）"
+                problems.append(f"filed has {date} for notice {number}, but the {lang} text has "
+                                f"{', '.join(sorted(stated)) or 'no filing date beside the number'} (write it like {example})")
+        for url, source in facts.items():
+            notices = {fact for fact in source["facts"] if fact.startswith("notice:")}
+            if (row.get("id") in source["entries"] and notices == {f"notice:{number.removeprefix('改-')}"}
+                    and f"date:{date}" not in source["facts"] and not url.startswith(WITHOUT_FILING_DATE)):
+                problems.append(f"filed has {date} for notice {number}, but {url} names this notice without this date "
+                                "(data/known-issues/source-facts.json)")
+    return problems
+
+
 LISTS = {"en": "README.md", "ja": "README.ja.md"}
 
 
@@ -64,6 +123,7 @@ def check_known_issues_index() -> None:
     if not isinstance(entries, list):
         fail(f"{index_path}: expected a list of entries")
         return
+    facts = json.loads((ki_dir / "source-facts.json").read_text(encoding="utf-8"))
 
     listed_files: set[str] = set()
     lists = {lang: (ki_dir / name).read_text(encoding="utf-8") for lang, name in LISTS.items()}
@@ -77,6 +137,7 @@ def check_known_issues_index() -> None:
             fail(f"index.yaml [{row_id}]: invalid severity '{severity}' "
                  f"(expected one of {sorted(VALID_SEVERITIES)})")
         files = row.get("files") or {}
+        texts: dict[str, str] = {}
         for lang in ("en", "ja"):
             rel = files.get(lang)
             if not rel:
@@ -86,15 +147,18 @@ def check_known_issues_index() -> None:
             if not (ki_dir / rel).is_file():
                 fail(f"index.yaml [{row_id}]: files.{lang} -> '{rel}' does not exist")
                 continue
+            texts[lang] = (ki_dir / rel).read_text(encoding="utf-8")
             # The entry of a notice has one title: its heading, the index and the table of the README. Older
             # community entries and the comparison of the Step WGN transmissions have shorter titles in the lists.
             if row.get("evidence_type") in (None, "manufacturer_specification"):
                 continue
-            heading = (ki_dir / rel).read_text(encoding="utf-8").splitlines()[0].removeprefix("# ")
+            heading = texts[lang].splitlines()[0].removeprefix("# ")
             if lang == "en" and row.get("title") != heading:
                 fail(f"index.yaml [{row_id}]: title differs from the heading of {rel}: '{heading}'")
             if f"[{heading}](./{rel})" not in lists[lang]:
                 fail(f"data/known-issues/{LISTS[lang]}: no row for {rel} with its heading as the title: '{heading}'")
+        for problem in notice_date_problems(row, texts, facts):
+            fail(f"index.yaml [{row_id}]: {problem}")
 
     on_disk = {
         p.name for p in ki_dir.glob("*.md")

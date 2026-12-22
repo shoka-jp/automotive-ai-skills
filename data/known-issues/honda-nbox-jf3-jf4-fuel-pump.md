@@ -4,7 +4,7 @@
 
 ## Scope
 
-- **Vehicles:** N-BOX and N-BOX Custom, DBA-JF3/JF4 and 6BA-JF3/JF4 rows in recall 5423.
+- **Vehicles:** N-BOX and N-BOX Custom, DBA-JF3/JF4 and 6BA-JF3/JF4 rows in recall 5423 (filed 2023-12-08).
 - **Engines/components:** Low-pressure fuel pump and its resin impeller.
 - **Production window:** Listed subranges span 2017-07-26 to 2020-02-14 for JF3 and to 2020-02-12 for JF4. They are not continuous eligibility ranges; use the complete manufacturer table.
 - **Markets:** Japan. The same notice lists other Honda models; their ranges are not interchangeable with N-BOX ranges.

@@ -197,6 +197,15 @@
         "suzuki-wagon-r-mh23s-evaporator-leak"
       ],
       "entry_windows": {
+        "suzuki-wagon-r-mh23s-ac-compressor-evaporator": [
+          {
+            "code": "MH23S",
+            "years": [
+              2008,
+              2012
+            ]
+          }
+        ],
         "suzuki-wagon-r-mh23s-4wd-drive-shaft": [
           {
             "code": "MH23S",
@@ -224,6 +233,28 @@
             ]
           }
         ]
+      },
+      "notice_windows": {
+        "suzuki-wagon-r-mh23s-ac-compressor-evaporator": {
+          "3765": [
+            {
+              "code": "MH23S",
+              "years": [
+                2008,
+                2012
+              ]
+            }
+          ],
+          "3162": [
+            {
+              "code": "MH23S",
+              "years": [
+                2008,
+                2008
+              ]
+            }
+          ]
+        }
       }
     },
     {
@@ -1617,6 +1648,42 @@
             ]
           }
         ]
+      },
+      "notice_windows": {
+        "mitsubishi-ek-nissan-dayz-brake-booster-vacuum": {
+          "4735": [
+            {
+              "code": "B33W",
+              "years": [
+                2019,
+                2020
+              ]
+            },
+            {
+              "code": "B36W",
+              "years": [
+                2019,
+                2020
+              ]
+            }
+          ],
+          "4956": [
+            {
+              "code": "B33W",
+              "years": [
+                2019,
+                2020
+              ]
+            },
+            {
+              "code": "B36W",
+              "years": [
+                2019,
+                2020
+              ]
+            }
+          ]
+        }
       }
     },
     {
@@ -1671,6 +1738,42 @@
             ]
           }
         ]
+      },
+      "notice_windows": {
+        "mitsubishi-ek-nissan-dayz-brake-booster-vacuum": {
+          "4735": [
+            {
+              "code": "B43W",
+              "years": [
+                2019,
+                2020
+              ]
+            },
+            {
+              "code": "B46W",
+              "years": [
+                2019,
+                2020
+              ]
+            }
+          ],
+          "4956": [
+            {
+              "code": "B43W",
+              "years": [
+                2019,
+                2020
+              ]
+            },
+            {
+              "code": "B46W",
+              "years": [
+                2019,
+                2020
+              ]
+            }
+          ]
+        }
       }
     },
     {
@@ -1820,6 +1923,22 @@
         "mazda-rx8-atenza-cx7-airbag-inflator"
       ],
       "entry_windows": {
+        "mazda-rx8-atenza-fuel-tank-pump-ring": [
+          {
+            "code": "SE3P",
+            "years": [
+              2003,
+              2008
+            ]
+          },
+          {
+            "code": "SE3P",
+            "years": [
+              2008,
+              2012
+            ]
+          }
+        ],
         "mazda-rx8-se3p-fuel-pump-ball-joint": [
           {
             "code": "SE3P",
@@ -1838,6 +1957,51 @@
             ]
           }
         ]
+      },
+      "notice_windows": {
+        "mazda-rx8-atenza-fuel-tank-pump-ring": {
+          "3916": [
+            {
+              "code": "SE3P",
+              "years": [
+                2003,
+                2008
+              ]
+            }
+          ],
+          "5013": [
+            {
+              "code": "SE3P",
+              "years": [
+                2008,
+                2012
+              ]
+            }
+          ]
+        },
+        "mazda-rx8-atenza-gg-gy-takata-airbags": {
+          "3585": [
+            {
+              "code": "SE3P",
+              "years": [
+                2003,
+                2008
+              ]
+            }
+          ],
+          "4594": [
+            {
+              "code": "SE3P",
+              "years": [
+                2003,
+                2003
+              ]
+            }
+          ],
+          "3580": [],
+          "3769": [],
+          "4595": []
+        }
       }
     },
     {
@@ -1941,7 +2105,329 @@
               2007
             ]
           }
+        ],
+        "mazda-rx8-atenza-gg-gy-takata-airbags": [
+          {
+            "code": "GG3P",
+            "years": [
+              2002,
+              2005
+            ]
+          },
+          {
+            "code": "GG3S",
+            "years": [
+              2002,
+              2005
+            ]
+          },
+          {
+            "code": "GGEP",
+            "years": [
+              2002,
+              2005
+            ]
+          },
+          {
+            "code": "GGES",
+            "years": [
+              2002,
+              2005
+            ]
+          },
+          {
+            "code": "GY3W",
+            "years": [
+              2002,
+              2005
+            ]
+          },
+          {
+            "code": "GYEW",
+            "years": [
+              2002,
+              2005
+            ]
+          },
+          {
+            "code": "GG3P",
+            "years": [
+              2005,
+              2007
+            ]
+          },
+          {
+            "code": "GG3S",
+            "years": [
+              2005,
+              2007
+            ]
+          },
+          {
+            "code": "GGEP",
+            "years": [
+              2005,
+              2007
+            ]
+          },
+          {
+            "code": "GGES",
+            "years": [
+              2005,
+              2007
+            ]
+          },
+          {
+            "code": "GY3W",
+            "years": [
+              2005,
+              2007
+            ]
+          },
+          {
+            "code": "GYEW",
+            "years": [
+              2005,
+              2007
+            ]
+          }
         ]
+      },
+      "notice_windows": {
+        "mazda-rx8-atenza-fuel-tank-pump-ring": {
+          "3916": [],
+          "5013": [
+            {
+              "code": "GG3P",
+              "years": [
+                2005,
+                2007
+              ]
+            }
+          ]
+        },
+        "mazda-rx8-atenza-gg-gy-takata-airbags": {
+          "3585": [
+            {
+              "code": "GG3P",
+              "years": [
+                2002,
+                2005
+              ]
+            },
+            {
+              "code": "GG3S",
+              "years": [
+                2002,
+                2005
+              ]
+            },
+            {
+              "code": "GGEP",
+              "years": [
+                2002,
+                2005
+              ]
+            },
+            {
+              "code": "GGES",
+              "years": [
+                2002,
+                2005
+              ]
+            },
+            {
+              "code": "GY3W",
+              "years": [
+                2002,
+                2005
+              ]
+            },
+            {
+              "code": "GYEW",
+              "years": [
+                2002,
+                2005
+              ]
+            }
+          ],
+          "3580": [
+            {
+              "code": "GG3P",
+              "years": [
+                2005,
+                2006
+              ]
+            },
+            {
+              "code": "GG3S",
+              "years": [
+                2005,
+                2006
+              ]
+            },
+            {
+              "code": "GGEP",
+              "years": [
+                2005,
+                2006
+              ]
+            },
+            {
+              "code": "GGES",
+              "years": [
+                2005,
+                2006
+              ]
+            },
+            {
+              "code": "GY3W",
+              "years": [
+                2005,
+                2006
+              ]
+            },
+            {
+              "code": "GYEW",
+              "years": [
+                2005,
+                2006
+              ]
+            }
+          ],
+          "3769": [
+            {
+              "code": "GG3P",
+              "years": [
+                2006,
+                2007
+              ]
+            },
+            {
+              "code": "GG3S",
+              "years": [
+                2006,
+                2007
+              ]
+            },
+            {
+              "code": "GGEP",
+              "years": [
+                2006,
+                2007
+              ]
+            },
+            {
+              "code": "GGES",
+              "years": [
+                2006,
+                2007
+              ]
+            },
+            {
+              "code": "GY3W",
+              "years": [
+                2006,
+                2007
+              ]
+            },
+            {
+              "code": "GYEW",
+              "years": [
+                2006,
+                2007
+              ]
+            }
+          ],
+          "4594": [
+            {
+              "code": "GG3P",
+              "years": [
+                2002,
+                2005
+              ]
+            },
+            {
+              "code": "GG3S",
+              "years": [
+                2002,
+                2005
+              ]
+            },
+            {
+              "code": "GGEP",
+              "years": [
+                2002,
+                2005
+              ]
+            },
+            {
+              "code": "GGES",
+              "years": [
+                2002,
+                2005
+              ]
+            },
+            {
+              "code": "GY3W",
+              "years": [
+                2002,
+                2005
+              ]
+            },
+            {
+              "code": "GYEW",
+              "years": [
+                2002,
+                2005
+              ]
+            }
+          ],
+          "4595": [
+            {
+              "code": "GG3P",
+              "years": [
+                2005,
+                2007
+              ]
+            },
+            {
+              "code": "GG3S",
+              "years": [
+                2005,
+                2007
+              ]
+            },
+            {
+              "code": "GGEP",
+              "years": [
+                2005,
+                2007
+              ]
+            },
+            {
+              "code": "GGES",
+              "years": [
+                2005,
+                2007
+              ]
+            },
+            {
+              "code": "GY3W",
+              "years": [
+                2005,
+                2007
+              ]
+            },
+            {
+              "code": "GYEW",
+              "years": [
+                2005,
+                2007
+              ]
+            }
+          ]
+        }
       }
     },
     {
@@ -2167,6 +2653,34 @@
             ]
           }
         ]
+      },
+      "notice_windows": {
+        "mazda-rx8-atenza-fuel-tank-pump-ring": {
+          "3916": [],
+          "5013": [
+            {
+              "code": "GH5AP",
+              "years": [
+                2008,
+                2012
+              ]
+            },
+            {
+              "code": "GH5AS",
+              "years": [
+                2008,
+                2012
+              ]
+            },
+            {
+              "code": "GH5AW",
+              "years": [
+                2008,
+                2012
+              ]
+            }
+          ]
+        }
       }
     }
   ],
@@ -2341,11 +2855,14 @@
         "https://www.mlit.go.jp/report/press/jidosha08_hh_004984.html"
       ],
       "last_verified": "2026-10-30",
+      "filed": {
+        "5423": "2023-12-08"
+      },
       "localized": {
         "en": {
           "title": "Honda N-BOX JF3/JF4 — low-pressure fuel pump recall (engine may stall while driving)",
           "path": "data/known-issues/honda-nbox-jf3-jf4-fuel-pump.html",
-          "scope": "- **Vehicles:** N-BOX and N-BOX Custom, DBA-JF3/JF4 and 6BA-JF3/JF4 rows in recall 5423.\n- **Engines/components:** Low-pressure fuel pump and its resin impeller.\n- **Production window:** Listed subranges span 2017-07-26 to 2020-02-14 for JF3 and to 2020-02-12 for JF4. They are not continuous eligibility ranges; use the complete manufacturer table.\n- **Markets:** Japan. The same notice lists other Honda models; their ranges are not interchangeable with N-BOX ranges.",
+          "scope": "- **Vehicles:** N-BOX and N-BOX Custom, DBA-JF3/JF4 and 6BA-JF3/JF4 rows in recall 5423 (filed 2023-12-08).\n- **Engines/components:** Low-pressure fuel pump and its resin impeller.\n- **Production window:** Listed subranges span 2017-07-26 to 2020-02-14 for JF3 and to 2020-02-12 for JF4. They are not continuous eligibility ranges; use the complete manufacturer table.\n- **Markets:** Japan. The same notice lists other Honda models; their ranges are not interchangeable with N-BOX ranges.",
           "issue": "The impeller can deform and prevent the pump from operating, potentially stalling the engine. The 2024-06-14 correction requires checking the pump identification mark and replacing the pump when applicable; a vehicle inside a listed range is not automatically a replacement case.",
           "checks": [
             "For recall 5423, dealers check the fuel pump's identification mark and replace only affected pumps. Ask which applies to this car: checked and not affected, replaced, or not yet checked.",
@@ -2356,7 +2873,7 @@
         "ja": {
           "title": "ホンダ N-BOX JF3/JF4 — 低圧燃料ポンプのリコール（走行中にエンストのおそれ）",
           "path": "data/known-issues/honda-nbox-jf3-jf4-fuel-pump.ja.html",
-          "scope": "- **車種:** 届出5423に掲載されたN-BOX／N-BOX CustomのDBA-JF3/JF4、6BA-JF3/JF4。\n- **エンジン/部位:** 低圧燃料ポンプと樹脂製インペラ。\n- **生産時期:** 掲載された区間はJF3が2017年7月26日〜2020年2月14日、JF4が2017年7月26日〜2020年2月12日にまたがります。連続した対象範囲ではなく、メーカーの全車台番号表で確認します。\n- **仕向け:** 日本。同じ届出の他車種の車台番号範囲をN-BOXに流用しません。",
+          "scope": "- **車種:** リコール5423（2023年12月8日届出）に掲載されたN-BOX／N-BOX CustomのDBA-JF3/JF4、6BA-JF3/JF4。\n- **エンジン/部位:** 低圧燃料ポンプと樹脂製インペラ。\n- **生産時期:** 掲載された区間はJF3が2017年7月26日〜2020年2月14日、JF4が2017年7月26日〜2020年2月12日にまたがります。連続した対象範囲ではなく、メーカーの全車台番号表で確認します。\n- **仕向け:** 日本。同じ届出の他車種の車台番号範囲をN-BOXに流用しません。",
           "issue": "インペラが変形してポンプが作動しなくなり、エンストに至るおそれがあります。2024年6月14日の訂正後の対策は識別マークを確認して該当品を交換する内容です。車台番号が範囲内というだけで交換対象とは断定しません。",
           "checks": [
             "リコール5423では、販売店が燃料ポンプの識別マークを確認し、該当するものだけを交換する。この車が「確認して対象外」「交換実施済み」「未確認」のどれなのかを聞く。",
@@ -2378,6 +2895,9 @@
         "https://www.mlit.go.jp/report/press/content/001859967.pdf"
       ],
       "last_verified": "2026-11-29",
+      "filed": {
+        "5613": "2025-01-31"
+      },
       "localized": {
         "en": {
           "title": "Honda N-BOX, N-WGN, N-VAN and N-ONE — EGR recall (engine may stall while driving)",
@@ -2419,6 +2939,9 @@
         "https://www.mlit.go.jp/report/press/content/001895222.pdf"
       ],
       "last_verified": "2026-11-29",
+      "filed": {
+        "5667": "2025-06-19"
+      },
       "localized": {
         "en": {
           "title": "Honda Odyssey, N-BOX JF4, N-WGN JH4 and others — wrong packing fitted during fuel-pump recall work (fuel may leak when the tank is full)",
@@ -2458,6 +2981,9 @@
         "https://www.mlit.go.jp/report/press/content/002002842.pdf"
       ],
       "last_verified": "2026-11-29",
+      "filed": {
+        "5823": "2026-05-28"
+      },
       "localized": {
         "en": {
           "title": "Honda N-BOX, Fit, Freed, N-WGN, Vezel, Step WGN and others — redo of faulty fuel-pump recall work (gasoline may leak)",
@@ -2498,6 +3024,9 @@
         "https://www.honda.co.jp/recall/"
       ],
       "last_verified": "2026-12-23",
+      "filed": {
+        "改-711": "2025-01-31"
+      },
       "localized": {
         "en": {
           "title": "Honda N-BOX JF5/JF6 — brake control program, improvement measure (pedal may need more force just after starting)",
@@ -2541,6 +3070,9 @@
         "https://www.mlit.go.jp/report/press/content/002049652.pdf"
       ],
       "last_verified": "2026-12-22",
+      "filed": {
+        "5927": "2026-12-10"
+      },
       "localized": {
         "en": {
           "title": "Honda N-BOX, N-WGN and N-ONE 4WD — rear axle beam weld recall (right rear wheel may tilt)",
@@ -2585,6 +3117,10 @@
         "https://www2.mazda.co.jp/service/recall/ra/20130606117/"
       ],
       "last_verified": "2026-12-23",
+      "filed": {
+        "3765": "2016-03-03",
+        "3162": "2013-06-06"
+      },
       "localized": {
         "en": {
           "title": "Suzuki Wagon R MH23S — air conditioner recalls (compressor may seize, engine may stall)",
@@ -2632,6 +3168,9 @@
         "https://www2.mazda.co.jp/service/recall/ra/20170222107/"
       ],
       "last_verified": "2026-12-23",
+      "filed": {
+        "3992": "2017-02-23"
+      },
       "localized": {
         "en": {
           "title": "Suzuki Wagon R MH23S with four-wheel drive — drive shaft recall (car may lose drive or move while parked)",
@@ -2681,6 +3220,9 @@
         "https://www2.mazda.co.jp/service/recall/ra/20101209224/"
       ],
       "last_verified": "2026-12-23",
+      "filed": {
+        "2673": "2010-12-09"
+      },
       "localized": {
         "en": {
           "title": "Suzuki Wagon R MH23S built January to May 2010 — back door latch recall (door may open while driving)",
@@ -2726,6 +3268,9 @@
         "https://www2.mazda.co.jp/service/recall/ra/20180115001/"
       ],
       "last_verified": "2026-12-23",
+      "filed": {
+        "4154": "2018-01-18"
+      },
       "localized": {
         "en": {
           "title": "Suzuki Wagon R MH23S with four-wheel drive — rear wheel-speed sensor recall (ABS or speedometer may stop working)",
@@ -2768,6 +3313,7 @@
         "https://www.suzuki.co.jp/about/recall/2015/1218b/index.html"
       ],
       "last_verified": "2026-10-30",
+      "filed": {},
       "localized": {
         "en": {
           "title": "Suzuki Wagon R MH23S — air conditioner evaporator, warranty extension (refrigerant may leak, poor cooling)",
@@ -2807,6 +3353,9 @@
         "https://www.mlit.go.jp/common/001289447.pdf"
       ],
       "last_verified": "2026-10-30",
+      "filed": {
+        "4471": "2019-04-11"
+      },
       "localized": {
         "en": {
           "title": "Daihatsu Tanto LA600S/LA610S — brake booster corrosion recall (brake assistance may weaken, longer stopping distance)",
@@ -2845,6 +3394,9 @@
         "https://www.nissan.co.jp/RECALL/"
       ],
       "last_verified": "2026-12-23",
+      "filed": {
+        "3803": "2016-04-14"
+      },
       "localized": {
         "en": {
           "title": "Nissan Serena C26 — back door gas stay recall (corroded stay may burst)",
@@ -2886,6 +3438,9 @@
         "https://www.recall.caa.go.jp/result/detail.php?rcl=00000030366&screenkbn=03"
       ],
       "last_verified": "2026-12-23",
+      "filed": {
+        "5268": "2023-01-27"
+      },
       "localized": {
         "en": {
           "title": "Nissan Serena C26/FC26/NC26/FNC26 — ECO motor bearing recall (engine may stop, fire risk)",
@@ -2928,6 +3483,9 @@
         "https://www.nissan.co.jp/RECALL/"
       ],
       "last_verified": "2026-12-23",
+      "filed": {
+        "5269": "2023-01-27"
+      },
       "localized": {
         "en": {
           "title": "Nissan Serena C26 Smart Simple Hybrid (HC26/HFC26) — ECO motor recall (engine may stop)",
@@ -2972,6 +3530,9 @@
         "https://www.nissan.co.jp/RECALL/"
       ],
       "last_verified": "2026-12-23",
+      "filed": {
+        "5379": "2023-09-28"
+      },
       "localized": {
         "en": {
           "title": "Nissan Serena C26 without idling stop — alternator pulley recall (engine may stop, fire risk)",
@@ -3015,6 +3576,9 @@
         "https://www2.mazda.co.jp/service/recall/oa/20260227001/"
       ],
       "last_verified": "2026-12-23",
+      "filed": {
+        "3877": "2016-09-01"
+      },
       "localized": {
         "en": {
           "title": "Mazda CX-5 KE2 and Atenza GH — rear gate gas stay recall (corroded stay may burst)",
@@ -3058,11 +3622,14 @@
         "https://www.recall.caa.go.jp/result/detail.php?rcl=00000017281&screenkbn=01"
       ],
       "last_verified": "2026-10-30",
+      "filed": {
+        "3997": "2017-02-23"
+      },
       "localized": {
         "en": {
           "title": "Mazda CX-5 KE2 diesel — injector sealing and oil strainer recall (engine may seize and stall)",
           "path": "data/known-issues/mazda-cx5-ke2-injector-seal-oil-strainer.html",
-          "scope": "- **Vehicles:** Diesel CX-5 LDA-KE2FW/KE2AW, specifically item (1) of recall 3997. Do not assume all vehicles listed for its five issues need this particular repair.\n- **Engines/components:** Injector mounting/sealing, engine-oil contamination, and oil strainer.\n- **Production window:** The CX-5 campaign envelope is KE2FW 2012-02-13 to 2016-11-16 and KE2AW 2012-02-17 to 2016-11-16. The item (1) subset requires separate manufacturer confirmation.\n- **Markets:** Japan. This entry does not extend the claim to gasoline CX-5s, KF-generation vehicles, or overseas campaigns.",
+          "scope": "- **Vehicles:** Diesel CX-5 LDA-KE2FW/KE2AW, specifically item (1) of recall 3997 (filed 2017-02-23). Do not assume all vehicles listed for its five issues need this particular repair.\n- **Engines/components:** Injector mounting/sealing, engine-oil contamination, and oil strainer.\n- **Production window:** The CX-5 campaign envelope is KE2FW 2012-02-13 to 2016-11-16 and KE2AW 2012-02-17 to 2016-11-16. The item (1) subset requires separate manufacturer confirmation.\n- **Markets:** Japan. This entry does not extend the claim to gasoline CX-5s, KF-generation vehicles, or overseas campaigns.",
           "issue": "Item (1) describes inadequate injector clamping that can allow combustion gas into the cylinder head. Carbonized oil can obstruct the strainer, reduce oil pressure, and lead to engine seizure. This is a specific published mechanism, not a diagnosis for every diesel warning light.",
           "checks": [
             "Recall 3997 covers five separate faults, and not every listed car needs the injector repair. Ask whether this car does, and for proof that the injector nuts were retightened and the oil pressure was checked. A software update belongs to another fault and does not prove this work.",
@@ -3073,7 +3640,7 @@
         "ja": {
           "title": "マツダ CX-5 KE2系（ディーゼル車） — インジェクタの密封不良とオイルストレーナの詰まりのリコール（エンジンの焼き付き・エンストのおそれ）",
           "path": "data/known-issues/mazda-cx5-ke2-injector-seal-oil-strainer.ja.html",
-          "scope": "- **車種:** ディーゼルのCX-5 LDA-KE2FW/KE2AWのうち、3997の不具合(1)に該当する車両。5つの不具合の一覧に載る全車が、この修理の対象とは限りません。\n- **エンジン/部位:** インジェクタの取付・密封、エンジンオイルの汚染、オイルストレーナ。\n- **生産時期:** CX-5全体の掲載範囲はKE2FWが2012年2月13日〜2016年11月16日、KE2AWが2012年2月17日〜2016年11月16日。不具合(1)への個別適用は別途メーカーに確認します。\n- **仕向け:** 日本。ガソリン車、KF型、海外向けキャンペーンへ一律に拡大しません。",
+          "scope": "- **車種:** ディーゼルのCX-5 LDA-KE2FW/KE2AWのうち、リコール3997（2017年2月23日届出）の不具合(1)に該当する車両。5つの不具合の一覧に載る全車が、この修理の対象とは限りません。\n- **エンジン/部位:** インジェクタの取付・密封、エンジンオイルの汚染、オイルストレーナ。\n- **生産時期:** CX-5全体の掲載範囲はKE2FWが2012年2月13日〜2016年11月16日、KE2AWが2012年2月17日〜2016年11月16日。不具合(1)への個別適用は別途メーカーに確認します。\n- **仕向け:** 日本。ガソリン車、KF型、海外向けキャンペーンへ一律に拡大しません。",
           "issue": "不具合(1)ではインジェクタの締結力不足から燃焼ガスが吹き抜け、炭化したオイルがストレーナを詰まらせ、油圧低下や焼き付きにつながる仕組みが説明されています。すべてのディーゼル警告灯の原因を示すものではありません。",
           "checks": [
             "リコール3997は5つの不具合をまとめた届出で、載っている車のすべてにインジェクタの修理が必要とは限らない。この車が対象かどうかと、取付ナットの増し締めと油圧の点検を受けた記録を確認する。ソフト更新は別の不具合の対策で、この作業の証拠にならない。",
@@ -3095,6 +3662,9 @@
         "https://www.subaru.co.jp/recall/data/18-11-01-01.html"
       ],
       "last_verified": "2026-10-30",
+      "filed": {
+        "4361": "2018-11-01"
+      },
       "localized": {
         "en": {
           "title": "Toyota 86 / Subaru BRZ — valve spring recall (engine may stall while driving)",
@@ -3134,6 +3704,9 @@
         "https://www.mlit.go.jp/report/press/content/001416826.pdf"
       ],
       "last_verified": "2026-11-29",
+      "filed": {
+        "5434": "2024-01-26"
+      },
       "localized": {
         "en": {
           "title": "Subaru BRZ ZC6, Toyota 86 ZN6, XV, Impreza, Forester and others — low-pressure fuel pump recall (engine may stall while driving)",
@@ -3172,6 +3745,7 @@
         "https://www.honda.co.jp/auto-archive/stepwgn/spada/2012/webcatalog/driving/"
       ],
       "last_verified": "2026-10-30",
+      "filed": {},
       "localized": {
         "en": {
           "title": "Honda RK Step WGN — identify the transmission before investigating judder",
@@ -3208,6 +3782,7 @@
         "https://toyota.jp/recall/campaign/250620.html"
       ],
       "last_verified": "2026-11-03",
+      "filed": {},
       "localized": {
         "en": {
           "title": "Toyota Aqua NHP10/NHP10H — brake actuator service campaign (brake assistance may weaken)",
@@ -3247,6 +3822,9 @@
         "https://www.mlit.go.jp/report/press/jidosha08_hh_002409.html"
       ],
       "last_verified": "2026-11-03",
+      "filed": {
+        "3905": "2016-10-12"
+      },
       "localized": {
         "en": {
           "title": "Toyota Prius ZVW50/ZVW51/ZVW55 — parking brake cable recall (parking brake may stop working)",
@@ -3286,6 +3864,9 @@
         "https://www.toyota.co.jp/jpn/auto/recall/shikibetsu.html"
       ],
       "last_verified": "2026-12-23",
+      "filed": {
+        "4327": "2018-09-05"
+      },
       "localized": {
         "en": {
           "title": "Toyota Prius ZVW50/ZVW51/ZVW55 — engine-bay wiring recall (short circuit, fire risk)",
@@ -3329,11 +3910,14 @@
         "https://www.mlit.go.jp/report/press/jidosha08_hh_005150.html"
       ],
       "last_verified": "2026-11-03",
+      "filed": {
+        "5423": "2023-12-08"
+      },
       "localized": {
         "en": {
           "title": "Honda Fit GK3–GK6 / GP5–GP6 — low-pressure fuel pump recall (engine may stall while driving)",
           "path": "data/known-issues/honda-fit-gk-gp-fuel-pump.html",
-          "scope": "- **Vehicles:** Fit DBA-GK3/GK4/GK5/GK6 and DAA-GP5/GP6 rows in recall 5423, including the hybrid variants.\n- **Engines/components:** Low-pressure fuel pump impeller; not the i-DCD transmission.\n- **Production window:** The Fit rows contain separate subranges within 2017-06-20 to 2019-09-10. All six codes have listed production in 2017–2019, but their exact dates and chassis ranges differ.\n- **Markets:** Japan. Do not reuse N-BOX ranges, or extend this entry to GE/GR Fit or overseas Jazz.",
+          "scope": "- **Vehicles:** Fit DBA-GK3/GK4/GK5/GK6 and DAA-GP5/GP6 rows in recall 5423 (filed 2023-12-08), including the hybrid variants.\n- **Engines/components:** Low-pressure fuel pump impeller; not the i-DCD transmission.\n- **Production window:** The Fit rows contain separate subranges within 2017-06-20 to 2019-09-10. All six codes have listed production in 2017–2019, but their exact dates and chassis ranges differ.\n- **Markets:** Japan. Do not reuse N-BOX ranges, or extend this entry to GE/GR Fit or overseas Jazz.",
           "issue": "A deformed impeller can stop fuel delivery and stall the engine. The 2024-06-14 correction requires checking the pump identification mark and replacing applicable pumps: some vehicles in the published range already have countermeasure parts. Hybrid status or a transmission repair does not determine fuel-pump status.",
           "checks": [
             "For recall 5423, dealers check the fuel pump's identification mark and replace only affected pumps. Ask for the result of the check and for any replacement record.",
@@ -3345,7 +3929,7 @@
         "ja": {
           "title": "ホンダ フィット GK3〜GK6／GP5〜GP6 — 低圧燃料ポンプのリコール（走行中にエンストのおそれ）",
           "path": "data/known-issues/honda-fit-gk-gp-fuel-pump.ja.html",
-          "scope": "- **車種:** 届出5423のフィットDBA-GK3/GK4/GK5/GK6、DAA-GP5/GP6。ハイブリッド仕様も含みます。\n- **エンジン/部位:** 低圧燃料ポンプのインペラ。i-DCDの変速機とは別です。\n- **生産時期:** フィットの掲載区間全体は2017年6月20日〜2019年9月10日の間です。6型式とも2017〜2019年の掲載がありますが、型式ごとに正確な日付・車台番号範囲が異なります。\n- **仕向け:** 日本。N-BOXの車台番号範囲を流用せず、GE/GR系フィットや海外のJazzに拡大適用しません。",
+          "scope": "- **車種:** リコール5423（2023年12月8日届出）のフィットDBA-GK3/GK4/GK5/GK6、DAA-GP5/GP6。ハイブリッド仕様も含みます。\n- **エンジン/部位:** 低圧燃料ポンプのインペラ。i-DCDの変速機とは別です。\n- **生産時期:** フィットの掲載区間全体は2017年6月20日〜2019年9月10日の間です。6型式とも2017〜2019年の掲載がありますが、型式ごとに正確な日付・車台番号範囲が異なります。\n- **仕向け:** 日本。N-BOXの車台番号範囲を流用せず、GE/GR系フィットや海外のJazzに拡大適用しません。",
           "issue": "インペラの変形で燃料供給が止まり、エンストに至るおそれがあります。2024年6月14日の訂正は、範囲内にも対策品装着車があるため識別マークを確認し、該当品を交換する内容です。ハイブリッドであることや変速機の修理歴だけで燃料ポンプの状態を判断しません。",
           "checks": [
             "リコール5423では、販売店が燃料ポンプの識別マークを確認し、該当するものだけを交換する。確認の結果と、交換した場合はその記録を求める。",
@@ -3368,11 +3952,14 @@
         "https://www.mlit.go.jp/report/press/jidosha08_hh_005150.html"
       ],
       "last_verified": "2026-11-29",
+      "filed": {
+        "5423": "2023-12-08"
+      },
       "localized": {
         "en": {
           "title": "Honda Freed / Freed+ GB5–GB8 — low-pressure fuel pump recall (engine may stall while driving)",
           "path": "data/known-issues/honda-freed-gb5-gb8-fuel-pump.html",
-          "scope": "- **Vehicles:** FREED and FREED+ DBA-GB5/GB6 and DAA-GB7/GB8 rows in recall 5423, including the hybrid GB7/GB8.\n- **Engines/components:** Low-pressure fuel pump impeller; not the hybrid transmission.\n- **Production window:** The Freed rows lie within 2017-07-07 to 2019-09-05: GB5 2017-07-07 to 2019-08-09, GB6 2017-07-18 to 2019-08-28, GB7 2017-07-11 to 2019-09-05 and GB8 2017-07-25 to 2019-09-04, each split into chassis-number rows. Use the exact row, not these outer dates.\n- **Markets:** Japan. Do not extend this entry to the earlier GB3/GB4 Freed, to GB5–GB8 built outside the listed rows, or to the later Freed generation.",
+          "scope": "- **Vehicles:** FREED and FREED+ DBA-GB5/GB6 and DAA-GB7/GB8 rows in recall 5423 (filed 2023-12-08), including the hybrid GB7/GB8.\n- **Engines/components:** Low-pressure fuel pump impeller; not the hybrid transmission.\n- **Production window:** The Freed rows lie within 2017-07-07 to 2019-09-05: GB5 2017-07-07 to 2019-08-09, GB6 2017-07-18 to 2019-08-28, GB7 2017-07-11 to 2019-09-05 and GB8 2017-07-25 to 2019-09-04, each split into chassis-number rows. Use the exact row, not these outer dates.\n- **Markets:** Japan. Do not extend this entry to the earlier GB3/GB4 Freed, to GB5–GB8 built outside the listed rows, or to the later Freed generation.",
           "issue": "A deformed impeller can stop fuel delivery and stall the engine. The 2024-06-14 correction requires checking the pump identification mark and replacing applicable pumps: some vehicles inside the listed rows already have countermeasure pumps. Hybrid status or other repair history does not determine fuel-pump status.",
           "checks": [
             "For recall 5423, dealers check the fuel pump's identification mark and replace only affected pumps. Ask for the result of the check and for any replacement record.",
@@ -3384,7 +3971,7 @@
         "ja": {
           "title": "ホンダ フリード／フリード+ GB5〜GB8 — 低圧燃料ポンプのリコール（走行中にエンストのおそれ）",
           "path": "data/known-issues/honda-freed-gb5-gb8-fuel-pump.ja.html",
-          "scope": "- **車種:** 届出5423のFREED／FREED+ DBA-GB5/GB6、DAA-GB7/GB8。ハイブリッドのGB7/GB8も含みます。\n- **エンジン/部位:** 低圧燃料ポンプのインペラ。ハイブリッドの変速機とは別です。\n- **生産時期:** フリードの掲載区間は2017年7月7日〜2019年9月5日の間です。GB5は2017年7月7日〜2019年8月9日、GB6は2017年7月18日〜2019年8月28日、GB7は2017年7月11日〜2019年9月5日、GB8は2017年7月25日〜2019年9月4日で、それぞれ車台番号の行に分かれています。外側の日付ではなく該当する行で判断します。\n- **仕向け:** 日本。旧型のGB3/GB4、掲載された行以外のGB5〜GB8、その後の新型フリードには拡大適用しません。",
+          "scope": "- **車種:** リコール5423（2023年12月8日届出）のFREED／FREED+ DBA-GB5/GB6、DAA-GB7/GB8。ハイブリッドのGB7/GB8も含みます。\n- **エンジン/部位:** 低圧燃料ポンプのインペラ。ハイブリッドの変速機とは別です。\n- **生産時期:** フリードの掲載区間は2017年7月7日〜2019年9月5日の間です。GB5は2017年7月7日〜2019年8月9日、GB6は2017年7月18日〜2019年8月28日、GB7は2017年7月11日〜2019年9月5日、GB8は2017年7月25日〜2019年9月4日で、それぞれ車台番号の行に分かれています。外側の日付ではなく該当する行で判断します。\n- **仕向け:** 日本。旧型のGB3/GB4、掲載された行以外のGB5〜GB8、その後の新型フリードには拡大適用しません。",
           "issue": "インペラの変形で燃料供給が止まり、エンストに至るおそれがあります。2024年6月14日の訂正は、掲載範囲内にも対策品装着車があるため識別マークを確認し、該当品を交換する内容です。ハイブリッドであることや他の修理歴だけで燃料ポンプの状態を判断しません。",
           "checks": [
             "リコール5423では、販売店が燃料ポンプの識別マークを確認し、該当するものだけを交換する。確認の結果と、交換した場合はその記録を求める。",
@@ -3407,11 +3994,14 @@
         "https://www.mlit.go.jp/report/press/jidosha08_hh_005150.html"
       ],
       "last_verified": "2026-11-29",
+      "filed": {
+        "5423": "2023-12-08"
+      },
       "localized": {
         "en": {
           "title": "Honda Vezel RU1–RU4 — low-pressure fuel pump recall (engine may stall while driving)",
           "path": "data/known-issues/honda-vezel-ru-fuel-pump.html",
-          "scope": "- **Vehicles:** VEZEL DBA-RU1/RU2 and DAA-RU3/RU4 rows in recall 5423, including the hybrid RU3/RU4.\n- **Engines/components:** Low-pressure fuel pump impeller; not the hybrid transmission.\n- **Production window:** The Vezel rows lie within 2017-07-07 to 2019-09-03: RU1 to 2019-09-03, RU2 to 2019-08-08, RU3 to 2019-08-08 and RU4 to 2019-08-08. Each code has separate rows with a gap around January 2018, so the outer dates are not continuous coverage; use the exact chassis row.\n- **Markets:** Japan. Do not extend this entry to RU1–RU4 built outside the listed rows, to the later RV Vezel, or to overseas HR-V models.",
+          "scope": "- **Vehicles:** VEZEL DBA-RU1/RU2 and DAA-RU3/RU4 rows in recall 5423 (filed 2023-12-08), including the hybrid RU3/RU4.\n- **Engines/components:** Low-pressure fuel pump impeller; not the hybrid transmission.\n- **Production window:** The Vezel rows lie within 2017-07-07 to 2019-09-03: RU1 to 2019-09-03, RU2 to 2019-08-08, RU3 to 2019-08-08 and RU4 to 2019-08-08. Each code has separate rows with a gap around January 2018, so the outer dates are not continuous coverage; use the exact chassis row.\n- **Markets:** Japan. Do not extend this entry to RU1–RU4 built outside the listed rows, to the later RV Vezel, or to overseas HR-V models.",
           "issue": "A deformed impeller can stop fuel delivery and stall the engine. The 2024-06-14 correction requires checking the pump identification mark and replacing applicable pumps: some vehicles inside the listed rows already have countermeasure pumps. Hybrid status or other repair history does not determine fuel-pump status.",
           "checks": [
             "For recall 5423, dealers check the fuel pump's identification mark and replace only affected pumps. Ask for the result of the check and for any replacement record.",
@@ -3423,7 +4013,7 @@
         "ja": {
           "title": "ホンダ ヴェゼル RU1〜RU4 — 低圧燃料ポンプのリコール（走行中にエンストのおそれ）",
           "path": "data/known-issues/honda-vezel-ru-fuel-pump.ja.html",
-          "scope": "- **車種:** 届出5423のVEZEL DBA-RU1/RU2、DAA-RU3/RU4。ハイブリッドのRU3/RU4も含みます。\n- **エンジン/部位:** 低圧燃料ポンプのインペラ。ハイブリッドの変速機とは別です。\n- **生産時期:** ヴェゼルの掲載区間は2017年7月7日〜2019年9月3日の間で、RU1は2019年9月3日まで、RU2・RU3・RU4は2019年8月8日までです。どの型式も2018年1月前後に区切りのある複数の行に分かれているため、外側の日付は連続した対象期間ではありません。該当する車台番号の行で判断します。\n- **仕向け:** 日本。掲載された行以外のRU1〜RU4、その後のRV系ヴェゼル、海外のHR-Vには拡大適用しません。",
+          "scope": "- **車種:** リコール5423（2023年12月8日届出）のVEZEL DBA-RU1/RU2、DAA-RU3/RU4。ハイブリッドのRU3/RU4も含みます。\n- **エンジン/部位:** 低圧燃料ポンプのインペラ。ハイブリッドの変速機とは別です。\n- **生産時期:** ヴェゼルの掲載区間は2017年7月7日〜2019年9月3日の間で、RU1は2019年9月3日まで、RU2・RU3・RU4は2019年8月8日までです。どの型式も2018年1月前後に区切りのある複数の行に分かれているため、外側の日付は連続した対象期間ではありません。該当する車台番号の行で判断します。\n- **仕向け:** 日本。掲載された行以外のRU1〜RU4、その後のRV系ヴェゼル、海外のHR-Vには拡大適用しません。",
           "issue": "インペラの変形で燃料供給が止まり、エンストに至るおそれがあります。2024年6月14日の訂正は、掲載範囲内にも対策品装着車があるため識別マークを確認し、該当品を交換する内容です。ハイブリッドであることや他の修理歴だけで燃料ポンプの状態を判断しません。",
           "checks": [
             "リコール5423では、販売店が燃料ポンプの識別マークを確認し、該当するものだけを交換する。確認の結果と、交換した場合はその記録を求める。",
@@ -3446,11 +4036,14 @@
         "https://www.mlit.go.jp/report/press/jidosha08_hh_005150.html"
       ],
       "last_verified": "2026-11-29",
+      "filed": {
+        "5423": "2023-12-08"
+      },
       "localized": {
         "en": {
           "title": "Honda N-WGN JH1–JH4 — low-pressure fuel pump recall (engine may stall while driving)",
           "path": "data/known-issues/honda-nwgn-jh-fuel-pump.html",
-          "scope": "- **Vehicles:** N-WGN and N-WGN Custom DBA-JH1/JH2 and 6BA-JH3/JH4 rows in recall 5423.\n- **Engines/components:** Low-pressure fuel pump impeller.\n- **Production window:** Two short windows. JH1/JH2 rows cover only 2017-07-07 to 2017-08-21; JH3/JH4 rows cover 2019-07-04 to 2020-02-27. Most JH1/JH2 cars, built 2013–2019, are outside these rows.\n- **Markets:** Japan. Do not extend this entry to JH1/JH2 built outside July–August 2017, to JH3/JH4 built after the listed rows, or to other Honda kei cars, whose rows differ.",
+          "scope": "- **Vehicles:** N-WGN and N-WGN Custom DBA-JH1/JH2 and 6BA-JH3/JH4 rows in recall 5423 (filed 2023-12-08).\n- **Engines/components:** Low-pressure fuel pump impeller.\n- **Production window:** Two short windows. JH1/JH2 rows cover only 2017-07-07 to 2017-08-21; JH3/JH4 rows cover 2019-07-04 to 2020-02-27. Most JH1/JH2 cars, built 2013–2019, are outside these rows.\n- **Markets:** Japan. Do not extend this entry to JH1/JH2 built outside July–August 2017, to JH3/JH4 built after the listed rows, or to other Honda kei cars, whose rows differ.",
           "issue": "A deformed impeller can stop fuel delivery and stall the engine. The 2024-06-14 correction requires checking the pump identification mark and replacing applicable pumps: some vehicles inside the listed rows already have countermeasure pumps.",
           "checks": [
             "Confirm the generation and build date first: a JH1/JH2 is a candidate only if built in July–August 2017, a JH3/JH4 only if built from July 2019 to February 2020.",
@@ -3462,7 +4055,7 @@
         "ja": {
           "title": "ホンダ N-WGN JH1〜JH4 — 低圧燃料ポンプのリコール（走行中にエンストのおそれ）",
           "path": "data/known-issues/honda-nwgn-jh-fuel-pump.ja.html",
-          "scope": "- **車種:** 届出5423のN-WGN／N-WGN Custom DBA-JH1/JH2、6BA-JH3/JH4。\n- **エンジン/部位:** 低圧燃料ポンプのインペラ。\n- **生産時期:** 2つの短い期間です。JH1/JH2は2017年7月7日〜2017年8月21日、JH3/JH4は2019年7月4日〜2020年2月27日の行だけです。2013〜2019年に作られたJH1/JH2の大半はこの行に入りません。\n- **仕向け:** 日本。2017年7〜8月以外のJH1/JH2、掲載された行より後のJH3/JH4、行の異なる他のホンダ軽自動車には拡大適用しません。",
+          "scope": "- **車種:** リコール5423（2023年12月8日届出）のN-WGN／N-WGN Custom DBA-JH1/JH2、6BA-JH3/JH4。\n- **エンジン/部位:** 低圧燃料ポンプのインペラ。\n- **生産時期:** 2つの短い期間です。JH1/JH2は2017年7月7日〜2017年8月21日、JH3/JH4は2019年7月4日〜2020年2月27日の行だけです。2013〜2019年に作られたJH1/JH2の大半はこの行に入りません。\n- **仕向け:** 日本。2017年7〜8月以外のJH1/JH2、掲載された行より後のJH3/JH4、行の異なる他のホンダ軽自動車には拡大適用しません。",
           "issue": "インペラの変形で燃料供給が止まり、エンストに至るおそれがあります。2024年6月14日の訂正は、掲載範囲内にも対策品装着車があるため識別マークを確認し、該当品を交換する内容です。",
           "checks": [
             "まず世代と製作日を確認する。JH1/JH2は2017年7〜8月製、JH3/JH4は2019年7月〜2020年2月製の場合だけ候補になる。",
@@ -3485,11 +4078,14 @@
         "https://www.mlit.go.jp/report/press/jidosha08_hh_005150.html"
       ],
       "last_verified": "2026-11-29",
+      "filed": {
+        "5423": "2023-12-08"
+      },
       "localized": {
         "en": {
           "title": "Honda Step WGN RP1–RP5 — low-pressure fuel pump recall (engine may stall while driving)",
           "path": "data/known-issues/honda-stepwgn-rp-fuel-pump.html",
-          "scope": "- **Vehicles:** Step WGN (ステップワゴン) DBA-RP1/RP2/RP3/RP4 and 6AA-RP5 rows in recall 5423, including the RP5 hybrid.\n- **Engines/components:** Low-pressure fuel pump impeller; not the transmission or the hybrid system.\n- **Production window:** The RP rows lie within 2017-07-08 to 2019-09-05; RP5 rows start on 2017-09-05 and end on 2019-08-07. Each code is split into several chassis-number rows, so use the exact row rather than the outer dates.\n- **Markets:** Japan. This is a different generation and issue from the RK Step WGN entry; do not extend it to RK models, to RP1–RP5 built outside the listed rows, or to the later RP6–RP8.",
+          "scope": "- **Vehicles:** Step WGN (ステップワゴン) DBA-RP1/RP2/RP3/RP4 and 6AA-RP5 rows in recall 5423 (filed 2023-12-08), including the RP5 hybrid.\n- **Engines/components:** Low-pressure fuel pump impeller; not the transmission or the hybrid system.\n- **Production window:** The RP rows lie within 2017-07-08 to 2019-09-05; RP5 rows start on 2017-09-05 and end on 2019-08-07. Each code is split into several chassis-number rows, so use the exact row rather than the outer dates.\n- **Markets:** Japan. This is a different generation and issue from the RK Step WGN entry; do not extend it to RK models, to RP1–RP5 built outside the listed rows, or to the later RP6–RP8.",
           "issue": "A deformed impeller can stop fuel delivery and stall the engine. The 2024-06-14 correction requires checking the pump identification mark and replacing applicable pumps: some vehicles inside the listed rows already have countermeasure pumps. Hybrid status or other repair history does not determine fuel-pump status.",
           "checks": [
             "Confirm the model code first: this recall is about the RP Step WGN, not the older RK.",
@@ -3501,7 +4097,7 @@
         "ja": {
           "title": "ホンダ ステップワゴン RP1〜RP5 — 低圧燃料ポンプのリコール（走行中にエンストのおそれ）",
           "path": "data/known-issues/honda-stepwgn-rp-fuel-pump.ja.html",
-          "scope": "- **車種:** 届出5423のステップワゴン DBA-RP1/RP2/RP3/RP4、6AA-RP5。ハイブリッドのRP5も含みます。\n- **エンジン/部位:** 低圧燃料ポンプのインペラ。変速機やハイブリッドシステムとは別です。\n- **生産時期:** RP系の掲載区間は2017年7月8日〜2019年9月5日の間で、RP5は2017年9月5日〜2019年8月7日です。各型式は複数の車台番号の行に分かれているため、外側の日付ではなく該当する行で判断します。\n- **仕向け:** 日本。RK系ステップワゴンの項目とは世代も内容も異なります。RK系、掲載された行以外のRP1〜RP5、その後のRP6〜RP8には拡大適用しません。",
+          "scope": "- **車種:** リコール5423（2023年12月8日届出）のステップワゴン DBA-RP1/RP2/RP3/RP4、6AA-RP5。ハイブリッドのRP5も含みます。\n- **エンジン/部位:** 低圧燃料ポンプのインペラ。変速機やハイブリッドシステムとは別です。\n- **生産時期:** RP系の掲載区間は2017年7月8日〜2019年9月5日の間で、RP5は2017年9月5日〜2019年8月7日です。各型式は複数の車台番号の行に分かれているため、外側の日付ではなく該当する行で判断します。\n- **仕向け:** 日本。RK系ステップワゴンの項目とは世代も内容も異なります。RK系、掲載された行以外のRP1〜RP5、その後のRP6〜RP8には拡大適用しません。",
           "issue": "インペラの変形で燃料供給が止まり、エンストに至るおそれがあります。2024年6月14日の訂正は、掲載範囲内にも対策品装着車があるため識別マークを確認し、該当品を交換する内容です。ハイブリッドであることや他の修理歴だけで燃料ポンプの状態を判断しません。",
           "checks": [
             "まず型式を確認する。このリコールの対象はRP系で、前の世代のRK系ではない。",
@@ -3524,6 +4120,9 @@
         "https://www.mlit.go.jp/report/press/content/001709337.pdf"
       ],
       "last_verified": "2026-11-29",
+      "filed": {
+        "5416": "2023-11-22"
+      },
       "localized": {
         "en": {
           "title": "Toyota Sienta 170 series — parking brake bolt and pillar clip recall (parking brake may stop working, power sliding door may open while driving)",
@@ -3563,6 +4162,9 @@
         "https://www.mlit.go.jp/report/press/content/002010778.pdf"
       ],
       "last_verified": "2026-11-29",
+      "filed": {
+        "5843": "2026-07-09"
+      },
       "localized": {
         "en": {
           "title": "Suzuki Spacia / Spacia Base / Hustler — crank pulley bolt recall (engine may stall)",
@@ -3602,6 +4204,9 @@
         "https://www.mlit.go.jp/report/press/content/001881653.pdf"
       ],
       "last_verified": "2026-11-29",
+      "filed": {
+        "5635": "2025-04-03"
+      },
       "localized": {
         "en": {
           "title": "Suzuki Spacia MK54S / MK94S — body control module recall (engine may not start)",
@@ -3643,6 +4248,9 @@
         "https://www.mlit.go.jp/report/press/content/001748438.pdf"
       ],
       "last_verified": "2026-11-29",
+      "filed": {
+        "5491": "2024-06-13"
+      },
       "localized": {
         "en": {
           "title": "Suzuki Spacia MK54S / MK94S — 360-degree view monitor controller software recall (version record does not meet the regulation)",
@@ -3685,6 +4293,9 @@
         "https://www.nissan.co.jp/RECALL/"
       ],
       "last_verified": "2026-11-29",
+      "filed": {
+        "5350": "2023-07-14"
+      },
       "localized": {
         "en": {
           "title": "Nissan Note e-POWER E12, Serena e-POWER C27 and Kicks P15 — blow-by hose recall (motor may stop while driving)",
@@ -3725,6 +4336,9 @@
         "https://www.nissan.co.jp/RECALL/"
       ],
       "last_verified": "2026-11-29",
+      "filed": {
+        "5352": "2023-07-14"
+      },
       "localized": {
         "en": {
           "title": "Nissan e-POWER models and Leaf — vehicle control module recall (car may accelerate unintentionally just after cruise control ends)",
@@ -3765,6 +4379,9 @@
         "https://www.nissan.co.jp/RECALL/"
       ],
       "last_verified": "2026-11-29",
+      "filed": {
+        "5351": "2023-07-14"
+      },
       "localized": {
         "en": {
           "title": "Nissan Serena e-POWER C27 — engine room harness recall (motor may stop while driving)",
@@ -3808,6 +4425,10 @@
         "https://www.nissan.co.jp/RECALL/"
       ],
       "last_verified": "2026-12-23",
+      "filed": {
+        "4735": "2020-04-16",
+        "4956": "2021-05-27"
+      },
       "localized": {
         "en": {
           "title": "Mitsubishi eK Wagon and Nissan Dayz — two engine-computer recalls (brake assistance may be weak or late)",
@@ -3852,6 +4473,9 @@
         "https://www.mlit.go.jp/report/press/content/002048867.pdf"
       ],
       "last_verified": "2026-12-22",
+      "filed": {
+        "5912": "2026-12-03"
+      },
       "localized": {
         "en": {
           "title": "Mitsubishi eK Wagon and Nissan Dayz without hybrid system — alternator pulley recall (engine may stop, pulley may come off)",
@@ -3893,6 +4517,9 @@
         "https://www.mlit.go.jp/report/press/content/002047589.pdf"
       ],
       "last_verified": "2026-12-22",
+      "filed": {
+        "5910": "2026-11-26"
+      },
       "localized": {
         "en": {
           "title": "Subaru Forester, Crosstrek, Impreza and XV with e-BOXER — belt tensioner recall (engine may stop and not restart)",
@@ -3938,6 +4565,10 @@
         "https://www2.mazda.co.jp/service/recall/oa/20260227001/"
       ],
       "last_verified": "2026-12-23",
+      "filed": {
+        "3916": "2016-10-27",
+        "5013": "2021-09-24"
+      },
       "localized": {
         "en": {
           "title": "Mazda RX-8 SE3P and four-wheel-drive Atenza — recalls of the pump rings on the fuel tank (fuel leak, fire risk)",
@@ -3984,6 +4615,9 @@
         "https://www2.mazda.co.jp/service/recall/oa/20260227001/"
       ],
       "last_verified": "2026-12-23",
+      "filed": {
+        "4045": "2017-06-01"
+      },
       "localized": {
         "en": {
           "title": "Mazda RX-8 SE3P — recall of the fuel pump pipe and the front lower arm ball joints (fire risk, car may become undrivable)",
@@ -4037,6 +4671,13 @@
         "https://www2.mazda.co.jp/service/recall/oa/20170918004/"
       ],
       "last_verified": "2026-12-23",
+      "filed": {
+        "3580": "2015-05-22",
+        "3585": "2015-06-04",
+        "3769": "2016-02-19",
+        "4594": "2019-10-31",
+        "4595": "2019-10-31"
+      },
       "localized": {
         "en": {
           "title": "Mazda RX-8 SE3P and Atenza GG/GY — Takata airbag recalls for driver or passenger (inflator may break)",
@@ -4089,6 +4730,9 @@
         "https://www.mlit.go.jp/report/press/content/002049773.pdf"
       ],
       "last_verified": "2026-12-22",
+      "filed": {
+        "5920": "2026-12-10"
+      },
       "localized": {
         "en": {
           "title": "Mazda RX-8, Atenza and CX-7 — repeat recall of the replaced passenger airbag inflator (container may break)",
