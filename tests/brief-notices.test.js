@@ -196,7 +196,7 @@ test('the CX-7 and the Atenza GH get recall 4291 only with the codes and years o
 test('the 86 and the BRZ keep recall 5434 for every year, and get its forerunner 4994 only for 2018 builds', () => {
   const pump = 'subaru-low-pressure-fuel-pump';
   // An older car can have an affected replacement pump (5434). 4994: ZN6 and ZC6 2018-04-06 to 2018-11-05, no SKE and no GTE row.
-  for (const [code, years] of [['ZN6', [2012, 2013, 2017, 2018, 2019]], ['ZC6', [2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019]]]) {
+  for (const [code, years] of [['ZN6', [2012, 2013, 2017, 2018, 2019]], ['ZC6', [2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020]]]) {
     for (const year of [...years, '']) assert.deepEqual(shown(code, year, pump), ['', 2018, 2019].includes(year) ? ['5434', '4994'] : ['5434'], code + '/' + year);
   }
   for (const code of ['5AA-SKE', '5AA-GTE']) for (const year of [2018, 2019, '']) assert.deepEqual(shown(code, year, pump), ['5434'], code + '/' + year);

@@ -89,6 +89,7 @@
 | [トヨタ アクア NHP10・シエンタ ハイブリッド NHP170G（2018年製） — DC-DCコンバーターのリコール（補機バッテリーが充電されず、走れなくなるおそれ）](./toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter.ja.md)([EN](./toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter.md)) | 日本仕様：アクアのNHP10・NHP10H、シエンタ ハイブリッドのNHP170G（2018年2月〜10月製。カローラアクシオとフィールダーのNKE165、ヴィッツのNHP130、JPN TAXIも載っている。正確な製作範囲は本文参照） | 致命的 |
 | [スバル フォレスター SKE・XV GTE（2018年製） — PCVバルブのリコール（エンジンオイルが燃え、エンストするおそれ）](./subaru-forester-ske-xv-gte-pcv-valve.ja.md)([EN](./subaru-forester-ske-xv-gte-pcv-valve.md)) | 日本仕様：フォレスターの5AA-SKE、XVの5AA-GTE（2018年8月〜10月製。フォレスターのSK9も載っている。正確な製作範囲は本文参照） | 致命的 |
 | [トヨタ シエンタ ハイブリッド NHP170G — カウルルーバーのリコール（激しい雨で水が入り、エンジンが壊れるおそれ）](./toyota-sienta-nhp170g-cowl-louver-water.ja.md)([EN](./toyota-sienta-nhp170g-cowl-louver-water.md)) | 日本仕様：シエンタ ハイブリッドのDAA-NHP170G（2015年5月〜2018年9月製。正確な製作範囲は本文参照） | 致命的 |
+| [スバル BRZ ZC6・インプレッサ GVB・WRX VAB/VAG — リヤスポイラーのボルトのリコール（スポイラーが外れるおそれ）](./subaru-brz-zc6-rear-spoiler-bolts.ja.md)([EN](./subaru-brz-zc6-rear-spoiler-bolts.md)) | 日本仕様：BRZのZC6（2013年10月〜2014年4月製と、部品として出荷されたドライカーボン製リヤスポイラーを付けた各年式。インプレッサのGVB、WRXのVAB・VAGも載っている。正確な製作範囲は本文参照） | 致命的 |
 
 *(この一覧は手動管理です — エントリ追加のPRでは同時にこの表にも行を追加してください。)*
 

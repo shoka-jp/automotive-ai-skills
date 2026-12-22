@@ -274,6 +274,17 @@ class Matching(unittest.TestCase):
         self.assertEqual([(h['profile'], h['code'], h['overlap']) for h in rw.match_profiles(rows, self.profiles)], [('sienta-170', 'NHP170G', True)])
         self.assertEqual(rw.indexed_campaigns(rw.repo_index())['4521'], ['toyota-sienta-nhp170g-cowl-louver-water'])
 
+    def test_subaru_5376_rows_match_the_brz_only(self):
+        # Rear spoiler bolts: four rows, and a second table with cars that may have the spoiler as a part.
+        subaru = lambda code, start, end: {**self.row(code, start, end), 'maker': 'スバル'}
+        rows = [subaru('CBA-GVB', '2012-01-23', '2013-09-27'), subaru('DBA-ZC6', '2013-10-17', '2014-04-10'),
+                subaru('CBA-VAB', '2015-12-14', '2016-03-17'), subaru('DBA-VAG', '2016-12-22', '2017-06-14')]
+        parts = [subaru('CBA-GVB', '2010-12-07', '2014-02-05'), subaru('4BA-ZC6', '2013-03-25', '2020-07-08'),
+                 subaru('CBA-VAB', '2014-07-14', '2020-03-23'), subaru('3BA-VAG', '2015-07-23', '2021-03-05')]
+        for table in (rows, parts):
+            self.assertEqual([(h['profile'], h['code'], h['overlap']) for h in rw.match_profiles(table, self.profiles)], [('brz', 'ZC6', True)])
+        self.assertEqual(rw.indexed_campaigns(rw.repo_index())['5376'], ['subaru-brz-zc6-rear-spoiler-bolts'])
+
     def test_subaru_4612_rows_match_the_e_boxer_profiles_only(self):
         # PCV valve: three rows, two of them with a profile.
         subaru = lambda code, start, end: {**self.row(code, start, end), 'maker': 'スバル'}

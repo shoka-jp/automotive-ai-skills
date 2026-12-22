@@ -62,6 +62,6 @@
 
 出典確認日: 2026-11-29（フォレスターSKEとXV GTEの行は2026-12-22、4994のメーカーのページ・スバルの5434のページ・目印の図は2026-12-23）。プロフィールを持つ行はメーカーの資料と国土交通省の一覧表で一致し、2社の合計を足すと国土交通省の合計になります。4994も同じです（スバル11,351台、トヨタ3,108台）。記録されている訂正は、2024年2月28日の5434の実施済みの識別位置の変更だけです。訂正後の位置はPDFにあり、開いていないため、上の図と違うかもしれません。利用時に公式の最新状況を再確認してください。購入前の質問は本プロジェクトの根拠確認用の整理です。
 
-関連する資料: [リコール4361（2012年・2013年製の86とBRZのバルブスプリング）](./toyota-86-subaru-brz-valve-spring.ja.md) · フォレスターSKEとXV GTEは [リコール5910（ベルトテンショナー）](./subaru-e-boxer-belt-tensioner.ja.md) · [リコール4612（PCVバルブ）](./subaru-forester-ske-xv-gte-pcv-valve.ja.md) · [リコール4937（リヤスタビライザーのボルト）](./subaru-forester-ske-xv-gte-rear-stabilizer-bolts.ja.md)
+関連する資料: [リコール4361（2012年・2013年製の86とBRZのバルブスプリング）](./toyota-86-subaru-brz-valve-spring.ja.md) · BRZは [リコール5376（リヤスポイラーのボルト）](./subaru-brz-zc6-rear-spoiler-bolts.ja.md) · フォレスターSKEとXV GTEは [リコール5910（ベルトテンショナー）](./subaru-e-boxer-belt-tensioner.ja.md) · [リコール4612（PCVバルブ）](./subaru-forester-ske-xv-gte-pcv-valve.ja.md) · [リコール4937（リヤスタビライザーのボルト）](./subaru-forester-ske-xv-gte-rear-stabilizer-bolts.ja.md)
 
 [リコール確認](../../skills/vehicle-recall-checker/README.ja.md) · [中古車チェック](../../skills/used-car-inspector/README.ja.md)

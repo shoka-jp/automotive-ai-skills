@@ -442,13 +442,16 @@ profiles:
   # DBA-ZC6 and 4BA-ZC6 built 2017-07-10 to 2019-08-07, and 64 DBA-ZC6 built
   # 2012-03-13 to 2017-06-19 identified as possibly fitted with an affected
   # replacement pump. Its forerunner 4994 lists DBA-ZC6 built 2018-04-06 to 2018-11-05.
+  # Recall 5376 (no window) lists DBA-ZC6 built 2013-10-17 to 2014-04-10, and 20 DBA-/4BA-ZC6 built 2013-03-25 to
+  # 2020-07-08 that may have the rear spoiler as a part. Other such spoilers cannot be traced to a car.
   - code: ZC6
     years:
     - 2012
-    - 2019
+    - 2020
   entry_ids:
   - toyota-86-subaru-brz-valve-spring
   - subaru-low-pressure-fuel-pump
+  - subaru-brz-zc6-rear-spoiler-bolts
   entry_windows:
     # 4361 rows: 2012-03-09 to 2013-07-02.
     toyota-86-subaru-brz-valve-spring:
@@ -460,7 +463,7 @@ profiles:
     # cannot be traced, so its window has every year of the profile. 4994 row: 2018-04-06 to 2018-11-05.
     subaru-low-pressure-fuel-pump:
       '5434':
-      - {code: ZC6, years: [2012, 2019]}
+      - {code: ZC6, years: [2012, 2020]}
       '4994':
       - {code: ZC6, years: [2018, 2018]}
 - id: stepwgn

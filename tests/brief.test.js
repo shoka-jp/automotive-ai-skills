@@ -611,8 +611,9 @@ test('recalls 4735 and 4956 (engine computer, brake booster vacuum) cover 2019 a
 test('Subaru recalls 5434 and 4994 (low-pressure fuel pump) join the 86, BRZ, Forester SKE and XV GTE profiles with their own windows', () => {
   const ids = vehicle => selectReferences(data, { vehicle, market: 'Japan' }).references.map(x => x.id);
   const entry = 'subaru-low-pressure-fuel-pump';
-  // Newest first: 5434, then 4361 (valve springs).
-  for (const vehicle of ['86', 'brz']) assert.deepEqual(ids(vehicle), [entry, 'toyota-86-subaru-brz-valve-spring'], vehicle);
+  // Newest first: 5434, then 5376 (rear spoiler of the BRZ) and 4361 (valve springs).
+  assert.deepEqual(ids('86'), [entry, 'toyota-86-subaru-brz-valve-spring']);
+  assert.deepEqual(ids('brz'), [entry, 'subaru-brz-zc6-rear-spoiler-bolts', 'toyota-86-subaru-brz-valve-spring']);
   for (const profile of data.profiles.filter(p => !['86', 'brz', 'forester-ske', 'xv-gte'].includes(p.id))) {
     assert.ok(!profile.entry_ids.includes(entry), profile.id);
   }
@@ -625,8 +626,8 @@ test('Subaru recalls 5434 and 4994 (low-pressure fuel pump) join the 86, BRZ, Fo
     assert.equal(r.status, 'candidate', code + '/' + year);
     assert.ok(r.references.some(x => x.id === entry), code + '/' + year);
   }
-  // The 86 has no row in either table for 2014-2016 builds, and neither model has a row after 2019.
-  for (const [code, year] of [['DBA-ZN6', 2014], ['DBA-ZN6', 2016], ['4BA-ZN6', 2020], ['4BA-ZC6', 2020], ['DBA-ZC6', 2011]]) {
+  // The 86 has no row in either table for 2014-2016 builds and none after 2019; the last BRZ row is of July 2020 (5376).
+  for (const [code, year] of [['DBA-ZN6', 2014], ['DBA-ZN6', 2016], ['4BA-ZN6', 2020], ['4BA-ZC6', 2021], ['DBA-ZC6', 2011]]) {
     assert.equal(selectReferences(data, { vehicle: code, year: String(year), market: 'Japan' }).status, 'outside-years', code + '/' + year);
   }
   assert.equal(selectReferences(data, { vehicle: '86', code: 'ZN6', year: '2015', market: 'Japan' }).status, 'outside-years');
@@ -893,6 +894,18 @@ test('Toyota recall 4521 (water in the engine) covers the hybrid Sienta built 20
     /"The recall was done" is not an answer for a Sienta Hybrid/, /wait until it runs/]) assert.match(brief('en'), text);
   for (const text of [/届出番号: 4521（2019年6月26日届出）/, /1桁目の左に黄色いペイント/, /4522は右、4185と4264は右上、4966は右下/, /かかるまで待つ/]) assert.match(brief('ja'), text);
 });
+test('recall 5376 (rear spoiler bolts) stays with the BRZ of every year, because a spoiler can have come as a part', () => {
+  const entry = 'subaru-brz-zc6-rear-spoiler-bolts';
+  const attached = (vehicle, year) => selectReferences(data, { vehicle, year: String(year), market: 'Japan' }).references.some(x => x.id === entry);
+  for (let year = 2012; year <= 2020; year += 1) assert.ok(attached(year < 2019 ? 'DBA-ZC6' : '4BA-ZC6', year), String(year));
+  // The notice lists no Toyota 86, and the Impreza GVB and the WRX have no profile.
+  for (const year of [2012, 2013, 2018]) assert.ok(!attached('DBA-ZN6', year), String(year));
+  for (const name of ['CBA-GVB', 'CBA-VAB', 'DBA-VAG', '3BA-VAG', 'WRX', 'Impreza']) assert.equal(resolveProfile(data, name), null, 'must not guess: ' + name);
+  const brief = (year, lang) => makeBrief(data, { vehicle: 'BRZ', year, market: 'Japan', task: 'buy', lang }, options).text;
+  for (const text of [/Notice IDs: 5376 \(filed 2023-10-12\)/, /First look at the back of the BRZ/, /a BRZ of any year can have one/, /777 spoilers were shipped as parts/,
+    /yellow paint on the bracket that holds the spoiler/]) assert.match(brief('2017', 'en'), text);
+  for (const text of [/届出番号: 5376（2023年10月12日届出）/, /どの年に作られたBRZにも付いている可能性がある/, /ボルトを締め直しただけの記録は、証拠にならない/]) assert.match(brief('2014', 'ja'), text);
+});
 test('two-letter type prefixes of older cars are read, but only before a letter', () => {
   // Notice 5920 lists LA-SE3P and UA-GG3P. The code field used to answer that such a code does not match.
   for (const value of ['LA-SE3P', 'la-se3p', 'ＬＡ－ＳＥ３Ｐ']) {
@@ -1133,8 +1146,8 @@ test('references whose rows cover only some codes or years are left out for the 
   assert.deepEqual(ids({ vehicle: 'DBA-GK5', year: '2018' }).attached, [rework, 'honda-fit-gk-gp-fuel-pump']);
   // Valve springs (4361) are 2012-2013 builds; 5434 also covers older cars with a replacement pump.
   assert.deepEqual(ids({ vehicle: 'DBA-ZN6', year: '2018' }).attached, ['subaru-low-pressure-fuel-pump']);
-  assert.deepEqual(ids({ vehicle: 'DBA-ZC6', year: '2012' }).attached, ['subaru-low-pressure-fuel-pump', 'toyota-86-subaru-brz-valve-spring']);
-  assert.deepEqual(ids({ vehicle: 'DBA-ZC6', year: '2015' }).attached, ['subaru-low-pressure-fuel-pump']);
+  assert.deepEqual(ids({ vehicle: 'DBA-ZC6', year: '2012' }).attached, ['subaru-low-pressure-fuel-pump', 'subaru-brz-zc6-rear-spoiler-bolts', 'toyota-86-subaru-brz-valve-spring']);
+  assert.deepEqual(ids({ vehicle: 'DBA-ZC6', year: '2015' }).attached, ['subaru-low-pressure-fuel-pump', 'subaru-brz-zc6-rear-spoiler-bolts']);
   // Spacia MK54S: 5635 and 5491 are 2024 builds only; 5843 runs 2023-2025.
   assert.deepEqual(ids({ vehicle: '4AA-MK54S', year: '2023' }).attached, ['suzuki-spacia-hustler-crank-pulley-bolt']);
   assert.equal(ids({ vehicle: '4AA-MK54S', year: '2024' }).attached.length, 3);

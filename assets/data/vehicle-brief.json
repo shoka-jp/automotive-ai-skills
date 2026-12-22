@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "library_entry_count": 59,
+  "library_entry_count": 60,
   "profiles": [
     {
       "id": "nbox",
@@ -717,13 +717,14 @@
           "code": "ZC6",
           "years": [
             2012,
-            2019
+            2020
           ]
         }
       ],
       "entry_ids": [
         "toyota-86-subaru-brz-valve-spring",
-        "subaru-low-pressure-fuel-pump"
+        "subaru-low-pressure-fuel-pump",
+        "subaru-brz-zc6-rear-spoiler-bolts"
       ],
       "entry_windows": {
         "toyota-86-subaru-brz-valve-spring": [
@@ -740,7 +741,7 @@
             "code": "ZC6",
             "years": [
               2012,
-              2019
+              2020
             ]
           }
         ]
@@ -752,7 +753,7 @@
               "code": "ZC6",
               "years": [
                 2012,
-                2019
+                2020
               ]
             }
           ],
@@ -4203,6 +4204,49 @@
             "改善が済んだ車には、メーカーの図によると、車体に打刻された車台番号の6桁の数字の上に、黄色いペイントが塗られる。4994は先頭の数字の上、5434は2桁目の上である。ただし、国土交通省は2024年2月28日に、スバルが5434の位置を訂正したと知らせている。フォレスターSKEとXV GTEでは、ほかのリコールも近くに塗る（4937は先頭の数字の下、4612は末尾の右、4434は番号の1文字目の上）。ペイントよりも、検索結果と記録を頼りにする。",
             "2012年〜2017年6月製のBRZや、2017年6月以降に燃料ポンプを交換した車（この届出の8車種のどれでも）では、請求書を見せてもらい、対象の交換修理用部品が付いているかを販売店に確認してもらう。届出によると、これらの部品は2019年9月まで出荷されており、示されているのは車種名だけで型式はない。2012〜2013年製の車のバルブスプリングのリコール4361は別の記録になる。",
             "メーカーは登録上の使用者に（ダイレクトメールや販売店から）知らせるため、後の購入者には届かないことがある。対象検索と販売店の記録で確認する。始動しにくい、警告灯、加速の息つき、エンストがあったか、どう対処したかを売主に聞く。"
+          ]
+        }
+      }
+    },
+    "subaru-brz-zc6-rear-spoiler-bolts": {
+      "id": "subaru-brz-zc6-rear-spoiler-bolts",
+      "severity": "critical",
+      "evidence_type": "recall",
+      "campaign_ids": [
+        "5376"
+      ],
+      "source_urls": [
+        "https://www.subaru.co.jp/recall/data/23-10-12.html"
+      ],
+      "last_verified": "2026-12-23",
+      "filed": {
+        "5376": "2023-10-12"
+      },
+      "localized": {
+        "en": {
+          "title": "Subaru BRZ ZC6, Impreza GVB and WRX VAB/VAG — rear spoiler bolt recall (spoiler may come off)",
+          "path": "data/known-issues/subaru-brz-zc6-rear-spoiler-bolts.html",
+          "scope": "- **Vehicles:** Recall 5376 (filed 2023-10-12 by Subaru Tecnica International, STI) covers 955 cars: BRZ DBA-ZC6 (141), Impreza CBA-GVB (302), WRX CBA-VAB (200) and WRX DBA-VAG (312). It also covers dry-carbon rear spoilers that were shipped as parts: 656 cars that may have one could be traced, 20 of them BRZs (DBA-ZC6 or 4BA-ZC6), and 777 more spoilers could not be traced to a car. No Toyota 86 is listed.\n- **Engines/components:** Body: the bolts between the rear spoiler and its brackets. Part numbers of the untraced spoilers: ST96050AS220, ST96050VV200, 96050VV310, ST96050VV420, ST96050ZR420, ST96050ZR450 and ST96050ZR530. The notice does not say which car each one is for.\n- **Production window:** The 141 BRZs were built 2013-10-17 to 2014-04-10, all 955 cars 2012-01-23 to 2017-06-14. The 20 traced BRZs were built 2013-03-25 to 2020-07-08. The untraced spoilers were shipped 2012-07-24 to 2023-07-28. Subaru notes that the chassis ranges can include cars that are not covered.\n- **Markets:** Japan.",
+          "issue": "The spoiler of this recall sits like a small wing on stays above the boot lid. The bolts that hold it to the brackets on those stays have the wrong length. In use they can work loose, and at worst the spoiler comes off the car.",
+          "checks": [
+            "First look at the back of the BRZ. Recall 5376 is about a rear spoiler that sits on stays like a small wing. It concerns 141 BRZs built from October 2013 to April 2014. The spoiler was also shipped as a dry-carbon part, so a BRZ of any year can have one.",
+            "With or without a spoiler, enter the chassis number in Subaru's recall lookup and look for recall 5376. If it is open, the work is free. This project's advice: have it done before you drive the car on a fast road.",
+            "If the car has such a spoiler and the lookup shows nothing, ask a Subaru dealer to check the bolts anyway. 777 spoilers were shipped as parts until July 2023, and Subaru does not know on which cars they are. Ask the seller for the invoice of the spoiler, because it shows the part number.",
+            "For a finished car, Subaru's drawing shows yellow paint on the bracket that holds the spoiler. If you see none, ask for the dealer record with the number 5376. Bolts that were only tightened do not count.",
+            "With the car parked, hold the spoiler near each stay and move it gently. This project's advice: if it moves or rattles, do not take a test drive."
+          ]
+        },
+        "ja": {
+          "title": "スバル BRZ ZC6・インプレッサ GVB・WRX VAB/VAG — リヤスポイラーのボルトのリコール（スポイラーが外れるおそれ）",
+          "path": "data/known-issues/subaru-brz-zc6-rear-spoiler-bolts.ja.html",
+          "scope": "- **車種:** リコール5376（2023年10月12日届出、届出者はスバルテクニカインターナショナル＝STI）の対象は955台です。内訳は、BRZのDBA-ZC6（141台）、インプレッサのCBA-GVB（302台）、WRXのCBA-VAB（200台）とDBA-VAG（312台）です。部品として出荷されたドライカーボン製のリヤスポイラーも対象です。付いている可能性があると特定できた車が656台（うちBRZのDBA-ZC6・4BA-ZC6が20台）、どの車に付いたか分からないものが777個あります。トヨタ 86は載っていません。\n- **エンジン/部位:** 車体。リヤスポイラーとブラケット（取り付け用の金具）をつなぐボルトです。車が分からないスポイラーの部品番号は、ST96050AS220、ST96050VV200、96050VV310、ST96050VV420、ST96050ZR420、ST96050ZR450、ST96050ZR530です。どの車用かは、届出に書かれていません。\n- **生産時期:** 141台のBRZは2013年10月17日〜2014年4月10日、955台の全体では2012年1月23日〜2017年6月14日の製作です。特定できた20台のBRZは、2013年3月25日〜2020年7月8日の製作です。車が分からないスポイラーは、2012年7月24日〜2023年7月28日に出荷されました。スバルは、車台番号の範囲に対象でない車も含まれる場合があると注記しています。\n- **仕向け:** 日本。",
+          "issue": "対象のスポイラーは、トランクの上のステー（支柱）に載った、小さな翼のような形です。これをステー側の金具に留めているボルトは、長さが合っていません。そのため、使っているうちに緩み、最悪の場合はスポイラーが車から外れるおそれがあります。",
+          "checks": [
+            "まず、BRZの後ろを見る。リコール5376は、小さな翼のようにステーに載ったリヤスポイラーの問題である。対象は2013年10月〜2014年4月製の141台のBRZである。同じ問題のあるドライカーボン製のスポイラーは部品としても出荷されたので、どの年に作られたBRZにも付いている可能性がある。",
+            "スポイラーの有無にかかわらず、スバルのリコール等情報対象車両検索に車台番号を入力し、リコール5376を探す。未実施なら、作業は無料である。本プロジェクトの助言：速い道路を走る前に受ける。",
+            "こうしたスポイラーが付いているのに検索結果に何も出ないときも、スバルの販売店でボルトを確認してもらう。2023年7月までに部品として出荷された777個は、どの車に付いているかをスバルも把握していない。売主には、部品番号の分かるスポイラーの請求書を見せてもらう。",
+            "改善が済んだ車では、スバルの図によると、スポイラーを支える金具（ブラケット）に黄色いペイントが塗られる。見当たらなければ、5376の番号が入った販売店の記録を求める。ボルトを締め直しただけの記録は、証拠にならない。",
+            "車を止めた状態で、ステーの近くを持ってスポイラーを軽く動かしてみる。本プロジェクトの助言：動いたり音がしたりすれば、試乗しない。"
           ]
         }
       }
