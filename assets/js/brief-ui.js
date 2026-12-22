@@ -6,7 +6,7 @@ const assetURL = path => {
   if (version) url.searchParams.set('v', version);
   return url.href;
 };
-const { localDate, makeBrief, messages, readPreset, RECALL_SEARCH, shareURL } = await import(assetURL('./brief-core.js'));
+const { localDate, makeBrief, messages, noticeName, readPreset, RECALL_SEARCH, shareURL } = await import(assetURL('./brief-core.js'));
 
 const lang = document.documentElement.lang === 'ja' ? 'ja' : 'en';
 const ja = lang === 'ja';
@@ -68,6 +68,33 @@ function stale() {
   status.textContent = t('Inputs changed. Build a new brief to use the latest details.', '入力が変わりました。確認メモを作り直してください。');
 }
 
+// One line for each attached entry; it leads to the card further down.
+function overview(result) {
+  $('overview').replaceChildren();
+  if (!result.references.length) return;
+  const box = element('nav', undefined, 'workflow-checklist');
+  const title = element('h3', messages[lang].overview);
+  title.id = 'overview-title';
+  box.setAttribute('aria-labelledby', title.id);
+  const list = element('ol', undefined, 'check-list');
+  for (const entry of result.references) {
+    const jump = element('a');
+    jump.href = '#' + entry.id;
+    jump.append(element('strong', noticeName(entry, lang)), ' ' + entry.localized[lang].title);
+    const item = element('li');
+    item.append(jump);
+    list.append(item);
+  }
+  box.append(title, list);
+  $('overview').append(box);
+}
+
+// "Back" from a card returns to the overview; so does the keyboard position, to the line that led there.
+addEventListener('hashchange', event => {
+  const card = new URL(event.oldURL).hash;
+  if (card && !location.hash) [...$('overview').querySelectorAll('a')].find(line => line.hash === card)?.focus({ preventScroll: true });
+});
+
 function referenceCards(result) {
   $('references').replaceChildren();
   if (result.official) {
@@ -84,9 +111,15 @@ function referenceCards(result) {
   for (const entry of result.references) {
     const local = entry.localized[lang];
     const article = element('article', undefined, 'reference-card');
+    article.id = entry.id;
+    article.tabIndex = -1; // the overview moves the keyboard and screen-reader position here
     article.append(element('p', messages[lang][entry.evidence_type], 'reference-kind'));
-    article.append(element('h3', local.title));
-    article.append(element('p', t('Sources checked: ', '出典確認日：') + entry.last_verified, 'muted small'));
+    const heading = element('h3', local.title);
+    heading.id = entry.id + '-title';
+    article.setAttribute('aria-labelledby', heading.id);
+    article.append(heading);
+    const ids = entry.campaign_ids.length ? t('Notice IDs: ', '届出番号：') + entry.campaign_ids.join(', ') + ' · ' : '';
+    article.append(element('p', ids + t('Sources checked: ', '出典確認日：') + entry.last_verified, 'muted small'));
     const list = element('ul', undefined, 'check-list');
     for (const check of local.checks) list.append(element('li', check));
     article.append(list);
@@ -126,6 +159,7 @@ function generate() {
     const omittedCount = current.omitted?.length ?? 0;
     $('reference-count').textContent = t(`${current.references.length} reviewed reference(s)`, `確認済み資料 ${current.references.length}件`) +
       (omittedCount ? t(` · ${omittedCount} for other codes/years named in the text`, `・別の型式・年の${omittedCount}件は本文に記載`) : '');
+    overview(current);
     referenceCards(current);
     $('result').hidden = false;
     $('empty').hidden = true;
@@ -195,7 +229,7 @@ $('clear-inputs').addEventListener('click', () => {
   form.reset(); variants(); current = null; checklistWithoutNotes = undefined;
   $('omit-notes').checked = false;
   $('result').hidden = true; $('empty').hidden = false;
-  $('output').value = ''; $('print-output').textContent = ''; $('references').replaceChildren();
+  $('output').value = ''; $('print-output').textContent = ''; $('overview').replaceChildren(); $('references').replaceChildren();
   $('checklist-output').value = ''; $('workflow-checks').replaceChildren();
   $('share-value').value = ''; $('share-value').hidden = true;
   status.textContent = t('Cleared. Nothing was saved to browser storage.', '入力を消去しました。ブラウザーの保存領域には記録していません。');

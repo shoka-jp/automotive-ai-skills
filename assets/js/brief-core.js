@@ -83,12 +83,12 @@ export function selectReferences(data, input) {
   if (year && !variants.some(v => year >= v.years[0] && year <= v.years[1])) {
     return { status: 'outside-years', profile, references: [] };
   }
-  const attached = profile.entry_ids.filter(id => entryApplies(profile, id, code, year));
-  return {
-    status: 'candidate', profile, references: attached.map(id => data.entries[id]),
-    omitted: profile.entry_ids.filter(id => !attached.includes(id)).map(id => data.entries[id]),
-  };
+  // By severity; entries of the same severity, which is the usual case, keep the order of the profile.
+  const entries = profile.entry_ids.map(id => data.entries[id]).sort((a, b) => SEVERITIES.indexOf(a.severity) - SEVERITIES.indexOf(b.severity));
+  const applies = entry => entryApplies(profile, entry.id, code, year);
+  return { status: 'candidate', profile, references: entries.filter(applies), omitted: entries.filter(entry => !applies(entry)) };
 }
+const SEVERITIES = ['critical', 'major', 'annoyance'];
 
 // A reference whose rows cover only some codes or years of the profile lists them in
 // entry_windows. It is left out only when the known code or year falls outside every window;
@@ -118,6 +118,8 @@ export const messages = {
   en: {
     candidate: 'Reference candidates only. Exact production dates, variant and chassis lookup are still required; this does not confirm recall eligibility or completion.',
     'not-complete': 'This is not a complete list: it contains only the notices this project has reviewed, and the car can have other recalls. Compare it with the official list.',
+    overview: 'Recalls and other notices to ask about',
+    details: 'The full entry linked below each one tells which cars and build dates it covers and describes the problem.',
     official: 'Official recall list (Japanese)',
     'official-note': 'The transport ministry lists recalls and improvement measures for cars sold in Japan. Wait until rows appear or the page says 該当するリコール届出情報はありません (nothing found); before that it shows 0 件 (0 results). Check the model name in each row, because other vehicles with a similar code appear too. In the notice number, リ stands for a recall and 改 for an improvement measure. The first page shows ten rows, and recent notices may still be missing. Nothing found does not mean that there is no recall: ask the manufacturer with the chassis number.',
     'official-code': 'Notices for model code', 'official-search': 'Search with the full model code from the registration (with DBA- or similar)',
@@ -135,6 +137,8 @@ export const messages = {
   ja: {
     candidate: '関連資料の候補です。正確な製作日・仕様・車台番号の個別照会が必要であり、リコール対象や対策完了の判定ではありません。',
     'not-complete': 'この車のリコールをすべて載せたものではありません。このプロジェクトが確認した届出だけなので、ほかにもリコールがありえます。公式の一覧と見比べてください。',
+    overview: '確認したいリコールなど',
+    details: '対象の車と製造期間、問題の詳しい内容は、それぞれの「全文」のリンク先にあります。',
     official: '公式のリコール一覧',
     'official-note': '日本で販売された車のリコールと改善対策は、国土交通省の一覧で確認できます。表が出るか「該当するリコール届出情報はありません」と出るまで待ってください（それまでは「0 件」と表示されます）。似た型式の別の車も載るので、通称名（車名）を確かめてください。届出番号の「リ」はリコール、「改」は改善対策です。1ページ目は10件までで、最近の届出はまだ載っていないことがあります。見つからなくても、リコールがないとは言えません。車台番号を伝えてメーカーに確認してください。',
     'official-code': '型式ごとの届出一覧', 'official-search': '車検証の型式で検索（「DBA-」なども含めて入力）',
@@ -149,6 +153,16 @@ export const messages = {
     'invalid-year': '製造年は1900〜2100の西暦4桁、または空欄にしてください。初度登録年やモデル年を説明なしに置き換えないでください。',
     recall: 'リコールの届出', improvement_measure: '改善対策の届出（リコールではありませんが、国土交通省に届け出て無料で修理するものです）', service_campaign: 'サービスキャンペーン（リコールではありません）', warranty_extension: '保証期間延長（リコールではありません）', manufacturer_specification: 'メーカー仕様・訂正資料（多発故障の認定ではありません）',
   },
+};
+
+/** What to ask for: "Recalls 3765, 3162", or only the kind when there is no notice number. */
+export function noticeName(entry, lang) {
+  const kind = NOTICE_KINDS[lang][entry.evidence_type] + (lang === 'en' && entry.campaign_ids.length > 1 ? 's' : '');
+  return [kind, entry.campaign_ids.join(', ')].filter(Boolean).join(' ');
+}
+const NOTICE_KINDS = {
+  en: { recall: 'Recall', improvement_measure: 'Improvement measure', service_campaign: 'Service campaign', warranty_extension: 'Warranty extension', manufacturer_specification: 'Manufacturer information' },
+  ja: { recall: 'リコール', improvement_measure: '改善対策', service_campaign: 'サービスキャンペーン', warranty_extension: '保証期間延長', manufacturer_specification: 'メーカー資料' },
 };
 
 // The calendar date where the brief is made (YYYY-MM-DD). toISOString() gives the UTC date,
@@ -207,35 +221,38 @@ export function makeBrief(data, input, options = {}) {
   const partial = result.status === 'candidate' || result.status === 'outside-years';
   const notes = [messages[lang][result.status], ...(partial ? [messages[lang]['not-complete']] : []),
     ...(result.listed ? [messages[lang]['listed-code'].replace('CODE', normalizeCode(input.code)).replace('NAME', result.listed.label[lang])] : [])];
-  const references = ['', ja ? '## 車種別資料の選択結果' : '## Reference selection', ...notes,
-    ...(official ? ['', `### ${messages[lang].official}`, messages[lang]['official-note'],
-      ...official.map(l => `- ${messages[lang]['official-code']} ${l.code}: ${l.url}`), `- ${messages[lang]['official-search']}: ${RECALL_SEARCH}`] : []),
-  ];
-  for (const entry of result.references) {
+  // One line for each attached entry comes first, so that the reader sees at once what to ask about.
+  const overview = result.references.length ? ['', `### ${messages[lang].overview}`,
+    ...result.references.map((entry, i) => `${i + 1}. ${noticeName(entry, lang)}${ja ? '：' : ': '}${entry.localized[lang].title}`)] : [];
+  // On the spot a reader needs the points to check and the maker's pages; the assistant also gets the scope and the problem.
+  const reference = (entry, full) => {
     const local = entry.localized[lang];
     const ageDays = (Date.parse(today) - Date.parse(entry.last_verified)) / 86400000;
-    references.push('', `### ${local.title}`, `${messages[lang][entry.evidence_type]}`,
+    return ['', `### ${local.title}`, `${messages[lang][entry.evidence_type]}`,
       `${ja ? '出典確認日' : 'Sources checked'}: ${entry.last_verified}`,
       ...(entry.campaign_ids.length ? [`${ja ? '届出番号' : 'Notice IDs'}: ${entry.campaign_ids.join(', ')}`] : []),
       ...(ageDays > 180 ? [ja ? '確認日から180日を超えています。最新の公式情報を再確認してください。' : 'More than 180 days since source review. Recheck the current official notice.'] : []),
-      '', local.scope, '', local.issue, '', ...local.checks.map(c => `- ${c}`),
-      '', `${ja ? '全文' : 'Full entry'}: ${SITE}${local.path}`, ...entry.source_urls.map(url => `- ${url}`));
-  }
+      ...(full ? ['', local.scope, '', local.issue] : []), '', ...local.checks.map(c => `- ${c}`),
+      '', `${ja ? '全文' : 'Full entry'}: ${SITE}${local.path}`, ...entry.source_urls.map(url => `- ${url}`)];
+  };
   const omitted = result.omitted ?? [];
-  if (omitted.length) {
-    // Named, not hidden: a registration year or an uncertain code can put the car in these rows.
-    references.push('', ja ? '### 添付していない資料' : '### Not attached',
-      ja ? '次の資料は、この車種のうち入力とは別の型式・製造年だけが対象です。入力した年が初度登録年やモデル年の場合や、型式が不確かな場合は、こちらも確認してください。'
-        : 'These references cover only other codes or production years of this vehicle, not the ones entered. If the year is a registration or model year, or the code is uncertain, check them as well.',
-      ...omitted.map(entry => `- ${entry.localized[lang].title}` +
-        (entry.campaign_ids.length ? (ja ? `（届出番号 ${entry.campaign_ids.join(', ')}）` : ` (notice ${entry.campaign_ids.join(', ')})`) : '') +
-        ` — ${SITE}${entry.localized[lang].path}`));
-  }
+  // Named, not hidden: a registration year or an uncertain code can put the car in these rows.
+  const notAttached = omitted.length ? ['', ja ? '### 添付していない資料' : '### Not attached',
+    ja ? '次の資料は、この車種のうち入力とは別の型式・製造年だけが対象です。入力した年が初度登録年やモデル年の場合や、型式が不確かな場合は、こちらも確認してください。'
+      : 'These references cover only other codes or production years of this vehicle, not the ones entered. If the year is a registration or model year, or the code is uncertain, check them as well.',
+    ...omitted.map(entry => `- ${entry.localized[lang].title}` +
+      (entry.campaign_ids.length ? (ja ? `（届出番号 ${entry.campaign_ids.join(', ')}）` : ` (notice ${entry.campaign_ids.join(', ')})`) : '') +
+      ` — ${SITE}${entry.localized[lang].path}`)] : [];
+  const references = full => ['', ja ? '## 車種別資料の選択結果' : '## Reference selection', ...notes,
+    ...overview, ...(overview.length && !full ? ['', messages[lang].details] : []),
+    ...(official ? ['', `### ${messages[lang].official}`, messages[lang]['official-note'],
+      ...official.map(l => `- ${messages[lang]['official-code']} ${l.code}: ${l.url}`), `- ${messages[lang]['official-search']}: ${RECALL_SEARCH}`] : []),
+    ...result.references.flatMap(entry => reference(entry, full)), ...notAttached];
   const about = ['', ja ? '## このメモについて' : '## About this brief',
     ja ? 'これは既存資料と入力から組み立てた質問文です。AI診断、公式の対象照会、実車点検は実行していません。個人情報を除いてから、選んだAIへ渡してください。' : 'This is a prompt assembled from repository references and your input. It does not run an AI diagnosis, official eligibility lookup, or vehicle inspection. Remove personal information before pasting into your chosen AI.',
     `Automotive AI Skills · ${REPO}`];
-  const lines = [`# ${ja ? '車両確認メモ・AIへの質問文' : 'Vehicle brief and AI prompt'}`, ...context, ...checklist, ...instructions, ...references, ...about];
-  const worksheet = [`# ${ja ? '車両確認チェックリスト' : 'Vehicle checklist'}`, ...context, ...checklist, ...references,
+  const lines = [`# ${ja ? '車両確認メモ・AIへの質問文' : 'Vehicle brief and AI prompt'}`, ...context, ...checklist, ...instructions, ...references(true), ...about];
+  const worksheet = [`# ${ja ? '車両確認チェックリスト' : 'Vehicle checklist'}`, ...context, ...checklist, ...references(false),
     '', ja ? 'このチェックリストは入力と既存資料を整理したものです。AI診断・公式の対象照会・実車点検は実行していません。共有前に個人情報を除いてください。' : 'This checklist organizes your input and existing references. It does not run an AI diagnosis, official eligibility lookup, or vehicle inspection. Remove personal information before sharing.',
     `Automotive AI Skills · ${REPO}`];
   return { ...result, workflow, lang, notes, official, text: lines.join('\n') + '\n', worksheetText: worksheet.join('\n') + '\n' };

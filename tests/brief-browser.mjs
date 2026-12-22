@@ -66,6 +66,23 @@ try {
     // The 2019 JF3 sample attaches the fuel-pump (5423), EGR (5613) and fuel-pump rework (5823) recalls.
     // Wrong-packing recall 5667 lists JF4 rows only, so it is named in the text but gets no card.
     assert.equal(await page.locator('.reference-card').count(), 3);
+    // The overview above names each of them, and a tap leads to its card.
+    const lines = page.locator('#overview li a');
+    assert.deepEqual(await lines.locator('strong').allTextContents(), ['5423', '5613', '5823'].map(n => (lang === 'ja' ? 'リコール ' : 'Recall ') + n));
+    await page.setViewportSize({ width: 390, height: 844 });
+    await lines.last().click();
+    const card = page.locator('.reference-card').last();
+    assert.equal(await card.evaluate(node => document.activeElement === node), true, 'The keyboard position moves to the card');
+    await page.waitForFunction(() => {
+      const rect = [...document.querySelectorAll('.reference-card')].at(-1).getBoundingClientRect();
+      return rect.top >= 0 && rect.top < window.innerHeight / 2;
+    }, null, { timeout: 5000 });
+    assert.match(await card.locator('.small').textContent(), /5823/);
+    assert.equal(await page.getByRole('article', { name: await card.locator('h3').textContent() }).count(), 1, 'A screen reader names the card');
+    await page.goBack();
+    assert.equal(await lines.last().evaluate(node => document.activeElement === node), true, 'Back returns the keyboard position to the line');
+    assert.equal(await page.locator('#result').isVisible(), true, 'The brief stays open');
+    await page.setViewportSize({ width: 1365, height: 1000 });
     assert.ok((await page.locator('#output').inputValue()).includes('5823'));
     assert.ok((await page.locator('#output').inputValue()).includes(lang === 'ja' ? '（届出番号 5667）' : '(notice 5667)'));
     assert.match(await page.locator('#reference-count').textContent(), lang === 'ja' ? /別の型式・年の1件/ : /1 for other codes\/years/);
@@ -145,6 +162,7 @@ try {
     await page.selectOption('#market', 'other');
     await page.click('#generate');
     assert.equal(await page.locator('.reference-card').count(), 0);
+    assert.equal(await page.locator('#overview').textContent(), '');
     assert.ok(!(await page.locator('#output').inputValue()).includes('5423'));
     assert.equal(await page.locator('#references a').count(), 0, 'Japanese recall lists do not fit a car from another market');
     await page.selectOption('#vehicle', 'other');
@@ -250,6 +268,7 @@ try {
     assert.equal(await page.locator('#output').inputValue(), '');
     assert.equal(await page.locator('#checklist-output').inputValue(), '');
     assert.equal(await page.locator('#print-output').textContent(), '');
+    assert.equal(await page.locator('#overview').textContent(), '');
     assert.equal(await page.locator('#result').isVisible(), false);
   }
   // The prepared date is the visitor's local date: 01:30 on 29 November in Tokyo is still 28 November in UTC.
