@@ -1939,3 +1939,28 @@ entries:
     files:
       en: nissan-serena-c26-power-distributor.md
       ja: nissan-serena-c26-power-distributor.ja.md
+  - id: toyota-sienta-nsp170g-starter
+    title: Toyota Sienta NSP170G/NSP172G built 2015 to 2017, and other models — starter recall (engine may not start, fire risk)
+    make: Toyota
+    platform: NSP170G / NSP172G
+    models: Sienta, petrol (the recall also lists the Porte, Spade, Corolla Axio and Corolla Fielder)
+    years: 2015-2017 (May 2015 to August 2017 builds)
+    severity: critical
+    tags:
+    - starter
+    - fire
+    - recall
+    - minivan
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '5305'
+    filed:
+      '5305': '2023-04-06'
+    source_urls:
+    - https://toyota.jp/recall/2023/0406_2.html
+    last_verified: '2026-12-23'
+    files:
+      en: toyota-sienta-nsp170g-starter.md
+      ja: toyota-sienta-nsp170g-starter.ja.md

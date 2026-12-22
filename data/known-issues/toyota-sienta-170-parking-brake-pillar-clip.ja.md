@@ -39,7 +39,7 @@
 - 製作日を確認する。2020年製のシエンタはボルトだけ、2016年製は両方が対象として届出に載っている。
 - 購入前にフロントピラーや足元の水跡を確認し、ドアロックと電動スライドドアの動作を試す。
 - パーキングブレーキの修理と、ピラーのクリップの修理（電動スライドドアのプログラムの修正を含む）は、別々に確認する。一方の記録は、もう一方が済んだ証拠にならない。
-- 2026年3月までに行った改善には、トヨタの図に、2つの修理それぞれの目印が示されている。車に打刻された車台番号のところに塗った黄色いペイントで、パーキングブレーキはハイフンの次の数字の上、ピラーのクリップは番号の左下である。シエンタ ハイブリッドで、ハイフンの上にあるペイントは、別のリコール5131（エンジンへの浸水）の目印である。
+- 2026年3月までに行った改善には、トヨタの図に、2つの修理それぞれの目印が示されている。車に打刻された車台番号のところに塗った黄色いペイントで、パーキングブレーキはハイフンの次の数字の上、ピラーのクリップは番号の左下である。シエンタ ハイブリッドで、ハイフンの上にあるペイントは、別のリコール5131（エンジンへの浸水）の目印である。ガソリン車のシエンタ（NSP170G・NSP172G）で、番号の左上にあるペイントは、リコール5305（スターター）の目印である。
 
 ```text
 国内仕様2017年製のシエンタハイブリッドNHP170G（電動スライドドア付き）です。リコール5416についてどの記録を求め、試乗では何を確認すればよいですか。
@@ -49,12 +49,12 @@
 
 - [トヨタ：シエンタ、JPN TAXIのリコール 届出番号5416（2023年11月22日）](https://toyota.jp/recall/2023/1122_2.html)と、2つの目印の図：[パーキングブレーキ](https://toyota.jp/recall/2023/drawing/1122_2_1.html)・[ピラーのクリップ](https://toyota.jp/recall/2023/drawing/1122_2_2.html)
 - [国土交通省：届出5416のリコール届出一覧表（PDF）](https://www.mlit.go.jp/report/press/content/001709337.pdf)
-- [トヨタ：リコール5131の図（目印はハイフンの上）](https://toyota.jp/recall/2022/drawing/0413_2.html)
+- トヨタ：[リコール5131の図（目印はハイフンの上）](https://toyota.jp/recall/2022/drawing/0413_2.html)と[リコール5305の図（目印は番号の左上）](https://toyota.jp/recall/2023/drawing/0406_2.html)
 - [トヨタ：2026年4月1日以降の改善済みの表示方法](https://www.toyota.co.jp/jpn/auto/recall/shikibetsu.html)
 - [トヨタ：車台番号での検索](https://www.toyota.co.jp/recall-search/dc/search)
 
 出典確認日: 2026-11-29（改善済みの表示方法は2026-12-23）。利用時に公式の最新状況を再確認してください。購入前の質問は本プロジェクトの根拠確認用の整理です。
 
-関連する資料: [リコール5131・4521（シエンタ ハイブリッドのエンジンに入る水）](./toyota-sienta-nhp170g-cowl-louver-water.ja.md) · [リコール4522（2018年製のシエンタ ハイブリッドのDC-DCコンバーター）](./toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter.ja.md) · [リコール4185・4264（2015年製の車のエアバッグのセンサー）](./toyota-voxy-noah-sienta-prius-airbag-sensors.ja.md) · [リコール4966（2020〜2021年製のハイブリッド車の電力変換モジュール）](./toyota-aqua-voxy-sienta-hybrid-power-module.ja.md)
+関連する資料: [リコール5305（ガソリン車のシエンタNSP170G・NSP172Gのスターター、火災のおそれ）](./toyota-sienta-nsp170g-starter.ja.md) · [リコール5131・4521（シエンタ ハイブリッドのエンジンに入る水）](./toyota-sienta-nhp170g-cowl-louver-water.ja.md) · [リコール4522（2018年製のシエンタ ハイブリッドのDC-DCコンバーター）](./toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter.ja.md) · [リコール4185・4264（2015年製の車のエアバッグのセンサー）](./toyota-voxy-noah-sienta-prius-airbag-sensors.ja.md) · [リコール4966（2020〜2021年製のハイブリッド車の電力変換モジュール）](./toyota-aqua-voxy-sienta-hybrid-power-module.ja.md)
 
 [リコール確認](../../skills/vehicle-recall-checker/README.ja.md) · [中古車チェック](../../skills/used-car-inspector/README.ja.md)

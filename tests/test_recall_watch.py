@@ -397,6 +397,16 @@ class Matching(unittest.TestCase):
         for number in ('4521', '5131'):
             self.assertEqual(rw.indexed_campaigns(rw.repo_index())[number], ['toyota-sienta-nhp170g-cowl-louver-water'])
 
+    def test_toyota_5305_rows_match_two_petrol_types_of_the_sienta(self):
+        # Starter: two Sienta rows; the Porte, Spade, Corolla Axio and Corolla Fielder are not profiled.
+        toyota = lambda code, start, end: {**self.row(code, start, end), 'maker': 'トヨタ'}
+        rows = [toyota('DBA-NSP170G', '2015-05-12', '2017-08-31'), toyota('DBA-NSP172G', '2015-05-12', '2017-08-31')]
+        self.assertEqual({(h['profile'], h['code'], h['overlap']) for h in rw.match_profiles(rows, self.profiles)},
+                         {('sienta-170', 'NSP170G', True), ('sienta-170', 'NSP172G', True)})
+        others = [toyota('DBA-NSP141', '2015-06-08', '2017-08-31'), toyota('DBA-NRE161', '2015-02-17', '2017-08-31'), toyota('DBA-NRE161G', '2015-06-12', '2017-04-03')]
+        self.assertEqual(rw.match_profiles(others, self.profiles), [])
+        self.assertEqual(rw.indexed_campaigns(rw.repo_index())['5305'], ['toyota-sienta-nsp170g-starter'])
+
     def test_subaru_5376_rows_match_the_brz_only(self):
         # Rear spoiler bolts: four rows, and a second table with cars that may have the spoiler as a part.
         subaru = lambda code, start, end: {**self.row(code, start, end), 'maker': 'スバル'}

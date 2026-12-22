@@ -1312,6 +1312,26 @@ test('Toyota recalls 5131 and 4521 (water in the engine) cover the hybrid Sienta
     /A record for 4521 does not stand in for 5131/, /to the left of its first character for 4521, at the hyphen for 5131/, /"The recall was done" is not an answer for a Sienta Hybrid/, /wait until it runs/]) assert.match(brief('en'), text);
   for (const text of [/届出番号: 5131（2022年4月13日届出）、4521（2019年6月26日）\n/, /4521の記録は5131の代わりにならない/, /4521は番号の1文字目の左、5131はハイフンの上/, /かかるまで待つ/]) assert.match(brief('ja'), text);
 });
+test('Toyota recall 5305 (starter) covers the petrol Sienta types NSP170G and NSP172G, built 2015 to 2017', () => {
+  const entry = 'toyota-sienta-nsp170g-starter';
+  const at = (vehicle, year, market = 'Japan') => place(selectReferences(data, { vehicle, year: String(year), market }), entry);
+  // Rows: both types 2015-05-12 to 2017-08-31. A car of summer 2017 can have been registered in 2018.
+  for (const type of ['DBA-NSP170G', 'DBA-NSP172G', '3BA-NSP170G']) for (let year = 2014; year <= 2021; year += 1) assert.equal(at(type, year), rowYears(2015, 2017, year), type + '/' + year);
+  for (const type of ['DBA-NCP175G', 'DAA-NHP170G']) for (const year of [2015, 2016, 2017]) assert.equal(at(type, year), null, type + '/' + year);
+  assert.equal(at('DBA-NSP170G', 2016, 'other'), null);
+  // The other models of the notice have no profile.
+  for (const name of ['NSP141', 'NRE161', 'DBA-NRE161G', 'Porte', 'ポルテ', 'Spade', 'スペイド', 'Corolla Axio', 'カローラ フィールダー']) assert.equal(resolveProfile(data, name), null, 'must not guess: ' + name);
+  const { en: enEntry, ja: jaEntry } = data.entries[entry].localized;
+  assert.match(enEntry.checks[0], /^First, enter the chassis number .* look for recall 5305\. .* at worst it overheats and causes a fire/);
+  assert.match(jaEntry.checks[0], /^まず、トヨタのリコール等情報対象車両検索に車台番号を入力し、リコール5305を探す。.*最悪の場合は過熱して火災になるおそれがある/);
+  const brief = lang => makeBrief(data, { vehicle: 'DBA-NSP170G', year: '2016', market: 'Japan', task: 'buy', lang }, options).text;
+  for (const text of [/Notice IDs: 5305 \(filed 2023-04-06\)/, /If the engine does not start, at the viewing or later, do not try again and again/, /Bolts that were only tightened again complete the recall/,
+    /yellow paint at the upper left of the chassis number/, /There is no recall sticker with the number/]) assert.match(brief('en'), text);
+  for (const text of [/届出番号: 5305（2023年4月6日届出）/, /始動を何度も試さない/, /ボルトを締め直しただけでも、スターターとリレーを交換していても、リコールは完了している/, /車台番号の左上に黄色いペイント/]) assert.match(brief('ja'), text);
+  // The entry about 5416 has marks around the same number and must not leave the reader with an unexplained one.
+  for (const text of [/paint at the upper left of the number belongs to recall 5305 \(starter\)/]) assert.match(brief('en'), text);
+  assert.match(brief('ja'), /番号の左上にあるペイントは、リコール5305（スターター）の目印である/);
+});
 test('recall 5376 (rear spoiler bolts) stays with the BRZ of every year, because a spoiler can have come as a part', () => {
   const entry = 'subaru-brz-zc6-rear-spoiler-bolts';
   const attached = (vehicle, year) => selectReferences(data, { vehicle, year: String(year), market: 'Japan' }).references.some(x => x.id === entry);
@@ -1418,7 +1438,7 @@ test('the entries for the 80 series, the Sienta, the hybrids and the BRZ say tha
   // Since 2026-04-01 the word 実施済 in the maker's lookup is the mark, for older recalls too. Without it, a missing mark looks like an open recall.
   for (const [id, maker, ja] of [['toyota-voxy-noah-esquire-80-fuel-pump', 'Toyota', 'トヨタ'], ['toyota-voxy-noah-esquire-80-hybrid-pump-front-seats', 'Toyota', 'トヨタ'],
     ['toyota-voxy-noah-sienta-prius-airbag-sensors', 'Toyota', 'トヨタ'], ['toyota-aqua-voxy-sienta-hybrid-power-module', 'Toyota', 'トヨタ'], ['toyota-voxy-noah-esquire-80-rear-seat-belts', 'Toyota', 'トヨタ'],
-    ['toyota-sienta-nhp170g-cowl-louver-water', 'Toyota', 'トヨタ'], ['subaru-brz-zc6-rear-spoiler-bolts', 'Subaru', 'スバル']]) {
+    ['toyota-sienta-nhp170g-cowl-louver-water', 'Toyota', 'トヨタ'], ['toyota-sienta-nsp170g-starter', 'Toyota', 'トヨタ'], ['subaru-brz-zc6-rear-spoiler-bolts', 'Subaru', 'スバル']]) {
     const { localized } = data.entries[id];
     for (const check of localized.en.checks.filter(check => /yellow paint/.test(check))) assert.ok(check.includes(`For a repair done since 2026-04-01, ${maker} uses "実施済" (done) in its lookup instead of the paint`), id);
     for (const check of localized.ja.checks.filter(check => /黄色いペイント/.test(check))) assert.ok(check.includes(`2026年4月1日以降の改善では、ペイントの代わりに、${ja}の検索結果の「実施済」が目印になる`), id);

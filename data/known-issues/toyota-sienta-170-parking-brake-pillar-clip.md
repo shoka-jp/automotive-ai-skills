@@ -39,7 +39,7 @@ The cited notices do not establish a failure probability for an individual vehic
 - Check the build date: a 2020 Sienta is listed for the bolt only, while a 2016 one is listed for both faults.
 - Look for water marks near the front pillars and footwells, and test door locks and power sliding doors before buying.
 - Check the parking brake repair and the pillar clip repair, which includes a new program for the power sliding door, separately; a record for one does not prove the other.
-- For a repair before April 2026, Toyota's drawings show a mark of its own for each of the two, yellow paint at the chassis number stamped on the car: above the first digit after the hyphen for the parking brake, and at the lower left of the number for the pillar clips. On a Sienta Hybrid, paint at the hyphen itself belongs to recall 5131 (water in the engine).
+- For a repair before April 2026, Toyota's drawings show a mark of its own for each of the two, yellow paint at the chassis number stamped on the car: above the first digit after the hyphen for the parking brake, and at the lower left of the number for the pillar clips. On a Sienta Hybrid, paint at the hyphen itself belongs to recall 5131 (water in the engine). On a petrol Sienta (NSP170G, NSP172G), paint at the upper left of the number belongs to recall 5305 (starter).
 
 ```text
 Japan-market 2017 Sienta Hybrid NHP170G with power sliding doors: what recall 5416 records should I ask for, and what should I check on a test drive?
@@ -49,12 +49,12 @@ Japan-market 2017 Sienta Hybrid NHP170G with power sliding doors: what recall 54
 
 - [Toyota: Sienta and JPN TAXI recall 5416, 2023-11-22](https://toyota.jp/recall/2023/1122_2.html), with its drawings of the two marks: [parking brake](https://toyota.jp/recall/2023/drawing/1122_2_1.html) and [pillar clips](https://toyota.jp/recall/2023/drawing/1122_2_2.html)
 - [MLIT: recall notification table for 5416 (PDF)](https://www.mlit.go.jp/report/press/content/001709337.pdf)
-- [Toyota: drawing for recall 5131, with the mark at the hyphen](https://toyota.jp/recall/2022/drawing/0413_2.html)
+- Toyota: drawings for [recall 5131, with the mark at the hyphen](https://toyota.jp/recall/2022/drawing/0413_2.html), and [recall 5305, with the mark at the upper left](https://toyota.jp/recall/2023/drawing/0406_2.html)
 - [Toyota: how a finished repair is shown since 2026-04-01](https://www.toyota.co.jp/jpn/auto/recall/shikibetsu.html)
 - [Toyota: chassis-number lookup](https://www.toyota.co.jp/recall-search/dc/search)
 
 Sources checked: 2026-11-29; how a finished repair is shown: 2026-12-23. Recheck current official status. Buyer questions are this project's evidence-review workflow.
 
-Related entries: [recalls 5131 and 4521, rainwater in the engine of the Sienta Hybrid](./toyota-sienta-nhp170g-cowl-louver-water.md) · [recall 4522, DC-DC converter of the Sienta Hybrid built in 2018](./toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter.md) · [recalls 4185 and 4264, airbag sensors of cars built in 2015](./toyota-voxy-noah-sienta-prius-airbag-sensors.md) · [recall 4966, power conversion module of hybrids built 2020 to 2021](./toyota-aqua-voxy-sienta-hybrid-power-module.md)
+Related entries: [recall 5305, starter of the petrol Sienta NSP170G and NSP172G, fire risk](./toyota-sienta-nsp170g-starter.md) · [recalls 5131 and 4521, rainwater in the engine of the Sienta Hybrid](./toyota-sienta-nhp170g-cowl-louver-water.md) · [recall 4522, DC-DC converter of the Sienta Hybrid built in 2018](./toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter.md) · [recalls 4185 and 4264, airbag sensors of cars built in 2015](./toyota-voxy-noah-sienta-prius-airbag-sensors.md) · [recall 4966, power conversion module of hybrids built 2020 to 2021](./toyota-aqua-voxy-sienta-hybrid-power-module.md)
 
 [Recall checks](../../skills/vehicle-recall-checker/) · [Used-car inspection](../../skills/used-car-inspector/)

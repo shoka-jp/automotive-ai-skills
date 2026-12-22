@@ -1361,6 +1361,7 @@ profiles:
     - 2022
   entry_ids:
   - toyota-sienta-170-parking-brake-pillar-clip
+  - toyota-sienta-nsp170g-starter
   - toyota-sienta-nhp170g-cowl-louver-water
   - toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter
   - toyota-voxy-noah-sienta-prius-airbag-sensors
@@ -1387,6 +1388,10 @@ profiles:
       - {code: NHP170G, years: [2015, 2022]}
       '4521':
       - {code: NHP170G, years: [2015, 2018]}
+    # 5305 rows: NSP170G and NSP172G 2015-05-12 to 2017-08-31. NCP175G and NHP170G have no row.
+    toyota-sienta-nsp170g-starter:
+    - {code: NSP170G, years: [2015, 2017]}
+    - {code: NSP172G, years: [2015, 2017]}
     # 5416 rows: all four codes within 2015-05-12 to 2021-06-17.
     toyota-sienta-170-parking-brake-pillar-clip:
     - {code: NSP170G, years: [2015, 2021]}

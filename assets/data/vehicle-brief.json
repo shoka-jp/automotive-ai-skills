@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "library_entry_count": 74,
+  "library_entry_count": 75,
   "profiles": [
     {
       "id": "nbox",
@@ -2876,6 +2876,7 @@
       ],
       "entry_ids": [
         "toyota-sienta-170-parking-brake-pillar-clip",
+        "toyota-sienta-nsp170g-starter",
         "toyota-sienta-nhp170g-cowl-louver-water",
         "toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter",
         "toyota-voxy-noah-sienta-prius-airbag-sensors",
@@ -2927,6 +2928,22 @@
             "years": [
               2015,
               2022
+            ]
+          }
+        ],
+        "toyota-sienta-nsp170g-starter": [
+          {
+            "code": "NSP170G",
+            "years": [
+              2015,
+              2017
+            ]
+          },
+          {
+            "code": "NSP172G",
+            "years": [
+              2015,
+              2017
             ]
           }
         ],
@@ -7419,7 +7436,7 @@
             "Check the build date: a 2020 Sienta is listed for the bolt only, while a 2016 one is listed for both faults.",
             "Look for water marks near the front pillars and footwells, and test door locks and power sliding doors before buying.",
             "Check the parking brake repair and the pillar clip repair, which includes a new program for the power sliding door, separately; a record for one does not prove the other.",
-            "For a repair before April 2026, Toyota's drawings show a mark of its own for each of the two, yellow paint at the chassis number stamped on the car: above the first digit after the hyphen for the parking brake, and at the lower left of the number for the pillar clips. On a Sienta Hybrid, paint at the hyphen itself belongs to recall 5131 (water in the engine)."
+            "For a repair before April 2026, Toyota's drawings show a mark of its own for each of the two, yellow paint at the chassis number stamped on the car: above the first digit after the hyphen for the parking brake, and at the lower left of the number for the pillar clips. On a Sienta Hybrid, paint at the hyphen itself belongs to recall 5131 (water in the engine). On a petrol Sienta (NSP170G, NSP172G), paint at the upper left of the number belongs to recall 5305 (starter)."
           ]
         },
         "ja": {
@@ -7433,7 +7450,50 @@
             "製作日を確認する。2020年製のシエンタはボルトだけ、2016年製は両方が対象として届出に載っている。",
             "購入前にフロントピラーや足元の水跡を確認し、ドアロックと電動スライドドアの動作を試す。",
             "パーキングブレーキの修理と、ピラーのクリップの修理（電動スライドドアのプログラムの修正を含む）は、別々に確認する。一方の記録は、もう一方が済んだ証拠にならない。",
-            "2026年3月までに行った改善には、トヨタの図に、2つの修理それぞれの目印が示されている。車に打刻された車台番号のところに塗った黄色いペイントで、パーキングブレーキはハイフンの次の数字の上、ピラーのクリップは番号の左下である。シエンタ ハイブリッドで、ハイフンの上にあるペイントは、別のリコール5131（エンジンへの浸水）の目印である。"
+            "2026年3月までに行った改善には、トヨタの図に、2つの修理それぞれの目印が示されている。車に打刻された車台番号のところに塗った黄色いペイントで、パーキングブレーキはハイフンの次の数字の上、ピラーのクリップは番号の左下である。シエンタ ハイブリッドで、ハイフンの上にあるペイントは、別のリコール5131（エンジンへの浸水）の目印である。ガソリン車のシエンタ（NSP170G・NSP172G）で、番号の左上にあるペイントは、リコール5305（スターター）の目印である。"
+          ]
+        }
+      }
+    },
+    "toyota-sienta-nsp170g-starter": {
+      "id": "toyota-sienta-nsp170g-starter",
+      "severity": "critical",
+      "evidence_type": "recall",
+      "campaign_ids": [
+        "5305"
+      ],
+      "source_urls": [
+        "https://toyota.jp/recall/2023/0406_2.html"
+      ],
+      "last_verified": "2026-12-23",
+      "filed": {
+        "5305": "2023-04-06"
+      },
+      "localized": {
+        "en": {
+          "title": "Toyota Sienta NSP170G/NSP172G built 2015 to 2017, and other models — starter recall (engine may not start, fire risk)",
+          "path": "data/known-issues/toyota-sienta-nsp170g-starter.html",
+          "scope": "- **Vehicles:** Recall 5305 (filed 2023-04-06) covers 234,787 cars. 128,911 of them are petrol Sientas: DBA-NSP170G (123,946) and DBA-NSP172G (4,965). The others are the Porte and Spade NSP141 (57,178), Corolla Fielder NRE161G (30,371) and Corolla Axio NRE161 (18,327).\n- **Engines/components:** The starter, the electric motor that turns the engine to start it, and the through bolts that hold it together.\n- **Production window:** Both Sienta types 2015-05-12 to 2017-08-31, chassis numbers NSP170-7000000 to NSP170-7128665 and NSP172-7000000 to NSP172-7005100. All models together 2015-02-17 to 2017-08-31. Toyota says that the ranges include cars that are not covered, and that the production period differs from the time of purchase.\n- **Markets:** Japan. The petrol Sienta NCP175G and the Sienta Hybrid NHP170G have no row.",
+          "issue": "At worst, the starter overheats and causes a fire. This can happen when someone tries again and again to start an engine that does not start.\n\nThe reason why it does not start can be the starter itself. Its through bolts work loose as the car gets older, because the instruction for tightening them was not right. The parts inside then shift, and the starter loses the strength to turn the engine.",
+          "checks": [
+            "First, enter the chassis number in Toyota's recall lookup and look for recall 5305. It concerns petrol Sientas (NSP170G and NSP172G) built from 12 May 2015 to 31 August 2017: the starter can fail, and at worst it overheats and causes a fire. If the recall is open, the work is free. This project's advice: have it done before you take the car over.",
+            "If the engine does not start, at the viewing or later, do not try again and again. According to recall 5305, repeated attempts can overheat the starter and at worst cause a fire. Switch the car off and call a dealer or roadside assistance; the battery can be the cause as well. If you smell burning or see smoke, get everyone out and away from the car, call the fire service (119 in Japan), and do not open the hood. The advice is this project's.",
+            "Ask for the dealer record of recall 5305, and what the inspection found. Bolts that were only tightened again complete the recall, and so does a new starter with a new relay. A bill for a new starter does not prove recall 5305 unless it names this number.",
+            "For a repair up to March 2026, Toyota's drawing shows yellow paint at the upper left of the chassis number that is stamped on the car. Other recalls of the petrol Sienta use the same number: 5416 above the first digit after the hyphen and at the lower left, 4185 and 4264 at the upper right. For a repair done since 2026-04-01, Toyota uses \"実施済\" (done) in its lookup instead of the paint. There is no recall sticker with the number, because such stickers were only used until October 2020.",
+            "Go by the build date and not by the year of purchase or first registration: a car built in summer 2017 can have been registered in 2018. A chassis number inside a range is not proof that the car is covered."
+          ]
+        },
+        "ja": {
+          "title": "トヨタ シエンタ NSP170G/NSP172G（2015〜2017年製）ほか — スターターのリコール（エンジンがかからなくなり、火災になるおそれ）",
+          "path": "data/known-issues/toyota-sienta-nsp170g-starter.ja.html",
+          "scope": "- **車種:** リコール5305（2023年4月6日届出）の対象は234,787台です。このうち128,911台がガソリン車のシエンタで、DBA-NSP170Gが123,946台、DBA-NSP172Gが4,965台です。ほかに、ポルテとスペイドのNSP141（57,178台）、カローラ フィールダーのNRE161G（30,371台）、カローラ アクシオのNRE161（18,327台）が載っています。\n- **エンジン/部位:** エンジンをかけるときに回すモーター（スターター、セルモーターとも呼ぶ）と、その組み立てに使われている長いボルト（スルーボルト）。\n- **生産時期:** シエンタは2型式とも2015年5月12日〜2017年8月31日で、車台番号はNSP170-7000000〜NSP170-7128665とNSP172-7000000〜NSP172-7005100です。全車種では2015年2月17日〜2017年8月31日です。トヨタは、車台番号の範囲に対象でない車も含まれることと、製作期間が購入の時期と違うことを注記しています。\n- **仕向け:** 日本。ガソリン車のNCP175Gと、シエンタ ハイブリッドのNHP170Gの行はありません。",
+          "issue": "エンジンがかからない車で、何度も始動を試すと、スターターが過熱し、最悪の場合は火災になるおそれがあります。\n\nかからなくなる原因も、スターターにある場合があります。組み立て用のボルトの締め付け方の指示が正しくなかったため、年数がたつとボルトがゆるみます。すると中の部品の位置がずれ、エンジンを回す力が足りなくなります。",
+          "checks": [
+            "まず、トヨタのリコール等情報対象車両検索に車台番号を入力し、リコール5305を探す。対象は、2015年5月12日〜2017年8月31日に作られたガソリン車のシエンタ（NSP170G・NSP172G）で、スターターが故障し、最悪の場合は過熱して火災になるおそれがある。未実施なら、作業は無料である。本プロジェクトの助言：引き渡しの前に受けてもらう。",
+            "エンジンがかからないときは、現車確認でも購入後でも、始動を何度も試さない。リコール5305の届出によると、繰り返すとスターターが過熱し、最悪の場合は火災になるおそれがある。車の電源を切り、販売店かロードサービスに連絡する。バッテリーが原因のこともある。焦げたにおいや煙に気づいたら、全員が車から離れて119番に通報し、ボンネットは開けない。どうするかは、本プロジェクトの助言である。",
+            "リコール5305の販売店の記録を求め、点検で何が分かったかを聞く。ボルトを締め直しただけでも、スターターとリレーを交換していても、リコールは完了している。新しいスターターの請求書があっても、5305の番号がなければ、このリコールの証拠にはならない。",
+            "2026年3月までの改善では、トヨタの図によると、車体に打刻された車台番号の左上に黄色いペイントが塗られる。ガソリン車のシエンタのほかのリコールも、同じ番号の周りに塗る。5416はハイフンの次の数字の上と番号の左下、4185と4264は右上である。2026年4月1日以降の改善では、ペイントの代わりに、トヨタの検索結果の「実施済」が目印になる。届出番号の書かれたリコールステッカーは2020年10月までの制度なので、このリコールでは貼られない。",
+            "購入した年や初度登録年ではなく、製作日で判断する。2017年の夏に作られた車が、2018年に登録されていることもある。車台番号が範囲内でも、対象とは限らない。"
           ]
         }
       }
