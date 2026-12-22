@@ -208,19 +208,17 @@ try {
     assert.equal(await page.locator('.reference-card').count(), 0);
     await page.click('[data-demo=cx5]');
     assert.ok((await page.locator('#output').inputValue()).includes('3997'));
-    // A code with two production windows is offered once. In the year after the first window, the car may have been built the year before;
-    // without the code nothing is attached, and the page asks for it.
+    // A code with two production windows is offered once. In the year after the first window, the car may have been built the year before.
     await page.selectOption('#vehicle', 'spacia-mk53s');
     assert.deepEqual(await page.locator('#code option').evaluateAll(o => o.map(x => x.value)), ['', 'MK53S']);
     await page.fill('#year', '2021');
-    await page.click('#generate');
-    assert.equal(await page.locator('.reference-card').count(), 0);
-    assert.match(await page.locator('#selection-status').textContent(), lang === 'ja' ? /型式が分かれば入力してください。2020年まで/ : /If you know the model code, enter it: .* built up to 2020\./);
-    await page.selectOption('#code', 'MK53S');
-    await page.click('#generate');
-    assert.equal(await page.locator('.reference-card').count(), 1);
-    assert.match(await page.locator('.reference-card .small').first().textContent(), lang === 'ja' ? /5843（.*届出、2020年までに製造された車が対象）/ : /5843 \(filed .*, for cars built up to 2020\)/);
-    assert.match(await page.locator('#selection-status').textContent(), lang === 'ja' ? /2021年が初度登録年なら/ : /If 2021 is the year of registration/);
+    for (const code of ['', 'MK53S']) {
+      await page.selectOption('#code', code);
+      await page.click('#generate');
+      assert.equal(await page.locator('.reference-card').count(), 1);
+      assert.match(await page.locator('.reference-card .small').first().textContent(), lang === 'ja' ? /5843（.*届出、2020年までに製造された車が対象）/ : /5843 \(filed .*, for cars built up to 2020\)/);
+      assert.match(await page.locator('#selection-status').textContent(), lang === 'ja' ? /2021年が初度登録年なら/ : /If 2021 is the year of registration/);
+    }
     await page.fill('#year', '2022');
     await page.click('#generate');
     assert.equal(await page.locator('.reference-card').count(), 1);
@@ -245,11 +243,13 @@ try {
       : ['Recall 5920 (filed 2026-12-10)', 'Recalls 5013 (filed 2021-09-24), 3916 (2016-10-27, for cars built up to 2008)',
         'Recall 4045 (filed 2017-06-01, for cars built up to 2008)', 'Recall 3585 (filed 2015-06-04, for cars built up to 2008)']);
     assert.match(await page.locator('.reference-card').last().locator('.small').first().textContent(), lang === 'ja' ? /2008年までに製造された車が対象/ : /for cars built up to 2008/);
-    // A reference without a number says it beside its kind.
+    // After the last production year too, a vehicle chosen from the list needs no model code: its label names the generation.
+    // A reference without a number says up to when its cars were built beside its kind.
     await page.selectOption('#vehicle', 'wagon-r');
-    await page.selectOption('#code', 'MH23S');
     await page.fill('#year', '2013');
     await page.click('#generate');
+    assert.equal(await page.locator('#code').inputValue(), '');
+    assert.equal(await page.locator('.reference-card').count(), 2);
     assert.equal(await page.locator('.reference-kind').last().textContent(), lang === 'ja'
       ? '保証期間延長（リコールではありません）。2012年までに製造された車が対象' : 'Warranty extension — not a recall; for cars built up to 2012');
     // A profile with several notices shows one card per notice.

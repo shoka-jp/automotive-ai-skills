@@ -80,10 +80,12 @@ export function selectReferences(data, input) {
   const code = selectedCode(profile, input);
   const variants = profile.variants.filter(v => !code || v.code === code);
   if (!variants.length) return { status: 'code-mismatch', profile, references: [] };
-  // The year after the last production year counts only with a model code, because the name alone often means the next
-  // generation (an N-BOX of 2024). `until` then lets the brief ask for the code.
-  const known = matching(variants, code, year);
-  if (!known || (known.until && !code)) return { status: 'outside-years', profile, references: [], ...known };
+  // In the year after the last production year, a family name alone often means the next generation (an N-BOX of 2024):
+  // nothing is attached, and `until` lets the brief ask for the code. Whoever chose the vehicle from the list of the page
+  // (`chosen`) or typed a name with a code in it ("Suzuki Wagon R MH23S") has said which generation it is.
+  const known = matching(variants, code, year), last = Math.max(...variants.map(v => v.years[1]));
+  const generation = code || input.chosen || variants.some(v => normalize(input.vehicle).includes(normalize(v.code)));
+  if (!known || (known.until === last && !generation)) return { status: 'outside-years', profile, references: [], ...known };
   const references = [], omitted = [];
   for (const id of profile.entry_ids) {
     const entry = data.entries[id], found = applying(profile, entry, code, year);

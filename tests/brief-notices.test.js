@@ -92,6 +92,15 @@ test('the year after the last production year of a code still gives its referenc
   }
   // Without a code, a car of that year is often the next generation with the same name, such as an N-BOX of 2024. The brief asks for the code.
   assert.deepEqual(all(select('', 2021)), ['outside-years']);
+  // Whoever chooses from the list of the page sees the codes in the label, and a typed name can contain one.
+  const list = year => selectReferences(car(), { vehicle: 'made-up', chosen: true, year: String(year), market: 'Japan' });
+  assert.deepEqual(all(list(2021)), next, 'chosen from the list');
+  for (const year of [2009, 2022]) assert.deepEqual(all(list(year)), ['outside-years'], 'chosen from the list, ' + year);
+  const named = car();
+  named.profiles[0].aliases.push('Made-up car AA1', 'Made-up car');
+  for (const [vehicle, expected] of [['Made-up car AA1', next], ['made-up car aa1', next], ['Made-up car', ['outside-years']]]) {
+    assert.deepEqual(all(selectReferences(named, { vehicle, year: '2021', market: 'Japan' })), expected, vehicle);
+  }
   for (const [lang, hint] of [['en', 'If you know the model code, enter it: the brief can then also list notices for cars built up to 2020.'],
     ['ja', '型式が分かれば入力してください。2020年までに製造された車が対象の届出も載せられる場合があります。']]) {
     const make = (code, year) => makeBrief(car(), { vehicle: 'made-up', code, year, market: 'Japan', lang }, options);
@@ -104,9 +113,10 @@ test('the year after the last production year of a code still gives its referenc
   assert.deepEqual(all(select('AA1', 2012, gap)), ['candidate', 'several until ,', 'plain until ', 'unnumbered until ']);
   assert.deepEqual(all(select('AA1', 2013, gap)), ['candidate', 'several until ,2012', 'plain until 2012', 'unnumbered until 2012']);
   assert.deepEqual(all(select('AA1', 2014, gap)), ['outside-years']);
-  // A window over the gap says that the cars of these years count too, for example because of a replacement part.
-  gap.profiles[0].entry_windows.plain = [rows('AA1', 2010, 2020)];
-  assert.deepEqual(all(select('AA1', 2013, gap)), ['candidate', 'several until ,2012', 'plain until ', 'unnumbered until 2012']);
+  // There the name alone is enough, because the same generation was built again later.
+  gap.profiles[0].variants = [rows('AA1', 2010, 2012), rows('AA1', 2015, 2020)];
+  assert.deepEqual(all(select('', 2013, gap)), ['candidate', 'several until ,2012', 'plain until 2012', 'unnumbered until 2012']);
+  assert.deepEqual([2014, 2021].map(year => all(select('', year, gap))), [['outside-years'], ['outside-years']]);
 });
 test('a reference whose notices all fall outside is not attached, but named with the notices of this car', () => {
   for (const [code, year] of [['AA1', 2018], ['AA1', 2020], ['BB2', 2012], ['BB2', 2014], ['BB2', 2018], ['', 2018]]) {
@@ -336,6 +346,25 @@ test('the CX-7 and the Atenza GH get recall 4291 only with the codes and years o
     assert.deepEqual(shown(code, year, 'mazda-cx7-atenza-gh-takata-passenger-airbag'), ids, code + '/' + year);
   }
   for (const code of Object.keys(expected)) assert.equal(shown(code, 2011, 'mazda-cx7-atenza-gh-takata-passenger-airbag'), undefined, code);
+});
+test('the list of the page and a name with a code need no model code in the year after the last production year', () => {
+  const select = (vehicle, year, chosen) => selectReferences(data, { vehicle, chosen, year: String(year), market: 'Japan' });
+  const marks = result => result.references.flatMap(entry => entry.notices.length ? entry.notices : [{ id: entry.evidence_type, until: entry.until }]);
+  for (const profile of data.profiles) {
+    const last = Math.max(...profile.variants.map(v => v.years[1])), result = select(profile.id, last + 1, true);
+    assert.equal(result.status, 'candidate', profile.id);
+    for (const { id, until } of marks(result)) assert.equal(until, last, profile.id + ' ' + id);
+    assert.equal(select(profile.id, last + 2, true).status, 'outside-years', profile.id);
+  }
+  // The last recall and the warranty extension of the Wagon R MH23S run to 2012, and the next Wagon R has the same family name.
+  for (const vehicle of ['Suzuki Wagon R MH23S', 'スズキ ワゴンR MH23S', 'MH23S']) {
+    assert.deepEqual(marks(select(vehicle, 2013)).map(x => `${x.id} ${x.until}`), ['3765 2012', 'warranty_extension 2012'], vehicle);
+  }
+  assert.deepEqual([select('Wagon R', 2013).status, select('Wagon R', 2013).until], ['outside-years', 2012]);
+  // Between two production windows a family name cannot mean the next generation.
+  for (const [vehicle, id] of [['N-WGN', '5613'], ['N-BOX JOY', '5613'], ['N-BOX JOY', '改-711']]) {
+    assert.equal(marks(select(vehicle, 2025)).find(x => x.id === id)?.until, 2024, vehicle + ' ' + id);
+  }
 });
 test('the 86 and the BRZ keep recall 5434 for every year, and get its forerunner 4994 only for 2018 builds', () => {
   const pump = 'subaru-low-pressure-fuel-pump', springs = 'toyota-86-subaru-brz-valve-spring';

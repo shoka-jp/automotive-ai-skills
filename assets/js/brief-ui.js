@@ -34,7 +34,9 @@ const link = (label, href) => {
 
 function input() {
   const values = { ...Object.fromEntries(new FormData(form)), lang };
-  if (values.vehicle === 'other') values.code = values.customCode;
+  // The labels of the list name the generation, so a vehicle chosen there needs no model code.
+  values.chosen = values.vehicle !== 'other';
+  if (!values.chosen) values.code = values.customCode;
   return values;
 }
 
