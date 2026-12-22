@@ -561,7 +561,15 @@ profiles:
   entry_ids:
   - toyota-prius-zvw50-parking-brake
   - toyota-prius-zvw50-engine-wiring
+  - toyota-voxy-noah-sienta-prius-airbag-sensors
   entry_windows:
+    # 4185 rows: all three codes 2015-10-26 to 2015-12-25 (pressure sensor). 4264 has no Prius row.
+    toyota-voxy-noah-sienta-prius-airbag-sensors:
+      '4185':
+      - {code: ZVW50, years: [2015, 2015]}
+      - {code: ZVW51, years: [2015, 2015]}
+      - {code: ZVW55, years: [2015, 2015]}
+      '4264': []
     # 3905 rows: chassis subranges within 2015-10-26 to 2016-10-03.
     toyota-prius-zvw50-parking-brake:
     - code: ZVW50
@@ -891,7 +899,20 @@ profiles:
   - toyota-sienta-170-parking-brake-pillar-clip
   - toyota-sienta-nhp170g-cowl-louver-water
   - toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter
+  - toyota-voxy-noah-sienta-prius-airbag-sensors
   entry_windows:
+    # 4185 rows: all four codes within 2015-06-18 to 2015-10-27. 4264 rows: all four within 2015-09-12 to 2015-09-16.
+    toyota-voxy-noah-sienta-prius-airbag-sensors:
+      '4185':
+      - {code: NSP170G, years: [2015, 2015]}
+      - {code: NSP172G, years: [2015, 2015]}
+      - {code: NCP175G, years: [2015, 2015]}
+      - {code: NHP170G, years: [2015, 2015]}
+      '4264':
+      - {code: NSP170G, years: [2015, 2015]}
+      - {code: NSP172G, years: [2015, 2015]}
+      - {code: NCP175G, years: [2015, 2015]}
+      - {code: NHP170G, years: [2015, 2015]}
     # 4521 row: NHP170G (DAA-) 2015-05-07 to 2018-09-03. The petrol codes have no row.
     toyota-sienta-nhp170g-cowl-louver-water:
     - code: NHP170G
@@ -959,7 +980,18 @@ profiles:
   entry_ids:
   - toyota-voxy-noah-esquire-80-fuel-pump
   - toyota-voxy-noah-esquire-80-hybrid-pump-front-seats
+  - toyota-voxy-noah-sienta-prius-airbag-sensors
   entry_windows:
+    # 4185 rows: 2015-05-20 to 2015-10-27 (ZRR80W to 2015-11-05), only cars with side and curtain shield airbags; no ZWR80W.
+    # 4264 adds Sientas only.
+    toyota-voxy-noah-sienta-prius-airbag-sensors:
+      '4185':
+      - {code: ZRR80G, years: [2015, 2015]}
+      - {code: ZRR80W, years: [2015, 2015]}
+      - {code: ZRR85G, years: [2015, 2015]}
+      - {code: ZRR85W, years: [2015, 2015]}
+      - {code: ZWR80G, years: [2015, 2015]}
+      '4264': []
     # 4567 rows: fuel pump of the hybrids, ZWR80G 2013-12-20 to 2018-07-18 and ZWR80W 2015-12-15 to 2018-07-04; front seats
     # of all six types 2017-04-10 to 2018-05-11.
     toyota-voxy-noah-esquire-80-hybrid-pump-front-seats:

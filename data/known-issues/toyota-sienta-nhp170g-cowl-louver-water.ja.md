@@ -56,6 +56,6 @@
 
 出典確認日: 2026-12-23。4521について、トヨタと国土交通省のページは、届出日・本文・型式・車台番号の範囲・製作期間・台数のすべてが一致します。シエンタのリコール5131と5416の目印とは比べていません。リコールステッカーについての国土交通省のページは、このプロジェクトの別の作業で2026-12-23に確認したもので、この資料のために読み直してはいません。利用時に公式の最新状況を再確認してください。購入前の質問は本プロジェクトの根拠確認用の整理です。
 
-関連する資料: [リコール4522（2018年製のシエンタ ハイブリッドのDC-DCコンバーター）](./toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter.ja.md) · [リコール5416（シエンタのパーキングブレーキと車内への水の浸入）](./toyota-sienta-170-parking-brake-pillar-clip.ja.md)
+関連する資料: [リコール4522（2018年製のシエンタ ハイブリッドのDC-DCコンバーター）](./toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter.ja.md) · [リコール5416（シエンタのパーキングブレーキと車内への水の浸入）](./toyota-sienta-170-parking-brake-pillar-clip.ja.md) · [リコール4185・4264（2015年製の車のエアバッグのセンサー）](./toyota-voxy-noah-sienta-prius-airbag-sensors.ja.md)
 
 [リコール確認](../../skills/vehicle-recall-checker/README.ja.md) · [中古車チェック](../../skills/used-car-inspector/README.ja.md)

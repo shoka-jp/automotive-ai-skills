@@ -58,6 +58,6 @@ Example prompt for an evidence-based check:
 
 Sources checked: 2026-12-23. Toyota and MLIT agree on every point of recall 4521: filing date, text, type, chassis range, build dates and total. The marks of the Sienta recalls 5131 and 5416 were not compared. MLIT's page about the recall stickers was read for this project on 2026-12-23, but not again for this entry. Recheck current official status before relying on this entry. Buyer questions are this project's evidence-review workflow.
 
-Related entries: [recall 4522, DC-DC converter of the Sienta Hybrid built in 2018](./toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter.md) · [recall 5416, parking brake and water entry of the Sienta](./toyota-sienta-170-parking-brake-pillar-clip.md)
+Related entries: [recall 4522, DC-DC converter of the Sienta Hybrid built in 2018](./toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter.md) · [recall 5416, parking brake and water entry of the Sienta](./toyota-sienta-170-parking-brake-pillar-clip.md) · [recalls 4185 and 4264, airbag sensors of cars built in 2015](./toyota-voxy-noah-sienta-prius-airbag-sensors.md)
 
 [Recall checks](../../skills/vehicle-recall-checker/) · [Used-car inspection](../../skills/used-car-inspector/)

@@ -1551,3 +1551,32 @@ entries:
     files:
       en: toyota-voxy-noah-esquire-80-hybrid-pump-front-seats.md
       ja: toyota-voxy-noah-esquire-80-hybrid-pump-front-seats.ja.md
+  - id: toyota-voxy-noah-sienta-prius-airbag-sensors
+    title: Toyota Voxy, Noah, Esquire, Sienta and Prius built in 2015 — airbag sensor recalls (airbags may not work properly)
+    make: Toyota
+    platform: ZRR80G / ZRR80W / ZRR85G / ZRR85W / ZWR80G / NHP170G / NSP170G / NSP172G / NCP175G / ZVW50 / ZVW51 / ZVW55
+    models: Voxy, Noah and Esquire of the 80 series; Sienta; Prius (the recalls also list the Alphard, Vellfire, Probox, Succeed and Lexus models)
+    years: 2015 (code-specific subranges)
+    severity: critical
+    tags:
+    - airbag
+    - sensor
+    - recall
+    - minivan
+    - hybrid
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '4185'
+    - '4264'
+    filed:
+      '4185': '2018-01-31'
+      '4264': '2018-05-23'
+    source_urls:
+    - https://toyota.jp/recall/2018/0131.html
+    - https://toyota.jp/recall/2018/0523_1.html
+    last_verified: '2026-12-23'
+    files:
+      en: toyota-voxy-noah-sienta-prius-airbag-sensors.md
+      ja: toyota-voxy-noah-sienta-prius-airbag-sensors.ja.md

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "library_entry_count": 62,
+  "library_entry_count": 63,
   "profiles": [
     {
       "id": "nbox",
@@ -912,9 +912,33 @@
       ],
       "entry_ids": [
         "toyota-prius-zvw50-parking-brake",
-        "toyota-prius-zvw50-engine-wiring"
+        "toyota-prius-zvw50-engine-wiring",
+        "toyota-voxy-noah-sienta-prius-airbag-sensors"
       ],
       "entry_windows": {
+        "toyota-voxy-noah-sienta-prius-airbag-sensors": [
+          {
+            "code": "ZVW50",
+            "years": [
+              2015,
+              2015
+            ]
+          },
+          {
+            "code": "ZVW51",
+            "years": [
+              2015,
+              2015
+            ]
+          },
+          {
+            "code": "ZVW55",
+            "years": [
+              2015,
+              2015
+            ]
+          }
+        ],
         "toyota-prius-zvw50-parking-brake": [
           {
             "code": "ZVW50",
@@ -938,6 +962,34 @@
             ]
           }
         ]
+      },
+      "notice_windows": {
+        "toyota-voxy-noah-sienta-prius-airbag-sensors": {
+          "4185": [
+            {
+              "code": "ZVW50",
+              "years": [
+                2015,
+                2015
+              ]
+            },
+            {
+              "code": "ZVW51",
+              "years": [
+                2015,
+                2015
+              ]
+            },
+            {
+              "code": "ZVW55",
+              "years": [
+                2015,
+                2015
+              ]
+            }
+          ],
+          "4264": []
+        }
       }
     },
     {
@@ -1420,9 +1472,40 @@
       "entry_ids": [
         "toyota-sienta-170-parking-brake-pillar-clip",
         "toyota-sienta-nhp170g-cowl-louver-water",
-        "toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter"
+        "toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter",
+        "toyota-voxy-noah-sienta-prius-airbag-sensors"
       ],
       "entry_windows": {
+        "toyota-voxy-noah-sienta-prius-airbag-sensors": [
+          {
+            "code": "NSP170G",
+            "years": [
+              2015,
+              2015
+            ]
+          },
+          {
+            "code": "NSP172G",
+            "years": [
+              2015,
+              2015
+            ]
+          },
+          {
+            "code": "NCP175G",
+            "years": [
+              2015,
+              2015
+            ]
+          },
+          {
+            "code": "NHP170G",
+            "years": [
+              2015,
+              2015
+            ]
+          }
+        ],
         "toyota-sienta-nhp170g-cowl-louver-water": [
           {
             "code": "NHP170G",
@@ -1441,6 +1524,70 @@
             ]
           }
         ]
+      },
+      "notice_windows": {
+        "toyota-voxy-noah-sienta-prius-airbag-sensors": {
+          "4185": [
+            {
+              "code": "NSP170G",
+              "years": [
+                2015,
+                2015
+              ]
+            },
+            {
+              "code": "NSP172G",
+              "years": [
+                2015,
+                2015
+              ]
+            },
+            {
+              "code": "NCP175G",
+              "years": [
+                2015,
+                2015
+              ]
+            },
+            {
+              "code": "NHP170G",
+              "years": [
+                2015,
+                2015
+              ]
+            }
+          ],
+          "4264": [
+            {
+              "code": "NSP170G",
+              "years": [
+                2015,
+                2015
+              ]
+            },
+            {
+              "code": "NSP172G",
+              "years": [
+                2015,
+                2015
+              ]
+            },
+            {
+              "code": "NCP175G",
+              "years": [
+                2015,
+                2015
+              ]
+            },
+            {
+              "code": "NHP170G",
+              "years": [
+                2015,
+                2015
+              ]
+            }
+          ]
+        }
       }
     },
     {
@@ -1531,9 +1678,47 @@
       ],
       "entry_ids": [
         "toyota-voxy-noah-esquire-80-fuel-pump",
-        "toyota-voxy-noah-esquire-80-hybrid-pump-front-seats"
+        "toyota-voxy-noah-esquire-80-hybrid-pump-front-seats",
+        "toyota-voxy-noah-sienta-prius-airbag-sensors"
       ],
       "entry_windows": {
+        "toyota-voxy-noah-sienta-prius-airbag-sensors": [
+          {
+            "code": "ZRR80G",
+            "years": [
+              2015,
+              2015
+            ]
+          },
+          {
+            "code": "ZRR80W",
+            "years": [
+              2015,
+              2015
+            ]
+          },
+          {
+            "code": "ZRR85G",
+            "years": [
+              2015,
+              2015
+            ]
+          },
+          {
+            "code": "ZRR85W",
+            "years": [
+              2015,
+              2015
+            ]
+          },
+          {
+            "code": "ZWR80G",
+            "years": [
+              2015,
+              2015
+            ]
+          }
+        ],
         "toyota-voxy-noah-esquire-80-hybrid-pump-front-seats": [
           {
             "code": "ZWR80G",
@@ -1624,6 +1809,46 @@
         ]
       },
       "notice_windows": {
+        "toyota-voxy-noah-sienta-prius-airbag-sensors": {
+          "4185": [
+            {
+              "code": "ZRR80G",
+              "years": [
+                2015,
+                2015
+              ]
+            },
+            {
+              "code": "ZRR80W",
+              "years": [
+                2015,
+                2015
+              ]
+            },
+            {
+              "code": "ZRR85G",
+              "years": [
+                2015,
+                2015
+              ]
+            },
+            {
+              "code": "ZRR85W",
+              "years": [
+                2015,
+                2015
+              ]
+            },
+            {
+              "code": "ZWR80G",
+              "years": [
+                2015,
+                2015
+              ]
+            }
+          ],
+          "4264": []
+        },
         "toyota-voxy-noah-esquire-80-fuel-pump": {
           "5404": [
             {
@@ -4759,6 +4984,56 @@
             "改善がまだなら、予約のときに、それまで車を使ってよいかを販売店に尋ねる。参照した資料には書かれていない。",
             "製作日で判断する。初度登録が2018年の後半でも、範囲に入ることがある。車台番号が範囲内でも、対象とは限らない。",
             "リコール3905（駐車ブレーキのケーブル）は、2016年10月3日までに作られた車が対象で、一部の車が重なる。作業も記録も別である。"
+          ]
+        }
+      }
+    },
+    "toyota-voxy-noah-sienta-prius-airbag-sensors": {
+      "id": "toyota-voxy-noah-sienta-prius-airbag-sensors",
+      "severity": "critical",
+      "evidence_type": "recall",
+      "campaign_ids": [
+        "4185",
+        "4264"
+      ],
+      "source_urls": [
+        "https://toyota.jp/recall/2018/0131.html",
+        "https://toyota.jp/recall/2018/0523_1.html"
+      ],
+      "last_verified": "2026-12-23",
+      "filed": {
+        "4185": "2018-01-31",
+        "4264": "2018-05-23"
+      },
+      "localized": {
+        "en": {
+          "title": "Toyota Voxy, Noah, Esquire, Sienta and Prius built in 2015 — airbag sensor recalls (airbags may not work properly)",
+          "path": "data/known-issues/toyota-voxy-noah-sienta-prius-airbag-sensors.html",
+          "scope": "- **Vehicles:** Recall 4185 (filed 2018-01-31) lists 5,253 Voxys, Noahs and Esquires of the 80 series, only cars with SRS side airbags and SRS curtain shield airbags: ZRR80G (1,010), ZRR80W (980), ZRR85G (388), ZRR85W (212) and the hybrid ZWR80G (2,663). It lists 11,699 Sientas: NHP170G (6,786), NSP170G (4,012), NCP175G (782) and NSP172G (119). And it lists 18,326 Prius: ZVW50 (11,045), ZVW51 (3,870) and ZVW55 (3,411). Recall 4264 (filed 2018-05-23) adds 639 Sientas without side and curtain airbags: NHP170G (365), NSP170G (225), NCP175G (42) and NSP172G (7). Other models in the notices are the Alphard, Vellfire, Probox, Succeed and the Lexus NX and RX.\n- **Engines/components:** Airbag control system: the chip in the acceleration sensors (80 series and Sienta) or in the pressure sensors (Prius).\n- **Production window:** 4185: 80 series 2015-05-20 to 2015-10-27, ZRR80W to 2015-11-05; Sienta 2015-06-18 to 2015-10-27; Prius 2015-10-26 to 2015-12-25. 4264: Sienta 2015-09-12 to 2015-09-16. Toyota notes that the chassis ranges include cars that are not covered, and that the production period differs from the time of purchase.\n- **Markets:** Japan.",
+          "issue": "Sensors tell the airbag system that the car has been hit. In some of the sensors in these cars, the chip was made under the wrong conditions, and a connection inside it can break. The airbag warning light then comes on, and the airbags may not work as they should.\n\nThere are two recalls because Toyota had made a mistake when it picked the cars. Four months after recall 4185, it added Sientas without side and curtain airbags in recall 4264. Their chassis numbers lie inside the ranges of 4185, so the number alone does not show to which of the two a Sienta belongs.",
+          "checks": [
+            "First, enter the chassis number in Toyota's recall lookup and look for recall 4185, and on a Sienta for recall 4264 as well. If one is open, the work is free. This project's advice: have it done before you take the car over.",
+            "Only cars built in 2015 are concerned: Voxy, Noah and Esquire from late May to early November, Sienta from mid-June to late October, Prius from late October to late December. Go by the build date; such a car can have been registered in 2016. A chassis number inside a range is not proof that the car is covered.",
+            "Voxy, Noah and Esquire: recall 4185 lists only cars with side airbags and curtain shield airbags. The car's equipment list shows whether it has them, but the lookup decides.",
+            "Sienta: \"recall 4185 does not list this car\" is not enough for a build date in mid-September 2015. Recall 4264 covers cars of those days without side and curtain airbags, which 4185 had left out.",
+            "Ask for the dealer record. It should name the recall number and say that the serial numbers of the sensors were checked, and which sensors were replaced. A check without a new sensor can complete the recall.",
+            "Watch the airbag warning light. When the car is switched on, it should come on for a few seconds and then go out. This project's advice: if it stays on, or never comes on at all, have the airbag system checked before you buy.",
+            "For finished cars, Toyota's drawings show yellow paint at the upper right of the place under the driver's seat where the chassis number is stamped, for 4185 and 4264 alike. Other recalls use the same number, for example 4567 on the right (Voxy, Noah, Esquire), 4521 on the left (Sienta Hybrid) and 4327 below the end (Prius). Repairs up to 2020-10-31 also left a recall sticker with the recall number, usually near the striker of the driver's door. Trust the lookup and the record more than a mark."
+          ]
+        },
+        "ja": {
+          "title": "トヨタ ヴォクシー・ノア・エスクァイア・シエンタ・プリウス（2015年製） — エアバッグのセンサーのリコール（エアバッグが正常に作動しないおそれ）",
+          "path": "data/known-issues/toyota-voxy-noah-sienta-prius-airbag-sensors.ja.html",
+          "scope": "- **車種:** リコール4185（2018年1月31日届出）には、80系のヴォクシー・ノア・エスクァイアが5,253台載っています。SRSサイドエアバッグとSRSカーテンシールドエアバッグの付いた車だけです。内訳は、ZRR80G（1,010台）、ZRR80W（980台）、ZRR85G（388台）、ZRR85W（212台）、ハイブリッド車のZWR80G（2,663台）です。シエンタは11,699台で、NHP170G（6,786台）、NSP170G（4,012台）、NCP175G（782台）、NSP172G（119台）です。プリウスは18,326台で、ZVW50（11,045台）、ZVW51（3,870台）、ZVW55（3,411台）です。リコール4264（2018年5月23日届出）は、サイドエアバッグとカーテンシールドエアバッグが付いていないシエンタ639台を追加したものです。内訳は、NHP170G（365台）、NSP170G（225台）、NCP175G（42台）、NSP172G（7台）です。届出にはほかに、アルファード、ヴェルファイア、プロボックス、サクシードと、レクサスのNXとRXが載っています。\n- **エンジン/部位:** エアバッグの制御システム。80系とシエンタでは加速度センサー、プリウスでは圧力センサーの中のICチップです。\n- **生産時期:** 4185は、80系が2015年5月20日〜2015年10月27日（ZRR80Wは2015年11月5日まで）、シエンタが2015年6月18日〜2015年10月27日、プリウスが2015年10月26日〜2015年12月25日の製作です。4264のシエンタは、2015年9月12日〜2015年9月16日の製作です。トヨタは、車台番号の範囲に対象でない車も含まれることと、製作期間が購入の時期と違うことを注記しています。\n- **仕向け:** 日本。",
+          "issue": "エアバッグは、車に衝撃が加わったことをセンサーから受け取って開きます。対象の車のセンサーの一部には、製造の条件が悪かったために、ICチップの中で配線が切れるおそれのあるものがあります。切れるとエアバッグ警告灯がつき、エアバッグが正常に働かないおそれがあります。\n\nリコールが2件あるのは、対象の車の選び方に誤りがあったためです。トヨタは4185の約4か月後に、サイドエアバッグとカーテンシールドエアバッグのないシエンタを、4264として追加しました。4264の車台番号は4185の範囲の中にあるので、番号だけでは、シエンタがどちらの対象かは分かりません。",
+          "checks": [
+            "まず、トヨタのリコール等情報対象車両検索に車台番号を入力し、リコール4185を探す。シエンタでは4264も探す。未実施なら、作業は無料である。本プロジェクトの助言：引き渡しの前に受けてもらう。",
+            "対象は2015年に作られた車だけである。ヴォクシー・ノア・エスクァイアは5月下旬〜11月初め、シエンタは6月中旬〜10月下旬、プリウスは10月下旬〜12月下旬に作られた車になる。登録は2016年のこともあるので、製作日で判断する。車台番号が範囲内でも、対象とは限らない。",
+            "ヴォクシー・ノア・エスクァイアで4185に載っているのは、サイドエアバッグとカーテンシールドエアバッグが付いた車だけである。付いているかは装備表で分かるが、対象かどうかは検索結果で決まる。",
+            "シエンタでは、2015年9月中旬に作られた車なら、「4185には載っていない」だけでは足りない。その時期の、サイドエアバッグとカーテンシールドエアバッグのない車は、4185から漏れていて、4264の対象になる。",
+            "販売店の記録を求める。届出番号と、センサーの製造番号を調べたこと、どのセンサーを交換したかを確かめる。センサーを替えずに、点検だけでリコールが完了していることもある。",
+            "エアバッグ警告灯を見る。車の電源を入れると数秒つき、そのあと消えるのが普通である。本プロジェクトの助言：ついたままの車や、一度もつかない車は、買う前にエアバッグの点検を受ける。",
+            "改善が済んだ車には、トヨタの図によると、運転席の下にある車台番号の打刻位置の右上に、黄色いペイントが塗られる。4185と4264で同じ位置である。ほかのリコールも同じ番号の周りに塗る。たとえば4567は右（ヴォクシー・ノア・エスクァイア）、4521は左（シエンタ ハイブリッド）、4327は末尾の下（プリウス）である。2020年10月31日までの改善では、届出番号の書かれたリコールステッカーも貼られた。代表的な位置は、運転席ドアの開口部にある金具（ドアストライカー）の近くである。目印よりも、検索結果と記録を頼りにする。"
           ]
         }
       }

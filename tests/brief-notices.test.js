@@ -212,6 +212,12 @@ test('the 80 series keeps recall 5404 for every year, and gets its forerunners o
   assert.deepEqual(shown('ZWR80G', 2013, pump), ['5404']);
   assert.deepEqual(shown('ZRR80W', 2020, pump), ['5404']);
 });
+test('recall 4264 (airbag sensors) is shown for the Sienta only', () => {
+  const airbag = 'toyota-voxy-noah-sienta-prius-airbag-sensors';
+  // 4185 has rows for all three cars, 4264 adds Sientas built 2015-09-12 to 2015-09-16.
+  for (const code of ['NHP170G', 'NSP170G', 'NSP172G', 'NCP175G']) for (const year of [2015, '']) assert.deepEqual(shown(code, year, airbag), ['4264', '4185'], code + '/' + year);
+  for (const code of ['ZRR80G', 'ZRR80W', 'ZRR85G', 'ZRR85W', 'ZWR80G', 'ZVW50', 'ZVW51', 'ZVW55']) for (const year of [2015, '']) assert.deepEqual(shown(code, year, airbag), ['4185'], code + '/' + year);
+});
 test('a number is left out only with a reason, and never without being named', () => {
   let left = 0;
   for (const profile of data.profiles) for (const { code, years: [first, last] } of profile.variants) for (let year = first; year <= last; year += 1) {

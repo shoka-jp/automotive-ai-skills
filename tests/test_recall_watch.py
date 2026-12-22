@@ -312,6 +312,24 @@ class Matching(unittest.TestCase):
                          {('voxy-noah-esquire-80', code, True) for code in ('ZWR80G', 'ZWR80W', 'ZRR80G', 'ZRR85G', 'ZRR80W', 'ZRR85W')})
         self.assertEqual(rw.indexed_campaigns(rw.repo_index())['4567'], ['toyota-voxy-noah-esquire-80-hybrid-pump-front-seats'])
 
+    def test_toyota_4185_and_4264_rows_match_the_80_series_the_sienta_and_the_prius(self):
+        toyota = lambda code, start, end: {**self.row(code, start, end), 'maker': 'トヨタ'}
+        van, sienta, prius = 'voxy-noah-esquire-80', 'sienta-170', 'prius-50'
+        rows = [(van, 'DBA-ZRR80G', '2015-05-20', '2015-10-27'), (van, 'DBA-ZRR85G', '2015-05-20', '2015-10-27'), (van, 'DAA-ZWR80G', '2015-05-20', '2015-10-27'),
+                (van, 'DBA-ZRR80W', '2015-05-20', '2015-11-05'), (van, 'DBA-ZRR85W', '2015-05-20', '2015-10-27'),
+                (sienta, 'DBA-NCP175G', '2015-06-26', '2015-10-17'), (sienta, 'DAA-NHP170G', '2015-06-18', '2015-10-27'),
+                (sienta, 'DBA-NSP170G', '2015-06-26', '2015-10-17'), (sienta, 'DBA-NSP172G', '2015-06-27', '2015-10-21'),
+                (prius, 'DAA-ZVW50', '2015-10-26', '2015-12-25'), (prius, 'DAA-ZVW51', '2015-10-26', '2015-12-25'), (prius, 'DAA-ZVW55', '2015-10-26', '2015-12-25')]
+        hits = rw.match_profiles([toyota(*row[1:]) for row in rows], self.profiles)
+        self.assertEqual({(h['profile'], h['code'], h['overlap']) for h in hits}, {(pid, code[4:], True) for pid, code, *_ in rows})
+        added = [toyota('DBA-NCP175G', '2015-09-12', '2015-09-15'), toyota('DAA-NHP170G', '2015-09-12', '2015-09-16'),
+                 toyota('DBA-NSP170G', '2015-09-12', '2015-09-16'), toyota('DBA-NSP172G', '2015-09-14', '2015-09-15')]
+        self.assertEqual({(h['profile'], h['overlap']) for h in rw.match_profiles(added, self.profiles)}, {(sienta, True)})
+        others = [toyota(code, '2015-05-20', '2015-10-28') for code in ('DBA-AGH30W', 'DAA-AYH30W', 'DBE-NCP160V', 'DBE-NSP160V')]
+        self.assertEqual(rw.match_profiles(others, self.profiles), [])
+        for number in ('4185', '4264'):
+            self.assertEqual(rw.indexed_campaigns(rw.repo_index())[number], ['toyota-voxy-noah-sienta-prius-airbag-sensors'])
+
     def test_subaru_4612_rows_match_the_e_boxer_profiles_only(self):
         # PCV valve: three rows, two of them with a profile.
         subaru = lambda code, start, end: {**self.row(code, start, end), 'maker': 'スバル'}

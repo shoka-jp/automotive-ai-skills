@@ -92,6 +92,7 @@
 | [スバル BRZ ZC6・インプレッサ GVB・WRX VAB/VAG — リヤスポイラーのボルトのリコール（スポイラーが外れるおそれ）](./subaru-brz-zc6-rear-spoiler-bolts.ja.md)([EN](./subaru-brz-zc6-rear-spoiler-bolts.md)) | 日本仕様：BRZのZC6（2013年10月〜2014年4月製と、部品として出荷されたドライカーボン製リヤスポイラーを付けた各年式。インプレッサのGVB、WRXのVAB・VAGも載っている。正確な製作範囲は本文参照） | 致命的 |
 | [トヨタ ヴォクシー・ノア・エスクァイア 80系 — 低圧燃料ポンプのリコール（走行中にエンストするおそれ）](./toyota-voxy-noah-esquire-80-fuel-pump.ja.md)([EN](./toyota-voxy-noah-esquire-80-fuel-pump.md)) | 日本仕様：ZRR80G・ZRR80W・ZRR85G・ZRR85W・ZWR80G・ZWR80W（2014年9月〜12月製と2017〜2019年製。対象の交換修理用ポンプが付いた、それより古い車も含む。アルファード、ヴェルファイア、クラウンなども載っている。正確な製作範囲は本文参照） | 致命的 |
 | [トヨタ ヴォクシー・ノア・エスクァイア 80系 — ハイブリッド車の燃料ポンプと前席のリコール（エンストや、走行中に背もたれが倒れるおそれ）](./toyota-voxy-noah-esquire-80-hybrid-pump-front-seats.ja.md)([EN](./toyota-voxy-noah-esquire-80-hybrid-pump-front-seats.md)) | 日本仕様：ハイブリッド車のZWR80G・ZWR80W（2013〜2018年製、燃料ポンプ）と、80系の6型式（2017年4月〜2018年5月製、前席）。アルファードとヴェルファイアのハイブリッド車も載っている。正確な製作範囲は本文参照 | 致命的 |
+| [トヨタ ヴォクシー・ノア・エスクァイア・シエンタ・プリウス（2015年製） — エアバッグのセンサーのリコール（エアバッグが正常に作動しないおそれ）](./toyota-voxy-noah-sienta-prius-airbag-sensors.ja.md)([EN](./toyota-voxy-noah-sienta-prius-airbag-sensors.md)) | 日本仕様：ヴォクシー・ノア・エスクァイアのZRR80G・ZRR80W・ZRR85G・ZRR85W・ZWR80G、シエンタのNHP170G・NSP170G・NSP172G・NCP175G、プリウスのZVW50・ZVW51・ZVW55（2015年5月〜12月製。4264はシエンタだけ。アルファード、ヴェルファイア、プロボックス、サクシード、レクサスも載っている。正確な製作範囲は本文参照） | 致命的 |
 
 *(この一覧は手動管理です — エントリ追加のPRでは同時にこの表にも行を追加してください。)*
 
