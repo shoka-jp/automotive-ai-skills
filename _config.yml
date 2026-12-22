@@ -661,6 +661,13 @@ defaults:
       lang: en
       locale: en_US
   - scope:
+      path: examples/README.md
+    values:
+      description: Six fictional conversations with notes on what the assistant does well - trouble codes, a used-car check, a
+        maintenance plan, service intake, comparing estimates and editing a listing.
+      lang: en
+      locale: en_US
+  - scope:
       path: examples/README.ja.md
     values:
       title: 会話の実例：スキルの使い方

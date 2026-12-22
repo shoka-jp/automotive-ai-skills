@@ -5,6 +5,30 @@ Apply this consistently to the canonical tag, Open Graph URL and JSON-LD.
 The custom sitemap lists only the directory versions.
 {%- endcomment -%}
 {%- capture metadata -%}{% seo %}{%- endcapture -%}
+{%- comment -%}
+Without a description of its own, a page gets the one of the whole site. For the known-issue entries
+and examples it is made from the title, so that search results say what the page is about.
+{%- endcomment -%}
+{%- unless page.description -%}
+  {%- assign own_description = nil -%}
+  {%- if page.path contains 'data/known-issues/' -%}
+    {%- if page.path contains '.ja.md' -%}
+      {%- assign own_description = page.title | append: '。対象の車種と製作時期、起こること、購入前に確かめること、出典をまとめています。' -%}
+    {%- else -%}
+      {%- assign own_description = page.title | append: '. Affected cars and build dates, what can happen, what to check before buying, and sources.' -%}
+    {%- endif -%}
+  {%- elsif page.path contains 'examples/' -%}
+    {%- if page.path contains '.ja.md' -%}
+      {%- assign own_description = page.title | append: '。スキルを使った質問と回答の例です。' -%}
+    {%- else -%}
+      {%- assign own_description = page.title | append: '. What to ask an AI assistant with this skill, and what a good answer looks like.' -%}
+    {%- endif -%}
+  {%- endif -%}
+  {%- if own_description -%}
+    {%- assign own_description = own_description | escape_once -%}
+    {%- assign metadata = metadata | replace: site.description, own_description -%}
+  {%- endif -%}
+{%- endunless -%}
 {%- if page.url contains '/README.html' -%}
   {%- assign alias_url = page.url | absolute_url -%}
   {%- assign preferred_url = page.url | remove: 'README.html' | absolute_url -%}
