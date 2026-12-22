@@ -382,12 +382,18 @@ test('the 86 and the BRZ keep recall 5434 for every year, and get its forerunner
   // 4994: ZN6 and ZC6 2018-04-06 to 2018-11-05, no SKE and no GTE row. 4361 (valve springs): ZN6 and ZC6 to 2013-07-02.
   const first = { 2018: ['4994'], 2019: ['4994 until 2018'], '': ['4994'] };
   const spring = { 2012: ['4361'], 2013: ['4361'], 2014: ['4361 until 2013'], '': ['4361'] };
-  for (const code of ['ZN6', 'ZC6']) {
-    for (const year of [2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, '']) {
+  // The last row of a BRZ is of July 2020, in recall 5376.
+  for (const [code, last] of [['ZN6', 2019], ['ZC6', 2020]]) {
+    for (const year of [2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, last, '']) {
       assert.deepEqual([shown(code, year, pump), shown(code, year, springs)], [['5434', ...first[year] ?? []], spring[year]], code + '/' + year);
     }
+    assert.deepEqual(shown(code, last + 1, pump), [`5434 until ${last}`], code);
+    for (const year of [2011, last + 2]) assert.equal(shown(code, year, pump), undefined, code + '/' + year);
+  }
+  for (const code of ['5AA-SKE', '5AA-GTE']) {
+    for (const year of [2018, 2019, '']) assert.deepEqual(shown(code, year, pump), ['5434'], code + '/' + year);
     assert.deepEqual(shown(code, 2020, pump), ['5434 until 2019'], code);
-    for (const year of [2011, 2021]) assert.equal(shown(code, year, pump), undefined, code + '/' + year);
+    assert.equal(shown(code, 2021, pump), undefined, code);
   }
   for (const code of ['5AA-SKE', '5AA-GTE']) {
     for (const year of [2018, 2019, '']) assert.deepEqual(shown(code, year, pump), ['5434'], code + '/' + year);
@@ -416,6 +422,30 @@ test('the early i-DCD hybrids and the Step WGN get only the numbers that can app
     for (const year of [2016, 2017, 2018, '']) assert.deepEqual(shown(code, year, stay), ['改-614', '改-558'], code + '/' + year);
   }
   for (const year of [2017, 2018]) assert.deepEqual(shown('6AA-RP5', year, stay), ['改-614', '改-558'], String(year));
+});
+test('the 80 series keeps recall 5404 for every year, and gets its forerunners only in their build years', () => {
+  const pump = 'toyota-voxy-noah-esquire-80-fuel-pump';
+  // 4683: petrol, September to December 2014. 4830: June to December 2018. An affected replacement pump (5404) can sit in any car.
+  const petrol = { 2014: ['5404', '4683'], 2015: ['5404', '4683 until 2014'], 2016: ['5404'], 2017: ['5404'], 2018: ['5404', '4830'], 2019: ['5404', '4830 until 2018'], '': ['5404', '4830', '4683'] };
+  const hybrid = { 2015: ['5404'], 2017: ['5404'], 2018: ['5404', '4830'], 2019: ['5404', '4830 until 2018'], '': ['5404', '4830'] };
+  for (const [codes, expected] of [[['ZRR80G', 'ZRR80W', 'ZRR85G', 'ZRR85W'], petrol], [['ZWR80G', 'ZWR80W'], hybrid]]) {
+    for (const code of codes) for (const [year, ids] of Object.entries(expected)) assert.deepEqual(shown(code, year, pump), ids, code + '/' + year);
+  }
+  assert.deepEqual(shown('ZWR80G', 2013, pump), ['5404']);
+  assert.deepEqual(shown('ZRR80W', 2020, pump), ['5404']);
+});
+test('the Sienta Hybrid keeps recall 5131 for every year, and its forerunner 4521 for the builds up to 2018', () => {
+  const water = 'toyota-sienta-nhp170g-cowl-louver-water';
+  for (const year of [2015, 2016, 2017, 2018, '']) assert.deepEqual(shown('NHP170G', year, water), ['5131', '4521'], String(year));
+  assert.deepEqual(shown('NHP170G', 2019, water), ['5131', '4521 until 2018']);
+  for (const year of [2020, 2021, 2022]) assert.deepEqual(shown('NHP170G', year, water), ['5131'], String(year));
+  assert.deepEqual(shown('NHP170G', 2023, water), ['5131 until 2022']);
+});
+test('recall 4264 (airbag sensors) is shown for the Sienta only', () => {
+  const airbag = 'toyota-voxy-noah-sienta-prius-airbag-sensors';
+  // 4185 has rows for all three cars, 4264 adds Sientas built 2015-09-12 to 2015-09-16.
+  for (const code of ['NHP170G', 'NSP170G', 'NSP172G', 'NCP175G']) for (const year of [2015, '']) assert.deepEqual(shown(code, year, airbag), ['4264', '4185'], code + '/' + year);
+  for (const code of ['ZRR80G', 'ZRR80W', 'ZRR85G', 'ZRR85W', 'ZWR80G', 'ZVW50', 'ZVW51', 'ZVW55']) for (const year of [2015, '']) assert.deepEqual(shown(code, year, airbag), ['4185'], code + '/' + year);
 });
 test('a number is left out only with a reason, and never without being named', () => {
   let left = 0, late = 0, away = 0;

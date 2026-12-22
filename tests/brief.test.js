@@ -957,8 +957,9 @@ test('recalls 4735 and 4956 (engine computer, brake booster vacuum) cover 2019 a
 test('Subaru recalls 5434 and 4994 (low-pressure fuel pump) join the 86, BRZ, Forester SKE and XV GTE profiles with their own windows', () => {
   const ids = vehicle => selectReferences(data, { vehicle, market: 'Japan' }).references.map(x => x.id);
   const entry = 'subaru-low-pressure-fuel-pump';
-  // Newest first: 5434, then 4361 (valve springs).
-  for (const vehicle of ['86', 'brz']) assert.deepEqual(ids(vehicle), [entry, 'toyota-86-subaru-brz-valve-spring'], vehicle);
+  // Newest first: 5434, then 5376 (rear spoiler of the BRZ) and 4361 (valve springs).
+  assert.deepEqual(ids('86'), [entry, 'toyota-86-subaru-brz-valve-spring']);
+  assert.deepEqual(ids('brz'), [entry, 'subaru-brz-zc6-rear-spoiler-bolts', 'toyota-86-subaru-brz-valve-spring']);
   for (const profile of data.profiles.filter(p => !['86', 'brz', 'forester-ske', 'xv-gte'].includes(p.id))) {
     assert.ok(!profile.entry_ids.includes(entry), profile.id);
   }
@@ -972,11 +973,11 @@ test('Subaru recalls 5434 and 4994 (low-pressure fuel pump) join the 86, BRZ, Fo
     assert.equal(r.status, 'candidate', code + '/' + year);
     assert.ok(r.references.some(x => x.id === entry), code + '/' + year);
   }
-  // Neither model has a row before 2012 or after 2019.
-  for (const [code, year] of [['DBA-ZN6', 2011], ['4BA-ZN6', 2021], ['4BA-ZC6', 2021], ['DBA-ZC6', 2011]]) {
+  // Neither model has a row before 2012; the last row of the 86 is of 2019, that of the BRZ of July 2020 (5376).
+  for (const [code, year] of [['DBA-ZN6', 2011], ['4BA-ZN6', 2021], ['4BA-ZC6', 2022], ['DBA-ZC6', 2011]]) {
     assert.equal(selectReferences(data, { vehicle: code, year: String(year), market: 'Japan' }).status, 'outside-years', code + '/' + year);
   }
-  for (const code of ['4BA-ZN6', '4BA-ZC6']) assert.equal(place(selectReferences(data, { vehicle: code, year: '2020', market: 'Japan' }), entry), 'the year after', code);
+  for (const [code, year] of [['4BA-ZN6', '2020'], ['4BA-ZC6', '2021']]) assert.equal(place(selectReferences(data, { vehicle: code, year, market: 'Japan' }), entry), 'the year after', code);
   const between = selectReferences(data, { vehicle: '86', code: 'ZN6', year: '2015', market: 'Japan' });
   assert.deepEqual([between.references, between.omitted].map(list => list.map(x => x.id)), [[entry], ['toyota-86-subaru-brz-valve-spring']]);
   // The valve-spring rows (4361) end in July 2013, so a 2019 BRZ gets 5434 and only the name of 4361.
@@ -1296,6 +1297,134 @@ test('Toyota recall 4522 (DC-DC converter) covers the hybrid Aqua and Sienta bui
   for (const text of [/届出番号: 4522/, /届出番号: 5416/, /2019年6月26日届出/, /補機バッテリーの交換は、このリコールの作業ではない/,
     /シエンタ ハイブリッドでは、4521が済んでいても、5131を探す/, /警告灯がついている車は、自分で運転して持ち込まない/]) assert.match(ja.text, text);
 });
+test('Toyota recalls 5131 and 4521 (water in the engine) cover the hybrid Sienta only, 5131 up to the last builds', () => {
+  const entry = 'toyota-sienta-nhp170g-cowl-louver-water';
+  const ids = (vehicle, year) => selectReferences(data, { vehicle, year: String(year), market: 'Japan' }).references.map(x => x.id);
+  for (let year = 2015; year <= 2022; year += 1) for (const type of ['DAA-NHP170G', '6AA-NHP170G']) assert.ok(ids(type, year).includes(entry), type + '/' + year);
+  for (let year = 2015; year <= 2021; year += 1) for (const type of ['DBA-NSP170G', '3BA-NSP172G', 'DBA-NCP175G']) assert.ok(!ids(type, year).includes(entry), type + '/' + year);
+  // Recalls 5416 and 4966 end in 2021, so a hybrid of 2022 is in the rows of 5131 only.
+  const hybrid = year => selectReferences(data, { vehicle: '6AA-NHP170G', year: String(year), market: 'Japan' });
+  assert.deepEqual(hybrid(2022).references.map(x => x.id).filter(id => place(hybrid(2022), id) === 'in the rows'), [entry]);
+  assert.deepEqual(hybrid(2023).references.map(x => [x.id, place(hybrid(2023), x.id)]), [[entry, 'the year after']]);
+  // A finished 4521 does not settle 5131, and each recall has its own mark at the same number.
+  const brief = lang => makeBrief(data, { vehicle: 'DAA-NHP170G', year: '2018', market: 'Japan', task: 'buy', lang }, options).text;
+  for (const text of [/Notice IDs: 5131 \(filed 2022-04-13\), 4521 \(2019-06-26\)\n/, /Notice IDs: 4522 \(filed 2019-06-26\)/, /look for recall 5131, even if the seller says that the recall about the water was done/,
+    /A record for 4521 does not stand in for 5131/, /to the left of its first character for 4521, at the hyphen for 5131/, /"The recall was done" is not an answer for a Sienta Hybrid/, /wait until it runs/]) assert.match(brief('en'), text);
+  for (const text of [/届出番号: 5131（2022年4月13日届出）、4521（2019年6月26日）\n/, /4521の記録は5131の代わりにならない/, /4521は番号の1文字目の左、5131はハイフンの上/, /かかるまで待つ/]) assert.match(brief('ja'), text);
+});
+test('recall 5376 (rear spoiler bolts) stays with the BRZ of every year, because a spoiler can have come as a part', () => {
+  const entry = 'subaru-brz-zc6-rear-spoiler-bolts';
+  const attached = (vehicle, year) => selectReferences(data, { vehicle, year: String(year), market: 'Japan' }).references.some(x => x.id === entry);
+  for (let year = 2012; year <= 2020; year += 1) assert.ok(attached(year < 2019 ? 'DBA-ZC6' : '4BA-ZC6', year), String(year));
+  // The notice lists no Toyota 86, and the Impreza GVB and the WRX have no profile.
+  for (const year of [2012, 2013, 2018]) assert.ok(!attached('DBA-ZN6', year), String(year));
+  for (const name of ['CBA-GVB', 'CBA-VAB', 'DBA-VAG', '3BA-VAG', 'WRX', 'Impreza']) assert.equal(resolveProfile(data, name), null, 'must not guess: ' + name);
+  const brief = (year, lang) => makeBrief(data, { vehicle: 'BRZ', year, market: 'Japan', task: 'buy', lang }, options).text;
+  for (const text of [/Notice IDs: 5376 \(filed 2023-10-12\)/, /First look at the back of the BRZ/, /a BRZ of any year can have one/, /777 dry-carbon spoilers were shipped as parts/,
+    /yellow paint on the bracket that holds the rear spoiler/]) assert.match(brief('2017', 'en'), text);
+  for (const text of [/届出番号: 5376（2023年10月12日届出）/, /どの年に作られたBRZにも付いている可能性がある/, /ボルトを締め直しただけの記録は、証拠にならない/]) assert.match(brief('2014', 'ja'), text);
+});
+test('the Voxy, Noah and Esquire 80 series is found by code and by name, and never guessed for another generation', () => {
+  const id = 'voxy-noah-esquire-80', codes = ['ZRR80G', 'ZRR80W', 'ZRR85G', 'ZRR85W', 'ZWR80G', 'ZWR80W'];
+  for (const code of codes) for (const prefix of ['', 'DBA-', '3BA-', 'DAA-', '6AA-']) assert.equal(resolveProfile(data, prefix + code)?.id, id, prefix + code);
+  for (const name of ['Voxy 80', '80 Noah', 'Esquire', 'ヴォクシー80系', '80系ヴォクシー', '８０系ノア', 'ノア 80系', 'ボクシー80', 'エスクァイア', 'エスクワイア', 'トヨタ エスクァイア',
+    'ZRR80', 'トヨタ ヴォクシー・ノア・エスクァイア 80系']) assert.equal(resolveProfile(data, name)?.id, id, name);
+  // The 60, 70 and 90 series share the names Voxy and Noah.
+  for (const name of ['Voxy', 'Noah', 'ヴォクシー', 'ノア', 'トヨタ ノア', 'ヴォクシー70', '70系ノア', 'ノア90系', '90系ヴォクシー', 'AZR60G', 'AZR65G', 'ZRR70G', 'ZRR70W', 'ZRR75G', 'ZRR75W',
+    'MZRA90W', 'MZRA95W', 'ZWR90W', 'ZWR95W']) assert.equal(resolveProfile(data, name), null, 'must not guess: ' + name);
+  const status = input => { const { status, profile } = selectReferences(data, { market: 'Japan', ...input }); return [status, profile?.id]; };
+  // A family name with an exact code leads to the profile; the code of a neighbour does not.
+  for (const vehicle of ['Voxy', 'Toyota Noah', 'ヴォクシー', 'ボクシー', 'ノア', 'トヨタ ノア', '']) {
+    assert.deepEqual(status({ vehicle, code: 'DBA-ZRR80W', year: '2016' }), ['candidate', id], vehicle);
+    for (const code of ['ZRR70W', '6BA-MZRA90W', '6AA-ZWR90W']) assert.deepEqual(status({ vehicle, code }), ['no-profile', undefined], vehicle + ' ' + code);
+  }
+  // The papers of a modified car end in 改.
+  assert.deepEqual(status({ vehicle: id, code: 'DBA-ZRR80G改', year: '2018' }), ['candidate', id]);
+  assert.deepEqual(status({ vehicle: id, code: 'ZRR70G' }), ['code-mismatch', id]);
+  const years = { ZRR80G: [2014, 2019], ZRR80W: [2014, 2020], ZRR85G: [2014, 2019], ZRR85W: [2014, 2019], ZWR80G: [2013, 2019], ZWR80W: [2015, 2019] };
+  for (const code of codes) for (let year = 2012; year <= 2022; year += 1) {
+    // No row lists a hybrid built in 2020; recall 4966 has hybrids built from February to April 2021.
+    const late = code.startsWith('ZWR') ? rowYears(2021, 2021, year) : null;
+    assert.equal(reach(selectReferences(data, { vehicle: code, year: String(year), market: 'Japan' })), late ?? rowYears(...years[code], year) ?? 'outside-years', code + '/' + year);
+  }
+  assert.equal(selectReferences(data, { vehicle: id, year: '2018', market: 'other' }).references.length, 0);
+});
+test('the fuel pump recalls of the 80 series tell petrol cars from hybrids and name the replacement pumps', () => {
+  const brief = (vehicle, year, lang) => makeBrief(data, { vehicle, year, market: 'Japan', task: 'buy', lang }, options).text;
+  for (const text of [/Notice IDs: 5404 \(filed 2023-11-02\), 4830 \(2020-10-28\)\n/, /Other notices in this entry, for other cars or build dates: 4683\n/,
+    /A record for 4830 does not show whether 5404 still applies to a petrol car/, /was replaced from June 2017 on, ask for the invoice/,
+    /the paint does not tell which of them was done/, /can also mean recall 4567/]) assert.match(brief('DBA-ZRR80W', '2018', 'en'), text);
+  for (const text of [/届出番号: 5404（2023年11月2日届出）、4683（2020年3月4日）\n/, /4830の記録があっても5404の対象かどうかは分からない/, /ハイフンの後の1桁目の下/,
+    /4567のことかもしれない/]) assert.match(brief('ZRR85G', '2014', 'ja'), text);
+});
+test('Toyota recall 4567 reaches the hybrid 80 series from 2013, and the petrol cars only for the front seats', () => {
+  const entry = 'toyota-voxy-noah-esquire-80-hybrid-pump-front-seats';
+  const at = (vehicle, year) => place(selectReferences(data, { vehicle, year: String(year), market: 'Japan' }), entry);
+  for (let year = 2013; year <= 2021; year += 1) {
+    for (const [code, first] of [['DAA-ZWR80G', 2013], ['DAA-ZWR80W', 2015], ['DBA-ZRR80G', 2017], ['DBA-ZRR80W', 2017], ['DBA-ZRR85G', 2017], ['DBA-ZRR85W', 2017]]) {
+      assert.equal(at(code, year), rowYears(first, 2018, year), code + '/' + year);
+    }
+  }
+  // Two repairs under one number and with one mark: the record has to name both.
+  const brief = lang => makeBrief(data, { vehicle: 'DAA-ZWR80G', year: '2017', market: 'Japan', task: 'buy', lang }, options).text;
+  for (const text of [/Notice IDs: 4567 \(filed 2019-09-19\)/, /it must name the fuel pump and the front seats/, /The lever must go back by itself/,
+    /it does not tell which of the two was done/, /can also mean recall 4830 or 5404/]) assert.match(brief('en'), text);
+  for (const text of [/届出番号: 4567（2019年9月19日届出）/, /燃料ポンプと前席の両方が書かれていなければならない/, /レバーがひとりでに戻り/, /燃料ポンプと前席で同じ目印/]) assert.match(brief('ja'), text);
+});
+test('Toyota recalls 4185 and 4264 (airbag sensors) reach the 80 series, the Sienta and the Prius built in 2015 only', () => {
+  const entry = 'toyota-voxy-noah-sienta-prius-airbag-sensors';
+  const at = (vehicle, year) => place(selectReferences(data, { vehicle, year: String(year), market: 'Japan' }), entry);
+  for (const code of ['ZRR80G', 'ZRR80W', 'ZRR85G', 'ZRR85W', 'ZWR80G', 'NHP170G', 'NSP170G', 'NSP172G', 'NCP175G', 'ZVW50', 'ZVW51', 'ZVW55']) {
+    for (const year of [2014, 2015, 2016, 2017]) assert.equal(at(code, year), rowYears(2015, 2015, year), code + '/' + year);
+  }
+  // The hybrid with the W body starts in December 2015 and has no row.
+  for (const year of [2015, 2016]) assert.equal(at('ZWR80W', year), null, String(year));
+  const brief = (vehicle, lang) => makeBrief(data, { vehicle, year: '2015', market: 'Japan', task: 'buy', lang }, options).text;
+  for (const text of [/Notice IDs: 4264 \(filed 2018-05-23\), 4185 \(2018-01-31\)\n/, /Recall 4264 covers cars of those days without side and curtain airbags/,
+    /A check without a new sensor can complete the recall/, /or never comes on at all/]) assert.match(brief('DBA-NSP170G', 'en'), text);
+  for (const text of [/Notice IDs: 4185 \(filed 2018-01-31\)\n/, /for other cars or build dates: 4264\n/, /lists only cars with side airbags and curtain shield airbags/]) assert.match(brief('DAA-ZWR80G', 'en'), text);
+  for (const text of [/届出番号: 4185（2018年1月31日届出）\n/, /届出番号: 4327/, /一度もつかない車/, /4327は末尾の下（プリウス）/]) assert.match(brief('DAA-ZVW51', 'ja'), text);
+});
+test('Toyota recall 4966 (power conversion module) reaches the hybrids built at the turn of 2020 and 2021 only', () => {
+  const entry = 'toyota-aqua-voxy-sienta-hybrid-power-module';
+  const attached = (vehicle, year) => selectReferences(data, { vehicle, year: String(year), market: 'Japan' }).references.some(x => x.id === entry);
+  const first = { NHP10: 2020, NHP170G: 2021, ZWR80G: 2021, ZWR80W: 2021 };
+  for (const [code, from] of Object.entries(first)) for (const year of [2018, 2019, 2020, 2021]) assert.equal(attached('6AA-' + code, year), year >= from, code + '/' + year);
+  // The NHP10H and the petrol cars have no row.
+  for (const code of ['NHP10H', 'NSP170G', 'NSP172G', 'NCP175G', 'ZRR80G', 'ZRR80W']) for (const year of [2020, 2021]) assert.ok(!attached(code, year), code + '/' + year);
+  const brief = (vehicle, year, lang) => makeBrief(data, { vehicle, year, market: 'Japan', task: 'buy', lang }, options).text;
+  for (const text of [/Notice IDs: 4966 \(filed 2021-06-01\)/, /recall 4966 lists only the L grade, but the lookup decides/, /Both complete the recall\./, /There is no recall sticker with the number/]) assert.match(brief('6AA-NHP10', '2020', 'en'), text);
+  for (const text of [/届出番号: 4966（2021年6月1日届出）/, /番号の右下に黄色いペイント/, /警告灯を消しただけでは、修理にならない/]) assert.match(brief('6AA-ZWR80W', '2021', 'ja'), text);
+});
+test('Toyota recall 4625 (rear seat belts) stays with the petrol 80 series built in 2019', () => {
+  const entry = 'toyota-voxy-noah-esquire-80-rear-seat-belts';
+  const attached = (vehicle, year) => selectReferences(data, { vehicle, year: String(year), market: 'Japan' }).references.some(x => x.id === entry);
+  for (const code of ['ZRR80G', 'ZRR80W', 'ZRR85G', 'ZRR85W']) for (const year of [2017, 2018, 2019]) assert.equal(attached('DBA-' + code, year), year === 2019, code + '/' + year);
+  for (const code of ['ZWR80G', 'ZWR80W']) assert.ok(!attached('DAA-' + code, 2019), code);
+  const brief = lang => makeBrief(data, { vehicle: 'DBA-ZRR80W', year: '2019', market: 'Japan', task: 'buy', lang }, options).text;
+  for (const text of [/Notice IDs: 4625 \(filed 2019-12-11\)/, /leave the rear seats empty, and do not fasten a child seat with a rear belt/, /A belt that locks does not show that the recall was done/]) assert.match(brief('en'), text);
+  for (const text of [/届出番号: 4625（2019年12月11日届出）/, /後席には誰も乗せず、後席のベルトでチャイルドシートを固定することもしない/, /ロックしても、リコールが済んだ証拠にはならない/]) assert.match(brief('ja'), text);
+});
+test('the 80 series has an entry for each of the seven notices that the ministry lists for its codes, newest first', () => {
+  // Search of 2026-12-23 for each code: 5404, 4966, 4830, 4683, 4625, 4567 and 4185, and no improvement measure.
+  const ids = input => selectReferences(data, { market: 'Japan', ...input }).references.map(x => x.notices.map(n => n.id).join('+'));
+  assert.deepEqual(ids({ vehicle: 'voxy-noah-esquire-80' }), ['5404+4830+4683', '4966', '4625', '4567', '4185']);
+  assert.deepEqual(ids({ vehicle: 'ZRR80W', year: '2015' }), ['5404+4683', '4185']);
+  assert.deepEqual(ids({ vehicle: 'ZRR80W', year: '2018' }), ['5404+4830', '4567']);
+  assert.deepEqual(ids({ vehicle: 'ZWR80G', year: '2018' }), ['5404+4830', '4567']);
+  assert.deepEqual(ids({ vehicle: 'ZWR80G', year: '2021' }), ['4966']);
+});
+test('the entries for the 80 series, the Sienta, the hybrids and the BRZ say that repairs since April 2026 leave no paint', () => {
+  // Since 2026-04-01 the word 実施済 in the maker's lookup is the mark, for older recalls too. Without it, a missing mark looks like an open recall.
+  for (const [id, maker, ja] of [['toyota-voxy-noah-esquire-80-fuel-pump', 'Toyota', 'トヨタ'], ['toyota-voxy-noah-esquire-80-hybrid-pump-front-seats', 'Toyota', 'トヨタ'],
+    ['toyota-voxy-noah-sienta-prius-airbag-sensors', 'Toyota', 'トヨタ'], ['toyota-aqua-voxy-sienta-hybrid-power-module', 'Toyota', 'トヨタ'], ['toyota-voxy-noah-esquire-80-rear-seat-belts', 'Toyota', 'トヨタ'],
+    ['toyota-sienta-nhp170g-cowl-louver-water', 'Toyota', 'トヨタ'], ['subaru-brz-zc6-rear-spoiler-bolts', 'Subaru', 'スバル']]) {
+    const { localized } = data.entries[id];
+    for (const check of localized.en.checks.filter(check => /yellow paint/.test(check))) assert.ok(check.includes(`For a repair done since 2026-04-01, ${maker} uses "実施済" (done) in its lookup instead of the paint`), id);
+    for (const check of localized.ja.checks.filter(check => /黄色いペイント/.test(check))) assert.ok(check.includes(`2026年4月1日以降の改善では、ペイントの代わりに、${ja}の検索結果の「実施済」が目印になる`), id);
+    assert.ok(localized.en.checks.some(check => /since 2026-04-01/.test(check)) && localized.ja.checks.some(check => /2026年4月1日以降の改善/.test(check)), id);
+  }
+});
 test('two-letter type prefixes of older cars are read, but only before a letter', () => {
   // Notice 5920 lists LA-SE3P and UA-GG3P. The code field used to answer that such a code does not match.
   for (const value of ['LA-SE3P', 'la-se3p', 'ＬＡ－ＳＥ３Ｐ']) {
@@ -1311,7 +1440,7 @@ test('two-letter type prefixes of older cars are read, but only before a letter'
 test('Sienta 170 and Suzuki kei profiles keep recall-row windows and every type prefix', () => {
   const cases = [
     ...['NSP170G', 'NSP172G', 'NCP175G'].flatMap(code => ['DBA', '5BA', '3BA'].map(p => ['sienta-170', `${p}-${code}`, 2015, 2021])),
-    ...['DAA', '6AA'].map(p => ['sienta-170', `${p}-NHP170G`, 2015, 2021]),
+    ...['DAA', '6AA'].map(p => ['sienta-170', `${p}-NHP170G`, 2015, 2022]),
     ['spacia-mk54s', '4AA-MK54S', 2023, 2025],
     ['spacia-mk94s', '5AA-MK94S', 2024, 2024],
     ['spacia-base-mk33v', '5BD-MK33V', 2022, 2025],
@@ -1436,15 +1565,16 @@ test('Prius brief keeps parking-cable completion distinct from other brake work'
   assert.doesNotMatch(r.text, /5423/);
 });
 test('Prius recall 4327 (engine-bay wiring) covers 2015-2018 builds, and the parking brake recall 3905 keeps 2015 and 2016', () => {
-  const cable = 'toyota-prius-zvw50-parking-brake', wiring = 'toyota-prius-zvw50-engine-wiring';
+  const cable = 'toyota-prius-zvw50-parking-brake', wiring = 'toyota-prius-zvw50-engine-wiring', sensors = 'toyota-voxy-noah-sienta-prius-airbag-sensors';
   const select = (vehicle, year, code) => selectReferences(data, { vehicle, code, year: year && String(year), market: 'Japan' });
-  // 4327 rows: 2015-10-26 to 2018-05-15 (ZVW50, ZVW55) and 2018-05-16 (ZVW51); 3905 ends on 2016-10-03.
+  // 4327 rows: 2015-10-26 to 2018-05-15 (ZVW50, ZVW55) and 2018-05-16 (ZVW51); 3905 ends on 2016-10-03, the airbag sensors (4185) in 2015.
   for (const code of ['ZVW50', 'ZVW51', 'ZVW55']) {
-    for (const year of [2015, 2016]) assert.deepEqual(select(`DAA-${code}`, year).references.map(x => x.id), [wiring, cable], code + '/' + year);
+    for (const year of [2015, 2016]) assert.deepEqual(select(`DAA-${code}`, year).references.map(x => x.id), [wiring, sensors, cable], code + '/' + year);
     for (const year of [2014, 2015, 2016, 2017, 2018, 2019, 2020]) {
-      assert.deepEqual([wiring, cable].map(id => place(select(`DAA-${code}`, year), id)), [rowYears(2015, 2018, year), rowYears(2015, 2016, year)], code + '/' + year);
+      const expected = [rowYears(2015, 2018, year), rowYears(2015, 2015, year), rowYears(2015, 2016, year)];
+      assert.deepEqual([wiring, sensors, cable].map(id => place(select(`DAA-${code}`, year), id)), expected, code + '/' + year);
     }
-    assert.deepEqual(select(`DAA-${code}`, 2018).omitted.map(x => x.id), [cable], code);
+    assert.deepEqual(select(`DAA-${code}`, 2018).omitted.map(x => x.id), [sensors, cable], code);
     for (const year of [2014, 2020]) assert.equal(select(`DAA-${code}`, year).status, 'outside-years', code + '/' + year);
   }
   // The notice also lists the Prius PHV (ZVW52) and the C-HR (ZYX10), which have no profile.
@@ -1537,8 +1667,8 @@ test('references whose rows cover only some codes or years are left out for the 
   assert.deepEqual(ids({ vehicle: 'DBA-GK5', year: '2018' }).attached, [rework, 'honda-fit-gk-gp-fuel-pump']);
   // Valve springs (4361) are 2012-2013 builds; 5434 also covers older cars with a replacement pump.
   assert.deepEqual(ids({ vehicle: 'DBA-ZN6', year: '2018' }).attached, ['subaru-low-pressure-fuel-pump']);
-  assert.deepEqual(ids({ vehicle: 'DBA-ZC6', year: '2012' }).attached, ['subaru-low-pressure-fuel-pump', 'toyota-86-subaru-brz-valve-spring']);
-  assert.deepEqual(ids({ vehicle: 'DBA-ZC6', year: '2015' }).attached, ['subaru-low-pressure-fuel-pump']);
+  assert.deepEqual(ids({ vehicle: 'DBA-ZC6', year: '2012' }).attached, ['subaru-low-pressure-fuel-pump', 'subaru-brz-zc6-rear-spoiler-bolts', 'toyota-86-subaru-brz-valve-spring']);
+  assert.deepEqual(ids({ vehicle: 'DBA-ZC6', year: '2015' }).attached, ['subaru-low-pressure-fuel-pump', 'subaru-brz-zc6-rear-spoiler-bolts']);
   // Spacia MK54S: 5635 and 5491 are 2024 builds only; 5843 runs 2023-2025.
   assert.deepEqual(ids({ vehicle: '4AA-MK54S', year: '2023' }).attached, ['suzuki-spacia-hustler-crank-pulley-bolt']);
   assert.equal(ids({ vehicle: '4AA-MK54S', year: '2024' }).attached.length, 3);

@@ -1719,3 +1719,195 @@ entries:
     files:
       en: honda-idcd-first-gear-clutch.md
       ja: honda-idcd-first-gear-clutch.ja.md
+  - id: toyota-sienta-nhp170g-cowl-louver-water
+    title: Toyota Sienta Hybrid NHP170G — cowl louver recalls (engine may break after heavy rain)
+    make: Toyota
+    platform: DAA-NHP170G / 6AA-NHP170G
+    models: Sienta Hybrid
+    years: 2015-2022 (listed subranges)
+    severity: critical
+    tags:
+    - engine
+    - water-entry
+    - hybrid
+    - recall
+    - minivan
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '4521'
+    - '5131'
+    filed:
+      '4521': '2019-06-26'
+      '5131': '2022-04-13'
+    source_urls:
+    - https://toyota.jp/recall/2022/0413_2.html
+    - https://toyota.jp/recall/2019/0626_2.html
+    last_verified: '2026-12-23'
+    files:
+      en: toyota-sienta-nhp170g-cowl-louver-water.md
+      ja: toyota-sienta-nhp170g-cowl-louver-water.ja.md
+  - id: subaru-brz-zc6-rear-spoiler-bolts
+    title: Subaru BRZ ZC6, Impreza GVB and WRX VAB/VAG — rear spoiler bolt recall (spoiler may come off)
+    make: Subaru
+    platform: ZC6 / GVB / VAB / VAG
+    models: BRZ; the recall also lists the Impreza GVB and the WRX VAB / VAG
+    years: 2012-2017 (code-specific subranges; also cars of other years with a dry-carbon rear spoiler shipped as a part)
+    severity: critical
+    tags:
+    - body
+    - rear-spoiler
+    - bolts
+    - recall
+    - sports-car
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '5376'
+    filed:
+      '5376': '2023-10-12'
+    source_urls:
+    - https://www.subaru.co.jp/recall/data/23-10-12.html
+    last_verified: '2026-12-23'
+    files:
+      en: subaru-brz-zc6-rear-spoiler-bolts.md
+      ja: subaru-brz-zc6-rear-spoiler-bolts.ja.md
+  - id: toyota-voxy-noah-esquire-80-fuel-pump
+    title: Toyota Voxy, Noah and Esquire 80 series — low-pressure fuel pump recalls (engine may stall while driving)
+    make: Toyota
+    platform: ZRR80G / ZRR80W / ZRR85G / ZRR85W / ZWR80G / ZWR80W
+    models: Voxy, Noah and Esquire of the 80 series (the recalls also list the Alphard, Vellfire, Crown and other models)
+    years: 2014 and 2017-2019 (code-specific subranges; also older cars fitted with an affected replacement pump)
+    severity: critical
+    tags:
+    - fuel-system
+    - fuel-pump
+    - recall
+    - minivan
+    - hybrid
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '4683'
+    - '4830'
+    - '5404'
+    filed:
+      '4683': '2020-03-04'
+      '4830': '2020-10-28'
+      '5404': '2023-11-02'
+    source_urls:
+    - https://toyota.jp/recall/2023/1102_1.html
+    - https://toyota.jp/recall/2020/1028.html
+    - https://toyota.jp/recall/2020/0304.html
+    last_verified: '2026-12-23'
+    files:
+      en: toyota-voxy-noah-esquire-80-fuel-pump.md
+      ja: toyota-voxy-noah-esquire-80-fuel-pump.ja.md
+  - id: toyota-voxy-noah-esquire-80-hybrid-pump-front-seats
+    title: Toyota Voxy, Noah and Esquire 80 series — hybrid fuel pump and front seat recall (engine may stall, seatback may fall back while driving)
+    make: Toyota
+    platform: ZWR80G / ZWR80W / ZRR80G / ZRR80W / ZRR85G / ZRR85W
+    models: Voxy, Noah and Esquire of the 80 series (the recall also lists the Alphard and Vellfire Hybrids)
+    years: 2013-2018 (hybrids; front seats of all types 2017-2018; code-specific subranges)
+    severity: critical
+    tags:
+    - fuel-system
+    - fuel-pump
+    - seats
+    - recall
+    - minivan
+    - hybrid
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '4567'
+    filed:
+      '4567': '2019-09-19'
+    source_urls:
+    - https://toyota.jp/recall/2019/0919.html
+    last_verified: '2026-12-23'
+    files:
+      en: toyota-voxy-noah-esquire-80-hybrid-pump-front-seats.md
+      ja: toyota-voxy-noah-esquire-80-hybrid-pump-front-seats.ja.md
+  - id: toyota-voxy-noah-sienta-prius-airbag-sensors
+    title: Toyota Voxy, Noah, Esquire, Sienta and Prius built in 2015 — airbag sensor recalls (airbags may not work properly)
+    make: Toyota
+    platform: ZRR80G / ZRR80W / ZRR85G / ZRR85W / ZWR80G / NHP170G / NSP170G / NSP172G / NCP175G / ZVW50 / ZVW51 / ZVW55
+    models: Voxy, Noah and Esquire of the 80 series; Sienta; Prius (the recalls also list the Alphard, Vellfire, Probox, Succeed and Lexus models)
+    years: 2015 (code-specific subranges)
+    severity: critical
+    tags:
+    - airbag
+    - sensor
+    - recall
+    - minivan
+    - hybrid
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '4185'
+    - '4264'
+    filed:
+      '4185': '2018-01-31'
+      '4264': '2018-05-23'
+    source_urls:
+    - https://toyota.jp/recall/2018/0131.html
+    - https://toyota.jp/recall/2018/0523_1.html
+    last_verified: '2026-12-23'
+    files:
+      en: toyota-voxy-noah-sienta-prius-airbag-sensors.md
+      ja: toyota-voxy-noah-sienta-prius-airbag-sensors.ja.md
+  - id: toyota-aqua-voxy-sienta-hybrid-power-module
+    title: Toyota Aqua and Voxy, Noah, Esquire and Sienta hybrids built 2020 to 2021 — power conversion module recall (temporary loss of drive power)
+    make: Toyota
+    platform: 6AA-NHP10 / 6AA-ZWR80G / 6AA-ZWR80W / 6AA-NHP170G
+    models: Aqua; Voxy, Noah, Esquire and Sienta hybrids (the recall also lists the Probox, JPN TAXI, Prius α, Lexus CT200h and Daihatsu Mebius)
+    years: 2020-2021 (code-specific subranges)
+    severity: critical
+    tags:
+    - hybrid
+    - inverter
+    - recall
+    - minivan
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '4966'
+    filed:
+      '4966': '2021-06-01'
+    source_urls:
+    - https://toyota.jp/recall/2021/0601.html
+    last_verified: '2026-12-23'
+    files:
+      en: toyota-aqua-voxy-sienta-hybrid-power-module.md
+      ja: toyota-aqua-voxy-sienta-hybrid-power-module.ja.md
+  - id: toyota-voxy-noah-esquire-80-rear-seat-belts
+    title: Toyota Voxy, Noah and Esquire 80 series, petrol cars built in August and September 2019 — rear seat belt recall (belt may not lock)
+    make: Toyota
+    platform: ZRR80G / ZRR80W / ZRR85G / ZRR85W
+    models: Voxy, Noah and Esquire of the 80 series, petrol (the recall also lists the Alphard, Vellfire, Camry, Coaster, Daihatsu Altis and Hino Liesse II)
+    years: 2019 (August and September builds)
+    severity: critical
+    tags:
+    - seat-belt
+    - recall
+    - minivan
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '4625'
+    filed:
+      '4625': '2019-12-11'
+    source_urls:
+    - https://toyota.jp/recall/2019/1211_2.html
+    last_verified: '2026-12-23'
+    files:
+      en: toyota-voxy-noah-esquire-80-rear-seat-belts.md
+      ja: toyota-voxy-noah-esquire-80-rear-seat-belts.ja.md
