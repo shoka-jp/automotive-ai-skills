@@ -63,30 +63,12 @@ defaults:
     values:
       sitemap: false
       noindex: true
-  # Fallback for the SKILL.md exclude below (in case the exclude glob is not
-  # honored by this Jekyll version): keep them out of the sitemap and index.
-  - scope:
-      path: "skills/*/SKILL.md"
-    values:
-      sitemap: false
-      noindex: true
+
+  # No path here may contain "*": Jekyll 3 then searches the whole source tree each time it looks up a
+  # default, about 30 times for each page, and the build takes minutes. The language of a page comes from
+  # its file name (_layouts/default.html, _includes/seo.html).
 
   # Page-specific, localized search snippets. Keep these aligned with the visible introductions.
-  - scope:
-      path: '**/*.ja.md'
-    values:
-      lang: ja
-      locale: ja_JP
-  - scope:
-      path: docs/ja/**
-    values:
-      lang: ja
-      locale: ja_JP
-  - scope:
-      path: '**/*.es.md'
-    values:
-      lang: es
-      locale: es_ES
   - scope:
       path: skills/body-paint-assistant/README.es.md
     values:
