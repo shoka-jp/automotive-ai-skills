@@ -147,9 +147,9 @@ export const messages = {
     candidate: 'Reference candidates only. Exact production dates, variant and chassis lookup are still required; this does not confirm recall eligibility or completion.',
     'not-complete': 'This is not a complete list: it contains only the notices this project has reviewed, and the car can have other recalls. Compare it with the official list.',
     overview: 'Recalls and other notices to ask about', 'newest-first': ' (newest first)', 'serious-first': ' (most serious first, then newest)',
-    'built-up-to': 'for cars built up to YEAR', 'other-notices': 'Other notices in this entry, for other cars or build dates',
-    'year-before': 'If YEAR is the year of registration, the car may have been built in the year before. That is why notices for cars built up to BEFORE are listed.',
-    'enter-code': 'If you know the model code, enter it: the brief can then also list notices for cars built up to YEAR.',
+    'built-up-to': 'for cars built in YEAR or earlier', 'other-notices': 'Other notices in this entry, for other cars or build dates',
+    'year-before': 'If YEAR is the year of registration, the car may have been built in BEFORE. That is why notices for cars built in BEFORE or earlier are listed. Ask when the car was built, or have the chassis number checked.',
+    'enter-code': 'If you know the model code, enter it: the brief can then also list notices for cars built in YEAR or earlier.',
     details: 'The full entry linked below each one tells which cars and build dates it covers and describes the problem.',
     official: 'Official recall list (Japanese)',
     'official-note': 'The transport ministry lists recalls and improvement measures for cars sold in Japan. Wait until rows appear or the page says 該当するリコール届出情報はありません (nothing found); before that it shows 0 件 (0 results). Check the model name in each row, because other vehicles with a similar code appear too. In the notice number, リ stands for a recall and 改 for an improvement measure. The first page shows ten rows, and recent notices may still be missing. Nothing found does not mean that there is no recall: ask the manufacturer with the chassis number.',
@@ -161,8 +161,8 @@ export const messages = {
     'other-market': 'These reviewed profiles cover Japan. Use the manufacturer or regulator for the original market; Japanese coverage has not been applied.',
     'conflicting-codes': 'The model codes conflict. Confirm the exact variant before selecting model-specific references; no reference was attached.',
     'code-mismatch': 'The model code does not match this profile. Confirm the generation and code before attaching model-specific references.',
-    'outside-years': 'The supplied production year is outside this profile’s published reference window. No reference was attached; this does not clear the vehicle of other issues or recalls.',
-    'invalid-year': 'Enter a four-digit production year from 1900 to 2100, or leave it blank. Do not substitute registration or model year without saying so.',
+    'outside-years': 'The year entered is outside this profile’s published reference window. No reference was attached; this does not clear the vehicle of other issues or recalls.',
+    'invalid-year': 'Enter a four-digit year from 1900 to 2100, or leave it blank. If you do not know the production year, use the year of first registration, not the model year.',
     recall: 'Recall notice', improvement_measure: 'Improvement measure — not a recall, but also filed with the transport ministry and repaired free of charge', service_campaign: 'Service campaign — not a recall', warranty_extension: 'Warranty extension — not a recall', manufacturer_specification: 'Manufacturer specification / correction — not a confirmed widespread defect',
   },
   ja: {
@@ -170,7 +170,7 @@ export const messages = {
     'not-complete': 'この車のリコールをすべて載せたものではありません。このプロジェクトが確認した届出だけなので、ほかにもリコールがありえます。公式の一覧と見比べてください。',
     overview: '確認したいリコールなど', 'newest-first': '（新しい順）', 'serious-first': '（重大なものが先、同じ程度なら新しい順）',
     'built-up-to': 'YEAR年までに製造された車が対象', 'other-notices': 'この資料のほかの届出（別の車や製造時期が対象）',
-    'year-before': 'YEAR年が初度登録年なら、前の年に製造された車かもしれません。BEFORE年までに製造された車が対象のものは、そのために載せています。',
+    'year-before': 'YEAR年が初度登録年なら、BEFORE年に製造された車かもしれません。そのため、BEFORE年までに製造された車が対象のものも載せています。いつ製造された車かを尋ねるか、車台番号で対象かどうかを確認してもらってください。',
     'enter-code': '型式が分かれば入力してください。YEAR年までに製造された車が対象の届出も載せられる場合があります。',
     details: '対象の車と製造期間、問題の詳しい内容は、それぞれの「全文」のリンク先にあります。',
     official: '公式のリコール一覧',
@@ -183,25 +183,29 @@ export const messages = {
     'other-market': '確認済みの車種別資料は日本向けです。元の市場のメーカー・行政に照会し、日本向けの範囲を流用しないでください。',
     'conflicting-codes': '入力された型式が食い違っています。正確な型式を確認するまで車種別資料を添付していません。',
     'code-mismatch': '型式がこの車種の資料と一致しません。世代と型式を確認してから車種別資料を選んでください。',
-    'outside-years': '入力された製造年は、この資料の掲載範囲外です。資料は添付していませんが、他の不具合やリコールがないとは判断できません。',
-    'invalid-year': '製造年は1900〜2100の西暦4桁、または空欄にしてください。初度登録年やモデル年を説明なしに置き換えないでください。',
+    'outside-years': '入力された年は、この資料の掲載範囲外です。資料は添付していませんが、他の不具合やリコールがないとは判断できません。',
+    'invalid-year': '年は1900〜2100の西暦4桁で入力するか、空欄にしてください。製造年が分からなければ、モデル年ではなく初度登録年を入力してください。',
     recall: 'リコールの届出', improvement_measure: '改善対策の届出（リコールではありませんが、国土交通省に届け出て無料で修理するものです）', service_campaign: 'サービスキャンペーン（リコールではありません）', warranty_extension: '保証期間延長（リコールではありません）', manufacturer_specification: 'メーカー仕様・訂正資料（多発故障の認定ではありません）',
   },
 };
 
 /** The numbers that can apply, with their filing dates: "4594, 4595 (filed 2019-10-31), 3769 (2016-02-19)". For an RX-8
- *  registered in 2009: "5013 (filed 2021-09-24), 3916 (2016-10-27, for cars built up to 2008)". */
+ *  registered in 2009: "5013 (filed 2021-09-24), 3916 (2016-10-27, for cars built in 2008 or earlier)". A last build year that
+ *  all numbers share stands once: "4956 (filed 2021-05-27), 4735 (2020-04-16), both for cars built in 2020 or earlier". */
 export function noticeNumbers(entry, lang) {
-  const ja = lang === 'ja', groups = [];
+  const ja = lang === 'ja', groups = [], count = entry.notices.length;
+  const shared = count > 1 && entry.notices.every(notice => notice.until) ? entry.notices[0].until : undefined;
   // Notices of the same day share one bracket, unless only one of them is there for the extra year.
   for (const { id, filed, until } of entry.notices) {
     const group = groups.find(g => g.filed === filed && g.until === until);
     if (group) group.ids.push(id); else groups.push({ ids: [id], filed, until });
   }
   // Only the first date says what it is.
-  return groups.map(({ ids, filed, until }, i) => ja
-    ? `${ids.join('・')}（${filed.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, '$1年$2月$3日')}${i ? '' : '届出'}${until ? '、' + builtUpTo(until, lang) : ''}）`
-    : `${ids.join(', ')} (${i ? '' : 'filed '}${filed}${until ? ', ' + builtUpTo(until, lang) : ''})`).join(ja ? '、' : ', ');
+  return groups.map(({ ids, filed, until }, i) => {
+    const mark = until && !shared ? (ja ? '、' : ', ') + builtUpTo(until, lang) : '';
+    return ja ? `${ids.join('・')}（${filed.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, '$1年$2月$3日')}${i ? '' : '届出'}${mark}）`
+      : `${ids.join(', ')} (${i ? '' : 'filed '}${filed}${mark})`;
+  }).join(ja ? '、' : ', ') + (shared ? (ja ? '、いずれも' : count > 2 ? ', all ' : ', both ') + builtUpTo(shared, lang) : '');
 }
 const builtUpTo = (year, lang) => messages[lang]['built-up-to'].replace('YEAR', year);
 
@@ -256,7 +260,8 @@ export function makeBrief(data, input, options = {}) {
     `${ja ? '車種' : 'Vehicle'}: ${vehicle}`,
     ...(result.status === 'conflicting-codes' ? [`${ja ? '車種欄に入力した型式' : 'Model code entered as vehicle'}: ${clean(input.vehicle, 120)}`] : []),
     `${ja ? '型式' : 'Model code'}: ${selectedCode(result.profile, input) || unknown}`,
-    `${ja ? '製造年（初度登録年とは別）' : 'Production year (not registration year)'}: ${year || unknown}`,
+    // The reader does not say which of the two it is, so the brief does not either.
+    `${ja ? '製造年または初度登録年' : 'Year built or first registered'}: ${year || unknown}`,
     `${ja ? '仕向け' : 'Market'}: ${market}`,
     // One line stays inline; several lines are quoted like the concern.
     ...(history.length > 1 ? [`${historyLabel}:`, ...quoted(history)] : [`${historyLabel}: ${history[0] || unknown}`]),
@@ -285,7 +290,7 @@ export function makeBrief(data, input, options = {}) {
   const partial = result.status === 'candidate' || result.status === 'outside-years';
   const before = result.references.flatMap(entry => [entry, ...entry.notices]).find(x => x.until)?.until;
   const notes = [messages[lang][result.status], ...(partial ? [messages[lang]['not-complete']] : []),
-    ...(before ? [messages[lang]['year-before'].replace('BEFORE', before).replace('YEAR', before + 1)] : []),
+    ...(before ? [messages[lang]['year-before'].replaceAll('BEFORE', before).replaceAll('YEAR', before + 1)] : []),
     ...(result.until ? [messages[lang]['enter-code'].replace('YEAR', result.until)] : []),
     ...(result.listed ? [messages[lang]['listed-code'].replace('CODE', normalizeCode(input.code)).replace('NAME', result.listed.label[lang])] : [])];
   // One line for each attached entry comes first, so that the reader sees at once what to ask about.

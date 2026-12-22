@@ -101,7 +101,7 @@ test('the year after the last production year of a code still gives its referenc
   for (const [vehicle, expected] of [['Made-up car AA1', next], ['made-up car aa1', next], ['Made-up car', ['outside-years']]]) {
     assert.deepEqual(all(selectReferences(named, { vehicle, year: '2021', market: 'Japan' })), expected, vehicle);
   }
-  for (const [lang, hint] of [['en', 'If you know the model code, enter it: the brief can then also list notices for cars built up to 2020.'],
+  for (const [lang, hint] of [['en', 'If you know the model code, enter it: the brief can then also list notices for cars built in 2020 or earlier.'],
     ['ja', '型式が分かれば入力してください。2020年までに製造された車が対象の届出も載せられる場合があります。']]) {
     const make = (code, year) => makeBrief(car(), { vehicle: 'made-up', code, year, market: 'Japan', lang }, options);
     assert.ok(make('', '2021').notes.includes(hint) && make('', '2021').worksheetText.includes(`\n${hint}\n`), lang);
@@ -122,7 +122,7 @@ test('a reference whose notices all fall outside is not attached, but named with
   for (const [code, year] of [['AA1', 2018], ['AA1', 2020], ['BB2', 2012], ['BB2', 2014], ['BB2', 2018], ['', 2018]]) {
     const { references, omitted } = select(code, year);
     assert.deepEqual(references.map(x => x.id), ['plain', 'unnumbered'], code + '/' + year);
-    // Without the year entered: none of these notices is "for cars built up to" anything here.
+    // Without the year entered: none of these notices has a last build year here.
     assert.deepEqual(omitted.map(x => [x.id, x.notices]), [['several', [{ id: '9002', filed: '2018-05-20' }, { id: '9001', filed: '2014-01-10' }]]], code + '/' + year);
     for (const [lang, line] of [['en', '- Title several (notice 9002, 9001) — '], ['ja', '- Title several（届出番号 9002, 9001） — ']]) {
       const brief = makeBrief(car(), { vehicle: 'made-up', code, year: String(year), market: 'Japan', lang }, options);
@@ -167,19 +167,27 @@ test('a number stands with its filing date, and several numbers stay short', () 
 test('a number that only the extra year brings in says up to when its cars were built', () => {
   const name = (notices, lang) => noticeName({ evidence_type: 'recall', notices }, lang);
   const one = [{ id: '3585', filed: '2015-06-04', until: 2008 }], two = [{ id: '5013', filed: '2021-09-24' }, { id: '3916', filed: '2016-10-27', until: 2008 }];
-  assert.equal(name(one, 'en'), 'Recall 3585 (filed 2015-06-04, for cars built up to 2008)');
+  assert.equal(name(one, 'en'), 'Recall 3585 (filed 2015-06-04, for cars built in 2008 or earlier)');
   assert.equal(name(one, 'ja'), 'リコール 3585（2015年6月4日届出、2008年までに製造された車が対象）');
-  assert.equal(name(two, 'en'), 'Recalls 5013 (filed 2021-09-24), 3916 (2016-10-27, for cars built up to 2008)');
+  assert.equal(name(two, 'en'), 'Recalls 5013 (filed 2021-09-24), 3916 (2016-10-27, for cars built in 2008 or earlier)');
   assert.equal(name(two, 'ja'), 'リコール 5013（2021年9月24日届出）、3916（2016年10月27日、2008年までに製造された車が対象）');
   // Numbers of the same day share the bracket only if the same is true for both.
   const day = (first, second) => [{ id: '4594', filed: '2019-10-31', ...first }, { id: '4595', filed: '2019-10-31', ...second }];
-  assert.equal(name(day({ until: 2005 }), 'en'), 'Recalls 4594 (filed 2019-10-31, for cars built up to 2005), 4595 (2019-10-31)');
+  assert.equal(name(day({ until: 2005 }), 'en'), 'Recalls 4594 (filed 2019-10-31, for cars built in 2005 or earlier), 4595 (2019-10-31)');
   assert.equal(name(day({ until: 2005 }), 'ja'), 'リコール 4594（2019年10月31日届出、2005年までに製造された車が対象）、4595（2019年10月31日）');
-  assert.equal(name(day({}, { until: 2005 }), 'en'), 'Recalls 4594 (filed 2019-10-31), 4595 (2019-10-31, for cars built up to 2005)');
-  assert.equal(name(day({ until: 2005 }, { until: 2005 }), 'en'), 'Recalls 4594, 4595 (filed 2019-10-31, for cars built up to 2005)');
-  assert.equal(name(day({ until: 2005 }, { until: 2005 }), 'ja'), 'リコール 4594・4595（2019年10月31日届出、2005年までに製造された車が対象）');
+  assert.equal(name(day({}, { until: 2005 }), 'en'), 'Recalls 4594 (filed 2019-10-31), 4595 (2019-10-31, for cars built in 2005 or earlier)');
+  // A year that all of them share stands once, after the last one.
+  assert.equal(name(day({ until: 2005 }, { until: 2005 }), 'en'), 'Recalls 4594, 4595 (filed 2019-10-31), both for cars built in 2005 or earlier');
+  assert.equal(name(day({ until: 2005 }, { until: 2005 }), 'ja'), 'リコール 4594・4595（2019年10月31日届出）、いずれも2005年までに製造された車が対象');
+  const three = [{ id: '改-693', filed: '2024-06-13', until: 2021 }, { id: '改-683', filed: '2023-12-08', until: 2021 }, { id: '改-661', filed: '2023-03-31', until: 2021 }];
+  assert.equal(name(three.slice(1), 'en'), 'Recalls 改-683 (filed 2023-12-08), 改-661 (2023-03-31), both for cars built in 2021 or earlier');
+  assert.equal(name(three, 'en'), 'Recalls 改-693 (filed 2024-06-13), 改-683 (2023-12-08), 改-661 (2023-03-31), all for cars built in 2021 or earlier');
+  assert.equal(name(three, 'ja'), 'リコール 改-693（2024年6月13日届出）、改-683（2023年12月8日）、改-661（2023年3月31日）、いずれも2021年までに製造された車が対象');
+  // If one of three has rows for the year entered, the other two say it themselves.
+  assert.equal(name([{ id: '改-693', filed: '2024-06-13' }, ...three.slice(1)], 'en'),
+    'Recalls 改-693 (filed 2024-06-13), 改-683 (2023-12-08, for cars built in 2021 or earlier), 改-661 (2023-03-31, for cars built in 2021 or earlier)');
   // A reference without a number has its own year.
-  assert.equal(noticeName({ evidence_type: 'warranty_extension', notices: [], until: 2012 }, 'en'), 'Warranty extension (for cars built up to 2012)');
+  assert.equal(noticeName({ evidence_type: 'warranty_extension', notices: [], until: 2012 }, 'en'), 'Warranty extension (for cars built in 2012 or earlier)');
   assert.equal(noticeName({ evidence_type: 'warranty_extension', notices: [], until: 2012 }, 'ja'), '保証期間延長（2012年までに製造された車が対象）');
 });
 test('the brief says it in the overview and in the section, and explains once why the notice is listed', () => {
@@ -188,12 +196,14 @@ test('the brief says it in the overview and in the section, and explains once wh
   const make = (lang, year) => makeBrief(source, { vehicle: 'made-up', code: 'AA1', year: year && String(year), market: 'Japan', lang }, options);
   const count = (text, part) => text.split(part).length - 1;
   for (const [lang, overview, sections, why, mark] of [
-    ['en', ['1. Recall 9002 (filed 2018-05-20, for cars built up to 2016): Title several', '2. Recall 9004 (filed 2016-07-07): Title plain', '3. Service campaign (for cars built up to 2016): Title unnumbered'],
-      ['Notice IDs: 9002 (filed 2018-05-20, for cars built up to 2016)', 'Service campaign — not a recall; for cars built up to 2016'],
-      'If 2017 is the year of registration, the car may have been built in the year before. That is why notices for cars built up to 2016 are listed.', /built up to|year of registration/],
+    ['en', ['1. Recall 9002 (filed 2018-05-20, for cars built in 2016 or earlier): Title several', '2. Recall 9004 (filed 2016-07-07): Title plain', '3. Service campaign (for cars built in 2016 or earlier): Title unnumbered'],
+      ['Notice IDs: 9002 (filed 2018-05-20, for cars built in 2016 or earlier)', 'Service campaign — not a recall; for cars built in 2016 or earlier'],
+      'If 2017 is the year of registration, the car may have been built in 2016. That is why notices for cars built in 2016 or earlier are listed. ' +
+        'Ask when the car was built, or have the chassis number checked.', /or earlier|year of registration/],
     ['ja', ['1. リコール 9002（2018年5月20日届出、2016年までに製造された車が対象）：Title several', '2. リコール 9004（2016年7月7日届出）：Title plain', '3. サービスキャンペーン（2016年までに製造された車が対象）：Title unnumbered'],
       ['届出番号: 9002（2018年5月20日届出、2016年までに製造された車が対象）', 'サービスキャンペーン（リコールではありません）。2016年までに製造された車が対象'],
-      '2017年が初度登録年なら、前の年に製造された車かもしれません。2016年までに製造された車が対象のものは、そのために載せています。', /までに製造された車が対象|初度登録年なら/],
+      '2017年が初度登録年なら、2016年に製造された車かもしれません。そのため、2016年までに製造された車が対象のものも載せています。' +
+        'いつ製造された車かを尋ねるか、車台番号で対象かどうかを確認してもらってください。', /までに製造された車が対象|初度登録年なら/],
   ]) {
     const late = make(lang, 2017);
     assert.equal(late.notes.filter(note => note === why).length, 1, 'the page shows the notes too');
@@ -325,7 +335,7 @@ test('a late registration keeps the recall of the last cars, also after the last
     assert.equal(notices.find(n => n.id === id)?.until, until, vehicle + '/' + year);
   }
   const jf5 = lang => makeBrief(data, { vehicle: '6BA-JF5', year: '2025', market: 'Japan', lang }, options).worksheetText;
-  assert.match(jf5('en'), /\n\d\. Improvement measure 改-711 \(filed 2025-01-31, for cars built up to 2024\): /);
+  assert.match(jf5('en'), /\n\d\. Improvement measure 改-711 \(filed 2025-01-31, for cars built in 2024 or earlier\): /);
   assert.match(jf5('ja'), /\n\d\. 改善対策 改-711（2025年1月31日届出、2024年までに製造された車が対象）：/);
   // The name alone stands for the older generation here, and a 2024 N-BOX is usually a JF5.
   for (const [vehicle, year] of [['N-BOX', 2024], ['Wagon R', 2013], ['CX-5', 2017], ['Step WGN', 2016], ['Aqua', 2022]]) {
@@ -396,6 +406,8 @@ test('a number is left out only with a reason, and never without being named', (
       continue;
     }
     assert.equal(status, 'candidate', `${profile.id} ${code} ${year}`);
+    // The explanation stands there exactly when something is marked, also if that has no number (Aqua of 2022, Step WGN RK of 2016).
+    assert.equal(text.includes(`\nIf ${year} is the year of registration`), references.some(x => x.until || x.notices.some(n => n.until)), `${profile.id} ${code} ${year}`);
     assert.deepEqual([...references, ...omitted].map(x => x.id).sort(), [...profile.entry_ids].sort(), `${profile.id} ${code} ${year}`);
     const row = (entry, id, built) => (profile.notice_windows?.[entry.id]?.[id] ?? profile.entry_windows?.[entry.id] ?? profile.variants)
       .some(w => w.code === code && w.years[0] <= built && w.years[1] >= built);
@@ -416,7 +428,7 @@ test('a number is left out only with a reason, and never without being named', (
       }
       const section = text.split(`### ${entry.localized.en.title}\n`)[1].split('\n### ')[0];
       assert.equal(section.includes(`${messages.en['other-notices']}: ${others.join(', ')}\n`), others.length > 0, here);
-      assert.equal(/for cars built up to/i.test(section), entry.notices.some(n => n.until) || Boolean(entry.until), here);
+      assert.equal(/for cars built in \d+ or earlier/.test(section), entry.notices.some(n => n.until) || Boolean(entry.until), here);
       if (!ids.length && entry.until) assert.deepEqual([entry.until, row(entry, undefined, year)], [year - 1, false], here);
     }
     for (const entry of omitted) for (const id of entry.campaign_ids.length ? entry.campaign_ids : [undefined]) {

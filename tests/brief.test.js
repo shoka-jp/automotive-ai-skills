@@ -172,6 +172,20 @@ test('invalid and fractional years fail without broadening selection', () => {
     assert.throws(() => makeBrief(data, { ...inputs, year }, options));
   }
 });
+test('the brief does not claim which year was entered, because the year of first registration is accepted too', () => {
+  for (const [lang, label, unknown, outside, error] of [
+    ['en', 'Year built or first registered', 'Unknown', '\nThe year entered is outside this profile', /use the year of first registration, not the model year/],
+    ['ja', '製造年または初度登録年', '未確認', '\n入力された年は、この資料の掲載範囲外です。', /モデル年ではなく初度登録年を入力してください/]]) {
+    for (const [year, shown] of [['2019', '2019'], ['2030', '2030'], ['', unknown]]) {
+      const { text, worksheetText } = makeBrief(data, { ...inputs, year, lang }, options);
+      for (const output of [text, worksheetText]) {
+        assert.equal(output.split(`\n${label}: ${shown}\n`).length, 2, `${lang} ${year}`);
+        assert.equal(output.includes(outside), year === '2030', `${lang} ${year}`);
+      }
+    }
+    assert.throws(() => makeBrief(data, { ...inputs, year: '19', lang }, options), error);
+  }
+});
 test('Serena prompt keeps interim and final measures separate', () => {
   const r = makeBrief(data, { ...inputs, vehicle: 'serena', code: 'FC26', year: '2011', task: 'recall' }, options);
   assert.match(r.text, /temporary heat shield and final motor replacement are different stages/);
@@ -240,7 +254,7 @@ test('human checklists keep the points to check, the review date and all links, 
 });
 test('the references start with one line for each attached entry, by severity and then by filing date', () => {
   for (const [lang, heading, ...lines] of [
-    ['en', 'Recalls and other notices to ask about (most serious first, then newest)', '1. Recall 3992 (filed 2017-02-23, for cars built up to 2009): ',
+    ['en', 'Recalls and other notices to ask about (most serious first, then newest)', '1. Recall 3992 (filed 2017-02-23, for cars built in 2009 or earlier): ',
       '2. Recall 3765 (filed 2016-03-03): Suzuki Wagon R MH23S — ', '3. Recall 2673 (filed 2010-12-09): ', '4. Recall 4154 (filed 2018-01-18): ',
       '5. Warranty extension: Suzuki Wagon R MH23S — '],
     ['ja', '確認したいリコールなど（重大なものが先、同じ程度なら新しい順）', '1. リコール 3992（2017年2月23日届出、2009年までに製造された車が対象）：',
@@ -724,7 +738,7 @@ test('recalls 4735 and 4956 (engine computer, brake booster vacuum) cover 2019 a
   assert.match(ja.text, /4735の記録は、4956が済んだ証拠にならない/);
   assert.match(ja.text, /4735が運転席側、4956が助手席側/);
   const next = makeBrief(data, { vehicle: '5BA-B43W', year: '2021', market: 'Japan', task: 'buy' }, options);
-  assert.match(next.text, /Notice IDs: 4956 \(filed 2021-05-27, for cars built up to 2020\), 4735 \(2020-04-16, for cars built up to 2020\)\n/);
+  assert.match(next.text, /Notice IDs: 4956 \(filed 2021-05-27\), 4735 \(2020-04-16\), both for cars built in 2020 or earlier\n/);
   const later = makeBrief(data, { vehicle: '5BA-B43W', year: '2022', market: 'Japan', task: 'buy' }, options);
   assert.doesNotMatch(later.text, /Notice IDs: [^\n]*(4735|4956)/);
   assert.match(later.text, /### Not attached[\s\S]*\(notice 4956, 4735\)/);
@@ -757,7 +771,7 @@ test('Subaru recalls 5434 and 4994 (low-pressure fuel pump) join the 86, BRZ, Fo
   assert.deepEqual([between.references, between.omitted].map(list => list.map(x => x.id)), [[entry], ['toyota-86-subaru-brz-valve-spring']]);
   // The valve-spring rows (4361) end in July 2013, so a 2019 BRZ gets 5434 and only the name of 4361.
   const brz = makeBrief(data, { vehicle: '4BA-ZC6', year: '2019', market: 'Japan', task: 'buy' }, options);
-  assert.match(brz.text, /Notice IDs: 5434 \(filed 2024-01-26\), 4994 \(2021-07-29, for cars built up to 2018\)\n/);
+  assert.match(brz.text, /Notice IDs: 5434 \(filed 2024-01-26\), 4994 \(2021-07-29, for cars built in 2018 or earlier\)\n/);
   assert.doesNotMatch(brz.text, /Notice IDs: 4361/);
   assert.match(brz.text, /### Not attached[\s\S]*\(notice 4361\)/);
   assert.match(brz.text, /4BA-ZC6 2019-04-03 to 2019-08-07/);
@@ -991,7 +1005,7 @@ test('Daihatsu recall 4470 (Tanto rear drum brake adjuster) covers 2016 and 2017
     // The notice does not say what the driver would notice, so the brief must not claim it.
     /It does not say how the brakes would change for the driver/]) assert.match(en.text, text);
   // The rows of 4471 end in October 2016. A car registered in 2017 can still be in them, one of 2018 cannot.
-  assert.match(en.text, /Notice IDs: 4471 \(filed 2019-04-11, for cars built up to 2016\)\n/);
+  assert.match(en.text, /Notice IDs: 4471 \(filed 2019-04-11, for cars built in 2016 or earlier\)\n/);
   assert.doesNotMatch(makeBrief(data, { vehicle: 'DBA-LA600S', year: '2018', market: 'Japan', task: 'buy' }, options).text, /Notice IDs: 4471/);
   const ja = makeBrief(data, { vehicle: 'DBA-LA610S', year: '2016', market: 'Japan', task: 'recall', lang: 'ja' }, options);
   for (const text of [/届出番号: 4471/, /届出番号: 4470/, /2019年4月11日届出/, /No\.4470のステッカー/, /同じ日に届け出られた4471と取り違えない/,
@@ -1432,7 +1446,7 @@ test('Serena recalls 2897, 3248 and 3476 (fuel system) cover six C26 codes, up t
   assert.match(enEntry.checks[0], /^First, before any test drive, enter the chassis number .* look for recalls 2897, 3248 and 3476/);
   assert.match(jaEntry.checks[0], /^まず、試乗の前に、日産（ランディはスズキ）のリコール対象検索に車台番号を入力し、リコール2897・3248・3476を探す/);
   for (const [lang, ...patterns] of [
-    ['en', /Notice IDs: 3476 \(filed 2014-11-27\), 3248 \(2013-10-31\), 2897 \(2012-02-23, for cars built up to 2011\)/, /Without proof, treat the recall as open and have the car repaired before you drive it/,
+    ['en', /Notice IDs: 3476 \(filed 2014-11-27\), 3248 \(2013-10-31\), 2897 \(2012-02-23, for cars built in 2011 or earlier\)/, /Without proof, treat the recall as open and have the car repaired before you drive it/,
       /\(NC26, FNC26\), do not accept a record of recall 3248 as the end of the matter/, /The silver sticker .* is not enough as proof/,
       /If you smell fuel in or near the car, do not start the engine/, /The notices mention no fire\. Treating the leak as a fire hazard is this project's judgement/],
     ['ja', /届出番号: 3476（2014年11月27日届出）、3248（2013年10月31日）、2897（2012年2月23日、2011年までに製造された車が対象）/, /証拠がなければ未実施と考え、乗る前、引き渡しを受ける前に直してもらう/,
