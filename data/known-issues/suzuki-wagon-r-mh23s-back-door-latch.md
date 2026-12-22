@@ -57,6 +57,6 @@ Japan-market Suzuki Wagon R DBA-MH23S built in March 2010: the back door closes 
 
 Sources checked: 2026-12-23. MLIT's page and the three makers' pages agree on all 13 types and all chassis ranges, and the makers' rows add up to MLIT's total of 177,692. MLIT's page gives no dates or counts per row, so those rest on the makers' pages alone. No page mentions a correction or spare parts. Recheck current official status before relying on this entry. Buyer questions are this project's evidence-review workflow.
 
-Related entries: [Wagon R MH23S air conditioner recalls 3765 and 3162](./suzuki-wagon-r-mh23s-ac-compressor-evaporator.md) · [Wagon R MH23S drive shaft recall 3992](./suzuki-wagon-r-mh23s-4wd-drive-shaft.md)
+Related entries: [Wagon R MH23S air conditioner recalls 3765 and 3162](./suzuki-wagon-r-mh23s-ac-compressor-evaporator.md) · [Wagon R MH23S rear wheel-speed sensor recall 4154](./suzuki-wagon-r-mh23s-rear-wheel-speed-sensor.md)
 
 [Recall checks](../../skills/vehicle-recall-checker/) · [Used-car inspection](../../skills/used-car-inspector/)

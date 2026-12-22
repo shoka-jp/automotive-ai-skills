@@ -1080,3 +1080,32 @@ entries:
     files:
       en: suzuki-wagon-r-mh23s-back-door-latch.md
       ja: suzuki-wagon-r-mh23s-back-door-latch.ja.md
+  - id: suzuki-wagon-r-mh23s-rear-wheel-speed-sensor
+    title: Suzuki Wagon R MH23S with four-wheel drive — rear wheel-speed sensor recall (ABS or speedometer may stop working)
+    make: Suzuki
+    platform: MH23S
+    models: Wagon R MH23S with four-wheel drive (the recall also lists other Suzuki, Nissan and Mazda models)
+    years: 2008-2010 (September 2008 to November 2010; only four-wheel-drive cars)
+    severity: major
+    tags:
+    - brakes
+    - abs
+    - wheel-speed-sensor
+    - speedometer
+    - four-wheel-drive
+    - recall
+    - kei-car
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '4154'
+    source_urls:
+    - https://www.suzuki.co.jp/recall/car/2018/0118/
+    - https://www.suzuki.co.jp/recall/check/
+    - https://www.nissan.co.jp/RECALL/DATA/report4154.html
+    - https://www2.mazda.co.jp/service/recall/ra/20180115001/
+    last_verified: '2026-12-23'
+    files:
+      en: suzuki-wagon-r-mh23s-rear-wheel-speed-sensor.md
+      ja: suzuki-wagon-r-mh23s-rear-wheel-speed-sensor.ja.md

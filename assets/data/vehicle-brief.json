@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "library_entry_count": 48,
+  "library_entry_count": 49,
   "profiles": [
     {
       "id": "nbox",
@@ -176,7 +176,8 @@
         "suzuki-wagon-r-mh23s-ac-compressor-evaporator",
         "suzuki-wagon-r-mh23s-evaporator-leak",
         "suzuki-wagon-r-mh23s-4wd-drive-shaft",
-        "suzuki-wagon-r-mh23s-back-door-latch"
+        "suzuki-wagon-r-mh23s-back-door-latch",
+        "suzuki-wagon-r-mh23s-rear-wheel-speed-sensor"
       ],
       "entry_windows": {
         "suzuki-wagon-r-mh23s-4wd-drive-shaft": [
@@ -193,6 +194,15 @@
             "code": "MH23S",
             "years": [
               2010,
+              2010
+            ]
+          }
+        ],
+        "suzuki-wagon-r-mh23s-rear-wheel-speed-sensor": [
+          {
+            "code": "MH23S",
+            "years": [
+              2008,
               2010
             ]
           }
@@ -2595,6 +2605,52 @@
             "販売店に2673の作業記録を求め、ラッチの点検だけだったのか、交換もしたのかを確かめる。どちらでも改善は完了しうるので、古いラッチが付いていることは、改善が済んでいない証拠にならない。",
             "現車を見るときは、バックドアを何度か開け閉めし、閉めた状態で手で引いてみる。かからない、または固定されないなら、購入の話を進める前に販売店で点検してもらう。固定されていても、リコールが済んだ証拠にはならない。",
             "バックドアや車の後部を修理したことがあるかを売主に聞く。ラッチが新しくても、記録がなければ、このリコールで交換したものかどうかは分からない。"
+          ]
+        }
+      }
+    },
+    "suzuki-wagon-r-mh23s-rear-wheel-speed-sensor": {
+      "id": "suzuki-wagon-r-mh23s-rear-wheel-speed-sensor",
+      "evidence_type": "recall",
+      "campaign_ids": [
+        "4154"
+      ],
+      "source_urls": [
+        "https://www.suzuki.co.jp/recall/car/2018/0118/",
+        "https://www.suzuki.co.jp/recall/check/",
+        "https://www.nissan.co.jp/RECALL/DATA/report4154.html",
+        "https://www2.mazda.co.jp/service/recall/ra/20180115001/"
+      ],
+      "last_verified": "2026-12-23",
+      "localized": {
+        "en": {
+          "title": "Suzuki Wagon R MH23S with four-wheel drive — rear wheel-speed sensor recall (ABS or speedometer may stop working)",
+          "path": "data/known-issues/suzuki-wagon-r-mh23s-rear-wheel-speed-sensor.html",
+          "scope": "- **Vehicles:** Recall 4154 (filed 2018-01-18) covers 126,171 vehicles, all with four-wheel drive. The Wagon R rows are DBA-MH23S (42,375 vehicles) and CBA-MH23S (10,659), together 53,034. The others are the Suzuki Palette, Alto Lapin and Alto (together 54,076), the Nissan Roox (8,686) and the Mazda AZ-Wagon and Carol (10,375).\n- **Engines/components:** The wheel-speed sensors of the rear wheels. The anti-lock brakes (ABS), which keep the wheels from locking in hard braking, and the speedometer depend on their signal.\n- **Production window:** Wagon R 2008-09-03 to 2010-11-02, all models 2008-01-09 to 2010-11-02. One of the seven Wagon R chassis ranges (CBA-MH23S) ends on 2009-09-30. Suzuki says that the ranges can include vehicles that are not covered, and that the production period differs from the time of purchase.\n- **Markets:** Japan. Cars with two-wheel drive are not in this recall, and no Wagon R row goes beyond 2010-11-02.",
+          "issue": "A rear wheel-speed sensor that sends a wrong signal can have one of two effects: the ABS warning light comes on and the ABS stops working, or the speedometer does. The cause is moisture. The plastic used for these sensors was not suitable and can take up water, and the electronics inside can then short out.",
+          "checks": [
+            "First find out whether the car has four-wheel drive; the type code MH23S alone does not show it. The recall is about four-wheel-drive cars built from 2008-09-03 to 2010-11-02. Go by the chassis number, not by the year of sale. A number inside a range is not proof that the car is covered.",
+            "Enter the chassis number in Suzuki's recall lookup and look for recall 4154. According to Suzuki, the lookup gives a summary of each recall that is still open. A repair done since 2026-04-01 is shown there as \"実施済\" (done), also for older notices like this one; Suzuki notes that there are exceptions. For the Nissan and Mazda models, use the lookup of that maker.",
+            "For an earlier repair, the drawings of all three makers show the same mark: a gold sticker on the ID plate. Suzuki says that a car with this sticker has been repaired. Do not mistake it for the yellow-green one of recall 3765; blue (3992), red (3162) and white (2673) stickers belong to other recalls as well. Cars repaired up to 2020-10-31 also got a recall sticker that shows the notice number, usually near the striker of the driver's door; cars repaired later did not.",
+            "At the viewing, switch the ignition on and watch the ABS light: it should come on briefly and then go out. A light that stays on needs an explanation, and so does one that never comes on. Watch the speedometer on the test drive. If all of this is normal, that does not show that the recall was done.",
+            "Ask for the dealer record of recall 4154. It should show that the sensor numbers were checked and whether sensors were replaced. A cleared fault code, or one new sensor from another repair, does not show that.",
+            "If the speedometer ever stopped, ask for how long and compare the mileage with the service records. The pages do not say whether the odometer kept counting.",
+            "Recall 3992 (drive shaft) also concerns four-wheel-drive cars of this type, built up to 2009-10-19. A record for one says nothing about the other."
+          ]
+        },
+        "ja": {
+          "title": "スズキ ワゴンR MH23S（四輪駆動車） — 後輪の車輪速センサーのリコール（ABSや速度計が働かなくなるおそれ）",
+          "path": "data/known-issues/suzuki-wagon-r-mh23s-rear-wheel-speed-sensor.ja.html",
+          "scope": "- **車種:** 届出4154（2018年1月18日）の対象は126,171台で、すべて四輪駆動車です。ワゴンRの行は、DBA-MH23S（42,375台）とCBA-MH23S（10,659台）で、合わせて53,034台です。ほかは、スズキのパレット・アルト ラパン・アルト（合計54,076台）、日産のルークス（8,686台）、マツダのAZ-ワゴン・キャロル（10,375台）です。\n- **エンジン/部位:** 後輪の車輪速センサー。急ブレーキで車輪がロックするのを防ぐABSと、速度計が、このセンサーの信号を使います。\n- **生産時期:** ワゴンRは2008年9月3日〜2010年11月2日、全体では2008年1月9日〜2010年11月2日です。ワゴンRに7つある車台番号の範囲のうち、CBA-MH23Sの1つは2009年9月30日で終わります。範囲に対象でない車が含まれる場合があること、製作期間と購入の時期が異なることを、スズキは注記しています。\n- **仕向け:** 日本。二輪駆動車のリコールではありません。2010年11月2日より後に作られたワゴンRの行もありません。",
+          "issue": "後輪の車輪速センサーが誤った信号を出すと、次のどちらかが起こるおそれがあります。ABSの警告灯がついてABSが働かなくなるか、速度計が動かなくなるかです。原因は水分です。センサーに使われた樹脂の材質が適切でなく、水を吸って、中の電子部品がショートすることがあります。",
+          "checks": [
+            "まず、四輪駆動車かどうかを確かめる。型式のMH23Sだけでは分からない。対象は、2008年9月3日〜2010年11月2日に作られた四輪駆動車である。売られた年ではなく、車台番号で判断する。番号が範囲内でも、対象とは限らない。",
+            "スズキのリコール等対象車両検索に車台番号を入力し、届出4154を探す。スズキによると、まだ済んでいないリコールは、その概要が表示される。2026年4月1日以降に行った改善は、4154のような以前の届出でも「実施済」と表示される（一部に例外がある）。日産とマツダの車種は、そのメーカーの検索を使う。",
+            "それより前の改善には、3社の図に同じ目印が示されている。IDプレートに貼る、金色のステッカーである。スズキは、このステッカーがあれば改善済みだと説明している。リコール3765の黄緑色と見間違えないようにする。青色（3992）・赤色（3162）・白色（2673）も、別のリコールの目印である。2020年10月31日までに改善した車には、届出番号が書かれたリコールステッカーも貼られていた。代表的な位置は、運転席ドアの開口部にある金具の近くである。その後に改善した車にはない。",
+            "現車を見るときは、電源を入れてABSの警告灯を見る。いったんついて、すぐに消えるのが普通である。ついたままの場合も、一度もつかない場合も、理由を確かめる。試乗では速度計を見る。すべて正常でも、リコールが済んだ証拠にはならない。",
+            "販売店の作業記録で、4154としてセンサーの識別番号を確認したことと、交換の有無を確かめる。故障コードを消した記録や、別の修理でセンサーを1つ替えた記録は、その証拠にならない。",
+            "速度計が動かなくなったことがあれば、その期間を聞き、走行距離を整備記録と照らし合わせる。その間も距離計が進んでいたかどうかは、資料に書かれていない。",
+            "リコール3992（ドライブシャフト）も、この型式の四輪駆動車（2009年10月19日製まで）が対象である。一方の記録は、もう一方が済んだ証拠にならない。"
           ]
         }
       }

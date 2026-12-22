@@ -55,6 +55,6 @@
 
 出典確認日: 2026-12-23。国土交通省と3社のページは、13型式と車台番号の範囲がすべて一致します。3社の行を足すと、国土交通省の合計177,692台になります。国土交通省のページには行ごとの製作期間と台数がないため、これらはメーカーのページだけに基づきます。いずれのページにも、訂正や交換修理用部品の記載はありません。利用時に公式の最新状況を再確認してください。購入前の質問は本プロジェクトの根拠確認用の整理です。
 
-関連する資料: [ワゴンR MH23Sのエアコンのリコール3765と3162](./suzuki-wagon-r-mh23s-ac-compressor-evaporator.ja.md)・[ワゴンR MH23Sのドライブシャフトのリコール3992](./suzuki-wagon-r-mh23s-4wd-drive-shaft.ja.md)
+関連する資料: [ワゴンR MH23Sのエアコンのリコール3765と3162](./suzuki-wagon-r-mh23s-ac-compressor-evaporator.ja.md)・[ワゴンR MH23Sの後輪の車輪速センサーのリコール4154](./suzuki-wagon-r-mh23s-rear-wheel-speed-sensor.ja.md)
 
 [リコール確認](../../skills/vehicle-recall-checker/README.ja.md) · [中古車チェック](../../skills/used-car-inspector/README.ja.md)

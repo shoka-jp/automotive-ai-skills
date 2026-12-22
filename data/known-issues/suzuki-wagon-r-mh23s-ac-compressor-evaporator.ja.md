@@ -59,6 +59,6 @@
 
 出典確認日: 2026-12-23。2件とも、国土交通省とメーカーのページは、型式と車台番号の範囲が一致します。例外はワゴンRではない1か所だけで、フレアワゴンの範囲の最後の番号が、国土交通省ではMM22S、マツダではMM21Sで始まっています。メーカーの各行の合計は、国土交通省の台数と合います。国土交通省のページには行ごとの製作期間と台数がないため、これらはメーカーのページだけに基づきます。3765が3162を届け出直したものだという説明はスズキのページにあり、国土交通省とマツダのページにはありません。いずれのページにも、訂正の記載はありません。利用時に公式の最新状況を再確認してください。購入前の質問は本プロジェクトの根拠確認用の整理です。
 
-関連する資料: [ワゴンR MH23Sのエバポレータの冷媒漏れ（保証期間の延長）](./suzuki-wagon-r-mh23s-evaporator-leak.ja.md)・[ワゴンR MH23Sのドライブシャフトのリコール3992](./suzuki-wagon-r-mh23s-4wd-drive-shaft.ja.md)・[ワゴンR MH23Sのバックドアラッチのリコール2673](./suzuki-wagon-r-mh23s-back-door-latch.ja.md)
+関連する資料: [ワゴンR MH23Sのエバポレータの冷媒漏れ（保証期間の延長）](./suzuki-wagon-r-mh23s-evaporator-leak.ja.md)・[ワゴンR MH23Sのドライブシャフトのリコール3992](./suzuki-wagon-r-mh23s-4wd-drive-shaft.ja.md)・[ワゴンR MH23Sのバックドアラッチのリコール2673](./suzuki-wagon-r-mh23s-back-door-latch.ja.md)・[ワゴンR MH23Sの後輪の車輪速センサーのリコール4154](./suzuki-wagon-r-mh23s-rear-wheel-speed-sensor.ja.md)
 
 [リコール確認](../../skills/vehicle-recall-checker/README.ja.md) · [中古車チェック](../../skills/used-car-inspector/README.ja.md)

@@ -123,6 +123,7 @@ profiles:
   - suzuki-wagon-r-mh23s-evaporator-leak
   - suzuki-wagon-r-mh23s-4wd-drive-shaft
   - suzuki-wagon-r-mh23s-back-door-latch
+  - suzuki-wagon-r-mh23s-rear-wheel-speed-sensor
   entry_windows:
     # 3992 rows (four-wheel drive only): 2008-09-19 to 2009-10-19.
     suzuki-wagon-r-mh23s-4wd-drive-shaft:
@@ -135,6 +136,12 @@ profiles:
     - code: MH23S
       years:
       - 2010
+      - 2010
+    # 4154 rows (four-wheel drive only): 2008-09-03 to 2010-11-02.
+    suzuki-wagon-r-mh23s-rear-wheel-speed-sensor:
+    - code: MH23S
+      years:
+      - 2008
       - 2010
 - id: tanto
   label:
