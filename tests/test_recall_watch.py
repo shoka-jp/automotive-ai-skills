@@ -268,11 +268,13 @@ class Matching(unittest.TestCase):
         self.assertEqual(rw.match_profiles(others, self.profiles), [])
         self.assertEqual(rw.indexed_campaigns(rw.repo_index())['4522'], ['toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter'])
 
-    def test_toyota_4521_row_matches_the_hybrid_sienta(self):
-        # Water in the engine: one row, DAA-NHP170G.
-        rows = [{**self.row('DAA-NHP170G', '2015-05-07', '2018-09-03'), 'maker': 'トヨタ'}]
-        self.assertEqual([(h['profile'], h['code'], h['overlap']) for h in rw.match_profiles(rows, self.profiles)], [('sienta-170', 'NHP170G', True)])
-        self.assertEqual(rw.indexed_campaigns(rw.repo_index())['4521'], ['toyota-sienta-nhp170g-cowl-louver-water'])
+    def test_toyota_4521_and_5131_rows_match_the_hybrid_sienta(self):
+        # Water in the engine: one row in 4521 (DAA-) and one in 5131 (DAA- and 6AA-).
+        for rows in ([('DAA-NHP170G', '2015-05-07', '2018-09-03')], [('DAA-NHP170G', '2015-05-07', '2022-03-12'), ('6AA-NHP170G', '2015-05-07', '2022-03-12')]):
+            hits = rw.match_profiles([{**self.row(*row), 'maker': 'トヨタ'} for row in rows], self.profiles)
+            self.assertEqual({(h['profile'], h['code'], h['overlap']) for h in hits}, {('sienta-170', 'NHP170G', True)})
+        for number in ('4521', '5131'):
+            self.assertEqual(rw.indexed_campaigns(rw.repo_index())[number], ['toyota-sienta-nhp170g-cowl-louver-water'])
 
     def test_subaru_5376_rows_match_the_brz_only(self):
         # Rear spoiler bolts: four rows, and a second table with cars that may have the spoiler as a part.

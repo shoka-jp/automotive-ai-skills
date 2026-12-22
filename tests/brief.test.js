@@ -876,23 +876,23 @@ test('Toyota recall 4522 (DC-DC converter) covers the hybrid Aqua and Sienta bui
   const en = makeBrief(data, { vehicle: 'DAA-NHP10', year: '2018', market: 'Japan', task: 'buy' }, options);
   for (const text of [/Notice IDs: 4522/, /filed 2019-06-26/, /First, enter the chassis number in Toyota's recall lookup and look for recall 4522/,
     /whether the converter was only checked or also replaced\. Both complete the recall\. A new 12 V battery does not\./,
-    /yellow paint to the left of its first character belongs to recall 4521/]) assert.match(en.text, text);
+    /look for recall 5131 as well, even if recall 4521 is done/, /4521 to the left of its first character, 5131 at the hyphen/]) assert.match(en.text, text);
   const ja = makeBrief(data, { vehicle: 'DAA-NHP170G', year: '2018', market: 'Japan', task: 'recall', lang: 'ja' }, options);
   for (const text of [/届出番号: 4522/, /届出番号: 5416/, /2019年6月26日届出/, /補機バッテリーの交換は、このリコールの作業ではない/,
-    /シエンタ ハイブリッドでは、4521も探す/, /警告灯がついている車は、自分で運転して持ち込まない/]) assert.match(ja.text, text);
+    /シエンタ ハイブリッドでは、4521が済んでいても、5131を探す/, /警告灯がついている車は、自分で運転して持ち込まない/]) assert.match(ja.text, text);
 });
-test('Toyota recall 4521 (water in the engine) covers the hybrid Sienta built 2015 to 2018 only', () => {
+test('Toyota recalls 5131 and 4521 (water in the engine) cover the hybrid Sienta only, 5131 up to the last builds', () => {
   const entry = 'toyota-sienta-nhp170g-cowl-louver-water';
   const ids = (vehicle, year) => selectReferences(data, { vehicle, year: String(year), market: 'Japan' }).references.map(x => x.id);
-  for (let year = 2015; year <= 2021; year += 1) {
-    assert.equal(ids('DAA-NHP170G', year).includes(entry), year <= 2018, String(year));
-    for (const type of ['DBA-NSP170G', '3BA-NSP172G', 'DBA-NCP175G']) assert.ok(!ids(type, year).includes(entry), type + '/' + year);
-  }
-  // Recalls 4521 and 4522 were filed on the same day for the same car, so each needs its own number, record and mark.
+  for (let year = 2015; year <= 2022; year += 1) for (const type of ['DAA-NHP170G', '6AA-NHP170G']) assert.ok(ids(type, year).includes(entry), type + '/' + year);
+  for (let year = 2015; year <= 2021; year += 1) for (const type of ['DBA-NSP170G', '3BA-NSP172G', 'DBA-NCP175G']) assert.ok(!ids(type, year).includes(entry), type + '/' + year);
+  // Recall 5416 ends in June 2021, so a hybrid of 2022 gets 5131 only.
+  assert.deepEqual(ids('6AA-NHP170G', 2022), [entry]);
+  // A finished 4521 does not settle 5131, and each recall has its own mark at the same number.
   const brief = lang => makeBrief(data, { vehicle: 'DAA-NHP170G', year: '2018', market: 'Japan', task: 'buy', lang }, options).text;
-  for (const text of [/Notice IDs: 4521 \(filed 2019-06-26\)/, /Notice IDs: 4522 \(filed 2019-06-26\)/, /4522 has its paint on the right/,
-    /"The recall was done" is not an answer for a Sienta Hybrid/, /wait until it runs/]) assert.match(brief('en'), text);
-  for (const text of [/届出番号: 4521（2019年6月26日届出）/, /1桁目の左に黄色いペイント/, /4522は右、4185と4264は右上、4966は右下/, /かかるまで待つ/]) assert.match(brief('ja'), text);
+  for (const text of [/Notice IDs: 5131 \(filed 2022-04-13\), 4521 \(2019-06-26\)\n/, /Notice IDs: 4522 \(filed 2019-06-26\)/, /look for recall 5131, even if the seller says that the recall about the water was done/,
+    /A record for 4521 does not stand in for 5131/, /to the left of its first character for 4521, at the hyphen for 5131/, /"The recall was done" is not an answer for a Sienta Hybrid/, /wait until it runs/]) assert.match(brief('en'), text);
+  for (const text of [/届出番号: 5131（2022年4月13日届出）、4521（2019年6月26日）\n/, /4521の記録は5131の代わりにならない/, /4521は番号の1文字目の左、5131はハイフンの上/, /かかるまで待つ/]) assert.match(brief('ja'), text);
 });
 test('recall 5376 (rear spoiler bolts) stays with the BRZ of every year, because a spoiler can have come as a part', () => {
   const entry = 'subaru-brz-zc6-rear-spoiler-bolts';
@@ -1011,7 +1011,7 @@ test('two-letter type prefixes of older cars are read, but only before a letter'
 test('Sienta 170 and Suzuki kei profiles keep recall-row windows and every type prefix', () => {
   const cases = [
     ...['NSP170G', 'NSP172G', 'NCP175G'].flatMap(code => ['DBA', '5BA', '3BA'].map(p => ['sienta-170', `${p}-${code}`, 2015, 2021])),
-    ...['DAA', '6AA'].map(p => ['sienta-170', `${p}-NHP170G`, 2015, 2021]),
+    ...['DAA', '6AA'].map(p => ['sienta-170', `${p}-NHP170G`, 2015, 2022]),
     ['spacia-mk54s', '4AA-MK54S', 2023, 2025],
     ['spacia-mk94s', '5AA-MK94S', 2024, 2024],
     ['spacia-base-mk33v', '5BD-MK33V', 2022, 2025],

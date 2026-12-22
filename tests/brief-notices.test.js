@@ -212,6 +212,11 @@ test('the 80 series keeps recall 5404 for every year, and gets its forerunners o
   assert.deepEqual(shown('ZWR80G', 2013, pump), ['5404']);
   assert.deepEqual(shown('ZRR80W', 2020, pump), ['5404']);
 });
+test('the Sienta Hybrid keeps recall 5131 for every year, and its forerunner 4521 for the builds up to 2018', () => {
+  const water = 'toyota-sienta-nhp170g-cowl-louver-water';
+  for (const year of [2015, 2016, 2017, 2018, 2019, '']) assert.deepEqual(shown('NHP170G', year, water), ['5131', '4521'], String(year));
+  for (const year of [2020, 2021, 2022]) assert.deepEqual(shown('NHP170G', year, water), ['5131'], String(year));
+});
 test('recall 4264 (airbag sensors) is shown for the Sienta only', () => {
   const airbag = 'toyota-voxy-noah-sienta-prius-airbag-sensors';
   // 4185 has rows for all three cars, 4264 adds Sientas built 2015-09-12 to 2015-09-16.

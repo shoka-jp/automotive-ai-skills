@@ -1441,11 +1441,11 @@ entries:
       en: subaru-forester-ske-xv-gte-pcv-valve.md
       ja: subaru-forester-ske-xv-gte-pcv-valve.ja.md
   - id: toyota-sienta-nhp170g-cowl-louver-water
-    title: Toyota Sienta Hybrid NHP170G — cowl louver recall (engine may break after heavy rain)
+    title: Toyota Sienta Hybrid NHP170G — cowl louver recalls (engine may break after heavy rain)
     make: Toyota
-    platform: DAA-NHP170G
+    platform: DAA-NHP170G / 6AA-NHP170G
     models: Sienta Hybrid
-    years: 2015-2018 (listed subrange)
+    years: 2015-2022 (listed subranges)
     severity: critical
     tags:
     - engine
@@ -1458,9 +1458,12 @@ entries:
     evidence_type: recall
     campaign_ids:
     - '4521'
+    - '5131'
     filed:
       '4521': '2019-06-26'
+      '5131': '2022-04-13'
     source_urls:
+    - https://toyota.jp/recall/2022/0413_2.html
     - https://toyota.jp/recall/2019/0626_2.html
     last_verified: '2026-12-23'
     files:
