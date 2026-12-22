@@ -652,7 +652,52 @@
               2013
             ]
           }
+        ],
+        "subaru-low-pressure-fuel-pump": [
+          {
+            "code": "ZN6",
+            "years": [
+              2017,
+              2019
+            ]
+          },
+          {
+            "code": "ZN6",
+            "years": [
+              2012,
+              2013
+            ]
+          }
         ]
+      },
+      "notice_windows": {
+        "subaru-low-pressure-fuel-pump": {
+          "5434": [
+            {
+              "code": "ZN6",
+              "years": [
+                2012,
+                2013
+              ]
+            },
+            {
+              "code": "ZN6",
+              "years": [
+                2017,
+                2019
+              ]
+            }
+          ],
+          "4994": [
+            {
+              "code": "ZN6",
+              "years": [
+                2018,
+                2018
+              ]
+            }
+          ]
+        }
       }
     },
     {
@@ -689,7 +734,38 @@
               2013
             ]
           }
+        ],
+        "subaru-low-pressure-fuel-pump": [
+          {
+            "code": "ZC6",
+            "years": [
+              2012,
+              2019
+            ]
+          }
         ]
+      },
+      "notice_windows": {
+        "subaru-low-pressure-fuel-pump": {
+          "5434": [
+            {
+              "code": "ZC6",
+              "years": [
+                2012,
+                2019
+              ]
+            }
+          ],
+          "4994": [
+            {
+              "code": "ZC6",
+              "years": [
+                2018,
+                2018
+              ]
+            }
+          ]
+        }
       }
     },
     {
@@ -1897,6 +1973,20 @@
             ]
           }
         ]
+      },
+      "notice_windows": {
+        "subaru-low-pressure-fuel-pump": {
+          "5434": [
+            {
+              "code": "SKE",
+              "years": [
+                2018,
+                2019
+              ]
+            }
+          ],
+          "4994": []
+        }
       }
     },
     {
@@ -1957,6 +2047,20 @@
             ]
           }
         ]
+      },
+      "notice_windows": {
+        "subaru-low-pressure-fuel-pump": {
+          "5434": [
+            {
+              "code": "GTE",
+              "years": [
+                2018,
+                2019
+              ]
+            }
+          ],
+          "4994": []
+        }
       }
     },
     {
@@ -2133,7 +2237,40 @@
       "entry_ids": [
         "mazda-cx7-atenza-gh-takata-passenger-airbag",
         "mazda-rx8-atenza-cx7-airbag-inflator"
-      ]
+      ],
+      "entry_windows": {
+        "mazda-cx7-atenza-gh-takata-passenger-airbag": [
+          {
+            "code": "ER3P",
+            "years": [
+              2006,
+              2009
+            ]
+          }
+        ]
+      },
+      "notice_windows": {
+        "mazda-cx7-atenza-gh-takata-passenger-airbag": {
+          "3938": [
+            {
+              "code": "ER3P",
+              "years": [
+                2006,
+                2009
+              ]
+            }
+          ],
+          "4291": [
+            {
+              "code": "ER3P",
+              "years": [
+                2006,
+                2008
+              ]
+            }
+          ]
+        }
+      }
     },
     {
       "id": "atenza-gg-gy",
@@ -2698,27 +2835,6 @@
         ],
         "mazda-cx7-atenza-gh-takata-passenger-airbag": [
           {
-            "code": "GH5AP",
-            "years": [
-              2008,
-              2009
-            ]
-          },
-          {
-            "code": "GH5AS",
-            "years": [
-              2008,
-              2009
-            ]
-          },
-          {
-            "code": "GH5AW",
-            "years": [
-              2008,
-              2009
-            ]
-          },
-          {
             "code": "GH5FP",
             "years": [
               2007,
@@ -2757,6 +2873,27 @@
             "code": "GHEFW",
             "years": [
               2007,
+              2009
+            ]
+          },
+          {
+            "code": "GH5AP",
+            "years": [
+              2008,
+              2009
+            ]
+          },
+          {
+            "code": "GH5AS",
+            "years": [
+              2008,
+              2009
+            ]
+          },
+          {
+            "code": "GH5AW",
+            "years": [
+              2008,
               2009
             ]
           }
@@ -2850,6 +2987,110 @@
               "years": [
                 2008,
                 2012
+              ]
+            }
+          ]
+        },
+        "mazda-cx7-atenza-gh-takata-passenger-airbag": {
+          "3938": [
+            {
+              "code": "GH5AP",
+              "years": [
+                2008,
+                2009
+              ]
+            },
+            {
+              "code": "GH5AS",
+              "years": [
+                2008,
+                2009
+              ]
+            },
+            {
+              "code": "GH5AW",
+              "years": [
+                2008,
+                2009
+              ]
+            },
+            {
+              "code": "GH5FP",
+              "years": [
+                2007,
+                2009
+              ]
+            },
+            {
+              "code": "GH5FS",
+              "years": [
+                2007,
+                2009
+              ]
+            },
+            {
+              "code": "GH5FW",
+              "years": [
+                2007,
+                2009
+              ]
+            },
+            {
+              "code": "GHEFP",
+              "years": [
+                2007,
+                2009
+              ]
+            },
+            {
+              "code": "GHEFS",
+              "years": [
+                2007,
+                2009
+              ]
+            },
+            {
+              "code": "GHEFW",
+              "years": [
+                2007,
+                2009
+              ]
+            }
+          ],
+          "4291": [
+            {
+              "code": "GH5FP",
+              "years": [
+                2007,
+                2007
+              ]
+            },
+            {
+              "code": "GH5FS",
+              "years": [
+                2007,
+                2007
+              ]
+            },
+            {
+              "code": "GH5FW",
+              "years": [
+                2007,
+                2007
+              ]
+            },
+            {
+              "code": "GHEFP",
+              "years": [
+                2009,
+                2009
+              ]
+            },
+            {
+              "code": "GHEFW",
+              "years": [
+                2007,
+                2009
               ]
             }
           ]
@@ -3556,6 +3797,7 @@
     },
     "daihatsu-tanto-la600s-rear-brake-adjuster": {
       "id": "daihatsu-tanto-la600s-rear-brake-adjuster",
+      "severity": "major",
       "evidence_type": "recall",
       "campaign_ids": [
         "4470"
@@ -3564,6 +3806,9 @@
         "https://www.daihatsu.co.jp/info/recall/99274.htm"
       ],
       "last_verified": "2026-12-23",
+      "filed": {
+        "4470": "2019-04-11"
+      },
       "localized": {
         "en": {
           "title": "Daihatsu Tanto LA600S/LA610S — rear drum brake adjuster recall (automatic adjustment may stop working)",
@@ -3918,6 +4163,7 @@
       ],
       "last_verified": "2026-11-29",
       "filed": {
+        "4994": "2021-07-29",
         "5434": "2024-01-26"
       },
       "localized": {
@@ -4029,6 +4275,7 @@
     },
     "toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter": {
       "id": "toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter",
+      "severity": "critical",
       "evidence_type": "recall",
       "campaign_ids": [
         "4522"
@@ -4037,6 +4284,9 @@
         "https://toyota.jp/recall/2019/0626_3.html"
       ],
       "last_verified": "2026-12-23",
+      "filed": {
+        "4522": "2019-06-26"
+      },
       "localized": {
         "en": {
           "title": "Toyota Aqua NHP10 and Sienta Hybrid NHP170G built in 2018 — DC-DC converter recall (12 V battery not charged, car may stop)",
@@ -4811,6 +5061,7 @@
     },
     "subaru-forester-ske-xv-gte-pcv-valve": {
       "id": "subaru-forester-ske-xv-gte-pcv-valve",
+      "severity": "critical",
       "evidence_type": "recall",
       "campaign_ids": [
         "4612"
@@ -4819,6 +5070,9 @@
         "https://www.subaru.co.jp/recall/data/19-11-28-02.html"
       ],
       "last_verified": "2026-12-23",
+      "filed": {
+        "4612": "2019-11-28"
+      },
       "localized": {
         "en": {
           "title": "Subaru Forester SKE and XV GTE built in 2018 — PCV valve recall (engine burns oil and may stall)",
@@ -4852,6 +5106,7 @@
     },
     "subaru-forester-ske-xv-gte-rear-stabilizer-bolts": {
       "id": "subaru-forester-ske-xv-gte-rear-stabilizer-bolts",
+      "severity": "major",
       "evidence_type": "recall",
       "campaign_ids": [
         "4937"
@@ -4860,6 +5115,9 @@
         "https://www.subaru.co.jp/recall/data/21-04-15-02.html"
       ],
       "last_verified": "2026-12-23",
+      "filed": {
+        "4937": "2021-04-15"
+      },
       "localized": {
         "en": {
           "title": "Subaru Forester SKE and XV GTE — rear stabilizer bolt recall (bolts may work loose)",
@@ -5106,6 +5364,7 @@
     },
     "mazda-cx7-atenza-gh-takata-passenger-airbag": {
       "id": "mazda-cx7-atenza-gh-takata-passenger-airbag",
+      "severity": "critical",
       "evidence_type": "recall",
       "campaign_ids": [
         "3938",
@@ -5117,6 +5376,10 @@
         "https://www2.mazda.co.jp/service/recall/oa/20170918004/"
       ],
       "last_verified": "2026-12-23",
+      "filed": {
+        "3938": "2016-11-25",
+        "4291": "2018-06-28"
+      },
       "localized": {
         "en": {
           "title": "Mazda CX-7 ER3P and Atenza GH — Takata recalls of the passenger airbag (inflator may break)",

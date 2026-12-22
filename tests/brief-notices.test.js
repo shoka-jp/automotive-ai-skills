@@ -179,6 +179,28 @@ test('the Wagon R and the eK Wagon and Dayz keep every notice that can apply', (
     assert.equal(shown(code, 2021, booster), undefined);
   }
 });
+test('the CX-7 and the Atenza GH get recall 4291 only with the codes and years of its 18 cars', () => {
+  const both = ['4291', '3938'], first = ['3938'];
+  // 3938 has a row for every code: the CX-7 from October 2006, the Atenza from December 2007 or January 2008, all to 2009.
+  // 4291: ER3P 2006-10-19 to 2008-06-02, GH5FP, GH5FS and GH5FW 2007-12-12 to 2007-12-14, GHEFP 2009-06-09, GHEFW 2007-12-12 to 2009-07-03.
+  const december = { 2007: both, 2008: both, 2009: first, '': both }, never = { 2008: first, 2009: first, '': first };
+  const expected = {
+    ER3P: { 2006: both, 2007: both, 2008: both, 2009: both, '': both }, GH5FP: december, GH5FS: december, GH5FW: december,
+    GHEFP: { 2007: first, 2008: first, 2009: both, '': both }, GHEFW: { 2007: both, 2008: both, 2009: both, '': both },
+    GHEFS: { 2007: first, ...never }, GH5AP: never, GH5AS: never, GH5AW: never,
+  };
+  for (const [code, years] of Object.entries(expected)) for (const [year, ids] of Object.entries(years)) {
+    assert.deepEqual(shown(code, year, 'mazda-cx7-atenza-gh-takata-passenger-airbag'), ids, code + '/' + year);
+  }
+});
+test('the 86 and the BRZ keep recall 5434 for every year, and get its forerunner 4994 only for 2018 builds', () => {
+  const pump = 'subaru-low-pressure-fuel-pump';
+  // An older car can have an affected replacement pump (5434). 4994: ZN6 and ZC6 2018-04-06 to 2018-11-05, no SKE and no GTE row.
+  for (const [code, years] of [['ZN6', [2012, 2013, 2017, 2018, 2019]], ['ZC6', [2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019]]]) {
+    for (const year of [...years, '']) assert.deepEqual(shown(code, year, pump), ['', 2018, 2019].includes(year) ? ['5434', '4994'] : ['5434'], code + '/' + year);
+  }
+  for (const code of ['5AA-SKE', '5AA-GTE']) for (const year of [2018, 2019, '']) assert.deepEqual(shown(code, year, pump), ['5434'], code + '/' + year);
+});
 test('a number is left out only with a reason, and never without being named', () => {
   let left = 0;
   for (const profile of data.profiles) for (const { code, years: [first, last] } of profile.variants) for (let year = first; year <= last; year += 1) {

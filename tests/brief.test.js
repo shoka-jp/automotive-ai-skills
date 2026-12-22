@@ -632,7 +632,7 @@ test('Subaru recalls 5434 and 4994 (low-pressure fuel pump) join the 86, BRZ, Fo
   assert.equal(selectReferences(data, { vehicle: '86', code: 'ZN6', year: '2015', market: 'Japan' }).status, 'outside-years');
   // The valve-spring rows (4361) end in July 2013, so a 2019 BRZ gets 5434 and only the name of 4361.
   const brz = makeBrief(data, { vehicle: '4BA-ZC6', year: '2019', market: 'Japan', task: 'buy' }, options);
-  assert.match(brz.text, /Notice IDs: 4994, 5434/);
+  assert.match(brz.text, /Notice IDs: 5434 \(filed 2024-01-26\), 4994 \(2021-07-29\)\n/);
   assert.doesNotMatch(brz.text, /Notice IDs: 4361/);
   assert.match(brz.text, /### Not attached[\s\S]*\(notice 4361\)/);
   assert.match(brz.text, /4BA-ZC6 2019-04-03 to 2019-08-07/);
@@ -642,7 +642,7 @@ test('Subaru recalls 5434 and 4994 (low-pressure fuel pump) join the 86, BRZ, Fo
     /above the first digit for 4994, above the second for 5434/]) assert.match(brz.text, text);
   assert.match(brz.text, /64 BRZ DBA-ZC6 built 2012-03-13 to 2017-06-19/);
   const gt86 = makeBrief(data, { vehicle: 'DBA-ZN6', year: '2018', market: 'Japan', task: 'recall', lang: 'ja' }, options);
-  assert.match(gt86.text, /届出番号: 4994, 5434/);
+  assert.match(gt86.text, /届出番号: 5434（2024年1月26日届出）、4994（2021年7月29日）\n/);
   assert.match(gt86.text, /2018年4月〜11月製のBRZと86では、4994も探す/);
   assert.match(gt86.text, /片方の記録で、もう片方も済んでいるとは言えません/);
   assert.match(gt86.text, /インペラ/);
@@ -690,7 +690,8 @@ test('Subaru recall 5910 (belt tensioner of e-BOXER cars) follows the type codes
   assert.equal(select('forester-ske', 2021, '5BA-SK9').status, 'code-mismatch');
   assert.equal(select('5AA-SKE', 2021, 'GTE').status, 'conflicting-codes');
   const en = makeBrief(data, { vehicle: '5AA-SKE', year: '2019', market: 'Japan', task: 'buy' }, options);
-  for (const n of ['4994, 5434', '5910']) assert.match(en.text, new RegExp('Notice IDs: ' + n));
+  for (const n of ['5434', '5910']) assert.match(en.text, new RegExp('Notice IDs: ' + n));
+  assert.match(en.text, /Notice IDs: 5434 \(filed 2024-01-26\)\nOther notices in this entry, for other cars or build dates: 4994\n/);
   assert.match(en.text, /Forester 5AA-SKE 2018-08-24 to 2019-08-03/);
   // A car outside the listed ranges can still be covered through a replacement tensioner.
   assert.match(en.text, /462 belt tensioners shipped as service parts are covered \(part number 23769AA090/);
@@ -699,7 +700,7 @@ test('Subaru recall 5910 (belt tensioner of e-BOXER cars) follows the type codes
   assert.match(ja.text, /届出番号: 5910/);
   assert.match(ja.text, /水温警告灯/);
   assert.match(ja.text, /掲載範囲の外でも対象になりうる/);
-  assert.doesNotMatch(ja.text, /届出番号: 4994, 5434/);
+  assert.doesNotMatch(ja.text, /届出番号: [^\n]*(4994|5434)/);
   assert.equal(selectReferences(data, { vehicle: '5AA-SKE', year: '2021', market: 'other' }).references.length, 0);
 });
 test('Subaru recall 4937 (rear stabilizer bolts) joins the Forester SKE and XV GTE for 2018 and 2019 builds', () => {
@@ -732,9 +733,9 @@ test('Subaru recall 4612 (PCV valve) joins the Forester SKE and XV GTE for 2018 
       assert.equal(select(vehicle, year).references.some(x => x.id === entry), year === 2018, vehicle + '/' + year);
     }
   }
-  // A 2018 car is in all four recalls of its type; those that can stop the engine come first.
+  // A 2018 car is in all four recalls of its type. Those that can stop the engine come first, the newest of them at the top.
   assert.deepEqual(select('5AA-SKE', 2018).references.map(x => x.id).filter(id => id.startsWith('subaru-')),
-    ['subaru-low-pressure-fuel-pump', 'subaru-e-boxer-belt-tensioner', entry, 'subaru-forester-ske-xv-gte-rear-stabilizer-bolts']);
+    ['subaru-e-boxer-belt-tensioner', 'subaru-low-pressure-fuel-pump', entry, 'subaru-forester-ske-xv-gte-rear-stabilizer-bolts']);
   assert.equal(select('5AA-GTE', 2018, 'other').references.length, 0);
   const en = makeBrief(data, { vehicle: '5AA-GTE', year: '2018', market: 'Japan', task: 'buy' }, options);
   for (const text of [/Notice IDs: 4612/, /filed 2019-11-28/, /First, enter the chassis number in Subaru's recall lookup and look for recall 4612/,
@@ -1369,7 +1370,7 @@ test('Mazda recalls 3585, 3580, 3769, 4594 and 4595 (Takata airbags) join the RX
   // Only the two numbers with an RX-8 row, not the three for the Atenza.
   assert.match(late.text, /### Not attached[\s\S]*\(notice 4594, 3585\)/);
 });
-test('Mazda recalls 3938 and 4291 (Takata passenger airbag) join the CX-7 and the Atenza GH before recall 5920', () => {
+test('Mazda recalls 3938 and 4291 (Takata passenger airbag) join the CX-7 and the Atenza GH beside recall 5920', () => {
   const entry = 'mazda-cx7-atenza-gh-takata-passenger-airbag', again = 'mazda-rx8-atenza-cx7-airbag-inflator';
   const select = (vehicle, year, market = 'Japan') => selectReferences(data, { vehicle, year: String(year), market });
   for (const [type, profile, first, last] of [['CBA-ER3P', 'cx7-er3p', 2006, 2009],
@@ -1377,21 +1378,21 @@ test('Mazda recalls 3938 and 4291 (Takata passenger airbag) join the CX-7 and th
     ...['DBA-GH5FP', 'DBA-GH5FS', 'DBA-GH5FW', 'DBA-GHEFP', 'DBA-GHEFS', 'DBA-GHEFW'].map(t => [t, 'atenza-gh', 2007, 2009])]) {
     assert.equal(resolveProfile(data, type)?.id, profile, type);
     for (let year = 2005; year <= 2013; year += 1) {
-      // The first replacement stands before the second one, and both have the same years for these cars.
+      // The second replacement (5920) is the newest notice, so it stands first. Both have the same years for these cars.
       const ids = select(type, year).references.map(x => x.id).filter(id => [entry, again].includes(id));
-      assert.deepEqual(ids, year >= first && year <= last ? [entry, again] : [], type + '/' + year);
+      assert.deepEqual(ids, year >= first && year <= last ? [again, entry] : [], type + '/' + year);
     }
   }
   // The RX-8 and the older Atenza are in recall 5920 too, but their first replacement has other numbers.
   for (const [type, year] of [['ABA-SE3P', 2008], ['DBA-GG3S', 2006]]) assert.ok(!select(type, year).references.some(x => x.id === entry), type);
   assert.equal(select('CBA-ER3P', 2008, 'other').references.length, 0);
   const en = makeBrief(data, { vehicle: 'CX-7', year: '2008', market: 'Japan', task: 'buy' }, options);
-  for (const text of [/Notice IDs: 3938, 4291/, /Notice IDs: 5920/, /filed 2016-11-25/, /filed 2018-06-28/, /at least 18 deaths worldwide/,
+  for (const text of [/Notice IDs: 4291 \(filed 2018-06-28\), 3938 \(2016-11-25\)\n/, /Notice IDs: 5920/, /filed 2016-11-25/, /filed 2018-06-28/, /at least 18 deaths worldwide/,
     /First, before any test drive, enter the chassis number[^\n]*leave the front passenger seat empty until you have an answer\.\n- "The Takata recall was done" is not enough/,
     /If the airbag was only switched off, the recall is still open\./, /none of the three recalls stops the inspection while it is open/,
     /The other four do not, among them 3938 and 4291/, /A recall sticker with the number 3938 or 4291 says more/]) assert.match(en.text, text);
   const ja = makeBrief(data, { vehicle: 'CBA-GH5AW', year: '2009', market: 'Japan', task: 'recall', lang: 'ja' }, options);
-  for (const text of [/届出番号: 3938, 4291/, /2016年11月25日届出/, /2018年6月28日届出/, /全世界で少なくとも18人/,
+  for (const text of [/届出番号: 3938（2016年11月25日届出）\nこの資料のほかの届出（別の車や製造時期が対象）: 4291\n/, /2016年11月25日届出/, /2018年6月28日届出/, /全世界で少なくとも18人/,
     /試乗より先に、まずマツダのリコール等情報検索に車台番号を入力し[^\n]*答えが出るまで助手席に人を乗せない。/,
     /働かないようにしただけなら、リコールはまだ終わっていない/, /3件とも、未実施でも車検で止まらない/,
     /燃料タンクのリコール5013も同じ場所に同じ目印を付ける/, /3938か4291の番号が書かれたリコールステッカー/]) assert.match(ja.text, text);

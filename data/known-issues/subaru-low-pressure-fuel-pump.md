@@ -59,7 +59,7 @@ Example prompt for an evidence-based check:
 - [Subaru: recall information and chassis-number lookup](https://www.subaru.co.jp/recall/) · [Toyota: chassis-number lookup](https://www.toyota.co.jp/recall-search/dc/search)
 - [MLIT: recall notification table for 5434 (PDF)](https://www.mlit.go.jp/report/press/content/R5434_ichiranhyou.pdf)
 - [MLIT: press release for 5434, with the note on the 2024-02-28 correction](https://www.mlit.go.jp/report/press/jidosha08_hh_005028.html)
-- [MLIT: correction of the mark for 5434, 2024-02-28](https://www.mlit.go.jp/report/press/jidosha08_hh_005062.html)
+- [MLIT: correction of 2024-02-28 to the mark for recall 5434](https://www.mlit.go.jp/report/press/jidosha08_hh_005062.html)
 - [MLIT: recall notification table for 4994 (PDF)](https://www.mlit.go.jp/report/press/content/001416826.pdf)
 
 Sources checked: 2026-11-29; the Forester SKE and XV GTE rows: 2026-12-22; the makers' pages for recall 4994, Subaru's page for 5434 and the drawings: 2026-12-23. The profiled rows agree between the makers' notices and MLIT's table, and the two makers' totals add up to MLIT's; the same is true of recall 4994 (Subaru 11,351, Toyota 3,108). The only correction recorded is the 2024-02-28 change of the completion-mark position for 5434. The corrected position is in a PDF that was not opened, so it may differ from the drawings above. Recheck current official status before relying on this entry. Buyer questions are this project's evidence-review workflow.

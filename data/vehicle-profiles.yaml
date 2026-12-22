@@ -414,12 +414,20 @@ profiles:
   - toyota-86-subaru-brz-valve-spring
   - subaru-low-pressure-fuel-pump
   entry_windows:
-    # 4361 rows: 2012-03-12 to 2013-07-02. 5434 also covers older cars fitted with a replacement pump, so it has no window.
+    # 4361 rows: 2012-03-12 to 2013-07-02.
     toyota-86-subaru-brz-valve-spring:
     - code: ZN6
       years:
       - 2012
       - 2013
+    # 5434 rows: 2017-07-10 to 2019-08-09. Older cars can have an affected replacement pump too, so its windows have
+    # every year of the profile. 4994 row: 2018-04-06 to 2018-11-05.
+    subaru-low-pressure-fuel-pump:
+      '5434':
+      - {code: ZN6, years: [2012, 2013]}
+      - {code: ZN6, years: [2017, 2019]}
+      '4994':
+      - {code: ZN6, years: [2018, 2018]}
 - id: brz
   label:
     en: Subaru BRZ ZC6
@@ -442,12 +450,19 @@ profiles:
   - toyota-86-subaru-brz-valve-spring
   - subaru-low-pressure-fuel-pump
   entry_windows:
-    # 4361 rows: 2012-03-09 to 2013-07-02. 5434 also covers older cars fitted with a replacement pump, so it has no window.
+    # 4361 rows: 2012-03-09 to 2013-07-02.
     toyota-86-subaru-brz-valve-spring:
     - code: ZC6
       years:
       - 2012
       - 2013
+    # 5434 rows: 2017-07-10 to 2019-08-07, and 64 older cars that may have an affected replacement pump. Other such pumps
+    # cannot be traced, so its window has every year of the profile. 4994 row: 2018-04-06 to 2018-11-05.
+    subaru-low-pressure-fuel-pump:
+      '5434':
+      - {code: ZC6, years: [2012, 2019]}
+      '4994':
+      - {code: ZC6, years: [2018, 2018]}
 - id: stepwgn
   label:
     en: Honda Step WGN RK
@@ -1178,12 +1193,11 @@ profiles:
   - subaru-forester-ske-xv-gte-pcv-valve
   - subaru-forester-ske-xv-gte-rear-stabilizer-bolts
   entry_windows:
-    # 5434 row: SKE 2018-08-24 to 2019-08-03.
+    # 5434 row: SKE 2018-08-24 to 2019-08-03. 4994 has no SKE row: its only Forester is the SJG.
     subaru-low-pressure-fuel-pump:
-    - code: SKE
-      years:
-      - 2018
-      - 2019
+      '5434':
+      - {code: SKE, years: [2018, 2019]}
+      '4994': []
     # 4612 row: SKE 2018-08-24 to 2018-10-17.
     subaru-forester-ske-xv-gte-pcv-valve:
     - code: SKE
@@ -1222,12 +1236,11 @@ profiles:
   - subaru-forester-ske-xv-gte-pcv-valve
   - subaru-forester-ske-xv-gte-rear-stabilizer-bolts
   entry_windows:
-    # 5434 row: XV GTE 2018-09-12 to 2019-07-31.
+    # 5434 row: XV GTE 2018-09-12 to 2019-07-31. 4994 has no GTE row: it lists no XV.
     subaru-low-pressure-fuel-pump:
-    - code: GTE
-      years:
-      - 2018
-      - 2019
+      '5434':
+      - {code: GTE, years: [2018, 2019]}
+      '4994': []
     # 4612 row: XV GTE 2018-09-12 to 2018-10-16.
     subaru-forester-ske-xv-gte-pcv-valve:
     - code: GTE
@@ -1333,6 +1346,13 @@ profiles:
   entry_ids:
   - mazda-cx7-atenza-gh-takata-passenger-airbag
   - mazda-rx8-atenza-cx7-airbag-inflator
+  entry_windows:
+    # 3938 row: 2006-10-19 to 2009-07-24. 4291 row: 2006-10-19 to 2008-06-02.
+    mazda-cx7-atenza-gh-takata-passenger-airbag:
+      '3938':
+      - {code: ER3P, years: [2006, 2009]}
+      '4291':
+      - {code: ER3P, years: [2006, 2008]}
 - id: atenza-gg-gy
   label:
     en: Mazda Atenza GG/GY
@@ -1523,44 +1543,24 @@ profiles:
       - {code: GH5AS, years: [2008, 2012]}
       - {code: GH5AW, years: [2008, 2012]}
     # 3938 rows: GH5AP, GH5AS and GH5AW from January 2008, the other codes from December 2007, all to December 2009.
-    # The nine Atenzas of 4291 were built between 2007-12-12 and 2009-07-03.
+    # 4291 rows, nine cars in all: GH5FP, GH5FS and GH5FW 2007-12-12 to 2007-12-14, GHEFP 2009-06-09, GHEFW 2007-12-12 to 2009-07-03.
     mazda-cx7-atenza-gh-takata-passenger-airbag:
-    - code: GH5AP
-      years:
-      - 2008
-      - 2009
-    - code: GH5AS
-      years:
-      - 2008
-      - 2009
-    - code: GH5AW
-      years:
-      - 2008
-      - 2009
-    - code: GH5FP
-      years:
-      - 2007
-      - 2009
-    - code: GH5FS
-      years:
-      - 2007
-      - 2009
-    - code: GH5FW
-      years:
-      - 2007
-      - 2009
-    - code: GHEFP
-      years:
-      - 2007
-      - 2009
-    - code: GHEFS
-      years:
-      - 2007
-      - 2009
-    - code: GHEFW
-      years:
-      - 2007
-      - 2009
+      '3938':
+      - {code: GH5AP, years: [2008, 2009]}
+      - {code: GH5AS, years: [2008, 2009]}
+      - {code: GH5AW, years: [2008, 2009]}
+      - {code: GH5FP, years: [2007, 2009]}
+      - {code: GH5FS, years: [2007, 2009]}
+      - {code: GH5FW, years: [2007, 2009]}
+      - {code: GHEFP, years: [2007, 2009]}
+      - {code: GHEFS, years: [2007, 2009]}
+      - {code: GHEFW, years: [2007, 2009]}
+      '4291':
+      - {code: GH5FP, years: [2007, 2007]}
+      - {code: GH5FS, years: [2007, 2007]}
+      - {code: GH5FW, years: [2007, 2007]}
+      - {code: GHEFP, years: [2009, 2009]}
+      - {code: GHEFW, years: [2007, 2009]}
     # 5920 rows: GH5AP, GH5AS and GH5AW from 2008-01-15, the other codes from December 2007, all to December 2009.
     mazda-rx8-atenza-cx7-airbag-inflator:
     - code: GH5AP
