@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "library_entry_count": 77,
+  "library_entry_count": 78,
   "profiles": [
     {
       "id": "nbox",
@@ -1902,6 +1902,7 @@
       ],
       "entry_ids": [
         "honda-stepwgn-freed-brake-master-cylinder",
+        "honda-freed-gb5-gb8-front-seat-belt",
         "honda-idcd-first-gear-clutch",
         "honda-freed-gb5-gb8-fuel-pump",
         "honda-brake-operating-simulator",
@@ -1921,6 +1922,36 @@
             "years": [
               2016,
               2018
+            ]
+          }
+        ],
+        "honda-freed-gb5-gb8-front-seat-belt": [
+          {
+            "code": "GB5",
+            "years": [
+              2016,
+              2016
+            ]
+          },
+          {
+            "code": "GB6",
+            "years": [
+              2016,
+              2016
+            ]
+          },
+          {
+            "code": "GB7",
+            "years": [
+              2016,
+              2016
+            ]
+          },
+          {
+            "code": "GB8",
+            "years": [
+              2016,
+              2016
             ]
           }
         ],
@@ -7406,6 +7437,51 @@
             "2026年3月までの改善について、ホンダは図に示した目印で確かめるように案内している。目印は、運転席ドアの下のヒンジで、上のボルトの頭に付く黄色いペイントである。ペイントには番号がなく、ほかの作業で同じボルトを使うこともあるので、販売店の記録も見せてもらう。",
             "ブレーキパッドやブレーキ液を替えたこと、車検に通ったことは、リコール4274の証拠にならない。この番号でブレーキマスターシリンダーを交換したと書かれた記録を見せてもらう。",
             "試乗で普通にブレーキが効いても、リコール4274が済んだ証拠にはならない。届出に書かれているのは、ペダルをゆっくり踏んだ場合だからである。ペダルがいつもより深く入る、思ったより減速しない、のどちらかを感じたら、しっかり踏み続けて安全な場所に止め、ハザードランプを点け、そのまま走らせない。これは本プロジェクトの助言である。"
+          ]
+        }
+      }
+    },
+    "honda-freed-gb5-gb8-front-seat-belt": {
+      "id": "honda-freed-gb5-gb8-front-seat-belt",
+      "severity": "critical",
+      "evidence_type": "recall",
+      "campaign_ids": [
+        "3999"
+      ],
+      "source_urls": [
+        "https://www.honda.co.jp/recall/auto/info/170223_3999.html"
+      ],
+      "last_verified": "2026-12-23",
+      "filed": {
+        "3999": "2017-02-23"
+      },
+      "localized": {
+        "en": {
+          "title": "Honda Freed and Freed+ GB5–GB8 built in September to November 2016 — front seat belt recall (belt may not tighten in a crash)",
+          "path": "data/known-issues/honda-freed-gb5-gb8-front-seat-belt.html",
+          "scope": "- **Vehicles:** Recall 3999 (filed 2017-02-23) covers 6,740 cars, all of them Freed or Freed+: DBA-GB5 (1,962), DBA-GB6 (214) and the hybrids DAA-GB7 (3,942) and DAA-GB8 (622).\n- **Engines/components:** The front seat belts, more exactly their pretensioners. A pretensioner pulls the belt tight at the moment of a crash; a small charge drives it.\n- **Production window:** GB5 2016-10-03 to 2016-11-05, GB6 2016-10-04 to 2016-10-24, GB7 and GB8 2016-09-30 to 2016-10-31. These are build dates, not registration dates. Honda says that some cars inside the chassis ranges do not need the repair.\n- **Markets:** Japan. Cars of these types built earlier or later have no row.",
+          "issue": "In a crash, a front seat belt may stay slack instead of being pulled tight. The pretensioner that should do this has to be fired by an igniter, and the amount of igniter mix was set wrongly for some of them. Such an igniter may not fire properly, and then the pretensioner does not work.\n\nThe notice concerns only this extra tightening. It does not say that the belt itself fails to hold.",
+          "checks": [
+            "First, enter the chassis number in Honda's recall lookup and look for recall 3999. It lists Freed and Freed+ cars built from 30 September to 5 November 2016, whose front seat belts may not tighten in a crash. A repair done since 2026-04-01 is shown there as \"実施済\" (done).",
+            "If recall 3999 is listed without \"実施済\", look for proof of an earlier repair: a dealer record with the number 3999, or a sticker \"No.3999\" near the striker of the driver's door. Only repairs up to 2020-10-31 left such a sticker. Honda's free recall line (0120-280524) can also tell you whether a recall was done. Without proof, treat the recall as open and have it done before you take the car over. This is this project's advice; the repair is free.",
+            "For a repair up to March 2026, Honda's drawing for recall 3999 shows a mark: the bolt at the lower anchor of a replaced front belt has a head with green paint. Look on both sides. Only one green bolt can be right, because the recall replaces both front belts or just one. For a repair done since 2026-04-01, \"実施済\" (done) in Honda's lookup takes the place of the paint.",
+            "A front belt that rolls up and locks normally does not prove that recall 3999 was done. The part in question works only in a crash.",
+            "Ask for the numbers. A record for one recall says nothing about the others: Freeds of 2016 without the hybrid system (GB5, GB6) can also be in recall 4274 (brake master cylinder).",
+            "Do not go by the model year or the first registration. A car built in autumn 2016 can have been registered in 2017. A chassis number inside a range is not proof that the car is covered."
+          ]
+        },
+        "ja": {
+          "title": "ホンダ フリード・フリード+ GB5〜GB8（2016年9月〜11月製作） — 前席シートベルトのリコール（衝突のときにベルトが引き締まらないおそれ）",
+          "path": "data/known-issues/honda-freed-gb5-gb8-front-seat-belt.ja.html",
+          "scope": "- **車種:** リコール3999（2017年2月23日届出）の対象は6,740台で、すべてフリードかフリード+です。DBA-GB5が1,962台、DBA-GB6が214台、ハイブリッド車のDAA-GB7が3,942台、DAA-GB8が622台です。\n- **エンジン/部位:** 前席のシートベルトのうち、プリテンショナーという装置。衝突した瞬間に、小さな火薬の力でベルトを引き込みます。\n- **生産時期:** GB5は2016年10月3日〜11月5日、GB6は2016年10月4日〜10月24日、GB7とGB8は2016年9月30日〜10月31日です。どれも製作日で、登録日ではありません。車台番号の範囲の一部に、修理のいらない車も含まれることを、ホンダは注記しています。\n- **仕向け:** 日本。この期間より前や後に作られた車の行はありません。",
+          "issue": "衝突のときに、前席のシートベルトが引き締められず、緩いままになるおそれがあります。ベルトを引き込むプリテンショナーは、点火の装置で動きます。一部の車では、この装置に使う点火薬の量の設定が正しくありません。うまく点火せず、プリテンショナーが働かないことがあります。\n\n届出が取り上げているのは、このときの引き込みだけです。ベルトそのものが体を止めないとは書かれていません。",
+          "checks": [
+            "まず、ホンダのリコール検索に車台番号を入力し、リコール3999を探す。対象は、2016年9月30日〜11月5日に作られたフリードとフリード+で、衝突のときに前席のシートベルトが引き締まらないおそれがある。2026年4月1日以降に行った改善は「実施済」と表示される。",
+            "3999が「実施済」の表示なしで出てきたら、それより前に改善を受けた証拠を探す。3999の番号が入った販売店の作業記録か、運転席ドアの開口部にある金具の近くに貼られた「No.3999」のステッカーである。このステッカーが貼られたのは、2020年10月31日までの改善だけである。済んでいるかどうかは、ホンダのリコール専用の無料電話（0120-280524）でも確かめられる。証拠がなければ未実施と考え、引き渡しの前に改善を受けてもらう。これは本プロジェクトの助言である。修理は無料。",
+            "2026年3月までの改善では、リコール3999の図に示された目印も付く。交換した前席ベルトの下側の固定部分を留める、頭に緑色のペイントを塗ったボルトである。左右とも見る。交換するのは両側の場合と片側だけの場合があるので、緑色が片側だけでもおかしくない。2026年4月1日以降の改善では、ペイントの代わりに、ホンダの検索の「実施済」が目印になる。",
+            "前席のベルトが普通に巻き取られ、ロックもしても、リコール3999が済んだ証拠にはならない。問題の部品が働くのは、衝突のときだけである。",
+            "届出番号で確かめる。1つのリコールの記録は、ほかのリコールが済んだ証拠にならない。ハイブリッドではない2016年製のフリード（GB5・GB6）は、リコール4274（ブレーキマスターシリンダー）の対象でもありうる。",
+            "年式や初度登録の時期だけで判断しない。2016年の秋に作られた車が、2017年に登録されていることもある。車台番号が範囲内でも、対象とは限らない。"
           ]
         }
       }

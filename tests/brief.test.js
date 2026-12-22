@@ -504,9 +504,9 @@ test('Honda recall 5823 (redo of faulty fuel-pump recall work) joins the six fue
   for (const [vehicle, oldest] of [['nbox', 'honda-nbox-jf3-jf4-fuel-pump'], ['fit-gk-gp', 'honda-fit-gk-gp-fuel-pump'],
     ['freed-gb', 'honda-freed-gb5-gb8-fuel-pump'], ['vezel-ru', 'honda-vezel-ru-fuel-pump'],
     ['nwgn-jh', 'honda-nwgn-jh-fuel-pump'], ['stepwgn-rp', 'honda-stepwgn-rp-fuel-pump']]) {
-    // The i-DCD recalls and campaign, 4274 (brakes), 558 (tailgate) and the seat belt recall 4755 came before it and have their own tests.
+    // The i-DCD recalls and campaign, 4274 (brakes), 558 (tailgate) and the seat belt recalls 3999 and 4755 came before it and have their own tests.
     const older = ['honda-idcd-dct-judder', 'honda-idcd-first-gear-clutch', 'honda-stepwgn-freed-brake-master-cylinder', 'honda-stepwgn-nbox-plus-tailgate-stay',
-      'honda-rear-seat-belt-retractor'];
+      'honda-rear-seat-belt-retractor', 'honda-freed-gb5-gb8-front-seat-belt'];
     const others = ids(vehicle).filter(id => !older.includes(id));
     assert.equal(others.at(-1), oldest, vehicle);
     // Only the N-WGN profile has a newer notice (5927, see its own test).
@@ -756,18 +756,18 @@ test('Honda recall 4274 (brake master cylinder) covers Step WGN RP1 to RP4 from 
       if (year === last + 1) continue; // a car can be registered in the year after it was built
       const r = select(type, year);
       assert.deepEqual([has(r.references), has(r.omitted)], [year <= last, year > last], type + '/' + year);
-      // Every other notice of these cars is newer.
-      if (year <= last) assert.equal(r.references.at(-1).id, entry, type + '/' + year);
+      // Every other notice of these cars is newer, except 3999 (front seat belts of the Freed built in autumn 2016).
+      if (year <= last) assert.equal(r.references.filter(x => x.id !== 'honda-freed-gb5-gb8-front-seat-belt').at(-1).id, entry, type + '/' + year);
     }
   }
-  // The hybrids have no row. The Step WGN hybrid keeps its years, and a Freed hybrid of 2016 has only the longer clutch warranty.
+  // The hybrids have no row. The Step WGN hybrid keeps its years, and a Freed hybrid of 2016 has only recall 3999 and the longer clutch warranty.
   assert.equal(select('6AA-RP5', 2016).status, 'outside-years');
-  for (const type of ['DAA-GB7', 'DAA-GB8']) assert.deepEqual(select(type, 2016).references.map(x => x.id), ['honda-idcd-first-gear-clutch'], type);
+  for (const type of ['DAA-GB7', 'DAA-GB8']) assert.deepEqual(select(type, 2016).references.map(x => x.id), ['honda-freed-gb5-gb8-front-seat-belt', 'honda-idcd-first-gear-clutch'], type);
   for (const type of ['6AA-RP5', 'DAA-GB7', 'DAA-GB8']) {
     assert.ok(!has(select(type, 2017).references) && has(select(type, 2017).omitted), type);
   }
-  // Freed cars of 2016 have only this reference: the fuel pump recalls start with builds of 2017.
-  assert.deepEqual(select('DBA-GB5', 2016).references.map(x => x.id), [entry]);
+  // Freed cars of 2016 have only this reference and recall 3999: the fuel pump recalls start with builds of 2017.
+  assert.deepEqual(select('DBA-GB5', 2016).references.map(x => x.id), [entry, 'honda-freed-gb5-gb8-front-seat-belt']);
   assert.ok(!has(select('DBA-RP3', 2016, 'other').references));
   const { en, ja } = data.entries[entry].localized;
   assert.match(en.title, /\(stopping distance may get longer\)$/);
@@ -782,6 +782,27 @@ test('Honda recall 4274 (brake master cylinder) covers Step WGN RP1 to RP4 from 
       /運転席ドアの下のヒンジで、上のボルトの頭に付く黄色いペイント/, /車検に通ったことは、リコール4274の証拠にならない/,
       /試乗で普通にブレーキが効いても、リコール4274が済んだ証拠にはならない/]]) {
     for (const [vehicle, year] of [['DBA-RP3', '2016'], ['DBA-GB5', '2017']]) {
+      const brief = makeBrief(data, { vehicle, year, market: 'Japan', task: 'buy', lang }, options);
+      for (const text of [brief.text, brief.worksheetText]) for (const pattern of patterns) assert.match(text, pattern);
+    }
+  }
+});
+test('Honda recall 3999 (front seat belts) covers the four Freed codes built in autumn 2016', () => {
+  const entry = 'honda-freed-gb5-gb8-front-seat-belt';
+  const at = (vehicle, year, market = 'Japan') => place(selectReferences(data, { vehicle, year: String(year), market }), entry);
+  // Rows: 2016-09-30 to 2016-11-05. A car of autumn 2016 can have been registered in 2017.
+  for (const type of ['DBA-GB5', 'DBA-GB6', 'DAA-GB7', 'DAA-GB8']) for (let year = 2015; year <= 2020; year += 1) assert.equal(at(type, year), rowYears(2016, 2016, year), type + '/' + year);
+  assert.equal(at('DAA-GB7', 2016, 'other'), null);
+  const { en: enEntry, ja: jaEntry } = data.entries[entry].localized;
+  assert.match(enEntry.title, /\(belt may not tighten in a crash\)$/);
+  assert.match(enEntry.checks[0], /^First, enter the chassis number in Honda's recall lookup and look for recall 3999\. .* front seat belts may not tighten in a crash/);
+  assert.match(jaEntry.checks[0], /^まず、ホンダのリコール検索に車台番号を入力し、リコール3999を探す。.*前席のシートベルトが引き締まらないおそれがある/);
+  // A mark on one side only is no sign of an unfinished repair, and a belt that feels normal is no proof.
+  for (const [lang, ...patterns] of [
+    ['en', /Notice IDs: 3999 \(filed 2017-02-23(?:, for cars built in 2016 or earlier)?\)/, /the bolt at the lower anchor of a replaced front belt has a head with green paint/, /Only one green bolt can be right/,
+      /A front belt that rolls up and locks normally does not prove that recall 3999 was done/],
+    ['ja', /届出番号: 3999（2017年2月23日届出(?:、2016年までに製造された車が対象)?）/, /頭に緑色のペイントを塗ったボルト/, /緑色が片側だけでもおかしくない/, /ロックもしても、リコール3999が済んだ証拠にはならない/]]) {
+    for (const [vehicle, year] of [['DBA-GB5', '2016'], ['DAA-GB8', '2017']]) {
       const brief = makeBrief(data, { vehicle, year, market: 'Japan', task: 'buy', lang }, options);
       for (const text of [brief.text, brief.worksheetText]) for (const pattern of patterns) assert.match(text, pattern);
     }
@@ -830,7 +851,7 @@ test('Honda improvement measures 558 and 614 (tailgate stays) cover the Step WGN
 test('Honda improvement measures 683, 684 and 693 (brake operating simulator) cover only the hybrid codes and the years of the rows', () => {
   const entry = 'honda-brake-operating-simulator', rework = 'honda-fuel-pump-recall-rework';
   const older = ['honda-idcd-dct-judder', 'honda-idcd-first-gear-clutch', 'honda-stepwgn-freed-brake-master-cylinder', 'honda-stepwgn-nbox-plus-tailgate-stay',
-    'honda-rear-seat-belt-retractor'];
+    'honda-rear-seat-belt-retractor', 'honda-freed-gb5-gb8-front-seat-belt'];
   const select = (vehicle, year) => selectReferences(data, { vehicle, year: year && String(year), market: 'Japan' });
   const ids = (...args) => select(...args).references.map(x => x.id);
   // Rows: GP5/GP6 2018-07 to 2019-09, GB7/GB8 2018-07 to 2022-02, RU3/RU4 2018-07 to 2021-02, RP5 2018-07 to 2021-12.
@@ -1197,7 +1218,7 @@ test('every reviewed recall and improvement measure says how to tell a finished 
     'says that this repair leaves no mark on the car': { applies: notices => notices.every(([, date]) => date >= '2026-04-01'),
       en: [/leaves no mark on the car/], ja: [/車に目印が付かない/] },
     'describes the mark that the maker put on the car until March 2026': { applies: notices => notices.some(([, date]) => date < '2026-04-01'),
-      en: [/\b(?:yellow|white|gold|silver|blue|red)\b/, /\b(?:paint|pen|stickers?)\b/], ja: [/黄|白|金色|銀色|青|赤/, /ペイント|ペン|ステッカー|シール/] },
+      en: [/\b(?:yellow|white|gold|silver|blue|red|green)\b/, /\b(?:paint|pen|stickers?)\b/], ja: [/黄|白|金色|銀色|青|赤|緑/, /ペイント|ペン|ステッカー|シール/] },
     // Improvement measures (改-) had no such sticker.
     'names the sticker with the recall number, used until October 2020': { applies: notices => notices.some(([number, date]) => date < '2020-11-01' && !number.startsWith('改-')),
       en: [/2020-10-31|October 2020/, /sticker (?:with (?:the|this) (?:recall |notice |same )?number|"No\.\d+")/, /striker/],

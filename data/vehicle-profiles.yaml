@@ -875,6 +875,7 @@ profiles:
     - 2022
   entry_ids:
   - honda-stepwgn-freed-brake-master-cylinder
+  - honda-freed-gb5-gb8-front-seat-belt
   - honda-idcd-first-gear-clutch
   - honda-freed-gb5-gb8-fuel-pump
   - honda-brake-operating-simulator
@@ -890,6 +891,12 @@ profiles:
       years:
       - 2016
       - 2018
+    # 3999 rows: GB5 2016-10-03 to 2016-11-05, GB6 in October 2016, GB7 and GB8 2016-09-30 to 2016-10-31.
+    honda-freed-gb5-gb8-front-seat-belt:
+    - {code: GB5, years: [2016, 2016]}
+    - {code: GB6, years: [2016, 2016]}
+    - {code: GB7, years: [2016, 2016]}
+    - {code: GB8, years: [2016, 2016]}
     # The longer clutch warranty lists GB7 from 2016-09-15 to 2017-11-24 and GB8 from 2016-09-16 to 2017-08-25.
     honda-idcd-first-gear-clutch:
     - code: GB7

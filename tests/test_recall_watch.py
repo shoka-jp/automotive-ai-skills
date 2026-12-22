@@ -236,6 +236,15 @@ class Matching(unittest.TestCase):
         self.assertEqual(rw.match_profiles([honda('DBA-FC1', '2019-09-02', '2019-09-04')], self.profiles), [])
         self.assertEqual(rw.indexed_campaigns(rw.repo_index())['4755'], ['honda-rear-seat-belt-retractor'])
 
+    def test_honda_3999_rows_match_the_four_freed_codes(self):
+        # Front seat belts: six rows, two of them for each of GB5 and GB7.
+        honda = lambda code, start, end: {**self.row(code, start, end), 'maker': 'ホンダ'}
+        rows = [honda('DBA-GB5', '2016-10-03', '2016-11-05'), honda('DBA-GB5', '2016-10-07', '2016-10-25'), honda('DBA-GB6', '2016-10-04', '2016-10-24'),
+                honda('DAA-GB7', '2016-09-30', '2016-10-31'), honda('DAA-GB7', '2016-10-07', '2016-10-25'), honda('DAA-GB8', '2016-09-30', '2016-10-31')]
+        self.assertEqual({(h['profile'], h['code'], h['overlap']) for h in rw.match_profiles(rows, self.profiles)},
+                         {('freed-gb', code, True) for code in ('GB5', 'GB6', 'GB7', 'GB8')})
+        self.assertEqual(rw.indexed_campaigns(rw.repo_index())['3999'], ['honda-freed-gb5-gb8-front-seat-belt'])
+
     def test_honda_4274_rows_match_the_petrol_step_wgn_and_freed(self):
         # Brake master cylinder, filed 2018-05-31: first and last date of each type over all 19 rows.
         honda = lambda code, start, end: {**self.row(code, start, end), 'maker': 'ホンダ'}

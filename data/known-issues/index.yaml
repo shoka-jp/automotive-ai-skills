@@ -2016,3 +2016,28 @@ entries:
     files:
       en: daihatsu-tanto-la600s-airbag-computer.md
       ja: daihatsu-tanto-la600s-airbag-computer.ja.md
+  - id: honda-freed-gb5-gb8-front-seat-belt
+    title: Honda Freed and Freed+ GB5–GB8 built in September to November 2016 — front seat belt recall (belt may not tighten in a crash)
+    make: Honda
+    platform: GB5 / GB6 / GB7 / GB8
+    models: Freed; Freed+; Freed Hybrid; Freed+ Hybrid
+    years: 2016 (30 September to 5 November builds)
+    severity: critical
+    tags:
+    - seat-belt
+    - recall
+    - minivan
+    - hybrid
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '3999'
+    filed:
+      '3999': '2017-02-23'
+    source_urls:
+    - https://www.honda.co.jp/recall/auto/info/170223_3999.html
+    last_verified: '2026-12-23'
+    files:
+      en: honda-freed-gb5-gb8-front-seat-belt.md
+      ja: honda-freed-gb5-gb8-front-seat-belt.ja.md
