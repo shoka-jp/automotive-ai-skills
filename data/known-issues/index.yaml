@@ -1292,3 +1292,26 @@ entries:
     files:
       en: daihatsu-tanto-la600s-rear-brake-adjuster.md
       ja: daihatsu-tanto-la600s-rear-brake-adjuster.ja.md
+  - id: toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter
+    title: Toyota Aqua NHP10 and Sienta Hybrid NHP170G built in 2018 — DC-DC converter recall (12 V battery not charged, car may stop)
+    make: Toyota
+    platform: NHP10 / NHP10H / NHP170G
+    models: Aqua; Sienta Hybrid
+    years: 2018 (code-specific subranges)
+    severity: critical
+    tags:
+    - hybrid
+    - dc-dc-converter
+    - 12v-battery
+    - recall
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '4522'
+    source_urls:
+    - https://toyota.jp/recall/2019/0626_3.html
+    last_verified: '2026-12-23'
+    files:
+      en: toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter.md
+      ja: toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter.ja.md

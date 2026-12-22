@@ -783,6 +783,31 @@ test('Daihatsu recall 4470 (Tanto rear drum brake adjuster) covers 2016 and 2017
   for (const text of [/届出番号: 4471/, /届出番号: 4470/, /2019年4月11日届出/, /No\.4470のステッカー/, /同じ日に届け出られた4471と取り違えない/,
     /「ブレーキのリコール」というだけでなく、届出番号を聞く/]) assert.match(ja.text, text);
 });
+test('Toyota recall 4522 (DC-DC converter) covers the hybrid Aqua and Sienta built in 2018 only', () => {
+  const entry = 'toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter';
+  const select = (vehicle, year, market = 'Japan') => selectReferences(data, { vehicle, year: String(year), market });
+  const attached = (...input) => select(...input).references.some(x => x.id === entry);
+  for (const [type, profile] of [['DAA-NHP10', 'aqua'], ['DAA-NHP10H', 'aqua'], ['DAA-NHP170G', 'sienta-170'], ['6AA-NHP170G', 'sienta-170']]) {
+    assert.equal(resolveProfile(data, type)?.id, profile, type);
+    for (let year = 2015; year <= 2021; year += 1) assert.equal(attached(type, year), year === 2018, type + '/' + year);
+  }
+  // The petrol Sienta has no row, and the other models of the notice have no profile.
+  for (const type of ['DBA-NSP170G', '3BA-NSP172G', 'DBA-NCP175G']) {
+    assert.equal(select(type, 2018).status, 'candidate', type);
+    assert.ok(!attached(type, 2018), type);
+  }
+  for (const name of ['DAA-NKE165', 'DAA-NKE165G', 'DAA-NHP130', 'DAA-NTP10', 'Vitz', 'ヴィッツ', 'JPN TAXI']) {
+    assert.equal(resolveProfile(data, name), null, 'must not guess: ' + name);
+  }
+  assert.ok(!attached('DAA-NHP10', 2018, 'other'));
+  const en = makeBrief(data, { vehicle: 'DAA-NHP10', year: '2018', market: 'Japan', task: 'buy' }, options);
+  for (const text of [/Notice IDs: 4522/, /filed 2019-06-26/, /First, enter the chassis number in Toyota's recall lookup and look for recall 4522/,
+    /whether the converter was only checked or also replaced\. Both complete the recall\. A new 12 V battery does not\./,
+    /yellow paint to the left of its first character belongs to recall 4521/]) assert.match(en.text, text);
+  const ja = makeBrief(data, { vehicle: 'DAA-NHP170G', year: '2018', market: 'Japan', task: 'recall', lang: 'ja' }, options);
+  for (const text of [/届出番号: 4522/, /届出番号: 5416/, /2019年6月26日届出/, /補機バッテリーの交換は、このリコールの作業ではない/,
+    /シエンタ ハイブリッドでは、4521も探す/, /警告灯がついている車は、自分で運転して持ち込まない/]) assert.match(ja.text, text);
+});
 test('two-letter type prefixes of older cars are read, but only before a letter', () => {
   // Notice 5920 lists LA-SE3P and UA-GG3P. The code field used to answer that such a code does not match.
   for (const value of ['LA-SE3P', 'la-se3p', 'ＬＡ－ＳＥ３Ｐ']) {

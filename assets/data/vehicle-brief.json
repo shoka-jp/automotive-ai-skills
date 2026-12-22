@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "library_entry_count": 56,
+  "library_entry_count": 57,
   "profiles": [
     {
       "id": "nbox",
@@ -741,8 +741,27 @@
         }
       ],
       "entry_ids": [
-        "toyota-aqua-nhp10-brake-actuator"
-      ]
+        "toyota-aqua-nhp10-brake-actuator",
+        "toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter"
+      ],
+      "entry_windows": {
+        "toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter": [
+          {
+            "code": "NHP10",
+            "years": [
+              2018,
+              2018
+            ]
+          },
+          {
+            "code": "NHP10H",
+            "years": [
+              2018,
+              2018
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "prius-50",
@@ -1291,8 +1310,20 @@
         }
       ],
       "entry_ids": [
-        "toyota-sienta-170-parking-brake-pillar-clip"
-      ]
+        "toyota-sienta-170-parking-brake-pillar-clip",
+        "toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter"
+      ],
+      "entry_windows": {
+        "toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter": [
+          {
+            "code": "NHP170G",
+            "years": [
+              2018,
+              2018
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "spacia-mk53s",
@@ -3368,6 +3399,47 @@
             "実施状況の「*」表示は修理完了の証明ではない。実際の点検・修理記録を求める。",
             "該当する警告灯の点灯継続歴と診断内容を確認する。現在消灯していることと修理実施は別。",
             "正確な型式・製作日・現在の条件をトヨタへ個別確認する。公開する質問に車台番号全体を記載しない。"
+          ]
+        }
+      }
+    },
+    "toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter": {
+      "id": "toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter",
+      "evidence_type": "recall",
+      "campaign_ids": [
+        "4522"
+      ],
+      "source_urls": [
+        "https://toyota.jp/recall/2019/0626_3.html"
+      ],
+      "last_verified": "2026-12-23",
+      "localized": {
+        "en": {
+          "title": "Toyota Aqua NHP10 and Sienta Hybrid NHP170G built in 2018 — DC-DC converter recall (12 V battery not charged, car may stop)",
+          "path": "data/known-issues/toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter.html",
+          "scope": "- **Vehicles:** Recall 4522 (filed 2019-06-26) covers 19,618 hybrid cars. This entry is about the Aqua DAA-NHP10 and DAA-NHP10H (11,748 cars) and the Sienta Hybrid DAA-NHP170G and 6AA-NHP170G (2,497). The notice also lists the Corolla Axio DAA-NKE165 (773), the Corolla Fielder DAA-NKE165G (2,345), the Vitz DAA-NHP130 (1,560) and the JPN TAXI DAA-NTP10 (695). The petrol Sienta has no row.\n- **Engines/components:** Hybrid system: the DC-DC converter, which is built into the inverter in the engine bay.\n- **Production window:** Aqua 2018-02-06 to 2018-10-31; Sienta Hybrid 2018-02-06 to 2018-09-17. The whole notice runs from 2018-02-06 to 2018-11-15. Toyota notes that the chassis ranges include cars that are not covered, and that the production period differs from the time of purchase.\n- **Markets:** Japan.",
+          "issue": "In a hybrid car, the DC-DC converter does the job of an alternator: it charges the 12 V battery that feeds the electronics. In some of these converters the control board was not soldered well enough, because the production equipment was not kept under proper control. Warming up and cooling down, again and again, can then make the solder come off. From that moment the 12 V battery is no longer charged, and a warning light comes on. At worst the hybrid system shuts down and the car cannot be driven any further.",
+          "checks": [
+            "First, enter the chassis number in Toyota's recall lookup and look for recall 4522. If it is open, the work is free. This project's advice: have a Toyota dealer do it before you rely on the car, and do not drive it there yourself if a warning light is on. If it is done, ask for the record. If the lookup does not name it although type and build date fit, ask a dealer whether the car is covered.",
+            "Ask for the dealer record. It should name recall 4522 and say whether the converter was only checked or also replaced. Both complete the recall. A new 12 V battery does not.",
+            "Sienta Hybrid: look for recall 4521 as well. Toyota filed it on the same day for 137,016 Sienta Hybrids built 2015-05-07 to 2018-09-03: in very heavy rain, water can get into the engine and at worst break it. Its repair is a waterproof cover on the engine and seals at the cowl, and it has nothing to do with the converter. This project has no entry about it yet.",
+            "For finished cars, Toyota's drawing shows yellow paint to the right of the chassis number that is stamped on the car. On a Sienta, yellow paint to the left of its first character belongs to recall 4521. Repairs up to 2020-10-31 also left a recall sticker with the recall number, usually near the striker of the driver's door. Trust the lookup and the record more than a mark.",
+            "Aqua: the service campaign for the brake actuator is a different matter with its own record.",
+            "Go by the build date and not by the year of purchase or first registration. A chassis number inside a range is not proof that the car is covered."
+          ]
+        },
+        "ja": {
+          "title": "トヨタ アクア NHP10・シエンタ ハイブリッド NHP170G（2018年製） — DC-DCコンバーターのリコール（補機バッテリーが充電されず、走れなくなるおそれ）",
+          "path": "data/known-issues/toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter.ja.html",
+          "scope": "- **車種:** 届出4522（2019年6月26日届出）の対象は、ハイブリッド車19,618台です。この資料で扱うのは、アクアのDAA-NHP10・DAA-NHP10H（11,748台）と、シエンタ ハイブリッドのDAA-NHP170G・6AA-NHP170G（2,497台）です。届出にはほかに、カローラアクシオのDAA-NKE165（773台）、カローラフィールダーのDAA-NKE165G（2,345台）、ヴィッツのDAA-NHP130（1,560台）、JPN TAXIのDAA-NTP10（695台）が載っています。ガソリン車のシエンタは載っていません。\n- **エンジン/部位:** ハイブリッドシステム。エンジンルームのインバーターに組み込まれたDC-DCコンバーター（電圧変換装置）。\n- **生産時期:** アクアは2018年2月6日〜2018年10月31日、シエンタ ハイブリッドは2018年2月6日〜2018年9月17日です。届出全体では2018年2月6日〜2018年11月15日です。トヨタは、車台番号の範囲に対象でない車も含まれることと、製作期間が購入の時期と違うことを注記しています。\n- **仕向け:** 日本。",
+          "issue": "ハイブリッド車では、電装品に電気を送る補機バッテリー（12V）を、DC-DCコンバーターが充電しています。ガソリン車のオルタネーターに当たる役目です。この部品の一部に、制御基板のはんだ付けが足りないものがあります。生産設備の管理に問題があったためです。はんだは、使ううちに温まったり冷えたりを繰り返すと、はがれることがあります。はがれると補機バッテリーが充電されなくなり、警告灯がつきます。最悪の場合は、ハイブリッドシステムが止まり、走れなくなるおそれがあります。",
+          "checks": [
+            "まず、トヨタのリコール等情報対象車両検索に車台番号を入力し、4522を探す。未実施なら、作業は無料である。本プロジェクトの助言：普段使いを始める前に販売店で受ける。警告灯がついている車は、自分で運転して持ち込まない。実施済みなら記録を求める。型式と製作日が合うのに検索結果に出ないときは、対象かどうかを販売店に確認する。",
+            "販売店の記録を求める。リコール4522であることと、製造番号を調べただけか、コンバーターを交換したかを確かめる。どちらでもリコールは完了している。補機バッテリーの交換は、このリコールの作業ではない。",
+            "シエンタ ハイブリッドでは、4521も探す。同じ日に届け出られ、対象は2015年5月7日〜2018年9月3日に作られた137,016台である。集中豪雨などで水がエンジンに入り、最悪の場合はエンジンが壊れるおそれがある。対策はエンジンの防水カバーとシール材で、コンバーターとは関係がない。このプロジェクトには、まだ4521の資料がない。",
+            "改善が済んだ車には、トヨタの図によると、車体に打刻された車台番号の右側に黄色いペイントが塗られる。シエンタで番号の1桁目の左にある黄色いペイントは、4521の目印である。2020年10月31日までの改善では、届出番号の書かれたリコールステッカーも貼られた。代表的な位置は、運転席ドアの開口部にある金具（ドアストライカー）の近くである。目印よりも、検索結果と記録を頼りにする。",
+            "アクアのブレーキアクチュエータのサービスキャンペーンは、これとは別のもので、記録も別になる。",
+            "購入した年や初度登録年ではなく、製作日で判断する。車台番号が範囲内でも、対象とは限らない。"
           ]
         }
       }

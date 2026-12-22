@@ -249,6 +249,17 @@ class Matching(unittest.TestCase):
         others = [{**self.row('DBA-LA600F', '2016-11-02', '2017-05-18'), 'maker': 'スバル'}, {**self.row('DBA-LA700A', '2016-11-07', '2017-05-23'), 'maker': 'トヨタ'}]
         self.assertEqual(rw.match_profiles(others, self.profiles), [])
 
+    def test_toyota_4522_rows_match_the_aqua_and_the_hybrid_sienta(self):
+        # DC-DC converter: seven rows; the Aqua row prints NHP10 and NHP10H together, the Sienta row two prefixes.
+        toyota = lambda code, start, end: {**self.row(code, start, end), 'maker': 'トヨタ'}
+        rows = [toyota('DAA-NHP10', '2018-08-10', '2018-10-31'), toyota('DAA-NHP10H', '2018-02-06', '2018-10-12'),
+                toyota('DAA-NHP170G', '2018-02-06', '2018-09-17')]
+        self.assertEqual([(h['profile'], h['code'], h['overlap']) for h in rw.match_profiles(rows, self.profiles)],
+                         [('aqua', 'NHP10', True), ('aqua', 'NHP10H', True), ('sienta-170', 'NHP170G', True)])
+        others = [toyota(code, '2018-02-06', '2018-11-15') for code in ('DAA-NKE165', 'DAA-NKE165G', 'DAA-NHP130', 'DAA-NTP10')]
+        self.assertEqual(rw.match_profiles(others, self.profiles), [])
+        self.assertEqual(rw.indexed_campaigns(rw.repo_index())['4522'], ['toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter'])
+
     def test_mazda_5920_rows_match_the_profile_of_their_code(self):
         # Recall 5920: first and last production date of each code over all 26 rows of the notice.
         built = {'SE3P': ('2003-02-17', '2012-06-22'), 'ER3P': ('2006-10-19', '2009-07-24'),

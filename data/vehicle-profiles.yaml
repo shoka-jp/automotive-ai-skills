@@ -490,6 +490,18 @@ profiles:
     - 2021
   entry_ids:
   - toyota-aqua-nhp10-brake-actuator
+  - toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter
+  entry_windows:
+    # 4522 rows: NHP10 and NHP10H share two chassis ranges, 2018-02-06 to 2018-10-12 and 2018-08-10 to 2018-10-31.
+    toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter:
+    - code: NHP10
+      years:
+      - 2018
+      - 2018
+    - code: NHP10H
+      years:
+      - 2018
+      - 2018
 - id: prius-50
   label:
     en: Toyota Prius ZVW50/ZVW51/ZVW55
@@ -848,6 +860,14 @@ profiles:
     - 2021
   entry_ids:
   - toyota-sienta-170-parking-brake-pillar-clip
+  - toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter
+  entry_windows:
+    # 4522 row: NHP170G (hybrid) 2018-02-06 to 2018-09-17. The petrol codes have no row.
+    toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter:
+    - code: NHP170G
+      years:
+      - 2018
+      - 2018
 - id: spacia-mk53s
   label:
     en: Suzuki Spacia MK53S

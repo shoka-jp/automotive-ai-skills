@@ -86,6 +86,7 @@
 | [マツダ CX-7 ER3P・アテンザ（GH系） — 助手席のタカタ製エアバッグのリコール（インフレータが壊れるおそれ）](./mazda-cx7-atenza-gh-takata-passenger-airbag.ja.md)([EN](./mazda-cx7-atenza-gh-takata-passenger-airbag.md)) | 日本仕様：CX-7 ER3P（2006〜2009年）、アテンザのGH系（2007〜2009年）。3938と4291で、5920より前の1回目の交換。正確な製作範囲は本文参照 | 致命的 |
 | [スバル フォレスター SKE・XV GTE — リヤスタビライザーのボルトのリコール（ボルトが緩むおそれ）](./subaru-forester-ske-xv-gte-rear-stabilizer-bolts.ja.md)([EN](./subaru-forester-ske-xv-gte-rear-stabilizer-bolts.md)) | 日本仕様：フォレスターの5AA-SKE、XVの5AA-GTE（2018年8月〜2019年5月製。フォレスターのSK9、XVのGT3・GT7も載っている。正確な製作範囲は本文参照） | 重大 |
 | [ダイハツ タント LA600S/LA610S — 後輪ドラムブレーキの自動調整機構のリコール（働かなくなるおそれ）](./daihatsu-tanto-la600s-rear-brake-adjuster.ja.md)([EN](./daihatsu-tanto-la600s-rear-brake-adjuster.md)) | 日本仕様：LA600S・LA610S（2016年11月〜2017年5月製。ダイハツのほかの9車種と、トヨタ・スバルが売る同じ系統の車も載っている。正確な製作範囲は本文参照） | 重大 |
+| [トヨタ アクア NHP10・シエンタ ハイブリッド NHP170G（2018年製） — DC-DCコンバーターのリコール（補機バッテリーが充電されず、走れなくなるおそれ）](./toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter.ja.md)([EN](./toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter.md)) | 日本仕様：アクアのNHP10・NHP10H、シエンタ ハイブリッドのNHP170G（2018年2月〜10月製。カローラアクシオとフィールダーのNKE165、ヴィッツのNHP130、JPN TAXIも載っている。正確な製作範囲は本文参照） | 致命的 |
 
 *(この一覧は手動管理です — エントリ追加のPRでは同時にこの表にも行を追加してください。)*
 
