@@ -7,8 +7,8 @@
 # brief shows only the numbers that can apply to the car. [] means that a notice has no row for
 # this car. Take the windows from the rows of the notices, and make them wider when in doubt:
 # a number left out by mistake is worse than one too many.
-# In the year after its last build year a reference stays, and the brief says "for cars built up
-# to 2008". That year is the last one of the window, or of the variant if there is no window.
+# In the year after its last build year a reference stays, and the brief says "for cars built in
+# 2008 or earlier". That year is the last one of the window, or of the variant if there is no window.
 schema_version: 1
 profiles:
 - id: nbox
