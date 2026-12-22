@@ -1224,6 +1224,33 @@ test('Mazda recalls 3585, 3580, 3769, 4594 and 4595 (Takata airbags) join the RX
   assert.doesNotMatch(late.text, /Notice IDs: 3580/);
   assert.match(late.text, /### Not attached[\s\S]*3585/);
 });
+test('Mazda recalls 3938 and 4291 (Takata passenger airbag) join the CX-7 and the Atenza GH before recall 5920', () => {
+  const entry = 'mazda-cx7-atenza-gh-takata-passenger-airbag', again = 'mazda-rx8-atenza-cx7-airbag-inflator';
+  const select = (vehicle, year, market = 'Japan') => selectReferences(data, { vehicle, year: String(year), market });
+  for (const [type, profile, first, last] of [['CBA-ER3P', 'cx7-er3p', 2006, 2009],
+    ...['CBA-GH5AP', 'CBA-GH5AS', 'CBA-GH5AW'].map(t => [t, 'atenza-gh', 2008, 2009]),
+    ...['DBA-GH5FP', 'DBA-GH5FS', 'DBA-GH5FW', 'DBA-GHEFP', 'DBA-GHEFS', 'DBA-GHEFW'].map(t => [t, 'atenza-gh', 2007, 2009])]) {
+    assert.equal(resolveProfile(data, type)?.id, profile, type);
+    for (let year = 2005; year <= 2013; year += 1) {
+      // The first replacement stands before the second one, and both have the same years for these cars.
+      const ids = select(type, year).references.map(x => x.id).filter(id => [entry, again].includes(id));
+      assert.deepEqual(ids, year >= first && year <= last ? [entry, again] : [], type + '/' + year);
+    }
+  }
+  // The RX-8 and the older Atenza are in recall 5920 too, but their first replacement has other numbers.
+  for (const [type, year] of [['ABA-SE3P', 2008], ['DBA-GG3S', 2006]]) assert.ok(!select(type, year).references.some(x => x.id === entry), type);
+  assert.equal(select('CBA-ER3P', 2008, 'other').references.length, 0);
+  const en = makeBrief(data, { vehicle: 'CX-7', year: '2008', market: 'Japan', task: 'buy' }, options);
+  for (const text of [/Notice IDs: 3938, 4291/, /Notice IDs: 5920/, /filed 2016-11-25/, /filed 2018-06-28/, /at least 18 deaths worldwide/,
+    /First, before any test drive, enter the chassis number[^\n]*leave the front passenger seat empty until you have an answer\.\n- "The Takata recall was done" is not enough/,
+    /If the airbag was only switched off, the recall is still open\./, /none of the three recalls stops the inspection while it is open/,
+    /The other four do not, among them 3938 and 4291/, /A recall sticker with the number 3938 or 4291 says more/]) assert.match(en.text, text);
+  const ja = makeBrief(data, { vehicle: 'CBA-GH5AW', year: '2009', market: 'Japan', task: 'recall', lang: 'ja' }, options);
+  for (const text of [/届出番号: 3938, 4291/, /2016年11月25日届出/, /2018年6月28日届出/, /全世界で少なくとも18人/,
+    /試乗より先に、まずマツダのリコール等情報検索に車台番号を入力し[^\n]*答えが出るまで助手席に人を乗せない。/,
+    /働かないようにしただけなら、リコールはまだ終わっていない/, /3件とも、未実施でも車検で止まらない/,
+    /燃料タンクのリコール5013も同じ場所に同じ目印を付ける/, /3938か4291の番号が書かれたリコールステッカー/]) assert.match(ja.text, text);
+});
 test('Mazda recall 4045 (RX-8 fuel pump pipe and lower arm ball joints) covers 2003 to 2008 builds only', () => {
   const entry = 'mazda-rx8-se3p-fuel-pump-ball-joint', airbag = 'mazda-rx8-atenza-cx7-airbag-inflator';
   const select = (vehicle, year, market = 'Japan') => selectReferences(data, { vehicle, year: String(year), market });

@@ -1237,12 +1237,13 @@ profiles:
   - ER3P
   market: Japan
   variants:
-  # Recall 5920 lists CBA-ER3P built 2006-10-19 to 2009-07-24.
+  # Recalls 3938 and 5920 both list CBA-ER3P built 2006-10-19 to 2009-07-24; the nine cars of 4291 lie inside.
   - code: ER3P
     years:
     - 2006
     - 2009
   entry_ids:
+  - mazda-cx7-atenza-gh-takata-passenger-airbag
   - mazda-rx8-atenza-cx7-airbag-inflator
 - id: atenza-gg-gy
   label:
@@ -1317,7 +1318,7 @@ profiles:
   market: Japan
   variants:
   # Outer years of recalls 3877 (S and W codes, to 2012 except GHEFS), 5013 (GH5AP, GH5AS and GH5AW, to 2012)
-  # and 5920 (all nine codes, to December 2009).
+  # and of the passenger airbag recalls 3938 and 5920 (all nine codes, to December 2009).
   - code: GH5AP
     years:
     - 2008
@@ -1357,6 +1358,7 @@ profiles:
   entry_ids:
   - mazda-cx5-atenza-gh-rear-gate-gas-stay
   - mazda-rx8-atenza-fuel-tank-pump-ring
+  - mazda-cx7-atenza-gh-takata-passenger-airbag
   - mazda-rx8-atenza-cx7-airbag-inflator
   entry_windows:
     # 3877 rows: GH5AS and GH5AW 2008-01-15 to June 2012; GH5FS, GH5FW and GHEFW December 2007 to September 2012;
@@ -1400,6 +1402,45 @@ profiles:
       years:
       - 2008
       - 2012
+    # 3938 rows: GH5AP, GH5AS and GH5AW from January 2008, the other codes from December 2007, all to December 2009.
+    # The nine Atenzas of 4291 were built between 2007-12-12 and 2009-07-03.
+    mazda-cx7-atenza-gh-takata-passenger-airbag:
+    - code: GH5AP
+      years:
+      - 2008
+      - 2009
+    - code: GH5AS
+      years:
+      - 2008
+      - 2009
+    - code: GH5AW
+      years:
+      - 2008
+      - 2009
+    - code: GH5FP
+      years:
+      - 2007
+      - 2009
+    - code: GH5FS
+      years:
+      - 2007
+      - 2009
+    - code: GH5FW
+      years:
+      - 2007
+      - 2009
+    - code: GHEFP
+      years:
+      - 2007
+      - 2009
+    - code: GHEFS
+      years:
+      - 2007
+      - 2009
+    - code: GHEFW
+      years:
+      - 2007
+      - 2009
     # 5920 rows: GH5AP, GH5AS and GH5AW from 2008-01-15, the other codes from December 2007, all to December 2009.
     mazda-rx8-atenza-cx7-airbag-inflator:
     - code: GH5AP

@@ -37,8 +37,8 @@ MLIT's table lists no reported defects and no accidents at the time of filing, a
 - Enter the chassis number in Mazda's recall lookup. According to the notice, a completed car is shown there as "実施済み" (done). Make sure that the result is for 5920 and not only for an earlier notice. If recall 5920 is open, the repair is free. This project's advice: call a Mazda dealer at once, and leave the front passenger seat empty until you have an answer.
 - If there is no record of the earlier replacement, ask a Mazda dealer whether an earlier airbag recall is still open for the car. The cited pages do not describe cars that never had that work.
 - Check the type and build date, but do not rely on them alone: a chassis number inside a range is not proof that the car is covered, and Mazda says that the production period differs from the time of purchase.
-- An earlier Takata airbag recall that was never done is a separate problem. Of the eight earlier notices, an open 3142, 3376, 3579 or 3586 stops the vehicle inspection (shaken), and Mazda's lookup can show this. MLIT does not list recall 5920 among those that do, so a valid inspection is no proof that it was done.
-- This notice is only about passenger airbag inflators with a drying agent. The driver's airbag of the RX-8 (built up to February 2008) and of the Atenza GG and GY has recalls of its own: 3585, 3580 and 3769. Passenger inflators without a drying agent are in recalls 4594 and 4595. A separate entry compares them all. Check other recalls as well.
+- An earlier Takata airbag recall that was never done is a separate problem. Of the eight earlier notices, an open 3142, 3376, 3579 or 3586 stops the vehicle inspection (shaken), and Mazda's lookup can show this. The other four do not, among them 3938 and 4291, the two for the CX-7 and the Atenza GH. MLIT does not list recall 5920 among those that stop it either, so a valid inspection is no proof that it was done.
+- This notice is only about passenger airbag inflators with a drying agent. The driver's airbag of the RX-8 (built up to February 2008) and of the Atenza GG and GY has recalls of its own: 3585, 3580 and 3769. Passenger inflators without a drying agent are in recalls 4594 and 4595. A separate entry compares them all. Another one describes the first replacement on the CX-7 and the Atenza GH (3938 and 4291). Check other recalls as well.
 
 Example prompt for an evidence-based check:
 
@@ -57,6 +57,6 @@ Example prompt for an evidence-based check:
 
 Sources checked: 2026-12-22. Mazda's page and MLIT's table agree on all 26 rows, and the rows add up to 65,407. Neither shows a correction. MLIT's list of Takata recalls was read on 2026-12-23. Recheck current official status before relying on this entry. Buyer questions are this project's evidence-review workflow.
 
-Related entries: [the Takata recalls of the RX-8 and the Atenza GG/GY side by side, with the driver's airbag](./mazda-rx8-atenza-gg-gy-takata-airbags.md)
+Related entries: [the Takata recalls of the RX-8 and the Atenza GG/GY side by side, with the driver's airbag](./mazda-rx8-atenza-gg-gy-takata-airbags.md) · [recalls 3938 and 4291, the first replacement on the CX-7 and the Atenza GH](./mazda-cx7-atenza-gh-takata-passenger-airbag.md)
 
 [Recall checks](../../skills/vehicle-recall-checker/) · [Used-car inspection](../../skills/used-car-inspector/)

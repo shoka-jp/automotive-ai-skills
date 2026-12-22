@@ -83,6 +83,7 @@
 | [スズキ ワゴンR MH23S（2010年1月〜5月製） — バックドアラッチのリコール（走行中にドアが開くおそれ）](./suzuki-wagon-r-mh23s-back-door-latch.ja.md)([EN](./suzuki-wagon-r-mh23s-back-door-latch.md)) | 日本仕様：MH23S（2010年1月8日〜5月12日製のみ。アルト・パレット・アルト ラパン、日産のルークス、マツダのAZ-ワゴン・キャロルも載っている。正確な製作範囲は本文参照） | 致命的 |
 | [スズキ ワゴンR MH23S（四輪駆動車） — 後輪の車輪速センサーのリコール（ABSや速度計が働かなくなるおそれ）](./suzuki-wagon-r-mh23s-rear-wheel-speed-sensor.ja.md)([EN](./suzuki-wagon-r-mh23s-rear-wheel-speed-sensor.md)) | 日本仕様：MH23Sの四輪駆動車（2008年9月〜2010年11月製。パレット・アルト ラパン・アルト、日産のルークス、マツダのAZ-ワゴン・キャロルも載っている。正確な製作範囲は本文参照） | 重大 |
 | [マツダ RX-8 SE3P・アテンザ（GG系・GY系） — 運転席と助手席のタカタ製エアバッグのリコール（インフレータが壊れるおそれ）](./mazda-rx8-atenza-gg-gy-takata-airbags.ja.md)([EN](./mazda-rx8-atenza-gg-gy-takata-airbags.md)) | 日本仕様：RX-8 SE3P（2003〜2008年）、アテンザのGG系・GY系（2002〜2007年）。運転席は3580・3585・3769、助手席の再交換は4594・4595。これらの車のタカタ製エアバッグのリコールを一覧表にまとめている。正確な製作範囲は本文参照 | 致命的 |
+| [マツダ CX-7 ER3P・アテンザ（GH系） — 助手席のタカタ製エアバッグのリコール（インフレータが壊れるおそれ）](./mazda-cx7-atenza-gh-takata-passenger-airbag.ja.md)([EN](./mazda-cx7-atenza-gh-takata-passenger-airbag.md)) | 日本仕様：CX-7 ER3P（2006〜2009年）、アテンザのGH系（2007〜2009年）。3938と4291で、5920より前の1回目の交換。正確な製作範囲は本文参照 | 致命的 |
 
 *(この一覧は手動管理です — エントリ追加のPRでは同時にこの表にも行を追加してください。)*
 

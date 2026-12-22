@@ -337,6 +337,27 @@ class Matching(unittest.TestCase):
                 self.assertTrue(all(first <= start and end <= last for start, end in hit['notice_years']), hit)
             self.assertEqual(campaigns[number], ['mazda-rx8-atenza-gg-gy-takata-airbags'])
 
+    def test_mazda_3938_and_4291_rows_match_the_cx7_and_the_atenza_gh(self):
+        # First replacement of the passenger airbag: the ten rows of recall 3938 and the six of recall 4291, which adds 18 cars.
+        mazda = lambda code, start, end: {**self.row(code, start, end), 'maker': 'マツダ'}
+        notices = {
+            '3938': {'CBA-ER3P': ('2006-10-19', '2009-07-24'), 'DBA-GHEFS': ('2007-12-20', '2009-12-18'), 'DBA-GH5FS': ('2007-12-12', '2009-12-18'),
+                     'CBA-GH5AS': ('2008-01-15', '2009-12-16'), 'DBA-GHEFP': ('2007-12-13', '2009-12-18'), 'DBA-GH5FP': ('2007-12-13', '2009-12-18'),
+                     'CBA-GH5AP': ('2008-01-16', '2009-12-11'), 'DBA-GHEFW': ('2007-12-12', '2009-12-17'), 'DBA-GH5FW': ('2007-12-13', '2009-12-18'),
+                     'CBA-GH5AW': ('2008-01-15', '2009-12-16')},
+            '4291': {'CBA-ER3P': ('2006-10-19', '2008-06-02'), 'DBA-GH5FS': ('2007-12-13', '2007-12-13'), 'DBA-GH5FP': ('2007-12-12', '2007-12-12'),
+                     'DBA-GH5FW': ('2007-12-14', '2007-12-14'), 'DBA-GHEFP': ('2009-06-09', '2009-06-09'), 'DBA-GHEFW': ('2007-12-12', '2009-07-03')},
+        }
+        campaigns = rw.indexed_campaigns(rw.repo_index())
+        for number, rows in notices.items():
+            hits = rw.match_profiles([mazda(code, *period) for code, period in rows.items()], self.profiles)
+            expected = {('cx7-er3p' if code.endswith('ER3P') else 'atenza-gh', code.split('-')[1], True) for code in rows}
+            self.assertEqual({(h['profile'], h['code'], h['overlap']) for h in hits}, expected, number)
+            for hit in hits:
+                (first, last), = hit['profile_years']
+                self.assertTrue(all(first <= start and end <= last for start, end in hit['notice_years']), hit)
+            self.assertEqual(campaigns[number], ['mazda-cx7-atenza-gh-takata-passenger-airbag'])
+
     def test_mazda_4045_rows_match_the_rx8_profile(self):
         # Recall 4045: part 1 (fuel pump) and part 2 (front lower arms) list the same two types with their own dates.
         mazda = lambda code, start, end: {**self.row(code, start, end), 'maker': 'マツダ'}

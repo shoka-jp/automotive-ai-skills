@@ -1222,3 +1222,28 @@ entries:
     files:
       en: mazda-rx8-atenza-gg-gy-takata-airbags.md
       ja: mazda-rx8-atenza-gg-gy-takata-airbags.ja.md
+  - id: mazda-cx7-atenza-gh-takata-passenger-airbag
+    title: Mazda CX-7 ER3P and Atenza GH — Takata recalls of the passenger airbag (inflator may break)
+    make: Mazda
+    platform: ER3P / GH5AP / GH5AS / GH5AW / GH5FP / GH5FS / GH5FW / GHEFP / GHEFS / GHEFW
+    models: CX-7 ER3P; Atenza GH built up to December 2009
+    years: 2006-2009 (code-specific subranges)
+    severity: critical
+    tags:
+    - airbag
+    - inflator
+    - recall
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '3938'
+    - '4291'
+    source_urls:
+    - https://www2.mazda.co.jp/service/recall/ra/20161122107/
+    - https://www2.mazda.co.jp/service/recall/ra/20180621002/
+    - https://www2.mazda.co.jp/service/recall/oa/20170918004/
+    last_verified: '2026-12-23'
+    files:
+      en: mazda-cx7-atenza-gh-takata-passenger-airbag.md
+      ja: mazda-cx7-atenza-gh-takata-passenger-airbag.ja.md
