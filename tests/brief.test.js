@@ -1287,6 +1287,10 @@ test('the marks of finished repairs stand where the drawings of the makers put t
       /末尾の上に塗った黄色いペイントである。.+3697（[^）]+）は番号の車両右側、4011（[^）]+）は番号の車両前側、4470と4818は末尾の下/],
     [['mazda-cx5-ke2-injector-seal-oil-strainer'], /white pen on the head of the upper bolt of the lower hinge of the left rear door\. White pen on the lower bolt of the upper hinge of the same door belongs to other/,
       /左後ろのドアの下側のヒンジで、上側のボルトの頭に付ける白いペンの印である。同じドアの上側のヒンジで、下側のボルトの頭にある白い印は、CX-5の別のリコール/],
+    [['daihatsu-tanto-la600s-shift-cable'], /yellow paint on the right \(the vehicle's right\) of the place inside the cabin where the chassis number is stamped.+front of the car to 4011 \(torque converter\), above the end to 4471/,
+      /打刻されている場所の右側（車の前を向いて右）に塗る黄色いペイント.+番号の車両前側は4011（トルクコンバータ）、末尾の上は4471/],
+    [['nissan-note-e12-front-coil-spring'], /a silver sticker to the right of the model number plate.+Yellow stickers in this place belong to other recalls/, /モデルナンバープレートの右側に貼る銀色のステッカー.+同じ場所の黄色いシールは/],
+    [['honda-nwgn-jh3-jh4-steering-joint'], /the upper bolt of the lower hinge of the driver's door, marked with yellow paint/, /運転席ドアの下のヒンジで、上のボルトに付ける黄色いペイント/],
     [['nissan-epower-blowby-hose', 'nissan-serena-c27-epower-engine-harness', 'nissan-epower-vcm-cruise-control'],
       /a yellow sticker to the right of the model number plate\. Recalls 5350, 5351 and 5352, filed on the same day, all use it/, /右側に貼る、黄色いシールである。同じ日に届け出られた5350・5351・5352が、どれもこのシールを使う/],
   ]) for (const id of ids) {
