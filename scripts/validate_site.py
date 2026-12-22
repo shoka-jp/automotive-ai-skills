@@ -158,6 +158,8 @@ def check_site(root):
                      'docs/try-obd2-mcp.es.html'):
         if required not in pages:
             fail(required, 'demo guide was not built')
+    for path in root.rglob('SKILL.*'):
+        fail(path.relative_to(root).as_posix(), 'must not be published (see "exclude" in _config.yml)')
     home = pages['index.html']
     if 'location.replace' in home.source or 'navigator.language' in home.source:
         fail('index.html', 'forced language routing has returned')

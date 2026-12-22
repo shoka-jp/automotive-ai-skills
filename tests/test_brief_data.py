@@ -221,5 +221,12 @@ class FilingDates(unittest.TestCase):
                     self.assertIn(text, error)
 
 
+class SiteConfiguration(unittest.TestCase):
+    def test_a_wildcard_in_the_defaults_is_refused(self):
+        # Jekyll 3 would search the whole source tree about thirty times for each page.
+        self.assertEqual(validate_repo.wildcard_defaults({'defaults': [{'scope': {'path': ''}}, {'scope': {'path': 'README.md'}}, {'values': {}}]}), [])
+        self.assertEqual(validate_repo.wildcard_defaults({'defaults': [{'scope': {'path': 'docs/ja/**'}}, {'scope': {'path': '**/*.ja.md'}}]}), ['docs/ja/**', '**/*.ja.md'])
+
+
 if __name__ == '__main__':
     unittest.main()

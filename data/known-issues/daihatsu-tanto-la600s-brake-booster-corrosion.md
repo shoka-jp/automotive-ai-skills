@@ -35,7 +35,7 @@ The cited manufacturer information does not establish a failure probability for 
 
 - Enter the chassis number in Daihatsu's recall lookup and look for recall 4471. A repair done since 2026-04-01 is shown there as "実施済" (done).
 - Ask for the dealer record of recall 4471. It should show both the new water seal and the result of the brake booster inspection; a receipt for the seal alone is not enough.
-- For a repair before April 2026, Daihatsu's page names a mark: yellow paint above the end of the chassis number that is stamped at the front below the driver's seat. Paint below the end belongs to recall 4470 or 4818. Repairs up to 2020-10-31 also left a recall sticker with the recall number, usually near the striker of the driver's door.
+- For a repair before April 2026, Daihatsu's page names a mark: yellow paint above the end of the chassis number that is stamped at the front below the driver's seat. Other recalls leave the same paint near this number: 4011 (torque converter, for cars built up to February 2014) on the side that faces the front of the car, 3697 (shift cable, for cars built up to April 2014) on the vehicle's right, 4470 and 4818 (later cars) below the end. Repairs up to 2020-10-31 also left a recall sticker with the recall number, usually near the striker of the driver's door. The number on it says more than the paint.
 - If brake feel is abnormal, have the workshop decide safe transport before any purchase test drive.
 - Rust elsewhere on the car is a separate question; it does not show the condition of the brake booster.
 - Recall 4471 lists Tantos built up to 2016-10-04. Later ones can be in recall 4470 (built November 2016 to May 2017) or recall 4818 (built October 2017 to May 2018) instead; both are about the automatic adjuster of the rear drum brakes. Ask for the recall number, not only for "the brake recall".
@@ -49,6 +49,7 @@ Example prompt for an evidence-based check:
 ## Sources
 
 - [Daihatsu: Move/Tanto/Wake/HiJet Caddie recall 4471, 2019-04-11](https://www.daihatsu.co.jp/info/recall/99273.htm), with the drawing and the marks
+- Daihatsu: the marks of recalls [3697](https://www.daihatsu.co.jp/info/recall/99237.htm), [4011](https://www.daihatsu.co.jp/info/recall/99250.htm), [4470](https://www.daihatsu.co.jp/info/recall/99274.htm) and [4818](https://www.daihatsu.co.jp/info/recall/99292.htm) at the same number
 - [MLIT: English summary of recall 4471](https://www.mlit.go.jp/common/001289447.pdf)
 - [Daihatsu: how a finished repair is shown since 2026-04-01](https://www.daihatsu.co.jp/info/recall/000500.htm)
 - [Daihatsu: chassis-number lookup for recalls](https://www.daihatsu.co.jp/info/recall/search/recall_search.php)
