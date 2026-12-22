@@ -2,7 +2,7 @@
 
 **English** | [日本語](./README.ja.md)
 
-A collection of **37 model-specific issue and verification entries**. Match the platform, production period, and market before using them to inform an AI conversation or a pre-purchase check.
+A collection of **39 model-specific issue and verification entries**. Match the platform, production period, and market before using them to inform an AI conversation or a pre-purchase check.
 
 Each entry is one Markdown file describing one issue on one platform (model/generation/engine). Entries are designed to be pasted into an AI session alongside a skill, or read directly by a buyer or owner.
 
@@ -67,6 +67,8 @@ Japanese-language entries are welcome — use [`TEMPLATE.ja.md`](./TEMPLATE.ja.m
 | [Subaru BRZ ZC6, Toyota 86 ZN6, XV, Impreza, Forester and others — low-pressure fuel pump recall (engine may stall)](./subaru-low-pressure-fuel-pump.md) | Japan: ZC6 / ZN6 / GT2 / GT3 / GT6 / GT7 / GTE / GK2 / GK3 / GK6 / GK7 / SK9 / SKE / SJ5 / SJG / VM4 / VMG / BS9 / BN9 / VAG; 2017-2020 (code-specific subranges only; also older cars fitted with an affected replacement pump) | Critical | [あり](./subaru-low-pressure-fuel-pump.ja.md) |
 | [Honda N-BOX, N-WGN and N-ONE 4WD — rear axle beam weld recall (right rear wheel may tilt)](./honda-n-series-rear-axle-beam.md) | Japan: JF6 / JH4 / JG4 (four-wheel drive); 2026 (February to June builds; code-specific subranges only; also cars fitted with one of 13 service parts) | Critical | [あり](./honda-n-series-rear-axle-beam.ja.md) |
 | [Mitsubishi eK Wagon and Nissan Dayz without hybrid system — alternator pulley recall (engine may stop, pulley may come off)](./mitsubishi-ek-nissan-dayz-alternator-pulley.md) | Japan: B33W / B36W / B43W / B46W, cars without the hybrid system; 2019-2024 (code-specific subranges only) | Critical | [あり](./mitsubishi-ek-nissan-dayz-alternator-pulley.ja.md) |
+| [Subaru Forester, Crosstrek, Impreza and XV with e-BOXER — belt tensioner recall (engine may stop and not restart)](./subaru-e-boxer-belt-tensioner.md) | Japan: SKE / GUE / GUD / GTE, cars with e-BOXER; 2018-2026 (code-specific subranges only; builds before mid-June 2020 only where an affected replacement part may be fitted; also cars fitted with one of 462 service parts) | Critical | [あり](./subaru-e-boxer-belt-tensioner.ja.md) |
+| [Mazda RX-8, Atenza and CX-7 — repeat recall of the replaced passenger airbag inflator (container may break)](./mazda-rx8-atenza-cx7-airbag-inflator.md) | Japan: SE3P / ER3P / GG3P / GG3S / GGEP / GGES / GY3W / GYEW / GH5AP / GH5AS / GH5AW / GH5FP / GH5FS / GH5FW / GHEFP / GHEFS / GHEFW; 2002-2012 (code-specific subranges only; cars fitted with a Takata inflator with drying agent in an earlier recall) | Critical | [あり](./mazda-rx8-atenza-cx7-airbag-inflator.ja.md) |
 
 *(This index is maintained by hand — add your entry to the table in the same PR.)*
 

@@ -4,14 +4,14 @@
 
 ## Scope
 
-- **Vehicles:** Recall 5434, filed by Subaru, lists 229,843 vehicles (22 types, 8 models). Profiled here: Subaru BRZ DBA-ZC6 (1,930) and 4BA-ZC6 (587), and Toyota 86 DBA-ZN6 (5,449) and 4BA-ZN6 (1,675). The notice lists the 86 rows under Toyota, and Toyota publishes them (7,124) on its 86 recall page; Subaru's own notice totals its seven models (222,719). The other rows (XV, Impreza, Forester, Levorg, Legacy and WRX; GT2/GT3/GT6/GT7/GTE, GK2/GK3/GK6/GK7, SK9/SKE/SJ5/SJG, VM4/VMG, BS9/BN9, VAG) are not profiled.
+- **Vehicles:** Recall 5434, filed by Subaru, lists 229,843 vehicles (22 types, 8 models). Profiled here: Subaru BRZ DBA-ZC6 (1,930) and 4BA-ZC6 (587), Subaru Forester 5AA-SKE (20,161), Subaru XV 5AA-GTE (8,436), and Toyota 86 DBA-ZN6 (5,449) and 4BA-ZN6 (1,675). The notice lists the 86 rows under Toyota, and Toyota publishes them (7,124) on its 86 recall page; Subaru's own notice totals its seven models (222,719). The other rows (other XV and Forester types, Impreza, Levorg, Legacy and WRX; GT2/GT3/GT6/GT7, GK2/GK3/GK6/GK7, SK9/SJ5/SJG, VM4/VMG, BS9/BN9, VAG) are not profiled.
 - **Engines/components:** Fuel system: the low-pressure fuel pump in the fuel tank (its resin impeller).
-- **Production window:** 2017-07-03 to 2020-01-08 overall. Profiled subranges: BRZ DBA-ZC6 2017-07-10 to 2019-04-02 and 4BA-ZC6 2019-04-03 to 2019-08-07; 86 DBA-ZN6 2017-07-10 to 2019-04-02 and 4BA-ZN6 2019-04-03 to 2019-08-09. In addition, the notice lists 343 older vehicles (built 2012-03-13 to 2017-06-28) identified as possibly fitted with an affected pump shipped as a replacement part, among them 64 BRZ DBA-ZC6 built 2012-03-13 to 2017-06-19 (there is no 86 row), and replacement pumps that cannot be traced to a vehicle, among them the BRZ/86 pump module 42021CA010 and pump 42022CA000. Toyota's 86 page lists these two parts as shipped from June or July 2017 to 2019-08-31 and says cars fitted with them get the same remedy. Subaru and Toyota note that the ranges include vehicles that are not covered.
-- **Markets:** Japan. Subaru's and Toyota's remark says the matter was filed before as recall 4994 (2021-07-29) and is filed again because further checks showed that the scope had to be extended. MLIT's 4994 table lists BRZ DBA-ZC6 (820) and 86 DBA-ZN6 (3,108) built 2018-04-06 to 2018-11-05, inside the 5434 ranges; this library does not describe 4994 separately. The valve-spring recall 4361 (2012–2013 builds) has its own entry; 5434 has no 86 row for those years.
+- **Production window:** 2017-07-03 to 2020-01-08 overall. Profiled subranges: BRZ DBA-ZC6 2017-07-10 to 2019-04-02 and 4BA-ZC6 2019-04-03 to 2019-08-07; 86 DBA-ZN6 2017-07-10 to 2019-04-02 and 4BA-ZN6 2019-04-03 to 2019-08-09; Forester 5AA-SKE 2018-08-24 to 2019-08-03; XV 5AA-GTE 2018-09-12 to 2019-07-31. In addition, the notice lists 343 older vehicles (built 2012-03-13 to 2017-06-28) identified as possibly fitted with an affected pump shipped as a replacement part, among them 64 BRZ DBA-ZC6 built 2012-03-13 to 2017-06-19 (there is no 86, SKE or GTE row), and replacement pumps that cannot be traced to a vehicle, among them the BRZ/86 pump module 42021CA010 and pump 42022CA000 and several parts for the XV and the Forester. Toyota's 86 page lists the two BRZ/86 parts as shipped from June or July 2017 to 2019-08-31 (Subaru's page: the module for the BRZ until 2019-09-30) and says cars fitted with them get the same remedy. Subaru and Toyota note that the ranges include vehicles that are not covered.
+- **Markets:** Japan. Subaru's and Toyota's remark says the matter was filed before as recall 4994 (2021-07-29) and is filed again because further checks showed that the scope had to be extended. MLIT's 4994 table lists BRZ DBA-ZC6 (820) and 86 DBA-ZN6 (3,108) built 2018-04-06 to 2018-11-05, inside the 5434 ranges, and has no SKE or GTE row; this library does not describe 4994 separately. The valve-spring recall 4361 (2012–2013 builds) has its own entry; 5434 has no 86 row for those years.
 
 ## The issue
 
-The resin impeller of the low-pressure fuel pump was molded under improper conditions, so its resin density is low and it can swell and deform in fuel. The impeller can then touch the pump case and the pump stops working properly; in the worst case the engine stalls while driving.
+The weak point is the resin impeller that turns inside the low-pressure fuel pump. It was molded under the wrong conditions, so the resin is not dense enough. In fuel it can swell out of shape and rub against the pump's case, and the pump then no longer works properly. At worst the engine stalls while the car is moving.
 
 ## Symptoms an owner can detect
 
@@ -29,13 +29,13 @@ MLIT's table lists 125 reported defects and no accidents at the time of filing (
 ## Fix and cost
 
 - **Repair:** On every affected vehicle, the low-pressure fuel pump is replaced with an improved part. This is dealer fuel-system work; this entry gives no procedure or torque value. MLIT records a correction filed on 2024-02-28 to the position of the paint mark that shows completed work; this entry does not describe the mark.
-- **Typical cost:** Toyota's 86 page describes the inspection and repair as free of charge. For a BRZ, confirm the terms and the individual vehicle's status with a Subaru dealer.
+- **Typical cost:** Toyota's 86 page describes the inspection and repair as free of charge. For the Subaru models, confirm the terms and the individual vehicle's status with a Subaru dealer.
 
 ## Buyer checklist
 
-- For a BRZ ZC6 or 86 ZN6 built July 2017 to August 2019, run the maker's chassis-number lookup (Subaru for the BRZ, Toyota for the 86) and ask for the 5434 dealer record: low-pressure fuel pump replaced with the improved part.
-- A car built April to November 2018 may also have a 4994 record. The 5434 notices do not say how cars repaired under 4994 are treated, so confirm with the lookup or the dealer instead of assuming either way.
-- For a BRZ built 2012 to June 2017, or any 86 or BRZ whose fuel pump was replaced between June 2017 and August 2019, ask for the invoice and have a dealer check whether an affected replacement pump was fitted. The valve-spring recall 4361 is a separate record for 2012–2013 cars.
+- For a BRZ ZC6 or 86 ZN6 built July 2017 to August 2019, or a Forester SKE or XV GTE built August 2018 to August 2019, run the maker's chassis-number lookup (Toyota for the 86, Subaru for the others) and ask for the 5434 dealer record: low-pressure fuel pump replaced with the improved part.
+- A BRZ or 86 built April to November 2018 may also have a 4994 record. The 5434 notices do not say how cars repaired under 4994 are treated, so confirm with the lookup or the dealer instead of assuming either way.
+- For a BRZ built 2012 to June 2017, or a car of any of the eight models whose fuel pump was replaced from June 2017 on, ask for the invoice and have a dealer check whether an affected replacement pump was fitted. The notice lists such pumps as shipped until September 2019 and names the models, not the type codes. The valve-spring recall 4361 is a separate record for 2012–2013 cars.
 - The makers notify the registered owner (by direct mail or through dealers), which may not reach a later buyer; rely on the lookup and the dealer record. Ask the seller about hard starting, a warning light, hesitation or stalling and how it was handled.
 
 Example prompt for an evidence-based check:
@@ -46,12 +46,13 @@ Example prompt for an evidence-based check:
 
 ## Sources
 
+- [Subaru: recall 5434 (low-pressure fuel pump), 2024-01-26](https://www.subaru.co.jp/recall/data/24-1-26.html)
 - [Subaru: XV, Impreza, Forester, Levorg, Legacy, WRX and BRZ, recall 5434 (low-pressure fuel pump), 2024-01-26 (PDF)](https://www.subaru.co.jp/pdf/recall/2024_0126_1r_2024-01-22-110344_2024-02-02-113531.pdf)
 - [Toyota: 86 recall 5434 (low-pressure fuel pump), 2024-01-26](https://toyota.jp/recall/2024/0126.html)
 - [MLIT: recall notification table for 5434 (PDF)](https://www.mlit.go.jp/report/press/content/R5434_ichiranhyou.pdf)
 - [MLIT: press release for 5434, with the note on the 2024-02-28 correction](https://www.mlit.go.jp/report/press/jidosha08_hh_005028.html)
 - [MLIT: recall notification table for 4994 (PDF)](https://www.mlit.go.jp/report/press/content/001416826.pdf)
 
-Sources checked: 2026-11-29. The profiled rows agree between the makers' notices and MLIT's table, and the two makers' totals add up to MLIT's; the only correction recorded is the 2024-02-28 change of the completion-mark position. Recheck current official status before relying on this entry. Buyer questions are this project's evidence-review workflow.
+Sources checked: 2026-11-29; the Forester SKE and XV GTE rows: 2026-12-22. The profiled rows agree between the makers' notices and MLIT's table, and the two makers' totals add up to MLIT's; the only correction recorded is the 2024-02-28 change of the completion-mark position. Recheck current official status before relying on this entry. Buyer questions are this project's evidence-review workflow.
 
 [Recall checks](../../skills/vehicle-recall-checker/) · [Used-car inspection](../../skills/used-car-inspector/)

@@ -40,7 +40,7 @@ node scripts/vehicle_brief.mjs --vehicle JF3 --market Japan --year 2019 --format
 
 `--omit-notes` replaces history and concern with explicit omission markers; vehicle details remain. The default output is still an AI prompt. [CLI options and examples](./docs/vehicle-brief-cli.md).
 
-Twenty-seven source-reviewed entries support twenty-seven Japan-market profiles. Other vehicles can use the general workflow; the full library has 37 entries. [Quality and limits](./docs/quality.md) · [Request a vehicle](https://github.com/shoka-jp/automotive-ai-skills/issues/new?template=vehicle-request.yml)
+Twenty-nine source-reviewed entries support thirty-four Japan-market profiles. Other vehicles can use the general workflow; the full library has 39 entries. [Quality and limits](./docs/quality.md) · [Request a vehicle](https://github.com/shoka-jp/automotive-ai-skills/issues/new?template=vehicle-request.yml)
 
 If this helps your next viewing or workshop visit, **Star** the repository to find it again and support its development. Documented findings and corrections are welcome.
 
@@ -243,7 +243,7 @@ Full annotated conversations live in [`examples/`](./examples/):
 - [x] Example integrations: Claude Project template and combined system prompt in [`integrations/`](./integrations/)
 - [x] Commercial Vehicle & Truck Assistant skill (air brakes, pre-trip inspection, load securing)
 - [x] Body & Paint Assistant skill (dent assessment, paint matching, DIY correction limits)
-- [x] Known-issues coverage expanded — 37 entries covering BMW, Toyota, Subaru, Honda, Nissan, Mazda, Mitsubishi, Suzuki, and Daihatsu, all bilingual — and growing; **community entries wanted, ongoing**
+- [x] Known-issues coverage expanded — 39 entries covering BMW, Toyota, Subaru, Honda, Nissan, Mazda, Mitsubishi, Suzuki, and Daihatsu, all bilingual — and growing; **community entries wanted, ongoing**
 - [x] Additional languages started — Spanish README ([README.es.md](./README.es.md)); skill-content translations community-driven
 - [x] Towing & Trailer Advisor skill (hitches, tongue weight, wiring, sway)
 - [x] Car Audio & Electronics Assistant skill (head units, 12V discipline, CAN awareness)

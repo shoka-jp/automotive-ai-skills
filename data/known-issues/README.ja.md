@@ -2,7 +2,7 @@
 
 [English](./README.md) | **日本語**
 
-**車種別の既知問題と確認事項を37件**収録しています。対象の型式・製作時期・仕向けを確認し、AIへの質問や購入前の確認に使うための資料です。
+**車種別の既知問題と確認事項を39件**収録しています。対象の型式・製作時期・仕向けを確認し、AIへの質問や購入前の確認に使うための資料です。
 
 各エントリは「1つのプラットフォーム(車種/世代/エンジン)の1つの問題」を1つのMarkdownファイルで記述します。AIとの会話にスキルと一緒に貼り付けて使うことも、購入検討者・オーナーがそのまま読むこともできます。
 
@@ -67,6 +67,8 @@
 | [スバル BRZ ZC6・トヨタ 86 ZN6・XV・インプレッサ・フォレスターほか — 低圧燃料ポンプのリコール（走行中にエンストのおそれ）](./subaru-low-pressure-fuel-pump.ja.md)([EN](./subaru-low-pressure-fuel-pump.md)) | 日本仕様：ZC6 / ZN6 / GT2 / GT3 / GT6 / GT7 / GTE / GK2 / GK3 / GK6 / GK7 / SK9 / SKE / SJ5 / SJG / VM4 / VMG / BS9 / BN9 / VAG（2017〜2020年。対象の交換修理用部品が付いた古い車も含む。正確な製作範囲は本文参照） | 致命的 |
 | [ホンダ N-BOX・N-WGN・N-ONE の4WD — リヤアクスルビーム溶接部のリコール（右後輪が傾くおそれ）](./honda-n-series-rear-axle-beam.ja.md)([EN](./honda-n-series-rear-axle-beam.md)) | 日本仕様：JF6 / JH4 / JG4の四輪駆動車（2026年2〜6月製。対象の交換修理用部品13個が付いた車も含む。正確な製作範囲は本文参照） | 致命的 |
 | [三菱 eKワゴン・日産 デイズ（ハイブリッドシステム非搭載車） — オルタネータープーリーのリコール（エンジン停止・プーリー脱落のおそれ）](./mitsubishi-ek-nissan-dayz-alternator-pulley.ja.md)([EN](./mitsubishi-ek-nissan-dayz-alternator-pulley.md)) | 日本仕様：B33W / B36W / B43W / B46Wのハイブリッドシステム非搭載車（2019〜2024年。正確な製作範囲は本文参照） | 致命的 |
+| [スバル フォレスター・クロストレック・インプレッサ・XVのe-BOXER搭載車 — ベルトテンショナーのリコール（エンジンが止まり再始動できなくなるおそれ）](./subaru-e-boxer-belt-tensioner.ja.md)([EN](./subaru-e-boxer-belt-tensioner.md)) | 日本仕様：SKE / GUE / GUD / GTEのe-BOXER搭載車（2018〜2026年。2020年6月中旬より前の車は、対象の交換部品が付いた可能性のある車のみ。対象の交換部品462個が付いた車も含む。正確な製作範囲は本文参照） | 致命的 |
+| [マツダ RX-8・アテンザ・CX-7 — 交換済みの助手席エアバッグ用インフレータの再リコール（容器が壊れるおそれ）](./mazda-rx8-atenza-cx7-airbag-inflator.ja.md)([EN](./mazda-rx8-atenza-cx7-airbag-inflator.md)) | 日本仕様：SE3P / ER3P / GG3P / GG3S / GGEP / GGES / GY3W / GYEW / GH5AP / GH5AS / GH5AW / GH5FP / GH5FS / GH5FW / GHEFP / GHEFS / GHEFW（2002〜2012年。過去のリコールでタカタ製の乾燥剤入りインフレータに取り替えた車。正確な製作範囲は本文参照） | 致命的 |
 
 *(この一覧は手動管理です — エントリ追加のPRでは同時にこの表にも行を追加してください。)*
 

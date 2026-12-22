@@ -144,26 +144,48 @@ class Matching(unittest.TestCase):
         self.assertEqual(rw.match_profiles(others, self.profiles), [])
         self.assertEqual(rw.indexed_campaigns(rw.repo_index())['5667'], ['honda-fuel-pump-wrong-packing'])
 
-    def test_subaru_5434_rows_match_only_the_brz_and_86_profiles(self):
-        # Recall 5434 (low-pressure fuel pump), filed by Subaru: the BRZ rows are Subaru's and the
-        # 86 rows Toyota's; the XV, Impreza, Forester, Levorg, Legacy and WRX rows are not profiled.
+    def test_subaru_5434_rows_match_only_the_profiled_codes(self):
+        # Recall 5434 (low-pressure fuel pump), filed by Subaru: the 86 rows are Toyota's, the others Subaru's.
+        # Only the BRZ, the Forester SKE and the XV GTE are profiled; the other Subaru rows are not.
         maker = lambda name: lambda code, start, end: {**self.row(code, start, end), 'maker': name}
         subaru, toyota = maker('スバル'), maker('トヨタ')
         rows = [subaru('DBA-ZC6', '2017-07-10', '2019-04-02'), subaru('４ＢＡ－ＺＣ６', '2019-04-03', '2019-08-07'),
-                toyota('DBA-ZN6', '2017-07-10', '2019-04-02'), toyota('4BA-ZN6', '2019-04-03', '2019-08-09')]
+                toyota('DBA-ZN6', '2017-07-10', '2019-04-02'), toyota('4BA-ZN6', '2019-04-03', '2019-08-09'),
+                subaru('5AA-SKE', '2018-08-24', '2019-08-03'), subaru('5AA-GTE', '2018-09-12', '2019-07-31')]
         self.assertEqual([(h['profile'], h['code'], h['overlap']) for h in rw.match_profiles(rows, self.profiles)],
-                         [('86', 'ZN6', True), ('brz', 'ZC6', True)])
+                         [('86', 'ZN6', True), ('brz', 'ZC6', True), ('forester-ske', 'SKE', True), ('xv-gte', 'GTE', True)])
         # The BRZ cars that may have an affected replacement pump fall inside the BRZ window; the 86
         # has no row for 2014-2016 builds, so such a row would be outside both of its windows.
         self.assertTrue(rw.match_profiles([subaru('DBA-ZC6', '2012-03-13', '2017-06-19')], self.profiles)[0]['overlap'])
         self.assertFalse(rw.match_profiles([toyota('DBA-ZN6', '2014-01-01', '2016-12-31')], self.profiles)[0]['overlap'])
-        others = [subaru('DBA-GT7', '2017-07-05', '2019-07-31'), subaru('5AA-GTE', '2018-09-12', '2019-07-31'),
+        others = [subaru('DBA-GT7', '2017-07-05', '2019-07-31'), subaru('DBA-GT3', '2017-07-03', '2019-08-01'),
                   subaru('5BA-SK9', '2018-07-03', '2019-08-01'), subaru('DBA-SJG', '2017-07-07', '2018-04-20'),
                   subaru('DBA-GK3', '2017-07-13', '2019-07-31'), subaru('DBA-VM4', '2017-07-12', '2020-01-08'),
                   subaru('DBA-BS9', '2017-07-12', '2019-08-07'), subaru('DBA-VAG', '2017-07-07', '2019-08-08')]
         # Subaru's GK3 Impreza row must not reach the Honda Fit GK3 profile.
         self.assertEqual(rw.match_profiles(others, self.profiles), [])
         self.assertEqual(rw.indexed_campaigns(rw.repo_index())['5434'], ['subaru-low-pressure-fuel-pump'])
+
+    def test_mazda_5920_rows_match_the_profile_of_their_code(self):
+        # Recall 5920: first and last production date of each code over all 26 rows of the notice.
+        built = {'SE3P': ('2003-02-17', '2012-06-22'), 'ER3P': ('2006-10-19', '2009-07-24'),
+                 'GG3P': ('2002-03-05', '2007-11-07'), 'GG3S': ('2002-04-15', '2007-11-15'), 'GGEP': ('2002-03-22', '2007-11-16'),
+                 'GGES': ('2002-04-16', '2007-11-15'), 'GY3W': ('2002-05-18', '2007-11-13'), 'GYEW': ('2002-05-28', '2007-11-13'),
+                 'GH5AP': ('2008-01-15', '2009-12-11'), 'GH5AS': ('2008-01-15', '2009-12-16'), 'GH5AW': ('2008-01-15', '2009-12-16'),
+                 'GH5FP': ('2007-12-20', '2009-12-18'), 'GH5FS': ('2007-12-12', '2009-12-18'), 'GH5FW': ('2007-12-13', '2009-12-18'),
+                 'GHEFP': ('2007-12-13', '2009-12-18'), 'GHEFS': ('2007-12-20', '2009-12-18'), 'GHEFW': ('2007-12-19', '2009-12-17')}
+        mazda = lambda code, start, end: {**self.row(code, start, end), 'maker': 'マツダ'}
+        hits = rw.match_profiles([mazda(f'DBA-{code}', *period) for code, period in built.items()], self.profiles)
+        generation = lambda code: {'SE3P': 'rx8-se3p', 'ER3P': 'cx7-er3p'}.get(code, 'atenza-gh' if code.startswith('GH') else 'atenza-gg-gy')
+        self.assertEqual({(h['profile'], h['code'], h['overlap']) for h in hits}, {(generation(code), code, True) for code in built})
+        # The profile years are exactly the years of the rows.
+        self.assertEqual({h['code']: h['profile_years'] for h in hits},
+                         {code: [[int(start[:4]), int(end[:4])]] for code, (start, end) in built.items()})
+        # Two-letter prefixes of older cars, and codes of another generation or maker.
+        self.assertEqual([h['code'] for h in rw.match_profiles([mazda('LA-SE3P', '2003-02-17', '2012-06-22')], self.profiles)], ['SE3P'])
+        self.assertEqual(rw.match_profiles([mazda('LDA-GJ2FP', '2012-11-01', '2014-01-01')], self.profiles), [])
+        self.assertEqual(rw.match_profiles([{**self.row('DBA-SE3P', '2008-01-01', '2008-12-31'), 'maker': 'スバル'}], self.profiles), [])
+        self.assertEqual(rw.indexed_campaigns(rw.repo_index())['5920'], ['mazda-rx8-atenza-cx7-airbag-inflator'])
 
     def test_same_code_from_another_maker_is_not_a_match(self):
         subaru_gk3 = {**self.row('5AA-GK3', '2018-01-01', '2020-01-01'), 'maker': 'スバル'}
@@ -791,8 +813,18 @@ class NoticeFixtures(unittest.TestCase):
         for r in subaru['rows']:
             by_list[r['list']] = by_list.get(r['list'], 0) + r['count']
         self.assertEqual(by_list, {0: 178007, 1: 1651})
-        # Subaru's GK/GT codes must not be read as Honda Fit GK3/GK6.
-        self.assertEqual(rw.match_profiles(subaru['rows'], rw.repo_profiles(), subaru.get('maker', '')), [])
+        # Both lists match the profiles of the entry for 5910, and no other maker's profile.
+        profiles = rw.repo_profiles()
+        hits = rw.match_profiles(subaru['rows'], profiles, subaru.get('maker', ''))
+        self.assertEqual([(h['profile'], h['code'], h['rows'], h['overlap']) for h in hits],
+                         [('crosstrek-gu', 'GUD', 2, True), ('crosstrek-gu', 'GUE', 2, True),
+                          ('forester-ske', 'SKE', 2, True), ('xv-gte', 'GTE', 3, True)])
+        # The profile years cover every row of the notice, also the older cars with a replacement part.
+        years = {v['code']: v['years'] for p in profiles if p['id'] in {h['profile'] for h in hits} for v in p['variants']}
+        for r in subaru['rows']:
+            first, last = years[r['code']]
+            self.assertTrue(first <= int(r['start'][:4]) and int(r['end'][:4]) <= last, r)
+        self.assertEqual(rw.indexed_campaigns(rw.repo_index())['5910'], ['subaru-e-boxer-belt-tensioner'])
 
     def test_profile_matches_from_real_tables(self):
         profiles = rw.repo_profiles()
