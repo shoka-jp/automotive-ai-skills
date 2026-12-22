@@ -37,11 +37,11 @@ entries:
       en: subaru-ej25-head-gasket.md
       ja: subaru-ej25-head-gasket.ja.md
   - id: honda-idcd-dct-judder
-    title: Honda Fit and Vezel hybrids with i-DCD — gearbox, clutch and engine recalls (car may not move off, may start suddenly, or the engine may stop)
+    title: Honda Fit and Vezel hybrids with i-DCD built up to October 2014 — gearbox, clutch and engine recalls (car may not move off, may start suddenly, or the engine may stop)
     make: Honda
     platform: GP5 / GP6 / RU3 / RU4 (i-DCD hybrid, 7-speed gearbox with two clutches)
-    models: Fit GP5/GP6 and Vezel RU3/RU4 hybrids (the service campaign of 2019 and the longer clutch warranty also list the Shuttle GP7/GP8, Grace GM4/GM5 and Jade FR4, the warranty also the Freed GB7/GB8)
-    years: 2013-2018 (recalls for builds of July 2013 to October 2014; service campaign of 2019 for builds up to January 2018, longer clutch warranty for builds up to November 2017)
+    models: Fit GP5/GP6 and Vezel RU3/RU4 hybrids
+    years: 2013-2014 (builds of July 2013 to October 2014)
     severity: critical
     tags:
     - transmission
@@ -71,8 +71,6 @@ entries:
     - https://www.honda.co.jp/recall/auto/campaign/131221.html
     - https://www.honda.co.jp/recall/auto/campaign/140210.html
     - https://www.honda.co.jp/recall/auto/campaign/140711.html
-    - https://www.honda.co.jp/recall/auto/campaign/190726_KC28.html
-    - https://www.honda.co.jp/recall/auto/other/200717.html
     - https://www.honda.co.jp/recall/
     last_verified: '2026-12-23'
     files:
@@ -1446,3 +1444,30 @@ entries:
     files:
       en: honda-stepwgn-freed-brake-master-cylinder.md
       ja: honda-stepwgn-freed-brake-master-cylinder.ja.md
+  - id: honda-idcd-first-gear-clutch
+    title: Honda Fit, Vezel and Freed hybrids with i-DCD — first gear service campaign and longer clutch warranty (car may not move off)
+    make: Honda
+    platform: GP5 / GP6 / RU3 / RU4 / GB7 / GB8 (i-DCD hybrid, 7-speed gearbox with two clutches)
+    models: Fit GP5/GP6, Vezel RU3/RU4 and Freed / Freed+ GB7/GB8 hybrids; also the Shuttle GP7/GP8, Grace GM4/GM5 and Jade FR4 (the Freed only in the clutch warranty)
+    years: 2013-2018 (service campaign for builds of August 2013 to February 2018, longer clutch warranty for builds up to November 2017)
+    severity: major
+    tags:
+    - transmission
+    - dct
+    - clutch
+    - hybrid
+    - service-campaign
+    - warranty-extension
+    markets:
+    - Japan
+    evidence_type: service_campaign
+    campaign_ids: []
+    source_urls:
+    - https://www.honda.co.jp/recall/auto/campaign/190726_KC28.html
+    - https://www.honda.co.jp/recall/auto/other/200717.html
+    - https://www.honda.co.jp/recall/auto/campaign/140711.html
+    - https://www.honda.co.jp/customer/auto/auto-mechanical/faq/qa008/
+    last_verified: '2026-12-23'
+    files:
+      en: honda-idcd-first-gear-clutch.md
+      ja: honda-idcd-first-gear-clutch.ja.md

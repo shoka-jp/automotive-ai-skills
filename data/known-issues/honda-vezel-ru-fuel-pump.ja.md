@@ -49,6 +49,6 @@
 
 出典確認日: 2026-11-29。利用時に公式の最新状況を再確認してください。購入前の質問は本プロジェクトの根拠確認用の整理です。
 
-関連する資料: [2013〜2018年のi-DCDハイブリッド車（変速機・クラッチ・エンジン）](./honda-idcd-dct-judder.ja.md)
+関連する資料: i-DCDのハイブリッド車：[2019年のサービスキャンペーンとクラッチの保証期間延長](./honda-idcd-first-gear-clutch.ja.md)、[2014年10月までに作られた車のリコール](./honda-idcd-dct-judder.ja.md)
 
 [リコール確認](../../skills/vehicle-recall-checker/README.ja.md) · [中古車チェック](../../skills/used-car-inspector/README.ja.md)
