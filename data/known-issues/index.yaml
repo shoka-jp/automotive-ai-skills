@@ -141,7 +141,7 @@ entries:
       en: honda-rk-stepwgn-cvt-judder.md
       ja: honda-rk-stepwgn-cvt-judder.ja.md
   - id: toyota-86-subaru-brz-valve-spring
-    title: Toyota 86 / Subaru BRZ — valve spring recall
+    title: Toyota 86 / Subaru BRZ — valve spring recall (engine may stall while driving)
     make: Toyota / Subaru
     platform: ZN6 / ZC6
     models: Toyota 86 ZN6; Subaru BRZ ZC6
@@ -167,7 +167,7 @@ entries:
       en: toyota-86-subaru-brz-valve-spring.md
       ja: toyota-86-subaru-brz-valve-spring.ja.md
   - id: honda-nbox-jf3-jf4-fuel-pump
-    title: Honda N-BOX JF3/JF4 — low-pressure fuel pump recall
+    title: Honda N-BOX JF3/JF4 — low-pressure fuel pump recall (engine may stall while driving)
     make: Honda
     platform: N-BOX JF3 / JF4
     models: N-BOX / N-BOX Custom JF3 and JF4
@@ -193,7 +193,7 @@ entries:
       en: honda-nbox-jf3-jf4-fuel-pump.md
       ja: honda-nbox-jf3-jf4-fuel-pump.ja.md
   - id: suzuki-wagon-r-mh23s-evaporator-leak
-    title: Suzuki Wagon R MH23S — evaporator refrigerant leak
+    title: Suzuki Wagon R MH23S — air conditioner evaporator, warranty extension (refrigerant may leak, poor cooling)
     make: Suzuki
     platform: Wagon R MH23S
     models: Wagon R MH23S (listed subranges)
@@ -216,7 +216,7 @@ entries:
       en: suzuki-wagon-r-mh23s-evaporator-leak.md
       ja: suzuki-wagon-r-mh23s-evaporator-leak.ja.md
   - id: daihatsu-tanto-la600s-brake-booster-corrosion
-    title: Daihatsu Tanto LA600S/LA610S — brake booster corrosion
+    title: Daihatsu Tanto LA600S/LA610S — brake booster corrosion recall (brake assistance may weaken, longer stopping distance)
     make: Daihatsu
     platform: Tanto LA600S / LA610S
     models: Tanto DBA-LA600S and DBA-LA610S
@@ -270,7 +270,7 @@ entries:
       en: nissan-serena-c26-eco-motor-bearing.md
       ja: nissan-serena-c26-eco-motor-bearing.ja.md
   - id: mazda-cx5-ke2-injector-seal-oil-strainer
-    title: Mazda CX-5 KE2 — injector sealing and oil-strainer blockage
+    title: Mazda CX-5 KE2 diesel — injector sealing and oil strainer recall (engine may seize and stall)
     make: Mazda
     platform: CX-5 KE2FW / KE2AW diesel
     models: Diesel CX-5 LDA-KE2FW and LDA-KE2AW; item (1) subset only
@@ -298,7 +298,7 @@ entries:
       en: mazda-cx5-ke2-injector-seal-oil-strainer.md
       ja: mazda-cx5-ke2-injector-seal-oil-strainer.ja.md
   - id: toyota-aqua-nhp10-brake-actuator
-    title: Toyota Aqua NHP10/NHP10H — brake actuator service campaign
+    title: Toyota Aqua NHP10/NHP10H — brake actuator service campaign (brake assistance may weaken)
     make: Toyota
     platform: NHP10 / NHP10H
     models: Aqua NHP10 / NHP10H
@@ -319,7 +319,7 @@ entries:
       en: toyota-aqua-nhp10-brake-actuator.md
       ja: toyota-aqua-nhp10-brake-actuator.ja.md
   - id: toyota-prius-zvw50-parking-brake
-    title: Toyota Prius ZVW50/ZVW51/ZVW55 — parking brake cable recall
+    title: Toyota Prius ZVW50/ZVW51/ZVW55 — parking brake cable recall (parking brake may stop working)
     make: Toyota
     platform: ZVW50 / ZVW51 / ZVW55
     models: Prius ZVW50 / ZVW51 / ZVW55
@@ -344,7 +344,7 @@ entries:
       en: toyota-prius-zvw50-parking-brake.md
       ja: toyota-prius-zvw50-parking-brake.ja.md
   - id: honda-fit-gk-gp-fuel-pump
-    title: Honda Fit GK3–GK6 / GP5–GP6 — low-pressure fuel pump recall
+    title: Honda Fit GK3–GK6 / GP5–GP6 — low-pressure fuel pump recall (engine may stall while driving)
     make: Honda
     platform: GK3 / GK4 / GK5 / GK6 / GP5 / GP6
     models: Fit GK3-GK6 / GP5-GP6
@@ -369,7 +369,7 @@ entries:
       en: honda-fit-gk-gp-fuel-pump.md
       ja: honda-fit-gk-gp-fuel-pump.ja.md
   - id: honda-freed-gb5-gb8-fuel-pump
-    title: Honda Freed / Freed+ GB5–GB8 — low-pressure fuel pump recall
+    title: Honda Freed / Freed+ GB5–GB8 — low-pressure fuel pump recall (engine may stall while driving)
     make: Honda
     platform: GB5 / GB6 / GB7 / GB8
     models: Freed / Freed+ GB5-GB8
@@ -395,7 +395,7 @@ entries:
       en: honda-freed-gb5-gb8-fuel-pump.md
       ja: honda-freed-gb5-gb8-fuel-pump.ja.md
   - id: honda-vezel-ru-fuel-pump
-    title: Honda Vezel RU1–RU4 — low-pressure fuel pump recall
+    title: Honda Vezel RU1–RU4 — low-pressure fuel pump recall (engine may stall while driving)
     make: Honda
     platform: RU1 / RU2 / RU3 / RU4
     models: Vezel RU1-RU4
@@ -421,7 +421,7 @@ entries:
       en: honda-vezel-ru-fuel-pump.md
       ja: honda-vezel-ru-fuel-pump.ja.md
   - id: honda-nwgn-jh-fuel-pump
-    title: Honda N-WGN JH1–JH4 — low-pressure fuel pump recall
+    title: Honda N-WGN JH1–JH4 — low-pressure fuel pump recall (engine may stall while driving)
     make: Honda
     platform: JH1 / JH2 / JH3 / JH4
     models: N-WGN / N-WGN Custom JH1-JH4
@@ -447,7 +447,7 @@ entries:
       en: honda-nwgn-jh-fuel-pump.md
       ja: honda-nwgn-jh-fuel-pump.ja.md
   - id: honda-stepwgn-rp-fuel-pump
-    title: Honda Step WGN RP1–RP5 — low-pressure fuel pump recall
+    title: Honda Step WGN RP1–RP5 — low-pressure fuel pump recall (engine may stall while driving)
     make: Honda
     platform: RP1 / RP2 / RP3 / RP4 / RP5
     models: Step WGN RP1-RP5
@@ -473,7 +473,7 @@ entries:
       en: honda-stepwgn-rp-fuel-pump.md
       ja: honda-stepwgn-rp-fuel-pump.ja.md
   - id: toyota-sienta-170-parking-brake-pillar-clip
-    title: Toyota Sienta 170 series — parking brake pedal bolt and front pillar clip recall
+    title: Toyota Sienta 170 series — parking brake bolt and pillar clip recall (parking brake may stop working, power sliding door may open while driving)
     make: Toyota
     platform: NSP170G / NSP172G / NCP175G / NHP170G
     models: Sienta 170 series (NSP170G, NSP172G, NCP175G, NHP170G)
@@ -501,7 +501,7 @@ entries:
       en: toyota-sienta-170-parking-brake-pillar-clip.md
       ja: toyota-sienta-170-parking-brake-pillar-clip.ja.md
   - id: suzuki-spacia-hustler-crank-pulley-bolt
-    title: Suzuki Spacia / Spacia Base / Hustler — crank pulley bolt recall
+    title: Suzuki Spacia / Spacia Base / Hustler — crank pulley bolt recall (engine may stall)
     make: Suzuki
     platform: MK53S / MK54S / MK33V / MR52S
     models: Spacia MK53S / MK54S, Spacia Base MK33V, Hustler MR52S
@@ -528,7 +528,7 @@ entries:
       en: suzuki-spacia-hustler-crank-pulley-bolt.md
       ja: suzuki-spacia-hustler-crank-pulley-bolt.ja.md
   - id: suzuki-spacia-mk54s-mk94s-body-control-module
-    title: Suzuki Spacia MK54S / MK94S — body control module recall
+    title: Suzuki Spacia MK54S / MK94S — body control module recall (engine may not start)
     make: Suzuki
     platform: MK54S / MK94S
     models: Spacia MK54S, Spacia MK94S
@@ -555,7 +555,7 @@ entries:
       en: suzuki-spacia-mk54s-mk94s-body-control-module.md
       ja: suzuki-spacia-mk54s-mk94s-body-control-module.ja.md
   - id: suzuki-spacia-mk54s-mk94s-360-monitor-software
-    title: Suzuki Spacia MK54S / MK94S — 360-degree view monitor controller software recall
+    title: Suzuki Spacia MK54S / MK94S — 360-degree view monitor controller software recall (version record does not meet the regulation)
     make: Suzuki
     platform: MK54S / MK94S
     models: Spacia MK54S, Spacia MK94S
@@ -582,7 +582,7 @@ entries:
       en: suzuki-spacia-mk54s-mk94s-360-monitor-software.md
       ja: suzuki-spacia-mk54s-mk94s-360-monitor-software.ja.md
   - id: nissan-epower-blowby-hose
-    title: Nissan Note e-POWER E12, Serena e-POWER C27 and Kicks P15 — blow-by hose recall
+    title: Nissan Note e-POWER E12, Serena e-POWER C27 and Kicks P15 — blow-by hose recall (motor may stop while driving)
     make: Nissan
     platform: HE12 / SNE12 / HC27 / HFC27 / P15
     models: Note e-POWER E12 (HE12, SNE12), Serena e-POWER C27 (HC27, HFC27), Kicks P15
@@ -610,7 +610,7 @@ entries:
       en: nissan-epower-blowby-hose.md
       ja: nissan-epower-blowby-hose.ja.md
   - id: nissan-serena-c27-epower-engine-harness
-    title: Nissan Serena e-POWER C27 — engine room harness recall
+    title: Nissan Serena e-POWER C27 — engine room harness recall (motor may stop while driving)
     make: Nissan
     platform: HC27 / HFC27
     models: Serena e-POWER C27 (HC27, HFC27)
@@ -639,7 +639,7 @@ entries:
       en: nissan-serena-c27-epower-engine-harness.md
       ja: nissan-serena-c27-epower-engine-harness.ja.md
   - id: nissan-epower-vcm-cruise-control
-    title: Nissan e-POWER models and Leaf — vehicle control module recall (acceleration after cruise control)
+    title: Nissan e-POWER models and Leaf — vehicle control module recall (car may accelerate unintentionally just after cruise control ends)
     make: Nissan
     platform: HE12 / SNE12 / E13 / SNE13 / FE13 / FSNE13 / HC27 / HFC27 / ZE1 / P15
     models: Note e-POWER E12, Note E13, Note Aura, Serena e-POWER C27, Leaf ZE1, Kicks P15
@@ -668,7 +668,7 @@ entries:
       en: nissan-epower-vcm-cruise-control.md
       ja: nissan-epower-vcm-cruise-control.ja.md
   - id: honda-n-series-egr-pipe
-    title: Honda N-BOX, N-WGN, N-VAN and N-ONE — EGR recall (engine may stall)
+    title: Honda N-BOX, N-WGN, N-VAN and N-ONE — EGR recall (engine may stall while driving)
     make: Honda
     platform: JF3 / JF4 / JF5 / JF6 / JH3 / JH4 / JJ1 / JJ2 / JG3 / JG4
     models: N-BOX JF3/JF4, N-BOX and N-BOX JOY JF5/JF6, N-WGN JH3/JH4, N-VAN JJ1/JJ2, N-ONE JG3/JG4
@@ -745,7 +745,7 @@ entries:
       en: honda-fuel-pump-wrong-packing.md
       ja: honda-fuel-pump-wrong-packing.ja.md
   - id: subaru-low-pressure-fuel-pump
-    title: Subaru BRZ ZC6, Toyota 86 ZN6, XV, Impreza, Forester and others — low-pressure fuel pump recall (engine may stall)
+    title: Subaru BRZ ZC6, Toyota 86 ZN6, XV, Impreza, Forester and others — low-pressure fuel pump recall (engine may stall while driving)
     make: Subaru / Toyota
     platform: ZC6 / ZN6 / GT2 / GT3 / GT6 / GT7 / GTE / GK2 / GK3 / GK6 / GK7 / SK9 / SKE / SJ5 / SJG / VM4 / VMG / BS9 / BN9 / VAG
     models: Subaru BRZ ZC6; Toyota 86 ZN6; Subaru XV, Impreza, Forester, Levorg, Legacy and WRX
@@ -1148,7 +1148,7 @@ entries:
       en: nissan-serena-c26-hybrid-eco-motor-bearing.md
       ja: nissan-serena-c26-hybrid-eco-motor-bearing.ja.md
   - id: mazda-rx8-atenza-fuel-tank-pump-ring
-    title: Mazda RX-8 SE3P and four-wheel-drive Atenza — two recalls of the pump rings on the fuel tank (fuel leak, fire risk)
+    title: Mazda RX-8 SE3P and four-wheel-drive Atenza — recalls of the pump rings on the fuel tank (fuel leak, fire risk)
     make: Mazda
     platform: SE3P / GG3P / GH5AP / GH5AS / GH5AW
     models: RX-8 SE3P; Atenza GG3P, GH5AP, GH5AS and GH5AW with four-wheel drive
@@ -1178,7 +1178,7 @@ entries:
       en: mazda-rx8-atenza-fuel-tank-pump-ring.md
       ja: mazda-rx8-atenza-fuel-tank-pump-ring.ja.md
   - id: suzuki-wagon-r-mh23s-ac-compressor-evaporator
-    title: Suzuki Wagon R MH23S — two air conditioner recalls (compressor may seize, engine may stall)
+    title: Suzuki Wagon R MH23S — air conditioner recalls (compressor may seize, engine may stall)
     make: Suzuki
     platform: MH23S
     models: Wagon R MH23S (the recalls also list other Suzuki, Nissan and Mazda models)
@@ -1272,7 +1272,7 @@ entries:
       en: suzuki-wagon-r-mh23s-rear-wheel-speed-sensor.md
       ja: suzuki-wagon-r-mh23s-rear-wheel-speed-sensor.ja.md
   - id: mazda-rx8-atenza-gg-gy-takata-airbags
-    title: Mazda RX-8 SE3P and Atenza GG/GY — Takata airbag recalls for driver and passenger (inflator may break)
+    title: Mazda RX-8 SE3P and Atenza GG/GY — Takata airbag recalls for driver or passenger (inflator may break)
     make: Mazda
     platform: SE3P / GG3P / GG3S / GGEP / GGES / GY3W / GYEW
     models: RX-8 SE3P built up to February 2008; Atenza GG/GY

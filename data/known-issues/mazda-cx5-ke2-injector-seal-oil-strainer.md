@@ -1,4 +1,4 @@
-# Mazda CX-5 KE2 — injector sealing and oil-strainer blockage
+# Mazda CX-5 KE2 diesel — injector sealing and oil strainer recall (engine may seize and stall)
 
 **English** | [日本語](./mazda-cx5-ke2-injector-seal-oil-strainer.ja.md)
 
@@ -33,7 +33,7 @@ The cited manufacturer information does not establish a failure probability for 
 
 ## Buyer checklist
 
-- Ask for the result for item (1), rather than treating a software update for another item as proof of this work.
+- Recall 3997 covers five separate faults, and not every listed car needs the injector repair. Ask whether this car does, and for proof that the injector nuts were retightened and the oil pressure was checked. A software update belongs to another fault and does not prove this work.
 - Review oil-pressure assessment and repair records alongside the current symptoms and service history.
 - Keep engine-health inspection separate from recall status; a completed campaign is not an engine-condition certificate.
 

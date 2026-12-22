@@ -1,4 +1,4 @@
-# Honda N-WGN JH1–JH4 — low-pressure fuel pump recall
+# Honda N-WGN JH1–JH4 — low-pressure fuel pump recall (engine may stall while driving)
 
 **English** | [日本語](./honda-nwgn-jh-fuel-pump.ja.md)
 
@@ -33,10 +33,10 @@ Neither the campaign population nor the vehicle's mileage establishes its failur
 
 ## Buyer checklist
 
-- Confirm the generation and build date first: a JH1/JH2 is a candidate only if built in July–August 2017.
-- Request the 5423 fuel-pump identification result and, where applicable, the replacement record.
+- Confirm the generation and build date first: a JH1/JH2 is a candidate only if built in July–August 2017, a JH3/JH4 only if built from July 2019 to February 2020.
+- For recall 5423, dealers check the fuel pump's identification mark and replace only affected pumps. Ask for the result of the check and for any replacement record.
 - Distinguish "countermeasure part identified," "replacement completed," and "not checked." A chassis-range match alone proves none of these.
-- Use the exact N-WGN row and current dealer information; old parts-supply announcements do not establish today's appointment or completion date.
+- Have the chassis number checked in Honda's recall lookup or by a dealer. Old parts-supply announcements do not establish today's appointment or completion date.
 
 ```text
 Japan-market N-WGN Custom JH3 built in November 2019: which recall 5423 records should I ask the seller for, and how do I confirm the pump check was done?

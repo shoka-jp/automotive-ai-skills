@@ -183,9 +183,30 @@ class FilingDates(unittest.TestCase):
                 (issues / 'source-facts.json').write_text(json.dumps(self.facts), encoding='utf-8')
                 for lang, name in entry['files'].items():
                     (issues / name).write_text(self.texts[lang], encoding='utf-8')
+                    (issues / validate_repo.LISTS[lang]).write_text('', encoding='utf-8')
                 validate_repo.check_known_issues_index()
                 self.assertEqual(len(errors), expected, errors)
                 self.assertTrue(all('[two]' in error and '9002' in error for error in errors), errors)
+
+    def test_a_notice_has_the_same_title_in_its_entry_and_in_the_lists(self):
+        row = {**dict.fromkeys(validate_repo.REQUIRED_INDEX_FIELDS, 'x'), 'id': 'one', 'severity': 'major', 'evidence_type': 'recall',
+               'title': 'Car — part recall (engine may stop)', 'files': {'en': 'one.md', 'ja': 'one.ja.md'}}
+        lists = {'en': '| [Car — part recall (engine may stop)](./one.md) |', 'ja': '| [車 — 部品のリコール（エンストのおそれ）](./one.ja.md) |'}
+        for change, expected in (({}, []), ({'title': 'Car — part recall'}, ['title differs']), ({'title': 'Car', 'evidence_type': None}, []),
+                                 ({'en': '| [Car — part recall](./one.md) |'}, ['README.md: no row']), ({'ja': ''}, ['README.ja.md: no row'])):
+            with self.subTest(change), tempfile.TemporaryDirectory() as folder, mock.patch.object(validate_repo, 'ERRORS', []) as errors, \
+                    mock.patch.object(validate_repo, 'ROOT', Path(folder)):
+                issues = Path(folder) / 'data/known-issues'
+                issues.mkdir(parents=True)
+                (issues / 'index.yaml').write_text(yaml.safe_dump({'entries': [{**row, **{k: v for k, v in change.items() if k in row}}]}, allow_unicode=True), encoding='utf-8')
+                (issues / 'source-facts.json').write_text('{}', encoding='utf-8')
+                for lang, heading in (('en', '# Car — part recall (engine may stop)'), ('ja', '# 車 — 部品のリコール（エンストのおそれ）')):
+                    (issues / row['files'][lang]).write_text(heading + '\n', encoding='utf-8')
+                    (issues / validate_repo.LISTS[lang]).write_text(change.get(lang, lists[lang]), encoding='utf-8')
+                validate_repo.check_known_issues_index()
+                self.assertEqual(len(errors), len(expected), errors)
+                for error, text in zip(errors, expected):
+                    self.assertIn(text, error)
 
 
 if __name__ == '__main__':
