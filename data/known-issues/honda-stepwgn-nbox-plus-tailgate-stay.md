@@ -67,6 +67,6 @@ Example prompt for an evidence-based check:
 
 Sources checked: 2026-12-23. Honda's rows add up to the totals of both notices. For measure 558, MLIT's pages agree with Honda's on all types, chassis ranges and totals. For measure 614 they agree on the types, the total and every range except one: MLIT gives a single number for RP5, where Honda gives a range that fits its 24,128 cars. MLIT also names 2016-11-24 as the first build day of measure 614, while Honda's rows start on 2016-11-14. This entry follows Honda in both points. In Honda's table for 558, one RK2 row ends before it starts (2010-07-31, probably meant as 2011); this does not change the period of the RK cars. Recheck current official status before relying on this entry. Buyer questions are this project's evidence-review workflow.
 
-Related entries: [recall 4755, rear seat belts of cars built in August and September 2019](./honda-rear-seat-belt-retractor.md) · [recall 5423, fuel pump of the Step WGN RP](./honda-stepwgn-rp-fuel-pump.md)
+Related entries: [recall 4274, brake master cylinder of the Step WGN RP1 to RP4](./honda-stepwgn-freed-brake-master-cylinder.md) · [recall 4755, rear seat belts of cars built in August and September 2019](./honda-rear-seat-belt-retractor.md) · [recall 5423, fuel pump of the Step WGN RP](./honda-stepwgn-rp-fuel-pump.md)
 
 [Recall checks](../../skills/vehicle-recall-checker/) · [Used-car inspection](../../skills/used-car-inspector/)

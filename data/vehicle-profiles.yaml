@@ -735,11 +735,11 @@ profiles:
   variants:
   - code: GB5
     years:
-    - 2017
+    - 2016
     - 2019
   - code: GB6
     years:
-    - 2017
+    - 2016
     - 2019
   - code: GB7
     years:
@@ -750,10 +750,21 @@ profiles:
     - 2017
     - 2022
   entry_ids:
+  - honda-stepwgn-freed-brake-master-cylinder
   - honda-freed-gb5-gb8-fuel-pump
   - honda-brake-operating-simulator
   - honda-fuel-pump-recall-rework
   entry_windows:
+    # 4274 rows: built 2016-08-03 (GB6: 2016-08-23) to 2018-02-19.
+    honda-stepwgn-freed-brake-master-cylinder:
+    - code: GB5
+      years:
+      - 2016
+      - 2018
+    - code: GB6
+      years:
+      - 2016
+      - 2018
     # The two fuel pump recalls list builds of 2017 to 2019. The later years belong to
     # improvement measure 683, which lists the hybrid codes only.
     honda-freed-gb5-gb8-fuel-pump:
@@ -1049,12 +1060,31 @@ profiles:
     - 2017
     - 2021
   entry_ids:
+  - honda-stepwgn-freed-brake-master-cylinder
   - honda-stepwgn-nbox-plus-tailgate-stay
   - honda-rear-seat-belt-retractor
   - honda-stepwgn-rp-fuel-pump
   - honda-brake-operating-simulator
   - honda-fuel-pump-recall-rework
   entry_windows:
+    # 4274 rows: built 2015-04-01 to 2017-08-10.
+    honda-stepwgn-freed-brake-master-cylinder:
+    - code: RP1
+      years:
+      - 2015
+      - 2017
+    - code: RP2
+      years:
+      - 2015
+      - 2017
+    - code: RP3
+      years:
+      - 2015
+      - 2017
+    - code: RP4
+      years:
+      - 2015
+      - 2017
     # Rows of improvement measure 558: RP1 to RP4 2015-04-01 to 2018-09-20, RP5 from 2017-09-05. Measure 614 lies inside them.
     honda-stepwgn-nbox-plus-tailgate-stay:
     - code: RP1

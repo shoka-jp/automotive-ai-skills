@@ -236,6 +236,20 @@ class Matching(unittest.TestCase):
         self.assertEqual(rw.match_profiles([honda('DBA-FC1', '2019-09-02', '2019-09-04')], self.profiles), [])
         self.assertEqual(rw.indexed_campaigns(rw.repo_index())['4755'], ['honda-rear-seat-belt-retractor'])
 
+    def test_honda_4274_rows_match_the_petrol_step_wgn_and_freed(self):
+        # Brake master cylinder, filed 2018-05-31: first and last date of each type over all 19 rows.
+        honda = lambda code, start, end: {**self.row(code, start, end), 'maker': 'ホンダ'}
+        rows = [honda('DBA-RP1', '2015-04-02', '2017-08-10'), honda('DBA-RP2', '2015-04-10', '2017-08-10'),
+                honda('DBA-RP3', '2015-04-01', '2017-08-09'), honda('DBA-RP4', '2015-04-01', '2017-08-09'),
+                honda('DBA-GB5', '2016-08-03', '2018-02-19'), honda('DBA-GB6', '2016-08-23', '2018-02-14')]
+        hits = rw.match_profiles(rows, self.profiles)
+        self.assertEqual({(h['profile'], h['code'], h['overlap']) for h in hits},
+                         {('stepwgn-rp', c, True) for c in ('RP1', 'RP2', 'RP3', 'RP4')} | {('freed-gb', c, True) for c in ('GB5', 'GB6')})
+        # Both profiles start with the first year of these rows.
+        self.assertEqual({h['code']: h['profile_years'] for h in hits},
+                         {**{c: [[2015, 2019]] for c in ('RP1', 'RP2', 'RP3', 'RP4')}, 'GB5': [[2016, 2019]], 'GB6': [[2016, 2019]]})
+        self.assertEqual(rw.indexed_campaigns(rw.repo_index())['4274'], ['honda-stepwgn-freed-brake-master-cylinder'])
+
     def test_honda_558_and_614_rows_match_both_step_wgn_profiles(self):
         # Tailgate stays: first and last date of each type over the rows of 558 (filed 2018-11-15).
         honda = lambda code, start, end: {**self.row(code, start, end), 'maker': 'ホンダ'}

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "library_entry_count": 59,
+  "library_entry_count": 60,
   "profiles": [
     {
       "id": "nbox",
@@ -1130,14 +1130,14 @@
         {
           "code": "GB5",
           "years": [
-            2017,
+            2016,
             2019
           ]
         },
         {
           "code": "GB6",
           "years": [
-            2017,
+            2016,
             2019
           ]
         },
@@ -1157,11 +1157,28 @@
         }
       ],
       "entry_ids": [
+        "honda-stepwgn-freed-brake-master-cylinder",
         "honda-freed-gb5-gb8-fuel-pump",
         "honda-brake-operating-simulator",
         "honda-fuel-pump-recall-rework"
       ],
       "entry_windows": {
+        "honda-stepwgn-freed-brake-master-cylinder": [
+          {
+            "code": "GB5",
+            "years": [
+              2016,
+              2018
+            ]
+          },
+          {
+            "code": "GB6",
+            "years": [
+              2016,
+              2018
+            ]
+          }
+        ],
         "honda-freed-gb5-gb8-fuel-pump": [
           {
             "code": "GB5",
@@ -1630,6 +1647,7 @@
         }
       ],
       "entry_ids": [
+        "honda-stepwgn-freed-brake-master-cylinder",
         "honda-stepwgn-nbox-plus-tailgate-stay",
         "honda-rear-seat-belt-retractor",
         "honda-stepwgn-rp-fuel-pump",
@@ -1637,6 +1655,36 @@
         "honda-fuel-pump-recall-rework"
       ],
       "entry_windows": {
+        "honda-stepwgn-freed-brake-master-cylinder": [
+          {
+            "code": "RP1",
+            "years": [
+              2015,
+              2017
+            ]
+          },
+          {
+            "code": "RP2",
+            "years": [
+              2015,
+              2017
+            ]
+          },
+          {
+            "code": "RP3",
+            "years": [
+              2015,
+              2017
+            ]
+          },
+          {
+            "code": "RP4",
+            "years": [
+              2015,
+              2017
+            ]
+          }
+        ],
         "honda-stepwgn-nbox-plus-tailgate-stay": [
           {
             "code": "RP1",
@@ -4266,6 +4314,49 @@
             "2026年3月までに行った改善では、車に打刻された車台番号の上に、黄色いペイントの目印が付く。後ろから4番目の数字の上なら、683か684の目印である。後ろから2番目の数字の上なら、前の届出661だけの目印である。前から5番目の上なら、燃料ポンプのリコール5423の目印である。ソフトを追加しただけの車にも683の目印が付くのかは、ホンダの図に書かれていない。このため、記録も確かめる。",
             "2018年11月以降にこの部品を交換したことがあるかを聞く。661で交換した場合も含める。交換していれば、車の古さにかかわらず、693に当てはまるかを、販売店に部品の製造番号で調べてもらう。届け出たとき、ホンダはこれらの部品がどの車に付いたかをつかんでいなかったので、検索の結果だけで判断しない。693の目印は、前から2番目の上の黄色いペイントである。",
             "車台番号が範囲内でも、対象とは限らない。"
+          ]
+        }
+      }
+    },
+    "honda-stepwgn-freed-brake-master-cylinder": {
+      "id": "honda-stepwgn-freed-brake-master-cylinder",
+      "evidence_type": "recall",
+      "campaign_ids": [
+        "4274"
+      ],
+      "source_urls": [
+        "https://www.honda.co.jp/recall/auto/info/180531_4274.html",
+        "https://www.honda.co.jp/content/dam/site/www/recall/cq_img/RC4274.png",
+        "https://renrakuda.mlit.go.jp/renrakuda/ris-detail-car.html?selCarTp=1&model_name=-RP3&id=3004274"
+      ],
+      "last_verified": "2026-12-23",
+      "localized": {
+        "en": {
+          "title": "Honda Step WGN RP1–RP4 and Freed GB5/GB6 — brake master cylinder recall (stopping distance may get longer)",
+          "path": "data/known-issues/honda-stepwgn-freed-brake-master-cylinder.html",
+          "scope": "- **Vehicles:** Recall 4274 (filed 2018-05-31) covers 209,060 cars. Step WGN: RP1 (29,099 cars), RP2 (6,378), RP3 (80,845) and RP4 (13,158), together 129,480. Freed and Freed+: GB5 (70,652) and GB6 (8,928), together 79,580.\n- **Engines/components:** The brake master cylinder. It turns the force on the brake pedal into pressure in the brake fluid.\n- **Production window:** Step WGN 2015-04-01 to 2017-08-10; Freed and Freed+ GB5 2016-08-03 to 2018-02-19, GB6 2016-08-23 to 2018-02-14. Honda says that some cars inside the chassis ranges are not covered, but these can only be a few: all ranges together hold just four numbers more than the cars covered.\n- **Markets:** Japan. There is no row for the Step WGN RP5 or the Freed GB7/GB8.",
+          "issue": "At worst, the car needs a longer distance to stop. This can happen when the driver presses the brake pedal slowly. Brake fluid can then leak past a seal inside the master cylinder.\n\nThe seal, called the secondary cup, has an unsuitable material and shape. It swells, because a substance from a hose gets into the brake fluid, and the heat of the engine makes it grow further. In the end it loses its shape and no longer closes well.",
+          "checks": [
+            "First, before any test drive, enter the chassis number in Honda's recall lookup and look for recall 4274. A repair done since 2026-04-01 is shown there as \"実施済\" (done).",
+            "If recall 4274 is listed without \"実施済\", look for proof of an earlier repair: a dealer record with the number 4274, or a sticker \"No.4274\" near the striker of the driver's door. Only repairs up to 2020-10-31 left such a sticker. Without proof, treat the recall as open and have the master cylinder replaced before you drive the car or take it over. This is this project's advice; the repair is free.",
+            "Expect recall 4274 on almost every Step WGN RP1 to RP4 built from April 2015 to early August 2017, and on almost every Freed or Freed+ GB5 and GB6 built from August 2016 to mid-February 2018. If you find no trace of it on such a car, ask a Honda dealer or Honda's free recall line (0120-280524) before you drive.",
+            "For repairs up to March 2026, Honda points to the mark in its drawing: yellow paint on the head of the upper bolt of the lower hinge of the driver's door. Paint carries no number and other work can use the same bolt, so ask for the dealer's record as well.",
+            "New brake pads, new brake fluid or a passed vehicle inspection do not prove recall 4274. Ask for a record that says that the brake master cylinder was replaced under this number.",
+            "Normal braking on a test drive does not prove recall 4274, because the notice speaks of a pedal that is pressed slowly. If the pedal goes down further than usual, or if the car slows down less than you expect, keep pressing firmly, stop in a safe place, switch on the hazard lights and do not drive on. This is this project's advice."
+          ]
+        },
+        "ja": {
+          "title": "ホンダ ステップワゴン RP1〜RP4・フリード GB5/GB6 — ブレーキマスターシリンダーのリコール（止まるまでの距離が延びるおそれ）",
+          "path": "data/known-issues/honda-stepwgn-freed-brake-master-cylinder.ja.html",
+          "scope": "- **車種:** リコール4274（2018年5月31日届出）の対象は209,060台です。ステップワゴンは、RP1（29,099台）、RP2（6,378台）、RP3（80,845台）、RP4（13,158台）の合計129,480台です。フリードとフリード+は、GB5（70,652台）とGB6（8,928台）の合計79,580台です。\n- **エンジン/部位:** ブレーキマスターシリンダー。ブレーキペダルを踏む力を、ブレーキ液の圧力に変える部品です。\n- **生産時期:** ステップワゴンは2015年4月1日〜2017年8月10日です。フリードとフリード+は、GB5が2016年8月3日〜2018年2月19日、GB6が2016年8月23日〜2018年2月14日です。範囲の一部に対象でない車も含まれることを、ホンダは注記しています。ただし、その数はごくわずかです。範囲の番号は、全部合わせても対象の台数より4つ多いだけです。\n- **仕向け:** 日本。ステップワゴンRP5と、フリードGB7/GB8の行はありません。",
+          "issue": "最悪の場合、車が止まるまでの距離が延びます。起こりうるのは、ブレーキペダルをゆっくり踏んだときです。マスターシリンダーの中で、ブレーキ液がシールの脇から漏れることがあります。\n\nこのシール（セカンダリーカップ）は、材質も形も合っていません。ホースから出た成分がブレーキ液に混ざると膨らみ、エンジンの熱でさらに大きくなります。やがて形が崩れて、すき間をふさぎきれなくなります。",
+          "checks": [
+            "まず、試乗の前に、ホンダのリコール検索に車台番号を入力し、リコール4274を探す。2026年4月1日以降に行った改善は「実施済」と表示される。",
+            "4274が「実施済」の表示なしで出てきたら、それより前に改善を受けた証拠を探す。4274の番号が入った販売店の作業記録か、運転席ドアの開口部にある金具の近くに貼られた「No.4274」のステッカーである。このステッカーが貼られたのは、2020年10月31日までの改善だけである。証拠がなければ未実施と考え、乗る前、引き渡しを受ける前に、マスターシリンダーを交換してもらう。これは本プロジェクトの助言である。修理は無料。",
+            "2015年4月〜2017年8月上旬に作られたステップワゴンRP1〜RP4と、2016年8月〜2018年2月中旬に作られたフリード・フリード+のGB5/GB6は、ほぼすべてがリコール4274の対象である。このような車で改善の跡が見つからなければ、乗る前に、ホンダの販売店か、ホンダのリコール専用の無料電話（0120-280524）に確かめる。",
+            "2026年3月までの改善について、ホンダは図に示した目印で確かめるように案内している。目印は、運転席ドアの下のヒンジで、上のボルトの頭に付く黄色いペイントである。ペイントには番号がなく、ほかの作業で同じボルトを使うこともあるので、販売店の記録も見せてもらう。",
+            "ブレーキパッドやブレーキ液を替えたこと、車検に通ったことは、リコール4274の証拠にならない。この番号でブレーキマスターシリンダーを交換したと書かれた記録を見せてもらう。",
+            "試乗で普通にブレーキが効いても、リコール4274が済んだ証拠にはならない。届出に書かれているのは、ペダルをゆっくり踏んだ場合だからである。ペダルがいつもより深く入る、思ったより減速しない、のどちらかを感じたら、しっかり踏み続けて安全な場所に止め、ハザードランプを点け、そのまま走らせない。これは本プロジェクトの助言である。"
           ]
         }
       }
