@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "library_entry_count": 55,
+  "library_entry_count": 56,
   "profiles": [
     {
       "id": "nbox",
@@ -244,20 +244,55 @@
           "code": "LA600S",
           "years": [
             2013,
-            2016
+            2017
           ]
         },
         {
           "code": "LA610S",
           "years": [
             2013,
-            2016
+            2017
           ]
         }
       ],
       "entry_ids": [
-        "daihatsu-tanto-la600s-brake-booster-corrosion"
-      ]
+        "daihatsu-tanto-la600s-brake-booster-corrosion",
+        "daihatsu-tanto-la600s-rear-brake-adjuster"
+      ],
+      "entry_windows": {
+        "daihatsu-tanto-la600s-brake-booster-corrosion": [
+          {
+            "code": "LA600S",
+            "years": [
+              2013,
+              2016
+            ]
+          },
+          {
+            "code": "LA610S",
+            "years": [
+              2013,
+              2016
+            ]
+          }
+        ],
+        "daihatsu-tanto-la600s-rear-brake-adjuster": [
+          {
+            "code": "LA600S",
+            "years": [
+              2016,
+              2017
+            ]
+          },
+          {
+            "code": "LA610S",
+            "years": [
+              2016,
+              2017
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "serena",
@@ -2889,7 +2924,8 @@
           "checks": [
             "Ask for the full campaign completion record and the booster inspection result.",
             "If brake feel is abnormal, have the workshop decide safe transport before any purchase test drive.",
-            "Separate cosmetic rust elsewhere on the car from this specific brake-system assessment."
+            "Separate cosmetic rust elsewhere on the car from this specific brake-system assessment.",
+            "This recall lists Tantos built up to 2016-10-04. Those built from November 2016 to May 2017 can be in recall 4470 instead, which was filed on the same day and is about the automatic adjuster of the rear drum brakes. Ask for the recall number, not only for \"the brake recall\"."
           ]
         },
         "ja": {
@@ -2900,7 +2936,47 @@
           "checks": [
             "対策全体の完了記録とブースタ点検の結果を確認する。",
             "ブレーキの感触に異常があれば、試乗前に整備工場へ安全な搬送方法を相談する。",
-            "車両の別の箇所の外観上の錆と、このブレーキ系の評価を混同しない。"
+            "車両の別の箇所の外観上の錆と、このブレーキ系の評価を混同しない。",
+            "このリコールに載っているタントは、2016年10月4日までに作られた車である。2016年11月〜2017年5月に作られた車は、同じ日に届け出られた4470（後輪ドラムブレーキの自動調整機構）の対象になりうる。「ブレーキのリコール」というだけでなく、届出番号を聞く。"
+          ]
+        }
+      }
+    },
+    "daihatsu-tanto-la600s-rear-brake-adjuster": {
+      "id": "daihatsu-tanto-la600s-rear-brake-adjuster",
+      "evidence_type": "recall",
+      "campaign_ids": [
+        "4470"
+      ],
+      "source_urls": [
+        "https://www.daihatsu.co.jp/info/recall/99274.htm"
+      ],
+      "last_verified": "2026-12-23",
+      "localized": {
+        "en": {
+          "title": "Daihatsu Tanto LA600S/LA610S — rear drum brake adjuster recall (automatic adjustment may stop working)",
+          "path": "data/known-issues/daihatsu-tanto-la600s-rear-brake-adjuster.html",
+          "scope": "- **Vehicles:** Recall 4470 (filed 2019-04-11): Tanto DBA-LA600S (69,607 cars) and DBA-LA610S (14,345). On Daihatsu's page the recall counts 260,048 cars of ten models; the others are the Move, Move Canbus, Cast, Mira e:S, Wake, Hijet Caddie, Hijet Truck, Boon and Thor. MLIT's total is 377,654, because its table also has the versions that Toyota and Subaru sell, among them the Subaru Chiffon LA600F and LA610F.\n- **Engines/components:** Brakes: the strut set in the rear drum brakes, which adjusts the gap between shoe and drum by itself.\n- **Production window:** Tanto LA600S 2016-11-02 to 2017-05-18; LA610S 2016-11-08 to 2017-05-30. The whole notice runs from 2016-11-02 to 2017-06-01. Tantos built later have no row. Daihatsu notes that the ranges include cars that are not covered, and that the production period differs from the time of purchase.\n- **Markets:** Japan.",
+          "issue": "A rear drum brake takes up its own wear: an adjuster bolt turns little by little and keeps the shoes close to the drum. On some cars this bolt has no grease on its thread, because the greasing was not done properly when the part was assembled. The dry thread can rust until the bolt is stuck, and the brake then may no longer adjust itself.\n\nThe notice stops there. It does not say how the brakes would change for the driver. MLIT lists it under parking brakes.",
+          "checks": [
+            "First, enter the chassis number in Daihatsu's recall lookup and look for recall 4470. If it is open, the work is free. This project's advice: have a Daihatsu dealer do it before you rely on the car, and do not wait if the brake pedal or the parking brake travels far. If it is done, ask for the record. If the lookup does not name it although type and build date fit, ask a dealer whether the car is covered.",
+            "Ask which of the two repairs was done: cleaned and greased, or a new strut set. New brake shoes or a general brake service are not this recall.",
+            "A finished car has two marks: a sticker with the number 4470 in the driver's door opening, near the door striker, and yellow paint below the end of the chassis number that is stamped at the front below the driver's seat. Repairs from November 2020 on no longer get the sticker, and stickers and paint can get lost. So a missing mark does not prove that the recall is open.",
+            "Do not mix it up with recall 4471, which was filed on the same day. That one is about water and rust at the brake booster, and its Tantos were built up to 2016-10-04. Recall 4470 starts with cars built on 2016-11-02.",
+            "Go by the build date and not by the year of purchase or first registration. A chassis number inside a range is not proof that the car is covered."
+          ]
+        },
+        "ja": {
+          "title": "ダイハツ タント LA600S/LA610S — 後輪ドラムブレーキの自動調整機構のリコール（働かなくなるおそれ）",
+          "path": "data/known-issues/daihatsu-tanto-la600s-rear-brake-adjuster.ja.html",
+          "scope": "- **車種:** 届出4470（2019年4月11日届出）の対象のうち、この資料で扱うのは、タントのDBA-LA600S（69,607台）とDBA-LA610S（14,345台）です。ダイハツのページでは10車種の260,048台で、ほかはムーヴ・ムーヴ キャンバス・キャスト・ミラ イース・ウェイク・ハイゼット キャディー・ハイゼット トラック・ブーン・トールです。国土交通省の合計は377,654台です。トヨタとスバルが売る同じ系統の車（スバルのシフォン LA600F・LA610Fなど）も入っているためです。\n- **エンジン/部位:** 制動装置。後輪のドラムブレーキで、シュー（摩擦材の付いた部品）とドラムの隙間を自動で保つストラットセット。\n- **生産時期:** タントLA600Sは2016年11月2日〜2017年5月18日、LA610Sは2016年11月8日〜2017年5月30日です。届出全体では2016年11月2日〜2017年6月1日です。それより後に作られたタントは載っていません。範囲に対象でない車も含まれることと、製作期間が購入の時期と違うことは、ダイハツのページに注記があります。\n- **仕向け:** 日本。",
+          "issue": "ドラムブレーキのシューは、使うほどにすり減ります。減った分は、アジャスタボルトが少しずつ回って詰め、ドラムとの隙間を保ちます。このボルトのネジに、グリスが塗られていない車があります。部品を組み立てるときの作業に問題があったためです。グリスのないネジは、錆びて動かなくなるおそれがあり、そうなると隙間の自動調整が働きません。\n\n届出に書かれているのはここまでです。運転する人にとってブレーキがどう変わるかは、説明されていません。国土交通省は、この届出を駐車ブレーキに分類しています。",
+          "checks": [
+            "まず、ダイハツのリコール等情報対象車両検索に車台番号を入力し、4470を探す。未実施なら、作業は無料である。本プロジェクトの助言：普段使いを始める前に販売店で受け、ブレーキペダルや駐車ブレーキが深く動くなら先に延ばさない。実施済みなら記録を求める。型式と製作日が合うのに検索結果に出ないときは、対象かどうかを販売店に確認する。",
+            "清掃とグリスの塗布で済んだのか、ストラットセットを交換したのかを聞く。ブレーキシューの交換や一般的なブレーキ整備は、このリコールの作業ではない。",
+            "改善が済んだ車には、目印が2つ付く。運転席側のドア開口部で、ドアストライカーの近くに貼るNo.4470のステッカーと、運転席シートの下前方に打刻された車台番号の、末尾の下に塗る黄色いペイントである。2020年11月以降の改善では、このステッカーは貼られない。ステッカーやペイントがなくなることもある。見当たらなくても、未実施とは決められない。",
+            "同じ日に届け出られた4471と取り違えない。4471はブレーキ倍力装置（ブレーキブースター）まわりの水と錆の問題で、対象のタントは2016年10月4日までに作られた車である。4470は2016年11月2日に作られた車から始まる。",
+            "購入した年や初度登録年ではなく、製作日で判断する。車台番号が範囲内でも、対象とは限らない。"
           ]
         }
       }

@@ -759,6 +759,30 @@ test('Mazda recall 3877 (rear gate gas stays) joins the diesel CX-5 and six Aten
   assert.match(ja.text, /運転席側のステーに付ける、黄色のペンの印/);
   assert.equal(selectReferences(data, { vehicle: 'LDA-KE2AW', year: '2014', market: 'other' }).references.length, 0);
 });
+test('Daihatsu recall 4470 (Tanto rear drum brake adjuster) covers 2016 and 2017 builds, recall 4471 the earlier ones', () => {
+  const adjuster = 'daihatsu-tanto-la600s-rear-brake-adjuster', booster = 'daihatsu-tanto-la600s-brake-booster-corrosion';
+  const select = (vehicle, year, market = 'Japan') => selectReferences(data, { vehicle, year: String(year), market });
+  for (const vehicle of ['DBA-LA600S', 'DBA-LA610S', 'Tanto', 'タント']) {
+    for (let year = 2012; year <= 2019; year += 1) {
+      const expected = [...(year >= 2013 && year <= 2016 ? [booster] : []), ...(year === 2016 || year === 2017 ? [adjuster] : [])];
+      const result = select(vehicle, year);
+      assert.deepEqual(result.references.map(x => x.id).filter(id => [booster, adjuster].includes(id)), expected, vehicle + '/' + year);
+      if (year < 2013 || year > 2017) assert.equal(result.status, 'outside-years', vehicle + '/' + year);
+    }
+  }
+  // The sister model of the notice and the next Tanto have no profile.
+  for (const name of ['DBA-LA600F', 'Chiffon', 'シフォン', 'LA650S']) assert.equal(resolveProfile(data, name), null, 'must not guess: ' + name);
+  assert.equal(select('DBA-LA600S', 2017, 'other').references.length, 0);
+  const en = makeBrief(data, { vehicle: 'DBA-LA600S', year: '2017', market: 'Japan', task: 'buy' }, options);
+  for (const text of [/Notice IDs: 4470/, /filed 2019-04-11/, /First, enter the chassis number in Daihatsu's recall lookup and look for recall 4470/,
+    /New brake shoes or a general brake service are not this recall/, /Do not mix it up with recall 4471, which was filed on the same day/,
+    // The notice does not say what the driver would notice, so the brief must not claim it.
+    /It does not say how the brakes would change for the driver/]) assert.match(en.text, text);
+  assert.doesNotMatch(en.text, /Notice IDs: 4471/);
+  const ja = makeBrief(data, { vehicle: 'DBA-LA610S', year: '2016', market: 'Japan', task: 'recall', lang: 'ja' }, options);
+  for (const text of [/届出番号: 4471/, /届出番号: 4470/, /2019年4月11日届出/, /No\.4470のステッカー/, /同じ日に届け出られた4471と取り違えない/,
+    /「ブレーキのリコール」というだけでなく、届出番号を聞く/]) assert.match(ja.text, text);
+});
 test('two-letter type prefixes of older cars are read, but only before a letter', () => {
   // Notice 5920 lists LA-SE3P and UA-GG3P. The code field used to answer that such a code does not match.
   for (const value of ['LA-SE3P', 'la-se3p', 'ＬＡ－ＳＥ３Ｐ']) {

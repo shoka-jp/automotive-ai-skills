@@ -232,6 +232,23 @@ class Matching(unittest.TestCase):
         self.assertEqual(rw.match_profiles(petrol, self.profiles), [])
         self.assertEqual(rw.indexed_campaigns(rw.repo_index())['4937'], ['subaru-forester-ske-xv-gte-rear-stabilizer-bolts'])
 
+    def test_daihatsu_4470_and_4471_rows_match_the_tanto_profile(self):
+        # Rear drum brake adjuster (4470) and brake booster (4471): filed on the same day, for builds that follow on from each other.
+        daihatsu = lambda code, start, end: {**self.row(code, start, end), 'maker': 'ダイハツ'}
+        campaigns = rw.indexed_campaigns(rw.repo_index())
+        for number, entry, rows in (
+            ('4471', 'daihatsu-tanto-la600s-brake-booster-corrosion', [daihatsu('DBA-LA600S', '2013-09-26', '2016-10-04'), daihatsu('DBA-LA610S', '2013-09-27', '2016-10-04')]),
+            ('4470', 'daihatsu-tanto-la600s-rear-brake-adjuster', [daihatsu('DBA-LA600S', '2016-11-02', '2017-05-18'), daihatsu('DBA-LA610S', '2016-11-08', '2017-05-30')])):
+            hits = rw.match_profiles(rows, self.profiles)
+            self.assertEqual([(h['profile'], h['code'], h['overlap']) for h in hits], [('tanto', 'LA600S', True), ('tanto', 'LA610S', True)], number)
+            for hit in hits:
+                (first, last), = hit['profile_years']
+                self.assertTrue(all(first <= start and end <= last for start, end in hit['notice_years']), hit)
+            self.assertEqual(campaigns[number], [entry])
+        # The Toyota and Subaru versions in the ministry's table have no profile.
+        others = [{**self.row('DBA-LA600F', '2016-11-02', '2017-05-18'), 'maker': 'スバル'}, {**self.row('DBA-LA700A', '2016-11-07', '2017-05-23'), 'maker': 'トヨタ'}]
+        self.assertEqual(rw.match_profiles(others, self.profiles), [])
+
     def test_mazda_5920_rows_match_the_profile_of_their_code(self):
         # Recall 5920: first and last production date of each code over all 26 rows of the notice.
         built = {'SE3P': ('2003-02-17', '2012-06-22'), 'ER3P': ('2006-10-19', '2009-07-24'),
