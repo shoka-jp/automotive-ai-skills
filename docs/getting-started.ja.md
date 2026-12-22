@@ -24,7 +24,7 @@ locale: ja_JP
 
 ## ステップ1：スキルを選ぶ
 
-[スキルの選び方](../skills/README.md#which-skill-do-i-need)（英語）を使ってください。よく使われる入口は次の3つです。
+[スキル一覧](../skills/README.ja.md)の「どのスキルを使えばよいですか？」を使ってください。よく使われる入口は次の3つです。
 
 - 警告灯が点いた、スキャナーにコードが出た → [OBD-II診断アシスタント](../skills/obd2-diagnostic-assistant/README.ja.md)
 - 異音、漏れ、におい、振動 → [症状別トラブルシューティング](../skills/vehicle-troubleshooting/README.ja.md)

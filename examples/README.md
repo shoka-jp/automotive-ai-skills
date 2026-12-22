@@ -1,5 +1,7 @@
 # Example Conversations
 
+**English** | [日本語](./README.ja.md)
+
 Six annotated teaching conversations showing the skills in action. Each example demonstrates the workflow its skill recommends: context first, iteration, verification before spending money. The workshop and sales cases follow incomplete evidence through a follow-up, with explicit unresolved outcomes.
 
 | Example | Skill demonstrated | Shows | 日本語 |
@@ -10,8 +12,6 @@ Six annotated teaching conversations showing the skills in action. Each example 
 | [Updating an intake for an intermittent concern](./service-intake-intermittent.md) | Service Intake Assistant | Customer corrections, not reproduced vs. not checked, diagnostic authorization | [日本語版](./service-intake-intermittent.ja.md) |
 | [Comparing repair scope and a diagnostic credit](./repair-estimate-scope-credit.md) | Repair Estimate Reviewer | Incomplete quotes, conditional credit, remaining balance vs. total spend | [日本語版](./repair-estimate-scope-credit.ja.md) |
 | [Revising a listing when evidence changes](./used-car-listing-evidence.md) | Used Car Listing Assistant | Claim ledger, visible defects, missing charges, publication blockers | [日本語版](./used-car-listing-evidence.ja.md) |
-
-日本語では、[再現しない症状の受付](./service-intake-intermittent.ja.md)、[診断料の充当を含む見積比較](./repair-estimate-scope-credit.ja.md)、[追加情報による販売文の修正](./used-car-listing-evidence.ja.md)から実際の出力形式を確認できます。いずれも架空の教材で、実車の診断・修理実績ではありません。
 
 ## Notes on these examples
 

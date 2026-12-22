@@ -450,6 +450,13 @@ defaults:
       lang: en
       locale: en_US
   - scope:
+      path: skills/README.ja.md
+    values:
+      title: スキル一覧と選び方
+      description: 警告灯、整備計画、中古車チェック、EV、二輪、修理見積もりなど、困りごとに合う自動車向けAIスキルを全20種から選べます。
+      lang: ja
+      locale: ja_JP
+  - scope:
       path: skills/README.md
     values:
       title: Choose an automotive AI skill
@@ -653,6 +660,13 @@ defaults:
         to gather before judder diagnosis.
       lang: en
       locale: en_US
+  - scope:
+      path: examples/README.ja.md
+    values:
+      title: 会話の実例：スキルの使い方
+      description: 故障コードの診断、中古車のチェック、整備計画、整備受付、見積もりの比較、販売文の修正。解説付きの架空の会話例6つ。
+      lang: ja
+      locale: ja_JP
   - scope:
       path: data/known-issues/README.md
     values:

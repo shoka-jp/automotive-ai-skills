@@ -67,7 +67,7 @@ locale: ja_JP
 
 ### どのスキルから始めればよいですか？
 
-[選び方の案内](../skills/README.md#which-skill-do-i-need)（英語）をご覧ください。目安は次のとおりです。**故障コード → OBD-II**、**症状 → Troubleshooting**、**修理内容が決まっている → Mechanic Assistant**、**計画 → Maintenance Planner**。
+[スキル一覧](../skills/README.ja.md)の「どのスキルを使えばよいですか？」をご覧ください。目安は次のとおりです。**故障コード → OBD-II**、**症状 → Troubleshooting**、**修理内容が決まっている → Mechanic Assistant**、**計画 → Maintenance Planner**。
 
 ### 1 つの会話で複数のスキルを使えますか？
 
