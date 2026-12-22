@@ -36,6 +36,7 @@ The cited manufacturer information does not establish a failure probability for 
 - Ask for the dealer record of recall 4471. It should show both the new water seal and the result of the brake booster inspection; a receipt for the seal alone is not enough.
 - If brake feel is abnormal, have the workshop decide safe transport before any purchase test drive.
 - Rust elsewhere on the car is a separate question; it does not show the condition of the brake booster.
+- This recall lists Tantos built up to 2016-10-04. Those built from November 2016 to May 2017 can be in recall 4470 instead, which was filed on the same day and is about the automatic adjuster of the rear drum brakes. Ask for the recall number, not only for "the brake recall".
 
 Example prompt for an evidence-based check:
 
@@ -49,5 +50,7 @@ Example prompt for an evidence-based check:
 - [MLIT: English summary of recall 4471](https://www.mlit.go.jp/common/001289447.pdf)
 
 Sources checked: 2026-10-30. Recheck notices and schedules when using this entry. The buyer checklist is this project’s verification workflow, not a reproduction of a factory inspection procedure.
+
+Related entries: [recall 4470, automatic adjuster of the rear drum brakes on later builds](./daihatsu-tanto-la600s-rear-brake-adjuster.md)
 
 [Vehicle Recall Checker](../../skills/vehicle-recall-checker/) · [Used Car Inspector](../../skills/used-car-inspector/)

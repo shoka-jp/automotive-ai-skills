@@ -30,7 +30,7 @@ One finished Takata recall does not settle the others. The driver's airbag has r
 
 † A car does not pass the vehicle inspection (shaken) while this recall is open. The recalls without the mark do not stop it, so a valid inspection says nothing about them. MLIT says that it can add more. Where a month stands in two rows, the chassis number decides.
 
-The second replacement is only for cars that had the first one: 4594 follows 3142, 3376 or 3731, and 4595 follows 3579 or 3586. Recall 5920 can follow any of the six, but it does not name 4594 or 4595. MLIT's list of Takata recalls has no others for the RX-8. For the Atenza it adds 3938 and 4291, which have no GG or GY code.
+The second replacement is only for cars that had the first one: 4594 follows 3142, 3376 or 3731, and 4595 follows 3579 or 3586. Recall 5920 can follow any of the six, but it does not name 4594 or 4595. MLIT's list of Takata recalls has no others for the RX-8. For the Atenza it adds 3938 and 4291, which have no GG or GY code; they are for the Atenza GH and the CX-7 and have their own entry.
 
 ## Symptoms an owner can detect
 
@@ -86,6 +86,6 @@ Example prompt for an evidence-based check:
 
 Sources checked: 2026-12-23. For the five recalls, Mazda and MLIT agree on the filing dates and on every RX-8 and Atenza chassis range that both show. MLIT's search pages give no build dates or counts per row, so those rest on Mazda's pages. Mazda later raised the counts of 4594 and 4595; MLIT still shows 23,609 and 9,664. MLIT's page for 4594 has no row for GGEP, GGES and GYEW, so check these types in Mazda's lookup. MLIT's totals for 3580 (104,357) and 3769 (208,037) include vans and trucks, also those sold as Nissan Vanette and Mitsubishi Delica. The six first passenger recalls were read on Mazda's pages only, and the dates for 5920 come from its own entry. MLIT's PDF files on the inspection rule were not opened. Recheck current official status before relying on this entry. Buyer questions are this project's evidence-review workflow.
 
-Related entries: [recall 5920, the passenger airbag again](./mazda-rx8-atenza-cx7-airbag-inflator.md) · [recalls 3916 and 5013, fuel tank pump rings](./mazda-rx8-atenza-fuel-tank-pump-ring.md) · [recall 4045, fuel pump pipe and lower arm ball joints of the RX-8](./mazda-rx8-se3p-fuel-pump-ball-joint.md)
+Related entries: [recall 5920, the passenger airbag again](./mazda-rx8-atenza-cx7-airbag-inflator.md) · [recalls 3938 and 4291, passenger airbag of the CX-7 and the Atenza GH](./mazda-cx7-atenza-gh-takata-passenger-airbag.md) · [recalls 3916 and 5013, fuel tank pump rings](./mazda-rx8-atenza-fuel-tank-pump-ring.md) · [recall 4045, fuel pump pipe and lower arm ball joints of the RX-8](./mazda-rx8-se3p-fuel-pump-ball-joint.md)
 
 [Recall checks](../../skills/vehicle-recall-checker/) · [Used-car inspection](../../skills/used-car-inspector/)

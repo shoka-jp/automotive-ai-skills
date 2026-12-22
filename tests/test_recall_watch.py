@@ -271,7 +271,60 @@ class Matching(unittest.TestCase):
                   subaru('DBA-BS9', '2017-07-12', '2019-08-07'), subaru('DBA-VAG', '2017-07-07', '2019-08-08')]
         # Subaru's GK3 Impreza row must not reach the Honda Fit GK3 profile.
         self.assertEqual(rw.match_profiles(others, self.profiles), [])
-        self.assertEqual(rw.indexed_campaigns(rw.repo_index())['5434'], ['subaru-low-pressure-fuel-pump'])
+        # The forerunner 4994 has the BRZ and the 86, but neither the Forester SKE nor the XV GTE.
+        first = [{**self.row('DBA-ZC6', '2018-04-06', '2018-11-05'), 'maker': 'スバル'}, {**self.row('DBA-ZN6', '2018-04-06', '2018-11-05'), 'maker': 'トヨタ'},
+                 {**self.row('DBA-SJG', '2018-04-20', '2018-06-28'), 'maker': 'スバル'}]
+        self.assertEqual({(h['profile'], h['code'], h['overlap']) for h in rw.match_profiles(first, self.profiles)}, {('brz', 'ZC6', True), ('86', 'ZN6', True)})
+        campaigns = rw.indexed_campaigns(rw.repo_index())
+        for number in ('4994', '5434'):
+            self.assertEqual(campaigns[number], ['subaru-low-pressure-fuel-pump'])
+
+    def test_subaru_4937_rows_match_the_e_boxer_profiles_only(self):
+        # Rear stabilizer bolts: five rows, two of them with a profile.
+        subaru = lambda code, start, end: {**self.row(code, start, end), 'maker': 'スバル'}
+        rows = [subaru('5AA-SKE', '2018-08-24', '2019-05-07'), subaru('5AA-GTE', '2018-09-12', '2019-05-08')]
+        self.assertEqual([(h['profile'], h['code'], h['overlap']) for h in rw.match_profiles(rows, self.profiles)],
+                         [('forester-ske', 'SKE', True), ('xv-gte', 'GTE', True)])
+        petrol = [subaru('5BA-SK9', '2018-07-03', '2019-05-31'), subaru('DBA-GT3', '2017-04-21', '2019-05-27'), subaru('DBA-GT7', '2017-04-21', '2019-05-28')]
+        self.assertEqual(rw.match_profiles(petrol, self.profiles), [])
+        self.assertEqual(rw.indexed_campaigns(rw.repo_index())['4937'], ['subaru-forester-ske-xv-gte-rear-stabilizer-bolts'])
+
+    def test_daihatsu_4470_and_4471_rows_match_the_tanto_profile(self):
+        # Rear drum brake adjuster (4470) and brake booster (4471): filed on the same day, for builds that follow on from each other.
+        daihatsu = lambda code, start, end: {**self.row(code, start, end), 'maker': 'ダイハツ'}
+        campaigns = rw.indexed_campaigns(rw.repo_index())
+        for number, entry, rows in (
+            ('4471', 'daihatsu-tanto-la600s-brake-booster-corrosion', [daihatsu('DBA-LA600S', '2013-09-26', '2016-10-04'), daihatsu('DBA-LA610S', '2013-09-27', '2016-10-04')]),
+            ('4470', 'daihatsu-tanto-la600s-rear-brake-adjuster', [daihatsu('DBA-LA600S', '2016-11-02', '2017-05-18'), daihatsu('DBA-LA610S', '2016-11-08', '2017-05-30')])):
+            hits = rw.match_profiles(rows, self.profiles)
+            self.assertEqual([(h['profile'], h['code'], h['overlap']) for h in hits], [('tanto', 'LA600S', True), ('tanto', 'LA610S', True)], number)
+            for hit in hits:
+                (first, last), = hit['profile_years']
+                self.assertTrue(all(first <= start and end <= last for start, end in hit['notice_years']), hit)
+            self.assertEqual(campaigns[number], [entry])
+        # The Toyota and Subaru versions in the ministry's table have no profile.
+        others = [{**self.row('DBA-LA600F', '2016-11-02', '2017-05-18'), 'maker': 'スバル'}, {**self.row('DBA-LA700A', '2016-11-07', '2017-05-23'), 'maker': 'トヨタ'}]
+        self.assertEqual(rw.match_profiles(others, self.profiles), [])
+
+    def test_toyota_4522_rows_match_the_aqua_and_the_hybrid_sienta(self):
+        # DC-DC converter: seven rows; the Aqua row prints NHP10 and NHP10H together, the Sienta row two prefixes.
+        toyota = lambda code, start, end: {**self.row(code, start, end), 'maker': 'トヨタ'}
+        rows = [toyota('DAA-NHP10', '2018-08-10', '2018-10-31'), toyota('DAA-NHP10H', '2018-02-06', '2018-10-12'),
+                toyota('DAA-NHP170G', '2018-02-06', '2018-09-17')]
+        self.assertEqual([(h['profile'], h['code'], h['overlap']) for h in rw.match_profiles(rows, self.profiles)],
+                         [('aqua', 'NHP10', True), ('aqua', 'NHP10H', True), ('sienta-170', 'NHP170G', True)])
+        others = [toyota(code, '2018-02-06', '2018-11-15') for code in ('DAA-NKE165', 'DAA-NKE165G', 'DAA-NHP130', 'DAA-NTP10')]
+        self.assertEqual(rw.match_profiles(others, self.profiles), [])
+        self.assertEqual(rw.indexed_campaigns(rw.repo_index())['4522'], ['toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter'])
+
+    def test_subaru_4612_rows_match_the_e_boxer_profiles_only(self):
+        # PCV valve: three rows, two of them with a profile.
+        subaru = lambda code, start, end: {**self.row(code, start, end), 'maker': 'スバル'}
+        rows = [subaru('5AA-GTE', '2018-09-12', '2018-10-16'), subaru('5AA-SKE', '2018-08-24', '2018-10-17')]
+        self.assertEqual({(h['profile'], h['code'], h['overlap']) for h in rw.match_profiles(rows, self.profiles)},
+                         {('forester-ske', 'SKE', True), ('xv-gte', 'GTE', True)})
+        self.assertEqual(rw.match_profiles([subaru('5BA-SK9', '2018-07-03', '2018-10-22')], self.profiles), [])
+        self.assertEqual(rw.indexed_campaigns(rw.repo_index())['4612'], ['subaru-forester-ske-xv-gte-pcv-valve'])
 
     def test_mazda_5920_rows_match_the_profile_of_their_code(self):
         # Recall 5920: first and last production date of each code over all 26 rows of the notice.
@@ -411,6 +464,27 @@ class Matching(unittest.TestCase):
                 (first, last), = hit['profile_years']
                 self.assertTrue(all(first <= start and end <= last for start, end in hit['notice_years']), hit)
             self.assertEqual(campaigns[number], ['mazda-rx8-atenza-gg-gy-takata-airbags'])
+
+    def test_mazda_3938_and_4291_rows_match_the_cx7_and_the_atenza_gh(self):
+        # First replacement of the passenger airbag: the ten rows of recall 3938 and the six of recall 4291, which adds 18 cars.
+        mazda = lambda code, start, end: {**self.row(code, start, end), 'maker': 'マツダ'}
+        notices = {
+            '3938': {'CBA-ER3P': ('2006-10-19', '2009-07-24'), 'DBA-GHEFS': ('2007-12-20', '2009-12-18'), 'DBA-GH5FS': ('2007-12-12', '2009-12-18'),
+                     'CBA-GH5AS': ('2008-01-15', '2009-12-16'), 'DBA-GHEFP': ('2007-12-13', '2009-12-18'), 'DBA-GH5FP': ('2007-12-13', '2009-12-18'),
+                     'CBA-GH5AP': ('2008-01-16', '2009-12-11'), 'DBA-GHEFW': ('2007-12-12', '2009-12-17'), 'DBA-GH5FW': ('2007-12-13', '2009-12-18'),
+                     'CBA-GH5AW': ('2008-01-15', '2009-12-16')},
+            '4291': {'CBA-ER3P': ('2006-10-19', '2008-06-02'), 'DBA-GH5FS': ('2007-12-13', '2007-12-13'), 'DBA-GH5FP': ('2007-12-12', '2007-12-12'),
+                     'DBA-GH5FW': ('2007-12-14', '2007-12-14'), 'DBA-GHEFP': ('2009-06-09', '2009-06-09'), 'DBA-GHEFW': ('2007-12-12', '2009-07-03')},
+        }
+        campaigns = rw.indexed_campaigns(rw.repo_index())
+        for number, rows in notices.items():
+            hits = rw.match_profiles([mazda(code, *period) for code, period in rows.items()], self.profiles)
+            expected = {('cx7-er3p' if code.endswith('ER3P') else 'atenza-gh', code.split('-')[1], True) for code in rows}
+            self.assertEqual({(h['profile'], h['code'], h['overlap']) for h in hits}, expected, number)
+            for hit in hits:
+                (first, last), = hit['profile_years']
+                self.assertTrue(all(first <= start and end <= last for start, end in hit['notice_years']), hit)
+            self.assertEqual(campaigns[number], ['mazda-cx7-atenza-gh-takata-passenger-airbag'])
 
     def test_mazda_4045_rows_match_the_rx8_profile(self):
         # Recall 4045: part 1 (fuel pump) and part 2 (front lower arms) list the same two types with their own dates.
