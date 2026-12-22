@@ -843,3 +843,19 @@ test('references whose rows cover only some codes or years are left out for the 
   assert.match(cli, /Notice IDs: 5423/);
   assert.match(cli, /### Not attached[\s\S]*\(notice 5823\)/);
 });
+
+test('a brief with references says that the car can have other recalls and where to search', () => {
+  for (const [lang, notComplete] of [['en', /not a complete list/], ['ja', /すべて載せたものではありません/]]) {
+    const make = input => makeBrief(data, { market: 'Japan', task: 'buy', lang, ...input }, options);
+    for (const input of [{ vehicle: '5AA-SKE', year: '2021' }, { vehicle: '6BA-JF6', year: '2025' }]) { // one match, one year outside the profile
+      for (const text of [make(input).text, make(input).worksheetText]) {
+        assert.match(text, notComplete);
+        assert.ok(text.includes('https://renrakuda.mlit.go.jp/renrakuda/recall-search.html'));
+      }
+    }
+    // Without a Japanese profile, a search of Japanese notices would point the wrong way.
+    for (const input of [{ vehicle: 'Unknown car' }, { vehicle: '5AA-SKE', market: 'other' }]) {
+      assert.doesNotMatch(make(input).text, notComplete);
+    }
+  }
+});

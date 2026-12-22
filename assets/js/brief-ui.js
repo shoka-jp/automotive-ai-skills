@@ -6,7 +6,7 @@ const assetURL = path => {
   if (version) url.searchParams.set('v', version);
   return url.href;
 };
-const { localDate, makeBrief, messages, readPreset, shareURL } = await import(assetURL('./brief-core.js'));
+const { localDate, makeBrief, messages, readPreset, RECALL_SEARCH, shareURL } = await import(assetURL('./brief-core.js'));
 
 const lang = document.documentElement.lang === 'ja' ? 'ja' : 'en';
 const ja = lang === 'ja';
@@ -104,6 +104,10 @@ function generate() {
     $('result-title').textContent = current.profile?.label[lang] ?? t('Your vehicle brief', '車両確認メモ');
     $('result-task').textContent = current.workflow.label[lang];
     $('selection-status').textContent = messages[lang][current.status];
+    if (current.partial) {
+      $('selection-status').append(' ' + messages[lang]['not-complete'] + ' ',
+        link(t('MLIT recall search (Japanese) →', '国土交通省のリコール検索 →'), RECALL_SEARCH));
+    }
     const omittedCount = current.omitted?.length ?? 0;
     $('reference-count').textContent = t(`${current.references.length} reviewed reference(s)`, `確認済み資料 ${current.references.length}件`) +
       (omittedCount ? t(` · ${omittedCount} for other codes/years named in the text`, `・別の型式・年の${omittedCount}件は本文に記載`) : '');
