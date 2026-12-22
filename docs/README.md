@@ -29,6 +29,7 @@ The pages that have a Spanish version, and the Spanish skill guides, are listed 
 ## Service and sales sources / 整備・販売の確認資料
 
 - [Vehicle service and sales verification sources](./vehicle-service-sources.md) — official recall lookups, repair-estimate guidance, and Japanese used-car advertising references (EN/JA on one page; [Español](./vehicle-service-sources.es.md)).
+- [Recall lookups of the car makers in Japan](./recall-lookups.md) / [日本語](./recall-lookups.ja.md) / [Español](./recall-lookups.es.md) — the official page of each maker where the chassis number shows what is still open on one car, with phone numbers and how to read the answer.
 
 ## Start in your browser
 
