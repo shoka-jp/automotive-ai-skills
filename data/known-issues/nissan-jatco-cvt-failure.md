@@ -36,6 +36,7 @@ Failure rates high enough that Nissan doubled the powertrain warranty for CVT on
 
 ## Buyer checklist
 
+- On a Serena C26 hybrid (HC26, HFC26) built in 2012 or 2013, look for [recall 4770](./nissan-serena-c26-hybrid-cvt-belt.md) first, and do not test-drive the car while it is open: at worst the belt in the CVT breaks and the car can no longer drive
 - Test drive at least 30 minutes including a highway climb; watch for RPM flare, shudder at light throttle, and any whine that tracks speed
 - Ask for CVT fluid service records; "lifetime fluid, never changed" on a 100,000 km car is a risk marker
 - Have a dealer or capable shop read the CVT fluid deterioration counter before purchase

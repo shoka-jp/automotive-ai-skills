@@ -1,4 +1,4 @@
-# Honda N-BOX JF3/JF4 — low-pressure fuel pump recall
+# Honda N-BOX JF3/JF4 — low-pressure fuel pump recall (engine may stall while driving)
 
 **English** | [日本語](./honda-nbox-jf3-jf4-fuel-pump.ja.md)
 
@@ -33,7 +33,7 @@ The cited manufacturer information does not establish a failure probability for 
 
 ## Buyer checklist
 
-- Distinguish “not subject after identification check,” “replacement completed,” and “not yet verified.”
+- For recall 5423, dealers check the fuel pump's identification mark and replace only affected pumps. Ask which applies to this car: checked and not affected, replaced, or not yet checked.
 - Confirm the date and scope of the dealer result; earlier fuel-pump campaigns do not establish the current status.
 - Do not quote an old parts-supply announcement as a current appointment or completion promise.
 

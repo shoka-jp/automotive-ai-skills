@@ -1,4 +1,4 @@
-# Subaru BRZ ZC6, Toyota 86 ZN6, XV, Impreza, Forester and others — low-pressure fuel pump recall (engine may stall)
+# Subaru BRZ ZC6, Toyota 86 ZN6, XV, Impreza, Forester and others — low-pressure fuel pump recall (engine may stall while driving)
 
 **English** | [日本語](./subaru-low-pressure-fuel-pump.ja.md)
 
@@ -26,7 +26,7 @@ There are two recalls because Subaru filed 4994 first, and further checks then s
 
 ## Frequency (honest assessment)
 
-MLIT's table for recall 5434 lists 125 reported defects and no accidents at the time of filing (found from market information), across 229,843 vehicles. It does not break the defects down by model. A chassis number inside a listed range is not proof that the car is covered.
+MLIT's table for recall 5434 lists 125 reported defects and no accidents at the time of filing (found from market information), across 229,843 vehicles. Its table for recall 4994 lists 72 defects and no accidents across 14,459 cars: about 5 in 1,000 cars, against about 5 in 10,000 in recall 5434. Neither table breaks the defects down by model. A chassis number inside a listed range is not proof that the car is covered.
 
 ## Fix and cost
 
@@ -38,8 +38,8 @@ MLIT's table for recall 5434 lists 125 reported defects and no accidents at the 
 - First, enter the chassis number in the maker's recall lookup (Toyota for the 86, Subaru for the others) and look for recall 5434. It covers the BRZ ZC6 and 86 ZN6 built July 2017 to August 2019, and the Forester SKE and XV GTE built August 2018 to August 2019. On a BRZ or 86 built April to November 2018, look for recall 4994 too. If one is open, the work is free. This project's advice: have it done before you rely on the car, even if it runs well. If the car starts badly, does not accelerate or shakes, follow Subaru: use it as little as possible and call a dealer.
 - Ask for the dealer record. It should name the recall number and say that the low-pressure fuel pump was replaced with the improved part.
 - A record for 4994 shows that the pump was replaced, but not whether recall 5434 still applies to the car. The notices do not say how such cars are treated, so read the lookup for both numbers or ask a dealer instead of assuming either way.
-- For finished cars, the makers' drawings show yellow paint above the six digits of the chassis number that is stamped on the car: above the first digit for 4994, above the second for 5434. MLIT recorded on 2024-02-28 that Subaru corrected the position for 5434, and on a Forester SKE or XV GTE other recalls use the same area (4937 below the first digit, 4612 to the right of the end, 4434 above the first character). Trust the lookup and the record more than the paint.
-- For a BRZ built 2012 to June 2017, or a car of any of the eight models whose fuel pump was replaced from June 2017 on, ask for the invoice and have a dealer check whether an affected replacement pump was fitted. The notice lists such pumps as shipped until September 2019 and names the models, not the type codes. The valve-spring recall 4361 is a separate record for 2012–2013 cars.
+- For finished cars, the makers' drawings show yellow paint above the six digits of the chassis number that is stamped on the car: above the first digit for 4994, above the second for 5434. The notice for 5434 first named the first digit as well and was corrected on 2024-02-28. On a Forester SKE or XV GTE, other recalls use the same area (4937 below the first digit, 4612 to the right of the end, 4434 above the first character). For a repair done since 2026-04-01, Subaru and Toyota use "実施済" (done) in their lookups instead of the paint. Trust the lookup and the record more than the paint.
+- For a BRZ built 2012 to June 2017, or a BRZ, 86, XV, Impreza, Forester, Levorg, Legacy or WRX whose fuel pump was replaced from June 2017 on, ask for the invoice and have a dealer check whether an affected replacement pump was fitted. The notice lists such pumps as shipped until September 2019 and names the models, not the type codes. The valve-spring recall 4361 is a separate record for 2012–2013 cars.
 - The makers notify the registered owner (by direct mail or through dealers), which may not reach a later buyer; rely on the lookup and the dealer record. Ask the seller about hard starting, a warning light, hesitation or stalling and how it was handled.
 
 Example prompt for an evidence-based check:
@@ -57,12 +57,13 @@ Example prompt for an evidence-based check:
 - [Subaru: Levorg, WRX, Forester and BRZ, recall 4994 (fuel pump), 2021-07-29](https://www.subaru.co.jp/recall/data/21-07-29.html) and its [drawing with the mark](https://www.subaru.co.jp/recall/attachment?imagepath=press/file/uploads/recall/2021_0729_1z_EPi-MBwa_3.jpg)
 - [Toyota: 86 recall 4994 (fuel pump), 2021-07-29](https://toyota.jp/recall/2021/0729_1.html) and its [drawing](https://toyota.jp/recall/2021/drawing/0729_1.html)
 - [Subaru: recall information and chassis-number lookup](https://www.subaru.co.jp/recall/) · [Toyota: chassis-number lookup](https://www.toyota.co.jp/recall-search/dc/search)
+- [Subaru: how a finished repair is shown since 2026-04-01 (PDF)](https://www.subaru.co.jp/recall/pdf/abolished_recall2.pdf) · [Toyota: how a finished repair is shown since 2026-04-01](https://www.toyota.co.jp/jpn/auto/recall/shikibetsu.html)
 - [MLIT: recall notification table for 5434 (PDF)](https://www.mlit.go.jp/report/press/content/R5434_ichiranhyou.pdf)
 - [MLIT: press release for 5434, with the note on the 2024-02-28 correction](https://www.mlit.go.jp/report/press/jidosha08_hh_005028.html)
 - [MLIT: correction of 2024-02-28 to the mark for recall 5434](https://www.mlit.go.jp/report/press/jidosha08_hh_005062.html)
 - [MLIT: recall notification table for 4994 (PDF)](https://www.mlit.go.jp/report/press/content/001416826.pdf)
 
-Sources checked: 2026-11-29; the Forester SKE and XV GTE rows: 2026-12-22; the makers' pages for recall 4994, Subaru's page for 5434 and the drawings: 2026-12-23. The profiled rows agree between the makers' notices and MLIT's table, and the two makers' totals add up to MLIT's; the same is true of recall 4994 (Subaru 11,351, Toyota 3,108). The only correction recorded is the 2024-02-28 change of the completion-mark position for 5434. The corrected position is in a PDF that was not opened, so it may differ from the drawings above. Recheck current official status before relying on this entry. Buyer questions are this project's evidence-review workflow.
+Sources checked: 2026-11-29; the Forester SKE and XV GTE rows: 2026-12-22; the makers' pages for recall 4994, Subaru's page for 5434 and the drawings: 2026-12-23. The profiled rows agree between the makers' notices and MLIT's table, and the two makers' totals add up to MLIT's; the same is true of recall 4994 (Subaru 11,351, Toyota 3,108). The only correction recorded is the 2024-02-28 change of the completion-mark position for 5434, from above the first digit to above the second. The two makers' drawings show the corrected position. Recheck current official status before relying on this entry. Buyer questions are this project's evidence-review workflow.
 
 Related entries: [recall 4361, valve springs of the 2012 and 2013 86 and BRZ](./toyota-86-subaru-brz-valve-spring.md) · for the BRZ [recall 5376, rear spoiler bolts](./subaru-brz-zc6-rear-spoiler-bolts.md) · for the Forester SKE and the XV GTE [recall 5910, belt tensioner](./subaru-e-boxer-belt-tensioner.md) · [recall 4612, PCV valve](./subaru-forester-ske-xv-gte-pcv-valve.md) · [recall 4937, rear stabilizer bolts](./subaru-forester-ske-xv-gte-rear-stabilizer-bolts.md)
 

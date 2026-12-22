@@ -10,7 +10,8 @@ Checks:
   2. index.yaml rows carry the required fields with a valid severity, and `filed`
      has the filing date of each notice number: the one that the entry states
      beside the number in both languages, and that data/known-issues/source-facts.json
-     has for a source with exactly this notice
+     has for a source with exactly this notice; the entry of a notice has the same
+     title in its heading, in index.yaml and in the README table
   3. every skill folder has README.md / README.ja.md / SKILL.md / skill.yaml,
      and skill.yaml `name` matches the folder name
   4. skill.yaml `languages.es` is declared iff README.es.md exists
@@ -111,6 +112,9 @@ def notice_date_problems(row: dict, texts: dict[str, str], facts: dict) -> list[
     return problems
 
 
+LISTS = {"en": "README.md", "ja": "README.ja.md"}
+
+
 def check_known_issues_index() -> None:
     ki_dir = ROOT / "data" / "known-issues"
     index_path = ki_dir / "index.yaml"
@@ -122,6 +126,7 @@ def check_known_issues_index() -> None:
     facts = json.loads((ki_dir / "source-facts.json").read_text(encoding="utf-8"))
 
     listed_files: set[str] = set()
+    lists = {lang: (ki_dir / name).read_text(encoding="utf-8") for lang, name in LISTS.items()}
     for row in entries:
         row_id = row.get("id", "<missing id>")
         for field in REQUIRED_INDEX_FIELDS:
@@ -143,6 +148,15 @@ def check_known_issues_index() -> None:
                 fail(f"index.yaml [{row_id}]: files.{lang} -> '{rel}' does not exist")
                 continue
             texts[lang] = (ki_dir / rel).read_text(encoding="utf-8")
+            # The entry of a notice has one title: its heading, the index and the table of the README. Older
+            # community entries and the comparison of the Step WGN transmissions have shorter titles in the lists.
+            if row.get("evidence_type") in (None, "manufacturer_specification"):
+                continue
+            heading = texts[lang].splitlines()[0].removeprefix("# ")
+            if lang == "en" and row.get("title") != heading:
+                fail(f"index.yaml [{row_id}]: title differs from the heading of {rel}: '{heading}'")
+            if f"[{heading}](./{rel})" not in lists[lang]:
+                fail(f"data/known-issues/{LISTS[lang]}: no row for {rel} with its heading as the title: '{heading}'")
         for problem in notice_date_problems(row, texts, facts):
             fail(f"index.yaml [{row_id}]: {problem}")
 

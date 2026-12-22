@@ -37,7 +37,7 @@ The cited pages give no number of reported defects, fires or accidents, so this 
 - Enter the chassis number in Toyota's recall lookup and look for recall 4327. A repair done since 2026-04-01 is shown there as "実施済" (done), also for older notices like this one.
 - For an earlier repair, Toyota's drawing for this recall shows a mark: yellow paint below the end of the stamped chassis number. The position matters: on the same Prius, yellow paint to the left of the number belongs to recall 3905 (parking brake), and above its fifth character to recall 4649 (seat belt warning).
 - Ask for the dealer record of recall 4327, and whether protective material was added or the wiring was replaced. "Inspected, no fault found" does not show that the material was added.
-- If the recall is still open, ask the dealer when you book whether the car should be used until then. The cited pages do not say.
+- If the recall is still open, ask the dealer when you book whether the car should be used until then. The notice does not say.
 - Go by the build date. A car first registered in the second half of 2018 can still be in range, and a chassis number inside a range is not proof that the car is covered.
 - Recall 3905 (parking brake cable) covers some of the same cars, built up to 2016-10-03. It is a separate repair with its own record.
 

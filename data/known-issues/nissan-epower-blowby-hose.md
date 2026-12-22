@@ -1,4 +1,4 @@
-# Nissan Note e-POWER E12, Serena e-POWER C27 and Kicks P15 — blow-by hose recall
+# Nissan Note e-POWER E12, Serena e-POWER C27 and Kicks P15 — blow-by hose recall (motor may stop while driving)
 
 **English** | [日本語](./nissan-epower-blowby-hose.ja.md)
 
@@ -36,7 +36,7 @@ MLIT's notification lists 53 reported defects and no accidents at the time of fi
 - Enter the chassis number in Nissan's recall lookup. Nissan says the listed chassis ranges also contain vehicles that are not covered, so a number inside a range is not proof either way.
 - For repairs made on or after 2026-04-01, Nissan uses "実施済" (done) in that lookup as the identification. Earlier repairs were marked on the vehicle (for example with paint), and Nissan stopped applying recall stickers on 2020-11-01. If the lookup is unclear, ask a Nissan dealer for the record.
 - Nissan sent some owners this notice together with recalls 5351 and 5352; check each number separately, because one completed recall does not prove the others.
-- Confirm the type on the inspection certificate: a Note or Serena without e-POWER is not covered by this entry.
+- Confirm the type on the inspection certificate: a Note or Serena without e-POWER is not covered by this recall.
 
 ```text
 Japan-market 2018 Note e-POWER DAA-HE12: how do I confirm recalls 5350 and 5352 were completed before buying, and what should I check on a test drive?

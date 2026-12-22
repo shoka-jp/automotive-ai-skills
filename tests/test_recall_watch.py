@@ -202,6 +202,55 @@ class Matching(unittest.TestCase):
         self.assertEqual(rw.header('改善対策届出番号 ７１１')['number'], '改-711')
         self.assertEqual(rw.header_from_tables([[['リコール届出番号', '７１１']]])['number'], '711')
 
+    def test_honda_683_rows_match_only_the_hybrid_codes(self):
+        # Improvement measure 683 (brake operating simulator): first and last date of each type over all 84 rows.
+        honda = lambda code, start, end: {**self.row(code, start, end), 'maker': 'ホンダ'}
+        rows = [honda('DAA-GP5', '2018-07-05', '2019-09-30'), honda('DAA-GP6', '2018-07-06', '2019-09-30'),
+                honda('DAA-GB7', '2018-07-02', '2019-09-10'), honda('6AA-GB7', '2019-09-30', '2022-02-04'),
+                honda('DAA-GB8', '2018-07-02', '2019-09-06'), honda('6AA-GB8', '2019-10-02', '2022-02-04'),
+                honda('DAA-RU3', '2018-07-02', '2020-08-18'), honda('6AA-RU3', '2020-09-02', '2021-02-15'),
+                honda('DAA-RU4', '2018-07-03', '2020-07-31'), honda('6AA-RU4', '2020-09-02', '2021-02-15'),
+                honda('6AA-RP5', '2018-07-04', '2021-12-27')]
+        hits = rw.match_profiles(rows, self.profiles)
+        self.assertEqual({(h['profile'], h['code'], h['overlap']) for h in hits},
+                         {('fit-gk-gp', 'GP5', True), ('fit-gk-gp', 'GP6', True), ('freed-gb', 'GB7', True), ('freed-gb', 'GB8', True),
+                          ('vezel-ru', 'RU3', True), ('vezel-ru', 'RU4', True), ('stepwgn-rp', 'RP5', True)})
+        # The profiles end with the last year of these rows.
+        self.assertEqual({h['code']: h['profile_years'] for h in hits},
+                         {'GP5': [[2017, 2019]], 'GP6': [[2017, 2019]], 'GB7': [[2017, 2022]], 'GB8': [[2017, 2022]],
+                          'RU3': [[2017, 2021]], 'RU4': [[2017, 2021]], 'RP5': [[2017, 2021]]})
+        # Rows of other models, of measure 684 (Accord CV3), and codes without the hybrid system in later years.
+        others = [honda('6AA-GR3', '2020-01-21', '2022-02-03'), honda('6AA-RV5', '2021-04-08', '2022-03-01'),
+                  honda('6AA-GP7', '2019-04-12', '2022-02-03'), honda('6AA-RC4', '2018-07-02', '2021-12-27'),
+                  honda('6AA-RT5', '2018-10-03', '2022-02-02'), honda('6AA-ZE4', '2018-11-20', '2022-02-03'),
+                  honda('DAA-GM4', '2018-07-04', '2020-07-31'), honda('6AA-CV3', '2019-12-18', '2022-09-15')]
+        self.assertEqual(rw.match_profiles(others, self.profiles), [])
+        self.assertFalse(rw.match_profiles([honda('6BA-GB5', '2020-01-01', '2022-02-04')], self.profiles)[0]['overlap'])
+        campaigns = rw.indexed_campaigns(rw.repo_index())
+        for number in ('661', '662', '683', '684', '693'):
+            self.assertEqual(campaigns[f'改-{number}'], ['honda-brake-operating-simulator'])
+            self.assertNotIn(number, campaigns)
+
+    def test_a_label_can_stand_before_several_numbers(self):
+        for text, numbers in {
+                'リコール届出番号５４２３、５６１３に係る訂正報告について': ['5423', '5613'], '届出番号５４２３及び５６１３': ['5423', '5613'],
+                '届出番号 5423・5613、5667': ['5423', '5613', '5667'], '届出番号５４２３，５６１３，５６６７': ['5423', '5613', '5667'],
+                '改善対策届出番号７１１、７１２': ['改-711', '改-712'], '改善対策の届出番号７１１': ['改-711'], '改善対策 届出番号 711': ['改-711'],
+                'リコール届出番号５４２３及び改善対策届出番号７１１': ['5423', '改-711'],
+                # A year or a count after the number is not another notice.
+                '届出番号５４２３、２０２４年６月１４日': ['5423'], '届出番号5423、1200台': ['5423'], '届出番号5423、12,491台': ['5423'], '届出番号5423、112,491台': ['5423'],
+                '届出番号5423、令和6年6月14日': ['5423'], '届出番号５４２３のリコール届出': ['5423'], '届出番号': []}.items():
+            self.assertEqual(rw.notice_numbers(text), numbers, text)
+
+    def test_on_a_press_page_the_title_names_the_kind_only_where_the_label_does_not(self):
+        def mentions(title, text=''):
+            return rw.parse_press(f'<title>{title} - 国土交通省</title><div id="contents"><h2>{title}</h2><p>{text}</p></div>', 'https://www.mlit.go.jp/x.html')['mentions']
+        self.assertEqual(mentions('届出番号７１１の改善対策に係る訂正報告について'), ['改-711'])
+        self.assertEqual(mentions('改善対策の届出番号７１１に係る訂正報告について', 'リコール届出番号５４２３とは別の届出です。'), ['5423', '改-711'])
+        self.assertEqual(mentions('リコール届出番号５４２３に係る訂正報告について', '改善対策届出番号７１１とは別の届出です。'), ['5423', '改-711'])
+        # A title that names both kinds decides nothing.
+        self.assertEqual(mentions('リコール及び改善対策に係る訂正報告について', '届出番号７１１'), ['711'])
+
     def test_subaru_5434_rows_match_only_the_profiled_codes(self):
         # Recall 5434 (low-pressure fuel pump), filed by Subaru: the 86 rows are Toyota's, the others Subaru's.
         # Only the BRZ, the Forester SKE and the XV GTE are profiled; the other Subaru rows are not.
@@ -413,6 +462,30 @@ class Matching(unittest.TestCase):
         campaigns = rw.indexed_campaigns(rw.repo_index())
         self.assertEqual(campaigns['5268'], ['nissan-serena-c26-eco-motor-bearing'])
         self.assertEqual(campaigns['5269'], ['nissan-serena-c26-hybrid-eco-motor-bearing'])
+
+    def test_nissan_fuel_recalls_2897_3248_and_3476_match_six_serena_codes(self):
+        # First start and last end of the Serena rows of the three recalls; the Suzuki Landy is not profiled.
+        nissan = lambda code, start, end: {**self.row(code, start, end), 'maker': '日産'}
+        rows = [nissan('DBA-C26', '2010-11-16', '2014-08-26'), nissan('DBA-FC26', '2010-11-15', '2012-06-30'),
+                nissan('DBA-NC26', '2010-11-15', '2014-10-21'), nissan('DBA-FNC26', '2010-11-16', '2014-10-21'),
+                nissan('DAA-HC26', '2012-07-03', '2014-09-19'), nissan('DAA-HFC26', '2012-07-03', '2014-09-12')]
+        self.assertEqual([(h['profile'], h['code'], h['overlap']) for h in rw.match_profiles(rows, self.profiles)],
+                         [('serena', code, True) for code in ('C26', 'FC26', 'FNC26', 'HC26', 'HFC26', 'NC26')])
+        landy = {**self.row('DBA-SNC26', '2010-12-10', '2014-10-20'), 'maker': 'スズキ'}
+        self.assertEqual(rw.match_profiles([landy], self.profiles), [])
+        campaigns = rw.indexed_campaigns(rw.repo_index())
+        for number in ('2897', '3248', '3476'):
+            self.assertEqual(campaigns[number], ['nissan-serena-c26-fuel-sensor-pump'], number)
+
+    def test_nissan_4770_rows_match_the_two_hybrid_serena_codes(self):
+        # Recall 4770 (CVT): both Serena rows; the Suzuki Landy is not profiled.
+        nissan = lambda code, start, end: {**self.row(code, start, end), 'maker': '日産'}
+        rows = [nissan('DAA-HC26', '2012-07-03', '2013-12-02'), nissan('DAA-HFC26', '2012-07-03', '2013-12-02')]
+        self.assertEqual([(h['profile'], h['code'], h['overlap']) for h in rw.match_profiles(rows, self.profiles)],
+                         [('serena', 'HC26', True), ('serena', 'HFC26', True)])
+        landy = {**self.row('DAA-SHC26', '2012-07-12', '2013-11-22'), 'maker': 'スズキ'}
+        self.assertEqual(rw.match_profiles([landy], self.profiles), [])
+        self.assertEqual(rw.indexed_campaigns(rw.repo_index())['4770'], ['nissan-serena-c26-hybrid-cvt-belt'])
 
     def test_nissan_5379_rows_match_the_serena_c26_profile_only(self):
         # Recall 5379 (alternator pulley, cars without idling stop): the six Serena rows; the Suzuki Landy is not profiled.
@@ -997,6 +1070,41 @@ class NothingForgotten(unittest.TestCase):
         self.assertIn('- **改-711** · ', digest['Already covered by an entry, nothing to decide'])
         [issue] = self.github.own_issues()
         self.assertTrue(issue['title'].endswith('— correction to the-measure'), issue['title'])
+
+    def test_the_title_tells_a_measure_from_a_recall_when_the_label_does_not(self):
+        self.index = [{'id': 'the-measure', 'campaign_ids': ['改-711']}, {'id': 'a-recall', 'campaign_ids': ['711']}]
+        cars = [('ホンダ', '6BA-JF6', 2026, 100)]
+        for kind, number, entry in (('改善対策', '改-711', 'the-measure'), ('リコール', '711', 'a-recall')):
+            for label, header in {
+                    'two cells': ([[kind, '届出番号', '７１１']], ''), 'no kind': ([['届出番号', '７１１']], ''),
+                    'text with a space': ([], f'{kind} 届出番号 ７１１\n'), 'text with の': ([], f'{kind}の届出番号 ７１１\n')}.items():
+                with self.subTest(label, kind=kind):
+                    self.site, self.github = FakeSite(), FakeGitHub()
+                    notice = pdf('', *cars, kind=kind)
+                    notice['tables'][0], notice['text'] = header[0], header[1] + '\n'.join(notice['text'].split('\n')[1:])
+                    self.site.add(7001, '2027-01-14', f'{kind}の届出について（ホンダ　N-BOX　他）', notice)
+                    digest = self.week('2027-01-18')
+                    self.assertEqual(list(digest), ['Already covered by an entry, nothing to decide'])
+                    self.assertIn(f'- **{number}** · ', digest['Already covered by an entry, nothing to decide'])
+            for title in (f'{kind}の届出番号７１１に係る訂正報告について', f'{kind} 届出番号７１１に係る訂正報告について'):
+                with self.subTest(title):
+                    self.site, self.github = FakeSite(), FakeGitHub()
+                    self.site.add(7002, '2027-01-14', title, pdf('', *cars, kind=kind))
+                    self.week('2027-01-18')
+                    [issue] = self.github.own_issues()
+                    self.assertTrue(issue['title'].endswith(f'— correction to {entry}'), issue['title'])
+
+    def test_a_correction_of_several_notices_names_all_their_entries(self):
+        self.index = [{'id': 'pump', 'campaign_ids': ['5423']}, {'id': 'pipe', 'campaign_ids': ['5613']}, {'id': 'the-measure', 'campaign_ids': ['改-711']}]
+        for title, entries in {'リコール届出番号５４２３、５６１３に係る訂正報告について': 'pipe, pump',
+                               # Each number keeps the kind that stands before it.
+                               'リコール届出番号５４２３及び改善対策届出番号７１１に係る訂正報告について': 'pump, the-measure'}.items():
+            with self.subTest(title):
+                self.site, self.github = FakeSite(), FakeGitHub()
+                self.site.add(7003, '2027-01-14', title, pdf('', ('ホンダ', '6BA-JF6', 2026, 100)))
+                self.week('2027-01-18')
+                [issue] = self.github.own_issues()
+                self.assertTrue(issue['title'].endswith(f'— correction to {entries}'), issue['title'])
 
     def test_the_monthly_list_of_small_recalls_is_searched(self):
         entry = '5921 会社名 ホンダ 型式 ZAA-RM7 INSIGHT 12台'
