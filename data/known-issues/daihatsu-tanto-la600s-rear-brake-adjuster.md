@@ -37,8 +37,8 @@ The pages read for this entry give no number of defects or accidents. The counts
 
 - First, enter the chassis number in Daihatsu's recall lookup and look for recall 4470. If it is open, the work is free. This project's advice: have a Daihatsu dealer do it before you rely on the car, and do not wait if the brake pedal or the parking brake travels far. If it is done, ask for the record. If the lookup does not name it although type and build date fit, ask a dealer whether the car is covered.
 - Ask which of the two repairs was done: cleaned and greased, or a new strut set. New brake shoes or a general brake service are not this recall.
-- A finished car has two marks: a sticker with the number 4470 in the driver's door opening, near the door striker, and yellow paint below the end of the chassis number that is stamped at the front below the driver's seat. Repairs from November 2020 on no longer get the sticker, and stickers and paint can get lost. So a missing mark does not prove that the recall is open.
-- Do not mix it up with recall 4471, which was filed on the same day. That one is about water and rust at the brake booster, and its Tantos were built up to 2016-10-04. Recall 4470 starts with cars built on 2016-11-02.
+- The marks depend on the date of the repair. Up to October 2020, a finished car got two: a sticker with the number 4470 in the driver's door opening, near the door striker, and yellow paint below the end of the chassis number that is stamped at the front below the driver's seat. Repairs from November 2020 on left only the paint. For a repair done since 2026-04-01, Daihatsu uses "実施済" (done) in its lookup instead. Stickers and paint can also get lost. So a missing mark does not prove that the recall is open.
+- Do not mix up recall 4470 with recall 4471, which was filed on the same day. That one is about water and rust at the brake booster, and its Tantos were built up to 2016-10-04. Recall 4470 starts with cars built on 2016-11-02.
 - Go by the build date and not by the year of purchase or first registration. A chassis number inside a range is not proof that the car is covered.
 
 Example prompt for an evidence-based check:
@@ -51,10 +51,11 @@ Japan-market Daihatsu Tanto LA600S built in March 2017: the seller shows an invo
 
 - [Daihatsu: Move, Tanto and other models, recall 4470 (rear brake strut set), 2019-04-11](https://www.daihatsu.co.jp/info/recall/99274.htm), with the drawing and the marks
 - [Daihatsu: chassis-number lookup for recalls](https://www.daihatsu.co.jp/info/recall/search/recall_search.php)
+- [Daihatsu: how a finished repair is shown since 2026-04-01](https://www.daihatsu.co.jp/info/recall/000500.htm)
 - [MLIT: recall stickers with the recall number, used until 2020-10-31](https://renrakuda.mlit.go.jp/renrakuda/recall-labelinfo.html)
 - MLIT recall search: [4470](https://renrakuda.mlit.go.jp/renrakuda/ris-detail-car.html?selCarTp=1&model_name=DBA-LA600S&id=3004492)
 
-Sources checked: 2026-12-23. Daihatsu and MLIT agree on the filing date, the text, the overall production period and the chassis ranges of both Tanto types; the ranges of the other models were not compared. MLIT's page gives no build dates or counts per row, so those rest on Daihatsu's page, whose 20 rows add up to 260,048. The page gives no start date. The lookup page was not opened; Daihatsu's menu leads to it. MLIT's page about the recall stickers was read for this project on 2026-12-23, but not again for this entry. Recheck current official status before relying on this entry. Buyer questions are this project's evidence-review workflow.
+Sources checked: 2026-12-23. Daihatsu and MLIT agree on the filing date, the text, the overall production period and the chassis ranges of both Tanto types; the ranges of the other models were not compared. MLIT's page gives no build dates or counts per row, so those rest on Daihatsu's page, whose 20 rows add up to 260,048. The page gives no start date. The lookup page was not opened; Daihatsu's menu leads to it. According to MLIT's page about them, the numbered recall stickers have not been used since 2020-11-01. Recheck current official status before relying on this entry. Buyer questions are this project's evidence-review workflow.
 
 Related entries: [recall 4471, brake booster corrosion of the earlier Tanto](./daihatsu-tanto-la600s-brake-booster-corrosion.md)
 
