@@ -1,5 +1,7 @@
 # Skills Index
 
+**English** | [日本語](./README.ja.md)
+
 Each skill is a self-contained folder with a `README.md` describing what it does, what it can help with, example prompts, a recommended workflow, and honest limitations. Every skill also has a Japanese version (`README.ja.md`) and a Spanish version (`README.es.md`) in the same folder.
 
 | Skill | Best for | Audience |

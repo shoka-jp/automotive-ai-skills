@@ -112,7 +112,7 @@ The most important section. Must cover, as applicable:
 
 ## When you add a skill, also update
 
-1. `skills/README.md` — add a row to the index table and, if appropriate, the "Which skill do I need?" list
+1. `skills/README.md` and `skills/README.ja.md` — add a row to the index table and, if appropriate, the "Which skill do I need?" list
 2. `README.md` — add a row to the Skills table (and remove it from Roadmap if it was listed)
 3. `README.ja.md` — add the corresponding row (English name + short Japanese gloss is fine)
 4. `skill.yaml` — create it per the schema above; add your skill to existing skills' `related` lists where the handoff is real

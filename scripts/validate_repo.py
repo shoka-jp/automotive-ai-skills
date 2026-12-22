@@ -13,7 +13,7 @@ Checks:
   4. skill.yaml `languages.es` is declared iff README.es.md exists
   5. .claude-plugin/plugin.json and marketplace.json versions match and are
      not older than the latest CHANGELOG release
-  6. the skills tables in skills/README.md and README.md list exactly the
+  6. the skills tables in skills/README.md, skills/README.ja.md and README.md list exactly the
      skill folders that exist
   7. every skill card on the landing page (index.html) shows ES in its
      language label iff the skill has README.es.md
@@ -151,6 +151,12 @@ def check_skill_tables() -> None:
     if index_links != folders:
         fail(f"skills/README.md table out of sync: missing={sorted(folders - index_links)} "
              f"extra={sorted(index_links - folders)}")
+
+    japanese_index = (ROOT / "skills" / "README.ja.md").read_text(encoding="utf-8").split("\n## ")[0]
+    japanese_links = set(re.findall(r"\]\(\./([a-z0-9-]+)/README\.ja\.md\)", japanese_index))
+    if japanese_links != folders:
+        fail(f"skills/README.ja.md table out of sync: missing={sorted(folders - japanese_links)} "
+             f"extra={sorted(japanese_links - folders)}")
 
     root_readme = (ROOT / "README.md").read_text(encoding="utf-8")
     readme_links = set(re.findall(r"\]\(\./skills/([a-z0-9-]+)/\)", root_readme))

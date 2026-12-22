@@ -109,7 +109,7 @@ Before submitting, confirm:
 - [ ] No authoritative safety-critical specs presented without a "verify against factory manual" caveat
 - [ ] `CHANGELOG.md` updated under **[Unreleased]** for user-visible changes
 - [ ] Substantive changes to an English skill README are mirrored in its `README.ja.md` (or flagged in the PR)
-- [ ] If a skill was added/renamed, all indexes are updated: `skills/README.md`, `README.md`, `README.ja.md`, `index.html` (landing-page skill grid), and `llms.txt`
+- [ ] If a skill was added/renamed, all indexes are updated: `skills/README.md`, `skills/README.ja.md`, `README.md`, `README.ja.md`, `index.html` (landing-page skill grid), and `llms.txt`
 
 ## Commit Messages
 

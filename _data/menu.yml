@@ -21,8 +21,8 @@ ja:
   - {text: チェックメーカー, url: /tools/vehicle-brief.ja.html}
   - {text: 日本語ガイド, url: /docs/ja/}
   - {text: 車種別の資料, url: /data/known-issues/README.ja.html}
-  - {text: スキル (EN), url: /skills/, hreflang: en}
-  - {text: 実例 (EN), url: /examples/, hreflang: en}
+  - {text: スキル, url: /skills/README.ja.html}
+  - {text: 会話の実例, url: /examples/README.ja.html}
   footer:
   - {text: 安全に関する免責事項, url: /docs/safety-disclaimer.ja.html}
   - {text: 参加の方法（英日併記）, url: /CONTRIBUTING.html, hreflang: en}
