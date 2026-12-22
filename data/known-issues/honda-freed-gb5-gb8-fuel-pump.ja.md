@@ -49,4 +49,6 @@
 
 出典確認日: 2026-11-29。利用時に公式の最新状況を再確認してください。購入前の質問は本プロジェクトの根拠確認用の整理です。
 
+関連する資料: [2017年11月までに作られたハイブリッド車GB7/GB8（クラッチの保証期間延長と、クラッチが熱くなったときの対応）](./honda-idcd-first-gear-clutch.ja.md)
+
 [リコール確認](../../skills/vehicle-recall-checker/README.ja.md) · [中古車チェック](../../skills/used-car-inspector/README.ja.md)

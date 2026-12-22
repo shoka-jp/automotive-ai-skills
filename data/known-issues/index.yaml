@@ -37,13 +37,49 @@ entries:
       en: subaru-ej25-head-gasket.md
       ja: subaru-ej25-head-gasket.ja.md
   - id: honda-idcd-dct-judder
-    title: "i-DCD 7-speed DCT judder and engagement faults"
+    title: Honda Fit and Vezel hybrids with i-DCD built up to October 2014 — gearbox, clutch and engine recalls (car may not move off, may start suddenly, or the engine may stop)
     make: Honda
-    platform: "i-DCD hybrid (7-speed dual-clutch with integrated motor)"
-    models: "Fit Hybrid GP5/GP6, Vezel Hybrid RU3/RU4, Grace, Shuttle, Freed Hybrid"
-    years: "2013-2015 (focus; campaigns continued after)"
-    severity: major
-    tags: [transmission, dct, hybrid, recall]
+    platform: GP5 / GP6 / RU3 / RU4 (i-DCD hybrid, 7-speed gearbox with two clutches)
+    models: Fit GP5/GP6 and Vezel RU3/RU4 hybrids
+    years: 2013-2014 (builds of July 2013 to October 2014)
+    severity: critical
+    tags:
+    - transmission
+    - dct
+    - clutch
+    - hybrid
+    - sudden-start
+    - engine-stall
+    - recall
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '3254'
+    - '3278'
+    - '3312'
+    - '3391'
+    - '3457'
+    - '3630'
+    filed:
+      '3254': '2013-10-24'
+      '3278': '2013-12-20'
+      '3312': '2014-02-10'
+      '3391': '2014-07-10'
+      '3457': '2014-10-23'
+      '3630': '2015-09-03'
+    source_urls:
+    - https://www.honda.co.jp/recall/auto/info/131024_3254.html
+    - https://www.honda.co.jp/recall/auto/info/131220_3278.html
+    - https://www.honda.co.jp/recall/auto/info/140210_3312.html
+    - https://www.honda.co.jp/recall/auto/info/140710_3391.html
+    - https://www.honda.co.jp/recall/auto/info/141023_3457.html
+    - https://www.honda.co.jp/recall/auto/info/150903_3630.html
+    - https://www.honda.co.jp/recall/auto/campaign/131221.html
+    - https://www.honda.co.jp/recall/auto/campaign/140210.html
+    - https://www.honda.co.jp/recall/auto/campaign/140711.html
+    - https://www.honda.co.jp/recall/
+    last_verified: '2026-12-23'
     files:
       en: honda-idcd-dct-judder.md
       ja: honda-idcd-dct-judder.ja.md
@@ -1543,3 +1579,143 @@ entries:
     files:
       en: nissan-serena-c26-fuel-sensor-pump.md
       ja: nissan-serena-c26-fuel-sensor-pump.ja.md
+  - id: honda-rear-seat-belt-retractor
+    title: Honda Step WGN, Fit, Vezel and Civic built in August and September 2019 — rear seat belt recall (belt may not lock)
+    make: Honda
+    platform: RP1 / RP2 / RP3 / RP4 / RP5 / GK3 / GK4 / GK5 / GK6 / GP5 / GP6 / RU1 / RU2 / RU3 / RU4 / FC1
+    models: Step WGN RP1-RP5, Fit GK3-GK6 / GP5 / GP6, Vezel RU1-RU4, Civic FC1
+    years: 2019 (built 2019-08-22 to 2019-09-13; code-specific subranges only)
+    severity: critical
+    tags:
+    - seat-belt
+    - rear-seat
+    - restraint
+    - recall
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '4755'
+    filed:
+      '4755': '2020-06-04'
+    source_urls:
+    - https://www.honda.co.jp/recall/auto/info/200604_4755.html
+    - https://www.honda.co.jp/content/dam/site/www/recall/cq_img/rc4755.png
+    - https://renrakuda.mlit.go.jp/renrakuda/ris-detail-car.html?selCarTp=1&model_name=-RP3&id=3004761
+    last_verified: '2026-12-23'
+    files:
+      en: honda-rear-seat-belt-retractor.md
+      ja: honda-rear-seat-belt-retractor.ja.md
+  - id: honda-stepwgn-nbox-plus-tailgate-stay
+    title: Honda Step WGN (RK and RP) and N-BOX+ — tailgate stays, improvement measures (tailgate may drop suddenly)
+    make: Honda
+    platform: RK1 / RK2 / RK3 / RK4 / RK5 / RK6 / RK7 / RP1 / RP2 / RP3 / RP4 / RP5 / JF1 / JF2
+    models: Step WGN and Step WGN Spada RK1-RK7, Step WGN RP1-RP5, N-BOX+ JF1 / JF2 (not the N-BOX without the plus sign)
+    years: 2009-2018 (RK 2009-2015, RP1-RP4 2015-2018, RP5 2017-2018, N-BOX+ 2012-2017; code-specific subranges only)
+    severity: critical
+    tags:
+    - tailgate
+    - gas-stay
+    - body
+    - improvement-measure
+    - minivan
+    markets:
+    - Japan
+    evidence_type: improvement_measure
+    campaign_ids:
+    - 改-558
+    - 改-614
+    filed:
+      改-558: '2018-11-15'
+      改-614: '2021-05-20'
+    source_urls:
+    - https://www.honda.co.jp/recall/auto/info/181115_558.html
+    - https://www.honda.co.jp/recall/auto/info/210520_614.html
+    - https://www.honda.co.jp/content/dam/site/www/recall/cq_img/k614.png
+    - https://renrakuda.mlit.go.jp/renrakuda/ris-detail-car.html?selCarTp=1&model_name=-RP5&id=3008916
+    last_verified: '2026-12-23'
+    files:
+      en: honda-stepwgn-nbox-plus-tailgate-stay.md
+      ja: honda-stepwgn-nbox-plus-tailgate-stay.ja.md
+  - id: nissan-serena-c26-note-e12-start-button
+    title: Nissan Serena C26 and Note E12 built in July to November 2013, and other models — start button recall (engine may stop while driving)
+    make: Nissan
+    platform: Serena C26 / NC26 / FNC26 / HC26 / HFC26, Note E12 / NE12
+    models: Serena C26 family without FC26, FPC26 and FNPC26; Note E12 / NE12 (the recall also lists the Juke F15 / NF15 / YF15, March K13 / NK13, Cube Z12 / NZ12, Sylphy TB17, NV350 Caravan, Leaf AZE0, Latio N17 and the Suzuki Landy SC26 / SNC26 / SHC26)
+    years: 2013 (Serena and Note built 2013-07-05 to 2013-11-13; other models 2013-06-14 to 2014-04-10)
+    severity: critical
+    tags:
+    - start-button
+    - ignition
+    - engine-stall
+    - recall
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '3595'
+    filed:
+      '3595': '2015-06-25'
+    source_urls:
+    - https://www.nissan.co.jp/RECALL/DATA/report3595.html
+    - https://www.nissan.co.jp/RECALL/DATA/figure3595.html
+    - https://www.suzuki.co.jp/about/recall/2015/0625/index.html
+    - https://renrakuda.mlit.go.jp/renrakuda/ris-detail-car.html?selCarTp=1&model_name=-FNC26&id=3003551
+    last_verified: '2026-12-23'
+    files:
+      en: nissan-serena-c26-note-e12-start-button.md
+      ja: nissan-serena-c26-note-e12-start-button.ja.md
+  - id: honda-stepwgn-freed-brake-master-cylinder
+    title: Honda Step WGN RP1–RP4 and Freed GB5/GB6 — brake master cylinder recall (stopping distance may get longer)
+    make: Honda
+    platform: RP1 / RP2 / RP3 / RP4 / GB5 / GB6
+    models: Step WGN RP1-RP4, Freed and Freed+ GB5 / GB6
+    years: 2015-2018 (Step WGN 2015-04-01 to 2017-08-10, Freed 2016-08-03 to 2018-02-19)
+    severity: critical
+    tags:
+    - brakes
+    - brake-master-cylinder
+    - recall
+    - minivan
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '4274'
+    filed:
+      '4274': '2018-05-31'
+    source_urls:
+    - https://www.honda.co.jp/recall/auto/info/180531_4274.html
+    - https://www.honda.co.jp/content/dam/site/www/recall/cq_img/RC4274.png
+    - https://renrakuda.mlit.go.jp/renrakuda/ris-detail-car.html?selCarTp=1&model_name=-RP3&id=3004274
+    last_verified: '2026-12-23'
+    files:
+      en: honda-stepwgn-freed-brake-master-cylinder.md
+      ja: honda-stepwgn-freed-brake-master-cylinder.ja.md
+  - id: honda-idcd-first-gear-clutch
+    title: Honda Fit, Vezel and Freed hybrids with i-DCD — first gear service campaign and longer clutch warranty (car may not move off)
+    make: Honda
+    platform: GP5 / GP6 / RU3 / RU4 / GB7 / GB8 (i-DCD hybrid, 7-speed gearbox with two clutches)
+    models: Fit GP5/GP6, Vezel RU3/RU4 and Freed / Freed+ GB7/GB8 hybrids; also the Shuttle GP7/GP8, Grace GM4/GM5 and Jade FR4 (the Freed only in the clutch warranty)
+    years: 2013-2018 (service campaign for builds of August 2013 to February 2018, longer clutch warranty for builds up to November 2017)
+    severity: major
+    tags:
+    - transmission
+    - dct
+    - clutch
+    - hybrid
+    - service-campaign
+    - warranty-extension
+    markets:
+    - Japan
+    evidence_type: service_campaign
+    campaign_ids: []
+    source_urls:
+    - https://www.honda.co.jp/recall/auto/campaign/190726_KC28.html
+    - https://www.honda.co.jp/recall/auto/other/200717.html
+    - https://www.honda.co.jp/recall/auto/campaign/140711.html
+    - https://www.honda.co.jp/customer/auto/auto-mechanical/faq/qa008/
+    last_verified: '2026-12-23'
+    files:
+      en: honda-idcd-first-gear-clutch.md
+      ja: honda-idcd-first-gear-clutch.ja.md

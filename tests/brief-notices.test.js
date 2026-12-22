@@ -201,6 +201,24 @@ test('the 86 and the BRZ keep recall 5434 for every year, and get its forerunner
   }
   for (const code of ['5AA-SKE', '5AA-GTE']) for (const year of [2018, 2019, '']) assert.deepEqual(shown(code, year, pump), ['5434'], code + '/' + year);
 });
+// Rows of the i-DCD recalls: 3254 and 3278 GP5 of 2013, 3312, 3391 and 3457 all four codes to 2014, 3630 only the Vezel. 614 redoes a part of 558 (RP from November 2016).
+test('the early i-DCD hybrids and the Step WGN get only the numbers that can apply to their code and year', () => {
+  const idcd = 'honda-idcd-dct-judder', stay = 'honda-stepwgn-nbox-plus-tailgate-stay';
+  for (const [vehicle, years, ids] of [
+    ['DAA-GP5', [2013, 2014, ''], ['3457', '3391', '3312', '3278', '3254']], ['DAA-GP6', [2014, ''], ['3457', '3391', '3312']],
+    ['DAA-RU3', [2013, 2014, ''], ['3630', '3457', '3391', '3312']], ['DAA-RU4', [2013, 2014, ''], ['3630', '3457', '3391', '3312']]]) {
+    for (const year of years) assert.deepEqual(shown(vehicle, year, idcd), ids, vehicle + '/' + year);
+    for (const year of [2016, 2017]) assert.equal(shown(vehicle, year, idcd), undefined, vehicle + '/' + year);
+    // The service campaign of 2019 has no notice number and stays with the later cars.
+    for (const year of [2015, 2016, 2017]) assert.deepEqual(shown(vehicle, year, 'honda-idcd-first-gear-clutch'), [], vehicle + '/' + year);
+  }
+  for (const code of ['RK1', 'RK2', 'RK5', 'RK6']) for (const year of [2009, 2012, 2015, '']) assert.deepEqual(shown(code, year, stay), ['改-558'], code + '/' + year);
+  for (const code of ['RP1', 'RP2', 'RP3', 'RP4']) {
+    assert.deepEqual(shown(code, 2015, stay), ['改-558'], code);
+    for (const year of [2016, 2017, 2018, '']) assert.deepEqual(shown(code, year, stay), ['改-614', '改-558'], code + '/' + year);
+  }
+  for (const year of [2017, 2018]) assert.deepEqual(shown('6AA-RP5', year, stay), ['改-614', '改-558'], String(year));
+});
 test('a number is left out only with a reason, and never without being named', () => {
   let left = 0;
   for (const profile of data.profiles) for (const { code, years: [first, last] } of profile.variants) for (let year = first; year <= last; year += 1) {

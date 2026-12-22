@@ -260,12 +260,35 @@ profiles:
     - 2016
   entry_ids:
   - nissan-serena-c26-fuel-sensor-pump
+  - nissan-serena-c26-note-e12-start-button
   - nissan-serena-c26-back-door-gas-stay
   - nissan-serena-c26-hybrid-cvt-belt
   - nissan-serena-c26-eco-motor-bearing
   - nissan-serena-c26-hybrid-eco-motor-bearing
   - nissan-serena-c26-alternator-pulley
   entry_windows:
+    # 3595 rows: built 2013-07-05 to 2013-11-13. FC26, FPC26 and FNPC26 have no row.
+    nissan-serena-c26-note-e12-start-button:
+    - code: C26
+      years:
+      - 2013
+      - 2013
+    - code: NC26
+      years:
+      - 2013
+      - 2013
+    - code: FNC26
+      years:
+      - 2013
+      - 2013
+    - code: HC26
+      years:
+      - 2013
+      - 2013
+    - code: HFC26
+      years:
+      - 2013
+      - 2013
     # Rows of 2897, 3248 and 3476 together: from November 2010 (HC26 and HFC26 from 2012-07-03); C26 to 2014-08-26, FC26 to 2012-06-30,
     # NC26 and FNC26 to 2014-10-21, HC26 to 2014-09-19, HFC26 to 2014-09-12. FPC26 and FNPC26 have no row.
     nissan-serena-c26-fuel-sensor-pump:
@@ -528,7 +551,17 @@ profiles:
     - 2009
     - 2015
   entry_ids:
+  - honda-stepwgn-nbox-plus-tailgate-stay
   - honda-rk-stepwgn-cvt-judder
+  entry_windows:
+    # 558 has rows for all four codes from 2009-09-21 to 2015-02-21; 614 names only the later Step WGN RP.
+    honda-stepwgn-nbox-plus-tailgate-stay:
+      改-558:
+      - {code: RK1, years: [2009, 2015]}
+      - {code: RK2, years: [2009, 2015]}
+      - {code: RK5, years: [2009, 2015]}
+      - {code: RK6, years: [2009, 2015]}
+      改-614: []
 - id: aqua
   label:
     en: Toyota Aqua NHP10/NHP10H
@@ -642,17 +675,100 @@ profiles:
     - 2019
   - code: GP5
     years:
-    - 2017
+    - 2013
     - 2019
   - code: GP6
     years:
-    - 2017
+    - 2014
     - 2019
   entry_ids:
+  - honda-idcd-dct-judder
+  - honda-idcd-first-gear-clutch
+  - honda-rear-seat-belt-retractor
   - honda-fit-gk-gp-fuel-pump
   - honda-brake-operating-simulator
   - honda-fuel-pump-recall-rework
   entry_windows:
+    # The i-DCD recalls list builds of July 2013 (GP6: January 2014) to October 2014. 3254 and 3278 have only GP5 rows, of 2013;
+    # 3630 has no hybrid of the Fit.
+    honda-idcd-dct-judder:
+      '3254':
+      - {code: GP5, years: [2013, 2013]}
+      '3278':
+      - {code: GP5, years: [2013, 2013]}
+      '3312':
+      - {code: GP5, years: [2013, 2014]}
+      - {code: GP6, years: [2014, 2014]}
+      '3391':
+      - {code: GP5, years: [2013, 2014]}
+      - {code: GP6, years: [2014, 2014]}
+      '3457':
+      - {code: GP5, years: [2013, 2014]}
+      - {code: GP6, years: [2014, 2014]}
+      '3630': []
+    # The service campaign of 2019 lists builds from August 2013 (GP6: January 2014) to June 2017, the longer clutch warranty builds up to
+    # November 2017 (GP6: August 2017).
+    honda-idcd-first-gear-clutch:
+    - code: GP5
+      years:
+      - 2013
+      - 2017
+    - code: GP6
+      years:
+      - 2014
+      - 2017
+    # 4755 rows: built 2019-08-22 to 2019-09-13 only.
+    honda-rear-seat-belt-retractor:
+    - code: GK3
+      years:
+      - 2019
+      - 2019
+    - code: GK4
+      years:
+      - 2019
+      - 2019
+    - code: GK5
+      years:
+      - 2019
+      - 2019
+    - code: GK6
+      years:
+      - 2019
+      - 2019
+    - code: GP5
+      years:
+      - 2019
+      - 2019
+    - code: GP6
+      years:
+      - 2019
+      - 2019
+    # Recall 5423 has rows from June 2017 to September 2019.
+    honda-fit-gk-gp-fuel-pump:
+    - code: GK3
+      years:
+      - 2017
+      - 2019
+    - code: GK4
+      years:
+      - 2017
+      - 2019
+    - code: GK5
+      years:
+      - 2017
+      - 2019
+    - code: GK6
+      years:
+      - 2017
+      - 2019
+    - code: GP5
+      years:
+      - 2017
+      - 2019
+    - code: GP6
+      years:
+      - 2017
+      - 2019
     # Improvement measure 683 lists the hybrid codes only, from July 2018.
     honda-brake-operating-simulator:
       改-683:
@@ -705,11 +821,11 @@ profiles:
   variants:
   - code: GB5
     years:
-    - 2017
+    - 2016
     - 2019
   - code: GB6
     years:
-    - 2017
+    - 2016
     - 2019
   - code: GB7
     years:
@@ -720,10 +836,32 @@ profiles:
     - 2017
     - 2022
   entry_ids:
+  - honda-stepwgn-freed-brake-master-cylinder
+  - honda-idcd-first-gear-clutch
   - honda-freed-gb5-gb8-fuel-pump
   - honda-brake-operating-simulator
   - honda-fuel-pump-recall-rework
   entry_windows:
+    # 4274 rows: built 2016-08-03 (GB6: 2016-08-23) to 2018-02-19.
+    honda-stepwgn-freed-brake-master-cylinder:
+    - code: GB5
+      years:
+      - 2016
+      - 2018
+    - code: GB6
+      years:
+      - 2016
+      - 2018
+    # The longer clutch warranty lists GB7 from 2016-09-15 to 2017-11-24 and GB8 from 2016-09-16 to 2017-08-25; this profile has the hybrids from 2017 on.
+    honda-idcd-first-gear-clutch:
+    - code: GB7
+      years:
+      - 2017
+      - 2017
+    - code: GB8
+      years:
+      - 2017
+      - 2017
     # The two fuel pump recalls list builds of 2017 to 2019. The later years belong to
     # improvement measure 683, which lists the hybrid codes only.
     honda-freed-gb5-gb8-fuel-pump:
@@ -796,17 +934,64 @@ profiles:
     - 2019
   - code: RU3
     years:
-    - 2017
+    - 2013
     - 2021
   - code: RU4
     years:
-    - 2017
+    - 2013
     - 2021
   entry_ids:
+  - honda-idcd-dct-judder
+  - honda-idcd-first-gear-clutch
+  - honda-rear-seat-belt-retractor
   - honda-vezel-ru-fuel-pump
   - honda-brake-operating-simulator
   - honda-fuel-pump-recall-rework
   entry_windows:
+    # The i-DCD recalls 3312, 3391, 3457 and 3630 list builds of December 2013 to October 2014 (3630: to August 2014).
+    honda-idcd-dct-judder:
+      '3254': []
+      '3278': []
+      '3312':
+      - {code: RU3, years: [2013, 2014]}
+      - {code: RU4, years: [2013, 2014]}
+      '3391':
+      - {code: RU3, years: [2013, 2014]}
+      - {code: RU4, years: [2013, 2014]}
+      '3457':
+      - {code: RU3, years: [2013, 2014]}
+      - {code: RU4, years: [2013, 2014]}
+      '3630':
+      - {code: RU3, years: [2013, 2014]}
+      - {code: RU4, years: [2013, 2014]}
+    # The service campaign of 2019 lists builds from December 2013 to January 2018, the longer clutch warranty builds up to September 2017.
+    honda-idcd-first-gear-clutch:
+    - code: RU3
+      years:
+      - 2013
+      - 2018
+    - code: RU4
+      years:
+      - 2013
+      - 2018
+    # 4755 rows: built 2019-08-22 to 2019-09-13 only.
+    honda-rear-seat-belt-retractor:
+    - code: RU1
+      years:
+      - 2019
+      - 2019
+    - code: RU2
+      years:
+      - 2019
+      - 2019
+    - code: RU3
+      years:
+      - 2019
+      - 2019
+    - code: RU4
+      years:
+      - 2019
+      - 2019
     # The two fuel pump recalls list builds of 2017 to 2019. The later years belong to
     # improvement measure 683, which lists the hybrid codes only.
     honda-vezel-ru-fuel-pump:
@@ -976,29 +1161,86 @@ profiles:
   variants:
   - code: RP1
     years:
-    - 2017
+    - 2015
     - 2019
   - code: RP2
     years:
-    - 2017
+    - 2015
     - 2019
   - code: RP3
     years:
-    - 2017
+    - 2015
     - 2019
   - code: RP4
     years:
-    - 2017
+    - 2015
     - 2019
   - code: RP5
     years:
     - 2017
     - 2021
   entry_ids:
+  - honda-stepwgn-freed-brake-master-cylinder
+  - honda-stepwgn-nbox-plus-tailgate-stay
+  - honda-rear-seat-belt-retractor
   - honda-stepwgn-rp-fuel-pump
   - honda-brake-operating-simulator
   - honda-fuel-pump-recall-rework
   entry_windows:
+    # 4274 rows: built 2015-04-01 to 2017-08-10; no row for RP5.
+    honda-stepwgn-freed-brake-master-cylinder:
+    - code: RP1
+      years:
+      - 2015
+      - 2017
+    - code: RP2
+      years:
+      - 2015
+      - 2017
+    - code: RP3
+      years:
+      - 2015
+      - 2017
+    - code: RP4
+      years:
+      - 2015
+      - 2017
+    # 558: RP1 to RP4 built 2015-04-01 to 2018-09-20, RP5 from 2017-09-05. 614: RP1 to RP4 built 2016-11-14 to 2018-08-22, RP5 from 2017-09-05.
+    honda-stepwgn-nbox-plus-tailgate-stay:
+      改-558:
+      - {code: RP1, years: [2015, 2018]}
+      - {code: RP2, years: [2015, 2018]}
+      - {code: RP3, years: [2015, 2018]}
+      - {code: RP4, years: [2015, 2018]}
+      - {code: RP5, years: [2017, 2018]}
+      改-614:
+      - {code: RP1, years: [2016, 2018]}
+      - {code: RP2, years: [2016, 2018]}
+      - {code: RP3, years: [2016, 2018]}
+      - {code: RP4, years: [2016, 2018]}
+      - {code: RP5, years: [2017, 2018]}
+    # 4755 rows: built 2019-08-22 to 2019-09-13 only.
+    honda-rear-seat-belt-retractor:
+    - code: RP1
+      years:
+      - 2019
+      - 2019
+    - code: RP2
+      years:
+      - 2019
+      - 2019
+    - code: RP3
+      years:
+      - 2019
+      - 2019
+    - code: RP4
+      years:
+      - 2019
+      - 2019
+    - code: RP5
+      years:
+      - 2019
+      - 2019
     # The two fuel pump recalls list builds of 2017 to 2019. The later years belong to
     # improvement measure 683, which lists the hybrid codes only.
     honda-stepwgn-rp-fuel-pump:

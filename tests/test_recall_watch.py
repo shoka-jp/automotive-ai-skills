@@ -202,6 +202,78 @@ class Matching(unittest.TestCase):
         self.assertEqual(rw.header('改善対策届出番号 ７１１')['number'], '改-711')
         self.assertEqual(rw.header_from_tables([[['リコール届出番号', '７１１']]])['number'], '711')
 
+    def test_honda_idcd_recalls_of_2013_to_2015_match_the_hybrid_codes(self):
+        # First start and last end over the rows of 3254, 3278, 3312, 3391, 3457 and 3630.
+        honda = lambda code, start, end: {**self.row(code, start, end), 'maker': 'ホンダ'}
+        rows = [honda('DAA-GP5', '2013-07-17', '2014-10-17'), honda('DAA-GP6', '2014-01-17', '2014-10-15'),
+                honda('DAA-RU3', '2013-12-05', '2014-10-17'), honda('DAA-RU4', '2013-12-05', '2014-10-17')]
+        self.assertEqual({(h['profile'], h['code'], h['overlap']) for h in rw.match_profiles(rows, self.profiles)},
+                         {('fit-gk-gp', 'GP5', True), ('fit-gk-gp', 'GP6', True), ('vezel-ru', 'RU3', True), ('vezel-ru', 'RU4', True)})
+        # 3457 and 3630 also list petrol cars (ignition coils) of years that the profiles do not cover.
+        petrol = [honda('DBA-GK3', '2013-06-28', '2014-08-07'), honda('DBA-RU1', '2013-12-10', '2014-08-18')]
+        self.assertEqual({(h['code'], h['overlap']) for h in rw.match_profiles(petrol, self.profiles)}, {('GK3', False), ('RU1', False)})
+        campaigns = rw.indexed_campaigns(rw.repo_index())
+        for number in ('3254', '3278', '3312', '3391', '3457', '3630'):
+            self.assertEqual(campaigns[number], ['honda-idcd-dct-judder'], number)
+
+    def test_honda_4755_rows_match_all_codes_of_three_profiles(self):
+        # Rear seat belts, filed 2020-06-04: first and last date of each type over all 23 rows.
+        honda = lambda code, start, end: {**self.row(code, start, end), 'maker': 'ホンダ'}
+        rows = [honda('DBA-RP1', '2019-08-22', '2019-09-06'), honda('DBA-RP2', '2019-08-22', '2019-09-06'),
+                honda('DBA-RP3', '2019-08-22', '2019-09-13'), honda('DBA-RP4', '2019-08-22', '2019-09-12'),
+                honda('6AA-RP5', '2019-08-22', '2019-09-13'), honda('DBA-GK3', '2019-08-26', '2019-09-13'),
+                honda('DBA-GK4', '2019-08-26', '2019-09-09'), honda('DBA-GK5', '2019-08-26', '2019-09-09'),
+                honda('DBA-GK6', '2019-08-29', '2019-09-05'), honda('DAA-GP5', '2019-08-28', '2019-09-09'),
+                honda('DAA-GP6', '2019-08-28', '2019-09-10'), honda('DBA-RU1', '2019-08-30', '2019-09-05'),
+                honda('DBA-RU2', '2019-08-30', '2019-09-05'), honda('DAA-RU3', '2019-08-30', '2019-09-05'),
+                honda('DAA-RU4', '2019-08-30', '2019-09-05')]
+        hits = rw.match_profiles(rows, self.profiles)
+        self.assertEqual({(h['profile'], h['code'], h['overlap']) for h in hits},
+                         {(p, c, True) for p, codes in (('stepwgn-rp', ('RP1', 'RP2', 'RP3', 'RP4', 'RP5')),
+                                                        ('fit-gk-gp', ('GK3', 'GK4', 'GK5', 'GK6', 'GP5', 'GP6')),
+                                                        ('vezel-ru', ('RU1', 'RU2', 'RU3', 'RU4'))) for c in codes})
+        # The Civic row has no profile.
+        self.assertEqual(rw.match_profiles([honda('DBA-FC1', '2019-09-02', '2019-09-04')], self.profiles), [])
+        self.assertEqual(rw.indexed_campaigns(rw.repo_index())['4755'], ['honda-rear-seat-belt-retractor'])
+
+    def test_honda_4274_rows_match_the_petrol_step_wgn_and_freed(self):
+        # Brake master cylinder, filed 2018-05-31: first and last date of each type over all 19 rows.
+        honda = lambda code, start, end: {**self.row(code, start, end), 'maker': 'ホンダ'}
+        rows = [honda('DBA-RP1', '2015-04-02', '2017-08-10'), honda('DBA-RP2', '2015-04-10', '2017-08-10'),
+                honda('DBA-RP3', '2015-04-01', '2017-08-09'), honda('DBA-RP4', '2015-04-01', '2017-08-09'),
+                honda('DBA-GB5', '2016-08-03', '2018-02-19'), honda('DBA-GB6', '2016-08-23', '2018-02-14')]
+        hits = rw.match_profiles(rows, self.profiles)
+        self.assertEqual({(h['profile'], h['code'], h['overlap']) for h in hits},
+                         {('stepwgn-rp', c, True) for c in ('RP1', 'RP2', 'RP3', 'RP4')} | {('freed-gb', c, True) for c in ('GB5', 'GB6')})
+        # Both profiles start with the first year of these rows.
+        self.assertEqual({h['code']: h['profile_years'] for h in hits},
+                         {**{c: [[2015, 2019]] for c in ('RP1', 'RP2', 'RP3', 'RP4')}, 'GB5': [[2016, 2019]], 'GB6': [[2016, 2019]]})
+        self.assertEqual(rw.indexed_campaigns(rw.repo_index())['4274'], ['honda-stepwgn-freed-brake-master-cylinder'])
+
+    def test_honda_558_and_614_rows_match_both_step_wgn_profiles(self):
+        # Tailgate stays: first and last date of each type over the rows of 558 (filed 2018-11-15).
+        honda = lambda code, start, end: {**self.row(code, start, end), 'maker': 'ホンダ'}
+        rows = [honda('DBA-RK1', '2009-09-21', '2015-02-21'), honda('DBA-RK2', '2009-09-21', '2015-02-21'),
+                honda('DBA-RK5', '2009-10-14', '2015-02-21'), honda('DBA-RK6', '2009-10-14', '2015-02-21'),
+                honda('DBA-RP1', '2015-04-02', '2018-09-20'), honda('DBA-RP2', '2015-04-10', '2018-09-20'),
+                honda('DBA-RP3', '2015-04-01', '2018-09-20'), honda('DBA-RP4', '2015-04-01', '2018-09-20'),
+                honda('6AA-RP5', '2017-09-05', '2018-09-20')]
+        hits = rw.match_profiles(rows, self.profiles)
+        self.assertEqual({(h['profile'], h['code'], h['overlap']) for h in hits},
+                         {('stepwgn', c, True) for c in ('RK1', 'RK2', 'RK5', 'RK6')}
+                         | {('stepwgn-rp', c, True) for c in ('RP1', 'RP2', 'RP3', 'RP4', 'RP5')})
+        # The RP profile starts with the first year of these rows.
+        self.assertEqual({h['code']: h['profile_years'] for h in hits if h['profile'] == 'stepwgn-rp'},
+                         {**{c: [[2015, 2019]] for c in ('RP1', 'RP2', 'RP3', 'RP4')}, 'RP5': [[2017, 2021]]})
+        # RK3, RK4 and RK7 (992 cars) and the N-BOX+ have no profile.
+        others = [honda('DBA-RK3', '2009-10-14', '2015-02-10'), honda('DBA-RK4', '2009-10-14', '2015-02-17'),
+                  honda('DBA-RK7', '2009-10-21', '2015-01-26'), honda('DBA-JF1', '2012-06-26', '2017-12-04'),
+                  honda('DBA-JF2', '2012-06-26', '2017-12-04')]
+        self.assertEqual(rw.match_profiles(others, self.profiles), [])
+        campaigns = rw.indexed_campaigns(rw.repo_index())
+        for number in ('改-558', '改-614'):
+            self.assertEqual(campaigns[number], ['honda-stepwgn-nbox-plus-tailgate-stay'], number)
+
     def test_honda_683_rows_match_only_the_hybrid_codes(self):
         # Improvement measure 683 (brake operating simulator): first and last date of each type over all 84 rows.
         honda = lambda code, start, end: {**self.row(code, start, end), 'maker': 'ホンダ'}
@@ -217,8 +289,8 @@ class Matching(unittest.TestCase):
                           ('vezel-ru', 'RU3', True), ('vezel-ru', 'RU4', True), ('stepwgn-rp', 'RP5', True)})
         # The profiles end with the last year of these rows.
         self.assertEqual({h['code']: h['profile_years'] for h in hits},
-                         {'GP5': [[2017, 2019]], 'GP6': [[2017, 2019]], 'GB7': [[2017, 2022]], 'GB8': [[2017, 2022]],
-                          'RU3': [[2017, 2021]], 'RU4': [[2017, 2021]], 'RP5': [[2017, 2021]]})
+                         {'GP5': [[2013, 2019]], 'GP6': [[2014, 2019]], 'GB7': [[2017, 2022]], 'GB8': [[2017, 2022]],
+                          'RU3': [[2013, 2021]], 'RU4': [[2013, 2021]], 'RP5': [[2017, 2021]]})
         # Rows of other models, of measure 684 (Accord CV3), and codes without the hybrid system in later years.
         others = [honda('6AA-GR3', '2020-01-21', '2022-02-03'), honda('6AA-RV5', '2021-04-08', '2022-03-01'),
                   honda('6AA-GP7', '2019-04-12', '2022-02-03'), honda('6AA-RC4', '2018-07-02', '2021-12-27'),
@@ -391,6 +463,19 @@ class Matching(unittest.TestCase):
         campaigns = rw.indexed_campaigns(rw.repo_index())
         for number in ('2897', '3248', '3476'):
             self.assertEqual(campaigns[number], ['nissan-serena-c26-fuel-sensor-pump'], number)
+
+    def test_nissan_3595_rows_match_five_serena_codes_and_not_the_note_e_power(self):
+        # Recall 3595 (start button): the five Serena rows and the two Note rows; the Note e-POWER (HE12) is another type.
+        nissan = lambda code, start, end: {**self.row(code, start, end), 'maker': '日産'}
+        rows = [nissan('DAA-HFC26', '2013-07-05', '2013-11-12'), nissan('DAA-HC26', '2013-07-05', '2013-11-13'),
+                nissan('DBA-FNC26', '2013-07-05', '2013-11-08'), nissan('DBA-C26', '2013-07-05', '2013-11-07'),
+                nissan('DBA-NC26', '2013-07-05', '2013-11-07'),
+                nissan('DBA-E12', '2013-07-05', '2013-11-13'), nissan('DBA-NE12', '2013-07-05', '2013-11-08')]
+        self.assertEqual({(h['profile'], h['code'], h['overlap']) for h in rw.match_profiles(rows, self.profiles)},
+                         {('serena', code, True) for code in ('C26', 'NC26', 'FNC26', 'HC26', 'HFC26')})
+        landy = {**self.row('DAA-SHC26', '2013-07-05', '2013-11-07'), 'maker': 'スズキ'}
+        self.assertEqual(rw.match_profiles([landy], self.profiles), [])
+        self.assertEqual(rw.indexed_campaigns(rw.repo_index())['3595'], ['nissan-serena-c26-note-e12-start-button'])
 
     def test_nissan_4770_rows_match_the_two_hybrid_serena_codes(self):
         # Recall 4770 (CVT): both Serena rows; the Suzuki Landy is not profiled.

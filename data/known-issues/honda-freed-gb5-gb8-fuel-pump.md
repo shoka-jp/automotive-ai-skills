@@ -49,4 +49,6 @@ Japan-market 2018 Freed+ Hybrid GB7: the seller says "the recalls were done at t
 
 Sources checked: 2026-11-29. Recheck current official status. Buyer questions are this project's evidence-review workflow.
 
+Related entries: [hybrids GB7/GB8 built up to November 2017: longer clutch warranty and what to do when the clutch gets hot](./honda-idcd-first-gear-clutch.md)
+
 [Recall checks](../../skills/vehicle-recall-checker/) · [Used-car inspection](../../skills/used-car-inspector/)
