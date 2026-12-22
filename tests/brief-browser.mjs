@@ -200,7 +200,7 @@ try {
       await page.click('#generate');
       assert.equal(await page.locator('.reference-card').count(), 0);
       assert.equal(await page.locator('#workflow-checks').isVisible(), true);
-      assert.equal(await page.locator('#workflow-checks li').count(), 4);
+      assert.equal(await page.locator('#workflow-checks li').count(), task === 'recall' ? 5 : 4);
       questionSets.add(await page.locator('#workflow-checks').textContent());
       await page.click('#copy-checklist');
       const plain = await page.evaluate(() => navigator.clipboard.readText());

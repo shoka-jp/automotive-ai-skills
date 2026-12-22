@@ -4441,13 +4441,15 @@
           "What is the vehicle's original market, exact variant and production date? Which official manufacturer lookup covers it?",
           "Has the owner checked this vehicle directly with the manufacturer using the VIN or chassis number privately? Record the source and check date, not the full identifier here.",
           "Is the notice a recall, an improvement measure (改善対策 in Japan), a service campaign or a warranty extension? Does the record describe an interim step or the final remedy?",
-          "What vehicle-specific official result or repair record supports completion? Keep missing, conflicting or unavailable results marked as unverified."
+          "What vehicle-specific official result or repair record supports completion? Keep missing, conflicting or unavailable results marked as unverified.",
+          "For a car sold in Japan, does the maker's lookup say 実施済 (done)? For repairs since 2026-04-01 this word usually replaces the mark on the car. A recall repaired up to 2020-10-31 also left a sticker with its number, usually near the striker of the driver's door."
         ],
         "ja": [
           "元の仕向け・正確な仕様・製作日は何ですか？どのメーカー公式照会先がこの車両を扱いますか？",
           "所有者がVIN・車台番号を公式照会先へ直接入力して確認しましたか？ここには番号全文を記入せず、照会先と確認日を記録してください。",
           "届出はリコール・改善対策・サービスキャンペーン・保証延長のどれですか？記録は暫定措置と最終対策のどちらを示しますか？",
-          "この車両の対策完了を裏付ける公式照会結果や作業記録はありますか？欠落・矛盾・照会不可は未確認として残してください。"
+          "この車両の対策完了を裏付ける公式照会結果や作業記録はありますか？欠落・矛盾・照会不可は未確認として残してください。",
+          "日本で販売された車なら、メーカーの検索で「実施済」と出ますか？2026年4月1日以降の修理は、原則として車の印ではなくこの表示で分かります。2020年10月31日までのリコールの修理では、届出番号の入ったステッカーも貼られました（代表的な位置は、運転席ドアの開口部にある金具の近く）。"
         ]
       }
     },
