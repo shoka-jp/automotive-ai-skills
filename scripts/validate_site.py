@@ -149,7 +149,9 @@ def check_site(root):
                 if path.startswith(('skills/', 'examples/', 'data/known-issues/'))
                 and not path.endswith('/README.html')
                 and 'noindex' not in p.meta.get('robots', '')]
-    for description, count in Counter(snippets).items():
+    everywhere = Counter(p.meta.get('description') for path, p in pages.items() if not path.endswith('/README.html'))
+    for description in dict.fromkeys(snippets):
+        count = everywhere[description]
         if count > 1:
             fail('search results', f'{count} pages share one description: {description}')
     for required in ('docs/try-obd2-mcp.html', 'docs/try-obd2-mcp.ja.html',
