@@ -424,11 +424,12 @@ test('Honda recall 5927 (rear axle beam welds of 4WD cars) applies to 2026 JF6 a
   assert.equal(resolveProfile(data, '5BA-JG4'), null);
   const en = makeBrief(data, { vehicle: '6BA-JF6', year: '2026', market: 'Japan', task: 'buy' }, options);
   assert.match(en.text, /Notice IDs: 5927/);
-  assert.match(en.text, /right rear wheel tilts/);
+  assert.match(en.text, /right rear wheel then tilts/);
+  assert.match(en.text, /whatever its type code or build date, had its rear axle beam replaced/);
   assert.match(en.text, /no row for the front-wheel-drive JF5, JH3 or JG3/);
   const ja = makeBrief(data, { vehicle: '5BA-JH4', year: '2026', market: 'Japan', task: 'recall', lang: 'ja' }, options);
   assert.match(ja.text, /届出番号: 5927/);
-  assert.match(ja.text, /右後輪が傾いて/);
+  assert.match(ja.text, /右の後輪が傾き/);
   for (const n of ['5423', '5613', '5667', '5823']) assert.doesNotMatch(ja.text, new RegExp('届出番号: ' + n));
   assert.equal(selectReferences(data, { vehicle: '6BA-JF6', year: '2026', market: 'other' }).references.length, 0);
 });
