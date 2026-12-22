@@ -110,6 +110,7 @@
 | [ホンダ フリード・フリード+ GB5〜GB8（2016年9月〜11月製作） — 前席シートベルトのリコール（衝突のときにベルトが引き締まらないおそれ）](./honda-freed-gb5-gb8-front-seat-belt.ja.md)([EN](./honda-freed-gb5-gb8-front-seat-belt.md)) | 日本仕様：フリード・フリード+のGB5・GB6・GB7・GB8（2016年9月30日〜11月5日製。正確な製作範囲は本文参照） | 致命的 |
 | [日産 ノート E12・ノート e-POWER（2019年初めまでに製作） — フロントのコイルスプリングのリコール（ばねが折れるおそれ）](./nissan-note-e12-front-coil-spring.ja.md)([EN](./nissan-note-e12-front-coil-spring.md)) | 日本仕様：ノート e-POWERのHE12・SNE12（2016年8月〜2019年1月製）と、e-POWERでないノートのE12・NE12（2012年7月〜2019年2月製。正確な製作範囲は本文参照） | 重大 |
 | [ダイハツ タント LA600S/LA610S・ムーヴ（2014年10月〜2015年2月製） — 前輪ブレーキのキャリパー取り付けボルトのリコール（制動力が落ちるおそれ）](./daihatsu-tanto-la600s-front-caliper-bolts.ja.md)([EN](./daihatsu-tanto-la600s-front-caliper-bolts.md)) | 日本仕様：タントのLA600S・LA610S（2014年10月〜2015年2月製。ムーヴとスバル ステラも載っている。正確な製作範囲は本文参照） | 致命的 |
+| [ホンダ N-WGN JH3/JH4（2019年7月〜2020年10月製作） — ステアリングジョイントのリコール（ハンドルが利かなくなるおそれ）](./honda-nwgn-jh3-jh4-steering-joint.ja.md)([EN](./honda-nwgn-jh3-jh4-steering-joint.md)) | 日本仕様：N-WGN・N-WGN CustomのJH3・JH4（2019年7月〜2020年10月製のうち445台だけ。正確な製作範囲は本文参照） | 致命的 |
 
 *(この一覧は手動管理です — エントリ追加のPRでは同時にこの表にも行を追加してください。)*
 

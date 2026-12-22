@@ -2092,3 +2092,27 @@ entries:
     files:
       en: daihatsu-tanto-la600s-front-caliper-bolts.md
       ja: daihatsu-tanto-la600s-front-caliper-bolts.ja.md
+  - id: honda-nwgn-jh3-jh4-steering-joint
+    title: Honda N-WGN JH3/JH4 built July 2019 to October 2020 — steering joint recall (steering may stop working)
+    make: Honda
+    platform: JH3 / JH4
+    models: N-WGN; N-WGN Custom
+    years: 2019-2020 (July 2019 to October 2020 builds)
+    severity: critical
+    tags:
+    - steering
+    - recall
+    - kei-car
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '4853'
+    filed:
+      '4853': '2020-11-26'
+    source_urls:
+    - https://www.honda.co.jp/recall/auto/info/201126_4853.html
+    last_verified: '2026-12-23'
+    files:
+      en: honda-nwgn-jh3-jh4-steering-joint.md
+      ja: honda-nwgn-jh3-jh4-steering-joint.ja.md

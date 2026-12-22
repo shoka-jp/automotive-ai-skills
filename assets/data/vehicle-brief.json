@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "library_entry_count": 80,
+  "library_entry_count": 81,
   "profiles": [
     {
       "id": "nbox",
@@ -2491,6 +2491,7 @@
         }
       ],
       "entry_ids": [
+        "honda-nwgn-jh3-jh4-steering-joint",
         "honda-nwgn-jh-fuel-pump",
         "honda-n-series-egr-pipe",
         "honda-fuel-pump-wrong-packing",
@@ -2498,6 +2499,22 @@
         "honda-n-series-rear-axle-beam"
       ],
       "entry_windows": {
+        "honda-nwgn-jh3-jh4-steering-joint": [
+          {
+            "code": "JH3",
+            "years": [
+              2019,
+              2020
+            ]
+          },
+          {
+            "code": "JH4",
+            "years": [
+              2019,
+              2020
+            ]
+          }
+        ],
         "honda-nwgn-jh-fuel-pump": [
           {
             "code": "JH1",
@@ -7649,6 +7666,51 @@
             "RU3/RU4のハイブリッドでは、変速機のクラッチやソフト更新の記録と燃料ポンプの対策を混同しない。",
             "リコール5423のヴェゼルの範囲は2018年1月前後で途切れていて、その頃に作られた車は対象外のことがある。ホンダのリコール対象検索か販売店で、車台番号を確かめる。検索では、2026年4月1日以降に行った改善が「実施済」と表示される。",
             "2026年3月までに行った改善には、ホンダの図に目印が示されている。車に打刻された車台番号の、前から5桁目（英字も数える）の上に塗った黄色いペイントである。ハイフンを数えるかどうかは図に書かれていないので、ハイフンの後の1つ目か2つ目の数字の上を見る。ホンダのほかのリコールも、別の桁の上に同じペイントを使うので、どの桁の上かを確かめる。検索に5423が「実施済」の表示なしで出て、この目印もなければ、販売店の記録で確認できるまで、改善は済んでいないものとして扱う。"
+          ]
+        }
+      }
+    },
+    "honda-nwgn-jh3-jh4-steering-joint": {
+      "id": "honda-nwgn-jh3-jh4-steering-joint",
+      "severity": "critical",
+      "evidence_type": "recall",
+      "campaign_ids": [
+        "4853"
+      ],
+      "source_urls": [
+        "https://www.honda.co.jp/recall/auto/info/201126_4853.html"
+      ],
+      "last_verified": "2026-12-23",
+      "filed": {
+        "4853": "2020-11-26"
+      },
+      "localized": {
+        "en": {
+          "title": "Honda N-WGN JH3/JH4 built July 2019 to October 2020 — steering joint recall (steering may stop working)",
+          "path": "data/known-issues/honda-nwgn-jh3-jh4-steering-joint.html",
+          "scope": "- **Vehicles:** Recall 4853 (filed 2020-11-26) covers 445 cars of the N-WGN and N-WGN Custom: 6BA-JH3 (387) and 6BA-JH4 (58).\n- **Engines/components:** The steering: the joint that couples the steering shaft (its lower part, the intermediate shaft) to the steering gearbox.\n- **Production window:** JH3 2019-07-05 to 2020-10-06, JH4 2019-07-23 to 2020-10-06. The four chassis ranges are JH3-1000058 to JH3-1047550, JH3-2000143 to JH3-2015101, JH4-1000454 to JH4-1008361 and JH4-2000234 to JH4-2003059. They hold 73,186 numbers for only 445 cars.\n- **Markets:** Japan. The earlier N-WGN JH1 and JH2 have no row.",
+          "issue": "The driver can lose the steering. That happens when a joint slips off the steering gearbox; it is the link through which the turning of the steering wheel reaches the front wheels. At risk is a joint that does not sit where it belongs. Some cars left the factory with one, because the instruction for fitting it was not right, and it can slip off as the car stays in use.",
+          "checks": [
+            "First, before any test drive, enter the chassis number in Honda's recall lookup and look for recall 4853. It lists 445 N-WGN JH3 and JH4 built from July 2019 to October 2020, whose steering can stop working because a joint may not sit where it belongs. A repair done since 2026-04-01 is shown there as \"実施済\" (done).",
+            "If recall 4853 is listed without \"実施済\", ask for the dealer record with the number 4853. Honda's free recall line (0120-280524) can also tell you whether a recall was done. Without proof, treat the recall as open: do not drive the car, and ask a Honda dealer how it should get to the workshop. The check and the repair are free. This is this project's advice; Honda's page names no limit for driving.",
+            "Do not go by the chassis number alone. The ranges of recall 4853 hold more than 73,000 numbers for only 445 cars, so a number inside a range says little. The lookup or a Honda dealer can tell.",
+            "For a repair up to March 2026, Honda's drawing for recall 4853 shows the place of the mark: the upper bolt of the lower hinge of the driver's door, marked with yellow paint. For a repair done since 2026-04-01, \"実施済\" (done) in Honda's lookup takes the place of the paint. There is no recall sticker with the number, because such stickers were only used until October 2020.",
+            "Ask what the check for recall 4853 found. If the joint was where it belongs, nothing was replaced; otherwise the car got a new intermediate shaft. Both complete the recall.",
+            "Steering that feels normal on a test drive does not prove that recall 4853 was done, because the joint can slip off later. If the steering has play, knocks or feels different from usual, stop in a safe place and do not drive on. This is this project's advice."
+          ]
+        },
+        "ja": {
+          "title": "ホンダ N-WGN JH3/JH4（2019年7月〜2020年10月製作） — ステアリングジョイントのリコール（ハンドルが利かなくなるおそれ）",
+          "path": "data/known-issues/honda-nwgn-jh3-jh4-steering-joint.ja.html",
+          "scope": "- **車種:** リコール4853（2020年11月26日届出）の対象は、N-WGNとN-WGN Customの445台です。6BA-JH3が387台、6BA-JH4が58台です。\n- **エンジン/部位:** ハンドルの操作を前輪に伝える装置のうち、軸（インターミディエイトシャフト）をステアリングギヤボックスにつなぐ継ぎ手、ステアリングジョイント。\n- **生産時期:** JH3は2019年7月5日〜2020年10月6日、JH4は2019年7月23日〜2020年10月6日です。車台番号の範囲は4つで、JH3-1000058〜JH3-1047550、JH3-2000143〜JH3-2015101、JH4-1000454〜JH4-1008361、JH4-2000234〜JH4-2003059です。範囲には73,186の番号がありますが、対象は445台だけです。\n- **仕向け:** 日本。先代のN-WGN（JH1・JH2）の行はありません。",
+          "issue": "ハンドルを回しても、車の向きを変えられなくなるおそれがあります。ハンドルの動きを前輪に伝える継ぎ手が、ステアリングギヤボックスから抜けた場合です。抜けるおそれがあるのは、正しい位置に付いていない継ぎ手で、乗り続けるうちに抜けることがあります。工場での取り付け方の指示が適切でなかったため、そのような車が一部にあります。",
+          "checks": [
+            "まず、試乗の前に、ホンダのリコール検索に車台番号を入力し、リコール4853を探す。対象は、2019年7月〜2020年10月に作られたN-WGNのJH3とJH4のうち445台で、継ぎ手が正しい位置に付いていないことがあり、ハンドルが利かなくなるおそれがある。2026年4月1日以降に行った改善は「実施済」と表示される。",
+            "4853が「実施済」の表示なしで出てきたら、4853の番号が入った販売店の作業記録を求める。済んでいるかどうかは、ホンダのリコール専用の無料電話（0120-280524）でも確かめられる。証拠がなければ未実施と考え、車を走らせず、工場までの運び方をホンダの販売店に相談する。点検と修理は無料。これは本プロジェクトの助言で、ホンダのページに走行の制限は書かれていない。",
+            "車台番号だけで判断しない。リコール4853の範囲には73,000を超える番号があるが、対象は445台だけなので、範囲内の番号でも、対象とは言えない。検索か販売店で確かめる。",
+            "2026年3月までの改善では、リコール4853の図に示された場所に目印が付く。運転席ドアの下のヒンジで、上のボルトに付ける黄色いペイントである。2026年4月1日以降の改善では、ペイントの代わりに、ホンダの検索の「実施済」が目印になる。届出番号の書かれたリコールステッカーは2020年10月までの制度なので、このリコールでは貼られない。",
+            "リコール4853の点検で何が分かったかを聞く。継ぎ手が正しい位置にあれば、何も交換していない。そうでなければ、インターミディエイトシャフトが新品になっている。どちらでもリコールは完了である。",
+            "試乗でハンドルの手応えが普通でも、リコール4853が済んだ証拠にはならない。継ぎ手は後から抜けることもある。遊びがある、ゴトゴトする、いつもと違うと感じたら、安全な場所に止め、走り続けない。これは本プロジェクトの助言である。"
           ]
         }
       }

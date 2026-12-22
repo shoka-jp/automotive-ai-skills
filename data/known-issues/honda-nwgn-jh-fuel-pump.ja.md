@@ -52,4 +52,6 @@
 
 出典確認日: 2026-11-29（改善済みの表示方法は2026-12-23）。利用時に公式の最新状況を再確認してください。購入前の質問は本プロジェクトの根拠確認用の整理です。
 
+関連する資料: [リコール4853（2019年7月〜2020年10月製作のJH3・JH4のステアリングジョイント）](./honda-nwgn-jh3-jh4-steering-joint.ja.md)
+
 [リコール確認](../../skills/vehicle-recall-checker/README.ja.md) · [中古車チェック](../../skills/used-car-inspector/README.ja.md)

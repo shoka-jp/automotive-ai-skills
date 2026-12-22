@@ -110,6 +110,7 @@ Japanese-language entries are welcome — use [`TEMPLATE.ja.md`](./TEMPLATE.ja.m
 | [Honda Freed and Freed+ GB5–GB8 built in September to November 2016 — front seat belt recall (belt may not tighten in a crash)](./honda-freed-gb5-gb8-front-seat-belt.md) | Japan: Freed / Freed+ GB5 / GB6 / GB7 / GB8; 2016 (builds from 30 September to 5 November 2016) | Critical | [あり](./honda-freed-gb5-gb8-front-seat-belt.ja.md) |
 | [Nissan Note E12 and Note e-POWER built up to early 2019 — front coil spring recall (spring may break)](./nissan-note-e12-front-coil-spring.md) | Japan: Note e-POWER HE12 / SNE12, 2016-2019 (August 2016 to January 2019 builds); Note E12 / NE12 without e-POWER, 2012-2019 (July 2012 to February 2019 builds) | Major | [あり](./nissan-note-e12-front-coil-spring.ja.md) |
 | [Daihatsu Tanto LA600S/LA610S and Move built October 2014 to February 2015 — front brake caliper bolt recall (braking force may drop)](./daihatsu-tanto-la600s-front-caliper-bolts.md) | Japan: Tanto LA600S / LA610S; 2014-2015 (October 2014 to February 2015 builds); the recall also lists the Move and the Subaru Stella | Critical | [あり](./daihatsu-tanto-la600s-front-caliper-bolts.ja.md) |
+| [Honda N-WGN JH3/JH4 built July 2019 to October 2020 — steering joint recall (steering may stop working)](./honda-nwgn-jh3-jh4-steering-joint.md) | Japan: N-WGN / N-WGN Custom JH3 / JH4; 2019-2020 (July 2019 to October 2020 builds, only 445 cars) | Critical | [あり](./honda-nwgn-jh3-jh4-steering-joint.ja.md) |
 
 *(This index is maintained by hand — add your entry to the table in the same PR.)*
 

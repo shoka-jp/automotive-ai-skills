@@ -1130,12 +1130,17 @@ profiles:
     - 2026
     - 2026
   entry_ids:
+  - honda-nwgn-jh3-jh4-steering-joint
   - honda-nwgn-jh-fuel-pump
   - honda-n-series-egr-pipe
   - honda-fuel-pump-wrong-packing
   - honda-fuel-pump-recall-rework
   - honda-n-series-rear-axle-beam
   entry_windows:
+    # 4853 rows: JH3 2019-07-05 to 2020-10-06, JH4 2019-07-23 to 2020-10-06. JH1 and JH2 have no row.
+    honda-nwgn-jh3-jh4-steering-joint:
+    - {code: JH3, years: [2019, 2020]}
+    - {code: JH4, years: [2019, 2020]}
     # 5423 rows: JH1/JH2 2017-07-07 to 2017-08-21; JH3/JH4 2019-07-04 to 2020-02-27.
     honda-nwgn-jh-fuel-pump:
     - code: JH1

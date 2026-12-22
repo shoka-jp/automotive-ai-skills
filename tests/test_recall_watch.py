@@ -236,6 +236,15 @@ class Matching(unittest.TestCase):
         self.assertEqual(rw.match_profiles([honda('DBA-FC1', '2019-09-02', '2019-09-04')], self.profiles), [])
         self.assertEqual(rw.indexed_campaigns(rw.repo_index())['4755'], ['honda-rear-seat-belt-retractor'])
 
+    def test_honda_4853_rows_match_the_nwgn_jh3_and_jh4(self):
+        # Steering joint: two rows for each code, 445 cars in all.
+        honda = lambda code, start, end: {**self.row(code, start, end), 'maker': 'ホンダ'}
+        rows = [honda('6BA-JH3', '2019-07-05', '2020-10-06'), honda('6BA-JH3', '2019-07-31', '2020-10-06'),
+                honda('6BA-JH4', '2019-07-23', '2020-08-27'), honda('6BA-JH4', '2019-08-04', '2020-10-06')]
+        self.assertEqual({(h['profile'], h['code'], h['overlap']) for h in rw.match_profiles(rows, self.profiles)},
+                         {('nwgn-jh', 'JH3', True), ('nwgn-jh', 'JH4', True)})
+        self.assertEqual(rw.indexed_campaigns(rw.repo_index())['4853'], ['honda-nwgn-jh3-jh4-steering-joint'])
+
     def test_honda_3999_rows_match_the_four_freed_codes(self):
         # Front seat belts: six rows, two of them for each of GB5 and GB7.
         honda = lambda code, start, end: {**self.row(code, start, end), 'maker': 'ホンダ'}
