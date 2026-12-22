@@ -515,9 +515,10 @@ test('the i-DCD recalls cover the Fit and Vezel hybrids of 2013 and 2014 only, a
   for (const [type, first, end] of [['DAA-GP5', 2013, 2019], ['DAA-GP6', 2014, 2019], ['DAA-RU3', 2013, 2021], ['DAA-RU4', 2013, 2021]]) {
     assert.equal(select(type, first - 1).status, 'outside-years', type);
     for (let year = first; year <= end; year += 1) {
+      if (year === 2015) continue; // a car built in October 2014 can have been registered in 2015
       const r = select(type, year);
       assert.deepEqual([has(r.references), has(r.omitted)], [year <= 2014, year > 2014], type + '/' + year);
-      // The fuel pump recalls start with builds of 2017, the brake measure with builds of 2018. A car built from 2015 on gets no number of the early recalls.
+      // The fuel pump recalls start with builds of 2017, the brake measure with builds of 2018. A later car gets no number of the early recalls.
       if (year < 2017) assert.deepEqual(r.references.map(x => x.id).sort(), year <= 2014 ? [entry, campaign] : [campaign], type + '/' + year);
     }
   }
@@ -539,7 +540,7 @@ test('the i-DCD recalls cover the Fit and Vezel hybrids of 2013 and 2014 only, a
     ['ja', /届出番号: 3254, 3278, 3312, 3391, 3457, 3630/, /証拠がなければ未実施と考え、乗る前、引き渡しを受ける前に直してもらう/,
       /一番新しいリコールの証拠があっても、それより前のリコールまで済んだとは考えない/, /上から順に、3278・3312・3391・3457の目印/,
       /検索で表示されるサービスキャンペーンは、2017年5月以降に通知したものだけ/]]) {
-    const brief = makeBrief(data, { vehicle: 'DAA-GP5', year: '2014', market: 'Japan', task: 'buy', lang }, options);
+    const brief = makeBrief(data, { vehicle: 'DAA-GP5', year: '2013', market: 'Japan', task: 'buy', lang }, options);
     for (const text of [brief.text, brief.worksheetText]) {
       for (const pattern of patterns) assert.match(text, pattern);
       // Prices and advice of the old community entry had no source.
@@ -557,6 +558,7 @@ test('the i-DCD service campaign of 2019 and the longer clutch warranty reach th
     ['DAA-RU4', 2013, 2018, 2021], ['DAA-GB7', 2017, 2017, 2022], ['DAA-GB8', 2017, 2017, 2022]]) {
     assert.equal(select(type, first - 1).status, 'outside-years', type);
     for (let year = first; year <= end; year += 1) {
+      if (year === last + 1) continue; // a car can be registered in the year after it was built
       const r = select(type, year);
       assert.deepEqual([has(r.references), has(r.omitted)], [year <= last, year > last], type + '/' + year);
     }
@@ -595,7 +597,7 @@ test('Honda recall 4755 (rear seat belts) covers every code of the Step WGN, Fit
     'DBA-RU1', 'DBA-RU2', 'DAA-RU3', 'DAA-RU4']) {
     assert.ok(has(select(type, 2019).references), type);
     assert.ok(!has(select(type, 2018).references) && has(select(type, 2018).omitted), type);
-    assert.ok(!has(select(type, 2020).references), type);
+    assert.ok(!has(select(type, 2021).references), type);
   }
   assert.ok(!has(select('DBA-RP3', 2019, 'other').references));
   // Filing order: i-DCD recalls (2013 to 2015), i-DCD service campaign (2019), 4755 (2020), fuel pump recall 5423 (2023).
@@ -626,6 +628,7 @@ test('Honda recall 4274 (brake master cylinder) covers Step WGN RP1 to RP4 from 
     ['DBA-GB5', 2016, 2018], ['DBA-GB6', 2016, 2018]]) {
     assert.equal(select(type, first - 1).status, 'outside-years', type);
     for (let year = first; year <= 2019; year += 1) {
+      if (year === last + 1) continue; // a car can be registered in the year after it was built
       const r = select(type, year);
       assert.deepEqual([has(r.references), has(r.omitted)], [year <= last, year > last], type + '/' + year);
       if (year <= last) assert.equal(r.references[0].id, entry, type + '/' + year);
@@ -669,6 +672,7 @@ test('Honda improvement measures 558 and 614 (tailgate stays) cover the Step WGN
   for (const [type, first, end] of [['DBA-RP1', 2015, 2019], ['DBA-RP2', 2015, 2019], ['DBA-RP3', 2015, 2019], ['DBA-RP4', 2015, 2019], ['6AA-RP5', 2017, 2021]]) {
     assert.equal(select(type, first - 1).status, 'outside-years', type);
     for (let year = first; year <= end; year += 1) {
+      if (year === 2019) continue; // a car built in September 2018 can have been registered in 2019
       const r = select(type, year);
       assert.deepEqual([has(r.references), has(r.omitted)], [year <= 2018, year > 2018], type + '/' + year);
       // Of the other notices, only the brake recall 4274 covers builds before 2017. It was filed half a year earlier.
@@ -1409,8 +1413,9 @@ test('Serena recall 3595 (start button) covers five C26 codes, for 2013 builds o
   const has = rows => rows.some(x => x.id === entry);
   // Serena rows: 2013-07-05 to 2013-11-13.
   for (const type of ['DBA-C26', 'DBA-NC26', 'DBA-FNC26', 'DAA-HC26', 'DAA-HFC26']) {
-    for (let year = 2010; year <= 2016; year += 1) assert.equal(has(select(type, year).references), year === 2013, type + '/' + year);
-    assert.ok(has(select(type, 2014).omitted), type);
+    // 2014 is left open: a car built in November 2013 can have been registered in 2014.
+    for (const year of [2010, 2011, 2012, 2013, 2015, 2016]) assert.equal(has(select(type, year).references), year === 2013, type + '/' + year);
+    assert.ok(has(select(type, 2015).omitted), type);
   }
   for (const type of ['DBA-FC26', 'DBA-FPC26', 'DBA-FNPC26']) assert.ok(!has(select(type).references), type);
   // The recall also lists the Note E12 and NE12, but not the Note e-POWER.
