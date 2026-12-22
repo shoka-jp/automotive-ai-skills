@@ -1,4 +1,4 @@
-# Toyota Sienta 170 series — parking brake pedal bolt and front pillar clip recall
+# Toyota Sienta 170 series — parking brake bolt and pillar clip recall (parking brake may stop working, power sliding door may open while driving)
 
 **English** | [日本語](./toyota-sienta-170-parking-brake-pillar-clip.ja.md)
 
@@ -34,10 +34,10 @@ The cited notices do not establish a failure probability for an individual vehic
 
 ## Buyer checklist
 
-- Ask for the recall 5416 completion record for both items, or the dealer's confirmation that only item (1) applies to this chassis.
-- Check the build date: a 2020 Sienta is listed for item (1) only, while a 2016 one is listed for both.
+- Recall 5416 covers two faults: the bolt of the parking brake pedal, and front pillar clips that let in water, which can make a power sliding door open while driving. Ask for the completion record of both repairs, or the dealer's confirmation that only the bolt applies to this chassis number.
+- Check the build date: a 2020 Sienta is listed for the bolt only, while a 2016 one is listed for both faults.
 - Look for water marks near the front pillars and footwells, and test door locks and power sliding doors before buying.
-- Treat the parking brake and the sliding-door program as separate checks; one completed item does not prove the other.
+- Check the parking brake repair and the pillar clip repair, which includes a new program for the power sliding door, separately; a record for one does not prove the other.
 
 ```text
 Japan-market 2017 Sienta Hybrid NHP170G with power sliding doors: what recall 5416 records should I ask for, and what should I check on a test drive?

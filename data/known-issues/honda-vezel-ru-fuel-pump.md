@@ -1,4 +1,4 @@
-# Honda Vezel RU1–RU4 — low-pressure fuel pump recall
+# Honda Vezel RU1–RU4 — low-pressure fuel pump recall (engine may stall while driving)
 
 **English** | [日本語](./honda-vezel-ru-fuel-pump.ja.md)
 
@@ -33,10 +33,10 @@ Neither the campaign population nor the vehicle's mileage establishes its failur
 
 ## Buyer checklist
 
-- Request the 5423 fuel-pump identification result and, where applicable, the replacement record.
+- For recall 5423, dealers check the fuel pump's identification mark and replace only affected pumps. Ask for the result of the check and for any replacement record.
 - Distinguish "countermeasure part identified," "replacement completed," and "not checked." A chassis-range match alone proves none of these.
 - On RU3/RU4 hybrids, keep hybrid-transmission clutch and software records separate from the fuel-pump remedy.
-- Check the build date against the exact Vezel row; a 2018 build can fall in the gap between rows.
+- Recall 5423 lists the Vezel in separate chassis ranges with a gap around January 2018, so a car built then may not be covered. Have the chassis number checked in Honda's recall lookup or by a dealer.
 
 ```text
 Japan-market 2018 Vezel Hybrid RU3, built in January 2018: is it inside a recall 5423 row, and what records should I ask the seller for?

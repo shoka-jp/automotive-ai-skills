@@ -565,7 +565,6 @@ defaults:
   - scope:
       path: data/known-issues/toyota-86-subaru-brz-valve-spring.md
     values:
-      title: Toyota 86 / Subaru BRZ — valve spring recall
       description: 'Japan-market 86 / BRZ valve springs: production scope, official sources, remedy records, and questions
         to verify before purchase.'
       lang: en
@@ -573,14 +572,12 @@ defaults:
   - scope:
       path: data/known-issues/toyota-86-subaru-brz-valve-spring.ja.md
     values:
-      title: トヨタ86／スバルBRZ — バルブスプリングのリコール
       description: 86／BRZ バルブスプリングの日本仕様向け確認資料。型式・製作期間、公式出典、対策履歴、購入前の質問を整理。
       lang: ja
       locale: ja_JP
   - scope:
       path: data/known-issues/honda-nbox-jf3-jf4-fuel-pump.md
     values:
-      title: Honda N-BOX JF3/JF4 — low-pressure fuel pump recall
       description: 'Japan-market N-BOX fuel pump: production scope, official sources, remedy records, and questions
         to verify before purchase.'
       lang: en
@@ -588,14 +585,12 @@ defaults:
   - scope:
       path: data/known-issues/honda-nbox-jf3-jf4-fuel-pump.ja.md
     values:
-      title: ホンダN-BOX JF3/JF4 — 低圧燃料ポンプのリコール
       description: N-BOX 燃料ポンプの日本仕様向け確認資料。型式・製作期間、公式出典、対策履歴、購入前の質問を整理。
       lang: ja
       locale: ja_JP
   - scope:
       path: data/known-issues/suzuki-wagon-r-mh23s-evaporator-leak.md
     values:
-      title: Suzuki Wagon R MH23S — evaporator refrigerant leak
       description: 'Japan-market Wagon R evaporator leak: production scope, official sources, remedy records, and
         questions to verify before purchase.'
       lang: en
@@ -603,14 +598,12 @@ defaults:
   - scope:
       path: data/known-issues/suzuki-wagon-r-mh23s-evaporator-leak.ja.md
     values:
-      title: スズキ・ワゴンR MH23S — エバポレータの冷媒漏れ
       description: ワゴンR エバポレータ漏れの日本仕様向け確認資料。型式・製作期間、公式出典、対策履歴、購入前の質問を整理。
       lang: ja
       locale: ja_JP
   - scope:
       path: data/known-issues/daihatsu-tanto-la600s-brake-booster-corrosion.md
     values:
-      title: Daihatsu Tanto LA600S/LA610S — brake booster corrosion
       description: 'Japan-market Tanto brake booster corrosion: production scope, official sources, remedy records,
         and questions to verify before purchase.'
       lang: en
@@ -618,14 +611,12 @@ defaults:
   - scope:
       path: data/known-issues/daihatsu-tanto-la600s-brake-booster-corrosion.ja.md
     values:
-      title: ダイハツ・タント LA600S/LA610S — ブレーキブースタの腐食
       description: タント ブレーキブースタ腐食の日本仕様向け確認資料。型式・製作期間、公式出典、対策履歴、購入前の質問を整理。
       lang: ja
       locale: ja_JP
   - scope:
       path: data/known-issues/nissan-serena-c26-eco-motor-bearing.md
     values:
-      title: Nissan Serena C26/FC26/NC26/FNC26 — ECO motor bearing recall (engine may stop, fire risk)
       description: 'Japan-market Serena ECO motor bearing: production scope, official sources, remedy records, and
         questions to verify before purchase.'
       lang: en
@@ -633,14 +624,12 @@ defaults:
   - scope:
       path: data/known-issues/nissan-serena-c26-eco-motor-bearing.ja.md
     values:
-      title: 日産 セレナ C26/FC26/NC26/FNC26 — ECOモーターのベアリングのリコール（エンジン停止・火災のおそれ）
       description: セレナ ECOモータ軸受の日本仕様向け確認資料。型式・製作期間、公式出典、対策履歴、購入前の質問を整理。
       lang: ja
       locale: ja_JP
   - scope:
       path: data/known-issues/mazda-cx5-ke2-injector-seal-oil-strainer.md
     values:
-      title: Mazda CX-5 KE2 — injector sealing and oil-strainer blockage
       description: 'Japan-market CX-5 injector sealing / oil strainer: production scope, official sources, remedy
         records, and questions to verify before purchase.'
       lang: en
@@ -648,7 +637,6 @@ defaults:
   - scope:
       path: data/known-issues/mazda-cx5-ke2-injector-seal-oil-strainer.ja.md
     values:
-      title: マツダCX-5 KE2系 — インジェクタの密封不良とストレーナ詰まり
       description: CX-5 インジェクタ気密・オイルストレーナの日本仕様向け確認資料。型式・製作期間、公式出典、対策履歴、購入前の質問を整理。
       lang: ja
       locale: ja_JP
@@ -700,7 +688,6 @@ defaults:
   - scope:
       path: data/known-issues/toyota-aqua-nhp10-brake-actuator.md
     values:
-      title: Toyota Aqua NHP10/NHP10H — brake actuator service campaign
       description: 'Aqua NHP10 / NHP10H: official Japan-market scope, remedy records
         and buyer questions. Distinguish applicability, diagnosis and completion.'
       lang: en
@@ -708,14 +695,12 @@ defaults:
   - scope:
       path: data/known-issues/toyota-aqua-nhp10-brake-actuator.ja.md
     values:
-      title: トヨタ アクア NHP10/NHP10H — ブレーキアクチュエータのサービスキャンペーン
       description: Aqua NHP10 / NHP10Hの日本仕様向け資料。公式の対象範囲・対策内容と購入前の質問を整理し、個別適用・診断・実施済みを区別します。
       lang: ja
       locale: ja_JP
   - scope:
       path: data/known-issues/toyota-prius-zvw50-parking-brake.md
     values:
-      title: Toyota Prius ZVW50/ZVW51/ZVW55 — parking brake cable recall
       description: 'Prius ZVW50 / ZVW51 / ZVW55: official Japan-market scope, remedy
         records and buyer questions. Distinguish applicability, diagnosis and completion.'
       lang: en
@@ -723,14 +708,12 @@ defaults:
   - scope:
       path: data/known-issues/toyota-prius-zvw50-parking-brake.ja.md
     values:
-      title: トヨタ プリウス ZVW50/ZVW51/ZVW55 — 駐車ブレーキケーブルのリコール
       description: Prius ZVW50 / ZVW51 / ZVW55の日本仕様向け資料。公式の対象範囲・対策内容と購入前の質問を整理し、個別適用・診断・実施済みを区別します。
       lang: ja
       locale: ja_JP
   - scope:
       path: data/known-issues/honda-fit-gk-gp-fuel-pump.md
     values:
-      title: Honda Fit GK3–GK6 / GP5–GP6 — low-pressure fuel pump recall
       description: 'Fit GK3-GK6 / GP5-GP6: official Japan-market scope, remedy records
         and buyer questions. Distinguish applicability, diagnosis and completion.'
       lang: en
@@ -738,7 +721,6 @@ defaults:
   - scope:
       path: data/known-issues/honda-fit-gk-gp-fuel-pump.ja.md
     values:
-      title: ホンダ フィット GK3〜GK6／GP5〜GP6 — 低圧燃料ポンプのリコール
       description: Fit GK3-GK6 / GP5-GP6の日本仕様向け資料。公式の対象範囲・対策内容と購入前の質問を整理し、個別適用・診断・実施済みを区別します。
       lang: ja
       locale: ja_JP

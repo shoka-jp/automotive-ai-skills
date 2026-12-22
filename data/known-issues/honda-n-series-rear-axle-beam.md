@@ -35,8 +35,8 @@ MLIT's table lists 12 reported defects and no accidents at the time of filing (f
 
 - Enter the chassis number in Honda's recall lookup. According to the notice, a completed car is shown there as "実施済" (done).
 - Ask for the dealer record and whether the beam's serial number was only checked or the beam was replaced. Both can be a completed remedy.
-- Confirm the type and build date: only 6BA-JF6, 5BA-JH4 and 5BA-JG4 cars built from 2026-02-27 to 2026-06-12 are listed, and a chassis number inside a range is not proof that the car is covered.
-- If any four-wheel-drive N-BOX, N-WGN or N-ONE, whatever its type code or build date, had its rear axle beam replaced from March 2026 on, for example after an accident, ask the dealer whether one of the 13 service parts was used. Such a car can be covered even though it is outside the listed ranges: for these parts the notice gives model names only, no type code or build date.
+- Confirm the type and build date: recall 5927 lists only 6BA-JF6, 5BA-JH4 and 5BA-JG4 cars built from 2026-02-27 to 2026-06-12, and a chassis number inside a range is not proof that the car is covered.
+- If any four-wheel-drive N-BOX, N-WGN or N-ONE, whatever its type code or build date, had its rear axle beam replaced from March 2026 on, for example after an accident, ask the dealer whether one of the 13 affected replacement beams was used. Such a car can be covered even though it is outside the listed ranges: for these beams the notice gives model names only, no type code or build date.
 
 Example prompt for an evidence-based check:
 

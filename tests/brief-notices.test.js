@@ -99,11 +99,11 @@ test('a number stands with its filing date, and several numbers stay short', () 
 });
 test('the overview and the section of a reference show the same numbers, and the section names the others', () => {
   for (const [lang, first, line, others] of [
-    ['en', '(newest first)\n1. Recall 9002 (filed 2018-05-20): Title several\n', 'Notice IDs: 9002 (filed 2018-05-20)\n', '9001, 9003\n'],
+    ['en', ' (newest first)\n1. Recall 9002 (filed 2018-05-20): Title several\n', 'Notice IDs: 9002 (filed 2018-05-20)\n', '9001, 9003\n'],
     ['ja', '（新しい順）\n1. リコール 9002（2018年5月20日届出）：Title several\n', '届出番号: 9002（2018年5月20日届出）\n', '9001, 9003\n']]) {
     const brief = makeBrief(car(), { vehicle: 'made-up', code: 'AA1', year: '2015', market: 'Japan', lang }, options);
     for (const text of [brief.text, brief.worksheetText]) {
-      assert.match(text, new RegExp(`### ${messages[lang].overview} ?${first.replace(/[().]/g, '\\$&')}`));
+      assert.ok(text.includes(`### ${messages[lang].overview}${first}`), text);
       assert.ok(text.includes(`${line}${messages[lang]['other-notices']}: ${others}`), text);
     }
     // Nothing to name when every notice can apply, or when there is no number at all.

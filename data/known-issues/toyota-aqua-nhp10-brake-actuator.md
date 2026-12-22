@@ -1,4 +1,4 @@
-# Toyota Aqua NHP10/NHP10H — brake actuator service campaign
+# Toyota Aqua NHP10/NHP10H — brake actuator service campaign (brake assistance may weaken)
 
 **English** | [日本語](./toyota-aqua-nhp10-brake-actuator.ja.md)
 
@@ -35,7 +35,7 @@ The notice does not establish an individual failure probability. Listed vehicles
 
 - Keep service campaign distinct from recall and warranty extension.
 - An asterisk (*) in Toyota's completion-status field is not proof of repair completion; request the actual inspection and repair records.
-- Ask whether the relevant warning lights have stayed on and what was diagnosed. No warning today is not a repair receipt.
+- Ask whether several brake-related warning lights have ever stayed on and what was diagnosed. Driving on with them can weaken the braking assistance. No warning today is not a repair receipt.
 - Confirm the exact type designation, production date and current campaign conditions privately with Toyota. Do not post a full chassis number in a public prompt.
 
 ```text

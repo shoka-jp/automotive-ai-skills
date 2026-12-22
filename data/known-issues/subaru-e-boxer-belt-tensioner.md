@@ -35,7 +35,7 @@ MLIT's table lists 240 reported defects and no accidents at the time of filing (
 
 - Enter the chassis number in Subaru's recall lookup. According to the notice, a completed car is shown there as "実施済" (done).
 - Ask for the dealer record of recall 5910 and check that it shows a replaced belt tensioner. A new belt alone does not show that the improved tensioner was fitted.
-- Confirm the type on the inspection certificate: 5AA-SKE, 5AA-GUE, 5AA-GUD or 5AA-GTE. A chassis number inside a range is not proof that the car is covered. Of the Forester SKE and XV GTE built before mid-June 2020, the notice lists only 1,651 identified cars; others can still be covered through a service part (next point).
+- Confirm the type on the inspection certificate: 5AA-SKE, 5AA-GUE, 5AA-GUD or 5AA-GTE. A chassis number inside a range is not proof that the car is covered. Of the Forester SKE and XV GTE built before mid-June 2020, the notice lists only 1,651 identified cars; others can still be covered if an affected tensioner was fitted later as a replacement part.
 - If the car's belt tensioner was replaced from June 2020 on, ask the dealer whether part 23769AA090 was used. Such a car can be covered even though it is outside the listed ranges.
 - Forester SKE built 2018-08-24 to 2019-08-03 and XV GTE built 2018-09-12 to 2019-07-31 are also listed in recall 5434 (low-pressure fuel pump). Check that record separately. Builds of 2018 and 2019 can also be in recall 4937 (rear stabilizer bolts), and those up to October 2018 in recall 4612 (PCV valve).
 - Ask the seller whether the coolant temperature warning light has ever come on and how it was dealt with.

@@ -1,4 +1,4 @@
-# Subaru BRZ ZC6, Toyota 86 ZN6, XV, Impreza, Forester and others — low-pressure fuel pump recall (engine may stall)
+# Subaru BRZ ZC6, Toyota 86 ZN6, XV, Impreza, Forester and others — low-pressure fuel pump recall (engine may stall while driving)
 
 **English** | [日本語](./subaru-low-pressure-fuel-pump.ja.md)
 
