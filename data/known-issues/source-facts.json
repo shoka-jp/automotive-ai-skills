@@ -1248,6 +1248,60 @@
    "type:JJ2-5103673"
   ]
  },
+ "https://www.honda.co.jp/recall/auto/info/250131_711.html": {
+  "digest": "4e72ce2f64a3452b",
+  "entries": [
+   "honda-nbox-jf5-jf6-vsa-brake-program"
+  ],
+  "facts": [
+   "count:245739",
+   "date:2023-09-12",
+   "date:2023-09-14",
+   "date:2023-10-20",
+   "date:2023-10-23",
+   "date:2023-12-24",
+   "date:2024-01-18",
+   "date:2024-08-21",
+   "date:2024-11-14",
+   "date:2024-11-15",
+   "date:2024-11-18",
+   "date:2024-11-19",
+   "date:2024-11-20",
+   "date:2024-12-03",
+   "date:2024-12-14",
+   "date:2024-12-22",
+   "date:2025-01-31",
+   "date:2025-02-01",
+   "notice:711",
+   "type:00-17",
+   "type:0120-280524",
+   "type:32R-J05",
+   "type:32T-J05",
+   "type:32V-J05",
+   "type:6BA-JF5",
+   "type:6BA-JF6",
+   "type:JF5-1000010",
+   "type:JF5-1144569",
+   "type:JF5-2000008",
+   "type:JF5-2056409",
+   "type:JF5-5000007",
+   "type:JF5-5004644",
+   "type:JF5-6000004",
+   "type:JF5-6003510",
+   "type:JF5-8000002",
+   "type:JF5-8003166",
+   "type:JF6-1000006",
+   "type:JF6-1025071",
+   "type:JF6-2000010",
+   "type:JF6-2010345",
+   "type:JF6-5000003",
+   "type:JF6-5000877",
+   "type:JF6-6000007",
+   "type:JF6-6000749",
+   "type:JF6-8000005",
+   "type:JF6-8000901"
+  ]
+ },
  "https://www.honda.co.jp/recall/auto/info/250619_5667.html": {
   "digest": "9ae3f1c25901c481",
   "entries": [
@@ -1361,6 +1415,18 @@
    "type:RC4-1031237",
    "type:RC4-1150011",
    "type:RC4-1168928"
+  ]
+ },
+ "https://www.honda.co.jp/recall/auto/info/260331.html": {
+  "digest": "5c646b7941022f30",
+  "entries": [
+   "honda-nbox-jf5-jf6-vsa-brake-program"
+  ],
+  "facts": [
+   "date:2026-03-31",
+   "date:2026-04-01",
+   "type:0120-280524",
+   "type:0120-370004"
   ]
  },
  "https://www.honda.co.jp/recall/auto/info/260528_5823.html": {
@@ -3428,6 +3494,46 @@
    "type:5253-8111"
   ]
  },
+ "https://www.nissan.co.jp/RECALL/DATA/report2673.html": {
+  "digest": "3221f9feb0ab9311",
+  "entries": [
+   "suzuki-wagon-r-mh23s-back-door-latch"
+  ],
+  "facts": [
+   "count:16853",
+   "count:2556",
+   "count:4695",
+   "count:9602",
+   "date:2010-01-08",
+   "date:2010-05-06",
+   "date:2010-05-07",
+   "date:2010-12-09",
+   "date:2010-12-10",
+   "notice:2672",
+   "notice:2673",
+   "type:CBA-ML21S",
+   "type:DBA-ML21S"
+  ]
+ },
+ "https://www.nissan.co.jp/RECALL/DATA/report3765.html": {
+  "digest": "cadd0f0b2970935b",
+  "entries": [
+   "suzuki-wagon-r-mh23s-ac-compressor-evaporator"
+  ],
+  "facts": [
+   "count:164021",
+   "count:173394",
+   "count:9373",
+   "date:2009-11-02",
+   "date:2013-02-22",
+   "date:2013-02-25",
+   "date:2016-03-03",
+   "date:2016-03-04",
+   "notice:3765",
+   "type:CBA-ML21S",
+   "type:DBA-ML21S"
+  ]
+ },
  "https://www.nissan.co.jp/RECALL/DATA/report3803.html": {
   "digest": "58d874a5bb0d447b",
   "entries": [
@@ -3566,6 +3672,32 @@
    "type:CBA-MG22S",
    "type:DBA-HC24S",
    "type:DBA-MG22S"
+  ]
+ },
+ "https://www.nissan.co.jp/RECALL/DATA/report4154.html": {
+  "digest": "bf3dc57a1c2f21bb",
+  "entries": [
+   "suzuki-wagon-r-mh23s-rear-wheel-speed-sensor"
+  ],
+  "facts": [
+   "count:1080",
+   "count:1129",
+   "count:1952",
+   "count:3434",
+   "count:375",
+   "count:716",
+   "count:8686",
+   "date:2009-11-02",
+   "date:2010-07-24",
+   "date:2010-07-26",
+   "date:2010-08-02",
+   "date:2010-10-29",
+   "date:2010-11-01",
+   "date:2018-01-18",
+   "date:2018-01-19",
+   "notice:4154",
+   "type:CBA-ML21S",
+   "type:DBA-ML21S"
   ]
  },
  "https://www.nissan.co.jp/RECALL/DATA/report4735.html": {
@@ -3724,6 +3856,28 @@
    "type:NT32-581083",
    "type:T32-000005",
    "type:T32-540162"
+  ]
+ },
+ "https://www.nissan.co.jp/RECALL/DATA/report5269.html": {
+  "digest": "46ab80d15bfd8c84",
+  "entries": [
+   "nissan-serena-c26-hybrid-eco-motor-bearing"
+  ],
+  "facts": [
+   "count:185399",
+   "count:246833",
+   "count:61434",
+   "date:2012-06-15",
+   "date:2012-07-03",
+   "date:2016-06-17",
+   "date:2016-06-21",
+   "date:2023-01-27",
+   "date:2026-08-27",
+   "notice:5269",
+   "type:DAA-HC26",
+   "type:DAA-HFC26",
+   "type:HC26-000001",
+   "type:HC26-134661"
   ]
  },
  "https://www.nissan.co.jp/RECALL/DATA/report5350.html": {
@@ -4203,6 +4357,80 @@
    "type:SKE-171395"
   ]
  },
+ "https://www.suzuki.co.jp/about/recall/2010/1209a/index.html": {
+  "digest": "cae4ab4a982c6c01",
+  "entries": [
+   "suzuki-wagon-r-mh23s-back-door-latch"
+  ],
+  "facts": [
+   "count:1",
+   "count:10559",
+   "count:13316",
+   "count:13601",
+   "count:146007",
+   "count:15696",
+   "count:24",
+   "count:27405",
+   "count:3",
+   "count:4",
+   "count:4052",
+   "count:4859",
+   "count:5",
+   "count:50838",
+   "count:5104",
+   "count:529",
+   "count:6",
+   "date:2010-01-08",
+   "date:2010-01-09",
+   "date:2010-01-18",
+   "date:2010-01-28",
+   "date:2010-02-19",
+   "date:2010-04-09",
+   "date:2010-04-19",
+   "date:2010-04-22",
+   "date:2010-04-23",
+   "date:2010-04-28",
+   "date:2010-05-06",
+   "date:2010-05-12",
+   "date:2010-12-09",
+   "date:2010-12-10",
+   "notice:2673",
+   "type:CBA-HE22S",
+   "type:CBA-MH23S",
+   "type:CBA-MK21S",
+   "type:DBA-HA25S",
+   "type:DBA-HE22S",
+   "type:DBA-MH23S",
+   "type:DBA-MK21S",
+   "type:HBD-HA25V"
+  ]
+ },
+ "https://www.suzuki.co.jp/about/recall/2013/0606/index.html": {
+  "digest": "3ca9c5d14f0ebb6d",
+  "entries": [
+   "suzuki-wagon-r-mh23s-ac-compressor-evaporator"
+  ],
+  "facts": [
+   "count:84302",
+   "date:2008-01-09",
+   "date:2008-01-11",
+   "date:2008-09-02",
+   "date:2008-09-03",
+   "date:2008-09-16",
+   "date:2008-10-01",
+   "date:2008-10-02",
+   "date:2008-10-03",
+   "date:2008-10-08",
+   "date:2008-10-10",
+   "date:2013-06-06",
+   "date:2013-06-07",
+   "notice:3162",
+   "type:CBA-MH23S",
+   "type:CBA-MK21S",
+   "type:DBA-MH23S",
+   "type:DBA-MK21S"
+  ]
+ },
  "https://www.suzuki.co.jp/about/recall/2015/1218b/index.html": {
   "digest": "d79a302251d1817a",
   "entries": [
@@ -4254,6 +4482,36 @@
    "date:2015-12-18"
   ]
  },
+ "https://www.suzuki.co.jp/about/recall/2016/0303/": {
+  "digest": "90203c973eaeb78c",
+  "entries": [
+   "suzuki-wagon-r-mh23s-ac-compressor-evaporator"
+  ],
+  "facts": [
+   "date:2008-01-09",
+   "date:2008-01-11",
+   "date:2008-09-02",
+   "date:2008-09-03",
+   "date:2008-11-03",
+   "date:2008-11-04",
+   "date:2010-07-30",
+   "date:2012-08-10",
+   "date:2012-08-11",
+   "date:2013-02-22",
+   "date:2013-02-26",
+   "date:2013-06-06",
+   "date:2015-05-18",
+   "date:2016-03-03",
+   "date:2016-03-04",
+   "notice:3765",
+   "type:CBA-HE22S",
+   "type:CBA-MH23S",
+   "type:CBA-MK21S",
+   "type:DBA-HE22S",
+   "type:DBA-MH23S",
+   "type:DBA-MK21S"
+  ]
+ },
  "https://www.suzuki.co.jp/recall/car/2017/0223/": {
   "digest": "bf84bf6c7e065aa2",
   "entries": [
@@ -4299,6 +4557,64 @@
    "type:DBA-MH23S",
    "type:DBA-MK21S",
    "type:GBD-HA24V",
+   "type:SUZU-LOOM"
+  ]
+ },
+ "https://www.suzuki.co.jp/recall/car/2018/0118/": {
+  "digest": "1e1940947e54b73d",
+  "entries": [
+   "suzuki-wagon-r-mh23s-rear-wheel-speed-sensor"
+  ],
+  "facts": [
+   "date:2008-01-09",
+   "date:2008-01-11",
+   "date:2008-09-03",
+   "date:2008-09-16",
+   "date:2008-11-03",
+   "date:2009-08-07",
+   "date:2009-08-18",
+   "date:2009-08-19",
+   "date:2009-09-01",
+   "date:2009-09-30",
+   "date:2009-12-01",
+   "date:2010-04-09",
+   "date:2010-04-23",
+   "date:2010-07-24",
+   "date:2010-07-26",
+   "date:2010-07-30",
+   "date:2010-08-02",
+   "date:2010-08-03",
+   "date:2010-10-29",
+   "date:2010-11-01",
+   "date:2010-11-02",
+   "date:2018-01-18",
+   "date:2018-01-19",
+   "notice:4154",
+   "type:0120-402",
+   "type:CBA-HE22S",
+   "type:CBA-MH23S",
+   "type:CBA-MK21S",
+   "type:DBA-HA25S",
+   "type:DBA-HE22S",
+   "type:DBA-MH23S",
+   "type:DBA-MK21S",
+   "type:SUZU-LOOM"
+  ]
+ },
+ "https://www.suzuki.co.jp/recall/car/2023/0127b/": {
+  "digest": "a5d687d28d1b6b12",
+  "entries": [
+   "nissan-serena-c26-hybrid-eco-motor-bearing"
+  ],
+  "facts": [
+   "date:2012-07-12",
+   "date:2016-06-15",
+   "date:2023-01-27",
+   "notice:5269",
+   "type:0120-402",
+   "type:DAA-SHC26",
+   "type:HC26-904001",
+   "type:HC26-907986",
    "type:SUZU-LOOM"
   ]
  },
@@ -4454,6 +4770,276 @@
    "type:0120-386"
   ]
  },
+ "https://www2.mazda.co.jp/service/recall/ra/20101209224/": {
+  "digest": "c0992d50016da0e0",
+  "entries": [
+   "suzuki-wagon-r-mh23s-back-door-latch"
+  ],
+  "facts": [
+   "date:2010-01-08",
+   "date:2010-05-06",
+   "date:2010-12-09",
+   "date:2010-12-10",
+   "type:CBA-MJ23S",
+   "type:DBA-HB25S",
+   "type:DBA-MJ23S"
+  ]
+ },
+ "https://www2.mazda.co.jp/service/recall/ra/20130606117/": {
+  "digest": "efbf08d8b9bdb238",
+  "entries": [
+   "suzuki-wagon-r-mh23s-ac-compressor-evaporator"
+  ],
+  "facts": [
+   "date:2008-09-15",
+   "date:2008-09-30",
+   "date:2008-10-01",
+   "date:2013-06-06",
+   "date:2013-06-07",
+   "type:CBA-MJ23S",
+   "type:DBA-MJ23S"
+  ]
+ },
+ "https://www2.mazda.co.jp/service/recall/ra/20150522106/": {
+  "digest": "57f3628ef8d237d9",
+  "entries": [
+   "mazda-rx8-atenza-gg-gy-takata-airbags"
+  ],
+  "facts": [
+   "date:2004-03-01",
+   "date:2004-03-02",
+   "date:2004-03-04",
+   "date:2004-03-10",
+   "date:2004-03-30",
+   "date:2004-04-03",
+   "date:2004-04-05",
+   "date:2004-04-06",
+   "date:2004-07-23",
+   "date:2004-07-28",
+   "date:2004-07-31",
+   "date:2004-08-17",
+   "date:2004-11-08",
+   "date:2004-11-11",
+   "date:2005-05-12",
+   "date:2005-05-13",
+   "date:2005-05-17",
+   "date:2005-05-20",
+   "date:2005-05-23",
+   "date:2005-07-13",
+   "date:2006-03-15",
+   "date:2006-03-22",
+   "date:2006-03-25",
+   "date:2006-03-28",
+   "date:2006-03-30",
+   "date:2006-03-31",
+   "date:2015-05-22",
+   "date:2015-10-16",
+   "type:CBA-GY3W",
+   "type:DBA-GG3P",
+   "type:DBA-GG3S",
+   "type:DBA-GGEP",
+   "type:DBA-GGES",
+   "type:DBA-GY3W",
+   "type:DBA-GYEW",
+   "type:GG3P-400019",
+   "type:GG3P-401074",
+   "type:GG3P-500004",
+   "type:GG3P-500733",
+   "type:GG3S-400010",
+   "type:GG3S-404436",
+   "type:GGEP-400006",
+   "type:GGEP-401802",
+   "type:GGES-400003",
+   "type:GGES-400813",
+   "type:GY3W-500011",
+   "type:GY3W-505454",
+   "type:GYEW-400002",
+   "type:GYEW-401385",
+   "type:KG-SY54L",
+   "type:KG-SY54T",
+   "type:KG-SY56L",
+   "type:KG-SY56T",
+   "type:KQ-SKF2T",
+   "type:KQ-SKF2V",
+   "type:KR-SKF2L",
+   "type:KR-SKF2M",
+   "type:KR-SKF2T",
+   "type:KR-SKF2V",
+   "type:KR-SKF6M",
+   "type:KR-SKF6V",
+   "type:KR-SKFHM",
+   "type:KR-SKFHV",
+   "type:KR-SYF4L",
+   "type:KR-SYF4T",
+   "type:KR-SYF6L",
+   "type:KR-SYF6T",
+   "type:TC-SK82L",
+   "type:TC-SK82M",
+   "type:TC-SK82T",
+   "type:TC-SK82V",
+   "type:TC-SKE6V",
+   "type:TC-SYE4T",
+   "type:TC-SYE6T"
+  ]
+ },
+ "https://www2.mazda.co.jp/service/recall/ra/20150604213/": {
+  "digest": "0dc24728b5dc4122",
+  "entries": [
+   "mazda-rx8-atenza-gg-gy-takata-airbags"
+  ],
+  "facts": [
+   "date:2002-03-01",
+   "date:2002-04-15",
+   "date:2002-05-15",
+   "date:2002-05-16",
+   "date:2003-02-14",
+   "date:2005-05-10",
+   "date:2005-05-11",
+   "date:2005-05-14",
+   "date:2005-05-16",
+   "date:2005-05-17",
+   "date:2008-02-16",
+   "date:2015-06-04",
+   "date:2016-03-03",
+   "type:ABA-SE3P",
+   "type:GG3P-100024",
+   "type:GG3P-106192",
+   "type:GG3S-100012",
+   "type:GG3S-122640",
+   "type:GGEP-100009",
+   "type:GGEP-202193",
+   "type:GGES-100007",
+   "type:GGES-200924",
+   "type:GY3W-100032",
+   "type:GY3W-129840",
+   "type:GYEW-100010",
+   "type:GYEW-201495",
+   "type:LA-GG3P",
+   "type:LA-GG3S",
+   "type:LA-GGEP",
+   "type:LA-GGES",
+   "type:LA-GY3W",
+   "type:LA-GYEW",
+   "type:LA-SE3P",
+   "type:SE3P-100065",
+   "type:SE3P-144779",
+   "type:UA-GG3P",
+   "type:UA-GG3S",
+   "type:UA-GGEP",
+   "type:UA-GGES",
+   "type:UA-GY3W",
+   "type:UA-GYEW"
+  ]
+ },
+ "https://www2.mazda.co.jp/service/recall/ra/20160219107/": {
+  "digest": "75e0fd3c33aaf969",
+  "entries": [
+   "mazda-rx8-atenza-gg-gy-takata-airbags"
+  ],
+  "facts": [
+   "date:2006-04-03",
+   "date:2006-04-04",
+   "date:2006-04-05",
+   "date:2006-04-06",
+   "date:2006-04-07",
+   "date:2006-06-16",
+   "date:2007-05-24",
+   "date:2007-07-20",
+   "date:2007-07-26",
+   "date:2007-07-27",
+   "date:2007-07-31",
+   "date:2007-11-09",
+   "date:2007-11-14",
+   "date:2007-11-15",
+   "date:2007-11-16",
+   "date:2010-03-31",
+   "date:2010-07-29",
+   "date:2010-07-30",
+   "date:2010-07-31",
+   "date:2010-08-03",
+   "date:2010-08-04",
+   "date:2014-12-26",
+   "date:2014-12-27",
+   "date:2016-02-19",
+   "date:2016-06-24",
+   "type:ABF-SK82L",
+   "type:ABF-SK82M",
+   "type:ABF-SK82T",
+   "type:ABF-SK82V",
+   "type:ABF-SKE6V",
+   "type:ABF-SKP2L",
+   "type:ABF-SKP2M",
+   "type:ABF-SKP2T",
+   "type:ABF-SKP2V",
+   "type:ABF-SYE4T",
+   "type:ABF-SYE6T",
+   "type:ADF-SKF2L",
+   "type:ADF-SKF2M",
+   "type:ADF-SKF6V",
+   "type:CBA-GY3W",
+   "type:DBA-GG3P",
+   "type:DBA-GG3S",
+   "type:DBA-GGEP",
+   "type:DBA-GGES",
+   "type:DBA-GY3W",
+   "type:DBA-GYEW",
+   "type:GG3P-401075",
+   "type:GG3P-401788",
+   "type:GG3P-500740",
+   "type:GG3P-501565",
+   "type:GG3S-404438",
+   "type:GG3S-408514",
+   "type:GGEP-401804",
+   "type:GGEP-403923",
+   "type:GGES-400815",
+   "type:GGES-401663",
+   "type:GY3W-505459",
+   "type:GY3W-509363",
+   "type:GYEW-401388",
+   "type:GYEW-402808",
+   "type:KQ-SKF2T",
+   "type:KQ-SKF2V",
+   "type:KR-SKF2L",
+   "type:KR-SKF2M",
+   "type:KR-SKF2T",
+   "type:KR-SKF2V",
+   "type:KR-SKF6M",
+   "type:KR-SKF6V",
+   "type:KR-SKFHM",
+   "type:KR-SKFHV",
+   "type:KR-SYF4L",
+   "type:KR-SYF4T",
+   "type:KR-SYF6L",
+   "type:KR-SYF6T",
+   "type:TC-SK82L",
+   "type:TC-SK82M",
+   "type:TC-SK82T",
+   "type:TC-SK82V",
+   "type:TC-SKE6V",
+   "type:TC-SYE4T",
+   "type:TC-SYE6T"
+  ]
+ },
+ "https://www2.mazda.co.jp/service/recall/ra/20160301107/": {
+  "digest": "53bf742f913de8bb",
+  "entries": [
+   "suzuki-wagon-r-mh23s-ac-compressor-evaporator"
+  ],
+  "facts": [
+   "date:2008-09-15",
+   "date:2012-06-05",
+   "date:2012-08-10",
+   "date:2012-08-11",
+   "date:2013-02-22",
+   "date:2013-02-25",
+   "date:2016-03-03",
+   "date:2016-03-04",
+   "type:CBA-MJ23S",
+   "type:CBA-MM21S",
+   "type:DBA-MJ23S",
+   "type:DBA-MM21S"
+  ]
+ },
  "https://www2.mazda.co.jp/service/recall/ra/20160411107/": {
   "digest": "8c3e1ef65be31e8d",
   "entries": [
@@ -4546,6 +5132,22 @@
    "type:LDA-GJ2FW",
    "type:LDA-KE2AW",
    "type:LDA-KE2FW"
+  ]
+ },
+ "https://www2.mazda.co.jp/service/recall/ra/20161024107/": {
+  "digest": "176618bb55d4bd1e",
+  "entries": [
+   "mazda-rx8-atenza-fuel-tank-pump-ring"
+  ],
+  "facts": [
+   "date:2003-02-14",
+   "date:2008-02-16",
+   "date:2016-10-27",
+   "date:2016-10-28",
+   "type:ABA-SE3P",
+   "type:LA-SE3P",
+   "type:SE3P-100065",
+   "type:SE3P-144779"
   ]
  },
  "https://www2.mazda.co.jp/service/recall/ra/20170217107/": {
@@ -4664,6 +5266,166 @@
    "type:LA-SE3P",
    "type:SE3P-100065",
    "type:SE3P-144779"
+  ]
+ },
+ "https://www2.mazda.co.jp/service/recall/ra/20180115001/": {
+  "digest": "6213f850eb6e2a17",
+  "entries": [
+   "suzuki-wagon-r-mh23s-rear-wheel-speed-sensor"
+  ],
+  "facts": [
+   "date:2008-09-15",
+   "date:2008-09-22",
+   "date:2008-10-01",
+   "date:2009-08-26",
+   "date:2009-12-15",
+   "date:2010-07-30",
+   "date:2010-08-02",
+   "date:2010-10-11",
+   "date:2010-10-22",
+   "date:2010-10-29",
+   "date:2018-01-18",
+   "date:2018-01-19",
+   "type:CBA-MJ23S",
+   "type:DBA-HB25S",
+   "type:DBA-MJ23S"
+  ]
+ },
+ "https://www2.mazda.co.jp/service/recall/ra/20191029001/": {
+  "digest": "8d4978fd5eccc175",
+  "entries": [
+   "mazda-rx8-atenza-gg-gy-takata-airbags"
+  ],
+  "facts": [
+   "count:9576",
+   "count:9577",
+   "date:2002-03-01",
+   "date:2002-04-15",
+   "date:2002-05-15",
+   "date:2003-02-15",
+   "date:2003-06-27",
+   "date:2005-05-10",
+   "date:2005-05-14",
+   "date:2005-05-16",
+   "date:2005-05-17",
+   "date:2013-04-11",
+   "date:2013-06-23",
+   "date:2015-12-25",
+   "date:2019-10-31",
+   "date:2019-11-01",
+   "type:CBA-GGEP",
+   "type:CBA-GGES",
+   "type:CBA-GYEW",
+   "type:GG3P-100024",
+   "type:GG3P-106192",
+   "type:GG3S-100012",
+   "type:GG3S-122640",
+   "type:GGEP-100009",
+   "type:GGEP-202191",
+   "type:GGES-100007",
+   "type:GGES-200923",
+   "type:GY3W-100029",
+   "type:GY3W-129839",
+   "type:GYEW-100010",
+   "type:GYEW-201495",
+   "type:LA-GG3P",
+   "type:LA-GG3S",
+   "type:LA-GGEP",
+   "type:LA-GGES",
+   "type:LA-GY3W",
+   "type:LA-GYEW",
+   "type:LA-SE3P",
+   "type:SE3P-100063",
+   "type:SE3P-107764",
+   "type:UA-GG3P",
+   "type:UA-GG3S",
+   "type:UA-GGEP",
+   "type:UA-GGES",
+   "type:UA-GY3W",
+   "type:UA-GYEW"
+  ]
+ },
+ "https://www2.mazda.co.jp/service/recall/ra/20191029002/": {
+  "digest": "c317a90d2c38ec8f",
+  "entries": [
+   "mazda-rx8-atenza-gg-gy-takata-airbags"
+  ],
+  "facts": [
+   "count:1191",
+   "count:1192",
+   "count:2856",
+   "count:2859",
+   "count:2927",
+   "count:2928",
+   "date:2005-05-12",
+   "date:2005-05-18",
+   "date:2005-05-20",
+   "date:2005-05-23",
+   "date:2005-06-07",
+   "date:2005-06-20",
+   "date:2007-11-14",
+   "date:2007-11-15",
+   "date:2007-11-16",
+   "date:2015-05-22",
+   "date:2015-06-04",
+   "date:2019-10-31",
+   "date:2019-11-01",
+   "type:CBA-GY3W",
+   "type:DBA-GG3P",
+   "type:DBA-GG3S",
+   "type:DBA-GGEP",
+   "type:DBA-GGES",
+   "type:DBA-GY3W",
+   "type:DBA-GYEW",
+   "type:GG3P-400022",
+   "type:GG3P-501565",
+   "type:GG3S-400017",
+   "type:GG3S-408512",
+   "type:GGEP-400006",
+   "type:GGEP-403922",
+   "type:GGES-400003",
+   "type:GGES-401663",
+   "type:GY3W-500016",
+   "type:GY3W-509363",
+   "type:GYEW-400012",
+   "type:GYEW-402806"
+  ]
+ },
+ "https://www2.mazda.co.jp/service/recall/ra/20210915001/": {
+  "digest": "194ce6b2e6057634",
+  "entries": [
+   "mazda-rx8-atenza-fuel-tank-pump-ring"
+  ],
+  "facts": [
+   "date:2005-02-10",
+   "date:2007-11-09",
+   "date:2008-01-08",
+   "date:2008-01-15",
+   "date:2009-05-29",
+   "date:2009-11-04",
+   "date:2009-12-11",
+   "date:2009-12-16",
+   "date:2010-01-06",
+   "date:2012-06-20",
+   "date:2012-06-22",
+   "date:2012-06-23",
+   "date:2016-10-27",
+   "date:2021-09-24",
+   "type:ABA-SE3P",
+   "type:CBA-GH5AP",
+   "type:CBA-GH5AS",
+   "type:CBA-GH5AW",
+   "type:CBA-SE3P",
+   "type:DBA-GG3P",
+   "type:DBA-GH5AP",
+   "type:DBA-GH5AS",
+   "type:DBA-GH5AW",
+   "type:GG3P-400006",
+   "type:GG3P-401788",
+   "type:SE3P-300012",
+   "type:SE3P-300013",
+   "type:SE3P-303639",
+   "type:SE3P-308439"
   ]
  },
  "https://www2.mazda.co.jp/service/recall/ra/20261208001/": {
