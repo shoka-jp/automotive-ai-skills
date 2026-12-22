@@ -1173,6 +1173,32 @@ test('Serena recall 5269 (ECO motor) covers the hybrid types HC26 and HFC26 only
   assert.doesNotMatch(sister.text, /Notice IDs: 5269/);
   assert.equal(selectReferences(data, { vehicle: 'DAA-HFC26', year: '2015', market: 'other' }).references.length, 0);
 });
+test('Serena recall 4770 (CVT) covers only HC26 and HFC26 builds of 2012 and 2013', () => {
+  const entry = 'nissan-serena-c26-hybrid-cvt-belt';
+  const select = (vehicle, year, market = 'Japan') => selectReferences(data, { vehicle, year: year && String(year), market });
+  const has = (rows, id = entry) => rows.some(x => x.id === id);
+  // Rows: both types 2012-07-03 to 2013-12-02. Later cars of these types keep the ECO motor recall 5269.
+  for (const type of ['DAA-HC26', 'DAA-HFC26']) {
+    for (let year = 2011; year <= 2017; year += 1) {
+      assert.equal(has(select(type, year).references), [2012, 2013].includes(year), type + '/' + year);
+    }
+    const later = select(type, 2014);
+    assert.ok(has(later.omitted) && has(later.references, 'nissan-serena-c26-hybrid-eco-motor-bearing'), type);
+  }
+  for (const type of ['DBA-C26', 'DBA-FC26', 'DBA-NC26', 'DBA-FNC26', 'DBA-FPC26', 'DBA-FNPC26']) assert.ok(!has(select(type).references), type);
+  // The lookup comes first. The record must show what the fault history said, and the gold sticker does not tell that.
+  const { en: enEntry, ja: jaEntry } = data.entries[entry].localized;
+  assert.match(enEntry.checks[0], /^First, enter the chassis number .* look for recall 4770/);
+  assert.match(jaEntry.checks[0], /^まず、日産（ランディはスズキ）のリコール対象検索に車台番号を入力し、リコール4770/);
+  for (const [lang, ...patterns] of [
+    ['en', /Notice IDs: 4770/, /what the fault history showed, and whether the CVT was replaced/, /a gold sticker to the right of the model number plate/,
+      /An invoice for a repaired or replaced gearbox does not prove this recall/],
+    ['ja', /届出番号: 4770/, /故障の履歴を調べた結果、CVTを交換したかどうかを確かめる/, /金色のステッカー/, /請求書は、このリコールを受けた証拠にならない/]]) {
+    const brief = makeBrief(data, { vehicle: 'DAA-HFC26', year: '2013', market: 'Japan', task: 'buy', lang }, options);
+    for (const text of [brief.text, brief.worksheetText]) for (const pattern of patterns) assert.match(text, pattern);
+  }
+  assert.ok(!has(select('DAA-HFC26', 2013, 'other').references));
+});
 test('Serena recalls 5268 (cars with idling stop) and 5379 (cars without it) keep their own codes and years', () => {
   const motor = 'nissan-serena-c26-eco-motor-bearing', pulley = 'nissan-serena-c26-alternator-pulley';
   // Only these two are compared, so that other recalls of the same cars can join the profile.

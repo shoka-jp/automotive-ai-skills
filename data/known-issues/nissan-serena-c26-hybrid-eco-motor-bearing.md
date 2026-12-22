@@ -60,6 +60,6 @@ Example prompt for an evidence-based check:
 
 Sources checked: 2026-12-23. MLIT's page agrees with the makers' pages on the three types and on the first chassis number of each row; it shows no last number, and no dates or counts per row. Nissan's 246,833 and Suzuki's 3,196 add up to MLIT's total of 250,029. One date differs: MLIT ends the overall production period on 2016-06-15, the last day of the Landy row, but Nissan's rows run to 2016-06-17 and 2016-06-21. This entry uses the makers' dates. No page mentions a correction or service parts. Recheck current official status and the plan before relying on this entry. Buyer questions are this project's evidence-review workflow.
 
-Related entries: [recall 5268, ECO motor of the C26, FC26, NC26 and FNC26](./nissan-serena-c26-eco-motor-bearing.md) · [recall 3803, back door gas stays, for these types too](./nissan-serena-c26-back-door-gas-stay.md)
+Related entries: [recall 5268, ECO motor of the C26, FC26, NC26 and FNC26](./nissan-serena-c26-eco-motor-bearing.md) · [recall 4770, CVT of these types](./nissan-serena-c26-hybrid-cvt-belt.md) · [recall 3803, back door gas stays, for these types too](./nissan-serena-c26-back-door-gas-stay.md)
 
 [Recall checks](../../skills/vehicle-recall-checker/) · [Used-car inspection](../../skills/used-car-inspector/)

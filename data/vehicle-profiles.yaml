@@ -227,6 +227,7 @@ profiles:
     - 2016
   entry_ids:
   - nissan-serena-c26-back-door-gas-stay
+  - nissan-serena-c26-hybrid-cvt-belt
   - nissan-serena-c26-eco-motor-bearing
   - nissan-serena-c26-hybrid-eco-motor-bearing
   - nissan-serena-c26-alternator-pulley
@@ -266,6 +267,16 @@ profiles:
       years:
       - 2015
       - 2016
+    # 4770 rows: HC26 and HFC26 2012-07-03 to 2013-12-02.
+    nissan-serena-c26-hybrid-cvt-belt:
+    - code: HC26
+      years:
+      - 2012
+      - 2013
+    - code: HFC26
+      years:
+      - 2012
+      - 2013
     # 5268 rows: C26 and FC26 to 2012-06-30, NC26 to 2016-06-16, FNC26 to 2016-06-17.
     nissan-serena-c26-eco-motor-bearing:
     - code: C26

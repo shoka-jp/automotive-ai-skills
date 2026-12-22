@@ -305,6 +305,16 @@ class Matching(unittest.TestCase):
         self.assertEqual(campaigns['5268'], ['nissan-serena-c26-eco-motor-bearing'])
         self.assertEqual(campaigns['5269'], ['nissan-serena-c26-hybrid-eco-motor-bearing'])
 
+    def test_nissan_4770_rows_match_the_two_hybrid_serena_codes(self):
+        # Recall 4770 (CVT): both Serena rows; the Suzuki Landy is not profiled.
+        nissan = lambda code, start, end: {**self.row(code, start, end), 'maker': '日産'}
+        rows = [nissan('DAA-HC26', '2012-07-03', '2013-12-02'), nissan('DAA-HFC26', '2012-07-03', '2013-12-02')]
+        self.assertEqual([(h['profile'], h['code'], h['overlap']) for h in rw.match_profiles(rows, self.profiles)],
+                         [('serena', 'HC26', True), ('serena', 'HFC26', True)])
+        landy = {**self.row('DAA-SHC26', '2012-07-12', '2013-11-22'), 'maker': 'スズキ'}
+        self.assertEqual(rw.match_profiles([landy], self.profiles), [])
+        self.assertEqual(rw.indexed_campaigns(rw.repo_index())['4770'], ['nissan-serena-c26-hybrid-cvt-belt'])
+
     def test_nissan_5379_rows_match_the_serena_c26_profile_only(self):
         # Recall 5379 (alternator pulley, cars without idling stop): the six Serena rows; the Suzuki Landy is not profiled.
         nissan = lambda code, start, end: {**self.row(code, start, end), 'maker': '日産'}

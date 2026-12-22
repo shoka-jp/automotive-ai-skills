@@ -1254,3 +1254,30 @@ entries:
     files:
       en: honda-brake-operating-simulator.md
       ja: honda-brake-operating-simulator.ja.md
+  - id: nissan-serena-c26-hybrid-cvt-belt
+    title: Nissan Serena C26 Smart Simple Hybrid (HC26/HFC26) — CVT recall (car may lose drive)
+    make: Nissan
+    platform: Serena HC26 / HFC26
+    models: Serena HC26 and HFC26 with the Smart Simple Hybrid system (the recall also lists the Suzuki Landy SHC26)
+    years: 2012-2013 (July 2012 to early December 2013)
+    severity: critical
+    tags:
+    - transmission
+    - cvt
+    - software
+    - loss-of-drive
+    - hybrid
+    - recall
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '4770'
+    source_urls:
+    - https://www.nissan.co.jp/RECALL/DATA/report4770.html
+    - https://www.suzuki.co.jp/recall/car/2020/0702b/
+    - https://www.nissan.co.jp/RECALL/
+    last_verified: '2026-12-23'
+    files:
+      en: nissan-serena-c26-hybrid-cvt-belt.md
+      ja: nissan-serena-c26-hybrid-cvt-belt.ja.md
