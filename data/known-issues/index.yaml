@@ -1315,3 +1315,26 @@ entries:
     files:
       en: toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter.md
       ja: toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter.ja.md
+  - id: subaru-forester-ske-xv-gte-pcv-valve
+    title: Subaru Forester SKE and XV GTE built in 2018 — PCV valve recall (engine burns oil and may stall)
+    make: Subaru
+    platform: 5AA-SKE / 5AA-GTE
+    models: Forester SKE; XV GTE
+    years: 2018 (code-specific subranges)
+    severity: critical
+    tags:
+    - engine
+    - pcv-valve
+    - oil
+    - recall
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '4612'
+    source_urls:
+    - https://www.subaru.co.jp/recall/data/19-11-28-02.html
+    last_verified: '2026-12-23'
+    files:
+      en: subaru-forester-ske-xv-gte-pcv-valve.md
+      ja: subaru-forester-ske-xv-gte-pcv-valve.ja.md

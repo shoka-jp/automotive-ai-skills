@@ -54,6 +54,6 @@
 
 出典確認日: 2026-12-23。スバルと国土交通省のページは、本文・合計の台数・全体の製作期間・5つの車台番号の範囲が一致し、5行の台数を足すと96,560台になります。国土交通省のページには行ごとの製作期間と台数がないため、これらはスバルのページに基づきます。5434の目印の位置については、国土交通省が[2024年2月28日に訂正の報告](https://www.mlit.go.jp/report/press/jidosha08_hh_005062.html)を載せています。訂正後の位置はPDFにあり、開いていないため、スバルの図と違うかもしれません。国土交通省の検索には、5AA-SKEに4369・5402・5424・5539、5AA-GTEに4369・4792も出てきますが、これらの目印とは比べていません。利用時に公式の最新状況を再確認してください。購入前の質問は本プロジェクトの根拠確認用の整理です。
 
-関連する資料: [リコール5434（低圧燃料ポンプ）](./subaru-low-pressure-fuel-pump.ja.md) · [リコール5910（e-BOXER搭載車のベルトテンショナー）](./subaru-e-boxer-belt-tensioner.ja.md)
+関連する資料: [リコール4612（2018年製の車のPCVバルブ）](./subaru-forester-ske-xv-gte-pcv-valve.ja.md) · [リコール5434（低圧燃料ポンプ）](./subaru-low-pressure-fuel-pump.ja.md) · [リコール5910（e-BOXER搭載車のベルトテンショナー）](./subaru-e-boxer-belt-tensioner.ja.md)
 
 [リコール確認](../../skills/vehicle-recall-checker/README.ja.md) · [中古車チェック](../../skills/used-car-inspector/README.ja.md)

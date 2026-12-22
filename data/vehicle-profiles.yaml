@@ -1168,6 +1168,7 @@ profiles:
   entry_ids:
   - subaru-low-pressure-fuel-pump
   - subaru-e-boxer-belt-tensioner
+  - subaru-forester-ske-xv-gte-pcv-valve
   - subaru-forester-ske-xv-gte-rear-stabilizer-bolts
   entry_windows:
     # 5434 row: SKE 2018-08-24 to 2019-08-03.
@@ -1176,6 +1177,12 @@ profiles:
       years:
       - 2018
       - 2019
+    # 4612 row: SKE 2018-08-24 to 2018-10-17.
+    subaru-forester-ske-xv-gte-pcv-valve:
+    - code: SKE
+      years:
+      - 2018
+      - 2018
     # 4937 row: SKE 2018-08-24 to 2019-05-07.
     subaru-forester-ske-xv-gte-rear-stabilizer-bolts:
     - code: SKE
@@ -1205,6 +1212,7 @@ profiles:
   entry_ids:
   - subaru-low-pressure-fuel-pump
   - subaru-e-boxer-belt-tensioner
+  - subaru-forester-ske-xv-gte-pcv-valve
   - subaru-forester-ske-xv-gte-rear-stabilizer-bolts
   entry_windows:
     # 5434 row: XV GTE 2018-09-12 to 2019-07-31.
@@ -1213,6 +1221,12 @@ profiles:
       years:
       - 2018
       - 2019
+    # 4612 row: XV GTE 2018-09-12 to 2018-10-16.
+    subaru-forester-ske-xv-gte-pcv-valve:
+    - code: GTE
+      years:
+      - 2018
+      - 2018
     # 4937 row: XV GTE 2018-09-12 to 2019-05-08.
     subaru-forester-ske-xv-gte-rear-stabilizer-bolts:
     - code: GTE

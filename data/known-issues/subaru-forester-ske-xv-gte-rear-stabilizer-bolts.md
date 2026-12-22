@@ -56,6 +56,6 @@ Example prompt for an evidence-based check:
 
 Sources checked: 2026-12-23. Subaru and MLIT agree on the text, the total, the overall production period and all five chassis ranges, and the five rows add up to 96,560. MLIT's page gives no build dates or counts per row, so those rest on Subaru's page. MLIT [recorded on 2024-02-28](https://www.mlit.go.jp/report/press/jidosha08_hh_005062.html) that the position of the mark for 5434 had to be corrected. The corrected position is in a PDF that was not opened, so it may differ from Subaru's drawing. MLIT's search also lists 4369, 5402, 5424 and 5539 for 5AA-SKE and 4369 and 4792 for 5AA-GTE; their marks were not compared. Recheck current official status before relying on this entry. Buyer questions are this project's evidence-review workflow.
 
-Related entries: [recall 5434, low-pressure fuel pump](./subaru-low-pressure-fuel-pump.md) · [recall 5910, belt tensioner of the e-BOXER cars](./subaru-e-boxer-belt-tensioner.md)
+Related entries: [recall 4612, PCV valve of 2018 builds](./subaru-forester-ske-xv-gte-pcv-valve.md) · [recall 5434, low-pressure fuel pump](./subaru-low-pressure-fuel-pump.md) · [recall 5910, belt tensioner of the e-BOXER cars](./subaru-e-boxer-belt-tensioner.md)
 
 [Recall checks](../../skills/vehicle-recall-checker/) · [Used-car inspection](../../skills/used-car-inspector/)

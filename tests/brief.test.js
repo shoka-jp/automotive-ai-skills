@@ -673,6 +673,25 @@ test('Subaru recall 4937 (rear stabilizer bolts) joins the Forester SKE and XV G
   for (const text of [/届出番号: 4937/, /2021年4月15日届出/, /整備工場がボルトを締めただけでは、リコールは終わっていない/, /先頭の「下」に塗った黄色いペイント/,
     /4612は番号の末尾の右、5434は2桁目の上、4434は番号の1文字目の上である/]) assert.match(ja.text, text);
 });
+test('Subaru recall 4612 (PCV valve) joins the Forester SKE and XV GTE for 2018 builds only', () => {
+  const entry = 'subaru-forester-ske-xv-gte-pcv-valve';
+  const select = (vehicle, year, market = 'Japan') => selectReferences(data, { vehicle, year: String(year), market });
+  for (const vehicle of ['5AA-SKE', 'フォレスターSKE', '5AA-GTE', 'XV GTE']) {
+    for (let year = 2017; year <= 2024; year += 1) {
+      assert.equal(select(vehicle, year).references.some(x => x.id === entry), year === 2018, vehicle + '/' + year);
+    }
+  }
+  // A 2018 car is in all four recalls of its type; those that can stop the engine come first.
+  assert.deepEqual(select('5AA-SKE', 2018).references.map(x => x.id).filter(id => id.startsWith('subaru-')),
+    ['subaru-low-pressure-fuel-pump', 'subaru-e-boxer-belt-tensioner', entry, 'subaru-forester-ske-xv-gte-rear-stabilizer-bolts']);
+  assert.equal(select('5AA-GTE', 2018, 'other').references.length, 0);
+  const en = makeBrief(data, { vehicle: '5AA-GTE', year: '2018', market: 'Japan', task: 'buy' }, options);
+  for (const text of [/Notice IDs: 4612/, /filed 2019-11-28/, /First, enter the chassis number in Subaru's recall lookup and look for recall 4612/,
+    /yellow paint to the right of the end of the chassis number/, /4937 below the first of the six digits, and 5434 above the second/,
+    /as recall 4576/]) assert.match(en.text, text);
+  const ja = makeBrief(data, { vehicle: '5AA-SKE', year: '2018', market: 'Japan', task: 'recall', lang: 'ja' }, options);
+  for (const text of [/届出番号: 4612/, /2019年11月28日届出/, /末尾の「右」に塗った黄色いペイント/, /先に4576として2019年10月17日に届け出ていました/]) assert.match(ja.text, text);
+});
 test('Mazda recall 5920 (passenger airbag inflators fitted in earlier recalls) covers every listed type', () => {
   const entry = 'mazda-rx8-atenza-cx7-airbag-inflator';
   const select = (vehicle, year, code) => selectReferences(data, { vehicle, code, year: year && String(year), market: 'Japan' });

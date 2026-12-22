@@ -37,7 +37,7 @@ MLIT's table lists 240 reported defects and no accidents at the time of filing (
 - Ask for the dealer record of recall 5910 and check that it shows a replaced belt tensioner. A new belt alone does not show that the improved tensioner was fitted.
 - Confirm the type on the inspection certificate: 5AA-SKE, 5AA-GUE, 5AA-GUD or 5AA-GTE. A chassis number inside a range is not proof that the car is covered. Of the Forester SKE and XV GTE built before mid-June 2020, the notice lists only 1,651 identified cars; others can still be covered through a service part (next point).
 - If the car's belt tensioner was replaced from June 2020 on, ask the dealer whether part 23769AA090 was used. Such a car can be covered even though it is outside the listed ranges.
-- Forester SKE built 2018-08-24 to 2019-08-03 and XV GTE built 2018-09-12 to 2019-07-31 are also listed in recall 5434 (low-pressure fuel pump). Check that record separately.
+- Forester SKE built 2018-08-24 to 2019-08-03 and XV GTE built 2018-09-12 to 2019-07-31 are also listed in recall 5434 (low-pressure fuel pump). Check that record separately. Builds of 2018 and 2019 can also be in recall 4937 (rear stabilizer bolts), and those up to October 2018 in recall 4612 (PCV valve).
 - Ask the seller whether the coolant temperature warning light has ever come on and how it was dealt with.
 
 Example prompt for an evidence-based check:
@@ -53,5 +53,7 @@ Example prompt for an evidence-based check:
 - [MLIT: diagram of the repaired part for 5910, with the "実施済" marking (PDF)](https://www.mlit.go.jp/report/press/content/002047590.pdf)
 
 Sources checked: 2026-12-22. Subaru's page and MLIT's table agree on all nine vehicle rows and on the service part, and the two lists add up to 178,007 and 1,651. Neither shows a correction. Recheck current official status before relying on this entry. Buyer questions are this project's evidence-review workflow.
+
+Related entries, for 2018 and 2019 builds of the Forester SKE and the XV GTE: [recall 5434, low-pressure fuel pump](./subaru-low-pressure-fuel-pump.md) · [recall 4612, PCV valve](./subaru-forester-ske-xv-gte-pcv-valve.md) · [recall 4937, rear stabilizer bolts](./subaru-forester-ske-xv-gte-rear-stabilizer-bolts.md)
 
 [Recall checks](../../skills/vehicle-recall-checker/) · [Used-car inspection](../../skills/used-car-inspector/)

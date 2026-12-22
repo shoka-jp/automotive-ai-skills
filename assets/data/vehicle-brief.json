@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "library_entry_count": 57,
+  "library_entry_count": 58,
   "profiles": [
     {
       "id": "nbox",
@@ -1763,6 +1763,7 @@
       "entry_ids": [
         "subaru-low-pressure-fuel-pump",
         "subaru-e-boxer-belt-tensioner",
+        "subaru-forester-ske-xv-gte-pcv-valve",
         "subaru-forester-ske-xv-gte-rear-stabilizer-bolts"
       ],
       "entry_windows": {
@@ -1772,6 +1773,15 @@
             "years": [
               2018,
               2019
+            ]
+          }
+        ],
+        "subaru-forester-ske-xv-gte-pcv-valve": [
+          {
+            "code": "SKE",
+            "years": [
+              2018,
+              2018
             ]
           }
         ],
@@ -1813,6 +1823,7 @@
       "entry_ids": [
         "subaru-low-pressure-fuel-pump",
         "subaru-e-boxer-belt-tensioner",
+        "subaru-forester-ske-xv-gte-pcv-valve",
         "subaru-forester-ske-xv-gte-rear-stabilizer-bolts"
       ],
       "entry_windows": {
@@ -1822,6 +1833,15 @@
             "years": [
               2018,
               2019
+            ]
+          }
+        ],
+        "subaru-forester-ske-xv-gte-pcv-valve": [
+          {
+            "code": "GTE",
+            "years": [
+              2018,
+              2018
             ]
           }
         ],
@@ -4096,7 +4116,7 @@
             "Ask for the dealer record of recall 5910 and check that it shows a replaced belt tensioner. A new belt alone does not show that the improved tensioner was fitted.",
             "Confirm the type on the inspection certificate: 5AA-SKE, 5AA-GUE, 5AA-GUD or 5AA-GTE. A chassis number inside a range is not proof that the car is covered. Of the Forester SKE and XV GTE built before mid-June 2020, the notice lists only 1,651 identified cars; others can still be covered through a service part (next point).",
             "If the car's belt tensioner was replaced from June 2020 on, ask the dealer whether part 23769AA090 was used. Such a car can be covered even though it is outside the listed ranges.",
-            "Forester SKE built 2018-08-24 to 2019-08-03 and XV GTE built 2018-09-12 to 2019-07-31 are also listed in recall 5434 (low-pressure fuel pump). Check that record separately.",
+            "Forester SKE built 2018-08-24 to 2019-08-03 and XV GTE built 2018-09-12 to 2019-07-31 are also listed in recall 5434 (low-pressure fuel pump). Check that record separately. Builds of 2018 and 2019 can also be in recall 4937 (rear stabilizer bolts), and those up to October 2018 in recall 4612 (PCV valve).",
             "Ask the seller whether the coolant temperature warning light has ever come on and how it was dealt with."
           ]
         },
@@ -4110,8 +4130,49 @@
             "販売店の作業記録で、リコール5910としてベルトテンショナーを交換したことを確認する。ベルトだけの交換は、対策品が付いている証拠にならない。",
             "車検証の型式が5AA-SKE・5AA-GUE・5AA-GUD・5AA-GTEのどれかを確認する。車台番号が範囲内でも対象とは限らない。2020年6月中旬より前に作られたフォレスターSKEとXV GTEのうち、掲載されているのは特定された1,651台だけだが、ほかの車も交換部品によって対象になりうる（次の項目）。",
             "2020年6月以降にベルトテンショナーを交換したことがある車は、部品番号23769AA090が使われていないか販売店に確認する。掲載範囲の外でも対象になりうる。",
-            "2018年8月24日〜2019年8月3日製のフォレスターSKEと、2018年9月12日〜2019年7月31日製のXV GTEは、リコール5434（低圧燃料ポンプ）の表にも載っている。その記録は別に確認する。",
+            "2018年8月24日〜2019年8月3日製のフォレスターSKEと、2018年9月12日〜2019年7月31日製のXV GTEは、リコール5434（低圧燃料ポンプ）の表にも載っている。その記録は別に確認する。2018年と2019年に作られた車は4937（リヤスタビライザーのボルト）、2018年10月までの車は4612（PCVバルブ）の対象にもなりうる。",
             "水温警告灯がついたことがあるか、どう対処したかを売主に聞く。"
+          ]
+        }
+      }
+    },
+    "subaru-forester-ske-xv-gte-pcv-valve": {
+      "id": "subaru-forester-ske-xv-gte-pcv-valve",
+      "evidence_type": "recall",
+      "campaign_ids": [
+        "4612"
+      ],
+      "source_urls": [
+        "https://www.subaru.co.jp/recall/data/19-11-28-02.html"
+      ],
+      "last_verified": "2026-12-23",
+      "localized": {
+        "en": {
+          "title": "Subaru Forester SKE and XV GTE built in 2018 — PCV valve recall (engine burns oil and may stall)",
+          "path": "data/known-issues/subaru-forester-ske-xv-gte-pcv-valve.html",
+          "scope": "- **Vehicles:** Recall 4612 (filed 2019-11-28) covers 14,433 cars of two models. This entry is about the two types with the e-BOXER system: Forester 5AA-SKE (4,041 cars) and XV 5AA-GTE (516). The third type in the notice, the Forester 5BA-SK9 (9,876), has no profile here. Subaru had already filed the same matter for Impreza and XV cars on 2019-10-17, as recall 4576. It then found more affected cars and added them with recall 4612.\n- **Engines/components:** Engine: the PCV valve, which returns blow-by gas from the crankcase to the intake.\n- **Production window:** Forester SKE 2018-08-24 to 2018-10-17; XV GTE 2018-09-12 to 2018-10-16. The whole notice runs from 2018-07-03 to 2018-10-22. Cars of these two types that were built later have no row. Subaru notes that the ranges can include cars that are not covered.\n- **Markets:** Japan.",
+          "issue": "A small valve on the engine is made of an unsuitable material. Its joint with the crankcase does not last on some cars and can break. Engine oil then gets into the combustion chambers and burns there, and thick white smoke comes out of the exhaust. At worst the engine stalls while the car is moving.",
+          "checks": [
+            "First, enter the chassis number in Subaru's recall lookup and look for recall 4612. If it is open, the work is free. This project's advice: do not take a longer drive before a Subaru dealer has replaced the valve, and do not drive on at all if thick white smoke comes from the exhaust. If it is done, ask for the record. If the lookup does not name it although type and build date fit, ask a dealer whether the car is covered.",
+            "Ask for the dealer record. It should name recall 4612 and say that the PCV valve was replaced with the improved part.",
+            "Ask whether the engine has ever smoked or used much oil, and what was done. If oil got into the combustion chambers before the repair, have a workshop check the engine; the notice names only the valve as the repair.",
+            "For finished cars, Subaru's drawing shows yellow paint to the right of the end of the chassis number that is stamped on the car. Other recalls of these cars put yellow paint near the same number: 4937 below the first of the six digits, and 5434 above the second. Repairs up to 2020-10-31 also left a recall sticker with the recall number, usually near the striker of the driver's door; 4937 and 5434 are too new for it. Trust the lookup and the record more than a mark.",
+            "These cars are among the first of their type. They can also be in the recalls of the low-pressure fuel pump (5434), the rear stabilizer bolts (4937) and the belt tensioner (5910). Each needs its own record.",
+            "A chassis number inside a range is not proof that the car is covered."
+          ]
+        },
+        "ja": {
+          "title": "スバル フォレスター SKE・XV GTE（2018年製） — PCVバルブのリコール（エンジンオイルが燃え、エンストするおそれ）",
+          "path": "data/known-issues/subaru-forester-ske-xv-gte-pcv-valve.ja.html",
+          "scope": "- **車種:** 届出4612（2019年11月28日届出）の対象は、2車種の14,433台です。この資料は、e-BOXERを搭載した2つの型式、フォレスターの5AA-SKE（4,041台）とXVの5AA-GTE（516台）を扱います。もう1つの型式、フォレスターの5BA-SK9（9,876台）には、このプロジェクトの車種プロフィールがありません。スバルは同じ問題を、インプレッサとXVについて、先に4576として2019年10月17日に届け出ていました。その後、ほかにも対象の車があると分かり、4612で加えました。\n- **エンジン/部位:** 原動機。クランクケースから漏れ出たガス（ブローバイガス）を吸気側に戻すPCVバルブ。\n- **生産時期:** フォレスターSKEは2018年8月24日〜2018年10月17日、XV GTEは2018年9月12日〜2018年10月16日です。届出全体では2018年7月3日〜2018年10月22日です。この2つの型式でも、それより後に作られた車は載っていません。スバルは、範囲の中に対象でない車も入る場合があると注記しています。\n- **仕向け:** 日本。",
+          "issue": "エンジンに付いている小さなバルブの、材質が適切ではありませんでした。そのため、一部の車では、クランクケースとつながる部分が長持ちせず、壊れることがあります。壊れると、エンジンオイルが燃焼室に入って燃え、マフラーから白い煙がたくさん出ます。最悪の場合は、走っている途中でエンジンが止まるおそれがあります。",
+          "checks": [
+            "まず、スバルのリコール等情報対象車両検索に車台番号を入力し、4612を探す。未実施なら、作業は無料である。本プロジェクトの助言：販売店でバルブを交換するまで、長い距離を走らない。マフラーから濃い白煙が出たら、そのまま走り続けない。実施済みなら記録を求める。型式と製作日が合うのに検索結果に出ないときは、対象かどうかを販売店に確認する。",
+            "販売店の記録を求める。リコール4612として、PCVバルブを対策品に交換したと書かれていることを確かめる。",
+            "これまでに白煙が出たことや、オイルの減りが早かったことがないか、そのときどうしたかを聞く。交換の前に燃焼室へオイルが入っていたなら、整備工場でエンジンを見てもらう。届出の対策は、バルブの交換だけである。",
+            "改善が済んだ車の目印は、スバルの図によると、車体に打刻された車台番号の、末尾の「右」に塗った黄色いペイントである。ほかのリコールも同じ番号の近くに黄色いペイントを塗る。4937は6桁の数字の先頭の下、5434は2桁目の上である。2020年10月31日までの改善では、届出番号の書かれたリコールステッカーも貼られた。代表的な位置は、運転席ドアの開口部にある金具（ドアストライカー）の近くである。4937と5434は、それより後のリコールなので、このステッカーはない。目印よりも、検索結果と記録を頼りにする。",
+            "この時期の車は、この型式の中でも最初に作られたものである。低圧燃料ポンプ（5434）、リヤスタビライザーのボルト（4937）、ベルトテンショナー（5910）のリコールの対象にもなりうる。記録はそれぞれ別に必要になる。",
+            "車台番号が範囲内でも、対象とは限らない。"
           ]
         }
       }

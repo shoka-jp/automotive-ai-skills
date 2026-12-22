@@ -260,6 +260,15 @@ class Matching(unittest.TestCase):
         self.assertEqual(rw.match_profiles(others, self.profiles), [])
         self.assertEqual(rw.indexed_campaigns(rw.repo_index())['4522'], ['toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter'])
 
+    def test_subaru_4612_rows_match_the_e_boxer_profiles_only(self):
+        # PCV valve: three rows, two of them with a profile.
+        subaru = lambda code, start, end: {**self.row(code, start, end), 'maker': 'スバル'}
+        rows = [subaru('5AA-GTE', '2018-09-12', '2018-10-16'), subaru('5AA-SKE', '2018-08-24', '2018-10-17')]
+        self.assertEqual({(h['profile'], h['code'], h['overlap']) for h in rw.match_profiles(rows, self.profiles)},
+                         {('forester-ske', 'SKE', True), ('xv-gte', 'GTE', True)})
+        self.assertEqual(rw.match_profiles([subaru('5BA-SK9', '2018-07-03', '2018-10-22')], self.profiles), [])
+        self.assertEqual(rw.indexed_campaigns(rw.repo_index())['4612'], ['subaru-forester-ske-xv-gte-pcv-valve'])
+
     def test_mazda_5920_rows_match_the_profile_of_their_code(self):
         # Recall 5920: first and last production date of each code over all 26 rows of the notice.
         built = {'SE3P': ('2003-02-17', '2012-06-22'), 'ER3P': ('2006-10-19', '2009-07-24'),
