@@ -687,10 +687,12 @@ test('Mazda recall 5920 (passenger airbag inflators fitted in earlier recalls) c
   // It is not the only one: the driver's airbag and inflators without a drying agent have recalls of their own.
   assert.match(en.text, /recalls of its own: 3585, 3580 and 3769\./);
   assert.match(en.text, /a valid inspection is no proof that it was done/);
+  assert.match(en.text, /If recall 5920 is open, the repair is free\. This project's advice: call a Mazda dealer at once, and leave the front passenger seat empty/);
   const ja = makeBrief(data, { vehicle: 'UA-GG3S', year: '2004', market: 'Japan', task: 'recall', lang: 'ja' }, options);
   assert.match(ja.text, /届出番号: 5920/);
   assert.match(ja.text, /タカタ製の乾燥剤入り/);
   assert.match(ja.text, /乾燥剤なしのインフレータは、4594と4595の対象になる/);
+  assert.match(ja.text, /5920が未実施なら、修理は無料である。本プロジェクトの助言：すぐにマツダの販売店へ電話し/);
   assert.match(ja.text, /「実施済み」/);
   assert.equal(selectReferences(data, { vehicle: 'RX-8', year: '2008', market: 'other' }).references.length, 0);
 });
@@ -1200,14 +1202,23 @@ test('Mazda recalls 3585, 3580, 3769, 4594 and 4595 (Takata airbags) join the RX
   assert.ok(!attached('LA-SE3P', 2004, 'other'));
   // The table of the entry is not part of the brief, so the checklist has to say which recall stands for which airbag.
   const en = makeBrief(data, { vehicle: 'ABA-SE3P', year: '2005', market: 'Japan', task: 'buy' }, options);
-  assert.doesNotMatch(en.text, /\| Recall \| Airbag \|/);
-  for (const text of [/Notice IDs: 3580, 3585, 3769, 4594, 4595/, /Notice IDs: 5920/, /look for recall 3585 on an RX-8 built up to 2008-02-16/,
-    /a new inflator \("新品"\) was only a stopgap/, /but not with 3585, 3731, 3840, 4594 or 5920 open/, /Look at the passenger's sun visor/]) {
+  assert.doesNotMatch(en.text, /\| Car, by build date \|/);
+  // In both languages the table marks exactly the recalls that stop the inspection while they are open.
+  for (const suffix of ['.md', '.ja.md']) {
+    const text = readFileSync(new URL('../data/known-issues/' + entry + suffix, import.meta.url), 'utf8');
+    assert.deepEqual([...new Set(text.match(/\d{4}(?=†)/g))].sort(), ['3142', '3376', '3579', '3580', '3586', '3769', '4595'], suffix);
+    assert.doesNotMatch(text, /(3585|3731|3840|4594|5920)†/, suffix);
+  }
+  for (const text of [/Notice IDs: 3580, 3585, 3769, 4594, 4595/, /yellow on the lower bolt of that hinge belongs to the fuel tank recall 3916/, /Notice IDs: 5920/, /look for recall 3585 on an RX-8 built up to 2008-02-16/,
+    // The safety advice of the entry is not part of the brief either, so the checklist starts with it.
+    /First, before any test drive, enter the chassis number[^\n]*leave the front passenger seat empty until you have an answer\.\n- "The Takata recall was done" is not enough/,
+    /a new inflator \("新品"\) was only a stopgap\. If the record does not say which part was fitted, ask the dealer\./, /but not with 3585, 3731, 3840, 4594 or 5920 open/, /one car can need several/, /Recall 4594 names this prefix and recall 3585 does not/, /Look at the passenger's sun visor/, /at least 18 deaths worldwide/]) {
     assert.match(en.text, text);
   }
   const ja = makeBrief(data, { vehicle: 'UA-GY3W', year: '2004', market: 'Japan', task: 'recall', lang: 'ja' }, options);
-  for (const text of [/届出番号: 3580, 3585, 3769, 4594, 4595/, /「新品」への交換は暫定措置だった/, /車検が残っていることは、修理が済んだ証拠にならない/,
-    /3580と3769も同じ白を使う/]) assert.match(ja.text, text);
+  for (const text of [/届出番号: 3580, 3585, 3769, 4594, 4595/, /試乗より先に、まずマツダのリコール等情報検索に車台番号を入力し[^\n]*答えが出るまで助手席に人を乗せない。\n- 「タカタのリコールは済んでいる」だけでは足りない/,
+    /「新品」への交換は暫定措置だった/, /車検が残っていることは、修理が済んだ証拠にならない/, /1台に何件も当てはまることがあります/,
+    /3580と3769も同じ白を使う/, /全世界で少なくとも18人/]) assert.match(ja.text, text);
   // A later RX-8 has only recall 5920; its brief names the entry that was left out.
   const late = makeBrief(data, { vehicle: 'ABA-SE3P', year: '2010', market: 'Japan', task: 'buy' }, options);
   assert.doesNotMatch(late.text, /Notice IDs: 3580/);

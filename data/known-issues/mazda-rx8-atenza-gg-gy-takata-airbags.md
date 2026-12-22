@@ -4,35 +4,33 @@
 
 ## Scope
 
-- **Vehicles:** There are five recalls here; the airbag and the build date decide which one applies. For the driver's airbag, recall 3585 (filed 2015-06-04) covers 72,949 cars: RX-8 LA-/ABA-SE3P (32,784) and Atenza LA-/UA- GG3P (2,972), GG3S (12,598), GGEP (3,392), GGES (1,574), GY3W (17,733) and GYEW (1,896). Later Atenzas with the same six codes are in recalls 3580 (filed 2015-05-22; 9,975 Atenzas) and 3769 (filed 2016-02-19; 9,016 Atenzas), which also list vans and trucks. For the passenger airbag, recall 4594 (filed 2019-10-31) covers 23,610 cars: RX-8 LA-SE3P (72) and Atenza GG3P (2,165), GG3S (7,376), GGEP (2,350), GGES (947), GY3W (9,577) and GYEW (1,123). Recall 4595 (filed 2019-10-31) covers 9,669 later Atenzas. These two are only for cars that got a Takata inflator without a drying agent in an earlier recall.
+- **Vehicles:** Five recalls. The airbag, the model and the build date decide which of them apply, and one car can need several. Driver's airbag: 3585 (filed 2015-06-04; 72,949 cars) for the RX-8 LA-/ABA-SE3P and the Atenza LA-/UA- GG3P, GG3S, GGEP, GGES, GY3W and GYEW; 3580 (filed 2015-05-22; 9,975 Atenzas) and 3769 (filed 2016-02-19; 9,016 Atenzas) for later Atenzas with the same six codes. Passenger airbag, only for cars that got a Takata inflator without a drying agent in an earlier recall: 4594 (filed 2019-10-31; 23,610 cars, only 72 of them RX-8s) for the RX-8 LA-SE3P and the Atenza, and 4595 (filed 2019-10-31; 9,669 cars) for later Atenzas. The type code of a GGEP, GGES or GYEW can also start with CBA-. Recall 4594 names this prefix and recall 3585 does not, although the chassis ranges are almost the same, so look up the chassis number before you rule out recall 3585.
 - **Engines/components:** Airbag system: the inflators of the driver's airbag and of the front passenger's airbag.
 - **Production window:** RX-8: 2003-02-14 to 2008-02-16 for recall 3585, and 2003-02-15 to 2003-06-27 for recall 4594. Atenza, driver's side: 2002-03-01 to 2005-05-17 for 3585, 2005-05-12 to 2006-03-31 for 3580, and 2006-04-03 to 2007-11-16 for 3769. Atenza, passenger's side: 2002-03-01 to 2005-05-17 for 4594, and 2005-05-12 to 2007-11-16 for 4595. Within these dates, each code has its own. Mazda's page for recall 3585 notes that the chassis ranges include cars that are not covered, and that the production period differs from the time of purchase.
 - **Markets:** Japan.
 
 ## The issue
 
-The inflator is the part that makes the gas for an airbag. Its container may break at the moment the airbag opens (the notice for recall 3580 speaks of abnormal pressure in it), and recall 3585 warns that flying parts can then injure the people in the car. Recall 3585 names no cause, and recalls 3580 and 3769 say that it is not known. Recalls 4594 and 4595 do explain it: moisture, together with temperatures that go up and down for years, can degrade the agent that makes the gas.
+The inflator is the part that makes the gas for an airbag. Its container may break at the moment the airbag opens (the notice for recall 3580 speaks of abnormal pressure in it), and recall 3585 warns that flying parts can then injure the people in the car. For Takata inflators in general, MLIT says that they have burst and thrown out metal pieces, and before May 2018 it already counted at least 18 deaths worldwide. Recall 3585 names no cause, and recalls 3580 and 3769 say that it is not known. Recalls 4594 and 4595 do explain it: moisture, together with temperatures that go up and down for years, can degrade the agent that makes the gas.
 
 One finished Takata recall does not settle the others. The driver's airbag has recalls of its own. On the passenger's side, some inflators that were fitted as the remedy of a first recall were Takata parts too, and they are recalled again: under 4594 or 4595 if they have no drying agent, under 5920 if they have one.
 
-## The recalls side by side
+## Which recalls to look for
 
-| Recall | Airbag | Cars and build months | Part to be fitted | Shaken |
-|---|---|---|---|---|
-| 3585 | Driver | RX-8 2003-02 to 2008-02<br>Atenza 2002-03 to 2005-05 | Substitute part (代替品); stopgap: new part (新品) | – |
-| 3580 | Driver | Atenza 2005-05 to 2006-03 | New part (新品) | fails |
-| 3769 | Driver | Atenza 2006-04 to 2007-11 | Substitute part (代替品) | fails |
-| 3142, 3376 | Passenger, 1st | RX-8 2003-02 to 2003-06<br>Atenza 2002-03 to 2003-08 | Sound part (良品) | fails |
-| 3731 | Passenger, 1st | Atenza 2002-05 to 2005-05 | New part (新品) | – |
-| 3840 | Passenger, 1st | RX-8 2003-03 to 2012-06 | Improved part (対策品) | – |
-| 3579, 3586 | Passenger, 1st | Atenza 2005-05 to 2007-11 | New part (新品) | fails |
-| 4594 | Passenger, 2nd | RX-8 2003-02 to 2003-06<br>Atenza 2002-03 to 2005-05 | Improved part (対策品) | – |
-| 4595 | Passenger, 2nd | Atenza 2005-05 to 2007-11 | Improved part (対策品) | fails |
-| 5920 | Passenger, 2nd | RX-8 2003-02 to 2012-06<br>Atenza 2002-03 to 2007-11 | Substitute part (代替品) | – |
+| Car, by build date | Driver's airbag | Passenger airbag, first replacement | Passenger airbag, second replacement |
+|---|---|---|---|
+| RX-8, 2003-02 to 2003-06 | 3585 | 3142†, 3376† or 3840 | 4594 or 5920 |
+| RX-8, 2003-07 to 2008-02 | 3585 | 3840 | 5920 |
+| RX-8, 2008-02 to 2012-06 | none | 3840 | 5920 |
+| Atenza, 2002-03 to 2003-08 | 3585 | 3142†, 3376† or 3731 | 4594 or 5920 |
+| Atenza, 2003-09 to 2005-05 | 3585 | 3731 | 4594 or 5920 |
+| Atenza, 2005-05 to 2006-03 | 3580† | 3579† | 4595† or 5920 |
+| Atenza, 2006-04 to 2007-03 | 3769† | 3579† | 4595† or 5920 |
+| Atenza, 2007-04 to 2007-11 | 3769† | 3586† | 4595† or 5920 |
 
-"Fails" means that a car does not pass the vehicle inspection (shaken) while this recall is open. "–" means that MLIT does not count the recall among these; it says that it can add more.
+† A car does not pass the vehicle inspection (shaken) while this recall is open. The recalls without the mark do not stop it, so a valid inspection says nothing about them. MLIT says that it can add more. Where a month stands in two rows, the chassis number decides.
 
-A 2nd replacement concerns only cars that had a 1st one: 4594 follows 3142, 3376 or 3731, and 4595 follows 3579 or 3586. Recall 5920 can follow any of the six, but it does not name 4594 or 4595. MLIT's list of Takata recalls has no others for the RX-8. For the Atenza it adds 3938 and 4291, which have no GG or GY code.
+The second replacement is only for cars that had the first one: 4594 follows 3142, 3376 or 3731, and 4595 follows 3579 or 3586. Recall 5920 can follow any of the six, but it does not name 4594 or 4595. MLIT's list of Takata recalls has no others for the RX-8. For the Atenza it adds 3938 and 4291, which have no GG or GY code.
 
 ## Symptoms an owner can detect
 
@@ -50,19 +48,20 @@ The pages read for this entry give no number of failures or injuries for these f
 
 ## Fix and cost
 
-- **Repair:** A dealer replaces the inflator; the table shows with which part. Recall 3585 started on 2016-03-03, with the oldest cars first. Its stopgap, a new inflator until the substitute part was ready, does not complete the recall. The others started on 2015-10-16 (3580), 2016-06-24 (3769, for all cars) and 2019-11-01 (4594 and 4595). Airbag work is for a dealer; this entry gives no procedure.
+- **Repair:** A dealer replaces the inflator. Recall 3585 started on 2016-03-03, with the oldest cars first. Its final part is a substitute part (代替品). Until that was ready, a new inflator (新品) was the stopgap, and it does not complete the recall. In recalls 3580, 3579, 3586 and 3731, however, 新品 is the final part. The other notices write 代替品 (3769 and 5920), 対策品 (improved part; 3840, 4594 and 4595) or 良品 (sound part; 3142 and 3376). The others started on 2015-10-16 (3580), 2016-06-24 (3769, for all cars) and 2019-11-01 (4594 and 4595). If an open recall stops the inspection, MLIT says that the dealer issues a certificate (改善措置済証) after the repair, which is handed in for the inspection. Airbag work is for a dealer; this entry gives no procedure.
 - **Typical cost:** Mazda describes the Takata recall repairs as free of charge, and dealers inform owners by direct mail or other means. Confirm the individual vehicle's status with a Mazda dealer.
 
 ## Buyer checklist
 
+- First, before any test drive, enter the chassis number in Mazda's recall lookup and read the result for each recall number. Mazda's call centre (0120-386-073) can tell you the status too. If a recall is open, the repair is free, and MLIT and Mazda ask for it to be done at once. This project's advice: call a Mazda dealer before the car is driven any further, and leave the front passenger seat empty until you have an answer.
 - "The Takata recall was done" is not enough. For each of the two airbags, ask for the recall number, the date and the part that was fitted.
-- Driver's airbag: look for recall 3585 on an RX-8 built up to 2008-02-16. On an Atenza GG or GY, look for 3585 up to May 2005, 3580 from May 2005 to March 2006 and 3769 from April 2006. For 3585, the record should name the substitute part ("代替品"); a new inflator ("新品") was only a stopgap.
+- Driver's airbag: look for recall 3585 on an RX-8 built up to 2008-02-16. On an Atenza GG or GY, look for 3585 up to May 2005, 3580 from May 2005 to March 2006 and 3769 from April 2006. For 3585, the record should name the substitute part ("代替品"); a new inflator ("新品") was only a stopgap. If the record does not say which part was fitted, ask the dealer.
 - Passenger airbag, first replacement: look for 3142, 3376 or 3840 on an RX-8. On an Atenza, look for 3142, 3376 or 3731 up to May 2005, and for 3579 or 3586 after that.
-- Passenger airbag, second replacement: if the first one was done, ask the dealer whether a Takata inflator was fitted then and whether it has a drying agent; the first notices do not say. Without a drying agent, recall 4594 (RX-8 built up to June 2003, Atenza up to May 2005) or 4595 (later Atenza) applies. With one, it is recall 5920.
+- Passenger airbag, second replacement: if the first one was done, ask the dealer whether a Takata inflator was fitted then and whether it has a drying agent; the first notices do not say. Without a drying agent, recall 4594 (RX-8 built up to June 2003, Atenza up to May 2005) or 4595 (later Atenza) applies. With one, it is recall 5920. On the RX-8 this is the usual case: the first recalls together list 39,102 RX-8s, and recall 5920 lists 32,921.
 - Look at the passenger's sun visor. If a warning says that the airbag does not work, the airbag may still be switched off. Ask for the record of the final repair.
-- Enter the chassis number in Mazda's recall lookup and read the result for each recall number; Mazda's call centre can tell you the status too. For a repair done since 2026-04-01, "実施済み" (done) with the date in the lookup replaces the pen mark on the car. For an older one, ask for the dealer record as well.
+- For a repair done since 2026-04-01, "実施済み" (done) with the date in the lookup replaces the pen mark on the car. For an older one, ask for the dealer record as well.
 - A valid vehicle inspection (shaken) does not prove these repairs. By MLIT's list, a car fails it with 3142, 3376, 3579, 3580, 3586, 3769 or 4595 open, but not with 3585, 3731, 3840, 4594 or 5920 open.
-- Do not rely on the pen marks that dealers leave. In Mazda's drawings, 3585 is yellow at the front suspension (right on the RX-8, left on the Atenza), and 4594 and 4595 are yellow on the upper bolt of the lower hinge of the right rear door. White at the right front suspension stands for the first passenger recalls, but on an Atenza built from May 2005 also for the driver's recalls 3580 and 3769. No drawing tells a stopgap from the final part.
+- Do not rely on the pen marks that dealers leave. In Mazda's drawings, 3585 is yellow at the front suspension (right on the RX-8, left on the Atenza), and 4594 and 4595 are yellow on the upper bolt of the lower hinge of the right rear door. On an RX-8, yellow on the lower bolt of that hinge belongs to the fuel tank recall 3916. White at the right front suspension stands for the first passenger recalls, but on an Atenza built from May 2005 also for the driver's recalls 3580 and 3769. No drawing tells a stopgap from the final part.
 - A chassis number inside a range is not proof that the car is covered, and one outside it is not proof that no recall is open.
 
 Example prompt for an evidence-based check:

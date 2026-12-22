@@ -16,7 +16,7 @@ This recall is about a part that was itself fitted as a recall remedy. The dange
 ## Symptoms an owner can detect
 
 - The cited pages name no sign that an owner could notice; the failure they describe happens when the airbag deploys. They do not mention the airbag warning light, so a dashboard without a warning light is not evidence that the inflator is sound.
-- The cited pages do not say whether the passenger seat should be used before the repair. This project's advice: ask the dealer when you book, and do not open, test or remove airbag parts yourself.
+- The cited pages do not say whether the passenger seat should be used before the repair. This project's advice: ask the dealer when you book, and leave the seat empty until you have an answer. Do not open, test or remove airbag parts yourself.
 
 ## Severity
 
@@ -34,7 +34,7 @@ MLIT's table lists no reported defects and no accidents at the time of filing, a
 ## Buyer checklist
 
 - "The Takata recall was done" is not an answer here: if that earlier work fitted a Takata inflator with a drying agent, that part is the one being recalled now. Ask for a record that names recall 5920. The recall started on 2026-12-11, so an older record belongs to an earlier notice.
-- Enter the chassis number in Mazda's recall lookup. According to the notice, a completed car is shown there as "実施済み" (done). Make sure that the result is for 5920 and not only for an earlier notice.
+- Enter the chassis number in Mazda's recall lookup. According to the notice, a completed car is shown there as "実施済み" (done). Make sure that the result is for 5920 and not only for an earlier notice. If recall 5920 is open, the repair is free. This project's advice: call a Mazda dealer at once, and leave the front passenger seat empty until you have an answer.
 - If there is no record of the earlier replacement, ask a Mazda dealer whether an earlier airbag recall is still open for the car. The cited pages do not describe cars that never had that work.
 - Check the type and build date, but do not rely on them alone: a chassis number inside a range is not proof that the car is covered, and Mazda says that the production period differs from the time of purchase.
 - An earlier Takata airbag recall that was never done is a separate problem. Of the eight earlier notices, an open 3142, 3376, 3579 or 3586 stops the vehicle inspection (shaken), and Mazda's lookup can show this. MLIT does not list recall 5920 among those that do, so a valid inspection is no proof that it was done.
