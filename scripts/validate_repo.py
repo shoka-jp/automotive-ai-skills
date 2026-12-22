@@ -23,6 +23,8 @@ Checks:
   9. counts quoted in pages, READMEs and site metadata ("23 Japan-market
      profiles", "nineteen source-reviewed entries", "29件") match the
      profiles, the entries they reference and the index
+  10. _data/page_languages.json lists the language versions of every page
+      (scripts/build_page_languages.py)
 
 Exit code 0 = all checks pass; 1 = at least one failure (each printed).
 """
@@ -33,6 +35,8 @@ import sys
 from pathlib import Path
 
 import yaml
+
+import build_page_languages
 
 ROOT = Path(__file__).resolve().parent.parent
 ERRORS: list[str] = []
@@ -280,6 +284,8 @@ def main() -> int:
     check_landing_languages()
     check_claude_ai_packaging()
     check_published_counts()
+    if not build_page_languages.is_current():
+        fail("_data/page_languages.json is out of date; run python scripts/build_page_languages.py")
     if ERRORS:
         print(f"FAIL: {len(ERRORS)} problem(s) found\n")
         for err in ERRORS:
