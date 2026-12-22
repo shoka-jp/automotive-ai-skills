@@ -35,11 +35,10 @@ The cited pages give no number of reported defects or accidents, so this entry c
 ## Buyer checklist
 
 - Until there is proof of the repair, ask that nobody opens the back door at the viewing. This is the project's advice; Nissan's pages say nothing about it.
-- Enter the chassis number in Nissan's recall lookup and look for recall 3803. A repair done since 2026-04-01 is shown there as "実施済" (done).
-- For an earlier repair, Nissan's drawing shows a mark: a silver sticker to the right of the model number plate. It does not say whether the interim step also gets the sticker, and Nissan ended its recall stickers on 2020-11-01. A sticker, or a missing one, does not settle the question.
+- Whatever the build date, enter the chassis number in Nissan's recall lookup and look for recall 3803. Nissan later added 573 vehicles to this recall, and its list does not say which models they are. A repair done since 2026-04-01 is shown there as "実施済" (done).
+- For an earlier repair, Nissan's drawing shows a mark: a silver sticker to the right of the model number plate. It does not prove this repair. Other Serena C26 recalls, such as 3248 and 3476, use the same sticker in the same place, and the drawing does not say whether the interim step gets one too. If it is missing and the lookup does not show "実施済", treat the repair as open until a dealer record proves it.
 - Ask for the dealer record of recall 3803, and check that it says the stays were replaced with improved parts. "Inspected, no problem" is only the interim step.
-- Look the car up even if its build date is outside the ranges. Nissan says that it has found vehicles missing from earlier notices and added them to its lookup; its list of them was not read for this entry.
-- Read the full type on the inspection certificate. Recall 5268 (ECO motor) is a separate one, and this project's entry on it covers only C26, FC26, NC26 and FNC26. A record for one recall says nothing about the other.
+- In the same lookup, look for three more recalls about faults that can stop the engine: 5268 (ECO motor of C26, FC26, NC26 and FNC26), 5269 (ECO motor of HC26 and HFC26) and 5379 (alternator of cars without idling stop, all types except HC26 and HFC26). This project has an entry only for 5268. A record for one recall says nothing about the others.
 
 Example prompt for an evidence-based check:
 
@@ -51,11 +50,14 @@ Example prompt for an evidence-based check:
 
 - [Nissan: recall 3803 (back door gas stays), 2016-04-14](https://www.nissan.co.jp/RECALL/DATA/report3803.html) and its [drawing with the mark](https://www.nissan.co.jp/RECALL/DATA/figure3803.html)
 - [Nissan: recall information (free repairs, how a finished repair is shown)](https://www.nissan.co.jp/RECALL/)
+- [Nissan: list of recalls to which vehicles were added later (PDF)](https://www.nissan.co.jp/RECALL/DATA/teisei.pdf)
+- Nissan: drawings with the same silver sticker for [recall 3248](https://www.nissan.co.jp/RECALL/DATA/figure3248.html) and [recall 3476](https://www.nissan.co.jp/RECALL/DATA/figure3476.html)
+- Nissan: [recall 5269 (ECO motor of HC26 and HFC26)](https://www.nissan.co.jp/RECALL/DATA/report5269.html) and [recall 5379 (alternator of cars without idling stop)](https://www.nissan.co.jp/RECALL/DATA/report5379.html)
 - [Mazda: Familia Van, the same recall 3803, with the request not to use the back door](https://www2.mazda.co.jp/service/recall/ra/20160411107/)
 - [Suzuki: Landy, the same recall 3803](https://www.suzuki.co.jp/recall/car/2016/0414a/)
 - [Mitsubishi Motors: Delica Van, Delica D:3 and Lancer Cargo, the same recall 3803](https://recall.mitsubishi-motors.co.jp/Recall/displayselect.do?orderno=13803)
 - [MLIT recall search: recall 3803](https://renrakuda.mlit.go.jp/renrakuda/ris-detail-car.html?selCarTp=1&model_name=DBA-FNC26&id=3003770)
 
-Sources checked: 2026-12-23. MLIT's page and the makers' pages agree on all types and chassis ranges. MLIT's page gives no dates or counts per row, so those rest on the makers' pages alone. The counts on Nissan's page contain an error: its rows add up to 704,401, but its total says 704,501, and only the second figure fits MLIT's total of 727,585. So the row counts are probably 100 short somewhere. No page shows where, and it could be a Serena row. None of the pages mentions a correction or service parts. Recheck current official status before relying on this entry. Buyer questions are this project's evidence-review workflow.
+Sources checked: 2026-12-23. MLIT's page and the makers' pages agree on all types and chassis ranges. MLIT's page gives no dates or counts per row, so those rest on the makers' pages alone. Nissan's list of corrected recalls names 3803: 573 vehicles were added, and the total rose from 727,012 to 727,585. The notice pages already use the new total but do not mention the change. Nissan's rows still add up to 704,401, while its own total says 704,501, the figure that fits 727,585. So the row counts are probably 100 short somewhere, and it could be a Serena row. None of the notice pages mentions service parts. Recheck current official status before relying on this entry. Buyer questions are this project's evidence-review workflow.
 
 [Recall checks](../../skills/vehicle-recall-checker/) · [Used-car inspection](../../skills/used-car-inspector/)

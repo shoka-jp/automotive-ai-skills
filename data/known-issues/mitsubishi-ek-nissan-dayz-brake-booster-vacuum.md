@@ -35,12 +35,11 @@ The cited pages give no number of reported defects or accidents for either recal
 ## Buyer checklist
 
 - Treat this as two repairs. For these four types, the ranges of recall 4956 include those of recall 4735, so a car built up to 2020-03-27 can need both. Neither notice mentions the other, and the pages do not say whether the later program contains the earlier correction. Proof for 4735 is not proof for 4956.
-- Enter the chassis number in the recall lookup of the car's own maker, Mitsubishi for the eK Wagon and Nissan for the Dayz, and look for both numbers. Nissan shows repairs done since 2026-04-01 there as "実施済" (done). Mitsubishi says that a finished repair can take two weeks or more to appear.
+- Whatever the build date, enter the chassis number in the recall lookup of the car's own maker, Mitsubishi for the eK Wagon and Nissan for the Dayz, and look for both numbers. Nissan shows repairs done since 2026-04-01 there as "実施済" (done). Mitsubishi says that a finished repair can take two weeks or more to appear.
 - If recall 4735 is still open, follow the makers' interim advice until the repair: with the air conditioner and electrical equipment off, let the engine warm up before driving.
-- Look the car up even if its build date is outside the ranges. Nissan says that it has found vehicles missing from earlier notices and added them to its lookup; its list of them was not read for this entry.
 - The new program cannot be seen on the car, but the makers' drawings show a mark for a finished repair: white or yellow paint on the head of the pin in a door's lower hinge. On the eK Wagon this is the driver's door for 4735 and the passenger's door for 4956. On the Dayz it is the driver's door for both, so the paint does not show which recall was done.
 - Ask for the dealer record and check that it names the recall number. Work done before 2021-05-28 cannot be the remedy for 4956, because that recall had not started. "Program rewritten" alone is not enough: a Nissan service campaign for the Dayz, dated 2020-04-17, also rewrites a program, but that of the Intelligent Key system.
-- A first registration in 2021 does not rule a car out; what counts is the build date. Recall 5912 (alternator pulley) lists the same four types and needs its own check.
+- A first registration in 2021 does not rule a car out. Recall 5912 (alternator pulley) lists the same four types and needs its own check.
 
 Example prompt for an evidence-based check:
 
@@ -50,9 +49,9 @@ Example prompt for an evidence-based check:
 
 ## Sources
 
-- [Mitsubishi Motors: eK series recall 4956 (engine ECU), 2021-05-27](https://recall.mitsubishi-motors.co.jp/Recall/displayselect.do?orderno=14956)
+- [Mitsubishi Motors: eK series recall 4956 (engine ECU), 2021-05-27](https://recall.mitsubishi-motors.co.jp/Recall/displayselect.do?orderno=14956), with the drawing of the mark on the same page
 - [Nissan: Dayz and Roox recall 4956 (engine ECU), 2021-05-27](https://www.nissan.co.jp/RECALL/DATA/report4956.html) and its [drawing with the mark](https://www.nissan.co.jp/RECALL/DATA/figure4956.html)
-- [Mitsubishi Motors: eK series recall 4735 (engine ECU), 2020-04-16](https://recall.mitsubishi-motors.co.jp/Recall/displayselect.do?orderno=14735)
+- [Mitsubishi Motors: eK series recall 4735 (engine ECU), 2020-04-16](https://recall.mitsubishi-motors.co.jp/Recall/displayselect.do?orderno=14735), with the drawing of the mark on the same page
 - [Nissan: Dayz and Roox recall 4735 (engine ECU), 2020-04-16](https://www.nissan.co.jp/RECALL/DATA/report4735.html) and its [drawing with the mark](https://www.nissan.co.jp/RECALL/DATA/figure4735.html)
 - [Nissan: Dayz service campaign for the Intelligent Key system, 2020-04-17](https://www.nissan.co.jp/RECALL/DATA/200417s.html)
 - [Nissan: recall information (free repairs, how a finished repair is shown)](https://www.nissan.co.jp/RECALL/)

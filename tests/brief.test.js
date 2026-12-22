@@ -67,7 +67,7 @@ test('Serena recall 3803 (back door gas stays) lists eight C26 codes, and the EC
   assert.match(en.text, /### Not attached[\s\S]*\(notice 5268\)/);
   // The interim inspection is not the remedy, and the sticker does not prove it.
   assert.match(en.text, /"Inspected, no problem" is only the interim step/);
-  assert.match(en.text, /A sticker, or a missing one, does not settle the question/);
+  assert.match(en.text, /It does not prove this repair\. Other Serena C26 recalls, such as 3248 and 3476/);
   const ja = makeBrief(data, { vehicle: 'DBA-FC26', year: '2011', market: 'Japan', task: 'recall', lang: 'ja' }, options);
   for (const n of ['3803', '5268']) assert.match(ja.text, new RegExp('届出番号: ' + n));
   assert.match(ja.text, /「点検済み・問題なし」は暫定の処置にすぎない/);
@@ -861,7 +861,7 @@ test('Prius recall 4327 (engine-bay wiring) covers 2015-2018 builds, and the par
   assert.match(en.text, /### Not attached[\s\S]*\(notice 3905\)/);
   // The position of the paint tells this recall from others, and an inspection does not finish it.
   assert.match(en.text, /yellow paint below the end of the stamped chassis number/);
-  assert.match(en.text, /"Inspected, no fault found" leaves the protection open/);
+  assert.match(en.text, /"Inspected, no fault found" does not show that the material was added/);
   const ja = makeBrief(data, { vehicle: 'DAA-ZVW55', year: '2016', market: 'Japan', task: 'recall', lang: 'ja' }, options);
   for (const n of ['3905', '4327']) assert.match(ja.text, new RegExp('届出番号: ' + n));
   assert.match(ja.text, /打刻の末尾の下に付ける、黄色のペイント/);

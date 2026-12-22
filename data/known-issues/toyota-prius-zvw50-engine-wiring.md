@@ -29,14 +29,14 @@ The cited pages give no number of reported defects, fires or accidents, so this 
 
 ## Fix and cost
 
-- **Repair:** Every repaired car ends up with protective material on this wiring; what the dealer's inspection finds decides how. Wiring with damaged insulation is replaced by new wiring that has the material, and sound wiring gets the material added. All covered vehicles need this, and an inspection alone is not the remedy. The recall started on 2018-09-06. Dealers notify owners as they become ready, which Toyota says can take some time.
+- **Repair:** Every repaired car ends up with protective material on this wiring; what the dealer's inspection finds decides how. Wiring with damaged insulation is replaced by new wiring that has the material, and sound wiring gets the material added. All covered vehicles need this, and an inspection alone is not the remedy. The recall started on 2018-09-06.
 - **Typical cost:** Toyota describes the inspection and repair as free of charge. Confirm the individual vehicle's status with a Toyota dealer.
 
 ## Buyer checklist
 
 - Enter the chassis number in Toyota's recall lookup and look for recall 4327. A repair done since 2026-04-01 is shown there as "実施済" (done), also for older notices like this one.
-- For an earlier repair, Toyota's drawing for this recall shows a mark: yellow paint below the end of the stamped chassis number. The position matters, because other Toyota recalls are marked elsewhere, for example above the end of the number.
-- Ask for the dealer record of recall 4327, and whether protective material was added or the wiring was replaced. "Inspected, no fault found" leaves the protection open.
+- For an earlier repair, Toyota's drawing for this recall shows a mark: yellow paint below the end of the stamped chassis number. The position matters: on the same Prius, yellow paint to the left of the number belongs to recall 3905 (parking brake), and above its fifth character to recall 4649 (seat belt warning).
+- Ask for the dealer record of recall 4327, and whether protective material was added or the wiring was replaced. "Inspected, no fault found" does not show that the material was added.
 - If the recall is still open, ask the dealer when you book whether the car should be used until then. The cited pages do not say.
 - Go by the build date. A car first registered in the second half of 2018 can still be in range, and a chassis number inside a range is not proof that the car is covered.
 - Recall 3905 (parking brake cable) covers some of the same cars, built up to 2016-10-03. It is a separate repair with its own record.
@@ -50,6 +50,7 @@ Example prompt for an evidence-based check:
 ## Sources
 
 - [Toyota: Prius, Prius PHV and C-HR recall 4327 (engine-bay wiring), 2018-09-05](https://toyota.jp/recall/2018/0905.html) and its [drawing with the mark](https://toyota.jp/recall/2018/drawing/0905.html)
+- Toyota: drawings with the marks for [recall 3905](https://toyota.jp/recall/2016/drawing/1012.html) and [recall 4649](https://toyota.jp/recall/2020/drawing/0129_2.html)
 - [Toyota: how a finished recall repair is shown](https://www.toyota.co.jp/jpn/auto/recall/shikibetsu.html)
 - [Toyota: chassis-number lookup](https://www.toyota.co.jp/recall-search/dc/search)
 - [MLIT recall search: recall 4327](https://renrakuda.mlit.go.jp/renrakuda/ris-detail-car.html?selCarTp=1&model_name=DAA-ZVW50&id=3004334)
