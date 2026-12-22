@@ -294,12 +294,13 @@ test('new compact-car variants preserve production bounds with full type prefixe
     ['aqua', 'DAA-NHP10', 2011, 2021], ['aqua', '6AA-NHP10H', 2017, 2021],
     ...['ZVW50', 'ZVW51', 'ZVW55'].map(code => ['prius-50', `DAA-${code}`, 2015, 2018]),
     ...['GK3', 'GK4', 'GK5', 'GK6'].map(code => ['fit-gk-gp', `DBA-${code}`, 2017, 2019]),
-    ...['GP5', 'GP6'].map(code => ['fit-gk-gp', `DAA-${code}`, 2017, 2019]),
+    // The hybrids with i-DCD start with the first rows of recalls 3278 and 3312.
+    ['fit-gk-gp', 'DAA-GP5', 2013, 2019], ['fit-gk-gp', 'DAA-GP6', 2014, 2019],
     ...['GB5', 'GB6'].map(code => ['freed-gb', `DBA-${code}`, 2017, 2019]),
     // The hybrids run on with the prefix 6AA- to the last rows of improvement measure 683.
     ...['DAA-GB7', 'DAA-GB8', '6AA-GB7', '6AA-GB8'].map(code => ['freed-gb', code, 2017, 2022]),
     ...['RU1', 'RU2'].map(code => ['vezel-ru', `DBA-${code}`, 2017, 2019]),
-    ...['DAA-RU3', 'DAA-RU4', '6AA-RU3', '6AA-RU4'].map(code => ['vezel-ru', code, 2017, 2021]),
+    ...['DAA-RU3', 'DAA-RU4', '6AA-RU3', '6AA-RU4'].map(code => ['vezel-ru', code, 2013, 2021]),
     ...['JH1', 'JH2'].map(code => ['nwgn-jh', `DBA-${code}`, 2017, 2019]),
     ...['JH3', 'JH4'].map(code => ['nwgn-jh', `6BA-${code}`, 2019, 2024]),
     ...['RP1', 'RP2', 'RP3', 'RP4'].map(code => ['stepwgn-rp', `DBA-${code}`, 2017, 2019]),
@@ -384,7 +385,8 @@ test('Honda recall 5823 (redo of faulty fuel-pump recall work) joins the six fue
   for (const [vehicle, first] of [['nbox', 'honda-nbox-jf3-jf4-fuel-pump'], ['fit-gk-gp', 'honda-fit-gk-gp-fuel-pump'],
     ['freed-gb', 'honda-freed-gb5-gb8-fuel-pump'], ['vezel-ru', 'honda-vezel-ru-fuel-pump'],
     ['nwgn-jh', 'honda-nwgn-jh-fuel-pump'], ['stepwgn-rp', 'honda-stepwgn-rp-fuel-pump']]) {
-    assert.equal(ids(vehicle)[0], first, vehicle);
+    // The i-DCD recalls of the Fit and Vezel hybrids were filed before it.
+    assert.equal(ids(vehicle).filter(id => id !== 'honda-idcd-dct-judder')[0], first, vehicle);
     // Only the N-WGN profile has a later notice (5927, see its own test).
     assert.equal(ids(vehicle).at(vehicle === 'nwgn-jh' ? -2 : -1), 'honda-fuel-pump-recall-rework', vehicle);
   }
@@ -501,8 +503,51 @@ test('Honda improvement measure 711 (brake control program) covers 2023 and 2024
   }
   assert.equal(selectReferences(data, { vehicle: '6BA-JF5', year: '2024', market: 'other' }).references.length, 0);
 });
+test('the i-DCD entry covers the Fit and Vezel hybrids from 2013 and leaves the older references to their own years', () => {
+  const entry = 'honda-idcd-dct-judder';
+  const select = (vehicle, year, market = 'Japan') => selectReferences(data, { vehicle, year: year && String(year), market });
+  const has = rows => rows.some(x => x.id === entry);
+  // Recalls: GP5 from 2013-07-17, GP6 from 2014-01-17, RU3/RU4 from 2013-12-05. The service campaign of 2019 runs to
+  // 2017-06-02 (Fit) and 2018-01-10 (Vezel), the longer clutch warranty to 2017-11-28 and 2017-09-01.
+  for (const [type, first, last, end] of [['DAA-GP5', 2013, 2017, 2019], ['DAA-GP6', 2014, 2017, 2019],
+    ['DAA-RU3', 2013, 2018, 2021], ['DAA-RU4', 2013, 2018, 2021]]) {
+    assert.equal(select(type, first - 1).status, 'outside-years', type);
+    for (let year = first; year <= end; year += 1) {
+      const r = select(type, year);
+      assert.deepEqual([has(r.references), has(r.omitted)], [year <= last, year > last], type + '/' + year);
+      // The fuel pump recalls start with builds of 2017, the brake measure with builds of 2018.
+      if (year < 2017) assert.deepEqual(r.references.map(x => x.id), [entry], type + '/' + year);
+    }
+  }
+  // The petrol versions keep their years and never get the entry.
+  for (const type of ['DBA-GK3', 'DBA-GK4', 'DBA-GK5', 'DBA-GK6', 'DBA-RU1', 'DBA-RU2']) {
+    assert.equal(select(type, 2014).status, 'outside-years', type);
+    assert.ok(!has(select(type, 2018).references) && has(select(type, 2018).omitted), type);
+  }
+  // The checklist is printed without the scope: the first points name the numbers for each code, and that one number is not enough.
+  const { en, ja } = data.entries[entry].localized;
+  assert.match(en.title, /\(car may not move off, may start suddenly, or the engine may stop\)$/);
+  assert.match(ja.title, /（発進できない、急に発進する、エンジンが止まるおそれ）$/);
+  assert.match(en.checks[0], /^First, before any test drive, enter the chassis number .*3254, 3278, 3312, 3391 and 3457 \(Fit GP5\), for 3312, 3391 and 3457 \(Fit GP6\), or for 3312, 3391, 3457 and 3630 \(Vezel RU3 and RU4\)/);
+  assert.match(ja.checks[0], /^まず、試乗の前に、.*フィットGP5なら3254・3278・3312・3391・3457、フィットGP6なら3312・3391・3457、ヴェゼルRU3\/RU4なら3312・3391・3457・3630を探す/);
+  for (const [lang, ...patterns] of [
+    ['en', /Notice IDs: 3254, 3278, 3312, 3391, 3457, 3630/, /Without proof, treat the recall as open and have the car repaired before you drive it/,
+      /Do not take proof for the newest recall as proof for the older ones/, /from top to bottom, these bolts stand for recalls 3278, 3312, 3391 and 3457/,
+      /service campaign that began in July 2019 too\. It also covers newer cars/, /a new clutch would be at your cost/],
+    ['ja', /届出番号: 3254, 3278, 3312, 3391, 3457, 3630/, /証拠がなければ未実施と考え、乗る前、引き渡しを受ける前に直してもらう/,
+      /一番新しいリコールの証拠があっても、それより前のリコールまで済んだとは考えない/, /上から順に、3278・3312・3391・3457の目印/,
+      /2019年7月に始まったサービスキャンペーンも探す。新しめの車も対象/, /これから交換する費用は自分持ちになる/]]) {
+    const brief = makeBrief(data, { vehicle: 'DAA-GP5', year: '2014', market: 'Japan', task: 'buy', lang }, options);
+    for (const text of [brief.text, brief.worksheetText]) {
+      for (const pattern of patterns) assert.match(text, pattern);
+      // Prices and advice of the old community entry had no source.
+      assert.doesNotMatch(text, /15–30万円|15〜30万円|2016\+|2016年以降/);
+    }
+  }
+  assert.ok(!has(select('DAA-GP5', 2014, 'other').references));
+});
 test('Honda improvement measures 683, 684 and 693 (brake operating simulator) cover only the hybrid codes and the years of the rows', () => {
-  const entry = 'honda-brake-operating-simulator', rework = 'honda-fuel-pump-recall-rework';
+  const entry = 'honda-brake-operating-simulator', rework = 'honda-fuel-pump-recall-rework', idcd = 'honda-idcd-dct-judder';
   const select = (vehicle, year) => selectReferences(data, { vehicle, year: year && String(year), market: 'Japan' });
   const ids = (...args) => select(...args).references.map(x => x.id);
   // Rows: GP5/GP6 2018-07 to 2019-09, GB7/GB8 2018-07 to 2022-02, RU3/RU4 2018-07 to 2021-02, RP5 2018-07 to 2021-12.
@@ -510,12 +555,14 @@ test('Honda improvement measures 683, 684 and 693 (brake operating simulator) co
     ['honda-freed-gb5-gb8-fuel-pump', 2022, 'DAA-GB7', '6AA-GB7', '6AA-GB8'],
     ['honda-vezel-ru-fuel-pump', 2021, 'DAA-RU3', '6AA-RU3', '6AA-RU4'], ['honda-stepwgn-rp-fuel-pump', 2021, '6AA-RP5']]) {
     for (const code of codes) {
-      assert.deepEqual(ids(code, 2017), [pump, rework], code);
-      for (const year of [2018, 2019]) assert.deepEqual(ids(code, year), [pump, entry, rework], code + '/' + year);
+      // The older i-DCD entry of the Fit and Vezel has its own test.
+      const others = rows => rows.map(x => x.id).filter(id => id !== idcd);
+      assert.deepEqual(others(select(code, 2017).references), [pump, rework], code);
+      for (const year of [2018, 2019]) assert.deepEqual(others(select(code, year).references), [pump, entry, rework], code + '/' + year);
       // The fuel pump recalls end with 2019 builds: for later cars they are named, not attached.
       for (let year = 2020; year <= last; year += 1) {
         const later = select(code, year);
-        assert.deepEqual([later.references.map(x => x.id), later.omitted.map(x => x.id)], [[entry], [pump, rework]], code + '/' + year);
+        assert.deepEqual([later.references.map(x => x.id), others(later.omitted)], [[entry], [pump, rework]], code + '/' + year);
       }
       assert.equal(select(code, last + 1).status, 'outside-years', code);
     }

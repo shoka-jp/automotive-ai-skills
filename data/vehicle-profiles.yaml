@@ -586,17 +586,55 @@ profiles:
     - 2019
   - code: GP5
     years:
-    - 2017
+    - 2013
     - 2019
   - code: GP6
     years:
-    - 2017
+    - 2014
     - 2019
   entry_ids:
+  - honda-idcd-dct-judder
   - honda-fit-gk-gp-fuel-pump
   - honda-brake-operating-simulator
   - honda-fuel-pump-recall-rework
   entry_windows:
+    # The i-DCD recalls list builds of July 2013 (GP6: January 2014) to October 2014, the service campaign of
+    # 2019 builds up to June 2017, and the longer clutch warranty builds up to November 2017.
+    honda-idcd-dct-judder:
+    - code: GP5
+      years:
+      - 2013
+      - 2017
+    - code: GP6
+      years:
+      - 2014
+      - 2017
+    # Recall 5423 has rows from June 2017 to September 2019.
+    honda-fit-gk-gp-fuel-pump:
+    - code: GK3
+      years:
+      - 2017
+      - 2019
+    - code: GK4
+      years:
+      - 2017
+      - 2019
+    - code: GK5
+      years:
+      - 2017
+      - 2019
+    - code: GK6
+      years:
+      - 2017
+      - 2019
+    - code: GP5
+      years:
+      - 2017
+      - 2019
+    - code: GP6
+      years:
+      - 2017
+      - 2019
     # Improvement measure 683 lists the hybrid codes only, from July 2018.
     honda-brake-operating-simulator:
     - code: GP5
@@ -734,17 +772,28 @@ profiles:
     - 2019
   - code: RU3
     years:
-    - 2017
+    - 2013
     - 2021
   - code: RU4
     years:
-    - 2017
+    - 2013
     - 2021
   entry_ids:
+  - honda-idcd-dct-judder
   - honda-vezel-ru-fuel-pump
   - honda-brake-operating-simulator
   - honda-fuel-pump-recall-rework
   entry_windows:
+    # The i-DCD recalls list builds of December 2013 to October 2014, the service campaign of 2019 builds up to January 2018.
+    honda-idcd-dct-judder:
+    - code: RU3
+      years:
+      - 2013
+      - 2018
+    - code: RU4
+      years:
+      - 2013
+      - 2018
     # The two fuel pump recalls list builds of 2017 to 2019. The later years belong to
     # improvement measure 683, which lists the hybrid codes only.
     honda-vezel-ru-fuel-pump:

@@ -49,4 +49,6 @@ Japan-market 2018 Fit Hybrid GP5: the seller has a transmission repair invoice a
 
 Sources checked: 2026-11-03. Recheck current official status. Buyer questions are this project's evidence-review workflow.
 
+Related entries: [i-DCD hybrids of 2013 to 2018, gearbox, clutch and engine](./honda-idcd-dct-judder.md)
+
 [Recall checks](../../skills/vehicle-recall-checker/) · [Used-car inspection](../../skills/used-car-inspector/)

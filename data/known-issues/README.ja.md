@@ -33,7 +33,7 @@
 | [BMW N20 タイミングチェーン](./bmw-n20-timing-chain.ja.md)([EN](./bmw-n20-timing-chain.md)) | BMW N20/N26 2.0ターボ(〜2015年頃生産) | 致命的 |
 | [トヨタ 2AZ-FE オイル消費](./toyota-2az-fe-oil-consumption.ja.md)([EN](./toyota-2az-fe-oil-consumption.md)) | 2AZ-FE 2.4L(〜2006〜2011年頃) | 重大 |
 | [スバル EJ25 ヘッドガスケット](./subaru-ej25-head-gasket.ja.md)([EN](./subaru-ej25-head-gasket.md)) | SOHC EJ25(〜1999〜2011年頃) | 重大 |
-| [ホンダ i-DCD ジャダー](./honda-idcd-dct-judder.ja.md)([EN](./honda-idcd-dct-judder.md)) | i-DCD搭載ハイブリッド(2013〜2015年中心) | 重大 |
+| [ホンダ フィット・ヴェゼルのハイブリッド車（i-DCD） — 変速機・クラッチ・エンジンのリコール（発進できない、急に発進する、エンジンが止まるおそれ）](./honda-idcd-dct-judder.ja.md)([EN](./honda-idcd-dct-judder.md)) | 日本仕様：フィット GP5 / GP6、ヴェゼル RU3 / RU4 のハイブリッド車（リコールは2013年7月〜2014年10月製。サービスキャンペーンとクラッチの保証期間延長は、2017年〜2018年初めまでに作られた車も対象で、シャトル・グレイス・ジェイドも載っている。保証期間延長にはフリードも載っている。正確な製作範囲は本文参照） | 致命的 |
 | [日産(ジヤトコ)CVT 早期故障](./nissan-jatco-cvt-failure.ja.md)([EN](./nissan-jatco-cvt-failure.md)) | ジヤトコ製CVT搭載日産車(〜2003〜2018年頃) | 重大 |
 | [トヨタ 30プリウス EGR詰まり・ヘッドガスケット](./toyota-zvw30-prius-egr-head-gasket.ja.md)([EN](./toyota-zvw30-prius-egr-head-gasket.md)) | ZVW30プリウス / 2ZR-FXE(2009〜2015年) | 重大 |
 | [マツダ FD3S 13B-REW 圧縮低下](./mazda-fd3s-13b-rew-compression-loss.ja.md)([EN](./mazda-fd3s-13b-rew-compression-loss.md)) | RX-7 FD3S(1991〜2002年、全年式) | 重大 |

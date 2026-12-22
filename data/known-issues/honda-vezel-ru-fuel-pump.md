@@ -49,4 +49,6 @@ Japan-market 2018 Vezel Hybrid RU3, built in January 2018: is it inside a recall
 
 Sources checked: 2026-11-29. Recheck current official status. Buyer questions are this project's evidence-review workflow.
 
+Related entries: [i-DCD hybrids of 2013 to 2018, gearbox, clutch and engine](./honda-idcd-dct-judder.md)
+
 [Recall checks](../../skills/vehicle-recall-checker/) · [Used-car inspection](../../skills/used-car-inspector/)

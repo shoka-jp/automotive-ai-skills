@@ -37,13 +37,44 @@ entries:
       en: subaru-ej25-head-gasket.md
       ja: subaru-ej25-head-gasket.ja.md
   - id: honda-idcd-dct-judder
-    title: "i-DCD 7-speed DCT judder and engagement faults"
+    title: Honda Fit and Vezel hybrids with i-DCD — gearbox, clutch and engine recalls (car may not move off, may start suddenly, or the engine may stop)
     make: Honda
-    platform: "i-DCD hybrid (7-speed dual-clutch with integrated motor)"
-    models: "Fit Hybrid GP5/GP6, Vezel Hybrid RU3/RU4, Grace, Shuttle, Freed Hybrid"
-    years: "2013-2015 (focus; campaigns continued after)"
-    severity: major
-    tags: [transmission, dct, hybrid, recall]
+    platform: GP5 / GP6 / RU3 / RU4 (i-DCD hybrid, 7-speed gearbox with two clutches)
+    models: Fit GP5/GP6 and Vezel RU3/RU4 hybrids (the service campaign of 2019 and the longer clutch warranty also list the Shuttle GP7/GP8, Grace GM4/GM5 and Jade FR4, the warranty also the Freed GB7/GB8)
+    years: 2013-2018 (recalls for builds of July 2013 to October 2014; service campaign of 2019 for builds up to January 2018, longer clutch warranty for builds up to November 2017)
+    severity: critical
+    tags:
+    - transmission
+    - dct
+    - clutch
+    - hybrid
+    - sudden-start
+    - engine-stall
+    - recall
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '3254'
+    - '3278'
+    - '3312'
+    - '3391'
+    - '3457'
+    - '3630'
+    source_urls:
+    - https://www.honda.co.jp/recall/auto/info/131024_3254.html
+    - https://www.honda.co.jp/recall/auto/info/131220_3278.html
+    - https://www.honda.co.jp/recall/auto/info/140210_3312.html
+    - https://www.honda.co.jp/recall/auto/info/140710_3391.html
+    - https://www.honda.co.jp/recall/auto/info/141023_3457.html
+    - https://www.honda.co.jp/recall/auto/info/150903_3630.html
+    - https://www.honda.co.jp/recall/auto/campaign/131221.html
+    - https://www.honda.co.jp/recall/auto/campaign/140210.html
+    - https://www.honda.co.jp/recall/auto/campaign/140711.html
+    - https://www.honda.co.jp/recall/auto/campaign/190726_KC28.html
+    - https://www.honda.co.jp/recall/auto/other/200717.html
+    - https://www.honda.co.jp/recall/
+    last_verified: '2026-12-23'
     files:
       en: honda-idcd-dct-judder.md
       ja: honda-idcd-dct-judder.ja.md

@@ -202,6 +202,20 @@ class Matching(unittest.TestCase):
         self.assertEqual(rw.header('改善対策届出番号 ７１１')['number'], '改-711')
         self.assertEqual(rw.header_from_tables([[['リコール届出番号', '７１１']]])['number'], '711')
 
+    def test_honda_idcd_recalls_of_2013_to_2015_match_the_hybrid_codes(self):
+        # First start and last end over the rows of 3254, 3278, 3312, 3391, 3457 and 3630.
+        honda = lambda code, start, end: {**self.row(code, start, end), 'maker': 'ホンダ'}
+        rows = [honda('DAA-GP5', '2013-07-17', '2014-10-17'), honda('DAA-GP6', '2014-01-17', '2014-10-15'),
+                honda('DAA-RU3', '2013-12-05', '2014-10-17'), honda('DAA-RU4', '2013-12-05', '2014-10-17')]
+        self.assertEqual({(h['profile'], h['code'], h['overlap']) for h in rw.match_profiles(rows, self.profiles)},
+                         {('fit-gk-gp', 'GP5', True), ('fit-gk-gp', 'GP6', True), ('vezel-ru', 'RU3', True), ('vezel-ru', 'RU4', True)})
+        # 3457 and 3630 also list petrol cars (ignition coils) of years that the profiles do not cover.
+        petrol = [honda('DBA-GK3', '2013-06-28', '2014-08-07'), honda('DBA-RU1', '2013-12-10', '2014-08-18')]
+        self.assertEqual({(h['code'], h['overlap']) for h in rw.match_profiles(petrol, self.profiles)}, {('GK3', False), ('RU1', False)})
+        campaigns = rw.indexed_campaigns(rw.repo_index())
+        for number in ('3254', '3278', '3312', '3391', '3457', '3630'):
+            self.assertEqual(campaigns[number], ['honda-idcd-dct-judder'], number)
+
     def test_honda_683_rows_match_only_the_hybrid_codes(self):
         # Improvement measure 683 (brake operating simulator): first and last date of each type over all 84 rows.
         honda = lambda code, start, end: {**self.row(code, start, end), 'maker': 'ホンダ'}
@@ -217,8 +231,8 @@ class Matching(unittest.TestCase):
                           ('vezel-ru', 'RU3', True), ('vezel-ru', 'RU4', True), ('stepwgn-rp', 'RP5', True)})
         # The profiles end with the last year of these rows.
         self.assertEqual({h['code']: h['profile_years'] for h in hits},
-                         {'GP5': [[2017, 2019]], 'GP6': [[2017, 2019]], 'GB7': [[2017, 2022]], 'GB8': [[2017, 2022]],
-                          'RU3': [[2017, 2021]], 'RU4': [[2017, 2021]], 'RP5': [[2017, 2021]]})
+                         {'GP5': [[2013, 2019]], 'GP6': [[2014, 2019]], 'GB7': [[2017, 2022]], 'GB8': [[2017, 2022]],
+                          'RU3': [[2013, 2021]], 'RU4': [[2013, 2021]], 'RP5': [[2017, 2021]]})
         # Rows of other models, of measure 684 (Accord CV3), and codes without the hybrid system in later years.
         others = [honda('6AA-GR3', '2020-01-21', '2022-02-03'), honda('6AA-RV5', '2021-04-08', '2022-03-01'),
                   honda('6AA-GP7', '2019-04-12', '2022-02-03'), honda('6AA-RC4', '2018-07-02', '2021-12-27'),
