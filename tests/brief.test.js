@@ -1597,7 +1597,7 @@ test('Nissan e-POWER profiles attach every listed 2023 recall and keep e-POWER-o
     }
   }
   const ids = vehicle => selectReferences(data, { vehicle, market: 'Japan' }).references.map(x => x.id);
-  assert.deepEqual(ids('HE12'), ['nissan-epower-blowby-hose', 'nissan-epower-vcm-cruise-control']);
+  assert.deepEqual(ids('HE12'), ['nissan-epower-blowby-hose', 'nissan-epower-vcm-cruise-control', 'nissan-note-e12-front-coil-spring']);
   assert.deepEqual(ids('HFC27'), ['nissan-epower-blowby-hose', 'nissan-serena-c27-epower-engine-harness', 'nissan-epower-vcm-cruise-control']);
   assert.deepEqual(ids('P15'), ['nissan-epower-blowby-hose', 'nissan-epower-vcm-cruise-control']);
   // Each reference keeps its own campaign number in the brief.
@@ -1617,6 +1617,23 @@ test('Nissan e-POWER profiles attach every listed 2023 recall and keep e-POWER-o
   assert.equal(selectReferences(data, { vehicle: 'note-e12-epower', code: 'E13', market: 'Japan' }).status, 'code-mismatch');
   assert.equal(selectReferences(data, { vehicle: 'HE12', code: 'SNE12', market: 'Japan' }).status, 'conflicting-codes');
   assert.equal(selectReferences(data, { vehicle: 'HC27', code: 'FC26', market: 'Japan' }).status, 'conflicting-codes');
+});
+test('Nissan recall 4481 (front coil springs) covers the Note e-POWER up to 2019 builds', () => {
+  const entry = 'nissan-note-e12-front-coil-spring';
+  const at = (vehicle, year, market = 'Japan') => place(selectReferences(data, { vehicle, year: String(year), market }), entry);
+  // Rows: HE12 2016-08-25 to 2019-01-29, SNE12 from 2018-06-21.
+  for (const [type, first] of [['DAA-HE12', 2016], ['DAA-SNE12', 2018]]) for (let year = first; year <= 2021; year += 1) assert.equal(at(type, year), rowYears(first, 2019, year), type + '/' + year);
+  assert.equal(at('DAA-HE12', 2018, 'other'), null);
+  // The Note without e-POWER is in the recall, but has no profile.
+  for (const name of ['DBA-E12', 'DBA-NE12']) assert.equal(resolveProfile(data, name), null, 'must not guess: ' + name);
+  const { en: enEntry, ja: jaEntry } = data.entries[entry].localized;
+  assert.match(enEntry.checks[0], /^First, enter the chassis number in Nissan's recall lookup and look for recall 4481\. .* at worst break/);
+  assert.match(jaEntry.checks[0], /^まず、日産のリコール対象検索に車台番号を入力し、リコール4481を探す。.*最悪の場合は折れるおそれがある/);
+  const brief = lang => makeBrief(data, { vehicle: 'DAA-HE12', year: '2017', market: 'Japan', task: 'buy', lang }, options).text;
+  // The notice names only the break, and the silver sticker has no number.
+  for (const text of [/Notice IDs: 4481 \(filed 2019-04-11\)/, /It does not say what a broken spring means for the driver/, /Yellow stickers in this place belong to other recalls, such as 5350 and 5352/,
+    /A Note without these signs can still have the old springs/]) assert.match(brief('en'), text);
+  for (const text of [/届出番号: 4481（2019年4月11日届出）/, /運転にどう影響するかは、説明されていません/, /同じ場所の黄色いシールは、ノート e-POWERの5350や5352など/, /ばねが対策品に替わっているとは限らない/]) assert.match(brief('ja'), text);
 });
 test('Aqua service campaign preserves conditional repair and asterisk uncertainty in both languages', () => {
   for (const lang of ['en', 'ja']) {
@@ -1745,7 +1762,7 @@ test('references whose rows cover only some codes or years are left out for the 
   assert.deepEqual(ids({ vehicle: '4AA-MK54S', year: '2023' }).attached, ['suzuki-spacia-hustler-crank-pulley-bolt']);
   assert.equal(ids({ vehicle: '4AA-MK54S', year: '2024' }).attached.length, 3);
   // Nissan e-POWER: 5352 starts with August 2017 HE12 builds; for the HC27, 5350 ends with 2020 builds and 5351 with 2021 builds.
-  assert.deepEqual(ids({ vehicle: 'DAA-HE12', year: '2016' }).attached, ['nissan-epower-blowby-hose']);
+  assert.deepEqual(ids({ vehicle: 'DAA-HE12', year: '2016' }).attached, ['nissan-epower-blowby-hose', 'nissan-note-e12-front-coil-spring']);
   assert.deepEqual(ids({ vehicle: '6AA-HC27', year: '2021' }).attached, ['nissan-epower-blowby-hose+', 'nissan-serena-c27-epower-engine-harness', 'nissan-epower-vcm-cruise-control']);
   assert.deepEqual(ids({ vehicle: '6AA-HFC27', year: '2021' }).omitted, []);
   assert.deepEqual(ids({ vehicle: '6AA-HC27', year: '2022' }), {

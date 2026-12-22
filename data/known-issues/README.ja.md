@@ -108,6 +108,7 @@
 | [ダイハツ タント LA600S/LA610S（2014年4月までに製作） — シフトケーブルのリコール（意図せず車が動き出すおそれ）](./daihatsu-tanto-la600s-shift-cable.ja.md)([EN](./daihatsu-tanto-la600s-shift-cable.md)) | 日本仕様：タントのLA600S・LA610S（2013年9月〜2014年4月製。正確な製作範囲は本文参照） | 致命的 |
 | [ダイハツ タント LA600S/LA610S（2014年1月〜5月製） — エアバッグのコンピューターのリコール（衝突していないのにエアバッグが開くおそれ）](./daihatsu-tanto-la600s-airbag-computer.ja.md)([EN](./daihatsu-tanto-la600s-airbag-computer.md)) | 日本仕様：タントのLA600S・LA610S（2014年1月9日〜5月27日製。正確な製作範囲は本文参照） | 致命的 |
 | [ホンダ フリード・フリード+ GB5〜GB8（2016年9月〜11月製作） — 前席シートベルトのリコール（衝突のときにベルトが引き締まらないおそれ）](./honda-freed-gb5-gb8-front-seat-belt.ja.md)([EN](./honda-freed-gb5-gb8-front-seat-belt.md)) | 日本仕様：フリード・フリード+のGB5・GB6・GB7・GB8（2016年9月30日〜11月5日製。正確な製作範囲は本文参照） | 致命的 |
+| [日産 ノート E12・ノート e-POWER（2019年初めまでに製作） — フロントのコイルスプリングのリコール（ばねが折れるおそれ）](./nissan-note-e12-front-coil-spring.ja.md)([EN](./nissan-note-e12-front-coil-spring.md)) | 日本仕様：ノート e-POWERのHE12・SNE12（2016年8月〜2019年1月製）と、e-POWERでないノートのE12・NE12（2012年7月〜2019年2月製。正確な製作範囲は本文参照） | 重大 |
 
 *(この一覧は手動管理です — エントリ追加のPRでは同時にこの表にも行を追加してください。)*
 

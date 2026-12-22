@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "library_entry_count": 78,
+  "library_entry_count": 79,
   "profiles": [
     {
       "id": "nbox",
@@ -3819,9 +3819,26 @@
       ],
       "entry_ids": [
         "nissan-epower-blowby-hose",
-        "nissan-epower-vcm-cruise-control"
+        "nissan-epower-vcm-cruise-control",
+        "nissan-note-e12-front-coil-spring"
       ],
       "entry_windows": {
+        "nissan-note-e12-front-coil-spring": [
+          {
+            "code": "HE12",
+            "years": [
+              2016,
+              2019
+            ]
+          },
+          {
+            "code": "SNE12",
+            "years": [
+              2018,
+              2019
+            ]
+          }
+        ],
         "nissan-epower-vcm-cruise-control": [
           {
             "code": "HE12",
@@ -8160,6 +8177,51 @@
             "2026年3月までに行った改善には、日産の図に目印が示されている。モデルナンバープレートの右側に貼る、黄色いシールである。同じ日に届け出られた5350・5351・5352が、どれもこのシールを使うので、見ただけでは、どのリコールが済んだのか分からない。届出番号ごとの記録を、日産の販売会社に確認する。",
             "製作日と装備を確認する。2017年8月21日より前に作られたHE12はリコール5352に入らず、ノートで対象になるのは、インテリジェントクルーズコントロール付き（E12）かプロパイロット付き（E13、オーラ）だけである。",
             "クルーズコントロールを終えた直後に特定の操作をすると、意図せず加速するおそれがある。再現しようとしない。修正が済んだと確認できるまでは、クルーズコントロールを使ってよいかを日産の販売会社に聞く。修正しても見える部品は残らないので、検索結果か販売会社の記録で確認する。"
+          ]
+        }
+      }
+    },
+    "nissan-note-e12-front-coil-spring": {
+      "id": "nissan-note-e12-front-coil-spring",
+      "severity": "major",
+      "evidence_type": "recall",
+      "campaign_ids": [
+        "4481"
+      ],
+      "source_urls": [
+        "https://www.nissan.co.jp/RECALL/DATA/report4481.html"
+      ],
+      "last_verified": "2026-12-23",
+      "filed": {
+        "4481": "2019-04-11"
+      },
+      "localized": {
+        "en": {
+          "title": "Nissan Note E12 and Note e-POWER built up to early 2019 — front coil spring recall (spring may break)",
+          "path": "data/known-issues/nissan-note-e12-front-coil-spring.html",
+          "scope": "- **Vehicles:** Recall 4481 (filed 2019-04-11) covers 745,372 Notes: the e-POWER types DAA-HE12 (185,206) and DAA-SNE12 (9,149), and the types without e-POWER DBA-E12 (500,523) and DBA-NE12 (50,494).\n- **Engines/components:** The coil springs of the front suspension, at the seat that holds them.\n- **Production window:** HE12 2016-08-25 to 2019-01-29, SNE12 2018-06-21 to 2019-01-29, E12 2012-07-25 to 2019-01-31, NE12 2012-07-25 to 2019-02-01. The chassis ranges are wider than the counts: HE12-000043 to HE12-249885, for example, holds 249,843 numbers for 185,206 cars.\n- **Markets:** Japan. Notes built after these dates and the later Note E13 have no row.",
+          "issue": "A front coil spring can rust and, at worst, break. Its shape does not let it sit steadily in the seat that holds it. When the car bounces hard, the spring shifts and rubs against the inside of the seat. The paint comes off there, and rust sets in.\n\nThe notice ends with the break. It does not say what a broken spring means for the driver.",
+          "checks": [
+            "First, enter the chassis number in Nissan's recall lookup and look for recall 4481. It lists Note e-POWER cars built from 25 August 2016 to 29 January 2019 and other Notes E12 built from 25 July 2012 to 1 February 2019, whose front coil springs can rust and at worst break. A repair done since 2026-04-01 is shown there as \"実施済\" (done).",
+            "If recall 4481 is listed without \"実施済\", look for proof of an earlier repair: a dealer record with the number 4481, or a recall sticker with this number near the striker of the driver's door. Repairs up to 2020-10-31 left such a sticker. Without proof, treat the recall as open and have it done before you take the car over. This is this project's advice; the repair is free.",
+            "For a repair up to March 2026, Nissan's drawing for recall 4481 also shows a silver sticker to the right of the model number plate. It carries no number: on Notes without e-POWER built in July to November 2013, recall 3595 (start button) leaves the same one. Yellow stickers in this place belong to other recalls, such as 5350 and 5352 of the Note e-POWER. For a repair done since 2026-04-01, \"実施済\" (done) in Nissan's lookup takes the place of the silver sticker.",
+            "At the viewing, look at the car from the front on level ground, and listen for a knocking noise on bumps during the test drive. If one side sits lower or the front knocks, have the front suspension inspected before you buy. A Note without these signs can still have the old springs. This is this project's advice.",
+            "If there is a bang or a knocking noise at the front on the road and one side sits lower, stop in a safe place and do not drive on: the end of a broken spring can damage the tyre. This is this project's advice.",
+            "Do not go by the model year or the first registration. A car built in January 2019 can have been registered later. A chassis number inside a range is not proof that the car is covered."
+          ]
+        },
+        "ja": {
+          "title": "日産 ノート E12・ノート e-POWER（2019年初めまでに製作） — フロントのコイルスプリングのリコール（ばねが折れるおそれ）",
+          "path": "data/known-issues/nissan-note-e12-front-coil-spring.ja.html",
+          "scope": "- **車種:** リコール4481（2019年4月11日届出）の対象は、ノートの745,372台です。e-POWERは、DAA-HE12が185,206台、DAA-SNE12が9,149台です。e-POWERでない車は、DBA-E12が500,523台、DBA-NE12が50,494台です。\n- **エンジン/部位:** 前輪のサスペンションのコイルスプリング（ばね）。問題は、ばねを受ける皿（スプリングシート）に収まる部分で起きます。\n- **生産時期:** HE12は2016年8月25日〜2019年1月29日、SNE12は2018年6月21日〜2019年1月29日、E12は2012年7月25日〜2019年1月31日、NE12は2012年7月25日〜2019年2月1日です。車台番号の範囲は、台数より広く取られています。たとえばHE12-000043〜HE12-249885には249,843の番号がありますが、対象は185,206台です。\n- **仕向け:** 日本。これより後に作られたノートと、次の世代のノートE13の行はありません。",
+          "issue": "前輪のばねが錆び、最悪の場合は折れるおそれがあります。ばねの形が合っておらず、受け皿の中で安定しません。車が大きく弾むと、ばねが動いて受け皿の内側にこすれます。そこの塗装がはがれ、錆が始まります。\n\n届出に書かれているのは、折れるところまでです。運転にどう影響するかは、説明されていません。",
+          "checks": [
+            "まず、日産のリコール対象検索に車台番号を入力し、リコール4481を探す。対象は、2016年8月25日〜2019年1月29日に作られたノート e-POWERと、2012年7月25日〜2019年2月1日に作られたほかのノートE12で、前のコイルスプリングが錆び、最悪の場合は折れるおそれがある。2026年4月1日以降に行った改善は「実施済」と表示される。",
+            "4481が「実施済」の表示なしで出てきたら、それより前に改善を受けた証拠を探す。4481の番号が入った販売店の作業記録か、運転席ドアの開口部にある金具の近くに貼られた、同じ番号のリコールステッカーである。このステッカーは、2020年10月31日までの改善で貼られた。証拠がなければ未実施と考え、引き渡しの前に直してもらう。これは本プロジェクトの助言である。修理は無料。",
+            "2026年3月までの改善について、リコール4481の図には、モデルナンバープレートの右側に貼る銀色のステッカーも示されている。番号は書かれていない。2013年7月〜11月に作られた、e-POWERでないノートでは、リコール3595（スタートボタン）でも同じステッカーを貼る。同じ場所の黄色いシールは、ノート e-POWERの5350や5352など、ほかのリコールの目印である。2026年4月1日以降の改善では、銀色のステッカーの代わりに、日産の検索の「実施済」が目印になる。",
+            "現車確認では、平らな場所で車を正面から見る。試乗では、段差で前からゴトゴトという音がしないかを聞く。片側だけ低い、または音がするなら、買う前に前のサスペンションを点検してもらう。どちらもなくても、ばねが対策品に替わっているとは限らない。これは本プロジェクトの助言である。",
+            "走行中に前から大きな音やゴトゴトという音がして、片側が低くなったら、安全な場所に止め、走り続けない。折れたばねの端がタイヤを傷つけるおそれがある。これは本プロジェクトの助言である。",
+            "年式や初度登録の時期だけで判断しない。2019年1月に作られた車が、それより後に登録されていることもある。車台番号が範囲内でも、対象とは限らない。"
           ]
         }
       }

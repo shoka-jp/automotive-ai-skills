@@ -2041,3 +2041,29 @@ entries:
     files:
       en: honda-freed-gb5-gb8-front-seat-belt.md
       ja: honda-freed-gb5-gb8-front-seat-belt.ja.md
+  - id: nissan-note-e12-front-coil-spring
+    title: Nissan Note E12 and Note e-POWER built up to early 2019 — front coil spring recall (spring may break)
+    make: Nissan
+    platform: HE12 / SNE12 / E12 / NE12
+    models: Note e-POWER; Note
+    years: 2012-2019 (July 2012 to February 2019 builds; e-POWER from August 2016)
+    severity: major
+    tags:
+    - suspension
+    - coil-spring
+    - corrosion
+    - recall
+    - hybrid
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '4481'
+    filed:
+      '4481': '2019-04-11'
+    source_urls:
+    - https://www.nissan.co.jp/RECALL/DATA/report4481.html
+    last_verified: '2026-12-23'
+    files:
+      en: nissan-note-e12-front-coil-spring.md
+      ja: nissan-note-e12-front-coil-spring.ja.md

@@ -592,6 +592,16 @@ class Matching(unittest.TestCase):
         for number in ('4164', '4517'):
             self.assertEqual(campaigns[number], ['nissan-serena-c26-power-distributor'], number)
 
+    def test_nissan_4481_rows_match_the_note_e_power_only(self):
+        # Front coil springs: four rows; the Note without e-POWER has no profile.
+        nissan = lambda code, start, end: {**self.row(code, start, end), 'maker': '日産'}
+        rows = [nissan('DAA-HE12', '2016-08-25', '2019-01-29'), nissan('DAA-SNE12', '2018-06-21', '2019-01-29')]
+        self.assertEqual({(h['profile'], h['code'], h['overlap']) for h in rw.match_profiles(rows, self.profiles)},
+                         {('note-e12-epower', 'HE12', True), ('note-e12-epower', 'SNE12', True)})
+        others = [nissan('DBA-E12', '2012-07-25', '2019-01-31'), nissan('DBA-NE12', '2012-07-25', '2019-02-01')]
+        self.assertEqual(rw.match_profiles(others, self.profiles), [])
+        self.assertEqual(rw.indexed_campaigns(rw.repo_index())['4481'], ['nissan-note-e12-front-coil-spring'])
+
     def test_nissan_3595_rows_match_five_serena_codes_and_not_the_note_e_power(self):
         # Recall 3595 (start button): the five Serena rows and the two Note rows; the Note e-POWER (HE12) is another type.
         nissan = lambda code, start, end: {**self.row(code, start, end), 'maker': '日産'}

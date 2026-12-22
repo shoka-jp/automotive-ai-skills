@@ -1663,7 +1663,12 @@ profiles:
   entry_ids:
   - nissan-epower-blowby-hose
   - nissan-epower-vcm-cruise-control
+  - nissan-note-e12-front-coil-spring
   entry_windows:
+    # 4481 rows: HE12 2016-08-25 to 2019-01-29, SNE12 2018-06-21 to 2019-01-29. The Note without e-POWER has no profile.
+    nissan-note-e12-front-coil-spring:
+    - {code: HE12, years: [2016, 2019]}
+    - {code: SNE12, years: [2018, 2019]}
     # 5352 rows: HE12 from 2017-08-21.
     nissan-epower-vcm-cruise-control:
     - code: HE12
