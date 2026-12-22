@@ -76,6 +76,7 @@ details { font-size: 13px; } summary { cursor: pointer; color: var(--blue); font
 .recall-lookup > a { display: block; padding: 6px 0; font-size: 15px; font-weight: 650; line-height: 1.5; }
 #overview a { display: block; color: var(--ink-soft); text-decoration: none; }
 #overview strong { color: var(--blue); text-decoration: underline; }
+#overview p a { font-size: 12px; color: var(--blue); text-decoration: underline; }
 #share-value { margin: 0 0 16px; font-size: 11px; }
 #status { margin: 16px 0; color: var(--blue); font-size: 12px; min-height: 20px; }
 .after-use { margin-top: 24px; padding: 18px; background: var(--paper); border: 1px dashed var(--rule); border-radius: 8px; }

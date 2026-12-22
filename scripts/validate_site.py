@@ -10,7 +10,7 @@ import sys
 from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import unquote, urljoin, urlsplit
+from urllib.parse import parse_qs, unquote, urljoin, urlsplit
 from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -79,6 +79,12 @@ class Page(HTMLParser):
             self.in_json = False
 
 
+def links_without_market(page):
+    """A link that opens the vehicle brief with a car has to name the market too: without it the checklist is empty."""
+    queries = [(href, parse_qs(urlsplit(href).query)) for href in page.hrefs if 'tools/vehicle-brief' in href]
+    return [href for href, query in queries if 'vehicle' in query and 'market' not in query]
+
+
 def car_problems(pages, data):
     """Each car in _data/cars.json has a complete page in both languages, and the lists and its entries lead there."""
     problems = []
@@ -97,11 +103,11 @@ def car_problems(pages, data):
             entries = {item['entry']: data['entries'][item['entry']][lang]['url'].lstrip('/') for item in car['items']}
             for entry, url in entries.items():
                 need(path, f'no link to the entry {entry}', BASE + url in page.hrefs)
-            for number in (notice['id'] for item in car['items'] for notice in item.get('notices', [])):
+            for number in (notice['id'] for item in car['items'] for group in item['groups'] for notice in group['notices']):
                 need(path, f'notice {number} is missing', number in page.source)
             for code in (code for row in car['codes'] for code in row['codes']):
                 need(path, f'no link to the official list for {code}', data['official'] + code in page.hrefs)
-            need(path, 'no link to the builder with this car', f'{BASE}tools/vehicle-brief{suffix}.html?vehicle={key}&task=buy' in page.hrefs)
+            need(path, 'no link to the builder with this car', f'{BASE}tools/vehicle-brief{suffix}.html?vehicle={key}&task=buy&market=Japan' in page.hrefs)
             for source in (*lists, *entries.values()):
                 need(source, f'no link to {path}', source in pages and BASE + path in pages[source].hrefs)
     return problems
@@ -158,6 +164,8 @@ def check_site(root):
                 fragment = unquote(urlsplit(url).fragment)
                 if fragment and fragment not in pages[target].ids:
                     fail(path, f'missing anchor: {href}')
+        for href in links_without_market(page):
+            fail(path, f'link opens the vehicle brief with a car, but without market=Japan: {href}')
         for href, lang in page.menu:
             target = pages.get(local_path(urljoin(public, href)))
             if target and target.lang != (lang or page.lang):

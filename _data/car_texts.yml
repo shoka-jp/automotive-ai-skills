@@ -7,14 +7,16 @@ en:
   builder: /tools/vehicle-brief.html
   colon: ": "
   joiner: ", "
-  between: "; "
   dash: –
-  open: " ("
-  close: ")"
   built: "built "
   built_after: ""
-  filed: ", filed "
-  filed_after: ""
+  plural: s
+  filed: " (filed "
+  filed_after: ")"
+  date: " ("
+  date_after: ")"
+  versions:
+    hybrid: hybrid
   kinds:
     recall: Recall
     improvement_measure: Improvement measure
@@ -22,44 +24,49 @@ en:
     warranty_extension: Warranty extension
     manufacturer_specification: Manufacturer information
   notes:
-    improvement_measure: Not a recall, but also filed with the ministry and repaired free of charge.
+    improvement_measure: Not a recall, but also filed with the transport ministry and repaired free of charge.
     service_campaign: Not a recall.
     warranty_extension: Not a recall.
     manufacturer_specification: Not a recall and no proof of a common fault.
-  lead: Recalls and similar notices for this car that we have checked against the official sources, the newest first. The list is not complete, so compare it with the official one.
-  lead_none: We have not checked a recall for this car yet. That does not mean that there is none, so look at the official list. What we have checked stands below.
-  official: The ministry's official list
-  official_text: Choose the model code of your car. The page is in Japanese and shows 0 件 (0 results) until its rows appear. The years are the build years that this page covers.
+  lead: Recalls and similar notices, checked with official sources. The list is not complete.
+  lead_none: We have not checked a recall for this car yet. That does not mean that there is none.
+  ask: Ask the seller
+  ask_number: “What is the chassis number?”
+  ask_work: “Do you have records for these COUNT notices?”
+  ask_work_one: “Do you have a record for this notice?”
+  proof: The record of the work has to name the notice number. “All recalls are done” is not proof.
   brief: Make a checklist for this car
-  notices: Recalls and other notices, newest first
+  official: List of Japan's transport ministry
+  official_text: "Choose the model code on the registration certificate. The list is in Japanese and shows 0 件 (0 results) until its rows appear. Other cars are mixed in: check the model name, also on the next pages. Recent notices can be missing."
+  years_text: The codes and years are those that we have checked for this page. Cars with other codes or years can have recalls too. A car registered in 2014 may have been built in 2013.
+  notices: Recalls and notices
   notices_none: What we have checked
+  order: The newest first.
+  order_unnumbered: The newest first, those without a number last.
   about: Affected cars
-  first: First check
-  full: Read the full reference
-  check: Does it apply to your car?
-  steps:
-  - Neither the model code nor the build year decides it. Give the chassis number to a dealer or enter it in the maker's recall search.
-  - The years are the build years that a notice can cover, counted widely; the exact dates are in the full reference. A car can be registered in the year after it was built.
-  - Ask for a record that names the notice number. “All recalls are done” is not proof.
-  - Finding nothing here or in the official list does not mean that there is no recall. Recent notices can be missing.
+  first: What to check
+  full: Full reference
   related: Other generations and close relatives
   checked: Sources checked
   until: " to "
   pages: Pages by car
+  list_years: The years are the build years of the notices that we have checked, not those of the whole model.
 ja:
   index: 車種別のリコール
   index_url: /cars/README.ja.html
   builder: /tools/vehicle-brief.ja.html
   colon: ：
   joiner: ・
-  between: 、
   dash: 〜
-  open: （
-  close: ）
   built: ""
   built_after: 年製
+  plural: ""
   filed: （
   filed_after: 届出）
+  date: （
+  date_after: ）
+  versions:
+    hybrid: ハイブリッド
   kinds:
     recall: リコール
     improvement_measure: 改善対策
@@ -71,23 +78,26 @@ ja:
     service_campaign: リコールではありません。
     warranty_extension: リコールではありません。
     manufacturer_specification: リコールではなく、多発故障の認定でもありません。
-  lead: この車のリコールなどのうち、公式の資料で内容を確かめたものを、新しい順に並べています。すべてではないので、公式の一覧とも見比べてください。
-  lead_none: この車のリコールは、まだ確認していません。リコールがないという意味ではないので、公式の一覧を見てください。確認した資料は下にあります。
-  official: 国土交通省の公式の一覧
-  official_text: 車検証の型式を選んでください。表が出るまでは「0 件」と表示されます。製造年は、このページで扱う範囲です。
+  lead: 公式の資料で内容を確かめた、この車のリコールなどです。すべてではありません。
+  lead_none: この車のリコールは、まだ確認していません。リコールがないという意味ではありません。
+  ask: 売主に聞くこと
+  ask_number: 「車台番号を教えてください」
+  ask_work: 「このCOUNT件の作業記録はありますか」
+  ask_work_one: 「この作業の記録はありますか」
+  proof: 届出番号が書かれた記録が必要です。「全部済んでいます」だけでは足りません。
   brief: この車のチェックリストを作る
-  notices: 確認したリコールなど（新しい順）
+  official: 国土交通省の公式の一覧
+  official_text: 車検証の型式を選んでください（表が出るまでは「0 件」と出ます）。別の車も混ざるので、通称名（車名）を確かめ、次のページも見てください。最近の届出は載っていないことがあります。
+  years_text: 型式と年は、このページで確認した範囲です。ほかの型式や年の車にも、リコールがありえます。2014年に登録された車が、2013年製のこともあります。
+  notices: 確認したリコールなど
   notices_none: 確認した資料
+  order: 届出の新しい順です。
+  order_unnumbered: 届出の新しい順です（番号のないものは最後）。
   about: 対象の車
-  first: 最初に確かめること
-  full: 資料の全文を読む
-  check: 自分の車が対象かを調べる
-  steps:
-  - 型式や製造年だけでは決まりません。車台番号を販売店に伝えるか、メーカーのリコール検索に入力してください。
-  - 年は、届出の対象になりうる製造年を広めに示したものです。正確な期間は資料の全文にあります。製造の翌年に登録された車もあります。
-  - 届出番号が書かれた作業の記録を見せてもらってください。「リコールは全部済んでいる」という説明だけでは足りません。
-  - ここや公式の一覧で見つからなくても、リコールがないとは言えません。最近の届出は、まだ載っていないことがあります。
+  first: 確かめること
+  full: 資料の全文
   related: ほかの世代・近い車種
   checked: 出典確認日
   until: 〜
   pages: 車種別のページ
+  list_years: 年は、確認した届出の対象になった製造年です。その車種が作られた期間ではありません。

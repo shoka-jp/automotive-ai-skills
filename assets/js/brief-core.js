@@ -181,6 +181,7 @@ export const messages = {
     official: 'Official recall list (Japanese)',
     'official-note': 'The transport ministry lists recalls and improvement measures for cars sold in Japan. Wait until rows appear or the page says 該当するリコール届出情報はありません (nothing found); before that it shows 0 件 (0 results). Check the model name in each row, because other vehicles with a similar code appear too. In the notice number, リ stands for a recall and 改 for an improvement measure. The first page shows ten rows, and recent notices may still be missing. Nothing found does not mean that there is no recall.',
     'official-code': 'Notices for model code', 'official-search': 'Search with the full model code from the registration (with DBA- or similar)',
+    'car-page': 'All checked notices for this car, with codes and build years',
     'official-ai': 'A fetched copy of the official recall list shows 0 件 (0 results) even when there are notices. Never take it for “no recalls”; ask the user to open the list.',
     'lookup-ai': 'Never ask for the VIN or chassis number. Ask the user to enter it on the maker’s lookup page and to tell you only the result.',
     'listed-code': 'The code CODE is in the list of reviewed vehicles as “NAME”. If that is your car, choose it there.',
@@ -204,6 +205,7 @@ export const messages = {
     official: '公式のリコール一覧',
     'official-note': '日本で販売された車のリコールと改善対策は、国土交通省の一覧で確認できます。表が出るか「該当するリコール届出情報はありません」と出るまで待ってください（それまでは「0 件」と表示されます）。似た型式の別の車も載るので、通称名（車名）を確かめてください。届出番号の「リ」はリコール、「改」は改善対策です。1ページ目は10件までで、最近の届出はまだ載っていないことがあります。見つからなくても、リコールがないとは言えません。',
     'official-code': '型式ごとの届出一覧', 'official-search': '車検証の型式で検索（「DBA-」なども含めて入力）',
+    'car-page': 'この車のリコールなどの一覧（型式・製造年つき）',
     'official-ai': '公式のリコール一覧は、ページを取得しただけでは、届出があっても「0 件」に見えます。それを「リコールなし」と扱わず、利用者に一覧を開いて確認してもらってください。',
     'lookup-ai': 'VINや車台番号を尋ねないでください。メーカーの検索ページで調べてもらい、結果だけを教えてもらってください。',
     'listed-code': '型式 CODE は、確認済みの車種では「NAME」に載っています。その車なら、車種プロフィールから選んでください。',
@@ -351,7 +353,9 @@ export function makeBrief(data, input, options = {}) {
     ...omitted.map(entry => `- ${entry.localized[lang].title}` +
       (entry.notices.length ? (ja ? `（届出番号 ${numbers(entry)}）` : ` (notice ${numbers(entry)})`) : '') +
       ` — ${SITE}${entry.localized[lang].path}`)] : [];
-  const references = full => ['', ja ? '## 車種別資料の選択結果' : '## Reference selection', ...notes,
+  // The brief has what fits the code and the year entered. The page of the car has all of it.
+  const page = result.profile && input.market !== 'other' ? { label: messages[lang]['car-page'], path: `cars/${result.profile.id}${ja ? '.ja' : ''}.html` } : null;
+  const references = full => ['', ja ? '## 車種別資料の選択結果' : '## Reference selection', ...notes, ...(page ? [`${page.label}: ${SITE}${page.path}`] : []),
     ...overview, ...(overview.length && !full ? ['', messages[lang].details] : []),
     ...(official ? ['', `### ${messages[lang].official}`, messages[lang]['official-note'],
       ...official.map(l => `- ${messages[lang]['official-code']} ${l.code}: ${l.url}`), `- ${messages[lang]['official-search']}: ${RECALL_SEARCH}`] : []),
@@ -363,7 +367,7 @@ export function makeBrief(data, input, options = {}) {
   const worksheet = [`# ${ja ? '車両確認チェックリスト' : 'Vehicle checklist'}`, ...context, ...checklist, ...references(false),
     '', ja ? 'このチェックリストは入力と既存資料を整理したものです。AI診断・公式の対象照会・実車点検は実行していません。共有前に個人情報を除いてください。' : 'This checklist organizes your input and existing references. It does not run an AI diagnosis, official eligibility lookup, or vehicle inspection. Remove personal information before sharing.',
     `Automotive AI Skills · ${REPO}`];
-  return { ...result, workflow, lang, notes, lookup, official, text: lines.join('\n') + '\n', worksheetText: worksheet.join('\n') + '\n' };
+  return { ...result, workflow, lang, notes, lookup, official, page, text: lines.join('\n') + '\n', worksheetText: worksheet.join('\n') + '\n' };
 }
 
 /** Share only reviewed preset identifiers, never free text or vehicle history. */
@@ -373,12 +377,14 @@ export function shareURL(data, input, base = SITE) {
   const url = new URL(path, base);
   if (profile) url.searchParams.set('vehicle', profile.id);
   if (data.workflows.some(w => w.id === input.task)) url.searchParams.set('task', input.task);
+  if (input.market === 'Japan') url.searchParams.set('market', 'Japan');
   return url.href;
 }
 
 export function readPreset(data, search) {
   const params = new URLSearchParams(search);
-  const profile = data.profiles.find(p => p.id === params.get('vehicle'));
+  const id = params.get('vehicle'), profile = data.profiles.find(p => p.id === (data.former_ids[id] ?? id));
   const task = data.workflows.find(w => w.id === params.get('task'));
-  return { vehicle: profile?.id ?? '', task: task?.id ?? 'buy' };
+  // The references need an explicit market. Any other value stays open, so that the reader chooses.
+  return { vehicle: profile?.id ?? '', task: task?.id ?? 'buy', market: params.get('market') === 'Japan' ? 'Japan' : 'unknown' };
 }

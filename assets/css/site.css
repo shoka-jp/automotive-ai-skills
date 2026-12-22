@@ -13,6 +13,7 @@
   --blue: #2456a6;
   --blue-deep: #193d78;
   --orange: #e8541e;
+  --orange-text: #c2410c; /* for small text: 4.7:1 on paper, where --orange has 3.4:1 */
   --rule: #c9cdc6;
   --rule-strong: #1a2028;
   --code-bg: #1a2028;
@@ -37,6 +38,7 @@
   --blue: #7aa5ee;
   --blue-deep: #a9c5f5;
   --orange: #ff7038;
+  --orange-text: #ff7038;
   --rule: #2b333d;
   --rule-strong: #d6dad1;
   --code-bg: #0b0e13;
@@ -476,7 +478,7 @@ a:hover { color: var(--blue-deep); }
   font-size: 0.75rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--orange);
+  color: var(--orange-text);
   margin: 0 0 0.6rem;
 }
 .res-block ul { list-style: none; margin: 0; padding: 0; }
@@ -521,20 +523,29 @@ a:hover { color: var(--blue-deep); }
 
 /* ---------- car pages (_layouts/car.html) ---------- */
 
-.car-crumbs, .car-note { font-size: 0.86rem; line-height: 1.55; }
+/* Names such as eK, i-DCD and e-POWER keep their letters. */
+.doc.names h1 { text-transform: none; }
+.car-crumbs, .car-note, .car-box p, .car-box li { font-size: 0.86rem; line-height: 1.55; }
 .doc .car-crumbs { margin: 0 0 0.7rem; }
 .doc .car-crumbs, .doc .car-note { color: var(--grease); }
-.car-official { margin: 1.3rem 0; padding: 0.9rem 1rem 1rem; border: 1px solid var(--rule); background: var(--paper-raised); }
-.car-official p { margin: 0; }
-.car-official ul { list-style: none; margin: 0.6rem 0 0.7rem; padding: 0; }
+.car-box { margin: 0.9rem 0; padding: 0.9rem 1rem 1rem; border: 1px solid var(--rule); background: var(--paper-raised); }
+.car-box p { margin: 0.5rem 0 0; }
+.car-box p:first-child { margin: 0; }
+.car-box strong { font-size: 1rem; }
+.car-box ul { list-style: none; margin: 0.3rem 0 0; padding: 0; }
+.car-lookup p:nth-child(2) a, .car-official .code { display: inline-block; font-weight: 600; padding: 0.3rem 0.6rem; border: 1px solid var(--blue); border-radius: 4px; text-decoration: none; }
+.car-lookup p:nth-child(2) a:hover, .car-official .code:hover { background: var(--card-hover); border-color: var(--orange); }
+.car-lookup .btn { display: inline-block; }
+.car-lookup li { font-weight: 600; color: var(--ink); }
+.car-official .code { font-family: var(--mono); }
+.car-official ul { margin: 0.6rem 0 0; }
 .car-official li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 0 0 0.5rem; }
-.car-official .code { font-family: var(--mono); font-weight: 600; padding: 0.3rem 0.6rem; border: 1px solid var(--blue); border-radius: 4px; text-decoration: none; }
-.car-official .code:hover { background: var(--card-hover); border-color: var(--orange); }
+.car-official li span { font-size: 0.95rem; }
+.doc .car-box + h2 { margin: 1.3rem 0 0.5rem; }
+.doc h2 + .car-note { margin: 0 0 0.7rem; }
 .car-list span { white-space: nowrap; }
 .car-notices { list-style: none; margin: 0; padding: 0; }
-.car-notices > li { margin: 0 0 1rem; padding: 1rem 1.1rem 1.1rem; border: 1px solid var(--rule); border-left: 4px solid var(--blue); background: var(--paper-raised); }
+.car-notices > li { margin: 0 0 0.8rem; padding: 0.9rem 1.1rem 1rem; border: 1px solid var(--rule); border-left: 4px solid var(--blue); background: var(--paper-raised); }
 .car-notices h3 { margin: 0 0 0.6rem; font-family: var(--body); font-size: 1.08rem; line-height: 1.45; letter-spacing: 0; }
 .car-notices p { margin: 0.6rem 0 0; }
-.car-notices ul { list-style: none; margin: 0; padding: 0; }
-.car-notices ul li + li { margin-top: 0.4rem; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } body { transition: none; } }

@@ -10,6 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = '_data/cars.json'
+LIST = {'en': ('/cars/', 'Recalls by car'), 'ja': ('/cars/README.ja.html', '車種別のリコール')}
 # The usual order in Japan. Other makers follow by name.
 MAKERS = ('Toyota', 'Nissan', 'Honda', 'Mazda', 'Subaru', 'Suzuki', 'Mitsubishi', 'Daihatsu')
 KINDS = {
@@ -22,14 +23,19 @@ KINDS = {
 OFFICIAL = 'https://renrakuda.mlit.go.jp/renrakuda/ris-search-result-car.html?selCarTp=1&model_name=-'
 
 
-def by_years(rows):
-    """Codes with the same build years stand together: [{'codes': ['JF3', 'JF4'], 'years': [[2017, 2023]]}]."""
-    years, groups = {}, {}
+def by_years(rows, versions=None, split=False):
+    """Codes with the same build years stand together: [{'codes': ['JF3', 'JF4'], 'years': [[2017, 2023]]}]. A word such as
+    hybrid stands with them if it is true for all of them. With split, each version has a row of its own."""
+    versions, years, groups, found = versions or {}, {}, {}, []
     for row in rows:
         years.setdefault(row['code'], []).append(tuple(row['years']))
     for code, own in years.items():
-        groups.setdefault(tuple(own), []).append(code)
-    return [{'codes': codes, 'years': [list(pair) for pair in own]} for own, codes in groups.items()]
+        groups.setdefault((tuple(own), versions.get(code) if split else None), []).append(code)
+    for (own, _), codes in groups.items():
+        words = {versions.get(code) for code in codes}
+        word = words.pop() if len(words) == 1 else None
+        found.append({'codes': codes, 'years': [list(pair) for pair in own], **({'version': word} if word else {})})
+    return found
 
 
 def ends(values):
@@ -38,21 +44,26 @@ def ends(values):
     return [values[0], values[-1]] if len(values) > 1 else values
 
 
-def references(profile, entries):
+def references(profile, entries, versions):
     """What the page lists: the newest notice first, references without a number last. A notice without a row for
-    this car is left out. Each one has the codes and build years of its rows."""
+    this car is left out. Notices for the same codes and build years stand together."""
     found = []
     for key in profile['entry_ids']:
         rows = profile.get('entry_windows', {}).get(key) or profile['variants']
         filed, each = entries[key]['filed'], profile.get('notice_windows', {}).get(key)
-        if not filed:
-            found.append(('', {'entry': key, 'rows': by_years(rows)}))
-            continue
-        own = {number: each[number] if each else rows for number in filed}
-        notices = sorted((number for number in filed if own[number]), key=filed.get, reverse=True)
-        found.append((filed[notices[0]], {'entry': key, 'notices': [
-            {'id': number, 'filed': filed[number], 'rows': by_years(own[number])} for number in notices]}))
+        own = {number: by_years(each[number] if each else rows, versions) for number in filed}
+        groups = [] if filed else [{'rows': by_years(rows, versions), 'notices': []}]
+        for number in sorted((number for number in filed if own[number]), key=filed.get, reverse=True):
+            group = next((group for group in groups if group['rows'] == own[number]), None)
+            if not group:
+                groups.append(group := {'rows': own[number], 'notices': []})
+            group['notices'].append({'id': number, 'filed': filed[number]})
+        found.append((groups[0]['notices'][0]['filed'] if filed else '', {'entry': key, 'groups': groups}))
     return [item for _, item in sorted(found, key=lambda pair: pair[0], reverse=True)]
+
+
+def notices(item):
+    return sorted((notice for group in item['groups'] for notice in group['notices']), key=lambda notice: notice['filed'], reverse=True)
 
 
 def model_names(profile):
@@ -81,7 +92,7 @@ def split_title(entry, lang):
 
 
 def car_data(bundle):
-    profiles, entries = bundle['profiles'], bundle['entries']
+    profiles, entries, former = bundle['profiles'], bundle['entries'], bundle.get('former_ids') or {}
     names = {p['id']: model_names(p) for p in profiles}
     makers, cars = {}, {}
     for profile in profiles:
@@ -93,11 +104,15 @@ def car_data(bundle):
         others = [p for p in profiles if p['id'] != key]
         family = [p['id'] for p in others if same_model(names[key], names[p['id']])]
         twins = [p['id'] for p in others if p['id'] not in family and set(p['entry_ids']) == set(profile['entry_ids'])]
-        items = references(profile, entries)
+        versions = {variant['code']: variant.get('version') for variant in profile['variants']}
+        items = references(profile, entries, versions)
         cars[key] = {
-            'label': label, 'maker': maker, 'codes': by_years(profile['variants']),
+            'label': label, 'maker': maker, 'codes': by_years(profile['variants'], versions, split=True),
             'built': ends(year for variant in profile['variants'] for year in variant['years']),
-            'filed': any('notices' in item for item in items), 'items': items, 'related': family + twins,
+            'filed': any(notices(item) for item in items), 'unnumbered': not all(notices(item) for item in items),
+            # The buyer asks for the records of so many pieces of work.
+            'work': sum(entries[item['entry']]['evidence_type'] != 'manufacturer_specification' for item in items),
+            'items': items, 'related': family + twins,
             'checked': ends(entries[item['entry']]['last_verified'] for item in items),
         }
     used = {}
@@ -108,7 +123,10 @@ def car_data(bundle):
             used[key][lang] = {'cars': about, 'event': event, 'check': text['checks'][0], 'url': '/' + text['path']}
     for group in makers.values():
         group['cars'].sort(key=lambda key: cars[key]['label']['en'])
-    return {'official': OFFICIAL, 'makers': [makers[name] for name in sorted(makers, key=maker_order)], 'cars': cars, 'entries': used}
+    for old, new in former.items():
+        assert old not in cars and (new is None or new in cars), (
+            f'former_ids in data/vehicle-profiles.yaml has {old}: {new}. It leads from an id that is gone to one that exists, or to null for the list of cars')
+    return {'official': OFFICIAL, 'makers': [makers[name] for name in sorted(makers, key=maker_order)], 'cars': cars, 'entries': used, 'former': former}
 
 
 def title(data, key, lang):
@@ -123,7 +141,7 @@ def description(data, key, lang):
     car, ja = data['cars'][key], lang == 'ja'
     kinds = {}
     for item in car['items']:
-        kinds.setdefault(data['entries'][item['entry']]['kind'], []).extend(n['id'].removeprefix('改-') for n in item.get('notices', []))
+        kinds.setdefault(data['entries'][item['entry']]['kind'], []).extend(n['id'].removeprefix('改-') for n in notices(item))
     parts = []
     for kind, numbers in kinds.items():
         name, more = KINDS[kind][ja], len(numbers) > 4
@@ -142,12 +160,16 @@ def description(data, key, lang):
 def pages(data):
     """{file: front matter}. JSON strings are valid YAML, and they keep the car "86" a text."""
     files = {}
-    for key in data['cars']:
-        for lang, suffix in (('en', ''), ('ja', '.ja')):
-            values = {'layout': 'car', 'car': key, 'title': title(data, key, lang), 'description': description(data, key, lang)}
-            lines = [f'{name}: {json.dumps(value, ensure_ascii=False)}' for name, value in values.items()]
-            files[f'cars/{key}{suffix}.md'] = '\n'.join(['---', '# Made by scripts/build_brief_data.py. Do not edit.', *lines, '---', ''])
-    return files
+    for lang, suffix in (('en', ''), ('ja', '.ja')):
+        for key in data['cars']:
+            files[f'cars/{key}{suffix}.md'] = {'layout': 'car', 'car': key, 'title': title(data, key, lang), 'description': description(data, key, lang)}
+        for old, new in data['former'].items():
+            to, name = (f'/cars/{new}{suffix}.html', title(data, new, lang)) if new else LIST[lang]
+            files[f'cars/{old}{suffix}.md'] = {'layout': 'moved', 'to': to, 'title': name, 'noindex': True,
+                                               'description': 'このページは移動しました。' if lang == 'ja' else 'This page has moved.'}
+    return {name: '\n'.join(['---', '# Made by scripts/build_brief_data.py. Do not edit.',
+                             *(f'{key}: {json.dumps(value, ensure_ascii=False)}' for key, value in values.items()), '---', ''])
+            for name, values in files.items()}
 
 
 def lines(data):
@@ -165,8 +187,18 @@ def lines(data):
     return '{\n ' + ',\n '.join(blocks) + '\n}\n'
 
 
-def files(bundle):
+def published(root):
+    """The ids that the last build gave a page. Read line by line, so that marks of a merge conflict do no harm."""
+    path = root / DATA
+    text = path.read_text(encoding='utf-8') if path.is_file() else ''
+    return set(re.findall(r'^  "([^"]+)": (?:\{"label"|"|null)', text, re.M))
+
+
+def files(bundle, root=ROOT):
     data = car_data(bundle)
+    for key in sorted(published(root) - {*data['cars'], *data['former']}):
+        raise AssertionError(f'cars/{key}.html is a public address, but {key} is gone from data/vehicle-profiles.yaml. '
+                             f'Write there under former_ids to which id its page leads now, or null for the list of cars')
     return {DATA: lines(data), **pages(data)}
 
 
@@ -177,14 +209,14 @@ def present(root):
 
 def outdated(bundle, root=ROOT):
     """The generated files that are missing, different or left over."""
-    wanted = files(bundle)
+    wanted = files(bundle, root)
     wrong = [name for name, text in wanted.items() if not (root / name).is_file() or (root / name).read_text(encoding='utf-8') != text]
     return wrong + sorted(present(root) - set(wanted))
 
 
 def write(bundle, root=ROOT):
     """Write what is outdated. Returns whether a page was added or removed."""
-    wanted, before = files(bundle), present(root)
+    wanted, before = files(bundle, root), present(root)
     for name in outdated(bundle, root):
         if name in wanted:
             (root / name).parent.mkdir(exist_ok=True)

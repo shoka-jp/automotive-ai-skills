@@ -22,7 +22,7 @@ An open-source collection of **AI skills for automotive diagnostics, maintenance
 
 ## Try it with your vehicle
 
-**[Open the Vehicle Brief Builder →](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html)** · [Try an N-BOX buying brief](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html?vehicle=nbox&task=buy) · [日本語](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.ja.html)
+**[Open the Vehicle Brief Builder →](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html)** · [Try an N-BOX buying brief](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html?vehicle=nbox&task=buy&market=Japan) · [日本語](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.ja.html)
 
 [![Choose a vehicle and task, check official sources, and copy a useful brief](./assets/vehicle-brief-overview.svg)](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html)
 

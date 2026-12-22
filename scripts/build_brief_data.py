@@ -89,7 +89,8 @@ def bundle_windows(profile):
 def build():
     rows = yaml.safe_load((ROOT / 'data/known-issues/index.yaml').read_text())['entries']
     index = {r['id']: r for r in rows}
-    profiles = yaml.safe_load((ROOT / 'data/vehicle-profiles.yaml').read_text())['profiles']
+    cars = yaml.safe_load((ROOT / 'data/vehicle-profiles.yaml').read_text())
+    profiles = cars['profiles']
     workflows = yaml.safe_load((ROOT / 'data/brief-workflows.yaml').read_text())['workflows']
     entries = {}
     for profile in profiles:
@@ -132,7 +133,7 @@ def build():
             assert isinstance(checks, list) and checks, f"{workflow['id']}/{lang}: needs checklist questions"
             assert all(isinstance(check, str) and check.strip() for check in checks)
         assert len(workflow['checks']['en']) == len(workflow['checks']['ja']), workflow['id']
-    return {'schema_version': 1, 'library_entry_count': len(rows), 'profiles': [bundle_windows(p) for p in profiles],
+    return {'schema_version': 1, 'library_entry_count': len(rows), 'former_ids': cars.get('former_ids') or {}, 'profiles': [bundle_windows(p) for p in profiles],
             'workflows': workflows, 'recall_lookups': build_recall_lookups.load(), 'entries': entries}
 
 

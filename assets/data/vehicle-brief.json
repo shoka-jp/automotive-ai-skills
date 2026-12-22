@@ -1,6 +1,7 @@
 {
   "schema_version": 1,
   "library_entry_count": 66,
+  "former_ids": {},
   "profiles": [
     {
       "id": "nbox",
@@ -375,6 +376,7 @@
         },
         {
           "code": "HC26",
+          "version": "hybrid",
           "years": [
             2012,
             2016
@@ -382,6 +384,7 @@
         },
         {
           "code": "HFC26",
+          "version": "hybrid",
           "years": [
             2012,
             2016
@@ -1265,6 +1268,7 @@
         },
         {
           "code": "GP5",
+          "version": "hybrid",
           "years": [
             2013,
             2019
@@ -1272,6 +1276,7 @@
         },
         {
           "code": "GP6",
+          "version": "hybrid",
           "years": [
             2014,
             2019
@@ -1619,6 +1624,7 @@
         },
         {
           "code": "GB7",
+          "version": "hybrid",
           "years": [
             2016,
             2022
@@ -1626,6 +1632,7 @@
         },
         {
           "code": "GB8",
+          "version": "hybrid",
           "years": [
             2016,
             2022
@@ -1837,6 +1844,7 @@
         },
         {
           "code": "RU3",
+          "version": "hybrid",
           "years": [
             2013,
             2021
@@ -1844,6 +1852,7 @@
         },
         {
           "code": "RU4",
+          "version": "hybrid",
           "years": [
             2013,
             2021
@@ -2326,6 +2335,7 @@
         },
         {
           "code": "RP5",
+          "version": "hybrid",
           "years": [
             2017,
             2021
@@ -2684,6 +2694,7 @@
         },
         {
           "code": "NHP170G",
+          "version": "hybrid",
           "years": [
             2015,
             2021
