@@ -94,6 +94,7 @@
 | [トヨタ ヴォクシー・ノア・エスクァイア 80系 — ハイブリッド車の燃料ポンプと前席のリコール（エンストや、走行中に背もたれが倒れるおそれ）](./toyota-voxy-noah-esquire-80-hybrid-pump-front-seats.ja.md)([EN](./toyota-voxy-noah-esquire-80-hybrid-pump-front-seats.md)) | 日本仕様：ハイブリッド車のZWR80G・ZWR80W（2013〜2018年製、燃料ポンプ）と、80系の6型式（2017年4月〜2018年5月製、前席）。アルファードとヴェルファイアのハイブリッド車も載っている。正確な製作範囲は本文参照 | 致命的 |
 | [トヨタ ヴォクシー・ノア・エスクァイア・シエンタ・プリウス（2015年製） — エアバッグのセンサーのリコール（エアバッグが正常に作動しないおそれ）](./toyota-voxy-noah-sienta-prius-airbag-sensors.ja.md)([EN](./toyota-voxy-noah-sienta-prius-airbag-sensors.md)) | 日本仕様：ヴォクシー・ノア・エスクァイアのZRR80G・ZRR80W・ZRR85G・ZRR85W・ZWR80G、シエンタのNHP170G・NSP170G・NSP172G・NCP175G、プリウスのZVW50・ZVW51・ZVW55（2015年5月〜12月製。4264はシエンタだけ。アルファード、ヴェルファイア、プロボックス、サクシード、レクサスも載っている。正確な製作範囲は本文参照） | 致命的 |
 | [トヨタ アクア、ヴォクシー・ノア・エスクァイア・シエンタのハイブリッド車（2020〜2021年製） — 電力変換モジュールのリコール（一時的に動力を失うおそれ）](./toyota-aqua-voxy-sienta-hybrid-power-module.ja.md)([EN](./toyota-aqua-voxy-sienta-hybrid-power-module.md)) | 日本仕様：アクアのNHP10（Lグレード）、ヴォクシー・ノア・エスクァイアのハイブリッド車のZWR80G・ZWR80W、シエンタ ハイブリッドのNHP170G（2020年12月〜2021年4月製。プロボックスのハイブリッド車、JPN TAXI、プリウスα、レクサス CT200h、ダイハツ メビウスも載っている。正確な製作範囲は本文参照） | 致命的 |
+| [トヨタ ヴォクシー・ノア・エスクァイア 80系のガソリン車（2019年8月〜9月製） — 後席シートベルトのリコール（ベルトがロックしないおそれ）](./toyota-voxy-noah-esquire-80-rear-seat-belts.ja.md)([EN](./toyota-voxy-noah-esquire-80-rear-seat-belts.md)) | 日本仕様：ZRR80G・ZRR80W・ZRR85G・ZRR85W（2019年8月21日〜9月9日製。アルファード、ヴェルファイア、カムリ、コースター、ダイハツ アルティス、日野 リエッセIIも載っている。正確な製作範囲は本文参照） | 致命的 |
 
 *(この一覧は手動管理です — エントリ追加のPRでは同時にこの表にも行を追加してください。)*
 

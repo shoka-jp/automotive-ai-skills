@@ -1605,3 +1605,27 @@ entries:
     files:
       en: toyota-aqua-voxy-sienta-hybrid-power-module.md
       ja: toyota-aqua-voxy-sienta-hybrid-power-module.ja.md
+  - id: toyota-voxy-noah-esquire-80-rear-seat-belts
+    title: Toyota Voxy, Noah and Esquire 80 series, petrol cars built in August and September 2019 — rear seat belt recall (belt may not lock)
+    make: Toyota
+    platform: ZRR80G / ZRR80W / ZRR85G / ZRR85W
+    models: Voxy, Noah and Esquire of the 80 series, petrol (the recall also lists the Alphard, Vellfire, Camry, Coaster, Daihatsu Altis and Hino Liesse II)
+    years: 2019 (August and September builds)
+    severity: critical
+    tags:
+    - seat-belt
+    - recall
+    - minivan
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '4625'
+    filed:
+      '4625': '2019-12-11'
+    source_urls:
+    - https://toyota.jp/recall/2019/1211_2.html
+    last_verified: '2026-12-23'
+    files:
+      en: toyota-voxy-noah-esquire-80-rear-seat-belts.md
+      ja: toyota-voxy-noah-esquire-80-rear-seat-belts.ja.md

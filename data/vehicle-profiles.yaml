@@ -992,7 +992,14 @@ profiles:
   - toyota-voxy-noah-esquire-80-hybrid-pump-front-seats
   - toyota-voxy-noah-sienta-prius-airbag-sensors
   - toyota-aqua-voxy-sienta-hybrid-power-module
+  - toyota-voxy-noah-esquire-80-rear-seat-belts
   entry_windows:
+    # 4625 rows: petrol only, 2019-08-21 to 2019-09-09 (ZRR80G) and to 2019-09-07 (ZRR80W, ZRR85G, ZRR85W).
+    toyota-voxy-noah-esquire-80-rear-seat-belts:
+    - {code: ZRR80G, years: [2019, 2019]}
+    - {code: ZRR80W, years: [2019, 2019]}
+    - {code: ZRR85G, years: [2019, 2019]}
+    - {code: ZRR85W, years: [2019, 2019]}
     # 4966 row: ZWR80G and ZWR80W (6AA-) 2021-02-08 to 2021-04-07.
     toyota-aqua-voxy-sienta-hybrid-power-module:
     - {code: ZWR80G, years: [2021, 2021]}

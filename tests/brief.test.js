@@ -978,6 +978,24 @@ test('Toyota recall 4966 (power conversion module) reaches the hybrids built at 
   for (const text of [/Notice IDs: 4966 \(filed 2021-06-01\)/, /recall 4966 lists only the L grade, but the lookup decides/, /Both complete the recall\./, /There is no recall sticker with the number/]) assert.match(brief('6AA-NHP10', '2020', 'en'), text);
   for (const text of [/届出番号: 4966（2021年6月1日届出）/, /番号の右下に黄色いペイント/, /警告灯を消しただけでは、修理にならない/]) assert.match(brief('6AA-ZWR80W', '2021', 'ja'), text);
 });
+test('Toyota recall 4625 (rear seat belts) stays with the petrol 80 series built in 2019', () => {
+  const entry = 'toyota-voxy-noah-esquire-80-rear-seat-belts';
+  const attached = (vehicle, year) => selectReferences(data, { vehicle, year: String(year), market: 'Japan' }).references.some(x => x.id === entry);
+  for (const code of ['ZRR80G', 'ZRR80W', 'ZRR85G', 'ZRR85W']) for (const year of [2017, 2018, 2019]) assert.equal(attached('DBA-' + code, year), year === 2019, code + '/' + year);
+  for (const code of ['ZWR80G', 'ZWR80W']) assert.ok(!attached('DAA-' + code, 2019), code);
+  const brief = lang => makeBrief(data, { vehicle: 'DBA-ZRR80W', year: '2019', market: 'Japan', task: 'buy', lang }, options).text;
+  for (const text of [/Notice IDs: 4625 \(filed 2019-12-11\)/, /leave the rear seats empty, and do not fasten a child seat with a rear belt/, /A belt that locks does not show that the recall was done/]) assert.match(brief('en'), text);
+  for (const text of [/届出番号: 4625（2019年12月11日届出）/, /後席には誰も乗せず、後席のベルトでチャイルドシートを固定することもしない/, /ロックしても、リコールが済んだ証拠にはならない/]) assert.match(brief('ja'), text);
+});
+test('the 80 series has an entry for each of the seven notices that the ministry lists for its codes, newest first', () => {
+  // Search of 2026-12-23 for each code: 5404, 4966, 4830, 4683, 4625, 4567 and 4185, and no improvement measure.
+  const ids = input => selectReferences(data, { market: 'Japan', ...input }).references.map(x => x.notices.map(n => n.id).join('+'));
+  assert.deepEqual(ids({ vehicle: 'voxy-noah-esquire-80' }), ['5404+4830+4683', '4966', '4625', '4567', '4185']);
+  assert.deepEqual(ids({ vehicle: 'ZRR80W', year: '2015' }), ['5404+4683', '4185']);
+  assert.deepEqual(ids({ vehicle: 'ZRR80W', year: '2018' }), ['5404+4830', '4567']);
+  assert.deepEqual(ids({ vehicle: 'ZWR80G', year: '2018' }), ['5404+4830', '4567']);
+  assert.deepEqual(ids({ vehicle: 'ZWR80G', year: '2021' }), ['4966']);
+});
 test('two-letter type prefixes of older cars are read, but only before a letter', () => {
   // Notice 5920 lists LA-SE3P and UA-GG3P. The code field used to answer that such a code does not match.
   for (const value of ['LA-SE3P', 'la-se3p', 'ＬＡ－ＳＥ３Ｐ']) {
