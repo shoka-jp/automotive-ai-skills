@@ -268,6 +268,12 @@ class Matching(unittest.TestCase):
         self.assertEqual(rw.match_profiles(others, self.profiles), [])
         self.assertEqual(rw.indexed_campaigns(rw.repo_index())['4522'], ['toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter'])
 
+    def test_toyota_4521_row_matches_the_hybrid_sienta(self):
+        # Water in the engine: one row, DAA-NHP170G.
+        rows = [{**self.row('DAA-NHP170G', '2015-05-07', '2018-09-03'), 'maker': 'トヨタ'}]
+        self.assertEqual([(h['profile'], h['code'], h['overlap']) for h in rw.match_profiles(rows, self.profiles)], [('sienta-170', 'NHP170G', True)])
+        self.assertEqual(rw.indexed_campaigns(rw.repo_index())['4521'], ['toyota-sienta-nhp170g-cowl-louver-water'])
+
     def test_subaru_4612_rows_match_the_e_boxer_profiles_only(self):
         # PCV valve: three rows, two of them with a profile.
         subaru = lambda code, start, end: {**self.row(code, start, end), 'maker': 'スバル'}

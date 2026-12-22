@@ -50,6 +50,6 @@ Japan-market 2017 Sienta Hybrid NHP170G with power sliding doors: what recall 54
 
 Sources checked: 2026-11-29. Recheck current official status. Buyer questions are this project's evidence-review workflow.
 
-Related entries: [recall 4522, DC-DC converter of the Sienta Hybrid built in 2018](./toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter.md)
+Related entries: [recall 4521, rainwater in the engine of the Sienta Hybrid](./toyota-sienta-nhp170g-cowl-louver-water.md) · [recall 4522, DC-DC converter of the Sienta Hybrid built in 2018](./toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter.md)
 
 [Recall checks](../../skills/vehicle-recall-checker/) · [Used-car inspection](../../skills/used-car-inspector/)

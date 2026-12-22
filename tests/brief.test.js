@@ -880,6 +880,19 @@ test('Toyota recall 4522 (DC-DC converter) covers the hybrid Aqua and Sienta bui
   for (const text of [/届出番号: 4522/, /届出番号: 5416/, /2019年6月26日届出/, /補機バッテリーの交換は、このリコールの作業ではない/,
     /シエンタ ハイブリッドでは、4521も探す/, /警告灯がついている車は、自分で運転して持ち込まない/]) assert.match(ja.text, text);
 });
+test('Toyota recall 4521 (water in the engine) covers the hybrid Sienta built 2015 to 2018 only', () => {
+  const entry = 'toyota-sienta-nhp170g-cowl-louver-water';
+  const ids = (vehicle, year) => selectReferences(data, { vehicle, year: String(year), market: 'Japan' }).references.map(x => x.id);
+  for (let year = 2015; year <= 2021; year += 1) {
+    assert.equal(ids('DAA-NHP170G', year).includes(entry), year <= 2018, String(year));
+    for (const type of ['DBA-NSP170G', '3BA-NSP172G', 'DBA-NCP175G']) assert.ok(!ids(type, year).includes(entry), type + '/' + year);
+  }
+  // Recalls 4521 and 4522 were filed on the same day for the same car, so each needs its own number, record and mark.
+  const brief = lang => makeBrief(data, { vehicle: 'DAA-NHP170G', year: '2018', market: 'Japan', task: 'buy', lang }, options).text;
+  for (const text of [/Notice IDs: 4521 \(filed 2019-06-26\)/, /Notice IDs: 4522 \(filed 2019-06-26\)/, /4522 has its paint on the right/,
+    /"The recall was done" is not an answer for a Sienta Hybrid/, /wait until it runs/]) assert.match(brief('en'), text);
+  for (const text of [/届出番号: 4521（2019年6月26日届出）/, /1桁目の左に黄色いペイント/, /4522は右、4185と4264は右上、4966は右下/, /かかるまで待つ/]) assert.match(brief('ja'), text);
+});
 test('two-letter type prefixes of older cars are read, but only before a letter', () => {
   // Notice 5920 lists LA-SE3P and UA-GG3P. The code field used to answer that such a code does not match.
   for (const value of ['LA-SE3P', 'la-se3p', 'ＬＡ－ＳＥ３Ｐ']) {

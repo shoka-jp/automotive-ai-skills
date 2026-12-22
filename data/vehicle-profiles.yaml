@@ -886,8 +886,15 @@ profiles:
     - 2021
   entry_ids:
   - toyota-sienta-170-parking-brake-pillar-clip
+  - toyota-sienta-nhp170g-cowl-louver-water
   - toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter
   entry_windows:
+    # 4521 row: NHP170G (DAA-) 2015-05-07 to 2018-09-03. The petrol codes have no row.
+    toyota-sienta-nhp170g-cowl-louver-water:
+    - code: NHP170G
+      years:
+      - 2015
+      - 2018
     # 4522 row: NHP170G (hybrid) 2018-02-06 to 2018-09-17. The petrol codes have no row.
     toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter:
     - code: NHP170G
