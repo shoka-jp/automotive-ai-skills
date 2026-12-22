@@ -36,7 +36,8 @@ The cited pages give no number of reported defects or accidents, so this entry c
 
 - Until there is proof of the repair, ask that nobody opens the back door at the viewing. This is the project's advice; Nissan's pages say nothing about it.
 - Whatever the build date, enter the chassis number in Nissan's recall lookup and look for recall 3803. Nissan later added 573 vehicles to this recall, and its list does not say which models they are. A repair done since 2026-04-01 is shown there as "実施済" (done).
-- For an earlier repair, Nissan's drawing shows a mark: a silver sticker to the right of the model number plate. It does not prove this repair. Other Serena C26 recalls, such as 3248 and 3476, use the same sticker in the same place, and the drawing does not say whether the interim step gets one too. If it is missing and the lookup does not show "実施済", treat the repair as open until a dealer record proves it.
+- For a repair before April 2026, Nissan's drawing shows a mark: a silver sticker to the right of the model number plate. It does not prove this repair. Other Serena C26 recalls, such as 3248 and 3476, use the same sticker in the same place, and the drawing does not say whether the interim step gets one too.
+- Repairs up to 2020-10-31 also left a recall sticker with the recall number, usually near the striker of the driver's door. The number shows that it was recall 3803 and not another one, but this project could not find out whether the interim step left such a sticker too. If the car has neither of the two stickers, the silver and the numbered one, and the lookup does not show "実施済", treat the recall as open until a dealer record proves the repair.
 - Ask for the dealer record of recall 3803, and check that it says the stays were replaced with improved parts. "Inspected, no problem" is only the interim step.
 - In the same lookup, look for more recalls about faults that can stop the engine: 3248 and, for NC26 and FNC26, 3476 (high-pressure fuel pump), 5268 (ECO motor of C26, FC26, NC26 and FNC26), 5269 (ECO motor of HC26 and HFC26) and 5379 (alternator of cars without idling stop, all types except HC26 and HFC26). This project has an entry for each of them. A record for one recall says nothing about the others.
 
@@ -50,6 +51,7 @@ Example prompt for an evidence-based check:
 
 - [Nissan: recall 3803 (back door gas stays), 2016-04-14](https://www.nissan.co.jp/RECALL/DATA/report3803.html) and its [drawing with the mark](https://www.nissan.co.jp/RECALL/DATA/figure3803.html)
 - [Nissan: recall information (free repairs, how a finished repair is shown)](https://www.nissan.co.jp/RECALL/)
+- [MLIT: recall stickers with the recall number, used until 2020-10-31](https://renrakuda.mlit.go.jp/renrakuda/recall-labelinfo.html)
 - [Nissan: list of recalls to which vehicles were added later (PDF)](https://www.nissan.co.jp/RECALL/DATA/teisei.pdf)
 - Nissan: drawings with the same silver sticker for [recall 3248](https://www.nissan.co.jp/RECALL/DATA/figure3248.html) and [recall 3476](https://www.nissan.co.jp/RECALL/DATA/figure3476.html)
 - Nissan: [recall 5269 (ECO motor of HC26 and HFC26)](https://www.nissan.co.jp/RECALL/DATA/report5269.html) and [recall 5379 (alternator of cars without idling stop)](https://www.nissan.co.jp/RECALL/DATA/report5379.html)

@@ -31,6 +31,9 @@ Checks:
   11. _data/cars.json and the pages in cars/ are what scripts/build_brief_data.py makes
   12. no front matter default in _config.yml has a wildcard in its path, because Jekyll 3
       then needs minutes to build the site
+  13. _data/recall_lookups.yml is complete, every vehicle profile has the
+      lookup of its maker, and docs/recall-lookups*.md have its table
+      (scripts/build_recall_lookups.py)
 
 Exit code 0 = all checks pass; 1 = at least one failure (each printed).
 """
@@ -46,6 +49,7 @@ import yaml
 import build_brief_data
 import build_car_pages
 import build_page_languages
+import build_recall_lookups
 
 ROOT = Path(__file__).resolve().parent.parent
 ERRORS: list[str] = []
@@ -356,6 +360,8 @@ def main() -> int:
         fail(f"_config.yml: the default for '{path}' slows the site build down; name the files or folders without '*'")
     if not build_page_languages.is_current():
         fail("_data/page_languages.json is out of date; run python scripts/build_page_languages.py")
+    for problem in build_recall_lookups.check():
+        fail(problem)
     if ERRORS:
         print(f"FAIL: {len(ERRORS)} problem(s) found\n")
         for err in ERRORS:

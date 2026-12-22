@@ -16,7 +16,7 @@ const reference = (id, severity, filed, evidence_type = 'recall') => ({
 // 9002 for AA1 from 2012 to 2016 and for BB2 in 2015 and 2016, and 9003 has no row for this car at all.
 const several = { 9001: [rows('AA1', 2010, 2012)], 9002: [rows('AA1', 2012, 2016), rows('BB2', 2015, 2016)], 9003: [] };
 const car = (change = {}) => ({
-  workflows: data.workflows,
+  workflows: data.workflows, recall_lookups: data.recall_lookups,
   profiles: [{ id: 'made-up', label: { en: 'Made-up car', ja: '架空の車' }, aliases: ['AA1', 'BB2'], market: 'Japan',
     variants: [rows('AA1', 2010, 2020), rows('BB2', 2010, 2020)], entry_ids: ['unnumbered', 'several', 'plain'],
     entry_windows: { several: Object.values(several).flat() }, notice_windows: { several } }],

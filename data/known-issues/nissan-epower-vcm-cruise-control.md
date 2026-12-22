@@ -33,8 +33,8 @@ MLIT's notification lists 0 reported defects and no accidents at the time of fil
 
 ## Buyer checklist
 
-- Enter the chassis number in Nissan's recall lookup. Nissan says the listed chassis ranges also contain vehicles that are not covered, so a number inside a range is not proof either way.
-- For repairs made on or after 2026-04-01, Nissan uses "実施済" (done) in that lookup as the identification. Earlier repairs were marked on the vehicle (for example with paint), and Nissan stopped applying recall stickers on 2020-11-01. If the lookup is unclear, ask a Nissan dealer for the record.
+- Enter the chassis number in Nissan's recall lookup and look for recall 5352. A repair done since 2026-04-01 is shown there as "実施済" (done). Nissan says the listed chassis ranges also contain vehicles that are not covered, so a number inside a range is not proof either way.
+- For a repair before April 2026, Nissan's drawing shows a mark: a yellow sticker to the right of the model number plate. Recalls 5350, 5351 and 5352, filed on the same day, all use it, so it does not show which of them was done. Ask a Nissan dealer for the record of each number.
 - Check the build date and equipment: recall 5352 lists no HE12 built before 2017-08-21, and of the Note only cars with Intelligent Cruise Control (E12) or ProPilot (E13, Aura).
 - The car may accelerate unintentionally if the driver makes a certain operation right after ending cruise control. Do not try to reproduce this. Until the update is confirmed, ask a Nissan dealer about using cruise control. The update leaves no visible part, so rely on the lookup or the dealer's record.
 
@@ -44,10 +44,11 @@ Japan-market 2020 Kicks 6AA-P15 with ProPilot: how do I confirm recalls 5350 and
 
 ## Sources
 
-- [Nissan: Note, Note Aura and three other models recall 5352, 2023-07-14](https://www.nissan.co.jp/RECALL/DATA/report5352.html)
+- [Nissan: Note, Note Aura and three other models recall 5352, 2023-07-14](https://www.nissan.co.jp/RECALL/DATA/report5352.html) and its [drawing with the mark](https://www.nissan.co.jp/RECALL/DATA/figure5352.html)
 - [MLIT: recall notification table for 5352 (PDF)](https://www.mlit.go.jp/report/press/content/001705894.pdf)
+- Nissan: drawings with the same yellow sticker for [recall 5350](https://www.nissan.co.jp/RECALL/DATA/figure5350.html) and [recall 5351](https://www.nissan.co.jp/RECALL/DATA/figure5351.html)
 - [Nissan: recall information, lookup and how completed repairs are identified](https://www.nissan.co.jp/RECALL/)
 
-Sources checked: 2026-11-29. Recheck current official status. Buyer questions are this project's evidence-review workflow.
+Sources checked: 2026-11-29; how a finished repair is shown: 2026-12-23. Recheck current official status. Buyer questions are this project's evidence-review workflow.
 
 [Recall checks](../../skills/vehicle-recall-checker/) · [Used-car inspection](../../skills/used-car-inspector/)
