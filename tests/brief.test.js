@@ -134,9 +134,12 @@ test('CX-5 includes item (1) limits and does not equate software work with injec
 });
 test('Wagon R is labeled a time-limited warranty extension', () => {
   const r = makeBrief(data, { ...inputs, vehicle: 'wagon-r', code: 'MH23S', year: '2011' }, options);
-  assert.match(r.text, /Warranty extension — not a recall/);
   assert.match(r.text, /nine years from first registration/);
-  assert.doesNotMatch(r.text, /Notice IDs:/);
+  // The two recalls of the same air conditioner are a separate reference; the warranty extension has no notice number.
+  const own = r.text.split('### ').find(part => part.startsWith('Suzuki Wagon R MH23S — evaporator'));
+  assert.match(own, /Warranty extension — not a recall/);
+  assert.match(own, /They have an entry of their own/);
+  assert.doesNotMatch(own, /Notice IDs:/);
 });
 test('RK profile preserves correction and the 2012 4WD change', () => {
   const r = makeBrief(data, { ...inputs, vehicle: 'stepwgn', code: 'RK2', year: '2013' }, options);
@@ -1208,12 +1211,11 @@ test('Mazda recall 4045 (RX-8 fuel pump pipe and lower arm ball joints) covers 2
   assert.match(late.text, /### Not attached[\s\S]*\(notice 4045\)/);
 });
 test('Suzuki recall 3992 (Wagon R MH23S with four-wheel drive) covers 2008 and 2009 builds only', () => {
-  const entry = 'suzuki-wagon-r-mh23s-4wd-drive-shaft', evaporator = 'suzuki-wagon-r-mh23s-evaporator-leak';
+  const entry = 'suzuki-wagon-r-mh23s-4wd-drive-shaft';
   const select = (vehicle, year, market = 'Japan') => selectReferences(data, { vehicle, year: String(year), market });
   for (const vehicle of ['CBA-MH23S', 'DBA-MH23S', 'Wagon R', 'ワゴンR']) {
     for (let year = 2007; year <= 2013; year += 1) {
-      const expected = [...(year >= 2008 && year <= 2012 ? [evaporator] : []), ...(year === 2008 || year === 2009 ? [entry] : [])];
-      assert.deepEqual(select(vehicle, year).references.map(x => x.id), expected, vehicle + '/' + year);
+      assert.equal(select(vehicle, year).references.some(x => x.id === entry), year === 2008 || year === 2009, vehicle + '/' + year);
     }
   }
   assert.equal(select('DBA-MH23S', 2009, 'other').references.length, 0);
@@ -1233,4 +1235,74 @@ test('Suzuki recall 3992 (Wagon R MH23S with four-wheel drive) covers 2008 and 2
   const late = makeBrief(data, { vehicle: 'DBA-MH23S', year: '2010', market: 'Japan', task: 'buy' }, options);
   assert.doesNotMatch(late.text, /Notice IDs: 3992/);
   assert.match(late.text, /### Not attached[\s\S]*\(notice 3992\)/);
+});
+test('each Wagon R MH23S entry applies to its own build years, the recalls of the air conditioner first', () => {
+  const ac = 'suzuki-wagon-r-mh23s-ac-compressor-evaporator', evaporator = 'suzuki-wagon-r-mh23s-evaporator-leak';
+  const shaft = 'suzuki-wagon-r-mh23s-4wd-drive-shaft', latch = 'suzuki-wagon-r-mh23s-back-door-latch';
+  const sensor = 'suzuki-wagon-r-mh23s-rear-wheel-speed-sensor';
+  const expected = {
+    2008: [ac, evaporator, shaft, sensor], 2009: [ac, evaporator, shaft, sensor], 2010: [ac, evaporator, latch, sensor],
+    2011: [ac, evaporator], 2012: [ac, evaporator],
+  };
+  for (const vehicle of ['CBA-MH23S', 'DBA-MH23S', 'Wagon R', 'ワゴンR']) {
+    for (let year = 2007; year <= 2013; year += 1) {
+      const { references } = selectReferences(data, { vehicle, year: String(year), market: 'Japan' });
+      assert.deepEqual(references.map(x => x.id), expected[year] ?? [], vehicle + '/' + year);
+    }
+  }
+});
+test('Suzuki recalls 3765 and 3162 (Wagon R MH23S air conditioner) stay two separate repairs', () => {
+  const entry = 'suzuki-wagon-r-mh23s-ac-compressor-evaporator';
+  assert.deepEqual(data.entries[entry].campaign_ids, ['3765', '3162']);
+  assert.equal(selectReferences(data, { vehicle: 'DBA-MH23S', year: '2008', market: 'other' }).references.length, 0);
+  // The other models of the two notices have no profile.
+  for (const name of ['MK21S', 'HE22S', 'ML21S', 'MJ23S', 'MM21S', 'Roox', 'ルークス', 'Alto Lapin', 'アルト ラパン', 'Flair Wagon', 'フレアワゴン']) {
+    assert.equal(resolveProfile(data, name), null, 'must not guess: ' + name);
+  }
+  // Neither the older recall nor a new evaporator may pass for the newer recall.
+  const en = makeBrief(data, { vehicle: 'DBA-MH23S', year: '2008', market: 'Japan', task: 'buy' }, options);
+  assert.match(en.text, /Notice IDs: 3765, 3162/);
+  assert.match(en.text, /A record for recall 3162 does not prove recall 3765/);
+  assert.match(en.text, /yellow-green for 3765, red for 3162/);
+  assert.match(en.text, /A refrigerant refill or a new evaporator alone proves neither recall/);
+  const ja = makeBrief(data, { vehicle: 'CBA-MH23S', year: '2008', market: 'Japan', task: 'recall', lang: 'ja' }, options);
+  assert.match(ja.text, /届出番号: 3765, 3162/);
+  assert.match(ja.text, /3162の記録は、3765が済んだ証拠にならない/);
+  assert.match(ja.text, /3765は黄緑色、3162は赤色である/);
+});
+test('Suzuki recall 2673 (Wagon R MH23S back door latch) names its build dates and is left out for other years', () => {
+  // The other models of the notice have no profile.
+  for (const name of ['HA25S', 'HA25V', 'MK21S', 'HE22S', 'ML21S', 'MJ23S', 'HB25S', 'Alto', 'アルト', 'Carol', 'キャロル']) {
+    assert.equal(resolveProfile(data, name), null, 'must not guess: ' + name);
+  }
+  const en = makeBrief(data, { vehicle: 'DBA-MH23S', year: '2010', market: 'Japan', task: 'buy' }, options);
+  assert.match(en.text, /Notice IDs: 2673/);
+  assert.match(en.text, /built from 2010-01-08 to 2010-05-12/);
+  assert.match(en.text, /an old latch does not show that it is still open/);
+  assert.match(en.text, /a white sticker on the ID plate/);
+  const ja = makeBrief(data, { vehicle: 'CBA-MH23S', year: '2010', market: 'Japan', task: 'recall', lang: 'ja' }, options);
+  assert.match(ja.text, /届出番号: 2673/);
+  assert.match(ja.text, /2010年1月8日〜2010年5月12日に作られたMH23S/);
+  assert.match(ja.text, /白いステッカー/);
+  for (const year of ['2009', '2011']) {
+    const other = makeBrief(data, { vehicle: 'DBA-MH23S', year, market: 'Japan', task: 'buy' }, options);
+    assert.doesNotMatch(other.text, /Notice IDs: 2673/);
+    assert.match(other.text, /### Not attached[\s\S]*\(notice 2673\)/);
+  }
+});
+test('Suzuki recall 4154 (Wagon R MH23S rear wheel-speed sensor) asks for four-wheel drive and is not mixed up with 3992', () => {
+  const en = makeBrief(data, { vehicle: 'DBA-MH23S', year: '2010', market: 'Japan', task: 'buy' }, options);
+  assert.match(en.text, /Notice IDs: 4154/);
+  const own = en.text.split('### ').find(part => part.includes('Notice IDs: 4154'));
+  assert.match(own, /First find out whether the car has four-wheel drive/);
+  assert.match(own, /a gold sticker on the ID plate/);
+  assert.match(own, /A cleared fault code, or one new sensor from another repair, does not show that/);
+  assert.match(own, /Recall 3992 \(drive shaft\)[^\n]*A record for one says nothing about the other/);
+  const ja = makeBrief(data, { vehicle: 'CBA-MH23S', year: '2008', market: 'Japan', task: 'recall', lang: 'ja' }, options);
+  assert.match(ja.text, /届出番号: 4154/);
+  assert.match(ja.text, /金色のステッカー/);
+  assert.match(ja.text, /リコール3992（ドライブシャフト）も、この型式の四輪駆動車/);
+  const late = makeBrief(data, { vehicle: 'DBA-MH23S', year: '2011', market: 'Japan', task: 'buy' }, options);
+  assert.doesNotMatch(late.text, /Notice IDs: 4154/);
+  assert.match(late.text, /### Not attached[\s\S]*\(notice 4154\)/);
 });

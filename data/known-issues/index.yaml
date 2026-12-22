@@ -1103,3 +1103,90 @@ entries:
     files:
       en: mazda-rx8-atenza-fuel-tank-pump-ring.md
       ja: mazda-rx8-atenza-fuel-tank-pump-ring.ja.md
+  - id: suzuki-wagon-r-mh23s-ac-compressor-evaporator
+    title: Suzuki Wagon R MH23S — two air conditioner recalls (compressor may seize, engine may stall)
+    make: Suzuki
+    platform: MH23S
+    models: Wagon R MH23S (the recalls also list other Suzuki, Nissan and Mazda models)
+    years: 2008-2012 (recall 3765 September 2008 to August 2012; recall 3162 September to October 2008)
+    severity: critical
+    tags:
+    - air-conditioning
+    - compressor
+    - evaporator
+    - engine-stall
+    - recall
+    - kei-car
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '3765'
+    - '3162'
+    source_urls:
+    - https://www.suzuki.co.jp/about/recall/2016/0303/
+    - https://www.suzuki.co.jp/about/recall/2013/0606/index.html
+    - https://www.suzuki.co.jp/recall/check/
+    - https://www.nissan.co.jp/RECALL/DATA/report3765.html
+    - https://www2.mazda.co.jp/service/recall/ra/20160301107/
+    - https://www2.mazda.co.jp/service/recall/ra/20130606117/
+    last_verified: '2026-12-23'
+    files:
+      en: suzuki-wagon-r-mh23s-ac-compressor-evaporator.md
+      ja: suzuki-wagon-r-mh23s-ac-compressor-evaporator.ja.md
+  - id: suzuki-wagon-r-mh23s-back-door-latch
+    title: Suzuki Wagon R MH23S built January to May 2010 — back door latch recall (door may open while driving)
+    make: Suzuki
+    platform: MH23S
+    models: Wagon R MH23S (the recall also lists other Suzuki, Nissan and Mazda models)
+    years: 2010 (8 January to 12 May 2010 only)
+    severity: critical
+    tags:
+    - body
+    - back-door
+    - door-latch
+    - recall
+    - kei-car
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '2673'
+    source_urls:
+    - https://www.suzuki.co.jp/about/recall/2010/1209a/index.html
+    - https://www.suzuki.co.jp/recall/check/
+    - https://www.nissan.co.jp/RECALL/DATA/report2673.html
+    - https://www2.mazda.co.jp/service/recall/ra/20101209224/
+    last_verified: '2026-12-23'
+    files:
+      en: suzuki-wagon-r-mh23s-back-door-latch.md
+      ja: suzuki-wagon-r-mh23s-back-door-latch.ja.md
+  - id: suzuki-wagon-r-mh23s-rear-wheel-speed-sensor
+    title: Suzuki Wagon R MH23S with four-wheel drive — rear wheel-speed sensor recall (ABS or speedometer may stop working)
+    make: Suzuki
+    platform: MH23S
+    models: Wagon R MH23S with four-wheel drive (the recall also lists other Suzuki, Nissan and Mazda models)
+    years: 2008-2010 (September 2008 to November 2010; only four-wheel-drive cars)
+    severity: major
+    tags:
+    - brakes
+    - abs
+    - wheel-speed-sensor
+    - speedometer
+    - four-wheel-drive
+    - recall
+    - kei-car
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '4154'
+    source_urls:
+    - https://www.suzuki.co.jp/recall/car/2018/0118/
+    - https://www.suzuki.co.jp/recall/check/
+    - https://www.nissan.co.jp/RECALL/DATA/report4154.html
+    - https://www2.mazda.co.jp/service/recall/ra/20180115001/
+    last_verified: '2026-12-23'
+    files:
+      en: suzuki-wagon-r-mh23s-rear-wheel-speed-sensor.md
+      ja: suzuki-wagon-r-mh23s-rear-wheel-speed-sensor.ja.md
