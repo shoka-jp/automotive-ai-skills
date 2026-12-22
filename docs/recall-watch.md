@@ -1,6 +1,6 @@
 ---
 title: Weekly recall watch
-description: How the repository reads new MLIT recall notices and re-checks reviewed sources automatically, and what still needs a person.
+description: How the repository reads new MLIT recall notices and re-checks reviewed sources automatically, and what is checked before any data changes.
 ---
 # Weekly recall watch
 
@@ -33,15 +33,15 @@ A profile's years come from the recalls it already has. A recall for newer cars 
 
 Notices already reported are recognised by a hidden marker in the issue or comment, so re-runs do not duplicate them. If a digest does not fit into one comment (a look back over many months), notices are left out from the end of the list. They get no marker, so running the workflow again with the same `since` date lists the next ones; the summary of the workflow run lists every notice. On pull requests that change the watcher, the workflow runs the same checks as a dry run and opens nothing.
 
-## What still needs a person
+## What is checked before data changes
 
-The extracted rows are leads, not a source. Before any data changes, a maintainer:
+The extracted rows are leads, not a source. Every change to the data is a pull request, and its author:
 
 - opens the manufacturer's notice and compares codes, production dates, counts and conditions. Watch for equipment-only scope, partial chassis ranges, other makers' vehicles in the same notice, and later corrections;
 - decides whether an existing entry changes, a profile gets more years, or a new entry and profile are needed, and adds boundary tests;
 - writes the bilingual entry from the official wording, rebuilds the brief data and runs the tests.
 
-This keeps the promise in [quality and limits](./quality.md): every reference that the builder attaches has been checked against its sources by a person.
+Part of this work is done with AI assistance, so the pull request says what was compared, how, and what was not checked. [Quality and limits](./quality.md) explains what this means when you use a reference.
 
 ## Running it yourself
 

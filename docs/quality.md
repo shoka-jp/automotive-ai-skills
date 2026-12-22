@@ -16,7 +16,7 @@ The [Vehicle Brief Builder](../tools/vehicle-brief.html) assembles questions and
 - Purpose-specific questions for all six goals, including vehicles without model references. The copy/print checklist retains reference limits and sources, and does not require an AI service.
 - Real-browser operation in English and Japanese: samples, clipboard and manual-copy fallback, separate checklist and AI-prompt downloads, field changes, source exclusions, clearing and mobile overflow.
 - A generated data bundle that must match the reviewed source files, plus existing repository, site metadata and link checks.
-- Every week, a [recall watch](./recall-watch.md) reads new MLIT notices and re-reads the reviewed sources. It opens an issue when a notice lists a reviewed model code for production years that the profile covers, or when a source's dates or counts change. A reviewed code with other production years is put at the top of a weekly digest for a decision. It does not edit data; a person reviews every lead.
+- Every week, a [recall watch](./recall-watch.md) reads new MLIT notices and re-reads the reviewed sources. It opens an issue when a notice lists a reviewed model code for production years that the profile covers, or when a source's dates or counts change. A reviewed code with other production years is put at the top of a weekly digest for a decision. It does not edit data; every lead is compared with the official notice before an entry changes.
 
 Run the same local checks with Python + PyYAML and Node.js 22 or later:
 
@@ -33,6 +33,12 @@ Browser checks use a real Jekyll build in [CI](https://github.com/shoka-jp/autom
 Passing software tests is **not diagnostic accuracy**, an AI benchmark score, or clinical/safety validation. The downstream AI, its version, and the user's vehicle evidence vary. [Answer review cases](../evals/answer-cases.yaml) specify questions, required distinctions and unacceptable claims for reviewing actual AI outputs. They are authored scenarios, not confirmed real-world repairs; no model accuracy percentage is claimed.
 
 The full library has 35 entries. The builder initially selects **25 source-reviewed entries through 25 Japan-market vehicle profiles**. Older community entries remain readable in the [full database](../data/known-issues/) but are not automatically injected until their sources and scope are reviewed. Other vehicles can use the general workflows without model-specific references.
+
+## Who checks the references
+
+Each source-reviewed entry is compared with the official notices it links to before it is published: codes, production dates, counts and conditions. Much of this work, including recent entries and their checks, is done with AI assistance on behalf of the maintainer, who is responsible for what is published. "Source-reviewed" does not mean that a mechanic or the manufacturer has confirmed the entry.
+
+Mistakes are possible. Every entry links its sources and gives the date they were checked. Open the official notice before you rely on a code, a date or a count, and [report anything that differs](https://github.com/shoka-jp/automotive-ai-skills/issues/new?template=inaccuracy-report.yml).
 
 ## How a finding becomes an improvement
 

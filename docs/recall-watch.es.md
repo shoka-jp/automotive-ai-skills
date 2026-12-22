@@ -1,6 +1,6 @@
 ---
 title: Vigilancia semanal de llamadas a revisión
-description: Cómo el repositorio lee automáticamente los avisos nuevos de llamadas a revisión del ministerio japonés (MLIT) y vuelve a comprobar las fuentes revisadas, y qué sigue necesitando a una persona.
+description: Cómo el repositorio lee automáticamente los avisos nuevos de llamadas a revisión del ministerio japonés (MLIT) y vuelve a comprobar las fuentes revisadas, y qué se comprueba antes de cambiar los datos.
 lang: es
 locale: es_ES
 ---
@@ -39,15 +39,15 @@ Los años de un perfil salen de las llamadas a revisión que ya tiene. Una llama
 
 Los avisos ya comunicados se reconocen por un marcador oculto en el issue o en el comentario, así que las ejecuciones repetidas no los duplican. Si el resumen semanal no cabe en un solo comentario (por ejemplo, al mirar muchos meses atrás), se omiten avisos desde el final de la lista. Los avisos omitidos no llevan marcador, así que, si se vuelve a ejecutar el flujo de trabajo con la misma fecha `since`, aparecen los siguientes; el resumen de la ejecución incluye todos los avisos. En los pull requests que modifican la vigilancia, el flujo de trabajo ejecuta las mismas comprobaciones como simulación y no abre nada.
 
-## Qué sigue necesitando a una persona
+## Qué se comprueba antes de cambiar los datos
 
-Las filas extraídas son pistas, no una fuente. Antes de cambiar cualquier dato, un mantenedor:
+Las filas extraídas son pistas, no una fuente. Todo cambio en los datos se hace con un pull request, y quien lo prepara:
 
 - abre el aviso del fabricante y compara códigos, fechas de producción, cifras y condiciones. Hay que prestar atención al alcance limitado a un equipamiento, a los rangos parciales de chasis, a los vehículos de otros fabricantes en el mismo aviso y a las correcciones posteriores;
 - decide si cambia una entrada existente, si se amplían los años de un perfil o si hacen falta una entrada y un perfil nuevos, y añade pruebas de los límites;
 - redacta la entrada bilingüe (inglés y japonés) a partir del texto oficial, regenera los datos del brief y ejecuta las pruebas.
 
-Así se mantiene lo prometido en [calidad y límites](./quality.es.md): cada referencia que adjunta el Builder ha sido comprobada con sus fuentes por una persona.
+Parte de este trabajo se hace con ayuda de IA, así que el pull request indica qué se comparó, cómo, y qué no se comprobó. En [calidad y límites](./quality.es.md) se explica qué significa esto al usar una referencia.
 
 ## Ejecutarla por tu cuenta
 
