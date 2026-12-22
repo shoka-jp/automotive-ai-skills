@@ -201,6 +201,17 @@ test('the 86 and the BRZ keep recall 5434 for every year, and get its forerunner
   }
   for (const code of ['5AA-SKE', '5AA-GTE']) for (const year of [2018, 2019, '']) assert.deepEqual(shown(code, year, pump), ['5434'], code + '/' + year);
 });
+test('the 80 series keeps recall 5404 for every year, and gets its forerunners only in their build years', () => {
+  const pump = 'toyota-voxy-noah-esquire-80-fuel-pump';
+  // 4683: petrol, September to December 2014. 4830: June to December 2018. An affected replacement pump (5404) can sit in any car.
+  const petrol = { 2014: ['5404', '4683'], 2015: ['5404', '4683'], 2016: ['5404'], 2017: ['5404'], 2018: ['5404', '4830'], 2019: ['5404', '4830'], '': ['5404', '4830', '4683'] };
+  const hybrid = { 2015: ['5404'], 2017: ['5404'], 2018: ['5404', '4830'], 2019: ['5404', '4830'], '': ['5404', '4830'] };
+  for (const [codes, expected] of [[['ZRR80G', 'ZRR80W', 'ZRR85G', 'ZRR85W'], petrol], [['ZWR80G', 'ZWR80W'], hybrid]]) {
+    for (const code of codes) for (const [year, ids] of Object.entries(expected)) assert.deepEqual(shown(code, year, pump), ids, code + '/' + year);
+  }
+  assert.deepEqual(shown('ZWR80G', 2013, pump), ['5404']);
+  assert.deepEqual(shown('ZRR80W', 2020, pump), ['5404']);
+});
 test('a number is left out only with a reason, and never without being named', () => {
   let left = 0;
   for (const profile of data.profiles) for (const { code, years: [first, last] } of profile.variants) for (let year = first; year <= last; year += 1) {

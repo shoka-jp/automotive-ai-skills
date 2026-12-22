@@ -65,6 +65,7 @@
  "data/known-issues/toyota-prius-zvw50-parking-brake": {"en": "/data/known-issues/toyota-prius-zvw50-parking-brake.html", "ja": "/data/known-issues/toyota-prius-zvw50-parking-brake.ja.html"},
  "data/known-issues/toyota-sienta-170-parking-brake-pillar-clip": {"en": "/data/known-issues/toyota-sienta-170-parking-brake-pillar-clip.html", "ja": "/data/known-issues/toyota-sienta-170-parking-brake-pillar-clip.ja.html"},
  "data/known-issues/toyota-sienta-nhp170g-cowl-louver-water": {"en": "/data/known-issues/toyota-sienta-nhp170g-cowl-louver-water.html", "ja": "/data/known-issues/toyota-sienta-nhp170g-cowl-louver-water.ja.html"},
+ "data/known-issues/toyota-voxy-noah-esquire-80-fuel-pump": {"en": "/data/known-issues/toyota-voxy-noah-esquire-80-fuel-pump.html", "ja": "/data/known-issues/toyota-voxy-noah-esquire-80-fuel-pump.ja.html"},
  "data/known-issues/toyota-zvw30-prius-egr-head-gasket": {"en": "/data/known-issues/toyota-zvw30-prius-egr-head-gasket.html", "ja": "/data/known-issues/toyota-zvw30-prius-egr-head-gasket.ja.html"},
  "docs/README": {"en": "/docs/", "es": "/docs/README.es.html"},
  "docs/alternatives": {"en": "/docs/alternatives.html", "es": "/docs/alternatives.es.html", "ja": "/docs/alternatives.ja.html"},

@@ -906,6 +906,38 @@ test('recall 5376 (rear spoiler bolts) stays with the BRZ of every year, because
     /yellow paint on the bracket that holds the spoiler/]) assert.match(brief('2017', 'en'), text);
   for (const text of [/届出番号: 5376（2023年10月12日届出）/, /どの年に作られたBRZにも付いている可能性がある/, /ボルトを締め直しただけの記録は、証拠にならない/]) assert.match(brief('2014', 'ja'), text);
 });
+test('the Voxy, Noah and Esquire 80 series is found by code and by name, and never guessed for another generation', () => {
+  const id = 'voxy-noah-esquire-80', codes = ['ZRR80G', 'ZRR80W', 'ZRR85G', 'ZRR85W', 'ZWR80G', 'ZWR80W'];
+  for (const code of codes) for (const prefix of ['', 'DBA-', '3BA-', 'DAA-', '6AA-']) assert.equal(resolveProfile(data, prefix + code)?.id, id, prefix + code);
+  for (const name of ['Voxy 80', '80 Noah', 'Esquire', 'ヴォクシー80系', '80系ヴォクシー', '８０系ノア', 'ノア 80系', 'ボクシー80', 'エスクァイア', 'エスクワイア', 'トヨタ エスクァイア',
+    'ZRR80', 'トヨタ ヴォクシー・ノア・エスクァイア 80系']) assert.equal(resolveProfile(data, name)?.id, id, name);
+  // The 60, 70 and 90 series share the names Voxy and Noah.
+  for (const name of ['Voxy', 'Noah', 'ヴォクシー', 'ノア', 'トヨタ ノア', 'ヴォクシー70', '70系ノア', 'ノア90系', '90系ヴォクシー', 'AZR60G', 'AZR65G', 'ZRR70G', 'ZRR70W', 'ZRR75G', 'ZRR75W',
+    'MZRA90W', 'MZRA95W', 'ZWR90W', 'ZWR95W']) assert.equal(resolveProfile(data, name), null, 'must not guess: ' + name);
+  const status = input => { const { status, profile } = selectReferences(data, { market: 'Japan', ...input }); return [status, profile?.id]; };
+  // A family name with an exact code leads to the profile; the code of a neighbour does not.
+  for (const vehicle of ['Voxy', 'Toyota Noah', 'ヴォクシー', 'ボクシー', 'ノア', 'トヨタ ノア', '']) {
+    assert.deepEqual(status({ vehicle, code: 'DBA-ZRR80W', year: '2016' }), ['candidate', id], vehicle);
+    for (const code of ['ZRR70W', '6BA-MZRA90W', '6AA-ZWR90W']) assert.deepEqual(status({ vehicle, code }), ['no-profile', undefined], vehicle + ' ' + code);
+  }
+  // The papers of a modified car end in 改.
+  assert.deepEqual(status({ vehicle: id, code: 'DBA-ZRR80G改', year: '2018' }), ['candidate', id]);
+  assert.deepEqual(status({ vehicle: id, code: 'ZRR70G' }), ['code-mismatch', id]);
+  const years = { ZRR80G: [2014, 2019], ZRR80W: [2014, 2020], ZRR85G: [2014, 2019], ZRR85W: [2014, 2019], ZWR80G: [2013, 2019], ZWR80W: [2015, 2019] };
+  for (const code of codes) for (let year = 2012; year <= 2022; year += 1) {
+    const inside = year >= years[code][0] && year <= years[code][1];
+    assert.equal(status({ vehicle: code, year: String(year) })[0], inside ? 'candidate' : 'outside-years', code + '/' + year);
+  }
+  assert.equal(selectReferences(data, { vehicle: id, year: '2018', market: 'other' }).references.length, 0);
+});
+test('the fuel pump recalls of the 80 series tell petrol cars from hybrids and name the replacement pumps', () => {
+  const brief = (vehicle, year, lang) => makeBrief(data, { vehicle, year, market: 'Japan', task: 'buy', lang }, options).text;
+  for (const text of [/Notice IDs: 5404 \(filed 2023-11-02\), 4830 \(2020-10-28\)\n/, /Other notices in this entry, for other cars or build dates: 4683\n/,
+    /A record for 4830 does not show whether 5404 still applies to a petrol car/, /was replaced from June 2017 on, ask for the invoice/,
+    /the paint does not tell which of them was done/, /can also mean recall 4567/]) assert.match(brief('DBA-ZRR80W', '2018', 'en'), text);
+  for (const text of [/届出番号: 5404（2023年11月2日届出）、4683（2020年3月4日）\n/, /4830の記録があっても5404の対象かどうかは分からない/, /ハイフンの後の1桁目の下/,
+    /4567のことかもしれない/]) assert.match(brief('ZRR85G', '2014', 'ja'), text);
+});
 test('two-letter type prefixes of older cars are read, but only before a letter', () => {
   // Notice 5920 lists LA-SE3P and UA-GG3P. The code field used to answer that such a code does not match.
   for (const value of ['LA-SE3P', 'la-se3p', 'ＬＡ－ＳＥ３Ｐ']) {

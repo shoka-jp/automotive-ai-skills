@@ -285,6 +285,23 @@ class Matching(unittest.TestCase):
             self.assertEqual([(h['profile'], h['code'], h['overlap']) for h in rw.match_profiles(table, self.profiles)], [('brz', 'ZC6', True)])
         self.assertEqual(rw.indexed_campaigns(rw.repo_index())['5376'], ['subaru-brz-zc6-rear-spoiler-bolts'])
 
+    def test_toyota_fuel_pump_rows_match_the_80_series_only(self):
+        # Recalls 4683, 4830 and 5404: the rows of the Voxy, Noah and Esquire, with the modified cars (改) in the same cell.
+        toyota = lambda code, start, end: {**self.row(code, start, end), 'maker': 'トヨタ'}
+        periods = {'4683': [('DBA-ZRR80W', '2014-09-01', '2014-12-04'), ('DBA-ZRR85W', '2014-09-01', '2014-12-04'),
+                            ('DBA-ZRR80G', '2014-09-01', '2014-12-04'), ('DBA-ZRR85G', '2014-09-01', '2014-12-04')],
+                   '4830': [('DBA-ZRR80W', '2018-06-12', '2018-12-24'), ('DBA-ZRR85W', '2018-06-12', '2018-12-24'), ('DAA-ZWR80W', '2018-06-25', '2018-12-24'),
+                            ('DBA-ZRR80G', '2018-06-12', '2018-12-24'), ('DBA-ZRR85G', '2018-06-12', '2018-12-24'), ('DAA-ZWR80G', '2018-06-25', '2018-12-24')],
+                   '5404': [('DBA-ZRR80W', '2017-07-07', '2019-05-16'), ('DBA-ZRR85W', '2017-07-07', '2019-05-23'), ('DAA-ZWR80W', '2018-12-25', '2019-05-16'),
+                            ('DBA-ZRR80G', '2017-07-07', '2019-05-15'), ('DBA-ZRR85G', '2017-07-07', '2019-05-22'), ('DAA-ZWR80G', '2018-12-25', '2019-05-20')]}
+        for number, rows in periods.items():
+            hits = rw.match_profiles([toyota(*row) for row in rows], self.profiles)
+            self.assertEqual({(h['profile'], h['code'], h['overlap']) for h in hits}, {('voxy-noah-esquire-80', code[4:], True) for code, *_ in rows}, number)
+            self.assertEqual(rw.indexed_campaigns(rw.repo_index())[number], ['toyota-voxy-noah-esquire-80-fuel-pump'])
+        # The other models of the notices, and the 70 and 90 series, have no profile.
+        others = [toyota(code, '2018-01-01', '2018-12-31') for code in ('DBA-AGH30W', 'DBA-GRS210', 'DBA-TRH200K', 'DBA-ZRR70W', 'DBA-ZRR75G', '6BA-MZRA90W', '6AA-ZWR90W')]
+        self.assertEqual(rw.match_profiles(others, self.profiles), [])
+
     def test_subaru_4612_rows_match_the_e_boxer_profiles_only(self):
         # PCV valve: three rows, two of them with a profile.
         subaru = lambda code, start, end: {**self.row(code, start, end), 'maker': 'スバル'}

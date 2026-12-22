@@ -1492,3 +1492,35 @@ entries:
     files:
       en: subaru-brz-zc6-rear-spoiler-bolts.md
       ja: subaru-brz-zc6-rear-spoiler-bolts.ja.md
+  - id: toyota-voxy-noah-esquire-80-fuel-pump
+    title: Toyota Voxy, Noah and Esquire 80 series — low-pressure fuel pump recalls (engine may stall while driving)
+    make: Toyota
+    platform: ZRR80G / ZRR80W / ZRR85G / ZRR85W / ZWR80G / ZWR80W
+    models: Voxy, Noah and Esquire of the 80 series (the recalls also list the Alphard, Vellfire, Crown and other models)
+    years: 2014 and 2017-2019 (code-specific subranges; also older cars fitted with an affected replacement pump)
+    severity: critical
+    tags:
+    - fuel-system
+    - fuel-pump
+    - recall
+    - minivan
+    - hybrid
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '4683'
+    - '4830'
+    - '5404'
+    filed:
+      '4683': '2020-03-04'
+      '4830': '2020-10-28'
+      '5404': '2023-11-02'
+    source_urls:
+    - https://toyota.jp/recall/2023/1102_1.html
+    - https://toyota.jp/recall/2020/1028.html
+    - https://toyota.jp/recall/2020/0304.html
+    last_verified: '2026-12-23'
+    files:
+      en: toyota-voxy-noah-esquire-80-fuel-pump.md
+      ja: toyota-voxy-noah-esquire-80-fuel-pump.ja.md

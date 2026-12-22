@@ -904,6 +904,85 @@ profiles:
       years:
       - 2018
       - 2018
+# The names Voxy and Noah alone are not aliases, because they also cover the 60, 70 and 90 series; with an exact model code
+# they lead here. The Esquire had one generation. The W types are Voxy and Noah, the G types also Esquire.
+- id: voxy-noah-esquire-80
+  label:
+    en: Toyota Voxy / Noah / Esquire 80 series
+    ja: トヨタ ヴォクシー・ノア・エスクァイア 80系
+  aliases:
+  - Voxy 80
+  - Voxy 80 series
+  - 80 Voxy
+  - Noah 80
+  - Noah 80 series
+  - 80 Noah
+  - Toyota Noah 80
+  - Esquire
+  - Toyota Esquire
+  - ヴォクシー80
+  - ヴォクシー80系
+  - 80ヴォクシー
+  - 80系ヴォクシー
+  - ボクシー80
+  - ボクシー80系
+  - 80系ボクシー
+  - ノア80
+  - ノア80系
+  - 80ノア
+  - 80系ノア
+  - トヨタ ノア80系
+  - エスクァイア
+  - エスクワイア
+  - トヨタ エスクァイア
+  - ZRR80G
+  - ZRR80W
+  - ZRR85G
+  - ZRR85W
+  - ZWR80G
+  - ZWR80W
+  - ZRR80
+  - ZRR85
+  - ZWR80
+  market: Japan
+  variants:
+  # Petrol: recall 5404 names replacement pumps in ZRR80G built from 2014-01-15 and in ZRR80W built up to 2020-04-30; the
+  # last rows of the other petrol types are of September 2019 (4625). Hybrid: recall 4567 starts with ZWR80G built
+  # 2013-12-20 and ZWR80W built 2015-12-15, recall 5404 ends on 2019-05-20, and recall 4966 lists builds from 2021-02-08 to
+  # 2021-04-07. No row lists a hybrid built in 2020.
+  - {code: ZRR80G, years: [2014, 2019]}
+  - {code: ZRR80W, years: [2014, 2020]}
+  - {code: ZRR85G, years: [2014, 2019]}
+  - {code: ZRR85W, years: [2014, 2019]}
+  - {code: ZWR80G, years: [2013, 2019]}
+  - {code: ZWR80W, years: [2015, 2019]}
+  entry_ids:
+  - toyota-voxy-noah-esquire-80-fuel-pump
+  entry_windows:
+    # 4683 rows: petrol 2014-09-01 to 2014-12-04. 4830 rows: petrol 2018-06-12 to 2018-12-24, hybrid from 2018-06-25.
+    # 5404 rows: petrol 2017-07-07 to 2019-05-23, hybrid 2018-12-25 to 2019-05-20, and 210 petrol cars built 2014-01-15 to
+    # 2020-04-30 that may have an affected replacement pump. 119 such pumps, shipped until July 2019, cannot be traced, and
+    # Toyota does not say whether they are for petrol cars or hybrids. So 5404 keeps every year up to 2019, ZRR80W to 2020.
+    toyota-voxy-noah-esquire-80-fuel-pump:
+      '5404':
+      - {code: ZRR80G, years: [2014, 2019]}
+      - {code: ZRR80W, years: [2014, 2020]}
+      - {code: ZRR85G, years: [2014, 2019]}
+      - {code: ZRR85W, years: [2014, 2019]}
+      - {code: ZWR80G, years: [2013, 2019]}
+      - {code: ZWR80W, years: [2015, 2019]}
+      '4830':
+      - {code: ZRR80G, years: [2018, 2018]}
+      - {code: ZRR80W, years: [2018, 2018]}
+      - {code: ZRR85G, years: [2018, 2018]}
+      - {code: ZRR85W, years: [2018, 2018]}
+      - {code: ZWR80G, years: [2018, 2018]}
+      - {code: ZWR80W, years: [2018, 2018]}
+      '4683':
+      - {code: ZRR80G, years: [2014, 2014]}
+      - {code: ZRR80W, years: [2014, 2014]}
+      - {code: ZRR85G, years: [2014, 2014]}
+      - {code: ZRR85W, years: [2014, 2014]}
 - id: spacia-mk53s
   label:
     en: Suzuki Spacia MK53S
