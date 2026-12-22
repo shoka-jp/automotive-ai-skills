@@ -58,6 +58,9 @@ try {
     assert.deepEqual(new Set(loadedVersions.keys()), versionedAssets);
     assert.equal(new Set(loadedVersions.values()).size, 1, 'UI, core, data and styles must share the deployment version');
     assert.ok((await page.locator('#output').inputValue()).includes('5423'));
+    // The page itself must say that other recalls are possible, and lead to the search of all notices.
+    assert.match(await page.locator('#selection-status').textContent(), lang === 'ja' ? /すべて載せたものではありません/ : /not a complete list/);
+    assert.equal(await page.locator('#selection-status a').getAttribute('href'), 'https://renrakuda.mlit.go.jp/renrakuda/recall-search.html');
     assert.ok((await page.locator('#output').inputValue()).includes('5613'));
     // The 2019 JF3 sample attaches the fuel-pump (5423), EGR (5613) and fuel-pump rework (5823) recalls.
     // Wrong-packing recall 5667 lists JF4 rows only, so it is named in the text but gets no card.
