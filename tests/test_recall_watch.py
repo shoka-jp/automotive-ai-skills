@@ -181,21 +181,23 @@ class Publishing(unittest.TestCase):
 
 
 class FakeGitHub:
-    """Stands in for the gh command: keeps the issues and comments that a run creates."""
+    """Stands in for the gh command: keeps the issues and comments that a run creates.
+    With late_list, the issue list does not show new issues yet, as GitHub's does for a moment."""
 
-    def __init__(self):
-        self.issues, self.comments = [], []
+    def __init__(self, late_list=False):
+        self.issues, self.comments, self.late_list = [], [], late_list
 
     def __call__(self, *args, stdin=None):
         if args[:2] == ('issue', 'list'):
-            return json.dumps(self.issues)
+            return json.dumps([] if self.late_list else self.issues)
         if args[0] == 'api':
             return json.dumps([{'body': body} for body in self.comments])
         if args[:2] == ('issue', 'create'):
             self.issues.append({'number': len(self.issues) + 1, 'title': args[args.index('--title') + 1], 'body': stdin, 'state': 'OPEN'})
             return f'https://github.com/owner/repo/issues/{len(self.issues)}\n'
         if args[:2] == ('issue', 'comment'):
-            assert self.issues[int(args[2]) - 1]['title'] == rw.DIGEST_TITLE, args
+            number = int(args[2].rsplit('/')[-1])  # gh accepts a number or a URL
+            assert self.issues[number - 1]['title'] == rw.DIGEST_TITLE, args
             self.comments.append(stdin)
             return ''
         raise AssertionError(f'unexpected gh call: {args}')
@@ -285,6 +287,13 @@ class OtherProductionYears(unittest.TestCase):
         self.assertEqual(sorted(github.markers()), sorted(n['id'] for n in notices))
         self.publish(*notices, github=github)  # next week's run still sees these notices
         self.assertEqual((len(github.comments), len(github.own_issues())), (1, 1))
+
+    def test_first_digest_does_not_wait_for_the_issue_list(self):
+        # On 2026-11-30 the digest issue was created, was not in the issue list yet, and the run stopped without its digest.
+        github = self.publish(self.notice(5613, ('ホンダ', '6BA-JF5', '2023-09-12', '2024-11-12')), self.notice_5927(),
+                              github=FakeGitHub(late_list=True))
+        self.assertEqual([i['title'] for i in github.issues][1:], [rw.DIGEST_TITLE])
+        self.assertEqual(list(parts(github.comments[0])), [self.DECIDE])
 
     def test_an_overlapping_match_still_gets_its_own_issue(self):
         profiles = [{**self.PROFILES[0], 'variants': [*self.PROFILES[0]['variants'], {'code': 'JF6', 'years': [2026, 2026]}]},

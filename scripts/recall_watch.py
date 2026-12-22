@@ -884,8 +884,9 @@ def known_markers(repo: str, issues: list[dict]) -> set[str]:
     return found
 
 
-def create_issue(repo: str, title: str, body: str) -> None:
-    gh('issue', 'create', '--repo', repo, '--title', title, '--label', LABEL, '--body-file', '-', stdin=body)
+def create_issue(repo: str, title: str, body: str) -> str:
+    """Create an issue and return its URL, which gh prints."""
+    return gh('issue', 'create', '--repo', repo, '--title', title, '--label', LABEL, '--body-file', '-', stdin=body).strip()
 
 
 def digest_comment(notices: list[dict], since: str, max_issues: int) -> tuple[str, int]:
@@ -952,13 +953,12 @@ def publish_scan(result: dict, repo: str, dry_run: bool, max_issues: int = 10) -
         actions += [f"to decide: MLIT {n.get('number') or n['id']}: {n['title']} — {profile_codes(n['matches'])}"
                     for n in digest if part_of(n) == 'decide']
         if not dry_run:
-            target = next((i for i in issues if i['title'] == DIGEST_TITLE and i['state'] == 'OPEN'), None)
-            if target is None:
-                create_issue(repo, DIGEST_TITLE, 'Weekly list of the new MLIT recall and improvement notices that got no issue of their own. '
-                             'Notices that need a decision come first; the others help to pick models to add. '
-                             'Rows are read mechanically; check the PDF before using them.')
-                target = next(i for i in watch_issues(repo) if i['title'] == DIGEST_TITLE and i['state'] == 'OPEN')
-            gh('issue', 'comment', str(target['number']), '--repo', repo, '--body-file', '-', stdin=body)
+            target = next((str(i['number']) for i in issues if i['title'] == DIGEST_TITLE and i['state'] == 'OPEN'), None)
+            if target is None:  # use the new issue's URL: GitHub's issue list can take a moment to show it
+                target = create_issue(repo, DIGEST_TITLE, 'Weekly list of the new MLIT recall and improvement notices that got no issue of their own. '
+                                      'Notices that need a decision come first; the others help to pick models to add. '
+                                      'Rows are read mechanically; check the PDF before using them.')
+            gh('issue', 'comment', target, '--repo', repo, '--body-file', '-', stdin=body)
     return actions
 
 
