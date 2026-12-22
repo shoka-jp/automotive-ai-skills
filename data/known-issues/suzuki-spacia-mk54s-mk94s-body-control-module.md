@@ -1,4 +1,4 @@
-# Suzuki Spacia MK54S / MK94S — body control module recall
+# Suzuki Spacia MK54S / MK94S — body control module recall (engine may not start)
 
 **English** | [日本語](./suzuki-spacia-mk54s-mk94s-body-control-module.ja.md)
 
@@ -34,10 +34,10 @@ MLIT's notification lists 1 reported defect and no accidents at the time of fili
 ## Buyer checklist
 
 - Enter the chassis number in Suzuki's recall lookup and ask for the dealer record of the module replacement; a red sticker on the ID plate is a marker, not a complete record.
-- Confirm the type and build date: only MK54S and MK94S built in December 2024 are in the listed rows, and a chassis number inside the range is not proof that the car is covered.
-- An MK54S from these rows is also inside the recall 5843 (crank pulley bolt) rows; check that recall separately. MK94S is not in the 5843 rows.
+- Confirm the type and build date: recall 5635 lists only MK54S and MK94S built in December 2024, and a chassis number inside the range is not proof that the car is covered.
+- An MK54S built in December 2024 is also inside the ranges of recall 5843 (crank pulley bolt); check that recall separately. Recall 5843 does not list the MK94S.
 - If the repair is still to be done, ask how many keyless remotes come with the car; Suzuki asks owners to bring every remote because the repair re-registers them.
-- For a Mazda Flair Wagon, use Mazda's information instead of this entry.
+- For a Mazda Flair Wagon, use Mazda's information, not Suzuki's.
 
 ```text
 Japan-market Spacia 5AA-MK94S built in December 2024: how do I confirm the recall 5635 body control module replacement was done before buying?

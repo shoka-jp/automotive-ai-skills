@@ -1,4 +1,4 @@
-# Subaru BRZ ZC6, Toyota 86 ZN6, XV, Impreza, Forester and others — low-pressure fuel pump recall (engine may stall)
+# Subaru BRZ ZC6, Toyota 86 ZN6, XV, Impreza, Forester and others — low-pressure fuel pump recall (engine may stall while driving)
 
 **English** | [日本語](./subaru-low-pressure-fuel-pump.ja.md)
 
@@ -34,8 +34,8 @@ MLIT's table lists 125 reported defects and no accidents at the time of filing (
 ## Buyer checklist
 
 - For a BRZ ZC6 or 86 ZN6 built July 2017 to August 2019, or a Forester SKE or XV GTE built August 2018 to August 2019, run the maker's chassis-number lookup (Toyota for the 86, Subaru for the others) and ask for the 5434 dealer record: low-pressure fuel pump replaced with the improved part.
-- A BRZ or 86 built April to November 2018 may also have a 4994 record. The 5434 notices do not say how cars repaired under 4994 are treated, so confirm with the lookup or the dealer instead of assuming either way.
-- For a BRZ built 2012 to June 2017, or a car of any of the eight models whose fuel pump was replaced from June 2017 on, ask for the invoice and have a dealer check whether an affected replacement pump was fitted. The notice lists such pumps as shipped until September 2019 and names the models, not the type codes. The valve-spring recall 4361 is a separate record for 2012–2013 cars.
+- A BRZ or 86 built April to November 2018 may also have a record of recall 4994, an earlier notice about the same fault. The 5434 notices do not say how cars repaired under 4994 are treated, so confirm with the lookup or the dealer instead of assuming either way.
+- For a BRZ built 2012 to June 2017, or a BRZ, 86, XV, Impreza, Forester, Levorg, Legacy or WRX whose fuel pump was replaced from June 2017 on, ask for the invoice and have a dealer check whether an affected replacement pump was fitted. The notice lists such pumps as shipped until September 2019 and names the models, not the type codes. The valve-spring recall 4361 is a separate record for 2012–2013 cars.
 - The makers notify the registered owner (by direct mail or through dealers), which may not reach a later buyer; rely on the lookup and the dealer record. Ask the seller about hard starting, a warning light, hesitation or stalling and how it was handled.
 
 Example prompt for an evidence-based check:
