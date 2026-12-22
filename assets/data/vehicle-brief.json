@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "library_entry_count": 66,
+  "library_entry_count": 73,
   "former_ids": {},
   "profiles": [
     {
@@ -928,13 +928,14 @@
           "code": "ZC6",
           "years": [
             2012,
-            2019
+            2020
           ]
         }
       ],
       "entry_ids": [
         "toyota-86-subaru-brz-valve-spring",
-        "subaru-low-pressure-fuel-pump"
+        "subaru-low-pressure-fuel-pump",
+        "subaru-brz-zc6-rear-spoiler-bolts"
       ],
       "entry_windows": {
         "toyota-86-subaru-brz-valve-spring": [
@@ -951,7 +952,7 @@
             "code": "ZC6",
             "years": [
               2012,
-              2019
+              2020
             ]
           }
         ]
@@ -963,7 +964,7 @@
               "code": "ZC6",
               "years": [
                 2012,
-                2019
+                2020
               ]
             }
           ],
@@ -1128,9 +1129,19 @@
       ],
       "entry_ids": [
         "toyota-aqua-nhp10-brake-actuator",
-        "toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter"
+        "toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter",
+        "toyota-aqua-voxy-sienta-hybrid-power-module"
       ],
       "entry_windows": {
+        "toyota-aqua-voxy-sienta-hybrid-power-module": [
+          {
+            "code": "NHP10",
+            "years": [
+              2020,
+              2021
+            ]
+          }
+        ],
         "toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter": [
           {
             "code": "NHP10",
@@ -1190,9 +1201,33 @@
       ],
       "entry_ids": [
         "toyota-prius-zvw50-parking-brake",
-        "toyota-prius-zvw50-engine-wiring"
+        "toyota-prius-zvw50-engine-wiring",
+        "toyota-voxy-noah-sienta-prius-airbag-sensors"
       ],
       "entry_windows": {
+        "toyota-voxy-noah-sienta-prius-airbag-sensors": [
+          {
+            "code": "ZVW50",
+            "years": [
+              2015,
+              2015
+            ]
+          },
+          {
+            "code": "ZVW51",
+            "years": [
+              2015,
+              2015
+            ]
+          },
+          {
+            "code": "ZVW55",
+            "years": [
+              2015,
+              2015
+            ]
+          }
+        ],
         "toyota-prius-zvw50-parking-brake": [
           {
             "code": "ZVW50",
@@ -1216,6 +1251,34 @@
             ]
           }
         ]
+      },
+      "notice_windows": {
+        "toyota-voxy-noah-sienta-prius-airbag-sensors": {
+          "4185": [
+            {
+              "code": "ZVW50",
+              "years": [
+                2015,
+                2015
+              ]
+            },
+            {
+              "code": "ZVW51",
+              "years": [
+                2015,
+                2015
+              ]
+            },
+            {
+              "code": "ZVW55",
+              "years": [
+                2015,
+                2015
+              ]
+            }
+          ],
+          "4264": []
+        }
       }
     },
     {
@@ -2697,15 +2760,106 @@
           "version": "hybrid",
           "years": [
             2015,
-            2021
+            2022
           ]
         }
       ],
       "entry_ids": [
         "toyota-sienta-170-parking-brake-pillar-clip",
-        "toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter"
+        "toyota-sienta-nhp170g-cowl-louver-water",
+        "toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter",
+        "toyota-voxy-noah-sienta-prius-airbag-sensors",
+        "toyota-aqua-voxy-sienta-hybrid-power-module",
+        "toyota-aqua-nhp10-brake-actuator"
       ],
       "entry_windows": {
+        "toyota-aqua-nhp10-brake-actuator": [
+          {
+            "code": "NHP170G",
+            "years": [
+              2015,
+              2022
+            ]
+          }
+        ],
+        "toyota-aqua-voxy-sienta-hybrid-power-module": [
+          {
+            "code": "NHP170G",
+            "years": [
+              2021,
+              2021
+            ]
+          }
+        ],
+        "toyota-voxy-noah-sienta-prius-airbag-sensors": [
+          {
+            "code": "NSP170G",
+            "years": [
+              2015,
+              2015
+            ]
+          },
+          {
+            "code": "NSP172G",
+            "years": [
+              2015,
+              2015
+            ]
+          },
+          {
+            "code": "NCP175G",
+            "years": [
+              2015,
+              2015
+            ]
+          },
+          {
+            "code": "NHP170G",
+            "years": [
+              2015,
+              2015
+            ]
+          }
+        ],
+        "toyota-sienta-nhp170g-cowl-louver-water": [
+          {
+            "code": "NHP170G",
+            "years": [
+              2015,
+              2022
+            ]
+          }
+        ],
+        "toyota-sienta-170-parking-brake-pillar-clip": [
+          {
+            "code": "NSP170G",
+            "years": [
+              2015,
+              2021
+            ]
+          },
+          {
+            "code": "NSP172G",
+            "years": [
+              2015,
+              2021
+            ]
+          },
+          {
+            "code": "NCP175G",
+            "years": [
+              2015,
+              2021
+            ]
+          },
+          {
+            "code": "NHP170G",
+            "years": [
+              2015,
+              2021
+            ]
+          }
+        ],
         "toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter": [
           {
             "code": "NHP170G",
@@ -2715,6 +2869,538 @@
             ]
           }
         ]
+      },
+      "notice_windows": {
+        "toyota-voxy-noah-sienta-prius-airbag-sensors": {
+          "4185": [
+            {
+              "code": "NSP170G",
+              "years": [
+                2015,
+                2015
+              ]
+            },
+            {
+              "code": "NSP172G",
+              "years": [
+                2015,
+                2015
+              ]
+            },
+            {
+              "code": "NCP175G",
+              "years": [
+                2015,
+                2015
+              ]
+            },
+            {
+              "code": "NHP170G",
+              "years": [
+                2015,
+                2015
+              ]
+            }
+          ],
+          "4264": [
+            {
+              "code": "NSP170G",
+              "years": [
+                2015,
+                2015
+              ]
+            },
+            {
+              "code": "NSP172G",
+              "years": [
+                2015,
+                2015
+              ]
+            },
+            {
+              "code": "NCP175G",
+              "years": [
+                2015,
+                2015
+              ]
+            },
+            {
+              "code": "NHP170G",
+              "years": [
+                2015,
+                2015
+              ]
+            }
+          ]
+        },
+        "toyota-sienta-nhp170g-cowl-louver-water": {
+          "5131": [
+            {
+              "code": "NHP170G",
+              "years": [
+                2015,
+                2022
+              ]
+            }
+          ],
+          "4521": [
+            {
+              "code": "NHP170G",
+              "years": [
+                2015,
+                2018
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "voxy-noah-esquire-80",
+      "label": {
+        "en": "Toyota Voxy / Noah / Esquire 80 series",
+        "ja": "トヨタ ヴォクシー・ノア・エスクァイア 80系"
+      },
+      "aliases": [
+        "Voxy 80",
+        "Voxy 80 series",
+        "80 Voxy",
+        "Noah 80",
+        "Noah 80 series",
+        "80 Noah",
+        "Toyota Noah 80",
+        "Esquire",
+        "Toyota Esquire",
+        "ヴォクシー80",
+        "ヴォクシー80系",
+        "80ヴォクシー",
+        "80系ヴォクシー",
+        "ボクシー80",
+        "ボクシー80系",
+        "80系ボクシー",
+        "ノア80",
+        "ノア80系",
+        "80ノア",
+        "80系ノア",
+        "トヨタ ノア80系",
+        "エスクァイア",
+        "エスクワイア",
+        "トヨタ エスクァイア",
+        "ZRR80G",
+        "ZRR80W",
+        "ZRR85G",
+        "ZRR85W",
+        "ZWR80G",
+        "ZWR80W",
+        "ZRR80",
+        "ZRR85",
+        "ZWR80"
+      ],
+      "market": "Japan",
+      "variants": [
+        {
+          "code": "ZRR80G",
+          "years": [
+            2013,
+            2021
+          ]
+        },
+        {
+          "code": "ZRR80W",
+          "years": [
+            2013,
+            2021
+          ]
+        },
+        {
+          "code": "ZRR85G",
+          "years": [
+            2013,
+            2021
+          ]
+        },
+        {
+          "code": "ZRR85W",
+          "years": [
+            2013,
+            2021
+          ]
+        },
+        {
+          "code": "ZWR80G",
+          "version": "hybrid",
+          "years": [
+            2013,
+            2021
+          ]
+        },
+        {
+          "code": "ZWR80W",
+          "version": "hybrid",
+          "years": [
+            2015,
+            2021
+          ]
+        }
+      ],
+      "entry_ids": [
+        "toyota-voxy-noah-esquire-80-fuel-pump",
+        "toyota-voxy-noah-esquire-80-hybrid-pump-front-seats",
+        "toyota-voxy-noah-sienta-prius-airbag-sensors",
+        "toyota-aqua-voxy-sienta-hybrid-power-module",
+        "toyota-voxy-noah-esquire-80-rear-seat-belts",
+        "toyota-aqua-nhp10-brake-actuator"
+      ],
+      "entry_windows": {
+        "toyota-aqua-nhp10-brake-actuator": [
+          {
+            "code": "ZWR80G",
+            "years": [
+              2013,
+              2021
+            ]
+          },
+          {
+            "code": "ZWR80W",
+            "years": [
+              2015,
+              2021
+            ]
+          }
+        ],
+        "toyota-voxy-noah-esquire-80-rear-seat-belts": [
+          {
+            "code": "ZRR80G",
+            "years": [
+              2019,
+              2019
+            ]
+          },
+          {
+            "code": "ZRR80W",
+            "years": [
+              2019,
+              2019
+            ]
+          },
+          {
+            "code": "ZRR85G",
+            "years": [
+              2019,
+              2019
+            ]
+          },
+          {
+            "code": "ZRR85W",
+            "years": [
+              2019,
+              2019
+            ]
+          }
+        ],
+        "toyota-aqua-voxy-sienta-hybrid-power-module": [
+          {
+            "code": "ZWR80G",
+            "years": [
+              2021,
+              2021
+            ]
+          },
+          {
+            "code": "ZWR80W",
+            "years": [
+              2021,
+              2021
+            ]
+          }
+        ],
+        "toyota-voxy-noah-sienta-prius-airbag-sensors": [
+          {
+            "code": "ZRR80G",
+            "years": [
+              2015,
+              2015
+            ]
+          },
+          {
+            "code": "ZRR80W",
+            "years": [
+              2015,
+              2015
+            ]
+          },
+          {
+            "code": "ZRR85G",
+            "years": [
+              2015,
+              2015
+            ]
+          },
+          {
+            "code": "ZRR85W",
+            "years": [
+              2015,
+              2015
+            ]
+          },
+          {
+            "code": "ZWR80G",
+            "years": [
+              2015,
+              2015
+            ]
+          }
+        ],
+        "toyota-voxy-noah-esquire-80-hybrid-pump-front-seats": [
+          {
+            "code": "ZWR80G",
+            "years": [
+              2013,
+              2018
+            ]
+          },
+          {
+            "code": "ZWR80W",
+            "years": [
+              2015,
+              2018
+            ]
+          },
+          {
+            "code": "ZRR80G",
+            "years": [
+              2017,
+              2018
+            ]
+          },
+          {
+            "code": "ZRR80W",
+            "years": [
+              2017,
+              2018
+            ]
+          },
+          {
+            "code": "ZRR85G",
+            "years": [
+              2017,
+              2018
+            ]
+          },
+          {
+            "code": "ZRR85W",
+            "years": [
+              2017,
+              2018
+            ]
+          }
+        ],
+        "toyota-voxy-noah-esquire-80-fuel-pump": [
+          {
+            "code": "ZRR80G",
+            "years": [
+              2013,
+              2021
+            ]
+          },
+          {
+            "code": "ZRR80W",
+            "years": [
+              2013,
+              2021
+            ]
+          },
+          {
+            "code": "ZRR85G",
+            "years": [
+              2013,
+              2021
+            ]
+          },
+          {
+            "code": "ZRR85W",
+            "years": [
+              2013,
+              2021
+            ]
+          },
+          {
+            "code": "ZWR80G",
+            "years": [
+              2013,
+              2021
+            ]
+          },
+          {
+            "code": "ZWR80W",
+            "years": [
+              2015,
+              2021
+            ]
+          }
+        ]
+      },
+      "notice_windows": {
+        "toyota-voxy-noah-sienta-prius-airbag-sensors": {
+          "4185": [
+            {
+              "code": "ZRR80G",
+              "years": [
+                2015,
+                2015
+              ]
+            },
+            {
+              "code": "ZRR80W",
+              "years": [
+                2015,
+                2015
+              ]
+            },
+            {
+              "code": "ZRR85G",
+              "years": [
+                2015,
+                2015
+              ]
+            },
+            {
+              "code": "ZRR85W",
+              "years": [
+                2015,
+                2015
+              ]
+            },
+            {
+              "code": "ZWR80G",
+              "years": [
+                2015,
+                2015
+              ]
+            }
+          ],
+          "4264": []
+        },
+        "toyota-voxy-noah-esquire-80-fuel-pump": {
+          "5404": [
+            {
+              "code": "ZRR80G",
+              "years": [
+                2013,
+                2021
+              ]
+            },
+            {
+              "code": "ZRR80W",
+              "years": [
+                2013,
+                2021
+              ]
+            },
+            {
+              "code": "ZRR85G",
+              "years": [
+                2013,
+                2021
+              ]
+            },
+            {
+              "code": "ZRR85W",
+              "years": [
+                2013,
+                2021
+              ]
+            },
+            {
+              "code": "ZWR80G",
+              "years": [
+                2013,
+                2021
+              ]
+            },
+            {
+              "code": "ZWR80W",
+              "years": [
+                2015,
+                2021
+              ]
+            }
+          ],
+          "4830": [
+            {
+              "code": "ZRR80G",
+              "years": [
+                2018,
+                2018
+              ]
+            },
+            {
+              "code": "ZRR80W",
+              "years": [
+                2018,
+                2018
+              ]
+            },
+            {
+              "code": "ZRR85G",
+              "years": [
+                2018,
+                2018
+              ]
+            },
+            {
+              "code": "ZRR85W",
+              "years": [
+                2018,
+                2018
+              ]
+            },
+            {
+              "code": "ZWR80G",
+              "years": [
+                2018,
+                2018
+              ]
+            },
+            {
+              "code": "ZWR80W",
+              "years": [
+                2018,
+                2018
+              ]
+            }
+          ],
+          "4683": [
+            {
+              "code": "ZRR80G",
+              "years": [
+                2014,
+                2014
+              ]
+            },
+            {
+              "code": "ZRR80W",
+              "years": [
+                2014,
+                2014
+              ]
+            },
+            {
+              "code": "ZRR85G",
+              "years": [
+                2014,
+                2014
+              ]
+            },
+            {
+              "code": "ZRR85W",
+              "years": [
+                2014,
+                2014
+              ]
+            }
+          ]
+        }
       }
     },
     {
@@ -5937,6 +6623,49 @@
         }
       }
     },
+    "subaru-brz-zc6-rear-spoiler-bolts": {
+      "id": "subaru-brz-zc6-rear-spoiler-bolts",
+      "severity": "critical",
+      "evidence_type": "recall",
+      "campaign_ids": [
+        "5376"
+      ],
+      "source_urls": [
+        "https://www.subaru.co.jp/recall/data/23-10-12.html"
+      ],
+      "last_verified": "2026-12-23",
+      "filed": {
+        "5376": "2023-10-12"
+      },
+      "localized": {
+        "en": {
+          "title": "Subaru BRZ ZC6, Impreza GVB and WRX VAB/VAG — rear spoiler bolt recall (spoiler may come off)",
+          "path": "data/known-issues/subaru-brz-zc6-rear-spoiler-bolts.html",
+          "scope": "- **Vehicles:** Recall 5376 (filed 2023-10-12 by Subaru Tecnica International, STI) covers 955 cars: BRZ DBA-ZC6 (141), Impreza CBA-GVB (302), WRX CBA-VAB (200) and WRX DBA-VAG (312). It also covers dry-carbon rear spoilers that were shipped as parts: 656 cars that may have one could be traced, 20 of them BRZs (DBA-ZC6 or 4BA-ZC6), and 777 more spoilers could not be traced to a car. No Toyota 86 is listed.\n- **Engines/components:** Body: the bolts between the rear spoiler and its brackets. Part numbers of the untraced spoilers: ST96050AS220, ST96050VV200, 96050VV310, ST96050VV420, ST96050ZR420, ST96050ZR450 and ST96050ZR530. The notice does not say which car each one is for.\n- **Production window:** The 141 BRZs were built 2013-10-17 to 2014-04-10, all 955 cars 2012-01-23 to 2017-06-14. The 20 traced BRZs were built 2013-03-25 to 2020-07-08. The untraced spoilers were shipped 2012-07-24 to 2023-07-28. Subaru notes that the chassis ranges can include cars that are not covered.\n- **Markets:** Japan.",
+          "issue": "The spoiler of this recall sits like a small wing on stays above the boot lid. The bolts that hold it to the brackets on those stays have the wrong length. In use they can work loose, and at worst the spoiler comes off the car.",
+          "checks": [
+            "First look at the back of the BRZ. Recall 5376 is about a rear spoiler that sits on stays like a small wing. It concerns 141 BRZs built from October 2013 to April 2014. The spoiler was also shipped as a dry-carbon part, so a BRZ of any year can have one.",
+            "With or without a spoiler, enter the chassis number in Subaru's recall lookup and look for recall 5376. If it is open, the work is free. This project's advice: have it done before you drive the car on a fast road.",
+            "If the car has a rear spoiler on stays but the lookup shows no recall 5376, ask a Subaru dealer to check its bolts anyway. 777 dry-carbon spoilers were shipped as parts until July 2023, and Subaru does not know on which cars they are. Ask the seller for the invoice of the spoiler, because it shows the part number.",
+            "For a repair under recall 5376 up to March 2026, Subaru's drawing shows yellow paint on the bracket that holds the rear spoiler. For a repair done since 2026-04-01, Subaru uses \"実施済\" (done) in its lookup instead of the paint; it can take two weeks or more to appear there. If you find neither, ask for the dealer record with the number 5376. A record that the bolts were only tightened does not count.",
+            "With the car parked, hold the rear spoiler near each of its stays and move it gently. This project's advice: if it moves or rattles, do not take a test drive."
+          ]
+        },
+        "ja": {
+          "title": "スバル BRZ ZC6・インプレッサ GVB・WRX VAB/VAG — リヤスポイラーのボルトのリコール（スポイラーが外れるおそれ）",
+          "path": "data/known-issues/subaru-brz-zc6-rear-spoiler-bolts.ja.html",
+          "scope": "- **車種:** リコール5376（2023年10月12日届出、届出者はスバルテクニカインターナショナル＝STI）の対象は955台です。内訳は、BRZのDBA-ZC6（141台）、インプレッサのCBA-GVB（302台）、WRXのCBA-VAB（200台）とDBA-VAG（312台）です。部品として出荷されたドライカーボン製のリヤスポイラーも対象です。付いている可能性があると特定できた車が656台（うちBRZのDBA-ZC6・4BA-ZC6が20台）、どの車に付いたか分からないものが777個あります。トヨタ 86は載っていません。\n- **エンジン/部位:** 車体。リヤスポイラーとブラケット（取り付け用の金具）をつなぐボルトです。車が分からないスポイラーの部品番号は、ST96050AS220、ST96050VV200、96050VV310、ST96050VV420、ST96050ZR420、ST96050ZR450、ST96050ZR530です。どの車用かは、届出に書かれていません。\n- **生産時期:** 141台のBRZは2013年10月17日〜2014年4月10日、955台の全体では2012年1月23日〜2017年6月14日の製作です。特定できた20台のBRZは、2013年3月25日〜2020年7月8日の製作です。車が分からないスポイラーは、2012年7月24日〜2023年7月28日に出荷されました。スバルは、車台番号の範囲に対象でない車も含まれる場合があると注記しています。\n- **仕向け:** 日本。",
+          "issue": "対象のスポイラーは、トランクの上のステー（支柱）に載った、小さな翼のような形です。これをステー側の金具に留めているボルトは、長さが合っていません。そのため、使っているうちに緩み、最悪の場合はスポイラーが車から外れるおそれがあります。",
+          "checks": [
+            "まず、BRZの後ろを見る。リコール5376は、小さな翼のようにステーに載ったリヤスポイラーの問題である。対象は2013年10月〜2014年4月製の141台のBRZである。同じ問題のあるドライカーボン製のスポイラーは部品としても出荷されたので、どの年に作られたBRZにも付いている可能性がある。",
+            "スポイラーの有無にかかわらず、スバルのリコール等情報対象車両検索に車台番号を入力し、リコール5376を探す。未実施なら、作業は無料である。本プロジェクトの助言：速い道路を走る前に受ける。",
+            "ステーに載ったリヤスポイラーが付いているのに、検索結果に5376が出ないときも、スバルの販売店でボルトを確認してもらう。2023年7月までに部品として出荷されたドライカーボン製の777個は、どの車に付いているかをスバルも把握していない。売主には、部品番号の分かるスポイラーの請求書を見せてもらう。",
+            "リコール5376を2026年3月までに改善した車では、スバルの図によると、リヤスポイラーを支える金具（ブラケット）に黄色いペイントが塗られる。2026年4月1日以降の改善では、ペイントの代わりに、スバルの検索結果の「実施済」が目印になる。表示されるまでに2週間以上かかることがある。どちらも見当たらなければ、5376の番号が入った販売店の記録を求める。ボルトを締め直しただけの記録は、証拠にならない。",
+            "車を止めた状態で、リヤスポイラーを、支えているステーの近くで持って軽く動かしてみる。本プロジェクトの助言：動いたり音がしたりすれば、試乗しない。"
+          ]
+        }
+      }
+    },
     "honda-stepwgn-nbox-plus-tailgate-stay": {
       "id": "honda-stepwgn-nbox-plus-tailgate-stay",
       "severity": "critical",
@@ -6046,26 +6775,28 @@
       "filed": {},
       "localized": {
         "en": {
-          "title": "Toyota Aqua NHP10/NHP10H — brake actuator service campaign (brake assistance may weaken)",
+          "title": "Toyota Aqua and Voxy, Noah, Esquire and Sienta hybrids — brake actuator service campaign (brake assistance may weaken)",
           "path": "data/known-issues/toyota-aqua-nhp10-brake-actuator.html",
-          "scope": "- **Vehicles:** Japan-market Aqua DAA/6AA-NHP10 and DAA/6AA-NHP10H in Toyota's 2025-06-20 service campaign.\n- **Engines/components:** Electrically controlled brake actuator, booster and booster pump.\n- **Production window:** NHP10 listed subranges span 2011-11-07 to 2021-06-04; NHP10H subranges span 2017-05-10 to 2021-05-31. Use the exact row, not these outer bounds, for individual checks.\n- **Markets:** Japan. Do not apply these ranges to export-market Prius c or the later MXPK Aqua.",
+          "scope": "- **Vehicles:** Toyota's service campaign that started on 2025-06-20 lists many hybrids sold in Japan. This entry is about the Aqua (NHP10, NHP10H), the Voxy, Noah and Esquire hybrids of the 80 series (ZWR80G, ZWR80W) and the Sienta Hybrid (NHP170G), all with DAA- or 6AA- in front of the code. The page also lists the Vitz, Alphard, Vellfire, Harrier, RAV4, Corolla Axio and Fielder, Prius α, Crown and others. No petrol Voxy, Noah, Esquire or Sienta is listed.\n- **Engines/components:** Electrically controlled brake actuator, booster and booster pump.\n- **Production window:** Aqua NHP10 2011-11-07 to 2021-06-04 and NHP10H 2017-05-10 to 2021-05-31; Voxy, Noah and Esquire ZWR80G 2013-12-20 to 2021-12-10 and ZWR80W 2015-12-15 to 2021-12-10; Sienta NHP170G 2015-05-12 to 2022-07-07. Use the exact row, not these outer bounds, for individual checks: Toyota notes that the chassis ranges include cars that are not covered.\n- **Markets:** Japan. Do not apply these ranges to the export-market Prius c or to the next generations, which have other codes (Aqua MXPK, Voxy and Noah ZWR90, Sienta MXPL).",
           "issue": "Frequent brake operation can wear the actuator's hydraulic-control valves earlier than expected. Several warning lights may remain on; continued use can lead to a warning buzzer and reduced braking assistance. This is a service campaign, not a recall notice or automatic authorization to replace every listed vehicle's parts.",
           "checks": [
             "Keep service campaign distinct from recall and warranty extension.",
-            "Toyota's recall lookup shows whether the campaign covers the car, but not whether the repair was done. Parts are replaced only when the warning lights stay on, so the completion-status field shows an asterisk (*). It is not proof of repair completion; request the actual inspection and repair records.",
+            "Toyota's recall lookup shows whether the brake actuator campaign of 2025 covers the car, but not whether the repair was done. Parts are replaced only when the warning lights stay on, so the completion-status field shows an asterisk (*). It is not proof of repair completion; request the actual inspection and repair records.",
             "Ask whether several brake-related warning lights have ever stayed on and what was diagnosed. Driving on with them can weaken the braking assistance. No warning today is not a repair receipt.",
+            "For the brake actuator campaign of 2025, no letter and no repair record are normal as long as the brake warning lights stay off: Toyota writes to the owners of the oldest cars first and says that a car without the lights needs no visit. The transport ministry's recall list does not show service campaigns.",
             "Confirm the exact type designation, production date and current campaign conditions privately with Toyota. Do not post a full chassis number in a public prompt."
           ]
         },
         "ja": {
-          "title": "トヨタ アクア NHP10/NHP10H — ブレーキアクチュエータのサービスキャンペーン（ブレーキの補助が弱まるおそれ）",
+          "title": "トヨタ アクア、ヴォクシー・ノア・エスクァイア・シエンタのハイブリッド車 — ブレーキアクチュエータのサービスキャンペーン（ブレーキの補助が弱まるおそれ）",
           "path": "data/known-issues/toyota-aqua-nhp10-brake-actuator.ja.html",
-          "scope": "- **車種:** 2025年6月20日開始のトヨタのサービスキャンペーンに掲載された国内仕様のDAA/6AA-NHP10、DAA/6AA-NHP10H。\n- **エンジン/部位:** 電動式ブレーキアクチュエータ、ブースタ、ブースタポンプ。\n- **生産時期:** 掲載区間の外側の範囲はNHP10が2011年11月7日〜2021年6月4日、NHP10Hが2017年5月10日〜2021年5月31日です。連続した対象範囲ではなく、個別の行で照合します。\n- **仕向け:** 日本。輸出仕様のPrius cや後継のMXPK系アクアに流用しません。",
+          "scope": "- **車種:** 2025年6月20日に始まったトヨタのサービスキャンペーンには、国内仕様のハイブリッド車が数多く載っています。この資料で扱うのは、アクア（NHP10・NHP10H）、80系のヴォクシー・ノア・エスクァイアのハイブリッド車（ZWR80G・ZWR80W）、シエンタ ハイブリッド（NHP170G）です。型式の頭は、どれもDAA-か6AA-です。ほかに、ヴィッツ、アルファード、ヴェルファイア、ハリアー、RAV4、カローラ アクシオ、カローラ フィールダー、プリウスα、クラウンなどが載っています。ヴォクシー・ノア・エスクァイア・シエンタのガソリン車は載っていません。\n- **エンジン/部位:** 電動式ブレーキアクチュエータ、ブースタ、ブースタポンプ。\n- **生産時期:** 掲載区間の外側の範囲は、アクアのNHP10が2011年11月7日〜2021年6月4日、NHP10Hが2017年5月10日〜2021年5月31日です。ヴォクシー・ノア・エスクァイアは、ZWR80Gが2013年12月20日〜2021年12月10日、ZWR80Wが2015年12月15日〜2021年12月10日です。シエンタのNHP170Gは、2015年5月12日〜2022年7月7日です。トヨタは、車台番号の範囲に対象でない車も含まれると注記しています。外側の範囲ではなく、個別の行で照合します。\n- **仕向け:** 日本。輸出仕様のPrius cや、型式の違う後継車（アクアのMXPK、ヴォクシー・ノアのZWR90、シエンタのMXPL）に流用しません。",
           "issue": "ブレーキ操作の頻度によって油圧制御用バルブが想定より早く摩耗し、複数の警告灯が点灯したままになることがあります。使用を続けると警告音や制動補助の低下に至るおそれがあります。これはサービスキャンペーンであり、リコールの届出や全掲載車の無条件交換を意味しません。",
           "checks": [
             "サービスキャンペーンとリコール・保証延長を区別する。",
-            "トヨタのリコール等情報対象車両検索では、キャンペーンの対象かどうかは分かるが、修理が済んだかどうかは分からない。警告灯がついたままになったときだけ部品を交換するので、「実施状況」の欄には「*」と出る。この「*」は修理完了の証明ではない。実際の点検・修理記録を求める。",
+            "トヨタのリコール等情報対象車両検索では、2025年に始まったブレーキアクチュエータのキャンペーンの対象かどうかは分かるが、修理が済んだかどうかは分からない。警告灯がついたままになったときだけ部品を交換するので、「実施状況」の欄には「*」と出る。この「*」は修理完了の証明ではない。実際の点検・修理記録を求める。",
             "ブレーキ関連の複数の警告灯がついたままになったことがあるかと、その診断内容を確認する。そのまま使い続けると、ブレーキの補助が弱まるおそれがある。現在消灯していることと修理実施は別。",
+            "2025年に始まったブレーキアクチュエータのキャンペーンでは、ブレーキ関連の警告灯がついていない車なら、案内の手紙や修理の記録がなくても普通である。トヨタは使用年数の長い車から順に案内し、警告灯がついていなければ販売店への連絡は要らないとしている。サービスキャンペーンは、国土交通省のリコールの一覧には載らない。",
             "正確な型式・製作日・現在の条件をトヨタへ個別確認する。公開する質問に車台番号全体を記載しない。"
           ]
         }
@@ -6096,7 +6827,7 @@
             "Ask for the dealer record. It should name recall 4522 and say whether the converter was only checked or also replaced. Both complete the recall. A new 12 V battery does not.",
             "Sienta Hybrid: look for recall 5131 as well, even if recall 4521 is done. Both are about water that gets into the engine in heavy rain; at worst the engine breaks and the car cannot be driven. Toyota filed 4521 on 2019-06-26 for 137,016 cars built up to 2018-09-03. It then found another cause and filed 5131 on 2022-04-13 for 259,991 Sienta Hybrids built 2015-05-07 to 2022-03-12. Under 5131, the dealer adds a drain guide below the windshield and a rubber seal on the hood, checks the combustion chambers and fits a new engine if they show damage. A converter repair under recall 4522 settles neither of the two.",
             "For finished cars, Toyota's drawing shows yellow paint to the right of the chassis number that is stamped on the car. On a Sienta Hybrid, other recalls mark the same number with yellow paint: 4521 to the left of its first character, 5131 at the hyphen, and 5416 above the first digit after the hyphen and at the lower left. For a repair done since 2026-04-01, Toyota uses \"実施済\" (done) in its lookup instead of the paint. Repairs up to 2020-10-31 also left a recall sticker with the recall number, usually near the striker of the driver's door. Trust the lookup and the record more than a mark.",
-            "Aqua: the service campaign for the brake actuator is a different matter with its own record.",
+            "Toyota's service campaign of 2025 for the brake actuator, which covers both the Aqua and the Sienta Hybrid, is a different matter with its own record.",
             "Go by the build date and not by the year of purchase or first registration. A chassis number inside a range is not proof that the car is covered."
           ]
         },
@@ -6110,8 +6841,53 @@
             "販売店の記録を求める。リコール4522であることと、製造番号を調べただけか、コンバーターを交換したかを確かめる。どちらでもリコールは完了している。補機バッテリーの交換は、このリコールの作業ではない。",
             "シエンタ ハイブリッドでは、4521が済んでいても、5131を探す。どちらも、大雨などで水がエンジンに入る問題で、最悪の場合はエンジンが壊れ、走れなくなるおそれがある。トヨタは、2019年6月26日に4521を届け出た（2018年9月3日までに作られた137,016台）。その後、別の原因が分かり、2022年4月13日に5131を届け出た。対象は、2015年5月7日〜2022年3月12日に作られた259,991台である。5131では、販売店がフロントガラスの下のカバーに排水ガイドを、ボンネットにシールゴムを付け、燃焼室を点検し、異常があればエンジンを新品に交換する。4522でコンバーターを直しても、この2件は済まない。",
             "改善が済んだ車には、トヨタの図によると、車体に打刻された車台番号の右側に黄色いペイントが塗られる。シエンタ ハイブリッドでは、ほかのリコールも同じ番号に黄色いペイントを塗る。4521は番号の1文字目の左、5131はハイフンの上、5416はハイフンの次の数字の上と、番号の左下である。2026年4月1日以降の改善では、ペイントの代わりに、トヨタの検索結果の「実施済」が目印になる。2020年10月31日までの改善では、届出番号の書かれたリコールステッカーも貼られた。代表的な位置は、運転席ドアの開口部にある金具（ドアストライカー）の近くである。目印よりも、検索結果と記録を頼りにする。",
-            "アクアのブレーキアクチュエータのサービスキャンペーンは、これとは別のもので、記録も別になる。",
+            "2025年に始まった、ブレーキアクチュエータのサービスキャンペーン（アクアとシエンタ ハイブリッドの両方が載っている）は、これとは別のもので、記録も別になる。",
             "購入した年や初度登録年ではなく、製作日で判断する。車台番号が範囲内でも、対象とは限らない。"
+          ]
+        }
+      }
+    },
+    "toyota-aqua-voxy-sienta-hybrid-power-module": {
+      "id": "toyota-aqua-voxy-sienta-hybrid-power-module",
+      "severity": "critical",
+      "evidence_type": "recall",
+      "campaign_ids": [
+        "4966"
+      ],
+      "source_urls": [
+        "https://toyota.jp/recall/2021/0601.html"
+      ],
+      "last_verified": "2026-12-23",
+      "filed": {
+        "4966": "2021-06-01"
+      },
+      "localized": {
+        "en": {
+          "title": "Toyota Aqua and Voxy, Noah, Esquire and Sienta hybrids built 2020 to 2021 — power conversion module recall (temporary loss of drive power)",
+          "path": "data/known-issues/toyota-aqua-voxy-sienta-hybrid-power-module.html",
+          "scope": "- **Vehicles:** Recall 4966 (filed 2021-06-01) covers 24,162 hybrid cars. This entry is about the Voxy, Noah and Esquire 6AA-ZWR80G and 6AA-ZWR80W (9,075 cars), the Sienta Hybrid 6AA-NHP170G (7,463) and the Aqua 6AA-NHP10 (1,210, L grade only). The notice also lists the Probox Hybrid (3,865), JPN TAXI (1,684), Prius α (613), Lexus CT200h and Daihatsu Mebius. No petrol car and no Aqua NHP10H is listed.\n- **Engines/components:** Hybrid system: the control board of the power conversion module, a part inside the inverter in the engine bay.\n- **Production window:** Voxy, Noah and Esquire 2021-02-08 to 2021-04-07; Sienta Hybrid 2021-01-20 to 2021-04-12; Aqua 2020-12-02 to 2021-04-14. The whole notice runs from 2020-11-27 to 2021-04-14. Toyota notes that the chassis ranges include cars that are not covered, and that the production period differs from the time of purchase.\n- **Markets:** Japan.",
+          "issue": "These cars can lose their drive power for a short time while driving. The cause is a control board in the inverter that electrical noise can disturb too easily. Such noise arises when the voltage in the high-voltage circuit changes. The circuit that controls the power supply then sees a fault that is not there and switches off for an instant. The supply voltage dips, the engine warning light comes on, and the drive can drop out until the supply is back.",
+          "checks": [
+            "First, enter the chassis number in Toyota's recall lookup and look for recall 4966. If it is open, the work is free. This project's advice: have it done before you rely on the car.",
+            "Recall 4966 concerns only a few months of production: the Aqua from December 2020 to mid-April 2021, the Sienta Hybrid from late January to mid-April 2021, and the Voxy, Noah and Esquire hybrids from February to early April 2021. Go by the build date and not by the first registration. A chassis number inside a range is not proof that the car is covered.",
+            "Aqua: recall 4966 lists only the L grade, but the lookup decides.",
+            "Ask for the dealer record. It should name recall 4966 and say whether the power conversion module was only checked or also replaced. Both complete the recall.",
+            "Ask the seller whether the engine warning light ever came on together with a loss of power, and what was done about it. Switching the light off is not a repair.",
+            "For cars finished under recall 4966, Toyota's drawing shows yellow paint at the lower right of the chassis number that is stamped on the car. For a repair done since 2026-04-01, Toyota uses \"実施済\" (done) in its lookup instead of the paint. There is no recall sticker with the number, because such stickers were only used until October 2020. Trust the lookup and the record more than the paint."
+          ]
+        },
+        "ja": {
+          "title": "トヨタ アクア、ヴォクシー・ノア・エスクァイア・シエンタのハイブリッド車（2020〜2021年製） — 電力変換モジュールのリコール（一時的に動力を失うおそれ）",
+          "path": "data/known-issues/toyota-aqua-voxy-sienta-hybrid-power-module.ja.html",
+          "scope": "- **車種:** リコール4966（2021年6月1日届出）の対象は、ハイブリッド車24,162台です。この資料で扱うのは、ヴォクシー・ノア・エスクァイアの6AA-ZWR80G・6AA-ZWR80W（9,075台）、シエンタ ハイブリッドの6AA-NHP170G（7,463台）、アクアの6AA-NHP10（1,210台、Lグレードのみ）です。届出にはほかに、プロボックスのハイブリッド車（3,865台）、JPN TAXI（1,684台）、プリウスα（613台）、レクサス CT200h、ダイハツ メビウスが載っています。ガソリン車と、アクアのNHP10Hは載っていません。\n- **エンジン/部位:** ハイブリッドシステム。エンジンルームのインバーターの中にある、電力変換モジュールの制御基板です。\n- **生産時期:** ヴォクシー・ノア・エスクァイアは2021年2月8日〜2021年4月7日、シエンタ ハイブリッドは2021年1月20日〜2021年4月12日、アクアは2020年12月2日〜2021年4月14日です。届出全体では2020年11月27日〜2021年4月14日です。トヨタは、車台番号の範囲に対象でない車も含まれることと、製作期間が購入の時期と違うことを注記しています。\n- **仕向け:** 日本。",
+          "issue": "走行中に、車を動かす力が短い間なくなるおそれがあります。原因は、インバーターの中の制御基板が、電気的なノイズの影響を受けやすいことです。ノイズは、高電圧の回路で電圧が変わるときに出ます。電源を制御する回路がこれを故障と取り違えると、一瞬止まります。すると電源の電圧が下がり、エンジン警告灯がついて、動力が一時的に途切れることがあります。",
+          "checks": [
+            "まず、トヨタのリコール等情報対象車両検索に車台番号を入力し、リコール4966を探す。未実施なら、作業は無料である。本プロジェクトの助言：普段使いを始める前に受ける。",
+            "リコール4966の対象は、数か月の間に作られた車だけである。アクアは2020年12月〜2021年4月中旬、シエンタ ハイブリッドは2021年1月下旬〜4月中旬、ヴォクシー・ノア・エスクァイアのハイブリッド車は2021年2月〜4月初めに作られた車になる。初度登録ではなく、製作日で判断する。車台番号が範囲内でも、対象とは限らない。",
+            "アクアで4966に載っているのはLグレードだけだが、対象かどうかは検索結果で決まる。",
+            "販売店の記録を求める。リコール4966であることと、電力変換モジュールを点検しただけか、交換もしたかを確かめる。どちらでもリコールは完了している。",
+            "エンジン警告灯がついて動力がなくなったことがあるか、そのときどう対処したかを売主に聞く。警告灯を消しただけでは、修理にならない。",
+            "リコール4966が済んだ車には、トヨタの図によると、車体に打刻された車台番号の右下に黄色いペイントが塗られる。2026年4月1日以降の改善では、ペイントの代わりに、トヨタの検索結果の「実施済」が目印になる。届出番号の書かれたリコールステッカーは2020年10月までの制度なので、このリコールでは貼られない。ペイントよりも、検索結果と記録を頼りにする。"
           ]
         }
       }
@@ -6202,6 +6978,56 @@
             "改善がまだなら、予約のときに、それまで車を使ってよいかを販売店に尋ねる。届出には書かれていない。",
             "製作日で判断する。初度登録が2018年の後半でも、範囲に入ることがある。車台番号が範囲内でも、対象とは限らない。",
             "リコール3905（駐車ブレーキのケーブル）は、2016年10月3日までに作られた車が対象で、一部の車が重なる。作業も記録も別である。"
+          ]
+        }
+      }
+    },
+    "toyota-voxy-noah-sienta-prius-airbag-sensors": {
+      "id": "toyota-voxy-noah-sienta-prius-airbag-sensors",
+      "severity": "critical",
+      "evidence_type": "recall",
+      "campaign_ids": [
+        "4185",
+        "4264"
+      ],
+      "source_urls": [
+        "https://toyota.jp/recall/2018/0131.html",
+        "https://toyota.jp/recall/2018/0523_1.html"
+      ],
+      "last_verified": "2026-12-23",
+      "filed": {
+        "4185": "2018-01-31",
+        "4264": "2018-05-23"
+      },
+      "localized": {
+        "en": {
+          "title": "Toyota Voxy, Noah, Esquire, Sienta and Prius built in 2015 — airbag sensor recalls (airbags may not work properly)",
+          "path": "data/known-issues/toyota-voxy-noah-sienta-prius-airbag-sensors.html",
+          "scope": "- **Vehicles:** Recall 4185 (filed 2018-01-31) lists 5,253 Voxys, Noahs and Esquires of the 80 series, only cars with SRS side airbags and SRS curtain shield airbags: ZRR80G (1,010), ZRR80W (980), ZRR85G (388), ZRR85W (212) and the hybrid ZWR80G (2,663). It lists 11,699 Sientas: NHP170G (6,786), NSP170G (4,012), NCP175G (782) and NSP172G (119). And it lists 18,326 Prius: ZVW50 (11,045), ZVW51 (3,870) and ZVW55 (3,411). Recall 4264 (filed 2018-05-23) adds 639 Sientas without side and curtain airbags: NHP170G (365), NSP170G (225), NCP175G (42) and NSP172G (7). Other models in the notices are the Alphard, Vellfire, Probox, Succeed and the Lexus NX and RX.\n- **Engines/components:** Airbag control system: the chip in the acceleration sensors (80 series and Sienta) or in the pressure sensors (Prius).\n- **Production window:** 4185: 80 series 2015-05-20 to 2015-10-27, ZRR80W to 2015-11-05; Sienta 2015-06-18 to 2015-10-27; Prius 2015-10-26 to 2015-12-25. 4264: Sienta 2015-09-12 to 2015-09-16. Toyota notes that the chassis ranges include cars that are not covered, and that the production period differs from the time of purchase.\n- **Markets:** Japan.",
+          "issue": "Sensors tell the airbag system that the car has been hit. In some of the sensors in these cars, the chip was made under the wrong conditions, and a connection inside it can break. The airbag warning light then comes on, and the airbags may not work as they should.\n\nThere are two recalls because Toyota had made a mistake when it picked the cars. Four months after recall 4185, it added Sientas without side and curtain airbags in recall 4264. Their chassis numbers lie inside the ranges of 4185, so the number alone does not show to which of the two a Sienta belongs.",
+          "checks": [
+            "First, enter the chassis number in Toyota's recall lookup and look for recall 4185, and on a Sienta for recall 4264 as well. If one is open, the work is free. This project's advice: have it done before you take the car over.",
+            "The airbag sensor recalls 4185 and 4264 concern only cars built in 2015: Voxy, Noah and Esquire from late May to early November, Sienta from mid-June to late October, Prius from late October to late December. Go by the build date; such a car can have been registered in 2016. A chassis number inside a range is not proof that the car is covered.",
+            "Voxy, Noah and Esquire: recall 4185 lists only cars with side airbags and curtain shield airbags. The car's equipment list shows whether it has them, but the lookup decides.",
+            "Sienta: \"recall 4185 does not list this car\" is not enough for a build date in mid-September 2015. Recall 4264 covers cars of those days without side and curtain airbags, which 4185 had left out.",
+            "Ask for the dealer record. It should name the recall number and say that the serial numbers of the airbag sensors were checked, and which sensors were replaced. A check without a new sensor can complete the recall.",
+            "Watch the airbag warning light. When the car is switched on, it should come on for a few seconds and then go out. This project's advice: if it stays on, or never comes on at all, have the airbag system checked before you buy.",
+            "For finished cars, Toyota's drawings show yellow paint at the upper right of the place under the driver's seat where the chassis number is stamped, for 4185 and 4264 alike. Other recalls use the same number, for example 4567 on the right (Voxy, Noah, Esquire), 4521 on the left (Sienta Hybrid) and 4327 below the end (Prius). For a repair done since 2026-04-01, Toyota uses \"実施済\" (done) in its lookup instead of the paint. Repairs up to 2020-10-31 also left a recall sticker with the recall number, usually near the striker of the driver's door. Trust the lookup and the record more than a mark."
+          ]
+        },
+        "ja": {
+          "title": "トヨタ ヴォクシー・ノア・エスクァイア・シエンタ・プリウス（2015年製） — エアバッグのセンサーのリコール（エアバッグが正常に作動しないおそれ）",
+          "path": "data/known-issues/toyota-voxy-noah-sienta-prius-airbag-sensors.ja.html",
+          "scope": "- **車種:** リコール4185（2018年1月31日届出）には、80系のヴォクシー・ノア・エスクァイアが5,253台載っています。SRSサイドエアバッグとSRSカーテンシールドエアバッグの付いた車だけです。内訳は、ZRR80G（1,010台）、ZRR80W（980台）、ZRR85G（388台）、ZRR85W（212台）、ハイブリッド車のZWR80G（2,663台）です。シエンタは11,699台で、NHP170G（6,786台）、NSP170G（4,012台）、NCP175G（782台）、NSP172G（119台）です。プリウスは18,326台で、ZVW50（11,045台）、ZVW51（3,870台）、ZVW55（3,411台）です。リコール4264（2018年5月23日届出）は、サイドエアバッグとカーテンシールドエアバッグが付いていないシエンタ639台を追加したものです。内訳は、NHP170G（365台）、NSP170G（225台）、NCP175G（42台）、NSP172G（7台）です。届出にはほかに、アルファード、ヴェルファイア、プロボックス、サクシードと、レクサスのNXとRXが載っています。\n- **エンジン/部位:** エアバッグの制御システム。80系とシエンタでは加速度センサー、プリウスでは圧力センサーの中のICチップです。\n- **生産時期:** 4185は、80系が2015年5月20日〜2015年10月27日（ZRR80Wは2015年11月5日まで）、シエンタが2015年6月18日〜2015年10月27日、プリウスが2015年10月26日〜2015年12月25日の製作です。4264のシエンタは、2015年9月12日〜2015年9月16日の製作です。トヨタは、車台番号の範囲に対象でない車も含まれることと、製作期間が購入の時期と違うことを注記しています。\n- **仕向け:** 日本。",
+          "issue": "エアバッグは、車に衝撃が加わったことをセンサーから受け取って開きます。対象の車のセンサーの一部には、製造の条件が悪かったために、ICチップの中で配線が切れるおそれのあるものがあります。切れるとエアバッグ警告灯がつき、エアバッグが正常に働かないおそれがあります。\n\nリコールが2件あるのは、対象の車の選び方に誤りがあったためです。トヨタは4185の約4か月後に、サイドエアバッグとカーテンシールドエアバッグのないシエンタを、4264として追加しました。4264の車台番号は4185の範囲の中にあるので、番号だけでは、シエンタがどちらの対象かは分かりません。",
+          "checks": [
+            "まず、トヨタのリコール等情報対象車両検索に車台番号を入力し、リコール4185を探す。シエンタでは4264も探す。未実施なら、作業は無料である。本プロジェクトの助言：引き渡しの前に受けてもらう。",
+            "エアバッグのセンサーのリコール4185と4264の対象は、2015年に作られた車だけである。ヴォクシー・ノア・エスクァイアは5月下旬〜11月初め、シエンタは6月中旬〜10月下旬、プリウスは10月下旬〜12月下旬に作られた車になる。登録は2016年のこともあるので、製作日で判断する。車台番号が範囲内でも、対象とは限らない。",
+            "ヴォクシー・ノア・エスクァイアで4185に載っているのは、サイドエアバッグとカーテンシールドエアバッグが付いた車だけである。付いているかは装備表で分かるが、対象かどうかは検索結果で決まる。",
+            "シエンタでは、2015年9月中旬に作られた車なら、「4185には載っていない」だけでは足りない。その時期の、サイドエアバッグとカーテンシールドエアバッグのない車は、4185から漏れていて、4264の対象になる。",
+            "販売店の記録を求める。届出番号と、エアバッグのセンサーの製造番号を調べたこと、どのセンサーを交換したかを確かめる。センサーを替えずに、点検だけでリコールが完了していることもある。",
+            "エアバッグ警告灯を見る。車の電源を入れると数秒つき、そのあと消えるのが普通である。本プロジェクトの助言：ついたままの車や、一度もつかない車は、買う前にエアバッグの点検を受ける。",
+            "改善が済んだ車には、トヨタの図によると、運転席の下にある車台番号の打刻位置の右上に、黄色いペイントが塗られる。4185と4264で同じ位置である。ほかのリコールも同じ番号の周りに塗る。たとえば4567は右（ヴォクシー・ノア・エスクァイア）、4521は左（シエンタ ハイブリッド）、4327は末尾の下（プリウス）である。2026年4月1日以降の改善では、ペイントの代わりに、トヨタの検索結果の「実施済」が目印になる。2020年10月31日までの改善では、届出番号の書かれたリコールステッカーも貼られた。代表的な位置は、運転席ドアの開口部にある金具（ドアストライカー）の近くである。目印よりも、検索結果と記録を頼りにする。"
           ]
         }
       }
@@ -6722,7 +7548,7 @@
             "Enter the chassis number in Toyota's recall lookup and look for recall 5416. A repair done since 2026-04-01 is shown there as \"実施済\" (done).",
             "Recall 5416 covers two faults: the bolt of the parking brake pedal, and front pillar clips that let in water, which can make a power sliding door open while driving. Ask for the completion record of both repairs, or the dealer's confirmation that only the bolt applies to this chassis number.",
             "Check the build date: a 2020 Sienta is listed for the bolt only, while a 2016 one is listed for both faults.",
-            "Look for water marks near the front pillars and footwells, and test door locks and power sliding doors before buying.",
+            "Look for water marks near the front pillars and footwells, and test door locks and power sliding doors before buying. Water at the sliding doors belongs to another matter, Toyota's service campaign that started on 2024-05-30: the tape of the waterproof sheet inside these doors can come off. The dealer checks it free of charge and adds drain holes to the door seal. It covers Sientas built 2015-05-12 to 2022-07-07, and Toyota's lookup shows it.",
             "Check the parking brake repair and the pillar clip repair, which includes a new program for the power sliding door, separately; a record for one does not prove the other.",
             "For a repair before April 2026, Toyota's drawings show a mark of its own for each of the two, yellow paint at the chassis number stamped on the car: above the first digit after the hyphen for the parking brake, and at the lower left of the number for the pillar clips. Paint next to these places belongs to other recalls. On a Sienta Hybrid, that is 5131 at the hyphen itself and 4521 to the left of the first character (both about water in the engine); on a petrol Sienta, 5305 at the upper left of the number (starter)."
           ]
@@ -6736,9 +7562,208 @@
             "トヨタのリコール対象検索に車台番号を入力し、届出5416を探す。2026年4月1日以降に行った改善は「実施済」と表示される。",
             "リコール5416は、2つの不具合をまとめた届出である。1つはパーキングブレーキのペダルを固定するボルト、もう1つはフロントピラーのクリップで、そこから車内に水が入ると、走行中に電動スライドドアが開くおそれがある。両方の実施記録か、ボルトだけが対象であるという販売店の確認を求める。",
             "製作日を確認する。2020年製のシエンタはボルトだけ、2016年製は両方が対象として届出に載っている。",
-            "購入前にフロントピラーや足元の水跡を確認し、ドアロックと電動スライドドアの動作を試す。",
+            "購入前にフロントピラーや足元の水跡を確認し、ドアロックと電動スライドドアの動作を試す。スライドドアのところに入った水は、別の問題である。2024年5月30日に始まったトヨタのサービスキャンペーンによると、ドアの中の防水シートのテープが剥がれることがある。販売店が無料で点検し、ドアのゴムに水抜きの穴も追加する。対象は2015年5月12日〜2022年7月7日に作られたシエンタで、トヨタの検索でも分かる。",
             "パーキングブレーキの修理と、ピラーのクリップの修理（電動スライドドアのプログラムの修正を含む）は、別々に確認する。一方の記録は、もう一方が済んだ証拠にならない。",
             "2026年3月までに行った改善には、トヨタの図に、2つの修理それぞれの目印が示されている。車に打刻された車台番号のところに塗った黄色いペイントで、パーキングブレーキはハイフンの次の数字の上、ピラーのクリップは番号の左下である。すぐ近くのペイントは、別のリコールの目印である。シエンタ ハイブリッドでは、ハイフンの上が5131、番号の1文字目の左が4521（どちらもエンジンへの浸水）、ガソリン車では、番号の左上が5305（スタータ）である。"
+          ]
+        }
+      }
+    },
+    "toyota-sienta-nhp170g-cowl-louver-water": {
+      "id": "toyota-sienta-nhp170g-cowl-louver-water",
+      "severity": "critical",
+      "evidence_type": "recall",
+      "campaign_ids": [
+        "4521",
+        "5131"
+      ],
+      "source_urls": [
+        "https://toyota.jp/recall/2022/0413_2.html",
+        "https://toyota.jp/recall/2019/0626_2.html"
+      ],
+      "last_verified": "2026-12-23",
+      "filed": {
+        "4521": "2019-06-26",
+        "5131": "2022-04-13"
+      },
+      "localized": {
+        "en": {
+          "title": "Toyota Sienta Hybrid NHP170G — cowl louver recalls (engine may break after heavy rain)",
+          "path": "data/known-issues/toyota-sienta-nhp170g-cowl-louver-water.html",
+          "scope": "- **Vehicles:** Two recalls for the same damage: 5131 (filed 2022-04-13) and its forerunner 4521 (filed 2019-06-26). Both list only the Sienta Hybrid. Recall 5131 covers 259,991 cars of the types DAA-NHP170G and 6AA-NHP170G, chassis numbers NHP170-7000016 to NHP170-7265654. Recall 4521 covers 137,016 cars of the type DAA-NHP170G, NHP170-7000016 to NHP170-7138943. No petrol Sienta (NSP170G, NSP172G, NCP175G) is listed.\n- **Engines/components:** Engine: water that gets past the cowl louver, the panel at the foot of the windshield, into the combustion chambers.\n- **Production window:** 5131: 2015-05-07 to 2022-03-12. 4521: 2015-05-07 to 2018-09-03. Toyota notes that the chassis ranges include cars that are not covered, and that the production period differs from the time of purchase.\n- **Markets:** Japan.",
+          "issue": "Very heavy rain can damage the engine of these cars. Recall 5131 speaks of large amounts of rainwater or the like, so other water may do the same. The water comes in at the cowl louver, the panel at the foot of the windshield, and finds its way past the mountings of the fuel injectors into a combustion chamber. There it can bend a connecting rod, the part that links the piston to the crankshaft. An abnormal noise is the sign of it. At worst the engine breaks, and the car can no longer be driven.\n\nToyota filed this twice, because it found a second cause. Recall 4521 names the waterproofing of the louver as the cause. Recall 5131 names the cover of a service hole in the louver, which does not seal well enough and gets worse with age. It adds other parts and also covers cars built up to March 2022. Its chassis range takes in the whole range of 4521, and it does not say that cars repaired before are left out. By this project's calculation, at least 131,000 of the 137,016 cars of recall 4521 are in recall 5131 again.",
+          "checks": [
+            "First, enter the chassis number in Toyota's recall lookup and look for recall 5131, even if the seller says that the recall about the water was done. It covers Sienta Hybrids built from May 2015 to March 2022. For a car built up to 3 September 2018, look for recall 4521 as well. If one of them is open, the work is free. This project's advice: have it done before you take the car over. Until then, keep the car out of very heavy rain and do not pour large amounts of water over the hood and the windshield.",
+            "Ask for the dealer record of recall 5131, which adds a drain guide and a rubber seal on the hood. For a car built up to 3 September 2018, ask for the record of recall 4521 as well, which adds a waterproof cover on the engine and seals at the cowl. A record for 4521 does not stand in for 5131, because Toyota found another cause in between.",
+            "Recalls 5131 and 4521 include an inspection of the engine's combustion chambers. Ask what it found, and whether the engine was replaced. If it was, note the date and the mileage: the engine is then newer than the car.",
+            "Listen to the petrol engine on the test drive. In a hybrid it starts and stops by itself, so wait until it runs. This project's advice: if it makes an abnormal noise, have it inspected before you buy, even if recalls 5131 and 4521 are recorded as done.",
+            "For repairs up to March 2026, Toyota's drawings show yellow paint at the chassis number that is stamped on the car: to the left of its first character for 4521, at the hyphen for 5131. Other recalls of the Sienta Hybrid use the same number: 5416 above the first digit after the hyphen and at the lower left, 4522 on the right, 4185 and 4264 at the upper right, 4966 at the lower right. For a repair done since 2026-04-01, Toyota uses \"実施済\" (done) in its lookup instead of the paint. Repairs up to 2020-10-31 also left a recall sticker with the recall number, usually near the striker of the driver's door. Trust the lookup and the record more than a mark.",
+            "\"The recall was done\" is not an answer for a Sienta Hybrid, because it can have several. Ask for the numbers.",
+            "Go by the build date and not by the year of purchase or first registration. A chassis number inside a range is not proof that the car is covered."
+          ]
+        },
+        "ja": {
+          "title": "トヨタ シエンタ ハイブリッド NHP170G — カウルルーバーのリコール（激しい雨で水が入り、エンジンが壊れるおそれ）",
+          "path": "data/known-issues/toyota-sienta-nhp170g-cowl-louver-water.ja.html",
+          "scope": "- **車種:** 同じ故障についての2件のリコールです。5131（2022年4月13日届出）と、その前に出された4521（2019年6月26日届出）で、どちらもシエンタ ハイブリッドだけが対象です。5131は、DAA-NHP170Gと6AA-NHP170Gの259,991台で、車台番号はNHP170-7000016〜NHP170-7265654です。4521は、DAA-NHP170Gの137,016台で、NHP170-7000016〜NHP170-7138943です。ガソリン車のシエンタ（NSP170G・NSP172G・NCP175G）は載っていません。\n- **エンジン/部位:** エンジン。フロントガラスの下のパネル（カウルルーバー）を抜けて、燃焼室まで入る水の問題です。\n- **生産時期:** 5131は2015年5月7日〜2022年3月12日、4521は2015年5月7日〜2018年9月3日です。トヨタは、車台番号の範囲に対象でない車も含まれることと、製作期間が購入の時期と違うことを注記しています。\n- **仕向け:** 日本。",
+          "issue": "とても激しい雨が、エンジンの故障につながるおそれがあります。5131の届出は、大量の雨水「など」としていて、雨に限っていません。フロントガラスの下のパネル（カウルルーバー）を抜けた水が、燃料噴射装置（インジェクター）の取り付け部分を伝って、燃焼室に入ることがあるためです。すると、ピストンとクランクシャフトをつなぐコンロッドが曲がることがあります。その兆候はエンジンの異音です。最悪の場合はエンジンが壊れ、走れなくなります。\n\nトヨタは、後から2つ目の原因が見つかったため、2回に分けて届け出ました。4521で原因とされたのは、カウルルーバーの水を防ぐつくりです。5131は、カウルルーバーにある整備用の穴（サービスホール）のカバーについての届出です。このカバーは水を防ぐ力が足りず、年数がたつほど弱くなります。5131では取り付ける部品が変わり、対象も2022年3月製まで広がりました。車台番号の範囲には4521の範囲がすべて入っていて、前に修理した車を除くとは書かれていません。このプロジェクトの計算では、4521の137,016台のうち、少なくとも131,000台が5131にも入っています。",
+          "checks": [
+            "まず、トヨタのリコール等情報対象車両検索に車台番号を入力し、リコール5131を探す。売主が「水のリコールは済んでいる」と言っても探す。対象は、2015年5月〜2022年3月に作られたシエンタ ハイブリッドである。2018年9月3日までに作られた車では、4521も探す。どちらかが未実施なら、作業は無料である。本プロジェクトの助言：引き渡しの前に受けてもらう。それまでは、激しい雨の中で走らせたり止めておいたりせず、ボンネットやフロントガラスに大量の水をかけない。",
+            "リコール5131（排水ガイドとボンネットのゴムのシールを足す）の、販売店の記録を求める。2018年9月3日までに作られた車では、4521（エンジンの防水カバーとカウルルーバーのシール材を付ける）の記録も求める。後から別の原因が見つかったので、4521の記録は5131の代わりにならない。",
+            "リコール5131と4521では、エンジンの燃焼室も点検する。何が分かったか、エンジンを交換したかを聞く。交換していれば、日付と走行距離を控える。エンジンは車より新しいことになる。",
+            "試乗では、エンジンの音を聞く。ハイブリッド車のエンジンは自動でかかったり止まったりするので、かかるまで待つ。本プロジェクトの助言：異音がすれば、5131と4521が実施済みでも、買う前に点検を受ける。",
+            "2026年3月までの改善では、トヨタの図によると、車体に打刻された車台番号に黄色いペイントが塗られる。4521は番号の1文字目の左、5131はハイフンの上である。シエンタ ハイブリッドのほかのリコールも、同じ番号の周りに塗る。5416はハイフンの次の数字の上と番号の左下、4522は右、4185と4264は右上、4966は右下である。2026年4月1日以降の改善では、ペイントの代わりに、トヨタの検索結果の「実施済」が目印になる。2020年10月31日までの改善では、届出番号の書かれたリコールステッカーも貼られた。代表的な位置は、運転席ドアの開口部にある金具（ドアストライカー）の近くである。目印よりも、検索結果と記録を頼りにする。",
+            "シエンタ ハイブリッドには複数のリコールがありうるので、「リコールは済んでいる」だけでは答えにならない。届出番号を聞く。",
+            "購入した年や初度登録年ではなく、製作日で判断する。車台番号が範囲内でも、対象とは限らない。"
+          ]
+        }
+      }
+    },
+    "toyota-voxy-noah-esquire-80-fuel-pump": {
+      "id": "toyota-voxy-noah-esquire-80-fuel-pump",
+      "severity": "critical",
+      "evidence_type": "recall",
+      "campaign_ids": [
+        "4683",
+        "4830",
+        "5404"
+      ],
+      "source_urls": [
+        "https://toyota.jp/recall/2023/1102_1.html",
+        "https://toyota.jp/recall/2020/1028.html",
+        "https://toyota.jp/recall/2020/0304.html"
+      ],
+      "last_verified": "2026-12-23",
+      "filed": {
+        "4683": "2020-03-04",
+        "4830": "2020-10-28",
+        "5404": "2023-11-02"
+      },
+      "localized": {
+        "en": {
+          "title": "Toyota Voxy, Noah and Esquire 80 series — low-pressure fuel pump recalls (engine may stall while driving)",
+          "path": "data/known-issues/toyota-voxy-noah-esquire-80-fuel-pump.html",
+          "scope": "- **Vehicles:** Three recalls for the same defect, with the same remedy: 5404 (filed 2023-11-02), 4830 (filed 2020-10-28) and 4683 (filed 2020-03-04). They list the petrol types ZRR80G, ZRR80W, ZRR85G and ZRR85W, and 5404 and 4830 also the hybrid types ZWR80G and ZWR80W. The Esquire is listed only with the types that end in G. Of the 80 series, 5404 covers 190,470 cars, 4830 covers 93,087 and 4683 covers 34,403. With the other models, such as the Alphard, Vellfire and Crown, the recalls cover 328,108, 210,363 and 112,934 cars.\n- **Engines/components:** Fuel system: the low-pressure fuel pump in the fuel tank (its resin impeller).\n- **Production window:** 4683: petrol cars built 2014-09-01 to 2014-12-04. 4830: petrol cars built 2018-06-12 to 2018-12-24 and hybrids built 2018-06-25 to 2018-12-24. 5404: petrol cars built 2017-07-07 to 2019-05-23 and hybrids built 2018-12-25 to 2019-05-20. In addition, 5404 names 210 petrol cars built 2014-01-15 to 2020-04-30 that may have received an affected pump as a replacement part, and 119 such pumps (part numbers 23220-37221 and 23220-37200), shipped 2017-06-01 to 2019-07-31 for these three models, that cannot be traced to a car. Toyota notes that the chassis ranges include cars that are not covered, and that the production period differs from the time of purchase.\n- **Markets:** Japan.",
+          "issue": "The low-pressure pump stands in the fuel tank and feeds the engine. The small resin wheel inside it, the impeller, was moulded under the wrong conditions, and its material is not dense enough. In fuel it can swell, lose its shape and scrape along the pump case. The pump then no longer works properly, and at worst the engine stalls while the car is moving.\n\nToyota filed three times because further checks twice showed that more cars had to be covered. For petrol cars, the build dates of 4830 lie within those of 5404. The notices do not say whether a car that got its new pump under one recall is called in again under the next, so the record of one does not answer for the other.",
+          "checks": [
+            "First, enter the chassis number in Toyota's recall lookup and look for recalls 5404, 4830 and 4683. If one of them is open, the work is free. This project's advice: have it done before you rely on the car, even if it runs well.",
+            "The build date shows which of the fuel pump recalls to expect. Petrol cars: 4683 for September to early December 2014, 5404 for July 2017 to May 2019, and 4830 as well for June to December 2018. Hybrids: 4830 for late June to December 2018, and 5404 from then to May 2019. If the lookup names none of them although type and build date fit, ask a dealer.",
+            "In the transport ministry's recall list, the fuel pump recalls 5404 and 4830 name the Noah (ノア), but neither the Voxy nor the Esquire. Both recalls cover these two as well, so do not skip them because of the name.",
+            "Ask for the dealer record. It should name the recall number and say that the low-pressure fuel pump was replaced with the improved part. A record for 4830 does not show whether 5404 still applies to a petrol car, so check both numbers.",
+            "If the fuel pump of an 80 series of any year was replaced from June 2017 on, ask for the invoice, and have a dealer check whether an affected pump was fitted. Toyota shipped such pumps as spare parts until July 2019 and cannot say where 119 of them are. These have the part numbers 23220-37221 and 23220-37200, so look for them on the invoice.",
+            "On a hybrid, \"the fuel pump recall was done\" can also mean recall 4567. It replaced the pump of hybrids built December 2013 to July 2018 because of a different fault. Ask for the number.",
+            "For finished cars, Toyota's drawings show yellow paint below the first digit after the hyphen of the chassis number that is stamped on the car. The place is the same for 4683, 4830 and 5404, so the paint does not tell which of them was done. For a repair done since 2026-04-01, Toyota uses \"実施済\" (done) in its lookup instead of the paint. Repairs up to 2020-10-31 also left a recall sticker with the recall number, usually near the striker of the driver's door. Trust the lookup and the record more than a mark.",
+            "Ask the seller about hard starting, the engine warning light, weak acceleration and stalling, and what was done about it. A car that shows one of these signs should be inspected before you test-drive it.",
+            "Go by the build date and not by the year of purchase or first registration. A chassis number inside a range is not proof that the car is covered."
+          ]
+        },
+        "ja": {
+          "title": "トヨタ ヴォクシー・ノア・エスクァイア 80系 — 低圧燃料ポンプのリコール（走行中にエンストするおそれ）",
+          "path": "data/known-issues/toyota-voxy-noah-esquire-80-fuel-pump.ja.html",
+          "scope": "- **車種:** 同じ不具合について、同じ対策で届け出られた3件のリコールです。5404（2023年11月2日届出）、4830（2020年10月28日届出）、4683（2020年3月4日届出）をまとめています。ガソリン車のZRR80G・ZRR80W・ZRR85G・ZRR85Wは3件すべてに、ハイブリッド車のZWR80G・ZWR80Wは5404と4830に載っています。エスクァイアが載っているのは、Gで終わる型式だけです。80系の台数は、5404が190,470台、4830が93,087台、4683が34,403台です。アルファード、ヴェルファイア、クラウンなどほかの車種も合わせると、328,108台、210,363台、112,934台です。\n- **エンジン/部位:** 燃料装置。燃料タンク内の低圧燃料ポンプ（樹脂製のインペラ）。\n- **生産時期:** 4683は、2014年9月1日〜2014年12月4日製のガソリン車です。4830は、2018年6月12日〜2018年12月24日製のガソリン車と、2018年6月25日〜2018年12月24日製のハイブリッド車です。5404は、2017年7月7日〜2019年5月23日製のガソリン車と、2018年12月25日〜2019年5月20日製のハイブリッド車です。5404にはこのほか、対象のポンプが交換修理用の部品として付いた可能性のある、2014年1月15日〜2020年4月30日製のガソリン車210台も載っています。この3車種用に2017年6月1日〜2019年7月31日に出荷され、どの車に付いたか分からないポンプも119個あります（部品番号は23220-37221と23220-37200）。トヨタは、車台番号の範囲に対象でない車も含まれることと、製作期間が購入の時期と違うことを注記しています。\n- **仕向け:** 日本。",
+          "issue": "低圧燃料ポンプは、燃料タンクの中からエンジンへ燃料を送ります。その中で回る樹脂製の羽根車（インペラ）に、成形の条件が悪く、密度の足りないものがあります。燃料に浸かっているうちにふくらんで形が崩れ、ポンプの内側にこすれることがあります。するとポンプが正常に働かなくなり、最悪の場合は、走っている最中にエンジンが止まります。\n\n届出が3件あるのは、調べを進めるたびに対象の車を増やす必要が分かり、トヨタが2回追加したためです。ガソリン車では、4830の車が作られた時期は、5404の期間の中に入っています。一方でポンプを交換した車が、次のリコールでもう一度対象になるのかは、どの届出にも書かれていません。そのため、片方の記録で、もう片方も済んでいるとは言えません。",
+          "checks": [
+            "まず、トヨタのリコール等情報対象車両検索に車台番号を入力し、5404・4830・4683を探す。どれかが未実施なら、作業は無料である。本プロジェクトの助言：調子がよくても、普段使いを始める前に受ける。",
+            "燃料ポンプのリコールのうち、どの番号が出るはずかは、製作日で分かる。ガソリン車は、2014年9月〜12月初めなら4683、2017年7月〜2019年5月なら5404で、2018年6月〜12月なら4830も探す。ハイブリッド車は、2018年6月末〜12月なら4830、その後の2019年5月までなら5404である。型式と製作日が合うのに検索結果に出ないときは、販売店に確認する。",
+            "国土交通省のリコールの一覧では、燃料ポンプのリコール5404と4830の通称名に「ノア」はあるが、「ヴォクシー」も「エスクァイア」も出てこない。ヴォクシーとエスクァイアも対象なので、車名が違うと思って見過ごさない。",
+            "販売店の記録を求める。届出番号と、低圧燃料ポンプを対策品に交換したことが書かれているかを確かめる。ガソリン車では、4830の記録があっても5404の対象かどうかは分からないので、両方の番号を確かめる。",
+            "80系のどの年式でも、2017年6月以降に燃料ポンプを交換した車では、請求書を見せてもらい、対象のポンプが付いていないかを販売店に確認してもらう。トヨタは2019年7月まで対象のポンプを部品として出荷していて、そのうち119個は、どの車に付いているか分からない。その部品番号は23220-37221と23220-37200なので、請求書にこの番号がないかを見る。",
+            "ハイブリッド車で「燃料ポンプのリコールは済んでいる」と言われたら、4567のことかもしれない。2013年12月〜2018年7月製のハイブリッド車のポンプを、別の不具合のために交換したリコールである。届出番号を聞く。",
+            "改善が済んだ車には、トヨタの図によると、車体に打刻された車台番号の、ハイフンの後の1桁目の下に黄色いペイントが塗られる。位置は4683・4830・5404で同じなので、ペイントを見ても、どれが済んだかは分からない。2026年4月1日以降の改善では、ペイントの代わりに、トヨタの検索結果の「実施済」が目印になる。2020年10月31日までの改善では、届出番号の書かれたリコールステッカーも貼られた。代表的な位置は、運転席ドアの開口部にある金具（ドアストライカー）の近くである。目印よりも、検索結果と記録を頼りにする。",
+            "エンジンのかかりにくさ、エンジン警告灯、加速の悪さ、エンストがあったか、どう対処したかを売主に聞く。こうした症状のある車は、試乗の前に点検を受けてもらう。",
+            "購入した年や初度登録年ではなく、製作日で判断する。車台番号が範囲内でも、対象とは限らない。"
+          ]
+        }
+      }
+    },
+    "toyota-voxy-noah-esquire-80-hybrid-pump-front-seats": {
+      "id": "toyota-voxy-noah-esquire-80-hybrid-pump-front-seats",
+      "severity": "critical",
+      "evidence_type": "recall",
+      "campaign_ids": [
+        "4567"
+      ],
+      "source_urls": [
+        "https://toyota.jp/recall/2019/0919.html"
+      ],
+      "last_verified": "2026-12-23",
+      "filed": {
+        "4567": "2019-09-19"
+      },
+      "localized": {
+        "en": {
+          "title": "Toyota Voxy, Noah and Esquire 80 series — hybrid fuel pump and front seat recall (engine may stall, seatback may fall back while driving)",
+          "path": "data/known-issues/toyota-voxy-noah-esquire-80-hybrid-pump-front-seats.html",
+          "scope": "- **Vehicles:** Recall 4567 (filed 2019-09-19) covers two faults. The fuel pump concerns hybrids only: 330,851 of the 80 series, ZWR80G (266,292 cars) and ZWR80W (64,559), and 59,782 Alphard and Vellfire Hybrids (AYH30W). The recliners of the front seats concern 202,917 cars, all of the 80 series: ZRR80G (39,739), ZRR80W (66,615), ZRR85G (12,093), ZRR85W (13,274), ZWR80G (41,838) and ZWR80W (29,358). So 71,196 hybrids are covered for both. The Esquire is listed only with the types that end in G.\n- **Engines/components:** Fuel system of the hybrids: the brushes in the motor of the fuel pump. Seats: the lock spring in the recliners of the driver's and the front passenger's seat.\n- **Production window:** Fuel pump: ZWR80G built 2013-12-20 to 2018-07-18, ZWR80W built 2015-12-15 to 2018-07-04. Recliners: 2017-04-10 to 2018-05-11, all six types. Toyota notes that the chassis ranges include cars that are not covered, and that the production period differs from the time of purchase.\n- **Markets:** Japan.",
+          "issue": "Hybrids: a worn-out pump motor can stop the engine. The brushes of this motor were not fitted properly, and the pump runs on a high voltage. Together, this can make a brush tilt, spark heavily and wear away much faster than it should. When the pump fails, the engine stalls.\n\nFront seats, petrol cars and hybrids: a spring in the recliner locks the backrest. The part that holds this spring, a spacer, was moulded with the wrong shape at its end, so the spring can slip off after the seat has been reclined many times. The backrest is then no longer held. The lever gives it away, because it does not return. If the driver sets off without noticing that, the backrest can fall back unexpectedly.",
+          "checks": [
+            "First, enter the chassis number in Toyota's recall lookup and look for recall 4567. If it is open, the work is free. This project's advice: have it done before you rely on the car.",
+            "Type and build date show which repair the car needs under recall 4567. Hybrids (ZWR80G, ZWR80W) built from December 2013 to July 2018 get a new fuel pump. Petrol cars and hybrids built from April 2017 to May 2018 get an extra part in both front seats. A hybrid from those months needs both.",
+            "Ask for the dealer record. It should name recall 4567 and say what was done. For a hybrid built from April 2017 to May 2018, it must name the fuel pump and the front seats.",
+            "With the car parked, recline both front seats and put them up again a few times. The lever must go back by itself, and the backrest must hold when you lean on it. This project's advice: if one of them does not, do not drive the car until a dealer has repaired the seat.",
+            "On a hybrid, \"the fuel pump was replaced in a recall\" can also mean recall 4830 or 5404, which concern a different fault. Ask for the number. A hybrid built from late June to mid-July 2018 can have both 4567 and 4830.",
+            "For cars finished under recall 4567, Toyota's drawings show yellow paint to the right of the chassis number that is stamped on the car. It is the same mark for the fuel pump and for the front seats, so it does not tell which of the two was done. Paint at the upper right belongs to recall 4185 (airbag sensors of cars built in 2015). For a repair done since 2026-04-01, Toyota uses \"実施済\" (done) in its lookup instead of the paint. Repairs up to 2020-10-31 also left a recall sticker with the recall number, usually near the striker of the driver's door. Trust the lookup and the record more than a mark.",
+            "Go by the build date and not by the year of purchase or first registration. A chassis number inside a range is not proof that the car is covered."
+          ]
+        },
+        "ja": {
+          "title": "トヨタ ヴォクシー・ノア・エスクァイア 80系 — ハイブリッド車の燃料ポンプと前席のリコール（エンストや、走行中に背もたれが倒れるおそれ）",
+          "path": "data/known-issues/toyota-voxy-noah-esquire-80-hybrid-pump-front-seats.ja.html",
+          "scope": "- **車種:** リコール4567（2019年9月19日届出）は、2つの不具合をまとめた届出です。燃料ポンプはハイブリッド車だけが対象で、80系は330,851台（ZWR80Gが266,292台、ZWR80Wが64,559台）、ほかにアルファードとヴェルファイアのハイブリッド車（AYH30W）が59,782台あります。前席のリクライニングは202,917台で、すべて80系です。内訳は、ZRR80G（39,739台）、ZRR80W（66,615台）、ZRR85G（12,093台）、ZRR85W（13,274台）、ZWR80G（41,838台）、ZWR80W（29,358台）です。そのため、ハイブリッド車のうち71,196台は両方の対象です。エスクァイアが載っているのは、Gで終わる型式だけです。\n- **エンジン/部位:** ハイブリッド車の燃料装置では、燃料ポンプのモーターのブラシ。座席では、運転席と助手席のリクライニング機構のロック用スプリング。\n- **生産時期:** 燃料ポンプは、ZWR80Gが2013年12月20日〜2018年7月18日、ZWR80Wが2015年12月15日〜2018年7月4日の製作です。リクライニングは、6型式とも2017年4月10日〜2018年5月11日の間の製作です。トヨタは、車台番号の範囲に対象でない車も含まれることと、製作期間が購入の時期と違うことを注記しています。\n- **仕向け:** 日本。",
+          "issue": "ハイブリッド車では、燃料ポンプのモーターが早くすり減り、エンジンが止まるおそれがあります。モーターのブラシの組み付けが悪く、ポンプにかかる電圧も高いため、ブラシが傾いて激しく火花を出し、異常に減ることがあります。ポンプが働かなくなると、エンストします。\n\n前席の不具合は、ガソリン車とハイブリッド車の両方にあります。リクライニング機構では、スプリングが背もたれをロックしています。このスプリングを支える部品（スペーサー）は、端の形が正しく成形されていません。そのため、背もたれを何度も倒したり起こしたりするうちに、スプリングが外れることがあります。外れると、背もたれは支えを失います。手がかりはレバーで、元の位置に戻らなくなります。それに気づかないまま走ると、背もたれが不意に倒れるおそれがあります。",
+          "checks": [
+            "まず、トヨタのリコール等情報対象車両検索に車台番号を入力し、リコール4567を探す。未実施なら、作業は無料である。本プロジェクトの助言：普段使いを始める前に受ける。",
+            "リコール4567で必要な修理は、型式と製作日で分かる。2013年12月〜2018年7月製のハイブリッド車（ZWR80G・ZWR80W）は、燃料ポンプの交換である。2017年4月〜2018年5月製の車は、ガソリン車もハイブリッド車も、前席2つへの部品の追加である。この時期のハイブリッド車には、両方が必要になる。",
+            "販売店の記録を求める。リコール4567であることと、作業の内容を確かめる。2017年4月〜2018年5月製のハイブリッド車では、燃料ポンプと前席の両方が書かれていなければならない。",
+            "車を止めた状態で、前席を2つとも、何度か倒して起こしてみる。レバーがひとりでに戻り、寄りかかっても背もたれが動かないことを確かめる。本プロジェクトの助言：どちらかがうまくいかなければ、販売店が座席を直すまで走らせない。",
+            "ハイブリッド車で「リコールで燃料ポンプを替えた」と言われたら、別の不具合についての4830か5404のことかもしれない。届出番号を聞く。2018年6月末〜7月中ごろ製のハイブリッド車は、4567と4830の両方の対象になりうる。",
+            "リコール4567が済んだ車には、トヨタの図によると、車体に打刻された車台番号の右側に黄色いペイントが塗られる。燃料ポンプと前席で同じ目印なので、どちらが済んだかは分からない。番号の右上にあるペイントは、リコール4185（2015年製の車のエアバッグのセンサー）の目印である。2026年4月1日以降の改善では、ペイントの代わりに、トヨタの検索結果の「実施済」が目印になる。2020年10月31日までの改善では、届出番号の書かれたリコールステッカーも貼られた。代表的な位置は、運転席ドアの開口部にある金具（ドアストライカー）の近くである。目印よりも、検索結果と記録を頼りにする。",
+            "購入した年や初度登録年ではなく、製作日で判断する。車台番号が範囲内でも、対象とは限らない。"
+          ]
+        }
+      }
+    },
+    "toyota-voxy-noah-esquire-80-rear-seat-belts": {
+      "id": "toyota-voxy-noah-esquire-80-rear-seat-belts",
+      "severity": "critical",
+      "evidence_type": "recall",
+      "campaign_ids": [
+        "4625"
+      ],
+      "source_urls": [
+        "https://toyota.jp/recall/2019/1211_2.html"
+      ],
+      "last_verified": "2026-12-23",
+      "filed": {
+        "4625": "2019-12-11"
+      },
+      "localized": {
+        "en": {
+          "title": "Toyota Voxy, Noah and Esquire 80 series, petrol cars built in August and September 2019 — rear seat belt recall (belt may not lock)",
+          "path": "data/known-issues/toyota-voxy-noah-esquire-80-rear-seat-belts.html",
+          "scope": "- **Vehicles:** Recall 4625 (filed 2019-12-11) covers 7,790 vehicles. Among them are 1,765 petrol cars of the 80 series: ZRR80G (732), ZRR80W (641), ZRR85G (223) and ZRR85W (169). The Esquire is listed only with the types that end in G, and no hybrid (ZWR80) is listed. The other models in the notice are the Alphard, Vellfire, Camry, Coaster, Daihatsu Altis and Hino Liesse II.\n- **Engines/components:** The rear seat belts: a spring in the lock of the belt reel (retractor).\n- **Production window:** ZRR80G 2019-08-21 to 2019-09-09; ZRR80W, ZRR85G and ZRR85W 2019-08-21 to 2019-09-07. The whole notice runs from 2019-08-19 to 2019-09-12. Toyota notes that the chassis ranges include cars that are not covered, and that the production period differs from the time of purchase.\n- **Markets:** Japan.",
+          "issue": "The reel of a seat belt has to lock when the belt is pulled out fast. On some rear belts of these cars it may not. The machine that put the reels together was badly adjusted, and it fitted some of the springs in the lock bent. Such a spring can get in the way of the parts around it, and the lock then does not catch.\n\nThe notice does not say how such a belt behaves in hard braking or in a crash. This project's advice: do not rely on it, and leave the rear seats empty until the recall is done.",
+          "checks": [
+            "First, enter the chassis number in Toyota's recall lookup and look for recall 4625. It concerns petrol cars built from 21 August to 9 September 2019, which can have been registered later. If it is open, the work is free. This project's advice: have it done before you take the car over.",
+            "Until recall 4625 is done, leave the rear seats empty, and do not fasten a child seat with a rear belt. This is this project's advice; Toyota's notice does not say how to use the car until then.",
+            "Ask for the dealer record. It should name recall 4625 and say what the check of the serial numbers showed and which belts were replaced. If no belt had to be replaced, the recall is complete as well.",
+            "With the car parked, pull the belt of every rear seat out with a quick jerk, also at the very back. Each one should lock. This project's advice: if one does not, do not use that seat, and have a Toyota dealer check it. A belt that locks does not show that the recall was done.",
+            "For cars finished under recall 4625, Toyota's drawing shows yellow paint below the end of the chassis number that is stamped on the car. Paint below the first digit after the hyphen belongs to the fuel pump recalls 4683, 4830 and 5404. For a repair done since 2026-04-01, Toyota uses \"実施済\" (done) in its lookup instead of the paint. Repairs up to 2020-10-31 also left a recall sticker with the recall number, usually near the striker of the driver's door. Trust the lookup and the record more than a mark.",
+            "A chassis number inside a range is not proof that the car is covered."
+          ]
+        },
+        "ja": {
+          "title": "トヨタ ヴォクシー・ノア・エスクァイア 80系のガソリン車（2019年8月〜9月製） — 後席シートベルトのリコール（ベルトがロックしないおそれ）",
+          "path": "data/known-issues/toyota-voxy-noah-esquire-80-rear-seat-belts.ja.html",
+          "scope": "- **車種:** リコール4625（2019年12月11日届出）の対象は7,790台です。このうち80系はガソリン車の1,765台で、ZRR80G（732台）、ZRR80W（641台）、ZRR85G（223台）、ZRR85W（169台）です。エスクァイアが載っているのはGで終わる型式だけで、ハイブリッド車（ZWR80）は載っていません。届出にはほかに、アルファード、ヴェルファイア、カムリ、コースター、ダイハツ アルティス、日野 リエッセIIが載っています。\n- **エンジン/部位:** 後席のシートベルト。ベルトを巻き取る装置（リトラクター）の、ロック機構のスプリングです。\n- **生産時期:** ZRR80Gは2019年8月21日〜2019年9月9日、ZRR80W・ZRR85G・ZRR85Wは2019年8月21日〜2019年9月7日です。届出全体では2019年8月19日〜2019年9月12日です。トヨタは、車台番号の範囲に対象でない車も含まれることと、製作期間が購入の時期と違うことを注記しています。\n- **仕向け:** 日本。",
+          "issue": "シートベルトの巻き取り装置は、ベルトが急に引き出されるとロックします。ところが、対象の車の後席には、ロックしないおそれのあるベルトがあります。装置を組み立てる設備の調整が悪く、ロック機構のスプリングが曲がって付いたものがあるためです。曲がったスプリングが周りの部品に当たると、ロックがかからなくなります。\n\n急ブレーキや衝突のときにどうなるかは、届出に書かれていません。本プロジェクトの助言：このベルトを当てにせず、改善が済むまで後席には誰も乗せないでください。",
+          "checks": [
+            "まず、トヨタのリコール等情報対象車両検索に車台番号を入力し、リコール4625を探す。対象は2019年8月21日〜9月9日に作られたガソリン車で、登録はそれより後のこともある。未実施なら、作業は無料である。本プロジェクトの助言：引き渡しの前に受けてもらう。",
+            "リコール4625が済むまで、後席には誰も乗せず、後席のベルトでチャイルドシートを固定することもしない。これは本プロジェクトの助言である。それまでの使い方は、トヨタの届出に書かれていない。",
+            "販売店の記録を求める。リコール4625であることと、製造番号を調べた結果、どのベルトを交換したかを確かめる。交換するベルトがなかったときも、リコールは完了している。",
+            "車を止めた状態で、2列目と3列目のすべての席のベルトを、1本ずつさっと引いてみる。どれもロックするのが普通である。本プロジェクトの助言：ロックしなければ、その席を使わず、トヨタの販売店で点検を受ける。ロックしても、リコールが済んだ証拠にはならない。",
+            "リコール4625が済んだ車には、トヨタの図によると、車体に打刻された車台番号の末尾の下に黄色いペイントが塗られる。ハイフンの後の1桁目の下にあるペイントは、燃料ポンプのリコール4683・4830・5404の目印である。2026年4月1日以降の改善では、ペイントの代わりに、トヨタの検索結果の「実施済」が目印になる。2020年10月31日までの改善では、届出番号の書かれたリコールステッカーも貼られた。代表的な位置は、運転席ドアの開口部にある金具（ドアストライカー）の近くである。目印よりも、検索結果と記録を頼りにする。",
+            "車台番号が範囲内でも、対象とは限らない。"
           ]
         }
       }

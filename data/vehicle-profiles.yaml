@@ -503,13 +503,16 @@ profiles:
   # DBA-ZC6 and 4BA-ZC6 built 2017-07-10 to 2019-08-07, and 64 DBA-ZC6 built
   # 2012-03-13 to 2017-06-19 identified as possibly fitted with an affected
   # replacement pump. Its forerunner 4994 lists DBA-ZC6 built 2018-04-06 to 2018-11-05.
+  # Recall 5376 (no window) lists DBA-ZC6 built 2013-10-17 to 2014-04-10, and 20 DBA-/4BA-ZC6 built 2013-03-25 to
+  # 2020-07-08 that may have the rear spoiler as a part. Other such spoilers cannot be traced to a car.
   - code: ZC6
     years:
     - 2012
-    - 2019
+    - 2020
   entry_ids:
   - toyota-86-subaru-brz-valve-spring
   - subaru-low-pressure-fuel-pump
+  - subaru-brz-zc6-rear-spoiler-bolts
   entry_windows:
     # 4361 rows: 2012-03-09 to 2013-07-02.
     toyota-86-subaru-brz-valve-spring:
@@ -521,7 +524,7 @@ profiles:
     # cannot be traced, so its window has every year of the profile. 4994 row: 2018-04-06 to 2018-11-05.
     subaru-low-pressure-fuel-pump:
       '5434':
-      - {code: ZC6, years: [2012, 2019]}
+      - {code: ZC6, years: [2012, 2020]}
       '4994':
       - {code: ZC6, years: [2018, 2018]}
 - id: stepwgn
@@ -588,7 +591,11 @@ profiles:
   entry_ids:
   - toyota-aqua-nhp10-brake-actuator
   - toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter
+  - toyota-aqua-voxy-sienta-hybrid-power-module
   entry_windows:
+    # 4966 row: NHP10 (6AA-, L grade only) 2020-12-02 to 2021-04-14. NHP10H has no row.
+    toyota-aqua-voxy-sienta-hybrid-power-module:
+    - {code: NHP10, years: [2020, 2021]}
     # 4522 rows: NHP10 and NHP10H share two chassis ranges, 2018-02-06 to 2018-10-12 and 2018-08-10 to 2018-10-31.
     toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter:
     - code: NHP10
@@ -629,7 +636,15 @@ profiles:
   entry_ids:
   - toyota-prius-zvw50-parking-brake
   - toyota-prius-zvw50-engine-wiring
+  - toyota-voxy-noah-sienta-prius-airbag-sensors
   entry_windows:
+    # 4185 rows: all three codes 2015-10-26 to 2015-12-25 (pressure sensor). 4264 has no Prius row.
+    toyota-voxy-noah-sienta-prius-airbag-sensors:
+      '4185':
+      - {code: ZVW50, years: [2015, 2015]}
+      - {code: ZVW51, years: [2015, 2015]}
+      - {code: ZVW55, years: [2015, 2015]}
+      '4264': []
     # 3905 rows: chassis subranges within 2015-10-26 to 2016-10-03.
     toyota-prius-zvw50-parking-brake:
     - code: ZVW50
@@ -1336,21 +1351,176 @@ profiles:
     years:
     - 2015
     - 2021
+  # The brake actuator campaign of 2025 lists NHP170G built up to 2022-07-07, recall 5131 up to 2022-03-12; the last rows
+  # of recall 5416 are of June 2021.
   - code: NHP170G
     version: hybrid
     years:
     - 2015
-    - 2021
+    - 2022
   entry_ids:
   - toyota-sienta-170-parking-brake-pillar-clip
+  - toyota-sienta-nhp170g-cowl-louver-water
   - toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter
+  - toyota-voxy-noah-sienta-prius-airbag-sensors
+  - toyota-aqua-voxy-sienta-hybrid-power-module
+  - toyota-aqua-nhp10-brake-actuator
   entry_windows:
+    # Service campaign of 2025-06-20, row NHP170G (DAA- and 6AA-) 2015-05-12 to 2022-07-07. No petrol row.
+    toyota-aqua-nhp10-brake-actuator:
+    - {code: NHP170G, years: [2015, 2022]}
+    # 4966 row: NHP170G (6AA-) 2021-01-20 to 2021-04-12.
+    toyota-aqua-voxy-sienta-hybrid-power-module:
+    - {code: NHP170G, years: [2021, 2021]}
+    # 4185 rows: all four codes within 2015-06-18 to 2015-10-27. 4264 rows: all four within 2015-09-12 to 2015-09-16.
+    toyota-voxy-noah-sienta-prius-airbag-sensors:
+      '4185':
+      - {code: NSP170G, years: [2015, 2015]}
+      - {code: NSP172G, years: [2015, 2015]}
+      - {code: NCP175G, years: [2015, 2015]}
+      - {code: NHP170G, years: [2015, 2015]}
+      '4264':
+      - {code: NSP170G, years: [2015, 2015]}
+      - {code: NSP172G, years: [2015, 2015]}
+      - {code: NCP175G, years: [2015, 2015]}
+      - {code: NHP170G, years: [2015, 2015]}
+    # 5131 row: NHP170G (DAA- and 6AA-) 2015-05-07 to 2022-03-12. 4521 row: DAA-NHP170G 2015-05-07 to 2018-09-03. No petrol row.
+    toyota-sienta-nhp170g-cowl-louver-water:
+      '5131':
+      - {code: NHP170G, years: [2015, 2022]}
+      '4521':
+      - {code: NHP170G, years: [2015, 2018]}
+    # 5416 rows: all four codes within 2015-05-12 to 2021-06-17.
+    toyota-sienta-170-parking-brake-pillar-clip:
+    - {code: NSP170G, years: [2015, 2021]}
+    - {code: NSP172G, years: [2015, 2021]}
+    - {code: NCP175G, years: [2015, 2021]}
+    - {code: NHP170G, years: [2015, 2021]}
     # 4522 row: NHP170G (hybrid) 2018-02-06 to 2018-09-17. The petrol codes have no row.
     toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter:
     - code: NHP170G
       years:
       - 2018
       - 2018
+# The names Voxy and Noah alone are not aliases, because they also cover the 60, 70 and 90 series; with an exact model code
+# they lead here. The Esquire had one generation. The W types are Voxy and Noah, the G types also Esquire.
+- id: voxy-noah-esquire-80
+  label:
+    en: Toyota Voxy / Noah / Esquire 80 series
+    ja: トヨタ ヴォクシー・ノア・エスクァイア 80系
+  aliases:
+  - Voxy 80
+  - Voxy 80 series
+  - 80 Voxy
+  - Noah 80
+  - Noah 80 series
+  - 80 Noah
+  - Toyota Noah 80
+  - Esquire
+  - Toyota Esquire
+  - ヴォクシー80
+  - ヴォクシー80系
+  - 80ヴォクシー
+  - 80系ヴォクシー
+  - ボクシー80
+  - ボクシー80系
+  - 80系ボクシー
+  - ノア80
+  - ノア80系
+  - 80ノア
+  - 80系ノア
+  - トヨタ ノア80系
+  - エスクァイア
+  - エスクワイア
+  - トヨタ エスクァイア
+  - ZRR80G
+  - ZRR80W
+  - ZRR85G
+  - ZRR85W
+  - ZWR80G
+  - ZWR80W
+  - ZRR80
+  - ZRR85
+  - ZWR80
+  market: Japan
+  variants:
+  # Petrol: Toyota's page on a free CVT repair (July 2017) has all four types from their first chassis numbers on, built
+  # from December 2013. The last petrol car in a notice is a ZRR80W of 2020-04-30 (5404), but Toyota's used-car catalogue
+  # has petrol cars on sale until January 2022; the next generation was built from December 2021 on. Hybrid: the brake
+  # actuator campaign of 2025 lists ZWR80G built from 2013-12-20 and ZWR80W built from 2015-12-15, both up to 2021-12-10
+  # and without a gap.
+  - {code: ZRR80G, years: [2013, 2021]}
+  - {code: ZRR80W, years: [2013, 2021]}
+  - {code: ZRR85G, years: [2013, 2021]}
+  - {code: ZRR85W, years: [2013, 2021]}
+  - {code: ZWR80G, version: hybrid, years: [2013, 2021]}
+  - {code: ZWR80W, version: hybrid, years: [2015, 2021]}
+  entry_ids:
+  - toyota-voxy-noah-esquire-80-fuel-pump
+  - toyota-voxy-noah-esquire-80-hybrid-pump-front-seats
+  - toyota-voxy-noah-sienta-prius-airbag-sensors
+  - toyota-aqua-voxy-sienta-hybrid-power-module
+  - toyota-voxy-noah-esquire-80-rear-seat-belts
+  - toyota-aqua-nhp10-brake-actuator
+  entry_windows:
+    # Service campaign of 2025-06-20, hybrids only: ZWR80G 2013-12-20 to 2021-12-10, ZWR80W 2015-12-15 to 2021-12-10.
+    toyota-aqua-nhp10-brake-actuator:
+    - {code: ZWR80G, years: [2013, 2021]}
+    - {code: ZWR80W, years: [2015, 2021]}
+    # 4625 rows: petrol only, 2019-08-21 to 2019-09-09 (ZRR80G) and to 2019-09-07 (ZRR80W, ZRR85G, ZRR85W).
+    toyota-voxy-noah-esquire-80-rear-seat-belts:
+    - {code: ZRR80G, years: [2019, 2019]}
+    - {code: ZRR80W, years: [2019, 2019]}
+    - {code: ZRR85G, years: [2019, 2019]}
+    - {code: ZRR85W, years: [2019, 2019]}
+    # 4966 row: ZWR80G and ZWR80W (6AA-) 2021-02-08 to 2021-04-07.
+    toyota-aqua-voxy-sienta-hybrid-power-module:
+    - {code: ZWR80G, years: [2021, 2021]}
+    - {code: ZWR80W, years: [2021, 2021]}
+    # 4185 rows: 2015-05-20 to 2015-10-27 (ZRR80W to 2015-11-05), only cars with side and curtain shield airbags; no ZWR80W.
+    # 4264 adds Sientas only.
+    toyota-voxy-noah-sienta-prius-airbag-sensors:
+      '4185':
+      - {code: ZRR80G, years: [2015, 2015]}
+      - {code: ZRR80W, years: [2015, 2015]}
+      - {code: ZRR85G, years: [2015, 2015]}
+      - {code: ZRR85W, years: [2015, 2015]}
+      - {code: ZWR80G, years: [2015, 2015]}
+      '4264': []
+    # 4567 rows: fuel pump of the hybrids, ZWR80G 2013-12-20 to 2018-07-18 and ZWR80W 2015-12-15 to 2018-07-04; front seats
+    # of all six types 2017-04-10 to 2018-05-11.
+    toyota-voxy-noah-esquire-80-hybrid-pump-front-seats:
+    - {code: ZWR80G, years: [2013, 2018]}
+    - {code: ZWR80W, years: [2015, 2018]}
+    - {code: ZRR80G, years: [2017, 2018]}
+    - {code: ZRR80W, years: [2017, 2018]}
+    - {code: ZRR85G, years: [2017, 2018]}
+    - {code: ZRR85W, years: [2017, 2018]}
+    # 4683 rows: petrol 2014-09-01 to 2014-12-04. 4830 rows: petrol 2018-06-12 to 2018-12-24, hybrid from 2018-06-25.
+    # 5404 rows: petrol 2017-07-07 to 2019-05-23, hybrid 2018-12-25 to 2019-05-20, and 210 petrol cars built 2014-01-15 to
+    # 2020-04-30 that may have an affected replacement pump. 119 such pumps, shipped until July 2019, cannot be traced, and
+    # Toyota does not say whether they are for petrol cars or hybrids. The car of 2020-04-30 shows that they can sit in
+    # cars built after that, so 5404 keeps every year of each type.
+    toyota-voxy-noah-esquire-80-fuel-pump:
+      '5404':
+      - {code: ZRR80G, years: [2013, 2021]}
+      - {code: ZRR80W, years: [2013, 2021]}
+      - {code: ZRR85G, years: [2013, 2021]}
+      - {code: ZRR85W, years: [2013, 2021]}
+      - {code: ZWR80G, years: [2013, 2021]}
+      - {code: ZWR80W, years: [2015, 2021]}
+      '4830':
+      - {code: ZRR80G, years: [2018, 2018]}
+      - {code: ZRR80W, years: [2018, 2018]}
+      - {code: ZRR85G, years: [2018, 2018]}
+      - {code: ZRR85W, years: [2018, 2018]}
+      - {code: ZWR80G, years: [2018, 2018]}
+      - {code: ZWR80W, years: [2018, 2018]}
+      '4683':
+      - {code: ZRR80G, years: [2014, 2014]}
+      - {code: ZRR80W, years: [2014, 2014]}
+      - {code: ZRR85G, years: [2014, 2014]}
+      - {code: ZRR85W, years: [2014, 2014]}
 - id: spacia-mk53s
   label:
     en: Suzuki Spacia MK53S

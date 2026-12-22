@@ -685,14 +685,14 @@ defaults:
   - scope:
       path: data/known-issues/toyota-aqua-nhp10-brake-actuator.md
     values:
-      description: 'Aqua NHP10 / NHP10H: official Japan-market scope, remedy records
-        and buyer questions. Distinguish applicability, diagnosis and completion.'
+      description: 'Aqua and the hybrids of the Voxy, Noah, Esquire and Sienta: which
+        cars the 2025 campaign covers in Japan, what the asterisk means, what to ask.'
       lang: en
       locale: en_US
   - scope:
       path: data/known-issues/toyota-aqua-nhp10-brake-actuator.ja.md
     values:
-      description: Aqua NHP10 / NHP10Hの日本仕様向け資料。公式の対象範囲・対策内容と購入前の質問を整理し、個別適用・診断・実施済みを区別します。
+      description: アクアと、ヴォクシー・ノア・エスクァイア・シエンタのハイブリッド車。2025年に始まったキャンペーンの対象と修理の内容、検索に出る「*」の意味、購入前の質問。
       lang: ja
       locale: ja_JP
   - scope:

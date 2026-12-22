@@ -391,6 +391,91 @@ class Matching(unittest.TestCase):
         self.assertEqual(rw.match_profiles(others, self.profiles), [])
         self.assertEqual(rw.indexed_campaigns(rw.repo_index())['4522'], ['toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter'])
 
+    def test_toyota_4521_and_5131_rows_match_the_hybrid_sienta(self):
+        # Water in the engine: one row in 4521 (DAA-) and one in 5131 (DAA- and 6AA-).
+        for rows in ([('DAA-NHP170G', '2015-05-07', '2018-09-03')], [('DAA-NHP170G', '2015-05-07', '2022-03-12'), ('6AA-NHP170G', '2015-05-07', '2022-03-12')]):
+            hits = rw.match_profiles([{**self.row(*row), 'maker': 'トヨタ'} for row in rows], self.profiles)
+            self.assertEqual({(h['profile'], h['code'], h['overlap']) for h in hits}, {('sienta-170', 'NHP170G', True)})
+        for number in ('4521', '5131'):
+            self.assertEqual(rw.indexed_campaigns(rw.repo_index())[number], ['toyota-sienta-nhp170g-cowl-louver-water'])
+
+    def test_subaru_5376_rows_match_the_brz_only(self):
+        # Rear spoiler bolts: four rows, and a second table with cars that may have the spoiler as a part.
+        subaru = lambda code, start, end: {**self.row(code, start, end), 'maker': 'スバル'}
+        rows = [subaru('CBA-GVB', '2012-01-23', '2013-09-27'), subaru('DBA-ZC6', '2013-10-17', '2014-04-10'),
+                subaru('CBA-VAB', '2015-12-14', '2016-03-17'), subaru('DBA-VAG', '2016-12-22', '2017-06-14')]
+        parts = [subaru('CBA-GVB', '2010-12-07', '2014-02-05'), subaru('4BA-ZC6', '2013-03-25', '2020-07-08'),
+                 subaru('CBA-VAB', '2014-07-14', '2020-03-23'), subaru('3BA-VAG', '2015-07-23', '2021-03-05')]
+        for table in (rows, parts):
+            self.assertEqual([(h['profile'], h['code'], h['overlap']) for h in rw.match_profiles(table, self.profiles)], [('brz', 'ZC6', True)])
+        self.assertEqual(rw.indexed_campaigns(rw.repo_index())['5376'], ['subaru-brz-zc6-rear-spoiler-bolts'])
+
+    def test_toyota_fuel_pump_rows_match_the_80_series_only(self):
+        # Recalls 4683, 4830 and 5404: the rows of the Voxy, Noah and Esquire, with the modified cars (改) in the same cell.
+        toyota = lambda code, start, end: {**self.row(code, start, end), 'maker': 'トヨタ'}
+        periods = {'4683': [('DBA-ZRR80W', '2014-09-01', '2014-12-04'), ('DBA-ZRR85W', '2014-09-01', '2014-12-04'),
+                            ('DBA-ZRR80G', '2014-09-01', '2014-12-04'), ('DBA-ZRR85G', '2014-09-01', '2014-12-04')],
+                   '4830': [('DBA-ZRR80W', '2018-06-12', '2018-12-24'), ('DBA-ZRR85W', '2018-06-12', '2018-12-24'), ('DAA-ZWR80W', '2018-06-25', '2018-12-24'),
+                            ('DBA-ZRR80G', '2018-06-12', '2018-12-24'), ('DBA-ZRR85G', '2018-06-12', '2018-12-24'), ('DAA-ZWR80G', '2018-06-25', '2018-12-24')],
+                   '5404': [('DBA-ZRR80W', '2017-07-07', '2019-05-16'), ('DBA-ZRR85W', '2017-07-07', '2019-05-23'), ('DAA-ZWR80W', '2018-12-25', '2019-05-16'),
+                            ('DBA-ZRR80G', '2017-07-07', '2019-05-15'), ('DBA-ZRR85G', '2017-07-07', '2019-05-22'), ('DAA-ZWR80G', '2018-12-25', '2019-05-20')]}
+        for number, rows in periods.items():
+            hits = rw.match_profiles([toyota(*row) for row in rows], self.profiles)
+            self.assertEqual({(h['profile'], h['code'], h['overlap']) for h in hits}, {('voxy-noah-esquire-80', code[4:], True) for code, *_ in rows}, number)
+            self.assertEqual(rw.indexed_campaigns(rw.repo_index())[number], ['toyota-voxy-noah-esquire-80-fuel-pump'])
+        # The other models of the notices, and the 70 and 90 series, have no profile.
+        others = [toyota(code, '2018-01-01', '2018-12-31') for code in ('DBA-AGH30W', 'DBA-GRS210', 'DBA-TRH200K', 'DBA-ZRR70W', 'DBA-ZRR75G', '6BA-MZRA90W', '6AA-ZWR90W')]
+        self.assertEqual(rw.match_profiles(others, self.profiles), [])
+
+    def test_toyota_4567_rows_match_the_80_series_only(self):
+        # Fuel pump of the hybrids and front seats of all types; the Alphard and Vellfire Hybrids have no profile.
+        toyota = lambda code, start, end: {**self.row(code, start, end), 'maker': 'トヨタ'}
+        rows = [toyota('DAA-ZWR80G', '2013-12-20', '2018-07-18'), toyota('DAA-ZWR80W', '2015-12-15', '2018-07-04'), toyota('DAA-AYH30W', '2014-12-08', '2018-05-09'),
+                toyota('DBA-ZRR80G', '2017-04-10', '2018-05-09'), toyota('DBA-ZRR85G', '2017-04-10', '2018-05-11'),
+                toyota('DBA-ZRR80W', '2017-04-10', '2018-05-10'), toyota('DBA-ZRR85W', '2017-04-10', '2018-05-09')]
+        self.assertEqual({(h['profile'], h['code'], h['overlap']) for h in rw.match_profiles(rows, self.profiles)},
+                         {('voxy-noah-esquire-80', code, True) for code in ('ZWR80G', 'ZWR80W', 'ZRR80G', 'ZRR85G', 'ZRR80W', 'ZRR85W')})
+        self.assertEqual(rw.indexed_campaigns(rw.repo_index())['4567'], ['toyota-voxy-noah-esquire-80-hybrid-pump-front-seats'])
+
+    def test_toyota_4185_and_4264_rows_match_the_80_series_the_sienta_and_the_prius(self):
+        toyota = lambda code, start, end: {**self.row(code, start, end), 'maker': 'トヨタ'}
+        van, sienta, prius = 'voxy-noah-esquire-80', 'sienta-170', 'prius-50'
+        rows = [(van, 'DBA-ZRR80G', '2015-05-20', '2015-10-27'), (van, 'DBA-ZRR85G', '2015-05-20', '2015-10-27'), (van, 'DAA-ZWR80G', '2015-05-20', '2015-10-27'),
+                (van, 'DBA-ZRR80W', '2015-05-20', '2015-11-05'), (van, 'DBA-ZRR85W', '2015-05-20', '2015-10-27'),
+                (sienta, 'DBA-NCP175G', '2015-06-26', '2015-10-17'), (sienta, 'DAA-NHP170G', '2015-06-18', '2015-10-27'),
+                (sienta, 'DBA-NSP170G', '2015-06-26', '2015-10-17'), (sienta, 'DBA-NSP172G', '2015-06-27', '2015-10-21'),
+                (prius, 'DAA-ZVW50', '2015-10-26', '2015-12-25'), (prius, 'DAA-ZVW51', '2015-10-26', '2015-12-25'), (prius, 'DAA-ZVW55', '2015-10-26', '2015-12-25')]
+        hits = rw.match_profiles([toyota(*row[1:]) for row in rows], self.profiles)
+        self.assertEqual({(h['profile'], h['code'], h['overlap']) for h in hits}, {(pid, code[4:], True) for pid, code, *_ in rows})
+        added = [toyota('DBA-NCP175G', '2015-09-12', '2015-09-15'), toyota('DAA-NHP170G', '2015-09-12', '2015-09-16'),
+                 toyota('DBA-NSP170G', '2015-09-12', '2015-09-16'), toyota('DBA-NSP172G', '2015-09-14', '2015-09-15')]
+        self.assertEqual({(h['profile'], h['overlap']) for h in rw.match_profiles(added, self.profiles)}, {(sienta, True)})
+        others = [toyota(code, '2015-05-20', '2015-10-28') for code in ('DBA-AGH30W', 'DAA-AYH30W', 'DBE-NCP160V', 'DBE-NSP160V')]
+        self.assertEqual(rw.match_profiles(others, self.profiles), [])
+        for number in ('4185', '4264'):
+            self.assertEqual(rw.indexed_campaigns(rw.repo_index())[number], ['toyota-voxy-noah-sienta-prius-airbag-sensors'])
+
+    def test_toyota_4966_rows_match_three_hybrid_profiles(self):
+        # Power conversion module: one row with ZWR80G and ZWR80W, and no NHP10H.
+        toyota = lambda code, start, end: {**self.row(code, start, end), 'maker': 'トヨタ'}
+        rows = [toyota('6AA-ZWR80G', '2021-02-08', '2021-04-07'), toyota('6AA-ZWR80W', '2021-02-08', '2021-04-07'),
+                toyota('6AA-NHP170G', '2021-01-20', '2021-04-12'), toyota('6AA-NHP10', '2020-12-02', '2021-04-14')]
+        self.assertEqual({(h['profile'], h['code'], h['overlap']) for h in rw.match_profiles(rows, self.profiles)},
+                         {('voxy-noah-esquire-80', 'ZWR80G', True), ('voxy-noah-esquire-80', 'ZWR80W', True), ('sienta-170', 'NHP170G', True), ('aqua', 'NHP10', True)})
+        others = [toyota('6AE-NHP160V', '2020-11-27', '2021-04-12'), toyota('6AA-NTP10', '2021-01-16', '2021-04-06'), toyota('6AA-ZVW40W', '2021-02-12', '2021-04-08')]
+        self.assertEqual(rw.match_profiles(others, self.profiles), [])
+        self.assertEqual(rw.indexed_campaigns(rw.repo_index())['4966'], ['toyota-aqua-voxy-sienta-hybrid-power-module'])
+
+    def test_toyota_4625_rows_match_the_petrol_80_series_only(self):
+        toyota = lambda code, start, end: {**self.row(code, start, end), 'maker': 'トヨタ'}
+        rows = [toyota('DBA-ZRR80G', '2019-08-21', '2019-09-09'), toyota('DBA-ZRR85G', '2019-08-21', '2019-09-07'),
+                toyota('DBA-ZRR80W', '2019-08-21', '2019-09-07'), toyota('DBA-ZRR85W', '2019-08-21', '2019-09-07')]
+        self.assertEqual({(h['profile'], h['code'], h['overlap']) for h in rw.match_profiles(rows, self.profiles)},
+                         {('voxy-noah-esquire-80', code, True) for code in ('ZRR80G', 'ZRR85G', 'ZRR80W', 'ZRR85W')})
+        others = [toyota('DBA-AGH30W', '2019-08-19', '2019-09-11'), toyota('DAA-AXVH70', '2019-08-21', '2019-09-06'), toyota('2KG-XZB70', '2019-08-21', '2019-09-07')]
+        self.assertEqual(rw.match_profiles(others, self.profiles), [])
+        self.assertEqual(rw.indexed_campaigns(rw.repo_index())['4625'], ['toyota-voxy-noah-esquire-80-rear-seat-belts'])
+
     def test_subaru_4612_rows_match_the_e_boxer_profiles_only(self):
         # PCV valve: three rows, two of them with a profile.
         subaru = lambda code, start, end: {**self.row(code, start, end), 'maker': 'スバル'}
