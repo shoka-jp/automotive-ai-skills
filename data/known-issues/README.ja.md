@@ -88,6 +88,9 @@
 | [ダイハツ タント LA600S/LA610S — 後輪ドラムブレーキの自動調整機構のリコール（働かなくなるおそれ）](./daihatsu-tanto-la600s-rear-brake-adjuster.ja.md)([EN](./daihatsu-tanto-la600s-rear-brake-adjuster.md)) | 日本仕様：LA600S・LA610S（2016年11月〜2017年5月製。ダイハツのほかの9車種と、トヨタ・スバルが売る同じ系統の車も載っている。正確な製作範囲は本文参照） | 重大 |
 | [トヨタ アクア NHP10・シエンタ ハイブリッド NHP170G（2018年製） — DC-DCコンバーターのリコール（補機バッテリーが充電されず、走れなくなるおそれ）](./toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter.ja.md)([EN](./toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter.md)) | 日本仕様：アクアのNHP10・NHP10H、シエンタ ハイブリッドのNHP170G（2018年2月〜10月製。カローラアクシオとフィールダーのNKE165、ヴィッツのNHP130、JPN TAXIも載っている。正確な製作範囲は本文参照） | 致命的 |
 | [スバル フォレスター SKE・XV GTE（2018年製） — PCVバルブのリコール（エンジンオイルが燃え、エンストするおそれ）](./subaru-forester-ske-xv-gte-pcv-valve.ja.md)([EN](./subaru-forester-ske-xv-gte-pcv-valve.md)) | 日本仕様：フォレスターの5AA-SKE、XVの5AA-GTE（2018年8月〜10月製。フォレスターのSK9も載っている。正確な製作範囲は本文参照） | 致命的 |
+| [ホンダ フィット・フリード・ヴェゼル・ステップワゴンのハイブリッド車ほか — ブレーキオペレーティングシミュレーターの改善対策（ペダルが重くなるおそれ）](./honda-brake-operating-simulator.ja.md)([EN](./honda-brake-operating-simulator.md)) | 日本仕様：フィット GP5 / GP6（2018〜2019年製）、フリード GB7 / GB8（2018〜2022年製）、ヴェゼル RU3 / RU4 とステップワゴン RP5（2018〜2021年製）。対象の交換修理用部品6,391個が付いた車を含む。届出の対象は、フィットGR系、ヴェゼルRV系、シャトル、オデッセイ、CR-V、インサイト、グレイス、ジェイド、アコード、Honda e、クラリティも（正確な製作範囲は本文参照） | 致命的 |
+| [日産 セレナ C26系 スマートシンプルハイブリッド車（HC26/HFC26） — CVTのリコール（走れなくなるおそれ）](./nissan-serena-c26-hybrid-cvt-belt.ja.md)([EN](./nissan-serena-c26-hybrid-cvt-belt.md)) | 日本仕様：セレナ HC26 / HFC26（2012年7月〜2013年12月初め製。スズキ ランディ SHC26も載っている。正確な製作範囲は本文参照） | 致命的 |
+| [日産 セレナC26系 — 燃料装置のリコール（燃料漏れ、厳しい寒さでエンストのおそれ）](./nissan-serena-c26-fuel-sensor-pump.ja.md)([EN](./nissan-serena-c26-fuel-sensor-pump.md)) | 日本仕様：セレナ C26 / FC26 / NC26 / FNC26 / HC26 / HFC26（2010年11月〜2014年10月製。FC26は2012年6月まで、HC26とHFC26は2012年7月から。ジューク、エクストレイル、スズキ ランディも載っている。正確な製作範囲は本文参照） | 致命的 |
 
 *(この一覧は手動管理です — エントリ追加のPRでは同時にこの表にも行を追加してください。)*
 
