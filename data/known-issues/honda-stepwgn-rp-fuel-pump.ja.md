@@ -49,4 +49,6 @@
 
 出典確認日: 2026-11-29。利用時に公式の最新状況を再確認してください。購入前の質問は本プロジェクトの根拠確認用の整理です。
 
+関連する資料: [リコール4274（RP1〜RP4のブレーキマスターシリンダー）](./honda-stepwgn-freed-brake-master-cylinder.ja.md) · [改善対策558・614（テールゲート）](./honda-stepwgn-nbox-plus-tailgate-stay.ja.md) · [リコール4755（2019年8月〜9月製作の車の後席シートベルト）](./honda-rear-seat-belt-retractor.ja.md) · [改善対策683・684・693（ハイブリッド車RP5のブレーキ）](./honda-brake-operating-simulator.ja.md)
+
 [リコール確認](../../skills/vehicle-recall-checker/README.ja.md) · [中古車チェック](../../skills/used-car-inspector/README.ja.md)

@@ -49,4 +49,6 @@ Japan-market 2018 Step WGN RP3: the listing says "all recalls completed." What r
 
 Sources checked: 2026-11-29. Recheck current official status. Buyer questions are this project's evidence-review workflow.
 
+Related entries: [recall 4274, brake master cylinder of the RP1 to RP4](./honda-stepwgn-freed-brake-master-cylinder.md) · [improvement measures 558 and 614, tailgate](./honda-stepwgn-nbox-plus-tailgate-stay.md) · [recall 4755, rear seat belts of cars built in August and September 2019](./honda-rear-seat-belt-retractor.md) · [improvement measures 683, 684 and 693, brakes of the hybrid RP5](./honda-brake-operating-simulator.md)
+
 [Recall checks](../../skills/vehicle-recall-checker/) · [Used-car inspection](../../skills/used-car-inspector/)

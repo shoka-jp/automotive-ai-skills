@@ -49,6 +49,6 @@ Japan-market 2018 Freed+ Hybrid GB7: the seller says "the recalls were done at t
 
 Sources checked: 2026-11-29. Recheck current official status. Buyer questions are this project's evidence-review workflow.
 
-Related entries: [hybrids GB7/GB8 built up to November 2017: longer clutch warranty and what to do when the clutch gets hot](./honda-idcd-first-gear-clutch.md)
+Related entries: [hybrids GB7/GB8 built up to November 2017: longer clutch warranty and what to do when the clutch gets hot](./honda-idcd-first-gear-clutch.md) · [recall 4274, brake master cylinder of the GB5 and GB6](./honda-stepwgn-freed-brake-master-cylinder.md) · [improvement measures 683, 684 and 693, brakes of the hybrids GB7 and GB8](./honda-brake-operating-simulator.md)
 
 [Recall checks](../../skills/vehicle-recall-checker/) · [Used-car inspection](../../skills/used-car-inspector/)

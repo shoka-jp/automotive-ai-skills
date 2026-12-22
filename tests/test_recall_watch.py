@@ -289,7 +289,7 @@ class Matching(unittest.TestCase):
                           ('vezel-ru', 'RU3', True), ('vezel-ru', 'RU4', True), ('stepwgn-rp', 'RP5', True)})
         # The profiles end with the last year of these rows.
         self.assertEqual({h['code']: h['profile_years'] for h in hits},
-                         {'GP5': [[2013, 2019]], 'GP6': [[2014, 2019]], 'GB7': [[2017, 2022]], 'GB8': [[2017, 2022]],
+                         {'GP5': [[2013, 2019]], 'GP6': [[2014, 2019]], 'GB7': [[2016, 2022]], 'GB8': [[2016, 2022]],
                           'RU3': [[2013, 2021]], 'RU4': [[2013, 2021]], 'RP5': [[2017, 2021]]})
         # Rows of other models, of measure 684 (Accord CV3), and codes without the hybrid system in later years.
         others = [honda('6AA-GR3', '2020-01-21', '2022-02-03'), honda('6AA-RV5', '2021-04-08', '2022-03-01'),

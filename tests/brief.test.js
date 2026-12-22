@@ -384,8 +384,8 @@ test('new compact-car variants preserve production bounds with full type prefixe
     ['fit-gk-gp', 'DAA-GP5', 2013, 2019], ['fit-gk-gp', 'DAA-GP6', 2014, 2019],
     // GB5 and GB6 start with the first rows of recall 4274.
     ...['GB5', 'GB6'].map(code => ['freed-gb', `DBA-${code}`, 2016, 2019]),
-    // The hybrids run on with the prefix 6AA- to the last rows of improvement measure 683.
-    ...['DAA-GB7', 'DAA-GB8', '6AA-GB7', '6AA-GB8'].map(code => ['freed-gb', code, 2017, 2022]),
+    // The hybrids start with the first rows of the longer clutch warranty and run on with the prefix 6AA- to the last rows of improvement measure 683.
+    ...['DAA-GB7', 'DAA-GB8', '6AA-GB7', '6AA-GB8'].map(code => ['freed-gb', code, 2016, 2022]),
     ...['RU1', 'RU2'].map(code => ['vezel-ru', `DBA-${code}`, 2017, 2019]),
     ...['DAA-RU3', 'DAA-RU4', '6AA-RU3', '6AA-RU4'].map(code => ['vezel-ru', code, 2013, 2021]),
     ...['JH1', 'JH2'].map(code => ['nwgn-jh', `DBA-${code}`, 2017, 2019]),
@@ -624,10 +624,14 @@ test('the i-DCD recalls cover the Fit and Vezel hybrids of 2013 and 2014 only, a
   for (const [lang, ...patterns] of [
     ['en', /Notice IDs: 3457 \(filed 2014-10-23\), 3391 \(2014-07-10\), 3312 \(2014-02-10\), 3278 \(2013-12-20\), 3254 \(2013-10-24\)\n/, /for other cars or build dates: 3630\n/, /Without proof, treat the recall as open and have the car repaired before you drive it/,
       /Do not take proof for the newest recall as proof for the older ones/, /from top to bottom, these bolts stand for recalls 3278, 3312, 3391 and 3457/,
-      /Honda's lookup does not show them, because it lists only service campaigns announced since May 2017/],
+      /first hint of a repair up to March 2026, look for yellow paint on bolt heads/,
+      /Honda's lookup does not show them, because it lists only service campaigns announced since May 2017/,
+      /The fourth began in October 2015 and is small: 74 cars/, /lower bolt of the upper hinge of the front passenger's door/],
     ['ja', /届出番号: 3457（2014年10月23日届出）、3391（2014年7月10日）、3312（2014年2月10日）、3278（2013年12月20日）、3254（2013年10月24日）\n/, /（別の車や製造時期が対象）: 3630\n/, /証拠がなければ未実施と考え、乗る前、引き渡しを受ける前に直してもらう/,
       /一番新しいリコールの証拠があっても、それより前のリコールまで済んだとは考えない/, /上から順に、3278・3312・3391・3457の目印/,
-      /検索で表示されるサービスキャンペーンは、2017年5月以降に通知したものだけ/]]) {
+      /2026年3月までの改善の手がかりとして、ボルトの頭の黄色いペイントを見る/,
+      /検索で表示されるサービスキャンペーンは、2017年5月以降に通知したものだけ/,
+      /4つ目は、2015年10月に始まった小さなものである。対象は74台/, /助手席ドアの上のヒンジの、下のボルトに付く/]]) {
     const brief = makeBrief(data, { vehicle: 'DAA-GP5', year: '2013', market: 'Japan', task: 'buy', lang }, options);
     for (const text of [brief.text, brief.worksheetText]) {
       for (const pattern of patterns) assert.match(text, pattern);
@@ -643,7 +647,7 @@ test('the i-DCD service campaign of 2019 and the longer clutch warranty reach th
   const has = rows => rows.some(x => x.id === entry);
   // Campaign: Fit to 2017-06-02, Vezel to 2018-01-10. Warranty: Fit to 2017-11-28, Vezel to 2017-09-01, Freed 2016-09-15 to 2017-11-24.
   for (const [type, first, last, end] of [['DAA-GP5', 2013, 2017, 2019], ['DAA-GP6', 2014, 2017, 2019], ['DAA-RU3', 2013, 2018, 2021],
-    ['DAA-RU4', 2013, 2018, 2021], ['DAA-GB7', 2017, 2017, 2022], ['DAA-GB8', 2017, 2017, 2022]]) {
+    ['DAA-RU4', 2013, 2018, 2021], ['DAA-GB7', 2016, 2017, 2022], ['DAA-GB8', 2016, 2017, 2022]]) {
     assert.equal(select(type, first - 1).status, 'outside-years', type);
     for (let year = first; year <= end; year += 1) {
       if (year === last + 1) continue; // a car can be registered in the year after it was built
@@ -698,10 +702,10 @@ test('Honda recall 4755 (rear seat belts) covers every code of the Step WGN, Fit
   assert.match(ja.checks[0], /^まず、ホンダのリコール検索に車台番号を入力し、リコール4755を探す/);
   for (const [lang, ...patterns] of [
     ['en', /Notice IDs: 4755/, /a sticker "No\.4755" near the striker of the driver's door\. Only repairs up to 2020-10-31 left such a sticker/,
-      /yellow paint on a bolt at the driver's door/, /leave the rear seats empty, and do not fasten a child seat with a rear belt/,
+      /For a repair up to March 2026, .*yellow paint on a bolt at the driver's door/, /leave the rear seats empty, and do not fasten a child seat with a rear belt/,
       /If it locks, recall 4755 can still be open/, /built from 22 August to 13 September 2019/],
     ['ja', /届出番号: 4755/, /「No\.4755」のステッカーである。このステッカーが貼られたのは、2020年10月31日までの改善だけ/,
-      /運転席ドアのボルトに付ける、黄色いペイント/, /後席には誰も乗せず、後席のベルトでチャイルドシートを固定することもしない/,
+      /2026年3月までの改善では、.*運転席ドアのボルトに付ける、黄色いペイント/, /後席には誰も乗せず、後席のベルトでチャイルドシートを固定することもしない/,
       /ロックしても、リコール4755が済んだとは限らない/, /2019年8月22日〜9月13日に作られ/]]) {
     const brief = makeBrief(data, { vehicle: 'DBA-RP3', year: '2019', market: 'Japan', task: 'buy', lang }, options);
     for (const text of [brief.text, brief.worksheetText]) for (const pattern of patterns) assert.match(text, pattern);
@@ -723,9 +727,10 @@ test('Honda recall 4274 (brake master cylinder) covers Step WGN RP1 to RP4 from 
       if (year <= last) assert.equal(r.references.at(-1).id, entry, type + '/' + year);
     }
   }
-  // The hybrids have no row and keep their years.
+  // The hybrids have no row. The Step WGN hybrid keeps its years, and a Freed hybrid of 2016 has only the longer clutch warranty.
+  assert.equal(select('6AA-RP5', 2016).status, 'outside-years');
+  for (const type of ['DAA-GB7', 'DAA-GB8']) assert.deepEqual(select(type, 2016).references.map(x => x.id), ['honda-idcd-first-gear-clutch'], type);
   for (const type of ['6AA-RP5', 'DAA-GB7', 'DAA-GB8']) {
-    assert.equal(select(type, 2016).status, 'outside-years', type);
     assert.ok(!has(select(type, 2017).references) && has(select(type, 2017).omitted), type);
   }
   // Freed cars of 2016 have only this reference: the fuel pump recalls start with builds of 2017.
@@ -778,10 +783,10 @@ test('Honda improvement measures 558 and 614 (tailgate stays) cover the Step WGN
   assert.match(ja.checks[0], /^まず、開けたテールゲートの下に誰かが立つ前に、.*改善対策558を探し、ステップワゴンRP1〜RP5では614も探す/);
   for (const [lang, ...patterns] of [
     ['en', /Improvement measure — not a recall/, /Notice IDs: (改-614 \(filed 2021-05-20\), 改-558 \(2018-11-15\)|改-558 \(filed 2018-11-15\))\n/, /a record for 558 does not prove 614/,
-      /On the head of the upper bolt it stands for 558, on the head of the lower bolt for 614/, /keep children away from it/,
+      /repair up to March 2026, .*On the head of the upper bolt it stands for 558, on the head of the lower bolt for 614/, /keep children away from it/,
       /Honda cannot tell which cars have them/, /For this type it shows a single chassis number/, /ask for the dealer record that says that the stays were replaced with new ones/],
     ['ja', /改善対策の届出（リコールではありませんが/, /届出番号: (改-614（2021年5月20日届出）、改-558（2018年11月15日）|改-558（2018年11月15日届出）)\n/, /558の記録があっても、614が済んだ証拠にはならない/,
-      /上のボルトの頭なら558、下のボルトの頭なら614の目印/, /子どもも近づけない/, /どの車に付いているかをホンダは特定できていない/,
+      /2026年3月までの改善の手がかりとして、.*上のボルトの頭なら558、下のボルトの頭なら614の目印/, /子どもも近づけない/, /どの車に付いているかをホンダは特定できていない/,
       /載っている車台番号は1つだけ/, /どちらかがあっても、ステーを新品に替えたと分かる販売店の記録を確かめる/]]) {
     for (const [vehicle, year] of [['DBA-RP3', '2017'], ['DBA-RK5', '2012']]) {
       const brief = makeBrief(data, { vehicle, year, market: 'Japan', task: 'buy', lang }, options);
@@ -1631,10 +1636,10 @@ test('Serena recall 3595 (start button) covers five C26 codes, for 2013 builds o
   assert.match(ja.checks[0], /^まず、試乗の前に、日産（ランディはスズキ）のリコール対象検索に車台番号を入力し、リコール3595を探す/);
   for (const [lang, ...patterns] of [
     ['en', /Notice IDs: 3595/, /Without proof, treat the recall as open and have it done before you drive the car/,
-      /recalls 2897, 3248, 3476 and 3803 leave the same sticker in the same place/, /If it is stiff or stays in, do not drive the car/,
+      /For a repair up to March 2026, .*recalls 2897, 3248, 3476, 3803 and 4164 leave the same sticker in the same place/, /If it is stiff or stays in, do not drive the car/,
       /3248 and 3476 \(high-pressure fuel pump\), 5268 and 5269 \(ECO motor\) and 5379 \(alternator\)/],
     ['ja', /届出番号: 3595/, /証拠がなければ未実施と考え、乗る前、引き渡しを受ける前に直してもらう/,
-      /リコール2897・3248・3476・3803でも、同じ場所に同じステッカーを貼る/, /押し込まれたまま戻らない、のどちらかなら、車を走らせず/,
+      /2026年3月までの改善について、.*リコール2897・3248・3476・3803・4164でも、同じ場所に同じステッカーを貼る/, /押し込まれたまま戻らない、のどちらかなら、車を走らせず/,
       /3248と3476（高圧燃料ポンプ）、5268と5269（ECOモーター）、5379（オルタネーター）も探す/]]) {
     const brief = makeBrief(data, { vehicle: 'DAA-HFC26', year: '2013', market: 'Japan', task: 'buy', lang }, options);
     for (const text of [brief.text, brief.worksheetText]) for (const pattern of patterns) assert.match(text, pattern);
