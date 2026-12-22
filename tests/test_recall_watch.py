@@ -250,6 +250,44 @@ class Matching(unittest.TestCase):
         self.assertEqual(rw.match_profiles(others, self.profiles), [])
         self.assertEqual(rw.indexed_campaigns(rw.repo_index())['3877'], ['mazda-cx5-atenza-gh-rear-gate-gas-stay'])
 
+    def test_nissan_5379_rows_match_the_serena_c26_profile_only(self):
+        # Recall 5379 (alternator pulley, cars without idling stop): the six Serena rows; the Suzuki Landy is not profiled.
+        nissan = lambda code, start, end: {**self.row(code, start, end), 'maker': '日産'}
+        rows = [nissan('DBA-C26', '2010-11-24', '2016-06-17'), nissan('DBA-NC26', '2010-11-24', '2016-06-15'),
+                nissan('DBA-FC26', '2011-02-07', '2011-07-02'), nissan('DBA-FNC26', '2011-02-07', '2011-06-29'),
+                nissan('DBA-FPC26', '2015-11-10', '2016-06-16'), nissan('DBA-FNPC26', '2015-11-10', '2016-06-17')]
+        hits = rw.match_profiles(rows, self.profiles)
+        self.assertEqual({(h['profile'], h['code'], h['overlap']) for h in hits}, {('serena', r['code'], True) for r in rows})
+        self.assertEqual(len(hits), 6)
+        landy = [{**self.row(code, start, end), 'maker': 'スズキ'} for code, start, end in
+                 (('DBA-SC26', '2010-12-10', '2016-06-15'), ('DBA-SNC26', '2010-12-10', '2016-05-17'))]
+        self.assertEqual(rw.match_profiles(landy, self.profiles), [])
+        self.assertEqual(rw.indexed_campaigns(rw.repo_index())['5379'], ['nissan-serena-c26-alternator-pulley'])
+
+    def test_mazda_4045_rows_match_the_rx8_profile(self):
+        # Recall 4045: part 1 (fuel pump) and part 2 (front lower arms) list the same two types with their own dates.
+        mazda = lambda code, start, end: {**self.row(code, start, end), 'maker': 'マツダ'}
+        for end in ('2008-02-16', '2004-05-07'):
+            rows = [mazda('LA-SE3P', '2003-02-14', end), mazda('ABA-SE3P', '2003-02-14', end)]
+            self.assertEqual([(h['profile'], h['code'], h['overlap']) for h in rw.match_profiles(rows, self.profiles)],
+                             [('rx8-se3p', 'SE3P', True)])
+        self.assertEqual(rw.indexed_campaigns(rw.repo_index())['4045'], ['mazda-rx8-se3p-fuel-pump-ball-joint'])
+
+    def test_suzuki_3992_rows_match_the_wagon_r_profile_only(self):
+        # Recall 3992 (four-wheel drive): the MH23S rows match; no other model of the notice is profiled, whoever sells it.
+        maker = lambda name: lambda code, start, end: {**self.row(code, start, end), 'maker': name}
+        suzuki, nissan, mazda = maker('スズキ'), maker('日産'), maker('マツダ')
+        rows = [suzuki('CBA-MH23S', '2008-09-19', '2009-09-30'), suzuki('CBA-MH23S', '2008-09-19', '2009-10-19'),
+                suzuki('DBA-MH23S', '2008-09-19', '2009-10-19')]
+        self.assertEqual([(h['profile'], h['code'], h['overlap']) for h in rw.match_profiles(rows, self.profiles)],
+                         [('wagon-r', 'MH23S', True)])
+        others = [suzuki('DBA-MK21S', '2009-09-01', '2009-10-19'), suzuki('DBA-HA24S', '2008-09-19', '2009-10-19'),
+                  suzuki('DBA-HE22S', '2008-11-03', '2009-10-19'), suzuki('ABA-HN22S', '2008-09-19', '2009-08-07'),
+                  nissan('DBA-MG22S', '2008-09-19', '2009-05-29'), nissan('CBA-HC24S', '2008-09-19', '2009-10-19'),
+                  mazda('DBA-MJ23S', '2008-09-19', '2009-10-19'), mazda('CBA-HB24S', '2008-09-19', '2009-10-15')]
+        self.assertEqual(rw.match_profiles(others, self.profiles), [])
+        self.assertEqual(rw.indexed_campaigns(rw.repo_index())['3992'], ['suzuki-wagon-r-mh23s-4wd-drive-shaft'])
+
     def test_same_code_from_another_maker_is_not_a_match(self):
         subaru_gk3 = {**self.row('5AA-GK3', '2018-01-01', '2020-01-01'), 'maker': 'スバル'}
         self.assertEqual(rw.match_profiles([subaru_gk3], self.profiles), [])

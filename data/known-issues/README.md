@@ -2,7 +2,7 @@
 
 **English** | [日本語](./README.ja.md)
 
-A collection of **43 model-specific issue and verification entries**. Match the platform, production period, and market before using them to inform an AI conversation or a pre-purchase check.
+A collection of **46 model-specific issue and verification entries**. Match the platform, production period, and market before using them to inform an AI conversation or a pre-purchase check.
 
 Each entry is one Markdown file describing one issue on one platform (model/generation/engine). Entries are designed to be pasted into an AI session alongside a skill, or read directly by a buyer or owner.
 
@@ -73,6 +73,9 @@ Japanese-language entries are welcome — use [`TEMPLATE.ja.md`](./TEMPLATE.ja.m
 | [Toyota Prius ZVW50/ZVW51/ZVW55 — engine-bay wiring recall (short circuit, fire risk)](./toyota-prius-zvw50-engine-wiring.md) | Japan: ZVW50 / ZVW51 / ZVW55; 2015-2018 (code-specific subranges only; the recall also lists the Prius PHV ZVW52 and the C-HR ZYX10) | Critical | [あり](./toyota-prius-zvw50-engine-wiring.ja.md) |
 | [Nissan Serena C26 — back door gas stay recall (corroded stay may burst)](./nissan-serena-c26-back-door-gas-stay.md) | Japan: Serena C26 / FC26 / NC26 / FNC26 / HC26 / HFC26 / FPC26 / FNPC26; 2010-2016 (code-specific subranges only; the recall also lists other Nissan, Suzuki, Mazda and Mitsubishi models) | Critical | [あり](./nissan-serena-c26-back-door-gas-stay.ja.md) |
 | [Mazda CX-5 KE2 and Atenza GH — rear gate gas stay recall (corroded stay may burst)](./mazda-cx5-atenza-gh-rear-gate-gas-stay.md) | Japan: CX-5 KE2FW / KE2AW diesel (2012-2015); Atenza GH5AS / GH5AW / GH5FS / GH5FW / GHEFS / GHEFW (2007-2012); code-specific subranges only; the recall also lists the petrol CX-5, other Mazda models and the Nissan Lafesta | Critical | [あり](./mazda-cx5-atenza-gh-rear-gate-gas-stay.ja.md) |
+| [Nissan Serena C26 without idling stop — alternator pulley recall (engine may stop, fire risk)](./nissan-serena-c26-alternator-pulley.md) | Japan: C26 / FC26 / NC26 / FNC26 / FPC26 / FNPC26, cars without idling stop; 2010-2016 (code-specific subranges only; the recall also lists the Suzuki Landy SC26 and SNC26) | Critical | [あり](./nissan-serena-c26-alternator-pulley.ja.md) |
+| [Mazda RX-8 SE3P — recall of the fuel pump pipe and the front lower arm ball joints (fire risk, car may become undrivable)](./mazda-rx8-se3p-fuel-pump-ball-joint.md) | Japan: SE3P (LA- and ABA-); 2003-2008 (fuel pump: builds to February 2008; ball joints: builds to May 2004) | Critical | [あり](./mazda-rx8-se3p-fuel-pump-ball-joint.ja.md) |
+| [Suzuki Wagon R MH23S with four-wheel drive — drive shaft recall (car may lose drive or move while parked)](./suzuki-wagon-r-mh23s-4wd-drive-shaft.md) | Japan: MH23S with four-wheel drive; 2008-2009 (September 2008 to October 2009 builds; the recall also lists the Palette, Alto, Alto Lapin, MR Wagon, Kei, Cervo, Nissan Moco and Pino, and Mazda AZ-Wagon, Carol and Spiano) | Critical | [あり](./suzuki-wagon-r-mh23s-4wd-drive-shaft.ja.md) |
 
 *(This index is maintained by hand — add your entry to the table in the same PR.)*
 

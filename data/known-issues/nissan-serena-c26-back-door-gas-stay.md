@@ -38,7 +38,7 @@ The cited pages give no number of reported defects or accidents, so this entry c
 - Whatever the build date, enter the chassis number in Nissan's recall lookup and look for recall 3803. Nissan later added 573 vehicles to this recall, and its list does not say which models they are. A repair done since 2026-04-01 is shown there as "実施済" (done).
 - For an earlier repair, Nissan's drawing shows a mark: a silver sticker to the right of the model number plate. It does not prove this repair. Other Serena C26 recalls, such as 3248 and 3476, use the same sticker in the same place, and the drawing does not say whether the interim step gets one too. If it is missing and the lookup does not show "実施済", treat the repair as open until a dealer record proves it.
 - Ask for the dealer record of recall 3803, and check that it says the stays were replaced with improved parts. "Inspected, no problem" is only the interim step.
-- In the same lookup, look for three more recalls about faults that can stop the engine: 5268 (ECO motor of C26, FC26, NC26 and FNC26), 5269 (ECO motor of HC26 and HFC26) and 5379 (alternator of cars without idling stop, all types except HC26 and HFC26). This project has an entry only for 5268. A record for one recall says nothing about the others.
+- In the same lookup, look for three more recalls about faults that can stop the engine: 5268 (ECO motor of C26, FC26, NC26 and FNC26), 5269 (ECO motor of HC26 and HFC26) and 5379 (alternator of cars without idling stop, all types except HC26 and HFC26). This project has entries for [5268](./nissan-serena-c26-eco-motor-bearing.md) and [5379](./nissan-serena-c26-alternator-pulley.md). A record for one recall says nothing about the others.
 
 Example prompt for an evidence-based check:
 

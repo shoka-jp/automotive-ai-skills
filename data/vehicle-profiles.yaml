@@ -120,6 +120,14 @@ profiles:
     - 2012
   entry_ids:
   - suzuki-wagon-r-mh23s-evaporator-leak
+  - suzuki-wagon-r-mh23s-4wd-drive-shaft
+  entry_windows:
+    # 3992 rows (four-wheel drive only): 2008-09-19 to 2009-10-19.
+    suzuki-wagon-r-mh23s-4wd-drive-shaft:
+    - code: MH23S
+      years:
+      - 2008
+      - 2009
 - id: tanto
   label:
     en: Daihatsu Tanto LA600S/LA610S
@@ -162,7 +170,7 @@ profiles:
   - code: C26
     years:
     - 2010
-    - 2015
+    - 2016
   - code: FC26
     years:
     - 2010
@@ -194,6 +202,7 @@ profiles:
   entry_ids:
   - nissan-serena-c26-back-door-gas-stay
   - nissan-serena-c26-eco-motor-bearing
+  - nissan-serena-c26-alternator-pulley
   entry_windows:
     # 3803 rows: from 2010-11-15 (HC26 and HFC26 from July 2012, FPC26 and FNPC26 from 2015-11-10); FC26 to 2012-06-30,
     # C26, FNC26 and HC26 to 2015-12-25, the others to early January 2016.
@@ -247,6 +256,33 @@ profiles:
     - code: FNC26
       years:
       - 2010
+      - 2016
+    # 5379 rows: C26 and NC26 2010-11-24 to mid-June 2016, FC26 2011-02-07 to 2011-07-02, FNC26 2011-02-07 to 2011-06-29,
+    # FPC26 and FNPC26 2015-11-10 to mid-June 2016.
+    nissan-serena-c26-alternator-pulley:
+    - code: C26
+      years:
+      - 2010
+      - 2016
+    - code: FC26
+      years:
+      - 2011
+      - 2011
+    - code: NC26
+      years:
+      - 2010
+      - 2016
+    - code: FNC26
+      years:
+      - 2011
+      - 2011
+    - code: FPC26
+      years:
+      - 2015
+      - 2016
+    - code: FNPC26
+      years:
+      - 2015
       - 2016
 - id: cx5
   label:
@@ -1132,13 +1168,21 @@ profiles:
   - SE3P
   market: Japan
   variants:
-  # Recall 5920 lists LA-/ABA-/CBA-SE3P built 2003-02-17 to 2012-06-22.
+  # Recall 5920 lists LA-/ABA-/CBA-SE3P built 2003-02-17 to 2012-06-22; recall 4045 starts on 2003-02-14.
   - code: SE3P
     years:
     - 2003
     - 2012
   entry_ids:
+  - mazda-rx8-se3p-fuel-pump-ball-joint
   - mazda-rx8-atenza-cx7-airbag-inflator
+  entry_windows:
+    # 4045 rows (LA- and ABA-SE3P): part 1, the fuel pump, to 2008-02-16; part 2, the front lower arms, to 2004-05-07.
+    mazda-rx8-se3p-fuel-pump-ball-joint:
+    - code: SE3P
+      years:
+      - 2003
+      - 2008
 - id: cx7-er3p
   label:
     en: Mazda CX-7 ER3P

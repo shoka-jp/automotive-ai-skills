@@ -939,3 +939,86 @@ entries:
     files:
       en: mazda-cx5-atenza-gh-rear-gate-gas-stay.md
       ja: mazda-cx5-atenza-gh-rear-gate-gas-stay.ja.md
+  - id: nissan-serena-c26-alternator-pulley
+    title: Nissan Serena C26 without idling stop — alternator pulley recall (engine may stop, fire risk)
+    make: Nissan
+    platform: Serena C26 / FC26 / NC26 / FNC26 / FPC26 / FNPC26
+    models: Serena C26, FC26, NC26, FNC26, FPC26, FNPC26, cars without idling stop (the recall also lists the Suzuki Landy SC26 and SNC26)
+    years: 2010-2016 (code-specific subranges; only cars without idling stop)
+    severity: critical
+    tags:
+    - electrical
+    - alternator
+    - stalling
+    - fire-risk
+    - recall
+    - minivan
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '5379'
+    source_urls:
+    - https://www.nissan.co.jp/RECALL/DATA/report5379.html
+    - https://www.suzuki.co.jp/recall/car/2023/0928/
+    - https://www.nissan.co.jp/RECALL/
+    last_verified: '2026-12-23'
+    files:
+      en: nissan-serena-c26-alternator-pulley.md
+      ja: nissan-serena-c26-alternator-pulley.ja.md
+  - id: mazda-rx8-se3p-fuel-pump-ball-joint
+    title: Mazda RX-8 SE3P — recall of the fuel pump pipe and the front lower arm ball joints (fire risk, car may become undrivable)
+    make: Mazda
+    platform: SE3P
+    models: RX-8 SE3P (types LA-SE3P and ABA-SE3P)
+    years: 2003-2008 (fuel pump to February 2008, ball joints to May 2004)
+    severity: critical
+    tags:
+    - fuel-pump
+    - fuel-leak
+    - fire-risk
+    - suspension
+    - ball-joint
+    - recall
+    - sports-car
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '4045'
+    source_urls:
+    - https://www2.mazda.co.jp/service/recall/ra/20170601106/
+    - https://www2.mazda.co.jp/service/recall/ra/20170531107/
+    - https://www2.mazda.co.jp/service/recall/oa/20260227001/
+    last_verified: '2026-12-23'
+    files:
+      en: mazda-rx8-se3p-fuel-pump-ball-joint.md
+      ja: mazda-rx8-se3p-fuel-pump-ball-joint.ja.md
+  - id: suzuki-wagon-r-mh23s-4wd-drive-shaft
+    title: Suzuki Wagon R MH23S with four-wheel drive — drive shaft recall (car may lose drive or move while parked)
+    make: Suzuki
+    platform: MH23S
+    models: Wagon R MH23S with four-wheel drive (the recall also lists other Suzuki, Nissan and Mazda models)
+    years: 2008-2009 (September 2008 to October 2009; only four-wheel-drive cars)
+    severity: critical
+    tags:
+    - drivetrain
+    - transfer-case
+    - drive-shaft
+    - four-wheel-drive
+    - recall
+    - kei-car
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '3992'
+    source_urls:
+    - https://www.suzuki.co.jp/recall/car/2017/0223/
+    - https://www.suzuki.co.jp/recall/check/
+    - https://www.nissan.co.jp/RECALL/DATA/report3992.html
+    - https://www2.mazda.co.jp/service/recall/ra/20170222107/
+    last_verified: '2026-12-23'
+    files:
+      en: suzuki-wagon-r-mh23s-4wd-drive-shaft.md
+      ja: suzuki-wagon-r-mh23s-4wd-drive-shaft.ja.md
