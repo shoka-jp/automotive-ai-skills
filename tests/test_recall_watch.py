@@ -305,6 +305,20 @@ class Matching(unittest.TestCase):
         self.assertEqual(campaigns['5268'], ['nissan-serena-c26-eco-motor-bearing'])
         self.assertEqual(campaigns['5269'], ['nissan-serena-c26-hybrid-eco-motor-bearing'])
 
+    def test_nissan_fuel_recalls_2897_3248_and_3476_match_six_serena_codes(self):
+        # First start and last end of the Serena rows of the three recalls; the Suzuki Landy is not profiled.
+        nissan = lambda code, start, end: {**self.row(code, start, end), 'maker': '日産'}
+        rows = [nissan('DBA-C26', '2010-11-16', '2014-08-26'), nissan('DBA-FC26', '2010-11-15', '2012-06-30'),
+                nissan('DBA-NC26', '2010-11-15', '2014-10-21'), nissan('DBA-FNC26', '2010-11-16', '2014-10-21'),
+                nissan('DAA-HC26', '2012-07-03', '2014-09-19'), nissan('DAA-HFC26', '2012-07-03', '2014-09-12')]
+        self.assertEqual([(h['profile'], h['code'], h['overlap']) for h in rw.match_profiles(rows, self.profiles)],
+                         [('serena', code, True) for code in ('C26', 'FC26', 'FNC26', 'HC26', 'HFC26', 'NC26')])
+        landy = {**self.row('DBA-SNC26', '2010-12-10', '2014-10-20'), 'maker': 'スズキ'}
+        self.assertEqual(rw.match_profiles([landy], self.profiles), [])
+        campaigns = rw.indexed_campaigns(rw.repo_index())
+        for number in ('2897', '3248', '3476'):
+            self.assertEqual(campaigns[number], ['nissan-serena-c26-fuel-sensor-pump'], number)
+
     def test_nissan_4770_rows_match_the_two_hybrid_serena_codes(self):
         # Recall 4770 (CVT): both Serena rows; the Suzuki Landy is not profiled.
         nissan = lambda code, start, end: {**self.row(code, start, end), 'maker': '日産'}

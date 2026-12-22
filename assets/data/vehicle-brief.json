@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "library_entry_count": 55,
+  "library_entry_count": 56,
   "profiles": [
     {
       "id": "nbox",
@@ -337,6 +337,7 @@
         }
       ],
       "entry_ids": [
+        "nissan-serena-c26-fuel-sensor-pump",
         "nissan-serena-c26-back-door-gas-stay",
         "nissan-serena-c26-hybrid-cvt-belt",
         "nissan-serena-c26-eco-motor-bearing",
@@ -344,6 +345,50 @@
         "nissan-serena-c26-alternator-pulley"
       ],
       "entry_windows": {
+        "nissan-serena-c26-fuel-sensor-pump": [
+          {
+            "code": "C26",
+            "years": [
+              2010,
+              2014
+            ]
+          },
+          {
+            "code": "FC26",
+            "years": [
+              2010,
+              2012
+            ]
+          },
+          {
+            "code": "NC26",
+            "years": [
+              2010,
+              2014
+            ]
+          },
+          {
+            "code": "FNC26",
+            "years": [
+              2010,
+              2014
+            ]
+          },
+          {
+            "code": "HC26",
+            "years": [
+              2012,
+              2014
+            ]
+          },
+          {
+            "code": "HFC26",
+            "years": [
+              2012,
+              2014
+            ]
+          }
+        ],
         "nissan-serena-c26-back-door-gas-stay": [
           {
             "code": "C26",
@@ -3096,6 +3141,54 @@
         }
       }
     },
+    "nissan-serena-c26-fuel-sensor-pump": {
+      "id": "nissan-serena-c26-fuel-sensor-pump",
+      "evidence_type": "recall",
+      "campaign_ids": [
+        "2897",
+        "3248",
+        "3476"
+      ],
+      "source_urls": [
+        "https://www.nissan.co.jp/RECALL/DATA/report2897.html",
+        "https://www.nissan.co.jp/RECALL/DATA/report3248.html",
+        "https://www.nissan.co.jp/RECALL/DATA/report3476.html",
+        "https://www.nissan.co.jp/RECALL/"
+      ],
+      "last_verified": "2026-12-23",
+      "localized": {
+        "en": {
+          "title": "Nissan Serena C26 — three fuel system recalls (fuel leak, engine may stall in severe cold)",
+          "path": "data/known-issues/nissan-serena-c26-fuel-sensor-pump.html",
+          "scope": "- **Vehicles:** Three recalls belong together here, and one car can be in all of them. Recall 2897 (filed 2012-02-23) covers 92,682 cars: the Serena types DBA-C26, DBA-FC26, DBA-NC26 and DBA-FNC26, and the Juke. Recall 3248 (filed 2013-10-31) covers 256,538 cars: the same four Serena types and the two hybrid types, DAA-HC26 and DAA-HFC26. Recall 3476 (filed 2014-11-27) covers 251,225 cars: all six Serena types, the X-Trail (T32, NT32) and the Juke. All three also list the Suzuki Landy, which Nissan supplied to Suzuki.\n- **Engines/components:** The fuel pressure sensor, which sits on the pipe that feeds the engine's injectors, and the high-pressure fuel pump with its filter.\n- **Production window:** The Serena rows of the three recalls together: C26 2010-11-16 to 2014-08-26; FC26 2010-11-15 to 2012-06-30; NC26 2010-11-15 to 2014-10-21; FNC26 2010-11-16 to 2014-10-21; HC26 2012-07-03 to 2014-09-19; HFC26 2012-07-03 to 2014-09-12. In recall 2897 they end on 2011-12-17, in recall 3248 on 2013-08-22. The makers say that the chassis ranges can include cars that are not covered, and that the production period differs from the time of purchase.\n- **Markets:** Japan. The Serena types FPC26 and FNPC26 have no row in these recalls.",
+          "issue": "Two different things can go wrong: fuel can leak at the engine, or the engine can stall on the road in severe cold.\n\nRecall 2897 and part 1 of recall 3476 are about the leak. The fuel comes out where the pressure sensor is screwed in. The sensor was not tightened firmly enough, so a running engine can shake it loose. Recall 2897 dealt with the early cars. Nissan also took a measure on the cars that it was still building, but that measure turned out to be flawed. So recall 3476 brings in cars that recall 2897 had left out.\n\nRecall 3248 and part 2 of recall 3476 are about the stalling. The engine stops because it no longer gets enough fuel. In extreme cold, water in the fuel can turn to ice at the filter of the high-pressure pump and block the way. The engine may only run badly, but at worst it cuts out while the car is moving. Recall 3248 gives the car a new pump cover and a corrected engine program. On cars with four-wheel drive (NC26 and FNC26), this later proved to be too little in some conditions of use. For them, recall 3476 replaces the whole pump, so a record of recall 3248 does not finish the matter.",
+          "checks": [
+            "First, before any test drive, enter the chassis number in Nissan's recall lookup (Suzuki's for a Landy) and look for recalls 2897, 3248 and 3476. A repair done since 2026-04-01 is shown there as \"実施済\" (done).",
+            "If one of them is listed without \"実施済\", look for proof of an earlier repair: a dealer record with the recall number, or the recall sticker with the same number. Repairs up to 2020-10-31 left such a sticker, usually near the striker of the driver's door. Without proof, treat the recall as open and have the car repaired before you drive it or take it over. This is this project's advice; the repair is free.",
+            "On a car with four-wheel drive (NC26, FNC26), do not accept a record of recall 3248 as the end of the matter. Ask for a record of recall 3476 that names a new high-pressure fuel pump. Some of these cars also need the sensor tightened under the same number, so ask a dealer which parts of recall 3476 apply to this chassis number.",
+            "The silver sticker to the right of the model number plate is not enough as proof. All three recalls use it, and so do others, such as recall 3803 (back door). If you cannot find the recall number anywhere, ask Nissan's customer centre (Suzuki's for a Landy).",
+            "If you smell fuel in or near the car, do not start the engine. If you are driving, stop in a safe place, switch the engine off and get everyone out. Keep flames and sparks away and call a dealer or roadside assistance; if there is smoke or fire, get away from the car and call the fire service (119 in Japan). This is this project's advice.",
+            "If the engine stalls on the road, braking and steering take much more strength, but both still respond: put more force on the pedal and the wheel. Switch on the hazard lights, let the car roll to the safest place within reach, get everyone out of the traffic and call roadside assistance. What is said here about braking and steering comes from Japan's transport ministry; the rest is this project's advice.",
+            "A test drive on a mild day proves nothing about the pump. That fault needs severe cold, and the notices do not say how cold."
+          ]
+        },
+        "ja": {
+          "title": "日産 セレナC26系 — 燃料装置のリコール3件（燃料漏れ、厳しい寒さでエンストのおそれ）",
+          "path": "data/known-issues/nissan-serena-c26-fuel-sensor-pump.ja.html",
+          "scope": "- **車種:** つながりのある3件のリコールをまとめています。1台の車が3件とも対象になることもあります。リコール2897（2012年2月23日届出）の対象は92,682台で、セレナのDBA-C26・DBA-FC26・DBA-NC26・DBA-FNC26と、ジュークです。リコール3248（2013年10月31日届出）の対象は256,538台で、セレナの同じ4型式と、ハイブリッドの2型式（DAA-HC26・DAA-HFC26）です。リコール3476（2014年11月27日届出）の対象は251,225台で、セレナの6型式すべてと、エクストレイル（T32・NT32）、ジュークです。日産がスズキに供給したランディは、3件とも載っています。\n- **エンジン/部位:** 燃料の圧力を測るセンサー（エンジンの噴射装置に燃料を配る管に付いている）と、高圧燃料ポンプとそのフィルター。\n- **生産時期:** セレナの行を3件まとめると、C26は2010年11月16日〜2014年8月26日、FC26は2010年11月15日〜2012年6月30日、NC26は2010年11月15日〜2014年10月21日、FNC26は2010年11月16日〜2014年10月21日、HC26は2012年7月3日〜2014年9月19日、HFC26は2012年7月3日〜2014年9月12日です。このうち、2897は2011年12月17日、3248は2013年8月22日で終わります。車台番号の範囲に対象でない車が含まれる場合があること、製作期間と購入の時期が異なることを、両社は注記しています。\n- **仕向け:** 日本。セレナのFPC26とFNPC26は、この3件に載っていません。",
+          "issue": "起こることは2つあります。エンジンの部分で燃料が漏れるか、厳しい寒さの中を走っているときにエンジンが止まるかです。\n\n燃料漏れのリコールは、2897と、3476の1つ目の内容です。燃料が出るのは、圧力を測るセンサーをねじ込んだところです。締め方が足りなかったため、エンジンの揺れでセンサーが緩む車があります。2897は、早い時期に作られた車のリコールでした。日産は、そのとき作っていた車にも手を打ちましたが、そのやり方にも不備がありました。そこで3476では、2897に入っていなかった車も直します。\n\nエンストのリコールは、3248と、3476の2つ目の内容です。エンジンが止まるのは、燃料が足りなくなるからです。寒さがとても厳しいと、燃料に混じった水が高圧ポンプのフィルターで氷になり、燃料の通り道をふさぐことがあります。エンジンの不調で済むこともありますが、最悪の場合は走っている途中で止まります。3248では、ポンプのカバーを取り替え、エンジンを制御するプログラムを直します。ところが、四輪駆動車（NC26・FNC26）では、使い方によってはそれだけでは足りないことが、後から分かりました。この2型式は、3476でポンプを丸ごと取り替えます。3248の記録があっても、それで終わりではありません。",
+          "checks": [
+            "まず、試乗の前に、日産（ランディはスズキ）のリコール対象検索に車台番号を入力し、リコール2897・3248・3476を探す。2026年4月1日以降に行った改善は「実施済」と表示される。",
+            "どれかが「実施済」の表示なしで出てきたら、それより前に改善を受けた証拠を探す。届出番号の入った販売店の作業記録か、同じ番号の書かれたリコールステッカーである。このステッカーは2020年10月31日までの改善で貼られたもので、代表的な位置は、運転席ドアの開口部にある金具の近くである。証拠がなければ未実施と考え、乗る前、引き渡しを受ける前に直してもらう。これは本プロジェクトの助言である。修理は無料。",
+            "四輪駆動車（NC26・FNC26）では、3248の記録だけで済んだと考えない。高圧燃料ポンプを新しくしたと書かれた、3476の記録を見せてもらう。同じ3476で、センサーの締め直しも必要な車がある。この車台番号に3476のどの内容が当てはまるかを、販売店に聞く。",
+            "モデルナンバープレートの右側にある銀色のステッカーは、証拠として足りない。この3件のほか、バックドアのリコール3803なども同じものを使うので、どのリコールか分からないからである。届出番号がどこにも見つからなければ、日産（ランディはスズキ）のお客様相談室に聞く。",
+            "車内や車の周りで燃料のにおいがしたら、エンジンをかけない。走行中なら、安全な場所に止めてエンジンを切り、全員が降りる。火気を遠ざけ、販売店かロードサービスに連絡する。煙や火が出たら、車から離れて119番に通報する。これは本プロジェクトの助言である。",
+            "走行中にエンジンが止まったら、ブレーキペダルにもハンドルにも、いつもよりずっと強い力をかける。重く感じても、どちらも働く。ハザードランプを点け、惰性で行ける範囲の一番安全な場所に止め、全員が車の流れから離れて、ロードサービスを呼ぶ。ブレーキとハンドルについては国土交通省の案内、そのほかは本プロジェクトの助言である。",
+            "寒くない日の試乗で異常がなくても、ポンプに問題がない証拠にはならない。厳しい寒さで起こる不具合で、何度で起こるのかは届出に書かれていない。"
+          ]
+        }
+      }
+    },
     "nissan-serena-c26-back-door-gas-stay": {
       "id": "nissan-serena-c26-back-door-gas-stay",
       "evidence_type": "recall",
@@ -3119,7 +3212,7 @@
             "Whatever the build date, enter the chassis number in Nissan's recall lookup and look for recall 3803. Nissan later added 573 vehicles to this recall, and its list does not say which models they are. A repair done since 2026-04-01 is shown there as \"実施済\" (done).",
             "For an earlier repair, Nissan's drawing shows a mark: a silver sticker to the right of the model number plate. It does not prove this repair. Other Serena C26 recalls, such as 3248 and 3476, use the same sticker in the same place, and the drawing does not say whether the interim step gets one too. If it is missing and the lookup does not show \"実施済\", treat the repair as open until a dealer record proves it.",
             "Ask for the dealer record of recall 3803, and check that it says the stays were replaced with improved parts. \"Inspected, no problem\" is only the interim step.",
-            "In the same lookup, look for three more recalls about faults that can stop the engine: 5268 (ECO motor of C26, FC26, NC26 and FNC26), 5269 (ECO motor of HC26 and HFC26) and 5379 (alternator of cars without idling stop, all types except HC26 and HFC26). This project has an entry for each of them. A record for one recall says nothing about the others."
+            "In the same lookup, look for more recalls about faults that can stop the engine: 3248 and, for NC26 and FNC26, 3476 (high-pressure fuel pump), 5268 (ECO motor of C26, FC26, NC26 and FNC26), 5269 (ECO motor of HC26 and HFC26) and 5379 (alternator of cars without idling stop, all types except HC26 and HFC26). This project has an entry for each of them. A record for one recall says nothing about the others."
           ]
         },
         "ja": {
@@ -3132,7 +3225,7 @@
             "製作日にかかわらず、日産のリコール対象検索に車台番号を入力し、届出3803を探す。日産はこの届出に後から573台を加えていて、どの車種かは一覧に書かれていない。2026年4月1日以降に行った改善は「実施済」と表示される。",
             "それより前の改善には、日産の図に目印が示されている。型式番号プレートの右側に貼る、銀色のステッカーである。ただし、3803が済んだ証拠にはならない。3248や3476など、セレナC26系のほかのリコールも同じ場所に同じ銀色のステッカーを使い、暫定の処置でも貼られるのかは書かれていない。ステッカーがなく、検索にも「実施済」と出なければ、販売店の記録で確かめるまで、改善はまだと考える。",
             "販売店の作業記録で、3803としてステーを対策品に交換したことを確認する。「点検済み・問題なし」は暫定の処置にすぎない。",
-            "同じ検索で、エンジンが止まるおそれのある別のリコール3件も探す。5268（ECOモーター。C26・FC26・NC26・FNC26）、5269（ECOモーター。HC26・HFC26）、5379（アイドリングストップのない車の発電機。HC26・HFC26以外の型式）である。3件とも、本プロジェクトに資料がある。一つのリコールの記録は、ほかが済んだ証拠にならない。"
+            "同じ検索で、エンジンが止まるおそれのある別のリコールも探す。3248と、NC26・FNC26では3476（高圧燃料ポンプ）、5268（ECOモーター。C26・FC26・NC26・FNC26）、5269（ECOモーター。HC26・HFC26）、5379（アイドリングストップのない車の発電機。HC26・HFC26以外の型式）である。どれも、本プロジェクトに資料がある。一つのリコールの記録は、ほかが済んだ証拠にならない。"
           ]
         }
       }

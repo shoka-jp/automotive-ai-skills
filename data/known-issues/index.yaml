@@ -1281,3 +1281,33 @@ entries:
     files:
       en: nissan-serena-c26-hybrid-cvt-belt.md
       ja: nissan-serena-c26-hybrid-cvt-belt.ja.md
+  - id: nissan-serena-c26-fuel-sensor-pump
+    title: Nissan Serena C26 — three fuel system recalls (fuel leak, engine may stall in severe cold)
+    make: Nissan
+    platform: Serena C26 / FC26 / NC26 / FNC26 / HC26 / HFC26
+    models: Serena C26 family (the recalls also list the Juke F15 / NF15, the X-Trail T32 / NT32 and the Suzuki Landy SC26 / SNC26 / SHC26)
+    years: 2010-2014 (November 2010 to October 2014)
+    severity: critical
+    tags:
+    - fuel-system
+    - fuel-leak
+    - fuel-pump
+    - engine-stall
+    - cold-weather
+    - recall
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '2897'
+    - '3248'
+    - '3476'
+    source_urls:
+    - https://www.nissan.co.jp/RECALL/DATA/report2897.html
+    - https://www.nissan.co.jp/RECALL/DATA/report3248.html
+    - https://www.nissan.co.jp/RECALL/DATA/report3476.html
+    - https://www.nissan.co.jp/RECALL/
+    last_verified: '2026-12-23'
+    files:
+      en: nissan-serena-c26-fuel-sensor-pump.md
+      ja: nissan-serena-c26-fuel-sensor-pump.ja.md

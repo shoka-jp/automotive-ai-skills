@@ -226,12 +226,40 @@ profiles:
     - 2015
     - 2016
   entry_ids:
+  - nissan-serena-c26-fuel-sensor-pump
   - nissan-serena-c26-back-door-gas-stay
   - nissan-serena-c26-hybrid-cvt-belt
   - nissan-serena-c26-eco-motor-bearing
   - nissan-serena-c26-hybrid-eco-motor-bearing
   - nissan-serena-c26-alternator-pulley
   entry_windows:
+    # Rows of 2897, 3248 and 3476 together: from November 2010 (HC26 and HFC26 from 2012-07-03); C26 to 2014-08-26, FC26 to 2012-06-30,
+    # NC26 and FNC26 to 2014-10-21, HC26 to 2014-09-19, HFC26 to 2014-09-12. FPC26 and FNPC26 have no row.
+    nissan-serena-c26-fuel-sensor-pump:
+    - code: C26
+      years:
+      - 2010
+      - 2014
+    - code: FC26
+      years:
+      - 2010
+      - 2012
+    - code: NC26
+      years:
+      - 2010
+      - 2014
+    - code: FNC26
+      years:
+      - 2010
+      - 2014
+    - code: HC26
+      years:
+      - 2012
+      - 2014
+    - code: HFC26
+      years:
+      - 2012
+      - 2014
     # 3803 rows: from 2010-11-15 (HC26 and HFC26 from July 2012, FPC26 and FNPC26 from 2015-11-10); FC26 to 2012-06-30,
     # C26, FNC26 and HC26 to 2015-12-25, the others to early January 2016.
     nissan-serena-c26-back-door-gas-stay:

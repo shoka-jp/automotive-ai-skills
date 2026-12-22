@@ -1173,6 +1173,37 @@ test('Serena recall 5269 (ECO motor) covers the hybrid types HC26 and HFC26 only
   assert.doesNotMatch(sister.text, /Notice IDs: 5269/);
   assert.equal(selectReferences(data, { vehicle: 'DAA-HFC26', year: '2015', market: 'other' }).references.length, 0);
 });
+test('Serena recalls 2897, 3248 and 3476 (fuel system) cover six C26 codes, up to 2014 builds', () => {
+  const entry = 'nissan-serena-c26-fuel-sensor-pump';
+  const select = (vehicle, year, market = 'Japan') => selectReferences(data, { vehicle, year: year && String(year), market });
+  const has = (rows, id = entry) => rows.some(x => x.id === id);
+  // Outer years of the Serena rows of the three recalls: 2010-11-15 to 2014-10-21, FC26 to 2012-06-30, hybrids from 2012-07-03.
+  for (const [type, first, last] of [['DBA-C26', 2010, 2014], ['DBA-FC26', 2010, 2012], ['DBA-NC26', 2010, 2014],
+    ['DBA-FNC26', 2010, 2014], ['DAA-HC26', 2012, 2014], ['DAA-HFC26', 2012, 2014]]) {
+    for (let year = 2009; year <= 2017; year += 1) {
+      assert.equal(has(select(type, year).references), year >= first && year <= last, type + '/' + year);
+    }
+  }
+  for (const type of ['DBA-FPC26', 'DBA-FNPC26']) assert.ok(!has(select(type).references), type);
+  const later = select('DBA-NC26', 2015);
+  assert.ok(has(later.omitted) && has(later.references, 'nissan-serena-c26-back-door-gas-stay'));
+  assert.equal(select('DBA-NC26', 2012).references[0].id, entry);
+  // The lookup comes before a test drive. On four-wheel-drive cars recall 3248 was not enough, and the silver sticker names no recall.
+  const { en: enEntry, ja: jaEntry } = data.entries[entry].localized;
+  assert.match(enEntry.checks[0], /^First, before any test drive, enter the chassis number .* look for recalls 2897, 3248 and 3476/);
+  assert.match(jaEntry.checks[0], /^まず、試乗の前に、日産（ランディはスズキ）のリコール対象検索に車台番号を入力し、リコール2897・3248・3476を探す/);
+  for (const [lang, ...patterns] of [
+    ['en', /Notice IDs: 2897, 3248, 3476/, /Without proof, treat the recall as open and have the car repaired before you drive it/,
+      /\(NC26, FNC26\), do not accept a record of recall 3248 as the end of the matter/, /The silver sticker .* is not enough as proof/,
+      /If you smell fuel in or near the car, do not start the engine/],
+    ['ja', /届出番号: 2897, 3248, 3476/, /証拠がなければ未実施と考え、乗る前、引き渡しを受ける前に直してもらう/,
+      /四輪駆動車（NC26・FNC26）では、3248の記録だけで済んだと考えない/, /銀色のステッカーは、証拠として足りない/,
+      /燃料のにおいがしたら、エンジンをかけない/]]) {
+    const brief = makeBrief(data, { vehicle: 'DBA-NC26', year: '2012', market: 'Japan', task: 'buy', lang }, options);
+    for (const text of [brief.text, brief.worksheetText]) for (const pattern of patterns) assert.match(text, pattern);
+  }
+  assert.ok(!has(select('DBA-NC26', 2012, 'other').references));
+});
 test('Serena recall 4770 (CVT) covers only HC26 and HFC26 builds of 2012 and 2013', () => {
   const entry = 'nissan-serena-c26-hybrid-cvt-belt';
   const select = (vehicle, year, market = 'Japan') => selectReferences(data, { vehicle, year: year && String(year), market });
