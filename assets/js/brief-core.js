@@ -25,7 +25,7 @@ const noteLines = (value, limit) => clean(String(value ?? '').replace(/\r\n?|[\u
 const quoted = lines => lines.map(line => line.trim() ? `> ${line}` : '>');
 // One spelling for a typed model code: upper case, plain hyphen, no trailing 改 (modified car). Of a chassis number
 // (JF3-1234567) only the front part is the code. DBA-204049 is a code: a prefix ends with A or has one or two letters.
-const typeCode = value => clean(value, 24).normalize('NFKC').toUpperCase().replace(/[‐‑‒–—―−ー]/g, '-').replace(/\s*改$/, '')
+const typeCode = value => clean(value, 24).normalize('NFKC').toUpperCase().replace(/\s*[‐‑‒–—―−ー-]\s*/g, '-').replace(/\s*改$/, '')
   .replace(/^([A-Z0-9]{0,2}[A-Z]) +(?=[A-Z0-9]{3,}$)/, '$1-')
   .replace(/^(?!(?:[A-Z0-9]{0,2}A|[A-Z]{1,2})-)([A-Z0-9]{3,7})-\d{5,7}$/, '$1');
 const normalizeCode = value => typeCode(value).replace(TYPE_PREFIX, '');
@@ -103,11 +103,13 @@ function entryApplies(profile, id, code, year) {
 // Its search finds every code that contains the text. A hyphen in front stands for a prefix that was not given:
 // "-FC26" finds DBA-FC26 but not DAA-HFC26. Longer codes that start the same way still appear.
 export const RECALL_SEARCH = 'https://renrakuda.mlit.go.jp/renrakuda/recall-search.html';
-function recallLists({ profile, status }, input) {
+function recallLists({ profile, listed, status }, input) {
   const asVehicle = typeCode(input.vehicle);
-  const typed = typeCode(input.code) || (vehicleCode(profile, input) || TYPE_PREFIX.test(asVehicle) ? asVehicle : '');
+  const text = typeCode(input.code) || (vehicleCode(profile, input) || TYPE_PREFIX.test(asVehicle) ? asVehicle : '');
+  // LA-600S is the listed code LA600S, and the search finds only that spelling.
+  const typed = TYPE_PREFIX.test(text) ? text : variantCode(profile ?? listed, text) || text;
   const codes = status === 'conflicting-codes' ? [] : typed ? [typed] : (profile?.variants ?? []).map(v => v.code);
-  return [...new Set(codes)].filter(code => /^([A-Z0-9]{1,3}-)?[A-Z0-9]{3,}$/.test(code)).map(code => ({
+  return [...new Set(codes)].filter(code => /^([A-Z0-9]{1,3}-)?[A-Z0-9]{3,9}$/.test(code)).map(code => ({
     code, url: `https://renrakuda.mlit.go.jp/renrakuda/ris-search-result-car.html?selCarTp=1&model_name=${code.includes('-') ? '' : '-'}${code}`,
   }));
 }
@@ -118,7 +120,7 @@ export const messages = {
     'not-complete': 'This is not a complete list: it contains only the notices this project has reviewed, and the car can have other recalls. Compare it with the official list.',
     official: 'Official recall list (Japanese)',
     'official-note': 'The transport ministry lists recalls and improvement measures for cars sold in Japan. Wait until rows appear or the page says 該当するリコール届出情報はありません (nothing found); before that it shows 0 件 (0 results). Check the model name in each row, because other vehicles with a similar code appear too. The first page shows ten rows, and recent notices may still be missing. Nothing found does not mean that there is no recall: ask the manufacturer with the chassis number.',
-    'official-code': 'Notices for model code', 'official-search': 'If nothing is found, search with the full code from the registration (with DBA- or similar)',
+    'official-code': 'Notices for model code', 'official-search': 'Search with the full model code from the registration (with DBA- or similar)',
     'official-ai': 'A fetched copy of the official recall list shows 0 件 (0 results) even when there are notices. Never take it for “no recalls”; ask the user to open the list.',
     'listed-code': 'The code CODE is in the list of reviewed vehicles as “NAME”. If that is your car, choose it there.',
     'no-profile': 'No reviewed model profile matched. Use the general workflow; no match is not evidence that the vehicle is fault-free or has no recalls.',
@@ -135,7 +137,7 @@ export const messages = {
     'not-complete': 'この車のリコールをすべて載せたものではありません。このプロジェクトが確認した届出だけなので、ほかにもリコールがありえます。公式の一覧と見比べてください。',
     official: '公式のリコール一覧',
     'official-note': '日本で販売された車のリコールと改善対策は、国土交通省の一覧で確認できます。表が出るか「該当するリコール届出情報はありません」と出るまで待ってください（それまでは「0 件」と表示されます）。似た型式の別の車も載るので、通称名（車名）を確かめてください。1ページ目は10件までで、最近の届出はまだ載っていないことがあります。見つからなくても、リコールがないとは言えません。車台番号を伝えてメーカーに確認してください。',
-    'official-code': '型式ごとの届出一覧', 'official-search': '見つからないときの検索（車検証の型式を「DBA-」なども含めて入力）',
+    'official-code': '型式ごとの届出一覧', 'official-search': '車検証の型式で検索（「DBA-」なども含めて入力）',
     'official-ai': '公式のリコール一覧は、ページを取得しただけでは、届出があっても「0 件」に見えます。それを「リコールなし」と扱わず、利用者に一覧を開いて確認してもらってください。',
     'listed-code': '型式 CODE は、確認済みの車種では「NAME」に載っています。その車なら、車種プロフィールから選んでください。',
     'no-profile': '確認済みの車種別資料は一致しませんでした。共通の確認手順を使います。一致なしは、故障やリコールがないことを意味しません。',

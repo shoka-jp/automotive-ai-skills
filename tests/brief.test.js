@@ -867,7 +867,7 @@ test('the brief links the official recall list for the model code, also for cars
   assert.deepEqual(codes({ vehicle: 'nbox', code: 'JF1' }), ['-JF1']); // a code of another generation
   assert.deepEqual(codes({ vehicle: 'Leaf', code: ' ZE1 ' }), ['-ZE1']);
   // A prefix that was typed is kept, whatever hyphen or width, in either field.
-  for (const code of ['daa-zvw30', 'ＤＡＡ－ＺＶＷ３０', 'DAAーZVW30', 'DAA−ZVW30', 'DAA ZVW30', 'DAA-ZVW30改']) {
+  for (const code of ['daa-zvw30', 'ＤＡＡ－ＺＶＷ３０', 'DAAーZVW30', 'DAA−ZVW30', 'DAA ZVW30', 'DAA - ZVW30', 'DAA-ZVW30改']) {
     assert.deepEqual(codes({ vehicle: 'Toyota Prius', code }), ['DAA-ZVW30'], code);
   }
   assert.deepEqual(codes({ vehicle: 'DAA-ZVW30' }), ['DAA-ZVW30']);
@@ -878,8 +878,11 @@ test('the brief links the official recall list for the model code, also for cars
   assert.deepEqual([chassis.status, chassis.official.map(l => l.code)], ['candidate', ['JF3']]);
   assert.doesNotMatch(chassis.text, /1234567/);
   assert.deepEqual(codes({ vehicle: 'Impreza', code: 'GDB-012345' }), ['-GDB']);
-  // No list for something that is not a code, and none while two codes conflict.
-  for (const input of [{ vehicle: 'Unknown car' }, { vehicle: 'X', code: 'V6&x=1' }, { vehicle: 'X', code: 'JF3 or JF4' }, { vehicle: 'JF3', code: 'JF4' }]) {
+  // A listed code is linked in its own spelling, because the search finds only that one.
+  assert.deepEqual(codes({ vehicle: 'tanto', code: 'LA-600S' }), ['-LA600S']);
+  assert.deepEqual(codes({ vehicle: 'nbox', code: 'JF-3' }), ['-JF3']);
+  // No list for something that is not a code (one is a 17-character VIN), and none while two codes conflict.
+  for (const input of [{ vehicle: 'Unknown car' }, { vehicle: 'X', code: 'WDD2040492A123456' }, { vehicle: 'X', code: 'V6&x=1' }, { vehicle: 'X', code: 'JF3 or JF4' }, { vehicle: 'JF3', code: 'JF4' }]) {
     assert.deepEqual(codes(input), [], JSON.stringify(input));
   }
   // The text carries the links, the search page and the warning that the page shows "0 件" until its rows are loaded.
