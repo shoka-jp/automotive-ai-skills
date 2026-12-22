@@ -119,7 +119,7 @@ export const messages = {
     candidate: 'Reference candidates only. Exact production dates, variant and chassis lookup are still required; this does not confirm recall eligibility or completion.',
     'not-complete': 'This is not a complete list: it contains only the notices this project has reviewed, and the car can have other recalls. Compare it with the official list.',
     official: 'Official recall list (Japanese)',
-    'official-note': 'The transport ministry lists recalls and improvement measures for cars sold in Japan. Wait until rows appear or the page says 該当するリコール届出情報はありません (nothing found); before that it shows 0 件 (0 results). Check the model name in each row, because other vehicles with a similar code appear too. The first page shows ten rows, and recent notices may still be missing. Nothing found does not mean that there is no recall: ask the manufacturer with the chassis number.',
+    'official-note': 'The transport ministry lists recalls and improvement measures for cars sold in Japan. Wait until rows appear or the page says 該当するリコール届出情報はありません (nothing found); before that it shows 0 件 (0 results). Check the model name in each row, because other vehicles with a similar code appear too. In the notice number, リ stands for a recall and 改 for an improvement measure. The first page shows ten rows, and recent notices may still be missing. Nothing found does not mean that there is no recall: ask the manufacturer with the chassis number.',
     'official-code': 'Notices for model code', 'official-search': 'Search with the full model code from the registration (with DBA- or similar)',
     'official-ai': 'A fetched copy of the official recall list shows 0 件 (0 results) even when there are notices. Never take it for “no recalls”; ask the user to open the list.',
     'listed-code': 'The code CODE is in the list of reviewed vehicles as “NAME”. If that is your car, choose it there.',
@@ -130,13 +130,13 @@ export const messages = {
     'code-mismatch': 'The model code does not match this profile. Confirm the generation and code before attaching model-specific references.',
     'outside-years': 'The supplied production year is outside this profile’s published reference window. No reference was attached; this does not clear the vehicle of other issues or recalls.',
     'invalid-year': 'Enter a four-digit production year from 1900 to 2100, or leave it blank. Do not substitute registration or model year without saying so.',
-    recall: 'Recall notice', service_campaign: 'Service campaign — not a recall', warranty_extension: 'Warranty extension — not a recall', manufacturer_specification: 'Manufacturer specification / correction — not a confirmed widespread defect',
+    recall: 'Recall notice', improvement_measure: 'Improvement measure — not a recall, but also filed with the transport ministry and repaired free of charge', service_campaign: 'Service campaign — not a recall', warranty_extension: 'Warranty extension — not a recall', manufacturer_specification: 'Manufacturer specification / correction — not a confirmed widespread defect',
   },
   ja: {
     candidate: '関連資料の候補です。正確な製作日・仕様・車台番号の個別照会が必要であり、リコール対象や対策完了の判定ではありません。',
     'not-complete': 'この車のリコールをすべて載せたものではありません。このプロジェクトが確認した届出だけなので、ほかにもリコールがありえます。公式の一覧と見比べてください。',
     official: '公式のリコール一覧',
-    'official-note': '日本で販売された車のリコールと改善対策は、国土交通省の一覧で確認できます。表が出るか「該当するリコール届出情報はありません」と出るまで待ってください（それまでは「0 件」と表示されます）。似た型式の別の車も載るので、通称名（車名）を確かめてください。1ページ目は10件までで、最近の届出はまだ載っていないことがあります。見つからなくても、リコールがないとは言えません。車台番号を伝えてメーカーに確認してください。',
+    'official-note': '日本で販売された車のリコールと改善対策は、国土交通省の一覧で確認できます。表が出るか「該当するリコール届出情報はありません」と出るまで待ってください（それまでは「0 件」と表示されます）。似た型式の別の車も載るので、通称名（車名）を確かめてください。届出番号の「リ」はリコール、「改」は改善対策です。1ページ目は10件までで、最近の届出はまだ載っていないことがあります。見つからなくても、リコールがないとは言えません。車台番号を伝えてメーカーに確認してください。',
     'official-code': '型式ごとの届出一覧', 'official-search': '車検証の型式で検索（「DBA-」なども含めて入力）',
     'official-ai': '公式のリコール一覧は、ページを取得しただけでは、届出があっても「0 件」に見えます。それを「リコールなし」と扱わず、利用者に一覧を開いて確認してもらってください。',
     'listed-code': '型式 CODE は、確認済みの車種では「NAME」に載っています。その車なら、車種プロフィールから選んでください。',
@@ -147,7 +147,7 @@ export const messages = {
     'code-mismatch': '型式がこの車種の資料と一致しません。世代と型式を確認してから車種別資料を選んでください。',
     'outside-years': '入力された製造年は、この資料の掲載範囲外です。資料は添付していませんが、他の不具合やリコールがないとは判断できません。',
     'invalid-year': '製造年は1900〜2100の西暦4桁、または空欄にしてください。初度登録年やモデル年を説明なしに置き換えないでください。',
-    recall: 'リコールの届出', service_campaign: 'サービスキャンペーン（リコールではありません）', warranty_extension: '保証期間延長（リコールではありません）', manufacturer_specification: 'メーカー仕様・訂正資料（多発故障の認定ではありません）',
+    recall: 'リコールの届出', improvement_measure: '改善対策の届出（リコールではありませんが、国土交通省に届け出て無料で修理するものです）', service_campaign: 'サービスキャンペーン（リコールではありません）', warranty_extension: '保証期間延長（リコールではありません）', manufacturer_specification: 'メーカー仕様・訂正資料（多発故障の認定ではありません）',
   },
 };
 

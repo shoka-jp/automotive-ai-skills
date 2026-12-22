@@ -237,7 +237,7 @@ entries:
       en: daihatsu-tanto-la600s-brake-booster-corrosion.md
       ja: daihatsu-tanto-la600s-brake-booster-corrosion.ja.md
   - id: nissan-serena-c26-eco-motor-bearing
-    title: Nissan Serena C26 — ECO motor bearing recall
+    title: Nissan Serena C26/FC26/NC26/FNC26 — ECO motor bearing recall (engine may stop, fire risk)
     make: Nissan
     platform: Serena C26 / FC26 / NC26 / FNC26
     models: ECO-motor idle-stop Serena C26, FC26, NC26, FNC26
@@ -257,7 +257,7 @@ entries:
     source_urls:
     - https://www.nissan.co.jp/RECALL/DATA/report5268.html
     - https://www.recall.caa.go.jp/result/detail.php?rcl=00000030366&screenkbn=03
-    last_verified: '2026-10-30'
+    last_verified: '2026-12-23'
     files:
       en: nissan-serena-c26-eco-motor-bearing.md
       ja: nissan-serena-c26-eco-motor-bearing.ja.md
@@ -1022,3 +1022,203 @@ entries:
     files:
       en: suzuki-wagon-r-mh23s-4wd-drive-shaft.md
       ja: suzuki-wagon-r-mh23s-4wd-drive-shaft.ja.md
+  - id: honda-nbox-jf5-jf6-vsa-brake-program
+    title: Honda N-BOX JF5/JF6 — brake control program, improvement measure (pedal may need more force just after starting)
+    make: Honda
+    platform: JF5 / JF6
+    models: N-BOX / N-BOX CUSTOM / N-BOX JOY JF5 / JF6
+    years: 2023-2024 (September 2023 to November 2024; also cars fitted with one of 11 service parts)
+    severity: critical
+    tags:
+    - brakes
+    - brake-booster
+    - vsa
+    - software
+    - improvement-measure
+    - kei-car
+    markets:
+    - Japan
+    evidence_type: improvement_measure
+    campaign_ids:
+    - 改-711
+    source_urls:
+    - https://www.honda.co.jp/recall/auto/info/250131_711.html
+    - https://www.honda.co.jp/recall/auto/info/260331.html
+    - https://www.honda.co.jp/recall/
+    last_verified: '2026-12-23'
+    files:
+      en: honda-nbox-jf5-jf6-vsa-brake-program.md
+      ja: honda-nbox-jf5-jf6-vsa-brake-program.ja.md
+  - id: nissan-serena-c26-hybrid-eco-motor-bearing
+    title: Nissan Serena C26 Smart Simple Hybrid (HC26/HFC26) — ECO motor recall (engine may stop)
+    make: Nissan
+    platform: Serena HC26 / HFC26
+    models: Serena HC26 and HFC26 with the Smart Simple Hybrid system (the recall also lists the Suzuki Landy SHC26)
+    years: 2012-2016 (June 2012 to June 2016)
+    severity: critical
+    tags:
+    - electrical
+    - eco-motor
+    - hybrid
+    - stalling
+    - recall
+    - minivan
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '5269'
+    source_urls:
+    - https://www.nissan.co.jp/RECALL/DATA/report5269.html
+    - https://www.suzuki.co.jp/recall/car/2023/0127b/
+    - https://www.nissan.co.jp/RECALL/
+    last_verified: '2026-12-23'
+    files:
+      en: nissan-serena-c26-hybrid-eco-motor-bearing.md
+      ja: nissan-serena-c26-hybrid-eco-motor-bearing.ja.md
+  - id: mazda-rx8-atenza-fuel-tank-pump-ring
+    title: Mazda RX-8 SE3P and four-wheel-drive Atenza — two recalls of the pump rings on the fuel tank (fuel leak, fire risk)
+    make: Mazda
+    platform: SE3P / GG3P / GH5AP / GH5AS / GH5AW
+    models: RX-8 SE3P; Atenza GG3P, GH5AP, GH5AS and GH5AW with four-wheel drive
+    years: 2003-2012 (code-specific subranges)
+    severity: critical
+    tags:
+    - fuel-tank
+    - fuel-leak
+    - fire-risk
+    - recall
+    - sports-car
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '3916'
+    - '5013'
+    source_urls:
+    - https://www2.mazda.co.jp/service/recall/ra/20161024107/
+    - https://www2.mazda.co.jp/service/recall/ra/20210915001/
+    - https://www2.mazda.co.jp/service/recall/oa/20260227001/
+    last_verified: '2026-12-23'
+    files:
+      en: mazda-rx8-atenza-fuel-tank-pump-ring.md
+      ja: mazda-rx8-atenza-fuel-tank-pump-ring.ja.md
+  - id: suzuki-wagon-r-mh23s-ac-compressor-evaporator
+    title: Suzuki Wagon R MH23S — two air conditioner recalls (compressor may seize, engine may stall)
+    make: Suzuki
+    platform: MH23S
+    models: Wagon R MH23S (the recalls also list other Suzuki, Nissan and Mazda models)
+    years: 2008-2012 (recall 3765 September 2008 to August 2012; recall 3162 September to October 2008)
+    severity: critical
+    tags:
+    - air-conditioning
+    - compressor
+    - evaporator
+    - engine-stall
+    - recall
+    - kei-car
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '3765'
+    - '3162'
+    source_urls:
+    - https://www.suzuki.co.jp/about/recall/2016/0303/
+    - https://www.suzuki.co.jp/about/recall/2013/0606/index.html
+    - https://www.suzuki.co.jp/recall/check/
+    - https://www.nissan.co.jp/RECALL/DATA/report3765.html
+    - https://www2.mazda.co.jp/service/recall/ra/20160301107/
+    - https://www2.mazda.co.jp/service/recall/ra/20130606117/
+    last_verified: '2026-12-23'
+    files:
+      en: suzuki-wagon-r-mh23s-ac-compressor-evaporator.md
+      ja: suzuki-wagon-r-mh23s-ac-compressor-evaporator.ja.md
+  - id: suzuki-wagon-r-mh23s-back-door-latch
+    title: Suzuki Wagon R MH23S built January to May 2010 — back door latch recall (door may open while driving)
+    make: Suzuki
+    platform: MH23S
+    models: Wagon R MH23S (the recall also lists other Suzuki, Nissan and Mazda models)
+    years: 2010 (8 January to 12 May 2010 only)
+    severity: critical
+    tags:
+    - body
+    - back-door
+    - door-latch
+    - recall
+    - kei-car
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '2673'
+    source_urls:
+    - https://www.suzuki.co.jp/about/recall/2010/1209a/index.html
+    - https://www.suzuki.co.jp/recall/check/
+    - https://www.nissan.co.jp/RECALL/DATA/report2673.html
+    - https://www2.mazda.co.jp/service/recall/ra/20101209224/
+    last_verified: '2026-12-23'
+    files:
+      en: suzuki-wagon-r-mh23s-back-door-latch.md
+      ja: suzuki-wagon-r-mh23s-back-door-latch.ja.md
+  - id: suzuki-wagon-r-mh23s-rear-wheel-speed-sensor
+    title: Suzuki Wagon R MH23S with four-wheel drive — rear wheel-speed sensor recall (ABS or speedometer may stop working)
+    make: Suzuki
+    platform: MH23S
+    models: Wagon R MH23S with four-wheel drive (the recall also lists other Suzuki, Nissan and Mazda models)
+    years: 2008-2010 (September 2008 to November 2010; only four-wheel-drive cars)
+    severity: major
+    tags:
+    - brakes
+    - abs
+    - wheel-speed-sensor
+    - speedometer
+    - four-wheel-drive
+    - recall
+    - kei-car
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '4154'
+    source_urls:
+    - https://www.suzuki.co.jp/recall/car/2018/0118/
+    - https://www.suzuki.co.jp/recall/check/
+    - https://www.nissan.co.jp/RECALL/DATA/report4154.html
+    - https://www2.mazda.co.jp/service/recall/ra/20180115001/
+    last_verified: '2026-12-23'
+    files:
+      en: suzuki-wagon-r-mh23s-rear-wheel-speed-sensor.md
+      ja: suzuki-wagon-r-mh23s-rear-wheel-speed-sensor.ja.md
+  - id: mazda-rx8-atenza-gg-gy-takata-airbags
+    title: Mazda RX-8 SE3P and Atenza GG/GY — Takata airbag recalls for driver and passenger (inflator may break)
+    make: Mazda
+    platform: SE3P / GG3P / GG3S / GGEP / GGES / GY3W / GYEW
+    models: RX-8 SE3P built up to February 2008; Atenza GG/GY
+    years: 2002-2008 (code-specific subranges)
+    severity: critical
+    tags:
+    - airbag
+    - inflator
+    - recall
+    - sports-car
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '3580'
+    - '3585'
+    - '3769'
+    - '4594'
+    - '4595'
+    source_urls:
+    - https://www2.mazda.co.jp/service/recall/ra/20150604213/
+    - https://www2.mazda.co.jp/service/recall/ra/20191029001/
+    - https://www2.mazda.co.jp/service/recall/ra/20191029002/
+    - https://www2.mazda.co.jp/service/recall/ra/20150522106/
+    - https://www2.mazda.co.jp/service/recall/ra/20160219107/
+    - https://www2.mazda.co.jp/service/recall/oa/20170918004/
+    last_verified: '2026-12-23'
+    files:
+      en: mazda-rx8-atenza-gg-gy-takata-airbags.md
+      ja: mazda-rx8-atenza-gg-gy-takata-airbags.ja.md

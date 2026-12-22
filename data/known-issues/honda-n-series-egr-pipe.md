@@ -36,6 +36,7 @@ MLIT's table lists 111 reported defects and no accidents at the time of filing (
 - Enter the chassis number in Honda's recall lookup and ask for the dealer record. For rows marked ①, a program rewrite alone is the interim step; ask whether the EGR pipe has also been replaced.
 - Confirm the type and build date; Honda says the ranges include vehicles that are not subject to the repair, so a chassis number inside a range is not proof that the car is covered.
 - N-BOX JF3/JF4 and N-WGN JH3/JH4 built in the 2017–2020 rows may also be in recall 5423 (low-pressure fuel pump). Check that recall and its record separately.
+- N-BOX JF5/JF6 cars may also need improvement measure 711 (brake control program), which is not a recall. It rewrites another program, so "program rewritten" does not say which of the two was done.
 - Ask the seller whether the car has shown large vibration at idle or failure to accelerate, and how it was dealt with. A quiet test drive does not show that the remedy was done.
 
 Example prompt for an evidence-based check:
@@ -50,5 +51,7 @@ Example prompt for an evidence-based check:
 - [MLIT: recall notification table for 5613 (PDF)](https://www.mlit.go.jp/report/press/content/001859967.pdf)
 
 Sources checked: 2026-11-29. The Honda page has no correction; it still carries a notice for owners waiting for parts. Recheck current official status before relying on this entry. Buyer questions are this project's evidence-review workflow.
+
+Related entry: [improvement measure 711, brake control program of the N-BOX JF5/JF6](./honda-nbox-jf5-jf6-vsa-brake-program.md)
 
 [Recall checks](../../skills/vehicle-recall-checker/) · [Used-car inspection](../../skills/used-car-inspector/)

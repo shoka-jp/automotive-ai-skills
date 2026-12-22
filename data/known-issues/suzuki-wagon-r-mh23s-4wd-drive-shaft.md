@@ -30,13 +30,13 @@ The cited pages give no number of reported defects or accidents, so this entry c
 ## Fix and cost
 
 - **Repair:** On every covered car, the intermediate shaft in the transfer case is replaced with an improved part. The notice describes no interim step, and an inspection alone is not the remedy. The recall started on 2017-02-24. This is dealer work; this entry gives no procedure.
-- **Typical cost:** Suzuki describes the repair as free of charge at Suzuki dealers and asks owners to contact a dealer early. Owners hear about the recall by direct mail or from a dealer. Confirm the individual vehicle's status with a dealer. No price for other drive shaft or transfer case work is given here.
+- **Typical cost:** Suzuki describes the repair as free of charge at Suzuki dealers and asks owners to contact a dealer early. Owners hear about the recall by direct mail or from a dealer. Confirm the individual vehicle's status with a dealer. For the Nissan and Mazda models, ask a dealer of that maker and use its recall lookup. No price for other drive shaft or transfer case work is given here.
 
 ## Buyer checklist
 
 - First find out whether the car has four-wheel drive. The recall lists MH23S cars with four-wheel drive only, so the type code alone does not settle whether it applies.
-- Enter the chassis number in Suzuki's recall lookup and look for recall 3992. According to Suzuki, the lookup gives a summary of each recall that is still open. A repair done since 2026-04-01 is shown there as "実施済" (done), also for older notices like this one; Suzuki notes that there are exceptions. For the Nissan and Mazda models, use the lookup of that maker.
-- For an earlier repair, the drawings of all three makers show the same mark: a blue sticker on the ID plate. Suzuki says that a car with this sticker has been repaired. The colour matters: other recalls of this car mark the same plate in gold (4154), yellow-green (3765), red (3162) and white (2673). Cars repaired up to 2020-10-31 also got a recall sticker that shows the notice number, usually near the striker of the driver's door; cars repaired later did not.
+- Enter the chassis number in Suzuki's recall lookup and look for recall 3992. According to Suzuki, it gives a summary of each recall that is still open, and says so if the work is done or the car is not covered.
+- According to Suzuki, a blue sticker on the ID plate shows that the recall was done; Nissan and Mazda use the same mark. The colour matters: other recalls of this car mark the same plate in gold (4154), yellow-green (3765), red (3162) and white (2673). Repairs since 2026-04-01 get no such sticker, with some exceptions; the lookup shows them as "実施済" (done). Repairs up to 2020-10-31 also left a recall sticker with the notice number, usually near the striker of the driver's door.
 - Ask for the dealer record of recall 3992, and check that the intermediate shaft in the transfer case was replaced. Fresh transfer oil or a new drive shaft boot does not show that.
 - Ask the seller whether the car has hit a kerb or a step hard, and whether a noise, an oil leak or weak acceleration followed. Oil spots under the car are a reason to ask further. A clean car and a normal test drive do not show that the repair was done.
 - Go by the chassis number, not by the year of sale. A car first registered in 2010 can still be in range, and a number inside a range is not proof that the car is covered.
@@ -59,6 +59,6 @@ Example prompt for an evidence-based check:
 
 Sources checked: 2026-12-23. MLIT's page and the three makers' pages agree on all 24 types and all chassis ranges, and the makers' rows add up to MLIT's total of 71,808. The two cars that got the part in a later repair appear on the makers' pages only and are not in that total. MLIT's page gives no dates or counts per row, so those rest on the makers' pages alone. No page mentions a correction. Recheck current official status before relying on this entry. Buyer questions are this project's evidence-review workflow.
 
-Related entry: [Wagon R MH23S evaporator leak (warranty extension)](./suzuki-wagon-r-mh23s-evaporator-leak.md). Recalls 3162 and 3765 also concern the air conditioner of this car; they have no entry here yet.
+Related entries: [Wagon R MH23S rear wheel-speed sensor recall 4154](./suzuki-wagon-r-mh23s-rear-wheel-speed-sensor.md) · [Wagon R MH23S air conditioner recalls 3765 and 3162](./suzuki-wagon-r-mh23s-ac-compressor-evaporator.md) · [Wagon R MH23S evaporator leak (warranty extension)](./suzuki-wagon-r-mh23s-evaporator-leak.md)
 
 [Recall checks](../../skills/vehicle-recall-checker/) · [Used-car inspection](../../skills/used-car-inspector/)

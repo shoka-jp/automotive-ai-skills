@@ -15,7 +15,7 @@ El [Vehicle Brief Builder](../tools/vehicle-brief.html) (en inglés) reúne preg
 ## Qué se comprueba automáticamente
 
 - Los alias exactos del vehículo, las diferencias de código de modelo, los límites de años de producción y el mercado de origen. Una coincidencia es siempre una **referencia candidata**, nunca una prueba de que al vehículo le corresponda ni de que la intervención se haya realizado.
-- La distinción entre llamada a revisión, campaña de servicio, extensión de garantía y corrección o cambio de especificación; las fuentes con fecha de más de 180 días reciben un aviso de nueva comprobación. Una fecha reciente tampoco sustituye a la consulta oficial actual.
+- La distinción entre llamada a revisión, medida de mejora (改善対策), campaña de servicio, extensión de garantía y corrección o cambio de especificación; las fuentes con fecha de más de 180 días reciben un aviso de nueva comprobación. Una fecha reciente tampoco sustituye a la consulta oficial actual.
 - La salida del navegador y de la línea de comandos, los flujos de trabajo bilingües (inglés y japonés) y los enlaces predefinidos, que excluyen las notas personales, el historial, el año y el código de modelo.
 - Preguntas específicas para cada uno de los seis objetivos, también para vehículos sin referencias de modelo. La lista de comprobación para copiar o imprimir conserva los límites de las referencias y las fuentes, y no requiere ningún servicio de IA.
 - El funcionamiento en un navegador real en inglés y japonés: ejemplos, portapapeles y alternativa de copia manual, descargas separadas de la lista de comprobación y del prompt para la IA, cambios en los campos, exclusiones de fuentes, borrado y desbordamiento en pantallas de móvil.
@@ -36,7 +36,7 @@ Las comprobaciones de navegador usan una compilación real de Jekyll en [CI](htt
 
 Superar las pruebas de software **no es precisión diagnóstica**, ni una puntuación de evaluación de IA, ni una validación clínica o de seguridad. La IA que se use después, su versión y las evidencias del vehículo del usuario varían. Los [casos de revisión de respuestas](../evals/answer-cases.yaml) (en inglés) especifican preguntas, distinciones obligatorias y afirmaciones inaceptables para revisar respuestas reales de una IA. Son escenarios redactados para la revisión, no reparaciones reales confirmadas; no se afirma ningún porcentaje de acierto de ningún modelo.
 
-La biblioteca completa tiene 46 entradas. El selector usa inicialmente **36 entradas con fuentes revisadas a través de 34 perfiles de vehículos del mercado japonés**. Las entradas antiguas de la comunidad siguen disponibles en la [base de datos completa](../data/known-issues/) (en inglés y japonés), pero no se insertan automáticamente hasta que se revisen sus fuentes y su alcance. Los demás vehículos pueden usar los flujos de trabajo generales sin referencias específicas del modelo.
+La biblioteca completa tiene 53 entradas. El selector usa inicialmente **43 entradas con fuentes revisadas a través de 34 perfiles de vehículos del mercado japonés**. Las entradas antiguas de la comunidad siguen disponibles en la [base de datos completa](../data/known-issues/) (en inglés y japonés), pero no se insertan automáticamente hasta que se revisen sus fuentes y su alcance. Los demás vehículos pueden usar los flujos de trabajo generales sin referencias específicas del modelo.
 
 ## Quién comprueba las referencias
 
