@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "library_entry_count": 53,
+  "library_entry_count": 56,
   "profiles": [
     {
       "id": "nbox",
@@ -368,12 +368,65 @@
         }
       ],
       "entry_ids": [
+        "nissan-serena-c26-fuel-sensor-pump",
         "nissan-serena-c26-back-door-gas-stay",
+        "nissan-serena-c26-hybrid-cvt-belt",
         "nissan-serena-c26-eco-motor-bearing",
         "nissan-serena-c26-hybrid-eco-motor-bearing",
         "nissan-serena-c26-alternator-pulley"
       ],
       "entry_windows": {
+        "nissan-serena-c26-fuel-sensor-pump": [
+          {
+            "code": "NC26",
+            "years": [
+              2010,
+              2014
+            ]
+          },
+          {
+            "code": "FNC26",
+            "years": [
+              2010,
+              2014
+            ]
+          },
+          {
+            "code": "C26",
+            "years": [
+              2010,
+              2013
+            ]
+          },
+          {
+            "code": "C26",
+            "years": [
+              2011,
+              2014
+            ]
+          },
+          {
+            "code": "FC26",
+            "years": [
+              2010,
+              2012
+            ]
+          },
+          {
+            "code": "HC26",
+            "years": [
+              2012,
+              2014
+            ]
+          },
+          {
+            "code": "HFC26",
+            "years": [
+              2012,
+              2014
+            ]
+          }
+        ],
         "nissan-serena-c26-back-door-gas-stay": [
           {
             "code": "C26",
@@ -429,6 +482,22 @@
             "years": [
               2015,
               2016
+            ]
+          }
+        ],
+        "nissan-serena-c26-hybrid-cvt-belt": [
+          {
+            "code": "HC26",
+            "years": [
+              2012,
+              2013
+            ]
+          },
+          {
+            "code": "HFC26",
+            "years": [
+              2012,
+              2013
             ]
           }
         ],
@@ -522,6 +591,128 @@
             ]
           }
         ]
+      },
+      "notice_windows": {
+        "nissan-serena-c26-fuel-sensor-pump": {
+          "2897": [
+            {
+              "code": "C26",
+              "years": [
+                2010,
+                2011
+              ]
+            },
+            {
+              "code": "FC26",
+              "years": [
+                2010,
+                2011
+              ]
+            },
+            {
+              "code": "NC26",
+              "years": [
+                2010,
+                2011
+              ]
+            },
+            {
+              "code": "FNC26",
+              "years": [
+                2010,
+                2011
+              ]
+            }
+          ],
+          "3248": [
+            {
+              "code": "C26",
+              "years": [
+                2010,
+                2013
+              ]
+            },
+            {
+              "code": "FC26",
+              "years": [
+                2010,
+                2012
+              ]
+            },
+            {
+              "code": "NC26",
+              "years": [
+                2010,
+                2013
+              ]
+            },
+            {
+              "code": "FNC26",
+              "years": [
+                2010,
+                2013
+              ]
+            },
+            {
+              "code": "HC26",
+              "years": [
+                2012,
+                2013
+              ]
+            },
+            {
+              "code": "HFC26",
+              "years": [
+                2012,
+                2013
+              ]
+            }
+          ],
+          "3476": [
+            {
+              "code": "C26",
+              "years": [
+                2011,
+                2014
+              ]
+            },
+            {
+              "code": "FC26",
+              "years": [
+                2011,
+                2012
+              ]
+            },
+            {
+              "code": "NC26",
+              "years": [
+                2010,
+                2014
+              ]
+            },
+            {
+              "code": "FNC26",
+              "years": [
+                2010,
+                2014
+              ]
+            },
+            {
+              "code": "HC26",
+              "years": [
+                2012,
+                2014
+              ]
+            },
+            {
+              "code": "HFC26",
+              "years": [
+                2012,
+                2014
+              ]
+            }
+          ]
+        }
       }
     },
     {
@@ -874,9 +1065,26 @@
       ],
       "entry_ids": [
         "honda-fit-gk-gp-fuel-pump",
+        "honda-brake-operating-simulator",
         "honda-fuel-pump-recall-rework"
       ],
       "entry_windows": {
+        "honda-brake-operating-simulator": [
+          {
+            "code": "GP5",
+            "years": [
+              2018,
+              2019
+            ]
+          },
+          {
+            "code": "GP6",
+            "years": [
+              2018,
+              2019
+            ]
+          }
+        ],
         "honda-fuel-pump-recall-rework": [
           {
             "code": "GK3",
@@ -914,6 +1122,60 @@
             ]
           }
         ]
+      },
+      "notice_windows": {
+        "honda-brake-operating-simulator": {
+          "改-683": [
+            {
+              "code": "GP5",
+              "years": [
+                2018,
+                2019
+              ]
+            },
+            {
+              "code": "GP6",
+              "years": [
+                2018,
+                2019
+              ]
+            }
+          ],
+          "改-693": [
+            {
+              "code": "GP5",
+              "years": [
+                2018,
+                2019
+              ]
+            },
+            {
+              "code": "GP6",
+              "years": [
+                2018,
+                2019
+              ]
+            }
+          ],
+          "改-661": [
+            {
+              "code": "GP5",
+              "years": [
+                2018,
+                2019
+              ]
+            },
+            {
+              "code": "GP6",
+              "years": [
+                2018,
+                2019
+              ]
+            }
+          ],
+          "改-684": [],
+          "改-662": []
+        }
       }
     },
     {
@@ -952,21 +1214,154 @@
           "code": "GB7",
           "years": [
             2017,
-            2019
+            2022
           ]
         },
         {
           "code": "GB8",
           "years": [
             2017,
-            2019
+            2022
           ]
         }
       ],
       "entry_ids": [
         "honda-freed-gb5-gb8-fuel-pump",
+        "honda-brake-operating-simulator",
         "honda-fuel-pump-recall-rework"
-      ]
+      ],
+      "entry_windows": {
+        "honda-freed-gb5-gb8-fuel-pump": [
+          {
+            "code": "GB5",
+            "years": [
+              2017,
+              2019
+            ]
+          },
+          {
+            "code": "GB6",
+            "years": [
+              2017,
+              2019
+            ]
+          },
+          {
+            "code": "GB7",
+            "years": [
+              2017,
+              2019
+            ]
+          },
+          {
+            "code": "GB8",
+            "years": [
+              2017,
+              2019
+            ]
+          }
+        ],
+        "honda-brake-operating-simulator": [
+          {
+            "code": "GB7",
+            "years": [
+              2018,
+              2022
+            ]
+          },
+          {
+            "code": "GB8",
+            "years": [
+              2018,
+              2022
+            ]
+          }
+        ],
+        "honda-fuel-pump-recall-rework": [
+          {
+            "code": "GB5",
+            "years": [
+              2017,
+              2019
+            ]
+          },
+          {
+            "code": "GB6",
+            "years": [
+              2017,
+              2019
+            ]
+          },
+          {
+            "code": "GB7",
+            "years": [
+              2017,
+              2019
+            ]
+          },
+          {
+            "code": "GB8",
+            "years": [
+              2017,
+              2019
+            ]
+          }
+        ]
+      },
+      "notice_windows": {
+        "honda-brake-operating-simulator": {
+          "改-683": [
+            {
+              "code": "GB7",
+              "years": [
+                2018,
+                2022
+              ]
+            },
+            {
+              "code": "GB8",
+              "years": [
+                2018,
+                2022
+              ]
+            }
+          ],
+          "改-693": [
+            {
+              "code": "GB7",
+              "years": [
+                2018,
+                2022
+              ]
+            },
+            {
+              "code": "GB8",
+              "years": [
+                2018,
+                2022
+              ]
+            }
+          ],
+          "改-661": [
+            {
+              "code": "GB7",
+              "years": [
+                2018,
+                2022
+              ]
+            },
+            {
+              "code": "GB8",
+              "years": [
+                2018,
+                2022
+              ]
+            }
+          ],
+          "改-684": [],
+          "改-662": []
+        }
+      }
     },
     {
       "id": "vezel-ru",
@@ -1003,21 +1398,154 @@
           "code": "RU3",
           "years": [
             2017,
-            2019
+            2021
           ]
         },
         {
           "code": "RU4",
           "years": [
             2017,
-            2019
+            2021
           ]
         }
       ],
       "entry_ids": [
         "honda-vezel-ru-fuel-pump",
+        "honda-brake-operating-simulator",
         "honda-fuel-pump-recall-rework"
-      ]
+      ],
+      "entry_windows": {
+        "honda-vezel-ru-fuel-pump": [
+          {
+            "code": "RU1",
+            "years": [
+              2017,
+              2019
+            ]
+          },
+          {
+            "code": "RU2",
+            "years": [
+              2017,
+              2019
+            ]
+          },
+          {
+            "code": "RU3",
+            "years": [
+              2017,
+              2019
+            ]
+          },
+          {
+            "code": "RU4",
+            "years": [
+              2017,
+              2019
+            ]
+          }
+        ],
+        "honda-brake-operating-simulator": [
+          {
+            "code": "RU3",
+            "years": [
+              2018,
+              2021
+            ]
+          },
+          {
+            "code": "RU4",
+            "years": [
+              2018,
+              2021
+            ]
+          }
+        ],
+        "honda-fuel-pump-recall-rework": [
+          {
+            "code": "RU1",
+            "years": [
+              2017,
+              2019
+            ]
+          },
+          {
+            "code": "RU2",
+            "years": [
+              2017,
+              2019
+            ]
+          },
+          {
+            "code": "RU3",
+            "years": [
+              2017,
+              2019
+            ]
+          },
+          {
+            "code": "RU4",
+            "years": [
+              2017,
+              2019
+            ]
+          }
+        ]
+      },
+      "notice_windows": {
+        "honda-brake-operating-simulator": {
+          "改-683": [
+            {
+              "code": "RU3",
+              "years": [
+                2018,
+                2021
+              ]
+            },
+            {
+              "code": "RU4",
+              "years": [
+                2018,
+                2021
+              ]
+            }
+          ],
+          "改-693": [
+            {
+              "code": "RU3",
+              "years": [
+                2018,
+                2021
+              ]
+            },
+            {
+              "code": "RU4",
+              "years": [
+                2018,
+                2021
+              ]
+            }
+          ],
+          "改-661": [
+            {
+              "code": "RU3",
+              "years": [
+                2018,
+                2021
+              ]
+            },
+            {
+              "code": "RU4",
+              "years": [
+                2018,
+                2021
+              ]
+            }
+          ],
+          "改-684": [],
+          "改-662": []
+        }
+      }
     },
     {
       "id": "nwgn-jh",
@@ -1226,14 +1754,133 @@
           "code": "RP5",
           "years": [
             2017,
-            2019
+            2021
           ]
         }
       ],
       "entry_ids": [
         "honda-stepwgn-rp-fuel-pump",
+        "honda-brake-operating-simulator",
         "honda-fuel-pump-recall-rework"
-      ]
+      ],
+      "entry_windows": {
+        "honda-stepwgn-rp-fuel-pump": [
+          {
+            "code": "RP1",
+            "years": [
+              2017,
+              2019
+            ]
+          },
+          {
+            "code": "RP2",
+            "years": [
+              2017,
+              2019
+            ]
+          },
+          {
+            "code": "RP3",
+            "years": [
+              2017,
+              2019
+            ]
+          },
+          {
+            "code": "RP4",
+            "years": [
+              2017,
+              2019
+            ]
+          },
+          {
+            "code": "RP5",
+            "years": [
+              2017,
+              2019
+            ]
+          }
+        ],
+        "honda-brake-operating-simulator": [
+          {
+            "code": "RP5",
+            "years": [
+              2018,
+              2021
+            ]
+          }
+        ],
+        "honda-fuel-pump-recall-rework": [
+          {
+            "code": "RP1",
+            "years": [
+              2017,
+              2019
+            ]
+          },
+          {
+            "code": "RP2",
+            "years": [
+              2017,
+              2019
+            ]
+          },
+          {
+            "code": "RP3",
+            "years": [
+              2017,
+              2019
+            ]
+          },
+          {
+            "code": "RP4",
+            "years": [
+              2017,
+              2019
+            ]
+          },
+          {
+            "code": "RP5",
+            "years": [
+              2017,
+              2019
+            ]
+          }
+        ]
+      },
+      "notice_windows": {
+        "honda-brake-operating-simulator": {
+          "改-683": [
+            {
+              "code": "RP5",
+              "years": [
+                2018,
+                2021
+              ]
+            }
+          ],
+          "改-693": [
+            {
+              "code": "RP5",
+              "years": [
+                2018,
+                2021
+              ]
+            }
+          ],
+          "改-661": [
+            {
+              "code": "RP5",
+              "years": [
+                2018,
+                2021
+              ]
+            }
+          ],
+          "改-684": [],
+          "改-662": []
+        }
+      }
     },
     {
       "id": "sienta-170",
@@ -3381,6 +4028,60 @@
         }
       }
     },
+    "nissan-serena-c26-fuel-sensor-pump": {
+      "id": "nissan-serena-c26-fuel-sensor-pump",
+      "severity": "critical",
+      "evidence_type": "recall",
+      "campaign_ids": [
+        "2897",
+        "3248",
+        "3476"
+      ],
+      "source_urls": [
+        "https://www.nissan.co.jp/RECALL/DATA/report2897.html",
+        "https://www.nissan.co.jp/RECALL/DATA/report3248.html",
+        "https://www.nissan.co.jp/RECALL/DATA/report3476.html",
+        "https://www.nissan.co.jp/RECALL/"
+      ],
+      "last_verified": "2026-12-23",
+      "filed": {
+        "2897": "2012-02-23",
+        "3248": "2013-10-31",
+        "3476": "2014-11-27"
+      },
+      "localized": {
+        "en": {
+          "title": "Nissan Serena C26 — fuel system recalls (fuel leak, engine may stall in severe cold)",
+          "path": "data/known-issues/nissan-serena-c26-fuel-sensor-pump.html",
+          "scope": "- **Vehicles:** Three recalls belong together here, and one car can be in all of them. Recall 2897 (filed 2012-02-23) covers 92,682 cars: the Serena types DBA-C26, DBA-FC26, DBA-NC26 and DBA-FNC26, and the Juke. Recall 3248 (filed 2013-10-31) covers 256,538 cars: the same four Serena types and the two hybrid types, DAA-HC26 and DAA-HFC26. Recall 3476 (filed 2014-11-27) covers 251,225 cars: all six Serena types, the X-Trail (T32, NT32) and the Juke. All three also list the Suzuki Landy, which Nissan supplied to Suzuki.\n- **Engines/components:** The fuel pressure sensor, which sits on the pipe that feeds the engine's injectors, and the high-pressure fuel pump with its filter.\n- **Production window:** The Serena rows of the three recalls together: C26 2010-11-16 to 2014-08-26; FC26 2010-11-15 to 2012-06-30; NC26 2010-11-15 to 2014-10-21; FNC26 2010-11-16 to 2014-10-21; HC26 2012-07-03 to 2014-09-19; HFC26 2012-07-03 to 2014-09-12. In recall 2897 they end on 2011-12-17, in recall 3248 on 2013-08-22. The makers say that the chassis ranges can include cars that are not covered, and that the production period differs from the time of purchase.\n- **Markets:** Japan. The Serena types FPC26 and FNPC26 have no row in these recalls.",
+          "issue": "Two different things can go wrong: fuel can leak at the engine, or the engine can stall on the road in severe cold.\n\nRecall 2897 and part 1 of recall 3476 are about the leak. The fuel comes out where the pressure sensor is screwed in. The sensor was not tightened firmly enough, so a running engine can shake it loose. Recall 2897 dealt with the early cars. Nissan also took a measure on the cars that it was still building, but that measure turned out to be flawed. So recall 3476 brings in cars that recall 2897 had left out.\n\nRecall 3248 and part 2 of recall 3476 are about the stalling. The engine stops because it no longer gets enough fuel. In extreme cold, water in the fuel can turn to ice at the filter of the high-pressure pump and block the way. The engine may only run badly, but at worst it cuts out while the car is moving. Recall 3248 gives the car a new pump cover and a corrected engine program. On cars with four-wheel drive (NC26 and FNC26), this later proved to be too little in some conditions of use. For them, recall 3476 replaces the whole pump, so a record of recall 3248 does not finish the matter.",
+          "checks": [
+            "First, before any test drive, enter the chassis number in Nissan's recall lookup (Suzuki's for a Landy) and look for recalls 2897, 3248 and 3476. A repair done since 2026-04-01 is shown there as \"実施済\" (done).",
+            "If one of them is listed without \"実施済\", look for proof of an earlier repair: a dealer record with the recall number, or the recall sticker with the same number. Repairs up to 2020-10-31 left such a sticker, usually near the striker of the driver's door. Without proof, treat the recall as open and have the car repaired before you drive it or take it over. This is this project's advice; the repair is free.",
+            "On a car with four-wheel drive (NC26, FNC26), do not accept a record of recall 3248 as the end of the matter. Ask for a record of recall 3476 that names a new high-pressure fuel pump. Some of these cars also need the sensor tightened under the same number, so ask a dealer which parts of recall 3476 apply to this chassis number.",
+            "The silver sticker to the right of the model number plate is not enough as proof. All three recalls use it, and so do others, such as recall 3803 (back door). If you cannot find the recall number anywhere, ask Nissan's customer centre (Suzuki's for a Landy).",
+            "If you smell fuel in or near the car, do not start the engine. If you are driving, stop in a safe place, switch the engine off and get everyone out. Keep flames and sparks away and call a dealer or roadside assistance; if there is smoke or fire, get away from the car and call the fire service (119 in Japan). The notices mention no fire. Treating the leak as a fire hazard is this project's judgement, and so is this advice.",
+            "If the engine stalls on the road, braking and steering take much more strength, but both still respond: put more force on the pedal and the wheel. Switch on the hazard lights, let the car roll to the safest place within reach, get everyone out of the traffic and call roadside assistance. What is said here about braking and steering comes from Japan's transport ministry; the rest is this project's advice.",
+            "A test drive on a mild day proves nothing about the pump. That fault needs severe cold, and the notices do not say how cold."
+          ]
+        },
+        "ja": {
+          "title": "日産 セレナC26系 — 燃料装置のリコール（燃料漏れ、厳しい寒さでエンストのおそれ）",
+          "path": "data/known-issues/nissan-serena-c26-fuel-sensor-pump.ja.html",
+          "scope": "- **車種:** つながりのある3件のリコールをまとめています。1台の車が3件とも対象になることもあります。リコール2897（2012年2月23日届出）の対象は92,682台で、セレナのDBA-C26・DBA-FC26・DBA-NC26・DBA-FNC26と、ジュークです。リコール3248（2013年10月31日届出）の対象は256,538台で、セレナの同じ4型式と、ハイブリッドの2型式（DAA-HC26・DAA-HFC26）です。リコール3476（2014年11月27日届出）の対象は251,225台で、セレナの6型式すべてと、エクストレイル（T32・NT32）、ジュークです。日産がスズキに供給したランディは、3件とも載っています。\n- **エンジン/部位:** 燃料の圧力を測るセンサー（エンジンの噴射装置に燃料を配る管に付いている）と、高圧燃料ポンプとそのフィルター。\n- **生産時期:** セレナの行を3件まとめると、C26は2010年11月16日〜2014年8月26日、FC26は2010年11月15日〜2012年6月30日、NC26は2010年11月15日〜2014年10月21日、FNC26は2010年11月16日〜2014年10月21日、HC26は2012年7月3日〜2014年9月19日、HFC26は2012年7月3日〜2014年9月12日です。このうち、2897は2011年12月17日、3248は2013年8月22日で終わります。車台番号の範囲に対象でない車が含まれる場合があること、製作期間と購入の時期が異なることを、両社は注記しています。\n- **仕向け:** 日本。セレナのFPC26とFNPC26は、この3件に載っていません。",
+          "issue": "起こることは2つあります。エンジンの部分で燃料が漏れるか、厳しい寒さの中を走っているときにエンジンが止まるかです。\n\n燃料漏れのリコールは、2897と、3476の1つ目の内容です。燃料が出るのは、圧力を測るセンサーをねじ込んだところです。締め方が足りなかったため、エンジンの揺れでセンサーが緩む車があります。2897は、早い時期に作られた車のリコールでした。日産は、そのとき作っていた車にも手を打ちましたが、そのやり方にも不備がありました。そこで3476では、2897に入っていなかった車も直します。\n\nエンストのリコールは、3248と、3476の2つ目の内容です。エンジンが止まるのは、燃料が足りなくなるからです。寒さがとても厳しいと、燃料に混じった水が高圧ポンプのフィルターで氷になり、燃料の通り道をふさぐことがあります。エンジンの不調で済むこともありますが、最悪の場合は走っている途中で止まります。3248では、ポンプのカバーを取り替え、エンジンを制御するプログラムを直します。ところが、四輪駆動車（NC26・FNC26）では、使い方によってはそれだけでは足りないことが、後から分かりました。この2型式は、3476でポンプを丸ごと取り替えます。3248の記録があっても、それで終わりではありません。",
+          "checks": [
+            "まず、試乗の前に、日産（ランディはスズキ）のリコール対象検索に車台番号を入力し、リコール2897・3248・3476を探す。2026年4月1日以降に行った改善は「実施済」と表示される。",
+            "どれかが「実施済」の表示なしで出てきたら、それより前に改善を受けた証拠を探す。届出番号の入った販売店の作業記録か、同じ番号の書かれたリコールステッカーである。このステッカーは2020年10月31日までの改善で貼られたもので、代表的な位置は、運転席ドアの開口部にある金具の近くである。証拠がなければ未実施と考え、乗る前、引き渡しを受ける前に直してもらう。これは本プロジェクトの助言である。修理は無料。",
+            "四輪駆動車（NC26・FNC26）では、3248の記録だけで済んだと考えない。高圧燃料ポンプを新しくしたと書かれた、3476の記録を見せてもらう。同じ3476で、センサーの締め直しも必要な車がある。この車台番号に3476のどの内容が当てはまるかを、販売店に聞く。",
+            "モデルナンバープレートの右側にある銀色のステッカーは、証拠として足りない。この3件のほか、バックドアのリコール3803なども同じものを使うので、どのリコールか分からないからである。届出番号がどこにも見つからなければ、日産（ランディはスズキ）のお客様相談室に聞く。",
+            "車内や車の周りで燃料のにおいがしたら、エンジンをかけない。走行中なら、安全な場所に止めてエンジンを切り、全員が降りる。火気を遠ざけ、販売店かロードサービスに連絡する。煙や火が出たら、車から離れて119番に通報する。届出に火災の記載はない。燃料漏れを火災につながる危険とみるのは本プロジェクトの判断で、この対処も本プロジェクトの助言である。",
+            "走行中にエンジンが止まったら、ブレーキペダルにもハンドルにも、いつもよりずっと強い力をかける。重く感じても、どちらも働く。ハザードランプを点け、惰性で行ける範囲の一番安全な場所に止め、全員が車の流れから離れて、ロードサービスを呼ぶ。ブレーキとハンドルについては国土交通省の案内、そのほかは本プロジェクトの助言である。",
+            "寒くない日の試乗で異常がなくても、ポンプに問題がない証拠にはならない。厳しい寒さで起こる不具合で、何度で起こるのかは届出に書かれていない。"
+          ]
+        }
+      }
+    },
     "nissan-serena-c26-back-door-gas-stay": {
       "id": "nissan-serena-c26-back-door-gas-stay",
       "severity": "critical",
@@ -3408,7 +4109,7 @@
             "Whatever the build date, enter the chassis number in Nissan's recall lookup and look for recall 3803. Nissan later added 573 vehicles to this recall, and its list does not say which models they are. A repair done since 2026-04-01 is shown there as \"実施済\" (done).",
             "For an earlier repair, Nissan's drawing shows a mark: a silver sticker to the right of the model number plate. It does not prove this repair. Other Serena C26 recalls, such as 3248 and 3476, use the same sticker in the same place, and the drawing does not say whether the interim step gets one too. If it is missing and the lookup does not show \"実施済\", treat the repair as open until a dealer record proves it.",
             "Ask for the dealer record of recall 3803, and check that it says the stays were replaced with improved parts. \"Inspected, no problem\" is only the interim step.",
-            "In the same lookup, look for three more recalls about faults that can stop the engine: 5268 (ECO motor of C26, FC26, NC26 and FNC26), 5269 (ECO motor of HC26 and HFC26) and 5379 (alternator of cars without idling stop, all types except HC26 and HFC26). This project has an entry for each of them. A record for one recall says nothing about the others."
+            "In the same lookup, look for more recalls about faults that can stop the engine: 3248 and, for NC26 and FNC26, 3476 (high-pressure fuel pump), 5268 (ECO motor of C26, FC26, NC26 and FNC26), 5269 (ECO motor of HC26 and HFC26) and 5379 (alternator of cars without idling stop, all types except HC26 and HFC26). This project has an entry for each of them. A record for one recall says nothing about the others."
           ]
         },
         "ja": {
@@ -3421,7 +4122,54 @@
             "製作日にかかわらず、日産のリコール対象検索に車台番号を入力し、届出3803を探す。日産はこの届出に後から573台を加えていて、どの車種かは一覧に書かれていない。2026年4月1日以降に行った改善は「実施済」と表示される。",
             "それより前の改善には、日産の図に目印が示されている。型式番号プレートの右側に貼る、銀色のステッカーである。ただし、3803が済んだ証拠にはならない。3248や3476など、セレナC26系のほかのリコールも同じ場所に同じ銀色のステッカーを使い、暫定の処置でも貼られるのかは書かれていない。ステッカーがなく、検索にも「実施済」と出なければ、販売店の記録で確かめるまで、改善はまだと考える。",
             "販売店の作業記録で、3803としてステーを対策品に交換したことを確認する。「点検済み・問題なし」は暫定の処置にすぎない。",
-            "同じ検索で、エンジンが止まるおそれのある別のリコール3件も探す。5268（ECOモーター。C26・FC26・NC26・FNC26）、5269（ECOモーター。HC26・HFC26）、5379（アイドリングストップのない車の発電機。HC26・HFC26以外の型式）である。3件とも、本プロジェクトに資料がある。一つのリコールの記録は、ほかが済んだ証拠にならない。"
+            "同じ検索で、エンジンが止まるおそれのある別のリコールも探す。3248と、NC26・FNC26では3476（高圧燃料ポンプ）、5268（ECOモーター。C26・FC26・NC26・FNC26）、5269（ECOモーター。HC26・HFC26）、5379（アイドリングストップのない車の発電機。HC26・HFC26以外の型式）である。どれも、本プロジェクトに資料がある。一つのリコールの記録は、ほかが済んだ証拠にならない。"
+          ]
+        }
+      }
+    },
+    "nissan-serena-c26-hybrid-cvt-belt": {
+      "id": "nissan-serena-c26-hybrid-cvt-belt",
+      "severity": "critical",
+      "evidence_type": "recall",
+      "campaign_ids": [
+        "4770"
+      ],
+      "source_urls": [
+        "https://www.nissan.co.jp/RECALL/DATA/report4770.html",
+        "https://www.suzuki.co.jp/recall/car/2020/0702b/",
+        "https://www.nissan.co.jp/RECALL/"
+      ],
+      "last_verified": "2026-12-23",
+      "filed": {
+        "4770": "2020-07-02"
+      },
+      "localized": {
+        "en": {
+          "title": "Nissan Serena C26 Smart Simple Hybrid (HC26/HFC26) — CVT recall (car may lose drive)",
+          "path": "data/known-issues/nissan-serena-c26-hybrid-cvt-belt.html",
+          "scope": "- **Vehicles:** Recall 4770 (filed 2020-07-02) covers 111,546 cars. The Serena types DAA-HC26 and DAA-HFC26 make up 110,319 of them. The other 1,227 are Suzuki Landys (DAA-SHC26), which Nissan supplied to Suzuki. Nissan calls the hybrid system of these types Smart Simple Hybrid.\n- **Engines/components:** The CVT, which is the stepless gearbox of these cars, with the steel belt inside it and its control unit.\n- **Production window:** Both Serena types 2012-07-03 to 2013-12-02; the Landy 2012-07-12 to 2013-11-22. The makers say that the chassis ranges can include cars that are not covered, and that the production period differs from the time of purchase.\n- **Markets:** Japan. There is no row for HC26 and HFC26 cars built before or after these dates, or for the types without the hybrid system.",
+          "issue": "If the steel belt inside the gearbox breaks, the car can no longer drive. The belt is damaged before it comes to that. The program that controls the CVT is unsuitable, and on some cars the belt gets scratched. Driving on with a scratched belt can, at worst, end in a break.\n\nThe dealer does two things. Every covered car gets a corrected program. The dealer also reads the fault history that the control unit has stored, and if it shows events that lead to this fault, the whole CVT is replaced. So this recall is more than a software update, and on a used car it matters what the history showed.",
+          "checks": [
+            "First, before any test drive, enter the chassis number in Nissan's recall lookup (Suzuki's for a Landy) and look for recall 4770. Nissan's lookup shows a repair done since 2026-04-01 as \"実施済\" (done). If the recall is open, have it done before you drive the car or take it over: the notice names no early sign, and a car that loses drive can be left standing in moving traffic. This is this project's advice. The repair is free, and nobody knows whether the CVT has to be replaced until the dealer has read the fault history.",
+            "Ask for the dealer record of recall 4770. It should say that the CVT program was rewritten, what the fault history showed, and whether the CVT was replaced. \"Software updated\" does not tell you whether the history was read.",
+            "For a repair before April 2026, Nissan's drawing shows a mark: a gold sticker to the right of the model number plate. The drawing does not say that the sticker tells a car with a new CVT from one with only a new program. White and silver stickers in this place belong to other recalls. If the gold sticker is missing and the lookup does not show \"実施済\", treat the recall as open until a dealer record proves it.",
+            "An invoice for a repaired or replaced gearbox does not prove this recall. The recall also changes the program, so ask for a record with the number 4770 as well.",
+            "If the car loses drive during a test drive, switch on the hazard lights, let it roll to the safest place within reach, get everyone out of the traffic and call roadside assistance. Do not keep trying to drive on. This is this project's advice.",
+            "Check the build date too. Recall 4770 concerns only cars built from 2012-07-03 to 2013-12-02, but HC26 and HFC26 cars were built until 2016. A chassis number inside a range is not proof that the car is covered."
+          ]
+        },
+        "ja": {
+          "title": "日産 セレナ C26系 スマートシンプルハイブリッド車（HC26/HFC26） — CVTのリコール（走れなくなるおそれ）",
+          "path": "data/known-issues/nissan-serena-c26-hybrid-cvt-belt.ja.html",
+          "scope": "- **車種:** リコール4770（2020年7月2日届出）の対象は111,546台です。このうちセレナのDAA-HC26とDAA-HFC26が、合わせて110,319台です。残りの1,227台は、日産がスズキに供給したランディ（DAA-SHC26）です。これらの型式のハイブリッドシステムを、日産は「スマートシンプルハイブリッド」と呼んでいます。\n- **エンジン/部位:** CVT（無段変速機）の中のスチールベルトと、CVTのコントロールユニット。\n- **生産時期:** セレナは2型式とも2012年7月3日〜2013年12月2日、ランディは2012年7月12日〜2013年11月22日です。車台番号の範囲に対象でない車が含まれる場合があること、製作期間と購入の時期が異なることを、両社は注記しています。\n- **仕向け:** 日本。この期間の前や後に作られたHC26・HFC26と、ハイブリッドでない型式の行はありません。",
+          "issue": "CVTの中にあるスチールベルトが壊れると、車は走れなくなります。壊れる前に、ベルトには傷がつきます。CVTを制御するプログラムが適切でなく、ベルトに傷がつく車があるためです。傷のあるベルトで乗り続けると、最悪の場合に壊れます。\n\n販売店が行うことは2つあります。まず、対象のどの車でも、制御のプログラムを直したものに入れ替えます。次に、コントロールユニットに残っている故障の履歴を調べ、この不具合につながる記録があれば、CVTをまるごと交換します。ソフトの書き換えだけのリコールではないので、中古車では、履歴を調べた結果がどうだったかが大事になります。",
+          "checks": [
+            "まず、試乗の前に、日産（ランディはスズキ）のリコール対象検索に車台番号を入力し、リコール4770を探す。日産の検索では、2026年4月1日以降に行った改善が「実施済」と表示される。未実施なら、乗る前、引き渡しを受ける前に改善を受けてもらう。届出に前ぶれは書かれておらず、走行中に進まなくなると、車の流れの中で立ち往生するおそれがあるためである。これは本プロジェクトの助言である。修理は無料で、CVTの交換が必要かどうかは、販売店が故障の履歴を調べるまで分からない。",
+            "リコール4770の作業記録を見せてもらう。CVTのプログラムを書き換えたこと、故障の履歴を調べた結果、CVTを交換したかどうかを確かめる。「ソフトを更新した」だけでは、履歴を調べたかどうかが分からない。",
+            "2026年3月までに行った改善には、日産の図に目印が示されている。モデルナンバープレートの右側に貼る、金色のステッカーである。CVTを交換した車と、プログラムだけを書き換えた車をステッカーで見分けられるとは、図に書かれていない。同じ場所の白や銀色のステッカーは、ほかのリコールのものである。金色のステッカーがなく、検索でも「実施済」と出なければ、販売店の記録で確認できるまで、改善は済んでいないものとして扱う。",
+            "CVTの修理や交換の請求書は、このリコールを受けた証拠にならない。リコールではプログラムも書き換えるので、4770の番号が入った記録もあるかを聞く。",
+            "試乗中に車が進まなくなったら、ハザードランプを点け、惰性で行ける範囲の一番安全な場所に止める。全員が車の流れから離れ、ロードサービスを呼ぶ。何度も走らせようとしない。これは本プロジェクトの助言である。",
+            "製作日も確かめる。リコール4770の対象は、2012年7月3日から2013年12月2日までに作られた車だけである。HC26とHFC26は、その後も2016年まで作られた。車台番号が範囲内でも、対象とは限らない。"
           ]
         }
       }
@@ -3936,6 +4684,67 @@
             "「対策品と識別」「交換実施済み」「未点検」を区別する。車台番号範囲内というだけではどれも証明できない。",
             "特にGP5/GP6では、i-DCDのクラッチ・変速機・ソフト更新の記録と燃料ポンプの対策を混同しない。",
             "リコール5423のフィットの範囲は、いくつもの区間に分かれ、型式によっても異なる。ホンダのリコール対象検索か販売店で、車台番号を確かめる。古い部品供給案内から現在の予約日・完了日を決めない。"
+          ]
+        }
+      }
+    },
+    "honda-brake-operating-simulator": {
+      "id": "honda-brake-operating-simulator",
+      "severity": "critical",
+      "evidence_type": "improvement_measure",
+      "campaign_ids": [
+        "改-683",
+        "改-684",
+        "改-693",
+        "改-661",
+        "改-662"
+      ],
+      "source_urls": [
+        "https://www.honda.co.jp/recall/auto/info/231208_683.html",
+        "https://www.honda.co.jp/recall/auto/info/231208_684.html",
+        "https://www.honda.co.jp/recall/auto/info/240613_693.html",
+        "https://www.honda.co.jp/recall/auto/info/230331_661.html",
+        "https://www.honda.co.jp/recall/auto/info/230331_662.html",
+        "https://www.honda.co.jp/recall/auto/info/260331.html",
+        "https://www.honda.co.jp/recall/"
+      ],
+      "last_verified": "2026-12-23",
+      "filed": {
+        "改-683": "2023-12-08",
+        "改-684": "2023-12-08",
+        "改-693": "2024-06-13",
+        "改-661": "2023-03-31",
+        "改-662": "2023-03-31"
+      },
+      "localized": {
+        "en": {
+          "title": "Honda Fit, Freed, Vezel and Step WGN hybrids, and other models — brake operating simulator, improvement measures (pedal may need more force)",
+          "path": "data/known-issues/honda-brake-operating-simulator.html",
+          "scope": "- **Vehicles:** Honda's improvement measure 683 (改善対策 683, filed 2023-12-08) covers 525,568 cars. Among them are the hybrids Fit GP5/GP6, Freed and Freed+ GB7/GB8, Vezel RU3/RU4 and Step WGN RP5. It also lists the Fit GR3/GR4/GR6/GR8, Vezel RV5/RV6, Shuttle, Odyssey, CR-V, Insight, Grace, Jade, Accord CR7, Honda e and Clarity. Measure 684, filed on the same day, is for the Accord CV3 (6,625 cars). Measure 693 (filed 2024-06-13) is for 6,391 spare parts for all these models, and for one Freed+.\n- **Engines/components:** The brake operating simulator, a part of the electric servo brake system, with the pressure sensor inside it.\n- **Production window:** Measure 683: 2018-07-02 to 2022-03-01. Within it, Fit GP5/GP6 2018-07-05 to 2019-09-30, Freed GB7/GB8 2018-07-02 to 2022-02-04, Vezel RU3/RU4 2018-07-02 to 2021-02-15, Step WGN RP5 2018-07-04 to 2021-12-27. Measure 684: 2019-12-18 to 2022-09-15. The spare parts of measure 693 were shipped from 2018-11-08 to 2024-04-26 and may sit in an older car; the one Freed+ was built on 2018-02-14. Honda notes that the chassis ranges of measure 683 include some cars that are not covered.\n- **Markets:** Japan. The versions without the hybrid system have no row: Fit GK3–GK6, Freed GB5/GB6, Vezel RU1/RU2 and Step WGN RP1–RP4.",
+          "issue": "The brake pedal may need more force than usual. A warning light then comes on as well, because the car has switched to a safety mode (fail-safe). It does this when a pressure sensor in the brakes reports wrong values. That sensor is inside the brake operating simulator. Oil from the assembly of this part can have got into the sensor, and a resistor there corrodes while the car is in use.\n\nThese notices are improvement measures (改善対策), not recalls. Such a notice is for a fault that the safety standards do not cover but that still has to be put right for safety or for the environment. As with a recall, the repair is free of charge, and the transport ministry tells owners not to skip it.\n\nMeasure 661 (filed 2023-03-31) was the first notice for this part; for the Accord CV3 it was measure 662 (filed 2023-03-31, 7,050 cars). Dealers then checked the sensor and replaced the part only if its reading was outside the limit. Later Honda found another cause and filed measures 683 and 684, under which every covered car gets an improved part. So the check under measure 661 or 662 does not settle the matter. Measure 693 followed because Honda had not picked out everything that belonged in 683 and 684.\n\nHonda says that supplying the improved part takes time. Until then, owners who want it can have software added. The display then shows a message when the car needs an inspection. This is a warning, not a repair.",
+          "checks": [
+            "Before any test drive, enter the chassis number in Honda's lookup and look for improvement measure 683 (改善対策 683), or 684 on an Accord CV3. Do not stop at \"there are no open recalls\": these notices are not recalls, and the lookup covers both kinds. A repair done since 2026-04-01 is shown there as \"実施済\" (done).",
+            "Do not test-drive a car that has a warning light on or asks for an inspection in the display; let a dealer look at it first. If the pedal suddenly needs more force on the road, keep pressing it firmly, stop in a safe place, switch on the hazard lights and do not drive on. This is this project's advice.",
+            "If the repair is still open, the brake pedal may still come to need more force. Ask a Honda dealer whether the improved part can be fitted before you take the car over; Honda's pages do not say when the parts are ready. Until then, owners who want it can have software added, and the display then shows a message when the car needs an inspection. That is a warning, not a repair.",
+            "Three things do not prove the repair: a record of measure 661, the words \"sensor checked\", and the added software. Measure 661 was the first notice, from March 2023: dealers checked the sensor and replaced the part only if its reading was outside the limit. Ask for a dealer record that names measure 683 (or 684) and says that the brake operating simulator (ブレーキオペレーティングシミュレーター) was replaced. On an Accord CV3, the older measure is 662, not 661.",
+            "For a repair before April 2026, look at the chassis number stamped on the car. Yellow paint above the fourth digit from the end stands for measure 683 or 684. Above the second digit from the end, it only stands for the older measure 661. Above the fifth digit from the front, it stands for the fuel pump recall 5423. Honda's pages do not say whether a car that only got the software is marked too, or shown as \"実施済\" (done) in the lookup. So ask for the dealer record even if you see the mark or \"実施済\".",
+            "Ask whether the simulator has been replaced since November 2018, also under measure 661. If so, have a dealer check its serial number for measure 693, however old the car is. That measure covers spare parts of this kind that were shipped up to April 2024. Honda does not say whether parts fitted under measure 661 are among them; that they can be is this project's inference from the dates. When Honda filed that notice, it did not know which cars had got these spare parts, so the lookup alone does not settle this. The mark of measure 693 is yellow paint above the second digit from the front.",
+            "A chassis number inside a range is not proof that the car is covered."
+          ]
+        },
+        "ja": {
+          "title": "ホンダ フィット・フリード・ヴェゼル・ステップワゴンのハイブリッド車ほか — ブレーキオペレーティングシミュレーターの改善対策（ペダルが重くなるおそれ）",
+          "path": "data/known-issues/honda-brake-operating-simulator.ja.html",
+          "scope": "- **車種:** ホンダの改善対策683（2023年12月8日届出）の対象は、525,568台です。ハイブリッド車のフィットGP5/GP6、フリードとフリード+のGB7/GB8、ヴェゼルRU3/RU4、ステップワゴンRP5が含まれます。ほかに、フィットGR3/GR4/GR6/GR8、ヴェゼルRV5/RV6、シャトル、オデッセイ、CR-V、インサイト、グレイス、ジェイド、アコードCR7、Honda e、クラリティも載っています。684（2023年12月8日届出）の対象は、アコードCV3の6,625台です。693（2024年6月13日届出）の対象は、これらの車種の交換修理用部品6,391個と、フリード+1台です。\n- **エンジン/部位:** 電動サーボブレーキシステムの部品「ブレーキオペレーティングシミュレーター」と、その中の圧力センサー。\n- **生産時期:** 683は2018年7月2日〜2022年3月1日です。このうち、フィットGP5/GP6は2018年7月5日〜2019年9月30日、フリードGB7/GB8は2018年7月2日〜2022年2月4日、ヴェゼルRU3/RU4は2018年7月2日〜2021年2月15日、ステップワゴンRP5は2018年7月4日〜2021年12月27日です。684は2019年12月18日〜2022年9月15日です。693の部品は2018年11月8日〜2024年4月26日に出荷され、もっと古い車に付いていることもあります。フリード+の1台は、2018年2月14日に作られた車です。683の車台番号の範囲の一部に対象でない車も含まれることを、ホンダは注記しています。\n- **仕向け:** 日本。ハイブリッドでない型式の行はありません（フィットGK3〜GK6、フリードGB5/GB6、ヴェゼルRU1/RU2、ステップワゴンRP1〜RP4）。",
+          "issue": "ブレーキペダルを、いつもより強く踏まなければならなくなることがあります。そのときは警告灯も点きます。車が安全側の制御（フェールセーフ）に切り替わったためです。切り替わるのは、ブレーキの圧力センサーが誤った値を出したときです。このセンサーは、ブレーキオペレーティングシミュレーターの中にあります。部品を組み立てたときの油がセンサーに入り込んでいることがあり、車を使ううちに中の抵抗が腐食します。\n\nこれらの届出は、リコールではなく「改善対策」です。保安基準に定めのない不具合でも、安全や環境のために直す必要があるときに使われます。リコールと同じく修理は無料で、国土交通省は、見送らずに受けるよう車の持ち主に呼びかけています。\n\nこの部品の最初の届出は661（2023年3月31日届出）で、アコードCV3では662（2023年3月31日届出、7,050台）でした。このときは、販売店がセンサーを点検し、値が限度を外れている部品だけを交換しました。その後、ホンダは別の原因を見つけ、683と684を届け出ました。この2件では、対象の全車両に対策品を付けます。つまり、661や662の点検を受けただけでは解決していません。693は、683と684で対象の選び方に漏れがあったために加わりました。\n\n対策品の用意には時間がかかると、ホンダは説明しています。それまでの間、希望者は車にソフトを追加してもらえます。点検が必要になると、車の画面に案内が出るようになります。これは知らせるための機能で、修理ではありません。",
+          "checks": [
+            "試乗より先に、ホンダの検索に車台番号を入力し、改善対策683（アコードCV3では684）を探す。「未実施のリコールはない」という答えで終わらせない。これらの届出はリコールではないからである。検索は、リコールと改善対策の両方に対応している。2026年4月1日以降に行った改善は「実施済」と表示される。",
+            "警告灯が点いている車や、点検を求める案内が画面に出ている車には試乗せず、先に販売店に見てもらう。走行中にペダルが急に重くなったら、しっかり踏み続けて安全な場所に止め、ハザードランプを点け、そのまま走り続けない。これは本プロジェクトの助言である。",
+            "改善が済んでいない車では、ブレーキペダルが重くなる不具合が、これから起こるおそれがある。引き渡しの前に対策品を付けられるかを、ホンダの販売店に聞く。部品がいつ用意できるかは、ホンダのページに書かれていない。それまでの間、希望者は、点検が必要になると画面に案内が出るソフトを追加してもらえる。これは知らせるための機能で、修理ではない。",
+            "次の3つは、改善が済んだ証拠にならない。661の記録、「センサーは点検済み」という説明、追加したソフトである。661は2023年3月の最初の届出で、販売店はセンサーを点検し、値が限度を外れている部品だけを交換した。683（または684）の作業でブレーキオペレーティングシミュレーターを交換したと分かる、販売店の記録を求める。アコードCV3では、前の届出は661ではなく662である。",
+            "2026年3月までに行った改善では、車に打刻された車台番号の上に、黄色いペイントの目印が付く。後ろから4番目の数字の上なら、683か684の目印である。後ろから2番目の数字の上なら、前の届出661だけの目印である。前から5番目の上なら、燃料ポンプのリコール5423の目印である。ソフトを追加しただけの車にも683の目印が付くのか、検索で「実施済」と出るのかは、ホンダのページに書かれていない。このため、目印や「実施済」の表示があっても、販売店の記録を確かめる。",
+            "2018年11月以降にこの部品を交換したことがあるかを聞く。661で交換した場合も含める。交換していれば、車の古さにかかわらず、693に当てはまるかを、販売店に部品の製造番号で調べてもらう。693の対象は、2024年4月までに交換修理用として出荷された、この部品である。661で付けた部品が含まれるかどうかは、ホンダのページに書かれていない。含まれうるというのは、時期の重なりによる本プロジェクトの推測である。届け出たとき、ホンダはこれらの部品がどの車に付いたかをつかんでいなかったので、検索の結果だけで判断しない。693の目印は、前から2番目の上の黄色いペイントである。",
+            "車台番号が範囲内でも、対象とは限らない。"
           ]
         }
       }

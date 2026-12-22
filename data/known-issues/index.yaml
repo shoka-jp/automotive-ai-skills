@@ -1309,3 +1309,106 @@ entries:
     files:
       en: mazda-rx8-atenza-gg-gy-takata-airbags.md
       ja: mazda-rx8-atenza-gg-gy-takata-airbags.ja.md
+  - id: honda-brake-operating-simulator
+    title: Honda Fit, Freed, Vezel and Step WGN hybrids, and other models — brake operating simulator, improvement measures (pedal may need more force)
+    make: Honda
+    platform: GP5 / GP6 / GB7 / GB8 / RU3 / RU4 / RP5 and other Honda types
+    models: Fit GP5/GP6, Freed / Freed+ GB7/GB8, Vezel RU3/RU4 and Step WGN RP5 hybrids (measure 683 also lists the Fit GR3/GR4/GR6/GR8, Vezel RV5/RV6, Shuttle, Odyssey, CR-V, Insight, Grace, Jade, Accord CR7, Honda e and Clarity; measure 684 the Accord CV3)
+    years: 2018-2022 (July 2018 to March 2022, Accord CV3 to September 2022; code-specific subranges only; also cars fitted with one of 6,391 spare parts)
+    severity: critical
+    tags:
+    - brakes
+    - electric-servo-brake
+    - pressure-sensor
+    - hybrid
+    - improvement-measure
+    markets:
+    - Japan
+    evidence_type: improvement_measure
+    campaign_ids:
+    - 改-683
+    - 改-684
+    - 改-693
+    - 改-661
+    - 改-662
+    filed:
+      改-683: '2023-12-08'
+      改-684: '2023-12-08'
+      改-693: '2024-06-13'
+      改-661: '2023-03-31'
+      改-662: '2023-03-31'
+    source_urls:
+    - https://www.honda.co.jp/recall/auto/info/231208_683.html
+    - https://www.honda.co.jp/recall/auto/info/231208_684.html
+    - https://www.honda.co.jp/recall/auto/info/240613_693.html
+    - https://www.honda.co.jp/recall/auto/info/230331_661.html
+    - https://www.honda.co.jp/recall/auto/info/230331_662.html
+    - https://www.honda.co.jp/recall/auto/info/260331.html
+    - https://www.honda.co.jp/recall/
+    last_verified: '2026-12-23'
+    files:
+      en: honda-brake-operating-simulator.md
+      ja: honda-brake-operating-simulator.ja.md
+  - id: nissan-serena-c26-hybrid-cvt-belt
+    title: Nissan Serena C26 Smart Simple Hybrid (HC26/HFC26) — CVT recall (car may lose drive)
+    make: Nissan
+    platform: Serena HC26 / HFC26
+    models: Serena HC26 and HFC26 with the Smart Simple Hybrid system (the recall also lists the Suzuki Landy SHC26)
+    years: 2012-2013 (July 2012 to early December 2013)
+    severity: critical
+    tags:
+    - transmission
+    - cvt
+    - software
+    - loss-of-drive
+    - hybrid
+    - recall
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '4770'
+    filed:
+      '4770': '2020-07-02'
+    source_urls:
+    - https://www.nissan.co.jp/RECALL/DATA/report4770.html
+    - https://www.suzuki.co.jp/recall/car/2020/0702b/
+    - https://www.nissan.co.jp/RECALL/
+    last_verified: '2026-12-23'
+    files:
+      en: nissan-serena-c26-hybrid-cvt-belt.md
+      ja: nissan-serena-c26-hybrid-cvt-belt.ja.md
+  - id: nissan-serena-c26-fuel-sensor-pump
+    title: Nissan Serena C26 — fuel system recalls (fuel leak, engine may stall in severe cold)
+    make: Nissan
+    platform: Serena C26 / FC26 / NC26 / FNC26 / HC26 / HFC26
+    models: Serena C26 family (the recalls also list the Juke F15 / NF15, the X-Trail T32 / NT32 and the Suzuki Landy SC26 / SNC26 / SHC26)
+    years: 2010-2014 (November 2010 to October 2014)
+    severity: critical
+    tags:
+    - fuel-system
+    - fuel-leak
+    - fuel-pump
+    - engine-stall
+    - cold-weather
+    - recall
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '2897'
+    - '3248'
+    - '3476'
+    filed:
+      '2897': '2012-02-23'
+      '3248': '2013-10-31'
+      '3476': '2014-11-27'
+    source_urls:
+    - https://www.nissan.co.jp/RECALL/DATA/report2897.html
+    - https://www.nissan.co.jp/RECALL/DATA/report3248.html
+    - https://www.nissan.co.jp/RECALL/DATA/report3476.html
+    - https://www.nissan.co.jp/RECALL/
+    last_verified: '2026-12-23'
+    files:
+      en: nissan-serena-c26-fuel-sensor-pump.md
+      ja: nissan-serena-c26-fuel-sensor-pump.ja.md
