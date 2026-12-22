@@ -219,7 +219,7 @@ def parse_press(html_text: str, url: str) -> dict:
     for href, label in PDF_LINK_RE.findall(body):
         pdfs.append({'label': one_line(strip_tags(label)), 'url': urllib.parse.urljoin(url, href)})
     list_pdf = next((p['url'] for p in pdfs if '一覧表' in p['label']), pdfs[0]['url'] if pdfs else None)
-    numbers = sorted({notice_number(*found) for found in NUMBER_RE.findall(text)})
+    numbers = sorted(set(notice_numbers(text, kind_in(title))))
     return {'title': title, 'date': dates[0] if dates else None, 'kind': classify(title),
             'pdfs': pdfs, 'list_pdf': list_pdf, 'mentions': numbers}
 
@@ -255,13 +255,26 @@ LABELS = [
 ]
 
 
-NUMBER_RE = re.compile(r'(改善対策)?届出番号\s*[:：]?\s*(\d{3,5})')
+# One label can stand before several numbers: 届出番号５４２３、５６１３. A year or a count after them (、2024年, 、1200台) is none.
+NUMBER_RE = re.compile(r'(?:(改善対策|リコール)\s*の?\s*)?届出番号\s*[:：]?\s*'
+                       r'(\d{3,5}(?:\s*(?:[、,・]|及び|および|並びに|と)\s*\d{3,5}(?!\d|,\d{3}(?!\d)|\s*[年台件]))*)')
 
 
 def notice_number(label: str, number: str) -> str:
     """改善対策届出番号 711 -> 改-711, as in the index: improvement measures and
     recalls have separate numberings, but the notices state only the digits."""
-    return ('改-' if '改善対策' in squash(label) else '') + number
+    return ('改-' if '改善対策' in squash(label) and squash(number).isdigit() else '') + number
+
+
+def notice_numbers(text: str, kind: str = '') -> list[str]:
+    """Every notice number of a text, in its order. The kind is for the numbers whose own label names none."""
+    return [notice_number(label or kind, number) for label, numbers in NUMBER_RE.findall(nfkc(text)) for number in re.findall(r'\d+', numbers)]
+
+
+def kind_in(title: str) -> str:
+    """改善対策 if the title of a press page names improvement measures and no recall, otherwise nothing."""
+    title = nfkc(title)
+    return '改善対策' if '改善対策' in title and 'リコール' not in title else ''
 
 
 def label_key(cell) -> str | None:
@@ -314,9 +327,9 @@ def header(text: str, tables: list | None = None) -> dict:
     out = header_from_tables(tables or [])
     flat = nfkc(text)
     if 'number' not in out:
-        m = NUMBER_RE.search(flat)
-        if m:
-            out['number'] = notice_number(*m.groups(''))
+        numbers = notice_numbers(flat)
+        if numbers:
+            out['number'] = numbers[0]
     m = re.search(r'届出日\s*[:：]?\s*((?:令和|平成)\s*(?:元|\d{1,2})\s*年\s*\d{1,2}\s*月\s*\d{1,2}\s*日)', flat)
     if m and dates_in(m.group(1)):
         out['filed'] = dates_in(m.group(1))[0]
@@ -643,6 +656,8 @@ def scan(since: dt.date, today: dt.date, limit: int) -> dict:
                 notice['error'] = 'the PDF could not be downloaded or opened'
                 print(f'{press_id}: {type(exc).__name__}: {exc}', file=sys.stderr)
         notice['matches'] = match_profiles(notice.get('rows', []), profiles, notice.get('maker', ''), text)
+        if notice.get('number'):  # in the PDF, the label can be split over two cells or say only 届出番号; the title names the kind
+            notice['number'] = notice_number(kind_in(notice['title']), notice['number'])
         lookup = notice['mentions'] if notice['kind'] == 'correction' else [str(notice.get('number') or '')]
         notice['indexed_as'] = sorted({e for n in lookup for e in campaigns.get(n, [])})
         notices.append(notice)
