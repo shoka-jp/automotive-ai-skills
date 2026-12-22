@@ -49,6 +49,6 @@ python scripts/recall_watch.py sources                    # compares sources wit
 python scripts/recall_watch.py publish --repo OWNER/REPO --dry-run
 ```
 
-After re-verifying a changed source, refresh the stored facts with `python scripts/recall_watch.py sources --write` and update `last_verified` in the index. Run the same command when you add a source-reviewed entry, so its sources are compared from then on. A source that cannot be read during `--write` keeps its stored facts. To look further back, run the workflow manually with an earlier `since` date and a higher `limit`. Each notice takes a few seconds because requests are spaced out.
+After re-verifying a changed source, refresh the stored facts with `python scripts/recall_watch.py sources --write` and update `last_verified` in the index. Run the same command when you add a source-reviewed entry, so its sources are compared from then on. A source that cannot be read during `--write` keeps its stored facts. If you cannot run the command, the workflow run's summary lists the same data for new and changed sources under "Facts to store"; after verifying the sources, copy it into `data/known-issues/source-facts.json` in a pull request. To look further back, run the workflow manually with an earlier `since` date and a higher `limit`. Each notice takes a few seconds because requests are spaced out.
 
 Tests run offline against real MLIT tables saved in `tests/fixtures/recall-watch/`: `python -m unittest discover -s tests -p "test_recall_watch.py"`.

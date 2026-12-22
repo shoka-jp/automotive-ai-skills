@@ -207,6 +207,21 @@ class Facts(unittest.TestCase):
         quiet = {**result, 'sources': result['sources'][:1]}
         self.assertEqual(rw.publish_sources(quiet, 'owner/repo', dry_run=True), [])
 
+    def test_facts_to_store_match_what_write_would_store(self):
+        read = lambda url, status, *facts: {'url': url, 'entries': ['e1'], 'status': status, 'digest': 'd', 'facts': list(facts)}
+        result = {'generated': 'now', 'stale': [], 'sources': [
+            read('https://a.example/new', 'new', 'count:10', 'date:2026-01-02'),
+            read('https://a.example/changed', 'changed', 'count:12'),
+            read('https://a.example/same', 'same', 'count:9'),
+            {'url': 'https://a.example/down', 'entries': ['e1'], 'status': 'error', 'error': 'HTTPError: 503'}]}
+        printed = json.loads(rw.facts_to_store(result).split('```json\n')[1].split('\n```')[0])
+        written = rw.facts_file(result)
+        self.assertEqual(sorted(printed), ['https://a.example/changed', 'https://a.example/new'])
+        self.assertEqual(printed, {url: written[url] for url in printed})
+        # The issue text stays short: it lists the sources, not their facts.
+        self.assertNotIn('count:10', rw.sources_report(result))
+        self.assertEqual(rw.facts_to_store({'sources': result['sources'][2:]}), '')
+
     def test_listing_pages_only_checked_for_availability(self):
         self.assertTrue(rw.listing_page('https://www.nissan.co.jp/RECALL/'))
         self.assertFalse(rw.listing_page('https://www.nissan.co.jp/RECALL/DATA/report5350.html'))

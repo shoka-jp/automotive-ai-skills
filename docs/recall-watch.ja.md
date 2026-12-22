@@ -49,6 +49,6 @@ python scripts/recall_watch.py sources                    # 出典を保存済�
 python scripts/recall_watch.py publish --repo OWNER/REPO --dry-run
 ```
 
-変わった出典を確認し直したら、`python scripts/recall_watch.py sources --write` で保存済みの情報を更新し、index の `last_verified` も更新します。出典確認済みの資料を追加したときも同じコマンドを実行すると、それ以降その出典が比較されます。`--write` の実行時に読めなかった出典は、保存済みの情報をそのまま残します。過去の届出までさかのぼる場合は、ワークフローを手動で実行し、`since` を早い日付に、`limit` を大きくします。アクセスの間隔を空けているため、1件あたり数秒かかります。
+変わった出典を確認し直したら、`python scripts/recall_watch.py sources --write` で保存済みの情報を更新し、index の `last_verified` も更新します。出典確認済みの資料を追加したときも同じコマンドを実行すると、それ以降その出典が比較されます。`--write` の実行時に読めなかった出典は、保存済みの情報をそのまま残します。コマンドを実行できない場合は、ワークフローの実行結果の概要（Summary）にある「Facts to store」に、新しい出典と変わった出典の同じデータが表示されます。出典を確認したうえで、プルリクエストで `data/known-issues/source-facts.json` に書き写してください。過去の届出までさかのぼる場合は、ワークフローを手動で実行し、`since` を早い日付に、`limit` を大きくします。アクセスの間隔を空けているため、1件あたり数秒かかります。
 
 テストは `tests/fixtures/recall-watch/` に保存した実際の国交省の一覧表を使い、ネットワークなしで実行します：`python -m unittest discover -s tests -p "test_recall_watch.py"`。
