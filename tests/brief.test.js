@@ -385,8 +385,8 @@ test('Honda recall 5823 (redo of faulty fuel-pump recall work) joins the six fue
   for (const [vehicle, first] of [['nbox', 'honda-nbox-jf3-jf4-fuel-pump'], ['fit-gk-gp', 'honda-fit-gk-gp-fuel-pump'],
     ['freed-gb', 'honda-freed-gb5-gb8-fuel-pump'], ['vezel-ru', 'honda-vezel-ru-fuel-pump'],
     ['nwgn-jh', 'honda-nwgn-jh-fuel-pump'], ['stepwgn-rp', 'honda-stepwgn-rp-fuel-pump']]) {
-    // The i-DCD recalls of the Fit and Vezel hybrids were filed before it.
-    assert.equal(ids(vehicle).filter(id => id !== 'honda-idcd-dct-judder')[0], first, vehicle);
+    // The i-DCD recalls (2013 to 2015) and the seat belt recall 4755 (2020) were filed before it.
+    assert.equal(ids(vehicle).filter(id => !['honda-idcd-dct-judder', 'honda-rear-seat-belt-retractor'].includes(id))[0], first, vehicle);
     // Only the N-WGN profile has a later notice (5927, see its own test).
     assert.equal(ids(vehicle).at(vehicle === 'nwgn-jh' ? -2 : -1), 'honda-fuel-pump-recall-rework', vehicle);
   }
@@ -546,8 +546,39 @@ test('the i-DCD entry covers the Fit and Vezel hybrids from 2013 and leaves the 
   }
   assert.ok(!has(select('DAA-GP5', 2014, 'other').references));
 });
+test('Honda recall 4755 (rear seat belts) covers every code of the Step WGN, Fit and Vezel profiles, but only builds of 2019', () => {
+  const entry = 'honda-rear-seat-belt-retractor';
+  const select = (vehicle, year, market = 'Japan') => selectReferences(data, { vehicle, year: String(year), market });
+  const has = rows => rows.some(x => x.id === entry);
+  // All 23 rows were built from 2019-08-22 to 2019-09-13.
+  for (const type of ['DBA-RP1', 'DBA-RP2', 'DBA-RP3', 'DBA-RP4', '6AA-RP5', 'DBA-GK3', 'DBA-GK4', 'DBA-GK5', 'DBA-GK6', 'DAA-GP5', 'DAA-GP6',
+    'DBA-RU1', 'DBA-RU2', 'DAA-RU3', 'DAA-RU4']) {
+    assert.ok(has(select(type, 2019).references), type);
+    assert.ok(!has(select(type, 2018).references) && has(select(type, 2018).omitted), type);
+    assert.ok(!has(select(type, 2020).references), type);
+  }
+  assert.ok(!has(select('DBA-RP3', 2019, 'other').references));
+  // Filing order: i-DCD recalls (2013 to 2015), 4755 (2020), fuel pump recall 5423 (2023).
+  assert.deepEqual(data.profiles.find(p => p.id === 'fit-gk-gp').entry_ids.slice(0, 3), ['honda-idcd-dct-judder', entry, 'honda-fit-gk-gp-fuel-pump']);
+  const { en, ja } = data.entries[entry].localized;
+  assert.match(en.title, /\(belt may not lock\)$/);
+  assert.match(ja.title, /（ベルトがロックしないおそれ）$/);
+  assert.match(en.checks[0], /^First, enter the chassis number in Honda's recall lookup and look for recall 4755/);
+  assert.match(ja.checks[0], /^まず、ホンダのリコール検索に車台番号を入力し、リコール4755を探す/);
+  for (const [lang, ...patterns] of [
+    ['en', /Notice IDs: 4755/, /a sticker "No\.4755" near the striker of the driver's door\. Only repairs up to 2020-10-31 left such a sticker/,
+      /yellow paint on a bolt at the driver's door/, /leave the rear seats empty, and do not fasten a child seat with a rear belt/,
+      /If it locks, recall 4755 can still be open/, /built from 22 August to 13 September 2019/],
+    ['ja', /届出番号: 4755/, /「No\.4755」のステッカーである。このステッカーが貼られたのは、2020年10月31日までの改善だけ/,
+      /運転席ドアのボルトに付ける、黄色いペイント/, /後席には誰も乗せず、後席のベルトでチャイルドシートを固定することもしない/,
+      /ロックしても、リコール4755が済んだとは限らない/, /2019年8月22日〜9月13日に作られ/]]) {
+    const brief = makeBrief(data, { vehicle: 'DBA-RP3', year: '2019', market: 'Japan', task: 'buy', lang }, options);
+    for (const text of [brief.text, brief.worksheetText]) for (const pattern of patterns) assert.match(text, pattern);
+  }
+});
 test('Honda improvement measures 683, 684 and 693 (brake operating simulator) cover only the hybrid codes and the years of the rows', () => {
-  const entry = 'honda-brake-operating-simulator', rework = 'honda-fuel-pump-recall-rework', idcd = 'honda-idcd-dct-judder';
+  const entry = 'honda-brake-operating-simulator', rework = 'honda-fuel-pump-recall-rework';
+  const older = ['honda-idcd-dct-judder', 'honda-rear-seat-belt-retractor'];
   const select = (vehicle, year) => selectReferences(data, { vehicle, year: year && String(year), market: 'Japan' });
   const ids = (...args) => select(...args).references.map(x => x.id);
   // Rows: GP5/GP6 2018-07 to 2019-09, GB7/GB8 2018-07 to 2022-02, RU3/RU4 2018-07 to 2021-02, RP5 2018-07 to 2021-12.
@@ -555,8 +586,8 @@ test('Honda improvement measures 683, 684 and 693 (brake operating simulator) co
     ['honda-freed-gb5-gb8-fuel-pump', 2022, 'DAA-GB7', '6AA-GB7', '6AA-GB8'],
     ['honda-vezel-ru-fuel-pump', 2021, 'DAA-RU3', '6AA-RU3', '6AA-RU4'], ['honda-stepwgn-rp-fuel-pump', 2021, '6AA-RP5']]) {
     for (const code of codes) {
-      // The older i-DCD entry of the Fit and Vezel has its own test.
-      const others = rows => rows.map(x => x.id).filter(id => id !== idcd);
+      // The older notices of these models have their own tests.
+      const others = rows => rows.map(x => x.id).filter(id => !older.includes(id));
       assert.deepEqual(others(select(code, 2017).references), [pump, rework], code);
       for (const year of [2018, 2019]) assert.deepEqual(others(select(code, year).references), [pump, entry, rework], code + '/' + year);
       // The fuel pump recalls end with 2019 builds: for later cars they are named, not attached.

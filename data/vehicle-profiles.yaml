@@ -594,6 +594,7 @@ profiles:
     - 2019
   entry_ids:
   - honda-idcd-dct-judder
+  - honda-rear-seat-belt-retractor
   - honda-fit-gk-gp-fuel-pump
   - honda-brake-operating-simulator
   - honda-fuel-pump-recall-rework
@@ -609,6 +610,32 @@ profiles:
       years:
       - 2014
       - 2017
+    # 4755 rows: built 2019-08-22 to 2019-09-13 only.
+    honda-rear-seat-belt-retractor:
+    - code: GK3
+      years:
+      - 2019
+      - 2019
+    - code: GK4
+      years:
+      - 2019
+      - 2019
+    - code: GK5
+      years:
+      - 2019
+      - 2019
+    - code: GK6
+      years:
+      - 2019
+      - 2019
+    - code: GP5
+      years:
+      - 2019
+      - 2019
+    - code: GP6
+      years:
+      - 2019
+      - 2019
     # Recall 5423 has rows from June 2017 to September 2019.
     honda-fit-gk-gp-fuel-pump:
     - code: GK3
@@ -780,6 +807,7 @@ profiles:
     - 2021
   entry_ids:
   - honda-idcd-dct-judder
+  - honda-rear-seat-belt-retractor
   - honda-vezel-ru-fuel-pump
   - honda-brake-operating-simulator
   - honda-fuel-pump-recall-rework
@@ -794,6 +822,24 @@ profiles:
       years:
       - 2013
       - 2018
+    # 4755 rows: built 2019-08-22 to 2019-09-13 only.
+    honda-rear-seat-belt-retractor:
+    - code: RU1
+      years:
+      - 2019
+      - 2019
+    - code: RU2
+      years:
+      - 2019
+      - 2019
+    - code: RU3
+      years:
+      - 2019
+      - 2019
+    - code: RU4
+      years:
+      - 2019
+      - 2019
     # The two fuel pump recalls list builds of 2017 to 2019. The later years belong to
     # improvement measure 683, which lists the hybrid codes only.
     honda-vezel-ru-fuel-pump:
@@ -979,10 +1025,33 @@ profiles:
     - 2017
     - 2021
   entry_ids:
+  - honda-rear-seat-belt-retractor
   - honda-stepwgn-rp-fuel-pump
   - honda-brake-operating-simulator
   - honda-fuel-pump-recall-rework
   entry_windows:
+    # 4755 rows: built 2019-08-22 to 2019-09-13 only.
+    honda-rear-seat-belt-retractor:
+    - code: RP1
+      years:
+      - 2019
+      - 2019
+    - code: RP2
+      years:
+      - 2019
+      - 2019
+    - code: RP3
+      years:
+      - 2019
+      - 2019
+    - code: RP4
+      years:
+      - 2019
+      - 2019
+    - code: RP5
+      years:
+      - 2019
+      - 2019
     # The two fuel pump recalls list builds of 2017 to 2019. The later years belong to
     # improvement measure 683, which lists the hybrid codes only.
     honda-stepwgn-rp-fuel-pump:

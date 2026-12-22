@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "library_entry_count": 56,
+  "library_entry_count": 57,
   "profiles": [
     {
       "id": "nbox",
@@ -905,6 +905,7 @@
       ],
       "entry_ids": [
         "honda-idcd-dct-judder",
+        "honda-rear-seat-belt-retractor",
         "honda-fit-gk-gp-fuel-pump",
         "honda-brake-operating-simulator",
         "honda-fuel-pump-recall-rework"
@@ -923,6 +924,50 @@
             "years": [
               2014,
               2017
+            ]
+          }
+        ],
+        "honda-rear-seat-belt-retractor": [
+          {
+            "code": "GK3",
+            "years": [
+              2019,
+              2019
+            ]
+          },
+          {
+            "code": "GK4",
+            "years": [
+              2019,
+              2019
+            ]
+          },
+          {
+            "code": "GK5",
+            "years": [
+              2019,
+              2019
+            ]
+          },
+          {
+            "code": "GK6",
+            "years": [
+              2019,
+              2019
+            ]
+          },
+          {
+            "code": "GP5",
+            "years": [
+              2019,
+              2019
+            ]
+          },
+          {
+            "code": "GP6",
+            "years": [
+              2019,
+              2019
             ]
           }
         ],
@@ -1204,6 +1249,7 @@
       ],
       "entry_ids": [
         "honda-idcd-dct-judder",
+        "honda-rear-seat-belt-retractor",
         "honda-vezel-ru-fuel-pump",
         "honda-brake-operating-simulator",
         "honda-fuel-pump-recall-rework"
@@ -1222,6 +1268,36 @@
             "years": [
               2013,
               2018
+            ]
+          }
+        ],
+        "honda-rear-seat-belt-retractor": [
+          {
+            "code": "RU1",
+            "years": [
+              2019,
+              2019
+            ]
+          },
+          {
+            "code": "RU2",
+            "years": [
+              2019,
+              2019
+            ]
+          },
+          {
+            "code": "RU3",
+            "years": [
+              2019,
+              2019
+            ]
+          },
+          {
+            "code": "RU4",
+            "years": [
+              2019,
+              2019
             ]
           }
         ],
@@ -1515,11 +1591,49 @@
         }
       ],
       "entry_ids": [
+        "honda-rear-seat-belt-retractor",
         "honda-stepwgn-rp-fuel-pump",
         "honda-brake-operating-simulator",
         "honda-fuel-pump-recall-rework"
       ],
       "entry_windows": {
+        "honda-rear-seat-belt-retractor": [
+          {
+            "code": "RP1",
+            "years": [
+              2019,
+              2019
+            ]
+          },
+          {
+            "code": "RP2",
+            "years": [
+              2019,
+              2019
+            ]
+          },
+          {
+            "code": "RP3",
+            "years": [
+              2019,
+              2019
+            ]
+          },
+          {
+            "code": "RP4",
+            "years": [
+              2019,
+              2019
+            ]
+          },
+          {
+            "code": "RP5",
+            "years": [
+              2019,
+              2019
+            ]
+          }
+        ],
         "honda-stepwgn-rp-fuel-pump": [
           {
             "code": "RP1",
@@ -3842,6 +3956,51 @@
             "「トランスミッション高温」と出たら、安全な場所に止めてハザードランプを点け、エンジンをかけたまま変速機を冷やす。メッセージが消えた後も販売店で点検を受けるように、ホンダは案内している。渋滞の上り坂でクラッチを熱くしないためには、ブレーキで止まる。アクセルでのろのろ進んだり、車を止めておいたりしない。",
             "走行中にエンジンが止まったら、ブレーキペダルにもハンドルにも、いつもよりずっと強い力をかける。重く感じても、どちらも働く。ハザードランプを点け、惰性で行ける範囲の一番安全な場所に止め、全員が車の流れから離れて、ロードサービスを呼ぶ。ブレーキとハンドルについては国土交通省の案内、そのほかは本プロジェクトの助言である。",
             "車台番号が範囲内でも、対象とは限らない。"
+          ]
+        }
+      }
+    },
+    "honda-rear-seat-belt-retractor": {
+      "id": "honda-rear-seat-belt-retractor",
+      "evidence_type": "recall",
+      "campaign_ids": [
+        "4755"
+      ],
+      "source_urls": [
+        "https://www.honda.co.jp/recall/auto/info/200604_4755.html",
+        "https://www.honda.co.jp/content/dam/site/www/recall/cq_img/rc4755.png",
+        "https://renrakuda.mlit.go.jp/renrakuda/ris-detail-car.html?selCarTp=1&model_name=-RP3&id=3004761"
+      ],
+      "last_verified": "2026-12-23",
+      "localized": {
+        "en": {
+          "title": "Honda Step WGN, Fit, Vezel and Civic built in August and September 2019 — rear seat belt recall (belt may not lock)",
+          "path": "data/known-issues/honda-rear-seat-belt-retractor.html",
+          "scope": "- **Vehicles:** Recall 4755 (filed 2020-06-04) covers 8,390 Hondas of 16 types. Step WGN: RP1 (104 cars), RP2 (36), RP3 (2,270), RP4 (440) and RP5 (1,136). Fit: GK3 (2,464), GK4 (313), GK5 (141), GK6 (5), GP5 (318) and GP6 (82). Vezel: RU1 (374), RU2 (46), RU3 (552) and RU4 (69). Civic: FC1 (40).\n- **Engines/components:** The rear seat belts: the reel that winds up the belt and also locks it (the retractor).\n- **Production window:** Step WGN 2019-08-22 to 2019-09-13, Fit 2019-08-26 to 2019-09-13, Vezel 2019-08-30 to 2019-09-05, Civic 2019-09-02 to 2019-09-04; the dates differ a little from type to type. These are build dates, not registration dates. Honda says that some cars inside the chassis ranges are not covered.\n- **Markets:** Japan.",
+          "issue": "A rear seat belt may stay loose at the moment when it should hold. Normally the reel locks as soon as someone pulls the belt out quickly. In some of these cars, a small spring in the locking part is bent, because the assembly equipment was not set up correctly. If the bent spring touches other parts, the belt may not lock.\n\nThe notice speaks only about a belt that is pulled out quickly. It does not say what happens in hard braking or in a crash. This project's advice is not to rely on such a belt: leave the rear seats empty until the recall is done.",
+          "checks": [
+            "First, enter the chassis number in Honda's recall lookup and look for recall 4755. A repair done since 2026-04-01 is shown there as \"実施済\" (done).",
+            "If recall 4755 is listed without \"実施済\", look for proof of an earlier repair: a dealer record with the number 4755, or a sticker \"No.4755\" near the striker of the driver's door. Only repairs up to 2020-10-31 left such a sticker. Without proof, treat the recall as open and have it done before you take the car over. This is this project's advice; the repair is free.",
+            "Honda's drawing for recall 4755 also shows a mark: yellow paint on a bolt at the driver's door. It is the upper one of the bolts that fasten the door check to the door; the door check is the arm that stops the door from opening too far. Paint carries no number, so ask for the dealer's record as well.",
+            "It is no bad sign if the car still has its first rear belts: under recall 4755, the dealer replaces a belt only if its serial number is affected. Ask what the check showed and which belts were replaced.",
+            "Until recall 4755 is done, leave the rear seats empty, and do not fasten a child seat with a rear belt. This is this project's advice; Honda's notice does not say how to use the car until then.",
+            "With the car parked, pull each rear belt out with a quick jerk. It should lock. If it does not, do not use that seat, and have a Honda dealer check the belt. If it locks, recall 4755 can still be open. This is this project's advice.",
+            "Do not go by the model year or the first registration. The covered cars were built from 22 August to 13 September 2019 and can have been registered later. A chassis number inside a range is not proof that the car is covered."
+          ]
+        },
+        "ja": {
+          "title": "ホンダ ステップワゴン・フィット・ヴェゼル・シビック（2019年8月〜9月製作） — 後席シートベルトのリコール（ベルトがロックしないおそれ）",
+          "path": "data/known-issues/honda-rear-seat-belt-retractor.ja.html",
+          "scope": "- **車種:** リコール4755（2020年6月4日届出）の対象は、16型式の8,390台です。ステップワゴンは、RP1（104台）、RP2（36台）、RP3（2,270台）、RP4（440台）、RP5（1,136台）です。フィットは、GK3（2,464台）、GK4（313台）、GK5（141台）、GK6（5台）、GP5（318台）、GP6（82台）です。ヴェゼルは、RU1（374台）、RU2（46台）、RU3（552台）、RU4（69台）です。シビックは、FC1（40台）です。\n- **エンジン/部位:** 後席のシートベルト。ベルトを巻き取り、ロックもする装置（リトラクター）です。\n- **生産時期:** ステップワゴンは2019年8月22日〜9月13日、フィットは8月26日〜9月13日、ヴェゼルは8月30日〜9月5日、シビックは9月2日〜4日です。型式ごとに少しずつ違います。どれも製作日で、登録日ではありません。車台番号の範囲の一部に対象でない車も含まれることを、ホンダは注記しています。\n- **仕向け:** 日本。",
+          "issue": "後席のシートベルトが、体を止めるべきときに緩いままになるおそれがあります。普通なら、ベルトをさっと引くと、巻き取る装置がすぐにロックします。ところが一部の車では、組み立てに使う設備の調整が正しくなかったため、ロックする部分の小さなばねが曲がっています。このばねがほかの部品に当たると、ベルトがロックしないことがあります。\n\n届出が取り上げているのは、ベルトをさっと引いた場合だけです。急ブレーキや衝突のときにどうなるかは、書かれていません。本プロジェクトは、このベルトを当てにしないことを勧めます。改善が済むまで、後席には誰も乗せないでください。",
+          "checks": [
+            "まず、ホンダのリコール検索に車台番号を入力し、リコール4755を探す。2026年4月1日以降に行った改善は「実施済」と表示される。",
+            "4755が「実施済」の表示なしで出てきたら、それより前に改善を受けた証拠を探す。4755の番号が入った販売店の作業記録か、運転席ドアの開口部にある金具の近くに貼られた「No.4755」のステッカーである。このステッカーが貼られたのは、2020年10月31日までの改善だけである。証拠がなければ未実施と考え、引き渡しの前に改善を受けてもらう。これは本プロジェクトの助言である。修理は無料。",
+            "リコール4755の図には、もう1つの目印がある。運転席ドアのボルトに付ける、黄色いペイントである。ドアには、開きすぎを止める腕のような部品（ドアチェッカー）がある。これをドアに留めているボルトのうち、上側のボルトの頭を見る。ペイントには番号がないので、販売店の記録も見せてもらう。",
+            "後席のベルトが最初のままでも、それだけで改善が済んでいないとはいえない。リコール4755で交換するのは、製造番号を調べて、不具合のある番号だったベルトだけである。点検の結果と、どのベルトを交換したかを聞く。",
+            "リコール4755の改善が済むまで、後席には誰も乗せず、後席のベルトでチャイルドシートを固定することもしない。これは本プロジェクトの助言である。改善までの使い方は、ホンダの届出に書かれていない。",
+            "車を止めた状態で、後席のベルトを1本ずつさっと引いてみる。ロックするのが普通である。ロックしなければ、その席を使わず、ホンダの販売店で点検を受ける。ロックしても、リコール4755が済んだとは限らない。これは本プロジェクトの助言である。",
+            "年式や初度登録の時期だけで判断しない。対象の車は2019年8月22日〜9月13日に作られ、登録はそれより後のこともある。車台番号が範囲内でも、対象とは限らない。"
           ]
         }
       }

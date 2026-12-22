@@ -216,6 +216,26 @@ class Matching(unittest.TestCase):
         for number in ('3254', '3278', '3312', '3391', '3457', '3630'):
             self.assertEqual(campaigns[number], ['honda-idcd-dct-judder'], number)
 
+    def test_honda_4755_rows_match_all_codes_of_three_profiles(self):
+        # Rear seat belts, filed 2020-06-04: first and last date of each type over all 23 rows.
+        honda = lambda code, start, end: {**self.row(code, start, end), 'maker': 'ホンダ'}
+        rows = [honda('DBA-RP1', '2019-08-22', '2019-09-06'), honda('DBA-RP2', '2019-08-22', '2019-09-06'),
+                honda('DBA-RP3', '2019-08-22', '2019-09-13'), honda('DBA-RP4', '2019-08-22', '2019-09-12'),
+                honda('6AA-RP5', '2019-08-22', '2019-09-13'), honda('DBA-GK3', '2019-08-26', '2019-09-13'),
+                honda('DBA-GK4', '2019-08-26', '2019-09-09'), honda('DBA-GK5', '2019-08-26', '2019-09-09'),
+                honda('DBA-GK6', '2019-08-29', '2019-09-05'), honda('DAA-GP5', '2019-08-28', '2019-09-09'),
+                honda('DAA-GP6', '2019-08-28', '2019-09-10'), honda('DBA-RU1', '2019-08-30', '2019-09-05'),
+                honda('DBA-RU2', '2019-08-30', '2019-09-05'), honda('DAA-RU3', '2019-08-30', '2019-09-05'),
+                honda('DAA-RU4', '2019-08-30', '2019-09-05')]
+        hits = rw.match_profiles(rows, self.profiles)
+        self.assertEqual({(h['profile'], h['code'], h['overlap']) for h in hits},
+                         {(p, c, True) for p, codes in (('stepwgn-rp', ('RP1', 'RP2', 'RP3', 'RP4', 'RP5')),
+                                                        ('fit-gk-gp', ('GK3', 'GK4', 'GK5', 'GK6', 'GP5', 'GP6')),
+                                                        ('vezel-ru', ('RU1', 'RU2', 'RU3', 'RU4'))) for c in codes})
+        # The Civic row has no profile.
+        self.assertEqual(rw.match_profiles([honda('DBA-FC1', '2019-09-02', '2019-09-04')], self.profiles), [])
+        self.assertEqual(rw.indexed_campaigns(rw.repo_index())['4755'], ['honda-rear-seat-belt-retractor'])
+
     def test_honda_683_rows_match_only_the_hybrid_codes(self):
         # Improvement measure 683 (brake operating simulator): first and last date of each type over all 84 rows.
         honda = lambda code, start, end: {**self.row(code, start, end), 'maker': 'ホンダ'}

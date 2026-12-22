@@ -1342,3 +1342,28 @@ entries:
     files:
       en: nissan-serena-c26-fuel-sensor-pump.md
       ja: nissan-serena-c26-fuel-sensor-pump.ja.md
+  - id: honda-rear-seat-belt-retractor
+    title: Honda Step WGN, Fit, Vezel and Civic built in August and September 2019 — rear seat belt recall (belt may not lock)
+    make: Honda
+    platform: RP1 / RP2 / RP3 / RP4 / RP5 / GK3 / GK4 / GK5 / GK6 / GP5 / GP6 / RU1 / RU2 / RU3 / RU4 / FC1
+    models: Step WGN RP1-RP5, Fit GK3-GK6 / GP5 / GP6, Vezel RU1-RU4, Civic FC1
+    years: 2019 (built 2019-08-22 to 2019-09-13; code-specific subranges only)
+    severity: critical
+    tags:
+    - seat-belt
+    - rear-seat
+    - restraint
+    - recall
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '4755'
+    source_urls:
+    - https://www.honda.co.jp/recall/auto/info/200604_4755.html
+    - https://www.honda.co.jp/content/dam/site/www/recall/cq_img/rc4755.png
+    - https://renrakuda.mlit.go.jp/renrakuda/ris-detail-car.html?selCarTp=1&model_name=-RP3&id=3004761
+    last_verified: '2026-12-23'
+    files:
+      en: honda-rear-seat-belt-retractor.md
+      ja: honda-rear-seat-belt-retractor.ja.md
