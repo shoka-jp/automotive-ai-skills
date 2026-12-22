@@ -216,11 +216,11 @@ test('the explanation of the references that are not attached tells what was com
 });
 test('the overview and the section of a reference show the same numbers, and the section names the others', () => {
   for (const [lang, first, line, others] of [
-    ['en', '(newest first)\n1. Recall 9002 (filed 2018-05-20): Title several\n', 'Notice IDs: 9002 (filed 2018-05-20)\n', '9001, 9003\n'],
+    ['en', ' (newest first)\n1. Recall 9002 (filed 2018-05-20): Title several\n', 'Notice IDs: 9002 (filed 2018-05-20)\n', '9001, 9003\n'],
     ['ja', '（新しい順）\n1. リコール 9002（2018年5月20日届出）：Title several\n', '届出番号: 9002（2018年5月20日届出）\n', '9001, 9003\n']]) {
     const brief = makeBrief(car(), { vehicle: 'made-up', code: 'AA1', year: '2015', market: 'Japan', lang }, options);
     for (const text of [brief.text, brief.worksheetText]) {
-      assert.match(text, new RegExp(`### ${messages[lang].overview} ?${first.replace(/[().]/g, '\\$&')}`));
+      assert.ok(text.includes(`### ${messages[lang].overview}${first}`), text);
       assert.ok(text.includes(`${line}${messages[lang]['other-notices']}: ${others}`), text);
     }
     // Nothing to name when every notice can apply, or when there is no number at all.
@@ -329,6 +329,35 @@ test('recall 5434 has no last build year on an 86 between its two production win
   assert.deepEqual(notices(2014), ['5434 until undefined', '4361 until 2013']);
   for (const year of [2015, 2016]) assert.deepEqual(notices(year), []);
   assert.deepEqual(notices(2020), ['5434 until 2019']);
+});
+test('the CX-7 and the Atenza GH get recall 4291 only with the codes and years of its 18 cars', () => {
+  const both = ['4291', '3938'], first = ['3938'], after = ['3938 until 2009'], bothAfter = ['4291 until 2009', ...after];
+  // 3938 has a row for every code: the CX-7 from October 2006, the Atenza from December 2007 or January 2008, all to 2009.
+  // 4291: ER3P 2006-10-19 to 2008-06-02, GH5FP, GH5FS and GH5FW 2007-12-12 to 2007-12-14, GHEFP 2009-06-09, GHEFW 2007-12-12 to 2009-07-03.
+  const december = { 2007: both, 2008: ['4291 until 2007', '3938'], 2009: first, 2010: after, '': both }, never = { 2008: first, 2009: first, 2010: after, '': first };
+  const expected = {
+    ER3P: { 2006: both, 2007: both, 2008: both, 2009: ['4291 until 2008', '3938'], 2010: after, '': both }, GH5FP: december, GH5FS: december, GH5FW: december,
+    GHEFP: { 2007: first, 2008: first, 2009: both, 2010: bothAfter, '': both }, GHEFW: { 2007: both, 2008: both, 2009: both, 2010: bothAfter, '': both },
+    GHEFS: { 2007: first, ...never }, GH5AP: never, GH5AS: never, GH5AW: never,
+  };
+  for (const [code, years] of Object.entries(expected)) for (const [year, ids] of Object.entries(years)) {
+    assert.deepEqual(shown(code, year, 'mazda-cx7-atenza-gh-takata-passenger-airbag'), ids, code + '/' + year);
+  }
+  for (const code of Object.keys(expected)) assert.equal(shown(code, 2011, 'mazda-cx7-atenza-gh-takata-passenger-airbag'), undefined, code);
+});
+test('the 86 and the BRZ keep recall 5434 for every year, and get its forerunner 4994 only for 2018 builds', () => {
+  const pump = 'subaru-low-pressure-fuel-pump';
+  // An older car can have an affected replacement pump (5434). 4994: ZN6 and ZC6 2018-04-06 to 2018-11-05, no SKE and no GTE row.
+  for (const [code, years] of [['ZN6', [2012, 2013, 2017, 2018, 2019]], ['ZC6', [2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019]]]) {
+    const first = { 2018: ['4994'], 2019: ['4994 until 2018'], '': ['4994'] };
+    for (const year of [...years, '']) assert.deepEqual(shown(code, year, pump), ['5434', ...first[year] ?? []], code + '/' + year);
+    assert.deepEqual(shown(code, 2020, pump), ['5434 until 2019'], code);
+  }
+  for (const code of ['5AA-SKE', '5AA-GTE']) {
+    for (const year of [2018, 2019, '']) assert.deepEqual(shown(code, year, pump), ['5434'], code + '/' + year);
+    assert.deepEqual(shown(code, 2020, pump), ['5434 until 2019'], code);
+    assert.equal(shown(code, 2021, pump), undefined, code);
+  }
 });
 test('a number is left out only with a reason, and never without being named', () => {
   let left = 0, late = 0, away = 0;

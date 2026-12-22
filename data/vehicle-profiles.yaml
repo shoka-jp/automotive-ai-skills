@@ -177,16 +177,39 @@ profiles:
   - LA610S
   market: Japan
   variants:
+  # Outer years of recalls 4471 (to 2016-10-04) and 4470 (to May 2017), both filed on 2019-04-11.
   - code: LA600S
     years:
     - 2013
-    - 2016
+    - 2017
   - code: LA610S
     years:
     - 2013
-    - 2016
+    - 2017
   entry_ids:
   - daihatsu-tanto-la600s-brake-booster-corrosion
+  - daihatsu-tanto-la600s-rear-brake-adjuster
+  entry_windows:
+    # 4471 rows: LA600S 2013-09-26 to 2016-10-04, LA610S 2013-09-27 to 2016-10-04.
+    daihatsu-tanto-la600s-brake-booster-corrosion:
+    - code: LA600S
+      years:
+      - 2013
+      - 2016
+    - code: LA610S
+      years:
+      - 2013
+      - 2016
+    # 4470 rows: LA600S 2016-11-02 to 2017-05-18, LA610S 2016-11-08 to 2017-05-30.
+    daihatsu-tanto-la600s-rear-brake-adjuster:
+    - code: LA600S
+      years:
+      - 2016
+      - 2017
+    - code: LA610S
+      years:
+      - 2016
+      - 2017
 - id: serena
   label:
     en: Nissan Serena C26 family
@@ -239,11 +262,35 @@ profiles:
     - 2015
     - 2016
   entry_ids:
+  - nissan-serena-c26-fuel-sensor-pump
   - nissan-serena-c26-back-door-gas-stay
+  - nissan-serena-c26-hybrid-cvt-belt
   - nissan-serena-c26-eco-motor-bearing
   - nissan-serena-c26-hybrid-eco-motor-bearing
   - nissan-serena-c26-alternator-pulley
   entry_windows:
+    # Rows of 2897, 3248 and 3476 together: from November 2010 (HC26 and HFC26 from 2012-07-03); C26 to 2014-08-26, FC26 to 2012-06-30,
+    # NC26 and FNC26 to 2014-10-21, HC26 to 2014-09-19, HFC26 to 2014-09-12. FPC26 and FNPC26 have no row.
+    nissan-serena-c26-fuel-sensor-pump:
+      '2897':
+      - {code: C26, years: [2010, 2011]}
+      - {code: FC26, years: [2010, 2011]}
+      - {code: NC26, years: [2010, 2011]}
+      - {code: FNC26, years: [2010, 2011]}
+      '3248':
+      - {code: C26, years: [2010, 2013]}
+      - {code: FC26, years: [2010, 2012]}
+      - {code: NC26, years: [2010, 2013]}
+      - {code: FNC26, years: [2010, 2013]}
+      - {code: HC26, years: [2012, 2013]}
+      - {code: HFC26, years: [2012, 2013]}
+      '3476':
+      - {code: C26, years: [2011, 2014]}
+      - {code: FC26, years: [2011, 2012]}
+      - {code: NC26, years: [2010, 2014]}
+      - {code: FNC26, years: [2010, 2014]}
+      - {code: HC26, years: [2012, 2014]}
+      - {code: HFC26, years: [2012, 2014]}
     # 3803 rows: from 2010-11-15 (HC26 and HFC26 from July 2012, FPC26 and FNPC26 from 2015-11-10); FC26 to 2012-06-30,
     # C26, FNC26 and HC26 to 2015-12-25, the others to early January 2016.
     nissan-serena-c26-back-door-gas-stay:
@@ -279,6 +326,16 @@ profiles:
       years:
       - 2015
       - 2016
+    # 4770 rows: HC26 and HFC26 2012-07-03 to 2013-12-02.
+    nissan-serena-c26-hybrid-cvt-belt:
+    - code: HC26
+      years:
+      - 2012
+      - 2013
+    - code: HFC26
+      years:
+      - 2012
+      - 2013
     # 5268 rows: C26 and FC26 to 2012-06-30, NC26 to 2016-06-16, FNC26 to 2016-06-17.
     nissan-serena-c26-eco-motor-bearing:
     - code: C26
@@ -378,7 +435,8 @@ profiles:
   market: Japan
   variants:
   # Recall 4361 lists ZN6 built 2012-03-12 to 2013-07-02; recall 5434 lists
-  # DBA-ZN6 and 4BA-ZN6 built 2017-07-10 to 2019-08-09. ZN6 built between those
+  # DBA-ZN6 and 4BA-ZN6 built 2017-07-10 to 2019-08-09, and its forerunner 4994
+  # DBA-ZN6 built 2018-04-06 to 2018-11-05. ZN6 built between those
   # windows is in neither table (5434 also covers replacement pumps that cannot
   # be traced to a car; see the entry).
   - code: ZN6
@@ -393,18 +451,19 @@ profiles:
   - toyota-86-subaru-brz-valve-spring
   - subaru-low-pressure-fuel-pump
   entry_windows:
-    # 4361 rows: 2012-03-12 to 2013-07-02. 5434 also covers older cars fitted with a replacement pump, so its window
-    # spans the gap: "for cars built up to 2013" would be wrong for an 86 registered in 2014.
+    # 4361 rows: 2012-03-12 to 2013-07-02.
     toyota-86-subaru-brz-valve-spring:
     - code: ZN6
       years:
       - 2012
       - 2013
+    # 5434 rows: 2017-07-10 to 2019-08-09. Older cars can have an affected replacement pump too, so its window spans
+    # the gap. 4994 row: 2018-04-06 to 2018-11-05.
     subaru-low-pressure-fuel-pump:
-    - code: ZN6
-      years:
-      - 2012
-      - 2019
+      '5434':
+      - {code: ZN6, years: [2012, 2019]}
+      '4994':
+      - {code: ZN6, years: [2018, 2018]}
 - id: brz
   label:
     en: Subaru BRZ ZC6
@@ -418,7 +477,7 @@ profiles:
   # Recall 4361 lists ZC6 built 2012-03-09 to 2013-07-02; recall 5434 lists
   # DBA-ZC6 and 4BA-ZC6 built 2017-07-10 to 2019-08-07, and 64 DBA-ZC6 built
   # 2012-03-13 to 2017-06-19 identified as possibly fitted with an affected
-  # replacement pump.
+  # replacement pump. Its forerunner 4994 lists DBA-ZC6 built 2018-04-06 to 2018-11-05.
   - code: ZC6
     years:
     - 2012
@@ -427,12 +486,19 @@ profiles:
   - toyota-86-subaru-brz-valve-spring
   - subaru-low-pressure-fuel-pump
   entry_windows:
-    # 4361 rows: 2012-03-09 to 2013-07-02. 5434 also covers older cars fitted with a replacement pump, so it has no window.
+    # 4361 rows: 2012-03-09 to 2013-07-02.
     toyota-86-subaru-brz-valve-spring:
     - code: ZC6
       years:
       - 2012
       - 2013
+    # 5434 rows: 2017-07-10 to 2019-08-07, and 64 older cars that may have an affected replacement pump. Other such pumps
+    # cannot be traced, so its window has every year of the profile. 4994 row: 2018-04-06 to 2018-11-05.
+    subaru-low-pressure-fuel-pump:
+      '5434':
+      - {code: ZC6, years: [2012, 2019]}
+      '4994':
+      - {code: ZC6, years: [2018, 2018]}
 - id: stepwgn
   label:
     en: Honda Step WGN RK
@@ -486,6 +552,18 @@ profiles:
     - 2021
   entry_ids:
   - toyota-aqua-nhp10-brake-actuator
+  - toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter
+  entry_windows:
+    # 4522 rows: NHP10 and NHP10H share two chassis ranges, 2018-02-06 to 2018-10-12 and 2018-08-10 to 2018-10-31.
+    toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter:
+    - code: NHP10
+      years:
+      - 2018
+      - 2018
+    - code: NHP10H
+      years:
+      - 2018
+      - 2018
 - id: prius-50
   label:
     en: Toyota Prius ZVW50/ZVW51/ZVW55
@@ -574,8 +652,22 @@ profiles:
     - 2019
   entry_ids:
   - honda-fit-gk-gp-fuel-pump
+  - honda-brake-operating-simulator
   - honda-fuel-pump-recall-rework
   entry_windows:
+    # Improvement measure 683 lists the hybrid codes only, from July 2018.
+    honda-brake-operating-simulator:
+      改-683:
+      - {code: GP5, years: [2018, 2019]}
+      - {code: GP6, years: [2018, 2019]}
+      改-693:
+      - {code: GP5, years: [2018, 2019]}
+      - {code: GP6, years: [2018, 2019]}
+      改-661:
+      - {code: GP5, years: [2018, 2019]}
+      - {code: GP6, years: [2018, 2019]}
+      改-684: []
+      改-662: []
     # 5823 has no GK6 row.
     honda-fuel-pump-recall-rework:
     - code: GK3
@@ -624,14 +716,64 @@ profiles:
   - code: GB7
     years:
     - 2017
-    - 2019
+    - 2022
   - code: GB8
     years:
     - 2017
-    - 2019
+    - 2022
   entry_ids:
   - honda-freed-gb5-gb8-fuel-pump
+  - honda-brake-operating-simulator
   - honda-fuel-pump-recall-rework
+  entry_windows:
+    # The two fuel pump recalls list builds of 2017 to 2019. The later years belong to
+    # improvement measure 683, which lists the hybrid codes only.
+    honda-freed-gb5-gb8-fuel-pump:
+    - code: GB5
+      years:
+      - 2017
+      - 2019
+    - code: GB6
+      years:
+      - 2017
+      - 2019
+    - code: GB7
+      years:
+      - 2017
+      - 2019
+    - code: GB8
+      years:
+      - 2017
+      - 2019
+    honda-brake-operating-simulator:
+      改-683:
+      - {code: GB7, years: [2018, 2022]}
+      - {code: GB8, years: [2018, 2022]}
+      改-693:
+      - {code: GB7, years: [2018, 2022]}
+      - {code: GB8, years: [2018, 2022]}
+      改-661:
+      - {code: GB7, years: [2018, 2022]}
+      - {code: GB8, years: [2018, 2022]}
+      改-684: []
+      改-662: []
+    honda-fuel-pump-recall-rework:
+    - code: GB5
+      years:
+      - 2017
+      - 2019
+    - code: GB6
+      years:
+      - 2017
+      - 2019
+    - code: GB7
+      years:
+      - 2017
+      - 2019
+    - code: GB8
+      years:
+      - 2017
+      - 2019
 - id: vezel-ru
   label:
     en: Honda Vezel RU1–RU4
@@ -657,14 +799,64 @@ profiles:
   - code: RU3
     years:
     - 2017
-    - 2019
+    - 2021
   - code: RU4
     years:
     - 2017
-    - 2019
+    - 2021
   entry_ids:
   - honda-vezel-ru-fuel-pump
+  - honda-brake-operating-simulator
   - honda-fuel-pump-recall-rework
+  entry_windows:
+    # The two fuel pump recalls list builds of 2017 to 2019. The later years belong to
+    # improvement measure 683, which lists the hybrid codes only.
+    honda-vezel-ru-fuel-pump:
+    - code: RU1
+      years:
+      - 2017
+      - 2019
+    - code: RU2
+      years:
+      - 2017
+      - 2019
+    - code: RU3
+      years:
+      - 2017
+      - 2019
+    - code: RU4
+      years:
+      - 2017
+      - 2019
+    honda-brake-operating-simulator:
+      改-683:
+      - {code: RU3, years: [2018, 2021]}
+      - {code: RU4, years: [2018, 2021]}
+      改-693:
+      - {code: RU3, years: [2018, 2021]}
+      - {code: RU4, years: [2018, 2021]}
+      改-661:
+      - {code: RU3, years: [2018, 2021]}
+      - {code: RU4, years: [2018, 2021]}
+      改-684: []
+      改-662: []
+    honda-fuel-pump-recall-rework:
+    - code: RU1
+      years:
+      - 2017
+      - 2019
+    - code: RU2
+      years:
+      - 2017
+      - 2019
+    - code: RU3
+      years:
+      - 2017
+      - 2019
+    - code: RU4
+      years:
+      - 2017
+      - 2019
 - id: nwgn-jh
   label:
     en: Honda N-WGN JH1–JH4
@@ -803,10 +995,65 @@ profiles:
   - code: RP5
     years:
     - 2017
-    - 2019
+    - 2021
   entry_ids:
   - honda-stepwgn-rp-fuel-pump
+  - honda-brake-operating-simulator
   - honda-fuel-pump-recall-rework
+  entry_windows:
+    # The two fuel pump recalls list builds of 2017 to 2019. The later years belong to
+    # improvement measure 683, which lists the hybrid codes only.
+    honda-stepwgn-rp-fuel-pump:
+    - code: RP1
+      years:
+      - 2017
+      - 2019
+    - code: RP2
+      years:
+      - 2017
+      - 2019
+    - code: RP3
+      years:
+      - 2017
+      - 2019
+    - code: RP4
+      years:
+      - 2017
+      - 2019
+    - code: RP5
+      years:
+      - 2017
+      - 2019
+    honda-brake-operating-simulator:
+      改-683:
+      - {code: RP5, years: [2018, 2021]}
+      改-693:
+      - {code: RP5, years: [2018, 2021]}
+      改-661:
+      - {code: RP5, years: [2018, 2021]}
+      改-684: []
+      改-662: []
+    honda-fuel-pump-recall-rework:
+    - code: RP1
+      years:
+      - 2017
+      - 2019
+    - code: RP2
+      years:
+      - 2017
+      - 2019
+    - code: RP3
+      years:
+      - 2017
+      - 2019
+    - code: RP4
+      years:
+      - 2017
+      - 2019
+    - code: RP5
+      years:
+      - 2017
+      - 2019
 - id: sienta-170
   label:
     en: Toyota Sienta 170 series
@@ -844,6 +1091,14 @@ profiles:
     - 2021
   entry_ids:
   - toyota-sienta-170-parking-brake-pillar-clip
+  - toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter
+  entry_windows:
+    # 4522 row: NHP170G (hybrid) 2018-02-06 to 2018-09-17. The petrol codes have no row.
+    toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter:
+    - code: NHP170G
+      years:
+      - 2018
+      - 2018
 - id: spacia-mk53s
   label:
     en: Suzuki Spacia MK53S
@@ -1140,9 +1395,22 @@ profiles:
   entry_ids:
   - subaru-low-pressure-fuel-pump
   - subaru-e-boxer-belt-tensioner
+  - subaru-forester-ske-xv-gte-pcv-valve
+  - subaru-forester-ske-xv-gte-rear-stabilizer-bolts
   entry_windows:
-    # 5434 row: SKE 2018-08-24 to 2019-08-03.
+    # 5434 row: SKE 2018-08-24 to 2019-08-03. 4994 has no SKE row: its only Forester is the SJG.
     subaru-low-pressure-fuel-pump:
+      '5434':
+      - {code: SKE, years: [2018, 2019]}
+      '4994': []
+    # 4612 row: SKE 2018-08-24 to 2018-10-17.
+    subaru-forester-ske-xv-gte-pcv-valve:
+    - code: SKE
+      years:
+      - 2018
+      - 2018
+    # 4937 row: SKE 2018-08-24 to 2019-05-07.
+    subaru-forester-ske-xv-gte-rear-stabilizer-bolts:
     - code: SKE
       years:
       - 2018
@@ -1170,9 +1438,22 @@ profiles:
   entry_ids:
   - subaru-low-pressure-fuel-pump
   - subaru-e-boxer-belt-tensioner
+  - subaru-forester-ske-xv-gte-pcv-valve
+  - subaru-forester-ske-xv-gte-rear-stabilizer-bolts
   entry_windows:
-    # 5434 row: XV GTE 2018-09-12 to 2019-07-31.
+    # 5434 row: XV GTE 2018-09-12 to 2019-07-31. 4994 has no GTE row: it lists no XV.
     subaru-low-pressure-fuel-pump:
+      '5434':
+      - {code: GTE, years: [2018, 2019]}
+      '4994': []
+    # 4612 row: XV GTE 2018-09-12 to 2018-10-16.
+    subaru-forester-ske-xv-gte-pcv-valve:
+    - code: GTE
+      years:
+      - 2018
+      - 2018
+    # 4937 row: XV GTE 2018-09-12 to 2019-05-08.
+    subaru-forester-ske-xv-gte-rear-stabilizer-bolts:
     - code: GTE
       years:
       - 2018
@@ -1262,13 +1543,21 @@ profiles:
   - ER3P
   market: Japan
   variants:
-  # Recall 5920 lists CBA-ER3P built 2006-10-19 to 2009-07-24.
+  # Recalls 3938 and 5920 both list CBA-ER3P built 2006-10-19 to 2009-07-24; the nine cars of 4291 lie inside.
   - code: ER3P
     years:
     - 2006
     - 2009
   entry_ids:
+  - mazda-cx7-atenza-gh-takata-passenger-airbag
   - mazda-rx8-atenza-cx7-airbag-inflator
+  entry_windows:
+    # 3938 row: 2006-10-19 to 2009-07-24. 4291 row: 2006-10-19 to 2008-06-02.
+    mazda-cx7-atenza-gh-takata-passenger-airbag:
+      '3938':
+      - {code: ER3P, years: [2006, 2009]}
+      '4291':
+      - {code: ER3P, years: [2006, 2008]}
 - id: atenza-gg-gy
   label:
     en: Mazda Atenza GG/GY
@@ -1381,7 +1670,7 @@ profiles:
   market: Japan
   variants:
   # Outer years of recalls 3877 (S and W codes, to 2012 except GHEFS), 5013 (GH5AP, GH5AS and GH5AW, to 2012)
-  # and 5920 (all nine codes, to December 2009).
+  # and of the passenger airbag recalls 3938 and 5920 (all nine codes, to December 2009).
   - code: GH5AP
     years:
     - 2008
@@ -1421,6 +1710,7 @@ profiles:
   entry_ids:
   - mazda-cx5-atenza-gh-rear-gate-gas-stay
   - mazda-rx8-atenza-fuel-tank-pump-ring
+  - mazda-cx7-atenza-gh-takata-passenger-airbag
   - mazda-rx8-atenza-cx7-airbag-inflator
   entry_windows:
     # 3877 rows: GH5AS and GH5AW 2008-01-15 to June 2012; GH5FS, GH5FW and GHEFW December 2007 to September 2012;
@@ -1457,6 +1747,25 @@ profiles:
       - {code: GH5AP, years: [2008, 2012]}
       - {code: GH5AS, years: [2008, 2012]}
       - {code: GH5AW, years: [2008, 2012]}
+    # 3938 rows: GH5AP, GH5AS and GH5AW from January 2008, the other codes from December 2007, all to December 2009.
+    # 4291 rows, nine cars in all: GH5FP, GH5FS and GH5FW 2007-12-12 to 2007-12-14, GHEFP 2009-06-09, GHEFW 2007-12-12 to 2009-07-03.
+    mazda-cx7-atenza-gh-takata-passenger-airbag:
+      '3938':
+      - {code: GH5AP, years: [2008, 2009]}
+      - {code: GH5AS, years: [2008, 2009]}
+      - {code: GH5AW, years: [2008, 2009]}
+      - {code: GH5FP, years: [2007, 2009]}
+      - {code: GH5FS, years: [2007, 2009]}
+      - {code: GH5FW, years: [2007, 2009]}
+      - {code: GHEFP, years: [2007, 2009]}
+      - {code: GHEFS, years: [2007, 2009]}
+      - {code: GHEFW, years: [2007, 2009]}
+      '4291':
+      - {code: GH5FP, years: [2007, 2007]}
+      - {code: GH5FS, years: [2007, 2007]}
+      - {code: GH5FW, years: [2007, 2007]}
+      - {code: GHEFP, years: [2009, 2009]}
+      - {code: GHEFW, years: [2007, 2009]}
     # 5920 rows: GH5AP, GH5AS and GH5AW from 2008-01-15, the other codes from December 2007, all to December 2009.
     mazda-rx8-atenza-cx7-airbag-inflator:
     - code: GH5AP

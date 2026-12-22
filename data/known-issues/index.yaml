@@ -760,12 +760,16 @@ entries:
     - Japan
     evidence_type: recall
     campaign_ids:
+    - '4994'
     - '5434'
     filed:
+      '4994': '2021-07-29'
       '5434': '2024-01-26'
     source_urls:
     - https://www.subaru.co.jp/pdf/recall/2024_0126_1r_2024-01-22-110344_2024-02-02-113531.pdf
     - https://toyota.jp/recall/2024/0126.html
+    - https://www.subaru.co.jp/recall/data/21-07-29.html
+    - https://toyota.jp/recall/2021/0729_1.html
     - https://www.mlit.go.jp/report/press/content/R5434_ichiranhyou.pdf
     - https://www.mlit.go.jp/report/press/content/001416826.pdf
     last_verified: '2026-11-29'
@@ -1309,3 +1313,233 @@ entries:
     files:
       en: mazda-rx8-atenza-gg-gy-takata-airbags.md
       ja: mazda-rx8-atenza-gg-gy-takata-airbags.ja.md
+  - id: mazda-cx7-atenza-gh-takata-passenger-airbag
+    title: Mazda CX-7 ER3P and Atenza GH — Takata recalls of the passenger airbag (inflator may break)
+    make: Mazda
+    platform: ER3P / GH5AP / GH5AS / GH5AW / GH5FP / GH5FS / GH5FW / GHEFP / GHEFS / GHEFW
+    models: CX-7 ER3P; Atenza GH built up to December 2009
+    years: 2006-2009 (code-specific subranges)
+    severity: critical
+    tags:
+    - airbag
+    - inflator
+    - recall
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '3938'
+    - '4291'
+    filed:
+      '3938': '2016-11-25'
+      '4291': '2018-06-28'
+    source_urls:
+    - https://www2.mazda.co.jp/service/recall/ra/20161122107/
+    - https://www2.mazda.co.jp/service/recall/ra/20180621002/
+    - https://www2.mazda.co.jp/service/recall/oa/20170918004/
+    last_verified: '2026-12-23'
+    files:
+      en: mazda-cx7-atenza-gh-takata-passenger-airbag.md
+      ja: mazda-cx7-atenza-gh-takata-passenger-airbag.ja.md
+  - id: subaru-forester-ske-xv-gte-rear-stabilizer-bolts
+    title: Subaru Forester SKE and XV GTE — rear stabilizer bolt recall (bolts may drop out, bracket may damage nearby parts)
+    make: Subaru
+    platform: 5AA-SKE / 5AA-GTE
+    models: Forester SKE; XV GTE
+    years: 2018-2019 (code-specific subranges)
+    severity: major
+    tags:
+    - suspension
+    - stabilizer
+    - recall
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '4937'
+    filed:
+      '4937': '2021-04-15'
+    source_urls:
+    - https://www.subaru.co.jp/recall/data/21-04-15-02.html
+    last_verified: '2026-12-23'
+    files:
+      en: subaru-forester-ske-xv-gte-rear-stabilizer-bolts.md
+      ja: subaru-forester-ske-xv-gte-rear-stabilizer-bolts.ja.md
+  - id: daihatsu-tanto-la600s-rear-brake-adjuster
+    title: Daihatsu Tanto LA600S/LA610S — rear drum brake adjuster recall (automatic adjustment may stop working)
+    make: Daihatsu
+    platform: LA600S / LA610S
+    models: Tanto
+    years: 2016-2017 (code-specific subranges)
+    severity: major
+    tags:
+    - brakes
+    - drum-brake
+    - recall
+    - kei-car
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '4470'
+    filed:
+      '4470': '2019-04-11'
+    source_urls:
+    - https://www.daihatsu.co.jp/info/recall/99274.htm
+    last_verified: '2026-12-23'
+    files:
+      en: daihatsu-tanto-la600s-rear-brake-adjuster.md
+      ja: daihatsu-tanto-la600s-rear-brake-adjuster.ja.md
+  - id: toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter
+    title: Toyota Aqua NHP10 and Sienta Hybrid NHP170G built in 2018 — DC-DC converter recall (12 V battery not charged, car may stop)
+    make: Toyota
+    platform: NHP10 / NHP10H / NHP170G
+    models: Aqua; Sienta Hybrid
+    years: 2018 (code-specific subranges)
+    severity: critical
+    tags:
+    - hybrid
+    - dc-dc-converter
+    - 12v-battery
+    - recall
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '4522'
+    filed:
+      '4522': '2019-06-26'
+    source_urls:
+    - https://toyota.jp/recall/2019/0626_3.html
+    last_verified: '2026-12-23'
+    files:
+      en: toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter.md
+      ja: toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter.ja.md
+  - id: subaru-forester-ske-xv-gte-pcv-valve
+    title: Subaru Forester SKE and XV GTE built in 2018 — PCV valve recall (engine burns oil and may stall)
+    make: Subaru
+    platform: 5AA-SKE / 5AA-GTE
+    models: Forester SKE; XV GTE
+    years: 2018 (code-specific subranges)
+    severity: critical
+    tags:
+    - engine
+    - pcv-valve
+    - oil
+    - recall
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '4612'
+    filed:
+      '4612': '2019-11-28'
+    source_urls:
+    - https://www.subaru.co.jp/recall/data/19-11-28-02.html
+    last_verified: '2026-12-23'
+    files:
+      en: subaru-forester-ske-xv-gte-pcv-valve.md
+      ja: subaru-forester-ske-xv-gte-pcv-valve.ja.md
+  - id: honda-brake-operating-simulator
+    title: Honda Fit, Freed, Vezel and Step WGN hybrids, and other models — brake operating simulator, improvement measures (pedal may need more force)
+    make: Honda
+    platform: GP5 / GP6 / GB7 / GB8 / RU3 / RU4 / RP5 and other Honda types
+    models: Fit GP5/GP6, Freed / Freed+ GB7/GB8, Vezel RU3/RU4 and Step WGN RP5 hybrids (measure 683 also lists the Fit GR3/GR4/GR6/GR8, Vezel RV5/RV6, Shuttle, Odyssey, CR-V, Insight, Grace, Jade, Accord CR7, Honda e and Clarity; measure 684 the Accord CV3)
+    years: 2018-2022 (July 2018 to March 2022, Accord CV3 to September 2022; code-specific subranges only; also cars fitted with one of 6,391 spare parts)
+    severity: critical
+    tags:
+    - brakes
+    - electric-servo-brake
+    - pressure-sensor
+    - hybrid
+    - improvement-measure
+    markets:
+    - Japan
+    evidence_type: improvement_measure
+    campaign_ids:
+    - 改-683
+    - 改-684
+    - 改-693
+    - 改-661
+    - 改-662
+    filed:
+      改-683: '2023-12-08'
+      改-684: '2023-12-08'
+      改-693: '2024-06-13'
+      改-661: '2023-03-31'
+      改-662: '2023-03-31'
+    source_urls:
+    - https://www.honda.co.jp/recall/auto/info/231208_683.html
+    - https://www.honda.co.jp/recall/auto/info/231208_684.html
+    - https://www.honda.co.jp/recall/auto/info/240613_693.html
+    - https://www.honda.co.jp/recall/auto/info/230331_661.html
+    - https://www.honda.co.jp/recall/auto/info/230331_662.html
+    - https://www.honda.co.jp/recall/auto/info/260331.html
+    - https://www.honda.co.jp/recall/
+    last_verified: '2026-12-23'
+    files:
+      en: honda-brake-operating-simulator.md
+      ja: honda-brake-operating-simulator.ja.md
+  - id: nissan-serena-c26-hybrid-cvt-belt
+    title: Nissan Serena C26 Smart Simple Hybrid (HC26/HFC26) — CVT recall (car may lose drive)
+    make: Nissan
+    platform: Serena HC26 / HFC26
+    models: Serena HC26 and HFC26 with the Smart Simple Hybrid system (the recall also lists the Suzuki Landy SHC26)
+    years: 2012-2013 (July 2012 to early December 2013)
+    severity: critical
+    tags:
+    - transmission
+    - cvt
+    - software
+    - loss-of-drive
+    - hybrid
+    - recall
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '4770'
+    filed:
+      '4770': '2020-07-02'
+    source_urls:
+    - https://www.nissan.co.jp/RECALL/DATA/report4770.html
+    - https://www.suzuki.co.jp/recall/car/2020/0702b/
+    - https://www.nissan.co.jp/RECALL/
+    last_verified: '2026-12-23'
+    files:
+      en: nissan-serena-c26-hybrid-cvt-belt.md
+      ja: nissan-serena-c26-hybrid-cvt-belt.ja.md
+  - id: nissan-serena-c26-fuel-sensor-pump
+    title: Nissan Serena C26 — fuel system recalls (fuel leak, engine may stall in severe cold)
+    make: Nissan
+    platform: Serena C26 / FC26 / NC26 / FNC26 / HC26 / HFC26
+    models: Serena C26 family (the recalls also list the Juke F15 / NF15, the X-Trail T32 / NT32 and the Suzuki Landy SC26 / SNC26 / SHC26)
+    years: 2010-2014 (November 2010 to October 2014)
+    severity: critical
+    tags:
+    - fuel-system
+    - fuel-leak
+    - fuel-pump
+    - engine-stall
+    - cold-weather
+    - recall
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '2897'
+    - '3248'
+    - '3476'
+    filed:
+      '2897': '2012-02-23'
+      '3248': '2013-10-31'
+      '3476': '2014-11-27'
+    source_urls:
+    - https://www.nissan.co.jp/RECALL/DATA/report2897.html
+    - https://www.nissan.co.jp/RECALL/DATA/report3248.html
+    - https://www.nissan.co.jp/RECALL/DATA/report3476.html
+    - https://www.nissan.co.jp/RECALL/
+    last_verified: '2026-12-23'
+    files:
+      en: nissan-serena-c26-fuel-sensor-pump.md
+      ja: nissan-serena-c26-fuel-sensor-pump.ja.md
