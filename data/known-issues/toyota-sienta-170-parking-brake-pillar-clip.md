@@ -1,4 +1,4 @@
-# Toyota Sienta 170 series — parking brake bolt and pillar clip recall (parking brake may fail, power sliding door may open while driving)
+# Toyota Sienta 170 series — parking brake bolt and pillar clip recall (parking brake may stop working, power sliding door may open while driving)
 
 **English** | [日本語](./toyota-sienta-170-parking-brake-pillar-clip.ja.md)
 

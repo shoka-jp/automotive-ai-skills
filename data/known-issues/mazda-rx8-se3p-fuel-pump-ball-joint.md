@@ -38,7 +38,7 @@ The cited pages give no number of reported defects, fires or accidents, so this 
 
 ## Buyer checklist
 
-- Enter the chassis number in Mazda's recall lookup and look for recall 4045. A repair done since 2026-04-01 is shown there as "実施済み" (done) with the repair date, also for older notices like this one. If the recall is still open, do not put the repair off: driving on makes the damage to the fuel pipe worse.
+- Enter the chassis number in Mazda's recall lookup and look for recall 4045. A repair done since 2026-04-01 is shown there as "実施済み" (done) with the repair date, also for older notices like this one. If the recall is still open, do not put the repair off: driving on makes the damage to the fuel pipe worse. If you smell fuel in or near the car, leave the engine off and have a dealer check it before any test drive.
 - For an earlier repair, Mazda's drawings show a mark: yellow paint on the head of the lower bolt of the lower hinge of the left rear door. The mark is the same for both repairs of this recall. So it does not say whether the fuel pump, the front lower arms or both were replaced. Check the side of the car: the same mark on the right rear door belongs to recall 3916.
 - Ask for the dealer record of recall 4045 and read which parts were replaced: the fuel pump and filter kit, and on a car built up to 2004-05-07 also the front lower arms.
 - "The lower arm recall was done" can mean recall 1042 or 1489. An arm whose lot number was not affected stayed on the car, so such a record does not show that the arms were replaced under recall 4045.

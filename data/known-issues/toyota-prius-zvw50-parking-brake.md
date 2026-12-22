@@ -33,7 +33,7 @@ The listed production scope does not establish a failure rate for an individual 
 
 ## Buyer checklist
 
-- Ask specifically for the recall 3905 parking-cable remedy, not just a generic "brake recall done" statement.
+- Ask specifically for the recall 3905 parking-cable remedy, not just a generic "brake recall done" statement. Do not try the parking brake on a slope; if you doubt that it holds, have a workshop check it.
 - Enter the chassis number in Toyota's recall lookup and look for recall 3905; a listed range can include vehicles outside the recall.
 - Separate the parking-cable record from actuator, software, or other campaign records.
 - Do not treat a 2017 registration as proof of 2017 production: recall 3905 covers cars built up to 2016-10-03. A car outside it can still have other recalls.

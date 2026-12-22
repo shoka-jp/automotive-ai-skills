@@ -1,4 +1,4 @@
-# Mazda RX-8 SE3P and Atenza GG/GY — Takata airbag recalls for driver and passenger (inflator may break)
+# Mazda RX-8 SE3P and Atenza GG/GY — Takata airbag recalls for driver or passenger (inflator may break)
 
 **English** | [日本語](./mazda-rx8-atenza-gg-gy-takata-airbags.ja.md)
 

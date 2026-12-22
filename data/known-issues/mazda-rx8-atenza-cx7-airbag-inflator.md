@@ -38,7 +38,7 @@ MLIT's table lists no reported defects and no accidents at the time of filing, a
 - If there is no record of the earlier replacement, ask a Mazda dealer whether an earlier airbag recall is still open for the car. The notice does not describe cars that never had that work.
 - Check the type and build date, but do not rely on them alone: a chassis number inside a range is not proof that the car is covered, and Mazda says that the production period differs from the time of purchase.
 - An earlier Takata airbag recall that was never done is a separate problem. A car with recall 3142, 3376, 3579 or 3586 open fails the vehicle inspection (shaken), and Mazda's lookup can show this. MLIT does not list recall 5920 among those that stop the inspection, so a valid inspection is no proof that it was done.
-- This notice is only about passenger airbag inflators with a drying agent. The driver's airbag of the RX-8 (built up to February 2008) and of the Atenza GG and GY has recalls of its own: 3585, 3580 and 3769. Passenger inflators without a drying agent are in recalls 4594 and 4595. A separate entry compares them all. Check other recalls as well.
+- This notice is only about passenger airbag inflators with a drying agent. The driver's airbag of the RX-8 (built up to February 2008) and of the Atenza GG and GY has recalls of its own: 3585, 3580 and 3769. Passenger inflators without a drying agent are in recalls 4594 and 4595. The entry on recalls 3585 and 4594 compares them all. Check other recalls as well.
 
 Example prompt for an evidence-based check:
 

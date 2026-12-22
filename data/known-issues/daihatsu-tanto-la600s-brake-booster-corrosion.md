@@ -1,4 +1,4 @@
-# Daihatsu Tanto LA600S/LA610S — brake booster corrosion recall (weaker brake assistance, longer stopping distance)
+# Daihatsu Tanto LA600S/LA610S — brake booster corrosion recall (brake assistance may weaken, longer stopping distance)
 
 **English** | [日本語](./daihatsu-tanto-la600s-brake-booster-corrosion.ja.md)
 

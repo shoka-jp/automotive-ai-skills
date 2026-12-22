@@ -35,6 +35,7 @@ The cited manufacturer information does not establish a failure probability for 
 
 - Read the model code, not only the vehicle name, and obtain the current chassis-specific result. Nissan's lookup shows a repair done since 2026-04-01 as "実施済" (done).
 - Ask separately whether the heat shield was fitted, which is only a temporary step, and whether the revised motor was installed.
+- Ask the seller whether an unusual noise from the engine bay, a flashing idling-stop indicator or the charge warning light has appeared, and how it was dealt with.
 - Do not take the repair mark as proof of the new motor. For repairs before 2026-04-01, Nissan's drawing shows a white sticker to the right of the model number plate, but it does not say whether the sticker comes with the heat shield or only with the motor. Recall 5379 uses the same sticker.
 - Compare the build month with Nissan's plan for the new motor in these Serenas, last updated on 2026-02-25: built September 2010 to November 2011 in the second half of 2025; December 2011 to November 2013 in the first half of 2026; from December 2013 in the second half of 2026. The plan can change, so confirm current parts and appointment availability with the dealer.
 

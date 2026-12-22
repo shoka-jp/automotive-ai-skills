@@ -35,7 +35,7 @@ The cited manufacturer information does not establish a failure probability for 
 
 - Compare the chassis identifier privately against the Toyota or Subaru notice and official lookup.
 - Obtain the workshop record with the recall number (4361) and the completion date, rather than a general “recalls done” statement.
-- Keep current symptoms on a separate diagnostic list; recall completion does not certify overall engine condition.
+- Ask the seller about engine noise, rough running or stalling, and have any of them diagnosed separately; recall completion does not certify overall engine condition.
 
 Example prompt for an evidence-based check:
 

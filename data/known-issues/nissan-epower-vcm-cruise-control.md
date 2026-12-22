@@ -36,7 +36,7 @@ MLIT's notification lists 0 reported defects and no accidents at the time of fil
 - Enter the chassis number in Nissan's recall lookup. Nissan says the listed chassis ranges also contain vehicles that are not covered, so a number inside a range is not proof either way.
 - For repairs made on or after 2026-04-01, Nissan uses "実施済" (done) in that lookup as the identification. Earlier repairs were marked on the vehicle (for example with paint), and Nissan stopped applying recall stickers on 2020-11-01. If the lookup is unclear, ask a Nissan dealer for the record.
 - Check the build date and equipment: recall 5352 lists no HE12 built before 2017-08-21, and of the Note only cars with Intelligent Cruise Control (E12) or ProPilot (E13, Aura).
-- A program update leaves no visible part; rely on the lookup or the dealer's record.
+- The car may accelerate unintentionally if the driver makes a certain operation right after ending cruise control. Do not try to reproduce this. Until the update is confirmed, ask a Nissan dealer about using cruise control. The update leaves no visible part, so rely on the lookup or the dealer's record.
 
 ```text
 Japan-market 2020 Kicks 6AA-P15 with ProPilot: how do I confirm recalls 5350 and 5352 were completed before buying?
