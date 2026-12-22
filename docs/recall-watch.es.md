@@ -22,26 +22,29 @@ Cada lunes (09:17 JST), el [flujo de trabajo Recall watch](https://github.com/sh
    - cada fila de vehículos de la lista: tipo, nombre, rango de números de chasis, periodo de producción, número de unidades y nota.
 
    Algunos PDF contienen más de una lista de vehículos, por ejemplo los vehículos reparados en un aviso anterior. Para cada lista suma las unidades de las filas y compara el resultado con el total que indica esa lista. Si no coinciden, se marca como un error de lectura.
-3. **Compara con los perfiles revisados.** Cada código de la lista se compara con los perfiles de `data/vehicle-profiles.yaml`, incluido si el periodo de producción se solapa con los años del perfil. El fabricante de la fila debe coincidir con la marca del perfil, porque algunos códigos los usa más de un fabricante (Honda Fit GK3 y Subaru Impreza GK3). Cada número de aviso se compara con los `campaign_ids` de `data/known-issues/index.yaml`.
+3. **Compara con los perfiles revisados.** Cada código de la lista se compara con los perfiles de `data/vehicle-profiles.yaml`, incluido si el periodo de producción se solapa con los años del perfil. Si un perfil tiene varios intervalos de años para un código, basta con que se solape uno de ellos. El fabricante de la fila debe coincidir con la marca del perfil, porque algunos códigos los usa más de un fabricante (Honda Fit GK3 y Subaru Impreza GK3). Cada número de aviso se compara con los `campaign_ids` de `data/known-issues/index.yaml`.
 4. **Vuelve a comprobar las fuentes revisadas.** Lee todas las URL de origen de las entradas cuyas fuentes se han revisado y extrae sus datos: fechas, número de vehículos, número de defectos, números de aviso y códigos de tipo. Estos datos se comparan con `data/known-issues/source-facts.json`, de modo que un rediseño de la página no genera una alerta, pero sí un cambio en una fecha de producción o en una cifra. De las páginas de índice, como la página principal de llamadas a revisión de un fabricante, solo se comprueba que estén disponibles. También se enumeran las entradas verificadas por última vez hace más de un año.
 
 ## Issues que abre
 
 | Situación | Resultado |
 |---|---|
-| Un aviso nuevo incluye un código de un perfil revisado, su periodo se solapa con los años del perfil y el número de aviso no está en el índice | Un issue por aviso, con las filas extraídas y una lista de comprobación para la revisión (hasta 10 por ejecución) |
+| Un aviso nuevo incluye un código de un perfil revisado, su periodo se solapa con los años del perfil y el número de aviso no está en el índice | Un issue por aviso, con las filas extraídas y una lista de comprobación para la revisión (hasta 10 por ejecución; los demás aparecen en el resumen semanal) |
 | Un aviso de corrección menciona un número de aviso que ya está en el índice | Un issue por aviso |
-| Cualquier otro aviso nuevo | Un comentario en el issue del resumen semanal, de mayor a menor, para ayudar a elegir qué modelos añadir |
+| Un aviso nuevo incluye un código de un perfil revisado, pero solo para coches fabricados en otros años, y el número de aviso no está en el índice | El apartado «To decide» (por decidir), al principio del comentario del resumen semanal, con el perfil, el código, los años del aviso y los años del perfil. Un mantenedor decide si se amplía el perfil |
+| Cualquier otro aviso nuevo | El mismo comentario del resumen semanal, de mayor a menor, para ayudar a elegir qué modelos añadir. Los avisos cuyo número ya está en el índice van al final, como ya cubiertos |
 | Una fuente revisada ha cambiado o no se puede consultar, todavía no tiene datos guardados, o una entrada está desactualizada | Un comentario en el issue «Reviewed sources changed», con los datos añadidos o eliminados |
 
-Los avisos ya comunicados se reconocen por un marcador oculto en el issue o en el comentario, así que las ejecuciones repetidas no los duplican. En los pull requests que modifican la vigilancia, el flujo de trabajo ejecuta las mismas comprobaciones como simulación y no abre nada.
+Los años de un perfil salen de las llamadas a revisión que ya tiene. Una llamada a revisión de coches más nuevos con el mismo código de modelo queda, en un primer momento, fuera de esos años, así que conviene leer el apartado «To decide» de cada resumen. El informe que aparece en el resumen de la ejecución del flujo de trabajo tiene los mismos apartados.
+
+Los avisos ya comunicados se reconocen por un marcador oculto en el issue o en el comentario, así que las ejecuciones repetidas no los duplican. Si el resumen semanal no cabe en un solo comentario (por ejemplo, al mirar muchos meses atrás), se omiten avisos desde el final de la lista. Los avisos omitidos no llevan marcador, así que, si se vuelve a ejecutar el flujo de trabajo con la misma fecha `since`, aparecen los siguientes; el resumen de la ejecución incluye todos los avisos. En los pull requests que modifican la vigilancia, el flujo de trabajo ejecuta las mismas comprobaciones como simulación y no abre nada.
 
 ## Qué sigue necesitando a una persona
 
 Las filas extraídas son pistas, no una fuente. Antes de cambiar cualquier dato, un mantenedor:
 
 - abre el aviso del fabricante y compara códigos, fechas de producción, cifras y condiciones. Hay que prestar atención al alcance limitado a un equipamiento, a los rangos parciales de chasis, a los vehículos de otros fabricantes en el mismo aviso y a las correcciones posteriores;
-- decide si cambia una entrada existente o si hacen falta una entrada y un perfil nuevos, y añade pruebas de los límites;
+- decide si cambia una entrada existente, si se amplían los años de un perfil o si hacen falta una entrada y un perfil nuevos, y añade pruebas de los límites;
 - redacta la entrada bilingüe (inglés y japonés) a partir del texto oficial, regenera los datos del brief y ejecuta las pruebas.
 
 Así se mantiene lo prometido en [calidad y límites](./quality.es.md): cada referencia que adjunta el Builder ha sido comprobada con sus fuentes por una persona.

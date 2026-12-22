@@ -513,29 +513,49 @@ def profile_make(profile: dict) -> str:
     return (profile.get('label', {}).get('en') or '').split(' ')[0]
 
 
+def merge_years(ranges: list[list[int]]) -> list[list[int]]:
+    """Sorted year ranges, joined where they touch: 2019-2020 and 2021-2023 give 2019-2023."""
+    out = []
+    for first, last in sorted(ranges):
+        if out and first <= out[-1][1] + 1:
+            out[-1][1] = max(out[-1][1], last)
+        else:
+            out.append([first, last])
+    return out
+
+
+def code_years(profile: dict) -> dict[str, list[list[int]]]:
+    """The year ranges of each model code. A profile can list a code more than
+    once, for example the 86 ZN6 for 2012-2013 and for 2017-2019."""
+    out = {}
+    for variant in profile.get('variants', []):
+        out.setdefault(variant['code'], []).append(variant['years'])
+    return {code: merge_years(ranges) for code, ranges in out.items()}
+
+
 def match_profiles(rows: list[dict], profiles: list[dict], filer: str = '') -> list[dict]:
     """Match listed codes to reviewed profiles. Codes repeat across makers
     (Honda Fit GK3 and Subaru Impreza GK3), so the row's maker must agree with
-    the profile's make when either is known."""
+    the profile's make when either is known. A match overlaps when any row of
+    the code falls into any of the profile's year ranges for it."""
     hits = {}
     filer_makes = makes_in(filer)
     for row in rows:
         codes = {code_of(t) for t in row.get('types') or []} | ({row['code']} if row.get('code') else set())
         row_makes = makes_in(row.get('maker')) or filer_makes
+        start, end = int(row['start'][:4]), int(row['end'][:4])
         for profile in profiles:
             if row_makes and profile_make(profile) in MAKER_NAMES and profile_make(profile) not in row_makes:
                 continue
-            for variant in profile.get('variants', []):
-                if code_of(variant['code']) not in codes:
+            for code, years in code_years(profile).items():
+                if code_of(code) not in codes:
                     continue
-                first, last = variant.get('years', [None, None])
-                start, end = int(row['start'][:4]), int(row['end'][:4])
-                overlap = first is None or not (end < first or start > last)
-                key = (profile['id'], variant['code'])
-                hit = hits.setdefault(key, {'profile': profile['id'], 'code': variant['code'],
-                                            'profile_years': [first, last], 'rows': 0, 'overlap': False})
+                hit = hits.setdefault((profile['id'], code), {
+                    'profile': profile['id'], 'label': profile.get('label', {}).get('en') or profile['id'], 'code': code,
+                    'profile_years': years, 'notice_years': [], 'rows': 0, 'overlap': False})
                 hit['rows'] += 1
-                hit['overlap'] = hit['overlap'] or overlap
+                hit['notice_years'] = merge_years(hit['notice_years'] + [[start, end]])
+                hit['overlap'] = hit['overlap'] or any(first <= end and start <= last for first, last in years)
     return sorted(hits.values(), key=lambda h: (h['profile'], h['code']))
 
 
@@ -589,11 +609,29 @@ def scan(since: dt.date, today: dt.date, limit: int) -> dict:
 
 
 def priority(notice: dict) -> str | None:
+    """Why a notice gets its own issue; None if it does not."""
     if notice['kind'] == 'correction' and notice.get('indexed_as'):
         return 'correction'
     if any(m['overlap'] for m in notice.get('matches', [])) and not notice.get('indexed_as'):
         return 'profile'
     return None
+
+
+def part_of(notice: dict) -> str:
+    """The part of the run report and digest that lists a notice.
+
+    review   it gets its own issue (see priority)
+    decide   it lists a reviewed model code, but only for cars built outside the
+             profile's years. Those years come from the recalls the profile
+             already has, so a recall for newer cars of the code can end up here
+    covered  an entry already has its number
+    other    it lists no reviewed model code
+    """
+    if priority(notice):
+        return 'review'
+    if notice.get('indexed_as'):
+        return 'covered'
+    return 'decide' if notice.get('matches') else 'other'
 
 
 # ---------------------------------------------------------------- sources
@@ -678,11 +716,16 @@ def facts_file(result: dict, stored: dict | None = None) -> dict:
 
 # ---------------------------------------------------------------- reports
 
+def vehicles(n: dict) -> int:
+    """The total the notice states, or the sum of its rows when it states none."""
+    return n.get('total') or sum(r['count'] or 0 for r in n.get('rows', []))
+
+
 def notice_line(n: dict) -> str:
     rows = n.get('rows', [])
     codes = sorted({r['code'] or r['type'] for r in rows if r.get('code') or r.get('type')})
     shown = ', '.join(codes[:10]) + (f' … (+{len(codes) - 10})' if len(codes) > 10 else '')
-    total = n.get('total') or sum(r['count'] or 0 for r in rows) or None
+    total = vehicles(n)
     kind = {'improvement': 'improvement measure', 'correction': 'correction'}.get(n['kind'], '')
     bits = [f"**{n.get('number') or '—'}**", n.get('date') or '', n['title'], kind,
             f"{total:,} vehicles" if total else '', f"defects {n['defects']}" if n.get('defects') is not None else '',
@@ -710,22 +753,68 @@ def rows_table(rows: list[dict], limit: int = 40) -> str:
     return '\n'.join(out)
 
 
+def years_text(ranges: list[list[int]]) -> str:
+    """[[2023, 2024], [2026, 2026]] -> 2023–2024, 2026"""
+    return ', '.join(str(first) if first == last else f'{first}–{last}' for first, last in ranges)
+
+
+def match_lines(matches: list[dict]) -> list[str]:
+    """What the notice lists and what the profile covers, in plain words. Codes
+    of a profile that have the same years share a line."""
+    grouped = {}
+    for m in matches:
+        covers = ('' if m['overlap'] else 'only ') + years_text(m['profile_years'])
+        grouped.setdefault((m['label'], m['profile'], years_text(m['notice_years']), covers), []).append(m['code'])
+    return [f"{label} — **{', '.join(codes)}** built {built}, our data covers {covers} (profile `{profile}`)"
+            for (label, profile, built, covers), codes in grouped.items()]
+
+
+def profile_codes(matches: list[dict]) -> str:
+    return ', '.join(f"{m['profile']} ({m['code']})" for m in matches)
+
+
+def notice_item(n: dict, digest: bool = False) -> str:
+    """A notice as a list item with the reason it is listed. In the digest it
+    also carries its hidden marker, and a box to tick if a person has to act."""
+    part, why = part_of(n), []
+    if n.get('indexed_as'):
+        why.append(('entry: ' if part == 'covered' else 'correction to an indexed notice: ') + ', '.join(n['indexed_as']))
+    if part != 'covered':
+        why += match_lines(n.get('matches', []))
+    box = '[ ] ' if digest and part in ('review', 'decide') else ''
+    marker = ' ' + MARKER.format(n['id']) if digest else ''
+    return '\n'.join([f'- {box}{notice_line(n)}{marker}'] + [f'  - {line}' for line in why])
+
+
+# Also in Japanese, because this is the one part where the maintainer has to decide something.
+DECIDE_HELP = (
+    'We have data for these model codes, but only for cars built in other years. '
+    'For each notice, decide whether to extend the vehicle profile to the years of the notice.\n\n'
+    '確認済みの型式ですが、製作期間がプロフィールの年式と重なりません。届出ごとに、プロフィールの年式を広げるか決めてください。\n\n')
+
+
+def report_parts(notices: list[dict], since: str, review_note: str = '') -> list[tuple[str, list[dict]]]:
+    """The heading and the notices (largest first) of each part that is not
+    empty. What needs a person comes first."""
+    groups = {}
+    for n in sorted(notices, key=vehicles, reverse=True):
+        groups.setdefault(part_of(n), []).append(n)
+    count = lambda part: len(groups.get(part, []))
+    headings = {
+        'review': f"## Needs review ({count('review')}){review_note}\n\n",
+        'decide': f"## To decide ({count('decide')}): reviewed model code, other production years\n\n" + DECIDE_HELP,
+        'other': f'## New MLIT notices since {since} with no reviewed-profile match (largest first)\n\n',
+        'covered': '## Already covered by an entry, nothing to decide\n\n',
+    }
+    return [(heading, groups[part]) for part, heading in headings.items() if part in groups]
+
+
 def scan_report(result: dict) -> str:
     notices = result['notices']
-    lines = [f"Recall watch: {len(notices)} MLIT notice(s) since {result['since']} (generated {result['generated']}).", '']
-    flagged = [n for n in notices if priority(n)]
-    if flagged:
-        lines += ['## Needs review', '']
-        for n in flagged:
-            why = ('correction to an indexed notice: ' + ', '.join(n['indexed_as'])) if priority(n) == 'correction' else \
-                'lists a code of a reviewed profile: ' + ', '.join(f"{m['profile']} ({m['code']})" for m in n['matches'] if m['overlap'])
-            lines.append(f'- {notice_line(n)}\n  - {why}')
-        lines.append('')
-    rest = sorted((n for n in notices if not priority(n)), key=lambda n: -(n.get('total') or 0))
-    if rest:
-        lines += ['## All other notices (largest first)', '']
-        lines += [f'- {notice_line(n)}' for n in rest]
-    return '\n'.join(lines) + '\n'
+    out = f"Recall watch: {len(notices)} MLIT notice(s) since {result['since']} (generated {result['generated']}).\n"
+    for heading, group in report_parts(notices, result['since']):
+        out += '\n' + heading + '\n'.join(notice_item(n) for n in group) + '\n'
+    return out
 
 
 def sources_report(result: dict) -> str:
@@ -768,6 +857,7 @@ def facts_to_store(result: dict) -> str:
 
 MARKER = '<!-- recall-watch:{} -->'
 MARKER_RE = re.compile(r'<!-- recall-watch:([\w.-]+) -->')
+COMMENT_LIMIT = 60000  # GitHub allows 65,536 characters
 
 
 def gh(*args: str, stdin: str | None = None) -> str:
@@ -798,6 +888,26 @@ def create_issue(repo: str, title: str, body: str) -> None:
     gh('issue', 'create', '--repo', repo, '--title', title, '--label', LABEL, '--body-file', '-', stdin=body)
 
 
+def digest_comment(notices: list[dict], since: str, max_issues: int) -> tuple[str, int]:
+    """The weekly comment for the notices that got no issue of their own, and
+    how many of them did not fit. A comment that would be too long loses whole
+    notices from its end, so what needs a person stays. A notice that is not
+    shown gets no marker: it is not reported yet, and a later run lists it."""
+    body, left_out = '', 0
+    for heading, group in report_parts(notices, since, f': no issue opened, limit of {max_issues} per run reached'):
+        lead = ('\n' if body else '') + heading
+        for n in group:
+            text = lead + notice_item(n, digest=True) + '\n'
+            if left_out or len(body) + len(text) > COMMENT_LIMIT:
+                left_out += 1
+                continue
+            body, lead = body + text, ''
+    if left_out:
+        body += (f'\n… {left_out} more notice(s) did not fit into this comment. The summary of the workflow run lists all of them. '
+                 'To get the next ones here, run the workflow again with the same start date.\n')
+    return body, left_out
+
+
 def publish_scan(result: dict, repo: str, dry_run: bool, max_issues: int = 10) -> list[str]:
     issues = [] if dry_run else watch_issues(repo)
     seen = set() if dry_run else known_markers(repo, issues)
@@ -815,15 +925,18 @@ def publish_scan(result: dict, repo: str, dry_run: bool, max_issues: int = 10) -
             subject = ', '.join(sorted({m['profile'] for m in n['matches'] if m['overlap']})) if kind == 'profile' \
                 else 'correction to ' + ', '.join(n['indexed_as'])
             title = f"[recall-watch] MLIT {n.get('number') or n['id']}: {n['title']} — {subject}"
+            outside = [m for m in n['matches'] if not m['overlap']]
             body = '\n'.join([
                 MARKER.format(n['id']),
                 notice_line(n), '',
                 rows_table(n.get('rows', [])), '',
-                'Profile matches: ' + (', '.join(f"{m['profile']} ({m['code']}, profile years {m['profile_years'][0]}–{m['profile_years'][1]}, overlap {'yes' if m['overlap'] else 'no'})" for m in n['matches']) or 'none'),
+                'Profile matches:' + ('' if n['matches'] else ' none'),
+                *(f'- {line}' for line in match_lines(n['matches'])), '',
                 'Indexed as: ' + (', '.join(n['indexed_as']) or 'not yet'), '',
                 'Before changing data:',
                 "- [ ] Open the manufacturer's notice and compare codes, production dates, counts and conditions (equipment, partial ranges, other makers' rows).",
                 '- [ ] Decide whether an existing entry needs updating or a new entry is needed; add boundary tests.',
+                *([f'- [ ] Other production years than the profile: decide whether to extend {profile_codes(outside)}.'] if outside else []),
                 '- [ ] Rebuild the brief data and run the tests.', '',
                 'Rows were read mechanically from the PDF and can be wrong; they are not a source.',
             ])
@@ -833,22 +946,17 @@ def publish_scan(result: dict, repo: str, dry_run: bool, max_issues: int = 10) -
         else:
             digest.append(n)
     if digest or overflow:
-        lines = [MARKER.format(n['id']) for n in digest + overflow]
-        if overflow:
-            lines += [f'Needs review — matched a reviewed profile but not opened as an issue (limit {max_issues} per run):', '']
-            lines += [f'- {notice_line(n)}' for n in overflow] + ['']
-        if digest:
-            lines += [f"New MLIT notices since {result['since']} with no reviewed-profile match (largest first):", '']
-            lines += [f'- {notice_line(n)}' for n in sorted(digest, key=lambda n: -(n.get('total') or 0))]
-        body = '\n'.join(lines)
-        if len(body) > 60000:  # GitHub comment limit is 65,536 characters
-            body = body[:60000] + '\n\n… truncated; see the workflow artifact for the full list.'
-        actions.append(f'digest comment: {len(digest)} notice(s), {len(overflow)} over the issue limit')
+        body, left_out = digest_comment(overflow + digest, result['since'], max_issues)
+        actions.append(f'digest comment: {len(digest)} notice(s), {len(overflow)} over the issue limit'
+                       + (f'; {left_out} did not fit' if left_out else ''))
+        actions += [f"to decide: MLIT {n.get('number') or n['id']}: {n['title']} — {profile_codes(n['matches'])}"
+                    for n in digest if part_of(n) == 'decide']
         if not dry_run:
             target = next((i for i in issues if i['title'] == DIGEST_TITLE and i['state'] == 'OPEN'), None)
             if target is None:
-                create_issue(repo, DIGEST_TITLE, 'Weekly list of new MLIT recall and improvement notices that do not match a reviewed profile. '
-                             'Use it to pick models to add. Rows are read mechanically; check the PDF before using them.')
+                create_issue(repo, DIGEST_TITLE, 'Weekly list of the new MLIT recall and improvement notices that got no issue of their own. '
+                             'Notices that need a decision come first; the others help to pick models to add. '
+                             'Rows are read mechanically; check the PDF before using them.')
                 target = next(i for i in watch_issues(repo) if i['title'] == DIGEST_TITLE and i['state'] == 'OPEN')
             gh('issue', 'comment', str(target['number']), '--repo', repo, '--body-file', '-', stdin=body)
     return actions
