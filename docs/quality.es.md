@@ -36,7 +36,7 @@ Las comprobaciones de navegador usan una compilación real de Jekyll en [CI](htt
 
 Superar las pruebas de software **no es precisión diagnóstica**, ni una puntuación de evaluación de IA, ni una validación clínica o de seguridad. La IA que se use después, su versión y las evidencias del vehículo del usuario varían. Los [casos de revisión de respuestas](../evals/answer-cases.yaml) (en inglés) especifican preguntas, distinciones obligatorias y afirmaciones inaceptables para revisar respuestas reales de una IA. Son escenarios redactados para la revisión, no reparaciones reales confirmadas; no se afirma ningún porcentaje de acierto de ningún modelo.
 
-La biblioteca completa tiene 54 entradas. El selector usa inicialmente **44 entradas con fuentes revisadas a través de 34 perfiles de vehículos del mercado japonés**. Las entradas antiguas de la comunidad siguen disponibles en la [base de datos completa](../data/known-issues/) (en inglés y japonés), pero no se insertan automáticamente hasta que se revisen sus fuentes y su alcance. Los demás vehículos pueden usar los flujos de trabajo generales sin referencias específicas del modelo.
+La biblioteca completa tiene 55 entradas. El selector usa inicialmente **45 entradas con fuentes revisadas a través de 34 perfiles de vehículos del mercado japonés**. Las entradas antiguas de la comunidad siguen disponibles en la [base de datos completa](../data/known-issues/) (en inglés y japonés), pero no se insertan automáticamente hasta que se revisen sus fuentes y su alcance. Los demás vehículos pueden usar los flujos de trabajo generales sin referencias específicas del modelo.
 
 ## Quién comprueba las referencias
 

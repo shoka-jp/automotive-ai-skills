@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "library_entry_count": 54,
+  "library_entry_count": 55,
   "profiles": [
     {
       "id": "nbox",
@@ -1696,10 +1696,20 @@
       ],
       "entry_ids": [
         "subaru-low-pressure-fuel-pump",
-        "subaru-e-boxer-belt-tensioner"
+        "subaru-e-boxer-belt-tensioner",
+        "subaru-forester-ske-xv-gte-rear-stabilizer-bolts"
       ],
       "entry_windows": {
         "subaru-low-pressure-fuel-pump": [
+          {
+            "code": "SKE",
+            "years": [
+              2018,
+              2019
+            ]
+          }
+        ],
+        "subaru-forester-ske-xv-gte-rear-stabilizer-bolts": [
           {
             "code": "SKE",
             "years": [
@@ -1736,10 +1746,20 @@
       ],
       "entry_ids": [
         "subaru-low-pressure-fuel-pump",
-        "subaru-e-boxer-belt-tensioner"
+        "subaru-e-boxer-belt-tensioner",
+        "subaru-forester-ske-xv-gte-rear-stabilizer-bolts"
       ],
       "entry_windows": {
         "subaru-low-pressure-fuel-pump": [
+          {
+            "code": "GTE",
+            "years": [
+              2018,
+              2019
+            ]
+          }
+        ],
+        "subaru-forester-ske-xv-gte-rear-stabilizer-bolts": [
           {
             "code": "GTE",
             "years": [
@@ -3944,6 +3964,47 @@
             "2020年6月以降にベルトテンショナーを交換したことがある車は、部品番号23769AA090が使われていないか販売店に確認する。掲載範囲の外でも対象になりうる。",
             "2018年8月24日〜2019年8月3日製のフォレスターSKEと、2018年9月12日〜2019年7月31日製のXV GTEは、リコール5434（低圧燃料ポンプ）の表にも載っている。その記録は別に確認する。",
             "水温警告灯がついたことがあるか、どう対処したかを売主に聞く。"
+          ]
+        }
+      }
+    },
+    "subaru-forester-ske-xv-gte-rear-stabilizer-bolts": {
+      "id": "subaru-forester-ske-xv-gte-rear-stabilizer-bolts",
+      "evidence_type": "recall",
+      "campaign_ids": [
+        "4937"
+      ],
+      "source_urls": [
+        "https://www.subaru.co.jp/recall/data/21-04-15-02.html"
+      ],
+      "last_verified": "2026-12-23",
+      "localized": {
+        "en": {
+          "title": "Subaru Forester SKE and XV GTE — rear stabilizer bolt recall (bolts may work loose)",
+          "path": "data/known-issues/subaru-forester-ske-xv-gte-rear-stabilizer-bolts.html",
+          "scope": "- **Vehicles:** Recall 4937 (filed 2021-04-15) covers 96,560 cars of two models. This entry is about the two types with the e-BOXER system: Forester 5AA-SKE (15,277 cars) and XV 5AA-GTE (5,671). The notice also lists types without a profile here: Forester 5BA-SK9 (19,025), XV DBA-GT3 (16,634) and XV DBA-GT7 (39,953).\n- **Engines/components:** Suspension: the bolts between the bracket of the rear stabilizer bar and the body.\n- **Production window:** Forester SKE 2018-08-24 to 2019-05-07; XV GTE 2018-09-12 to 2019-05-08. The whole notice runs from 2017-04-21 to 2019-05-31. Cars of these two types that were built later have no row. Subaru notes that the ranges can include cars that are not covered.\n- **Markets:** Japan.",
+          "issue": "What can go wrong is a loose bracket at the rear of the car that damages the parts around it. The bracket holds the rear stabilizer bar, which limits how far the body leans in a bend. The bolts that fix it to the body can work loose with use. The joint then has play, and an unusual noise can come from it. If the car is driven on like this, a bolt can finally drop out. Subaru gives no reason why the bolts loosen and does not say which parts are at risk.",
+          "checks": [
+            "First, enter the chassis number in Subaru's recall lookup and look for recall 4937. If it is open, the work is free. This project's advice: have a Subaru dealer do it before you rely on the car, and at once if there is a noise from the rear. If it is done, ask for the record. If the lookup does not name it although type and build date fit, ask a dealer whether the car is covered.",
+            "Ask for the dealer record. It should name recall 4937 and say that the bolts of the rear stabilizer bracket were checked and tightened. A workshop that has only tightened them has not completed the recall.",
+            "Do not judge by the look of the bolts: old bolts are normal after this repair.",
+            "For finished cars, Subaru's drawing shows yellow paint below the first of the six digits of the chassis number that is stamped on the car. The position matters, because other recalls of these cars put yellow paint near the same number: 4612 to the right of its end, 5434 above the second digit, and 4434 above its first character. Trust the lookup and the record more than the paint.",
+            "On a test drive, listen for noises from the rear on a rough road. If there is one, have it looked at before you buy, even if the recall is done.",
+            "A chassis number inside a range is not proof that the car is covered. Cars built in 2018 and 2019 can also be in the recalls of the low-pressure fuel pump (5434) and the belt tensioner (5910), and those built up to October 2018 in the one of the PCV valve (4612). Recall 4434 (filed 2019-01-31) covers 421 of them built 2018-12-28 to 2019-01-16: the electric power steering can lose its assistance, and the steering then becomes heavy. This project has no entry about it yet. Each recall needs its own record."
+          ]
+        },
+        "ja": {
+          "title": "スバル フォレスター SKE・XV GTE — リヤスタビライザーのボルトのリコール（ボルトが緩むおそれ）",
+          "path": "data/known-issues/subaru-forester-ske-xv-gte-rear-stabilizer-bolts.ja.html",
+          "scope": "- **車種:** 届出4937（2021年4月15日届出）の対象は、2車種の96,560台です。この資料は、そのうちe-BOXERを搭載した2つの型式、フォレスターの5AA-SKE（15,277台）とXVの5AA-GTE（5,671台）を扱います。届出には、このプロジェクトに車種プロフィールのない型式も載っています。フォレスターの5BA-SK9（19,025台）、XVのDBA-GT3（16,634台）とDBA-GT7（39,953台）です。\n- **エンジン/部位:** 緩衝装置（サスペンション）。リヤスタビライザーのブラケットを車体に留めているボルト。\n- **生産時期:** フォレスターSKEは2018年8月24日〜2019年5月7日、XV GTEは2018年9月12日〜2019年5月8日です。届出全体では2017年4月21日〜2019年5月31日です。この2つの型式でも、それより後に作られた車は載っていません。スバルは、範囲の中に対象でない車も入る場合があると注記しています。\n- **仕向け:** 日本。",
+          "issue": "車の後ろの下側で、固定の緩んだブラケット（取付金具）が、まわりの部品を傷つけるおそれがあります。このブラケットが支えているのは、曲がるときの車体の傾きを抑える棒、リヤスタビライザーです。ブラケットを車体に留めるボルトは、使っているうちに緩むことがあります。そうなると留めたところががたつき、いつもと違う音がすることもあります。その状態で走り続けると、ボルトが抜け落ちかねません。なぜ緩むのか、どの部品が傷つくのかを、スバルは示していません。",
+          "checks": [
+            "まず、スバルのリコール等情報対象車両検索に車台番号を入力し、4937を探す。未実施なら、作業は無料である。本プロジェクトの助言：普段使いを始める前に販売店で受け、後ろから音がするならすぐに受ける。実施済みなら記録を求める。型式と製作日が合うのに検索結果に出ないときは、対象かどうかを販売店に確認する。",
+            "販売店の記録を求める。リコール4937として、リヤスタビライザーのブラケットのボルトを点検し、締め付けたと書かれていることを確かめる。整備工場がボルトを締めただけでは、リコールは終わっていない。",
+            "ボルトの見た目では判断しない。この修理のあとも、元のボルトのままなのが普通である。",
+            "改善が済んだ車の目印は、スバルの図によると、車体に打刻された車台番号の、6桁の数字の先頭の「下」に塗った黄色いペイントである。位置が大切になる。この2つの型式では、ほかのリコールも同じ番号の近くに黄色いペイントを塗る。4612は番号の末尾の右、5434は2桁目の上、4434は番号の1文字目の上である。ペイントよりも、検索結果と記録を頼りにする。",
+            "試乗では、荒れた路面で後ろから音がしないか聞く。音がすれば、リコールが済んでいても、買う前に見てもらう。",
+            "車台番号が範囲内でも、対象とは限らない。2018年と2019年に作られた車は、低圧燃料ポンプ（5434）とベルトテンショナー（5910）のリコールの対象にもなりうる。2018年10月までの車は、PCVバルブ（4612）もある。4434（2019年1月31日届出）は、2018年12月28日〜2019年1月16日に作られた421台が対象で、電動パワーステアリングの補助が止まり、ハンドルが重くなるおそれがある。このプロジェクトには、まだ4434の資料がない。記録はそれぞれ別に必要になる。"
           ]
         }
       }

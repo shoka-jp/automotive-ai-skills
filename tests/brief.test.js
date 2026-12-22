@@ -615,10 +615,12 @@ test('Subaru recall 5910 (belt tensioner of e-BOXER cars) follows the type codes
     for (const year of [first - 1, last + 1]) assert.equal(select(`5AA-${code}`, year).status, 'outside-years', code + '/' + year);
   }
   // 5434 also lists SKE (2018-08-24 to 2019-08-03) and XV GTE (2018-09-12 to 2019-07-31).
+  // Only these two are compared, so that other recalls of the same cars can join the profiles.
+  const both = list => list.filter(id => [pump, entry].includes(id));
   for (const code of ['5AA-SKE', '5AA-GTE']) {
-    for (const year of [2018, 2019]) assert.deepEqual(ids(code, year), [pump, entry], code + '/' + year);
-    assert.deepEqual(ids(code, 2020), [entry], code);
-    assert.deepEqual(select(code, 2020).omitted.map(x => x.id), [pump], code);
+    for (const year of [2018, 2019]) assert.deepEqual(both(ids(code, year)), [pump, entry], code + '/' + year);
+    assert.deepEqual(both(ids(code, 2020)), [entry], code);
+    assert.deepEqual(both(select(code, 2020).omitted.map(x => x.id)), [pump], code);
   }
   assert.deepEqual(ids('crosstrek-gu'), [entry]);
   // The notice uses GUD/GUE for the Crosstrek and the Impreza, and GTE for the XV and the Impreza.
@@ -648,6 +650,28 @@ test('Subaru recall 5910 (belt tensioner of e-BOXER cars) follows the type codes
   assert.match(ja.text, /掲載範囲の外でも対象になりうる/);
   assert.doesNotMatch(ja.text, /届出番号: 5434/);
   assert.equal(selectReferences(data, { vehicle: '5AA-SKE', year: '2021', market: 'other' }).references.length, 0);
+});
+test('Subaru recall 4937 (rear stabilizer bolts) joins the Forester SKE and XV GTE for 2018 and 2019 builds', () => {
+  const entry = 'subaru-forester-ske-xv-gte-rear-stabilizer-bolts';
+  const select = (vehicle, year, market = 'Japan') => selectReferences(data, { vehicle, year: String(year), market });
+  for (const vehicle of ['5AA-SKE', 'Forester SKE', '5AA-GTE', 'XV GTE']) {
+    for (let year = 2017; year <= 2024; year += 1) {
+      assert.equal(select(vehicle, year).references.some(x => x.id === entry), year === 2018 || year === 2019, vehicle + '/' + year);
+    }
+  }
+  // The petrol types of the notice have no profile, and the e-BOXER Crosstrek has no row in it.
+  for (const name of ['5BA-SK9', 'DBA-GT3', 'DBA-GT7']) assert.equal(resolveProfile(data, name), null, 'must not guess: ' + name);
+  assert.ok(!select('5AA-GUE', 2023).references.some(x => x.id === entry));
+  assert.equal(select('5AA-SKE', 2019, 'other').references.length, 0);
+  const en = makeBrief(data, { vehicle: '5AA-SKE', year: '2019', market: 'Japan', task: 'buy' }, options);
+  for (const text of [/Notice IDs: 4937/, /filed 2021-04-15/, /First, enter the chassis number in Subaru's recall lookup and look for recall 4937/,
+    /A workshop that has only tightened them has not completed the recall/, /old bolts are normal after this repair/,
+    // Four recalls of these cars leave yellow paint near the same number.
+    /yellow paint below the first of the six digits/, /4612 to the right of its end, 5434 above the second digit, and 4434 above its first character/,
+    /Recall 4434 \(filed 2019-01-31\) covers 421 of them/]) assert.match(en.text, text);
+  const ja = makeBrief(data, { vehicle: '5AA-GTE', year: '2018', market: 'Japan', task: 'recall', lang: 'ja' }, options);
+  for (const text of [/届出番号: 4937/, /2021年4月15日届出/, /整備工場がボルトを締めただけでは、リコールは終わっていない/, /先頭の「下」に塗った黄色いペイント/,
+    /4612は番号の末尾の右、5434は2桁目の上、4434は番号の1文字目の上である/]) assert.match(ja.text, text);
 });
 test('Mazda recall 5920 (passenger airbag inflators fitted in earlier recalls) covers every listed type', () => {
   const entry = 'mazda-rx8-atenza-cx7-airbag-inflator';

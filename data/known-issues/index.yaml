@@ -1247,3 +1247,25 @@ entries:
     files:
       en: mazda-cx7-atenza-gh-takata-passenger-airbag.md
       ja: mazda-cx7-atenza-gh-takata-passenger-airbag.ja.md
+  - id: subaru-forester-ske-xv-gte-rear-stabilizer-bolts
+    title: Subaru Forester SKE and XV GTE — rear stabilizer bolt recall (bolts may work loose)
+    make: Subaru
+    platform: 5AA-SKE / 5AA-GTE
+    models: Forester SKE; XV GTE
+    years: 2018-2019 (code-specific subranges)
+    severity: major
+    tags:
+    - suspension
+    - stabilizer
+    - recall
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '4937'
+    source_urls:
+    - https://www.subaru.co.jp/recall/data/21-04-15-02.html
+    last_verified: '2026-12-23'
+    files:
+      en: subaru-forester-ske-xv-gte-rear-stabilizer-bolts.md
+      ja: subaru-forester-ske-xv-gte-rear-stabilizer-bolts.ja.md
