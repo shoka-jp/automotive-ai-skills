@@ -11,12 +11,12 @@
 
 ## The issue
 
-On some of these four-wheel-drive cars the strength of the rear axle beam's welds is insufficient, because the welding equipment was not controlled properly. If the car stays in use, vibration while driving can crack the weld until it breaks; in the worst case the right rear wheel tilts and driving stability is impaired.
+The fault goes back to production. The welding equipment was not managed properly, so some rear axle beams for four-wheel-drive cars have welds that are too weak. Vibration, among other things, can crack such a weld as the car is driven, until it breaks. At worst the right rear wheel then tilts, and the car may become unstable.
 
 ## Symptoms an owner can detect
 
 - The cited notices name no early sign. A car that feels normal is not evidence that its beam is sound.
-- A right rear wheel that is visibly tilted, or a car that suddenly becomes unstable, would be the failure itself. Stop in a safe place and arrange recovery; do not drive on to check it.
+- A right rear wheel that is visibly tilted, or a car that suddenly becomes unstable, can be the failure itself rather than an early sign, although other faults can cause both. The cited pages give no instruction for this case: stop in a safe place and arrange a tow, and do not drive on to check it.
 
 ## Severity
 
@@ -24,11 +24,11 @@ On some of these four-wheel-drive cars the strength of the rear axle beam's weld
 
 ## Frequency (honest assessment)
 
-MLIT's table lists 12 reported defects and no accidents at the time of filing (found from market information), across 11,085 vehicles. That is not a failure rate for an individual vehicle, and Honda checks each beam's serial number because not every listed car has an affected one.
+MLIT's table lists 12 reported defects and no accidents at the time of filing (found from market information), across 11,085 vehicles. That is not a failure rate for an individual vehicle; Honda checks the serial number car by car to see whether an affected beam is fitted.
 
 ## Fix and cost
 
-- **Repair:** On every listed vehicle, Honda checks the serial number of the rear axle beam and replaces an affected beam with a good part. The 13 service parts (9 of part number 42100-TKS-J00, shipped 2026-03-13 to 2026-06-19, and 4 of 42100-TTB-020, shipped 2026-04-13 to 2026-05-26) are handled the same way on the cars they were fitted to. This is dealer suspension work; this entry gives no procedure or torque value.
+- **Repair:** On every listed vehicle, Honda checks the serial number of the rear axle beam and replaces an affected beam with a good part. The 13 service parts (9 of part number 42100-TKS-J00, shipped 2026-03-13 to 2026-06-19, and 4 of 42100-TTB-020, shipped 2026-04-13 to 2026-05-26) are handled the same way on the cars they were fitted to. The recall started on 2026-12-11, and Honda asks owners to book the free check and repair early. This is dealer suspension work; this entry gives no procedure or torque value.
 - **Typical cost:** The recall remedy is carried out free of charge by Honda dealers; confirm the individual vehicle's status. No verified price for unrelated suspension work is provided.
 
 ## Buyer checklist
@@ -36,7 +36,7 @@ MLIT's table lists 12 reported defects and no accidents at the time of filing (f
 - Enter the chassis number in Honda's recall lookup. According to the notice, a completed car is shown there as "実施済" (done).
 - Ask for the dealer record and whether the beam's serial number was only checked or the beam was replaced. Both can be a completed remedy.
 - Confirm the type and build date: only 6BA-JF6, 5BA-JH4 and 5BA-JG4 cars built from 2026-02-27 to 2026-06-12 are listed, and a chassis number inside a range is not proof that the car is covered.
-- If any of these models had its rear axle beam replaced from March 2026 on, for example after an accident, ask the dealer whether one of the 13 service parts was used. Such a car can be outside the listed ranges.
+- If any four-wheel-drive N-BOX, N-WGN or N-ONE, whatever its type code or build date, had its rear axle beam replaced from March 2026 on, for example after an accident, ask the dealer whether one of the 13 service parts was used. Such a car can be covered even though it is outside the listed ranges: for these parts the notice gives model names only, no type code or build date.
 
 Example prompt for an evidence-based check:
 

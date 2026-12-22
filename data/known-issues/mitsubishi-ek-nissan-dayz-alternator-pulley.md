@@ -11,7 +11,7 @@
 
 ## The issue
 
-Mitsubishi Motors traces the fault to the alternator's clutch pulley: its durability was not examined well enough, so the clutch inside it can wear out and break with use. The notice names two signs, an unusual noise and the charge warning light. Keeping the car in use despite them can end with the alternator no longer generating and the engine stopping. Other road users can be affected too, because the pulley may come off and get in their way.
+Mitsubishi Motors traces the fault to the alternator's clutch pulley: its durability was not examined well enough, so the clutch inside it can wear out and break with use. The notice names two signs, an unusual noise and the charge warning light. Keeping the car in use despite them can end with the alternator no longer generating properly and the engine stopping. Other road users can be affected too, because the pulley may come off and get in their way.
 
 ## Symptoms an owner can detect
 
@@ -20,7 +20,7 @@ Mitsubishi Motors traces the fault to the alternator's clutch pulley: its durabi
 
 ## Severity
 
-**Critical.** The engine may stop once the alternator no longer generates, and a pulley that comes off can obstruct other traffic.
+**Critical.** The engine may stop once the alternator no longer generates properly, and a pulley that comes off can obstruct other traffic.
 
 ## Frequency (honest assessment)
 
@@ -36,7 +36,7 @@ MLIT's table lists 514 reported defects and no accidents at the time of filing (
 - Enter the chassis number in the recall lookup of the car's own maker: Mitsubishi for the eK Wagon, Nissan for the Dayz. According to the notice, a completed car is shown there as "実施済" (done).
 - Do not wait for a letter. Mitsubishi says its direct mail goes to the user's address on the inspection certificate as of 2026-11-04, so a later buyer may not get one.
 - Ask for the dealer record of recall 5912 and check that it shows the clutch pulley was replaced. Other work, such as a new battery or belt, does not show that the improved pulley was fitted.
-- Confirm the type on the inspection certificate: only 5BA-B33W, 5BA-B36W, 5BA-B43W and 5BA-B46W cars without the hybrid system are listed, and a chassis number inside a range is not proof that the car is covered.
+- Confirm the type on the inspection certificate: only 5BA-B33W, 5BA-B36W, 5BA-B43W and 5BA-B46W cars without the hybrid system are listed, and a chassis number inside a range is not proof that the car is covered. Both makers also say that the production period differs from the time of purchase, so a car sold new in 2025 may still be in range.
 - Ask the seller whether an unusual noise or the charge warning light has appeared and how it was dealt with. An uneventful test drive does not show that the remedy was done.
 
 Example prompt for an evidence-based check:
