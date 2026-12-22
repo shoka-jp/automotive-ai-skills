@@ -1262,8 +1262,8 @@ test('the marks of finished repairs stand where the drawings of the makers put t
       /パーキングブレーキはハイフンの次の数字の上、ピラーのクリップは番号の左下である。.+番号の1文字目の左が4521.+番号の左上が5305/],
     [['toyota-86-subaru-brz-valve-spring'], /yellow paint on the right side of the right strut tower.+ Yellow paint in front of the same tower is not this mark/,
       /右ストラットタワー（[^）]+）の右側に塗った黄色いペイントである。同じタワーの前側にある黄色いペイントは、この目印ではない/],
-    [['daihatsu-tanto-la600s-brake-booster-corrosion'], /yellow paint above the end of the chassis number.+4011 .+ on the side that faces the front of the car, 3697 .+ on the vehicle's right, 4470 and 4818 .+ below the end/,
-      /末尾の上に塗った黄色いペイントである。.+4011（[^）]+）は番号の車両前側、3697（[^）]+）は番号の右側（[^）]+）、4470と4818（[^）]+）は末尾の下/],
+    [['daihatsu-tanto-la600s-brake-booster-corrosion'], /yellow paint above the end of the chassis number.+3697 .+ on the vehicle's right, 4011 .+ on the side that faces the front of the car, 4470 and 4818 below the end/,
+      /末尾の上に塗った黄色いペイントである。.+3697（[^）]+）は番号の車両右側、4011（[^）]+）は番号の車両前側、4470と4818は末尾の下/],
     [['mazda-cx5-ke2-injector-seal-oil-strainer'], /white pen on the head of the upper bolt of the lower hinge of the left rear door\. White pen on the lower bolt of the upper hinge of the same door belongs to other/,
       /左後ろのドアの下側のヒンジで、上側のボルトの頭に付ける白いペンの印である。同じドアの上側のヒンジで、下側のボルトの頭にある白い印は、CX-5の別のリコール/],
     [['nissan-epower-blowby-hose', 'nissan-serena-c27-epower-engine-harness', 'nissan-epower-vcm-cruise-control'],
@@ -1414,7 +1414,7 @@ test('Toyota recall 5305 (starter) covers the petrol Sienta types NSP170G and NS
   for (const text of [/届出番号: 5305（2023年4月6日届出）/, /始動を何度も試さない/, /ボルトを締め直しただけでも、スターターとリレーを交換していても、リコールは完了している/, /車台番号の左上に黄色いペイント/]) assert.match(brief('ja'), text);
   // The entry about 5416 has marks around the same number and must not leave the reader with an unexplained one.
   assert.match(brief('en'), /on a petrol Sienta, 5305 at the upper left of the number \(starter\)/);
-  assert.match(brief('ja'), /ガソリン車では、番号の左上が5305（スタータ）/);
+  assert.match(brief('ja'), /ガソリン車では、番号の左上が5305（スターター）である/);
 });
 test('recall 5376 (rear spoiler bolts) stays with the BRZ of every year, because a spoiler can have come as a part', () => {
   const entry = 'subaru-brz-zc6-rear-spoiler-bolts';

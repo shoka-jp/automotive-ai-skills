@@ -6023,7 +6023,7 @@
           "checks": [
             "Enter the chassis number in Daihatsu's recall lookup and look for recall 4471. A repair done since 2026-04-01 is shown there as \"実施済\" (done).",
             "Ask for the dealer record of recall 4471. It should show both the new water seal and the result of the brake booster inspection; a receipt for the seal alone is not enough.",
-            "For a repair before April 2026, Daihatsu's page names a mark: yellow paint above the end of the chassis number that is stamped at the front below the driver's seat. Other recalls leave the same paint near this number: 4011 (torque converter, for cars built up to February 2014) on the side that faces the front of the car, 3697 (shift cable, for cars built up to April 2014) on the vehicle's right, 4470 and 4818 (later cars) below the end. Repairs up to 2020-10-31 also left a recall sticker with the recall number, usually near the striker of the driver's door. The number on it says more than the paint.",
+            "For a repair before April 2026, Daihatsu's page names a mark: yellow paint above the end of the chassis number that is stamped at the front below the driver's seat. Other recalls leave the same paint near this number: 3697 (shift cable, for cars built up to April 2014) on the vehicle's right, 4011 (torque converter, for cars built up to February 2014) on the side that faces the front of the car, 4470 and 4818 below the end. Repairs up to 2020-10-31 also left a recall sticker with the recall number, usually near the striker of the driver's door. The number on it says more than the paint.",
             "If brake feel is abnormal, have the workshop decide safe transport before any purchase test drive.",
             "Rust elsewhere on the car is a separate question; it does not show the condition of the brake booster.",
             "Recall 4471 lists Tantos built up to 2016-10-04. Later ones can be in recall 4470 (built November 2016 to May 2017) or recall 4818 (built October 2017 to May 2018) instead; both are about the automatic adjuster of the rear drum brakes. Ask for the recall number, not only for \"the brake recall\"."
@@ -6037,7 +6037,7 @@
           "checks": [
             "ダイハツのリコール等情報対象車両検索に車台番号を入力し、4471を探す。2026年4月1日以降に行った改善は「実施済」と表示される。",
             "販売店の作業記録で、リコール4471として止水シールを交換したことと、ブレーキブースタの点検の結果の両方を確認する。シールだけの交換記録では足りない。",
-            "2026年3月までに行った改善には、ダイハツのページに目印が示されている。運転席シートの下前方に打刻された車台番号の、末尾の上に塗った黄色いペイントである。ほかのリコールでも、この番号の近くに同じペイントが付く。4011（トルクコンバータ。2014年2月までに作られた車）は番号の車両前側、3697（シフトケーブル。2014年4月までに作られた車）は番号の右側（車の前を向いて右）、4470と4818（後に作られた車）は末尾の下である。2020年10月31日までの改善では、届出番号の書かれたリコールステッカーも貼られた。代表的な位置は、運転席ドアの開口部にある金具（ドアストライカー）の近くである。ペイントより、ステッカーの番号のほうが確かである。",
+            "2026年3月までに行った改善には、ダイハツのページに目印が示されている。運転席シートの下前方に打刻された車台番号の、末尾の上に塗った黄色いペイントである。ほかのリコールでも、この番号の近くに同じペイントが付く。3697（シフトケーブル。2014年4月までに作られた車）は番号の車両右側、4011（トルクコンバータ。2014年2月までに作られた車）は番号の車両前側、4470と4818は末尾の下である。2020年10月31日までの改善では、届出番号の書かれたリコールステッカーも貼られた。代表的な位置は、運転席ドアの開口部にある金具（ドアストライカー）の近くである。ペイントより、ステッカーの番号のほうが確かである。",
             "ブレーキの感触に異常があれば、試乗前に整備工場へ安全な搬送方法を相談する。",
             "車のほかの場所の錆は別の問題で、ブレーキブースタの状態を示すものではない。",
             "リコール4471に載っているタントは、2016年10月4日までに作られた車である。その後の車は、後輪ドラムブレーキの自動調整機構のリコールの対象になりうる。2016年11月〜2017年5月に作られた車は4470、2017年10月〜2018年5月に作られた車は4818である。「ブレーキのリコール」というだけでなく、届出番号を聞く。"
@@ -6070,7 +6070,7 @@
             "If the car does not do what the shift lever says, for example creeps in N or P or does not move off in D, keep your foot on the brake pedal, put the parking brake on and switch the engine off. Do not drive on, and have a dealer check the car. This is this project's advice.",
             "A gearbox that follows the lever at the viewing does not prove that recall 3697 was done, because the cable can slip out later.",
             "Ask for the dealer record with the number 3697. The dealer checks how the cable sits and corrects it if necessary; no new part is needed, so there may be nothing to see on the bill.",
-            "The marks depend on the date of the repair. Up to October 2020, a finished car got two: a sticker with the number 3697 in the driver's door opening, near the door striker, and yellow paint on the right (the vehicle's right) of the place inside the cabin where the chassis number is stamped. Repairs from November 2020 on left only the paint. For a repair done since 2026-04-01, Daihatsu uses \"実施済\" (done) in its lookup instead. Yellow paint above the end of the same number belongs to recall 4471 (brake booster), and paint on the side that faces the front of the car to recall 4011 (torque converter).",
+            "The marks depend on the date of the repair. Up to October 2020, a finished car got two: a sticker with the number 3697 in the driver's door opening, near the door striker, and yellow paint on the right (the vehicle's right) of the place inside the cabin where the chassis number is stamped. Repairs from November 2020 on left only the paint. For a repair done since 2026-04-01, Daihatsu uses \"実施済\" (done) in its lookup instead. Yellow paint at other places around this number belongs to other recalls: on the side that faces the front of the car to 4011 (torque converter), above the end to 4471 (brake booster).",
             "Go by the build date and not by the year of purchase or first registration. A chassis number inside a range is not proof that the car is covered."
           ]
         },
@@ -6084,7 +6084,7 @@
             "NやPに入れたのに進む、Dに入れたのに走り出さないなど、車がシフトレバーのとおりに動かないときは、ブレーキペダルを踏んだまま駐車ブレーキをかけ、エンジンを切る。走り続けず、販売店で点検を受ける。これは本プロジェクトの助言である。",
             "現車確認でシフトレバーのとおりに動いても、リコール3697が済んだ証拠にはならない。ケーブルは後から外れることもある。",
             "3697の番号が入った販売店の記録を求める。作業は、ケーブルの差し込み具合の確認と、必要なときの手直しである。新しい部品は使わないので、明細に何も載っていないこともある。",
-            "目印は、改善した時期で違う。2020年10月までの改善では2つ付く。運転席側のドア開口部で、ドアストライカーの近くに貼るNo.3697のステッカーと、車内で車台番号が打刻されている場所の右側（車の前を向いて右）に塗る黄色いペイントである。2020年11月以降の改善では、ペイントだけになる。2026年4月1日以降の改善では、ペイントの代わりに、ダイハツの検索結果の「実施済」が目印になる。同じ番号の近くでも、末尾の上の黄色いペイントはリコール4471（ブレーキ倍力装置）、番号の車両前側の黄色いペイントはリコール4011（トルクコンバータ）の目印である。",
+            "目印は、改善した時期で違う。2020年10月までの改善では2つ付く。運転席側のドア開口部で、ドアストライカーの近くに貼るNo.3697のステッカーと、車内で車台番号が打刻されている場所の右側（車の前を向いて右）に塗る黄色いペイントである。2020年11月以降の改善では、ペイントだけになる。2026年4月1日以降の改善では、ペイントの代わりに、ダイハツの検索結果の「実施済」が目印になる。同じ番号の別の場所にある黄色いペイントは、別のリコールの目印である。番号の車両前側は4011（トルクコンバータ）、末尾の上は4471（ブレーキ倍力装置）である。",
             "購入した年や初度登録年ではなく、製作日で判断する。車台番号が範囲内でも、対象とは限らない。"
           ]
         }
@@ -7782,7 +7782,7 @@
             "製作日を確認する。2020年製のシエンタはボルトだけ、2016年製は両方が対象として届出に載っている。",
             "購入前にフロントピラーや足元の水跡を確認し、ドアロックと電動スライドドアの動作を試す。",
             "パーキングブレーキの修理と、ピラーのクリップの修理（電動スライドドアのプログラムの修正を含む）は、別々に確認する。一方の記録は、もう一方が済んだ証拠にならない。",
-            "2026年3月までに行った改善には、トヨタの図に、2つの修理それぞれの目印が示されている。車に打刻された車台番号のところに塗った黄色いペイントで、パーキングブレーキはハイフンの次の数字の上、ピラーのクリップは番号の左下である。すぐ近くのペイントは、別のリコールの目印である。シエンタ ハイブリッドでは、ハイフンの上が5131、番号の1文字目の左が4521（どちらもエンジンへの浸水）、ガソリン車では、番号の左上が5305（スタータ）である。"
+            "2026年3月までに行った改善には、トヨタの図に、2つの修理それぞれの目印が示されている。車に打刻された車台番号のところに塗った黄色いペイントで、パーキングブレーキはハイフンの次の数字の上、ピラーのクリップは番号の左下である。すぐ近くのペイントは、別のリコールの目印である。シエンタ ハイブリッドでは、ハイフンの上が5131、番号の1文字目の左が4521（どちらもエンジンへの浸水）、ガソリン車では、番号の左上が5305（スターター）である。"
           ]
         }
       }
