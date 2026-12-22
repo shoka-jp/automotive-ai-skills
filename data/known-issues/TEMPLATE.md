@@ -1,6 +1,7 @@
 # <Make> <Engine/Platform> — <Issue name>
 
 <!-- One issue per file. File name: <make>-<platform-or-model>-<issue>.md -->
+<!-- The title of a recall or another notice ends with what can happen, as the notice puts it: "… — alternator pulley recall (engine may stop)". It is what people see in search results. -->
 
 ## Scope
 
@@ -34,7 +35,7 @@
 
 ## Buyer checklist
 
-- <what to check/ask before purchasing an affected vehicle>
+- <what to check/ask before purchasing an affected vehicle; each point must make sense without the sections above, because readers also get the points on their own>
 
 ## Sources
 

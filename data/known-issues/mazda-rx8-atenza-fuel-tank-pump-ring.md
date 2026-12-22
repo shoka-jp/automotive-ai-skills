@@ -1,4 +1,4 @@
-# Mazda RX-8 SE3P and four-wheel-drive Atenza — two recalls of the pump rings on the fuel tank (fuel leak, fire risk)
+# Mazda RX-8 SE3P and four-wheel-drive Atenza — recalls of the pump rings on the fuel tank (fuel leak, fire risk)
 
 **English** | [日本語](./mazda-rx8-atenza-fuel-tank-pump-ring.ja.md)
 
@@ -39,7 +39,7 @@ The cited pages give no number of reported defects, fires or accidents, so this 
 
 - Whatever the build date, enter the chassis number in Mazda's recall lookup. On an RX-8, look for recalls 3916, 5013 and 4045 (fuel pump); on an Atenza, look for 5013. A repair done since 2026-04-01 is shown there as "実施済み" (done) with the repair date, also for older notices like these.
 - For an earlier repair, Mazda's drawings show a mark: yellow paint on the head of the lower bolt of the lower hinge of a rear door. Check the side of the car. The right rear door stands for recall 3916. The left rear door stands for recall 5013 on an Atenza and on an RX-8 with a chassis number from SE3P-300012, but for recall 4045 on an earlier RX-8. On an Atenza built in 2008 or 2009, the paint on the left can also come from the passenger airbag recall 3938, so it does not prove recall 5013.
-- If the mark is missing and the lookup does not show "実施済み", treat the repair as open until a dealer record proves it.
+- If the mark is missing and the lookup does not show "実施済み", treat the repair as open until a dealer record proves it. If you smell fuel in or near the car, leave the engine off and have a dealer check it before any test drive.
 - Ask for the dealer record. It should name recall 3916 or 5013 and say that the pump rings were replaced; on an RX-8 it should also name the heat pads. "Inspected, no cracks" is not enough: under recall 3916, the plan was to begin with inspections, because the parts needed time.
 - If the seller says "the fuel leak recall was done", ask for the number. On an RX-8 built up to February 2008 it can be recall 4045 (fuel pump). On one built up to June 2005 it can also be recall 1489 (filed 2005-07-21): a fault in the engine computer could overheat the fuel tank, and dealers fitted heat pads then too. Neither notice names new pump rings.
 - For an Atenza, do not rely on what the seller says about four-wheel drive; the chassis number decides. A number inside a range is not proof that the car is covered.

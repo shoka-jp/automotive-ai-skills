@@ -1,4 +1,4 @@
-# Nissan Serena e-POWER C27 — engine room harness recall
+# Nissan Serena e-POWER C27 — engine room harness recall (motor may stop while driving)
 
 **English** | [日本語](./nissan-serena-c27-epower-engine-harness.ja.md)
 
@@ -35,7 +35,7 @@ MLIT's notification lists 19 reported defects and no accidents at the time of fi
 
 - Enter the chassis number in Nissan's recall lookup. Nissan says the listed chassis ranges also contain vehicles that are not covered, so a number inside a range is not proof either way.
 - For repairs made on or after 2026-04-01, Nissan uses "実施済" (done) in that lookup as the identification. Earlier repairs were marked on the vehicle (for example with paint), and Nissan stopped applying recall stickers on 2020-11-01. If the lookup is unclear, ask a Nissan dealer for the record.
-- Ask whether harness damage was found and repaired, not only whether the cap was fitted.
+- The repair puts a resin cap on a bolt tip that can damage the wiring harness. Ask whether such damage was found and repaired, not only whether the cap was fitted.
 - Serena e-POWER C27 is also listed in recalls 5350 and 5352; check each number separately.
 
 ```text

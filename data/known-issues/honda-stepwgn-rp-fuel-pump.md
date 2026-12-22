@@ -1,4 +1,4 @@
-# Honda Step WGN RP1–RP5 — low-pressure fuel pump recall
+# Honda Step WGN RP1–RP5 — low-pressure fuel pump recall (engine may stall while driving)
 
 **English** | [日本語](./honda-stepwgn-rp-fuel-pump.ja.md)
 
@@ -33,10 +33,10 @@ Neither the campaign population nor the vehicle's mileage establishes its failur
 
 ## Buyer checklist
 
-- Confirm the model code first: RK and RP Step WGNs are different generations with different references.
-- Request the 5423 fuel-pump identification result and, where applicable, the replacement record.
+- Confirm the model code first: this recall is about the RP Step WGN, not the older RK.
+- For recall 5423, dealers check the fuel pump's identification mark and replace only affected pumps. Ask for the result of the check and for any replacement record.
 - Distinguish "countermeasure part identified," "replacement completed," and "not checked." A chassis-range match alone proves none of these.
-- Use the exact Step WGN row and current dealer information; old parts-supply announcements do not establish today's appointment or completion date.
+- Recall 5423 lists the Step WGN in several separate chassis ranges, so have the chassis number checked in Honda's recall lookup or by a dealer. Old parts-supply announcements do not establish today's appointment or completion date.
 
 ```text
 Japan-market 2018 Step WGN RP3: the listing says "all recalls completed." What recall 5423 records should I ask to see before buying?
