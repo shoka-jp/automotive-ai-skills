@@ -52,7 +52,8 @@ export function resolveVehicle(data, input) {
   const named = resolveProfile(data, input.vehicle);
   if (named && (variantCode(named, input.code) || variantCode(named, input.vehicle))) return named;
   const coded = profileForCode(data, input.code);
-  return coded && nameAgrees(coded, input.vehicle) ? coded : named;
+  // "other" is the page's choice for a car that is not in the list; its name is typed separately.
+  return coded && nameAgrees(coded, input.vehicle === 'other' ? input.vehicleName : input.vehicle) ? coded : named;
 }
 
 export function selectReferences(data, input) {
@@ -93,13 +94,33 @@ function entryApplies(profile, id, code, year) {
   return windows.some(w => (!code || w.code === code) && (!year || (year >= w.years[0] && year <= w.years[1])));
 }
 
-// All notices filed in Japan, by model name or type code. The profiles cover the Japanese market only.
-export const RECALL_SEARCH = 'https://renrakuda.mlit.go.jp/renrakuda/recall-search.html';
+// The transport ministry's own lists: one for each type code, whether or not this project covers the car.
+// The search finds every code that contains the text. A hyphen in front stands for the emission prefix that was
+// not given: "-FC26" finds DBA-FC26 but not DAA-HFC26. It does find longer codes that start the same way.
+const MLIT_SEARCH = 'https://renrakuda.mlit.go.jp/renrakuda/';
+function officialLists({ profile, status }, input, lang) {
+  if (input.market === 'other') return [];
+  const written = input.code || (vehicleCode(profile, input) && input.vehicle);
+  const typed = clean(written, 24).normalize('NFKC').toUpperCase().replace(/\s/g, '').replace(/[‐‑–—]/g, '-');
+  const codes = status === 'conflicting-codes' ? [] : typed ? [typed] : (profile?.variants ?? []).map(v => v.code);
+  return [
+    ...[...new Set(codes)].filter(code => /^([A-Z0-9]{1,3}-)?[A-Z0-9]{3,}$/.test(code)).map(code => ({
+      label: messages[lang]['official-code'].replace('CODE', code),
+      url: `${MLIT_SEARCH}ris-search-result-car.html?selCarTp=1&model_name=${code.includes('-') ? '' : '-'}${code}`,
+    })),
+    { label: messages[lang]['official-new'], url: 'https://www.mlit.go.jp/jidosha/recall.html' },
+    { label: messages[lang]['official-search'], url: `${MLIT_SEARCH}recall-search.html` },
+  ];
+}
 
 export const messages = {
   en: {
     candidate: 'Reference candidates only. Exact production dates, variant and chassis lookup are still required; this does not confirm recall eligibility or completion.',
-    'not-complete': 'This is not a complete list: it contains only the notices this project has reviewed, and the car can have other recalls. Search all notices by model name or type code, then ask the manufacturer with the chassis number.',
+    'not-complete': 'This is not a complete list: it contains only the notices this project has reviewed, and the car can have other recalls. Compare it with the official list.',
+    official: 'Official list of recalls (Japanese)',
+    'official-note': 'For cars sold in Japan, the transport ministry lists the recalls and improvement measures. Open the list in your own browser and wait a few seconds: until its rows load the page says 0 件 (0 results), and an AI that reads it may see nothing else. Check the model name in each row, because other vehicles with a similar code can appear; ten rows are shown at first. An empty list does not mean that there is no recall: ask the manufacturer with the chassis number.',
+    'official-code': 'Notices for type code CODE', 'official-new': 'Newest notices, not yet in the search',
+    'official-search': 'Search by the full type code (with DBA- or similar), maker or filing date',
     'no-profile': 'No reviewed model profile matched. Use the general workflow; no match is not evidence that the vehicle is fault-free or has no recalls.',
     'unknown-market': 'Market is unknown. Japan-market notices have not been attached; confirm the original market first.',
     'other-market': 'These reviewed profiles cover Japan. Use the manufacturer or regulator for the original market; Japanese coverage has not been applied.',
@@ -111,7 +132,11 @@ export const messages = {
   },
   ja: {
     candidate: '関連資料の候補です。正確な製作日・仕様・車台番号の個別照会が必要であり、リコール対象や対策完了の判定ではありません。',
-    'not-complete': 'この車のリコールをすべて載せたものではありません。このプロジェクトが確認した届出だけなので、ほかにもリコールがありえます。すべての届出を車名か型式で検索し、車台番号をメーカーに照会してください。',
+    'not-complete': 'この車のリコールをすべて載せたものではありません。このプロジェクトが確認した届出だけなので、ほかにもリコールがありえます。公式の一覧と見比べてください。',
+    official: '公式のリコール一覧',
+    'official-note': '日本で販売された車のリコールと改善対策は、国土交通省の一覧で確認できます。自分のブラウザーで開き、数秒待ってください。表が出るまでは「0 件」と表示され、AIが読むと「0 件」のままに見えることがあります。似た型式の別の車も混じるので、各行の通称名を確かめてください。最初に出るのは10件までです。0件でも、リコールがないとは言えません。車台番号をメーカーに照会してください。',
+    'official-code': '型式 CODE の届出一覧', 'official-new': '新しい届出（まだ検索に載っていないもの）',
+    'official-search': 'DBA- などの記号まで含めた型式、メーカー、届出日で検索',
     'no-profile': '確認済みの車種別資料は一致しませんでした。共通の確認手順を使います。一致なしは、故障やリコールがないことを意味しません。',
     'unknown-market': '仕向けが不明のため、日本向けの届出を添付していません。元の市場を先に確認してください。',
     'other-market': '確認済みの車種別資料は日本向けです。元の市場のメーカー・行政に照会し、日本向けの範囲を流用しないでください。',
@@ -174,9 +199,11 @@ export function makeBrief(data, input, options = {}) {
   ];
   // A reader could take the attached notices, or none for this year, for all there are.
   const partial = result.status === 'candidate' || result.status === 'outside-years';
+  const official = officialLists(result, input, lang);
   const references = [
     '', ja ? '## 車種別資料の選択結果' : '## Reference selection', messages[lang][result.status],
-    ...(partial ? [`${messages[lang]['not-complete']} ${ja ? '国土交通省のリコール検索' : 'MLIT recall search (Japanese)'}: ${RECALL_SEARCH}`] : []),
+    ...(partial ? [messages[lang]['not-complete']] : []),
+    ...(official.length ? ['', `### ${messages[lang].official}`, messages[lang]['official-note'], ...official.map(l => `- ${l.label}: ${l.url}`)] : []),
   ];
   for (const entry of result.references) {
     const local = entry.localized[lang];
@@ -205,7 +232,7 @@ export function makeBrief(data, input, options = {}) {
   const worksheet = [`# ${ja ? '車両確認チェックリスト' : 'Vehicle checklist'}`, ...context, ...checklist, ...references,
     '', ja ? 'このチェックリストは入力と既存資料を整理したものです。AI診断・公式の対象照会・実車点検は実行していません。共有前に個人情報を除いてください。' : 'This checklist organizes your input and existing references. It does not run an AI diagnosis, official eligibility lookup, or vehicle inspection. Remove personal information before sharing.',
     `Automotive AI Skills · ${REPO}`];
-  return { ...result, workflow, lang, partial, text: lines.join('\n') + '\n', worksheetText: worksheet.join('\n') + '\n' };
+  return { ...result, workflow, lang, partial, official, text: lines.join('\n') + '\n', worksheetText: worksheet.join('\n') + '\n' };
 }
 
 /** Share only reviewed preset identifiers, never free text or vehicle history. */

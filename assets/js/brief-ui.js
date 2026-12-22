@@ -6,7 +6,7 @@ const assetURL = path => {
   if (version) url.searchParams.set('v', version);
   return url.href;
 };
-const { localDate, makeBrief, messages, readPreset, RECALL_SEARCH, shareURL } = await import(assetURL('./brief-core.js'));
+const { localDate, makeBrief, messages, readPreset, shareURL } = await import(assetURL('./brief-core.js'));
 
 const lang = document.documentElement.lang === 'ja' ? 'ja' : 'en';
 const ja = lang === 'ja';
@@ -30,7 +30,11 @@ const link = (label, href) => {
   return node;
 };
 
-function input() { return { ...Object.fromEntries(new FormData(form)), lang }; }
+function input() {
+  const values = { ...Object.fromEntries(new FormData(form)), lang };
+  if (values.vehicle === 'other') values.code = values.customCode;
+  return values;
+}
 
 function selectedChecklist() {
   return $('omit-notes').checked ? checklistWithoutNotes : current.worksheetText;
@@ -48,7 +52,9 @@ function variants() {
   $('code').replaceChildren(new Option(t('Unknown / check the record', '不明・記録で確認'), ''));
   // A code can have several production windows (for example MK53S); list it once.
   for (const code of new Set((profile?.variants ?? []).map(v => v.code))) $('code').add(new Option(code, code));
-  $('custom-vehicle').hidden = $('vehicle').value !== 'other';
+  const custom = $('vehicle').value === 'other';
+  $('custom-vehicle').hidden = $('custom-code').hidden = !custom;
+  $('profile-code').hidden = custom;
   $('code').disabled = !profile;
 }
 
@@ -62,6 +68,18 @@ function stale() {
 
 function referenceCards(result) {
   $('references').replaceChildren();
+  if (result.official.length) {
+    const box = element('section', undefined, 'workflow-checklist');
+    box.append(element('h3', messages[lang].official), element('p', messages[lang]['official-note']));
+    const list = element('ul', undefined, 'check-list');
+    for (const { label, url } of result.official) {
+      const item = element('li');
+      item.append(link(label, url));
+      list.append(item);
+    }
+    box.append(list);
+    $('references').append(box);
+  }
   for (const entry of result.references) {
     const local = entry.localized[lang];
     const article = element('article', undefined, 'reference-card');
@@ -103,11 +121,7 @@ function generate() {
     $('workflow-link').href = `../skills/${current.workflow.skill}/${ja ? 'README.ja.html' : ''}`;
     $('result-title').textContent = current.profile?.label[lang] ?? t('Your vehicle brief', '車両確認メモ');
     $('result-task').textContent = current.workflow.label[lang];
-    $('selection-status').textContent = messages[lang][current.status];
-    if (current.partial) {
-      $('selection-status').append(' ' + messages[lang]['not-complete'] + ' ',
-        link(t('MLIT recall search (Japanese) →', '国土交通省のリコール検索 →'), RECALL_SEARCH));
-    }
+    $('selection-status').textContent = messages[lang][current.status] + (current.partial ? ' ' + messages[lang]['not-complete'] : '');
     const omittedCount = current.omitted?.length ?? 0;
     $('reference-count').textContent = t(`${current.references.length} reviewed reference(s)`, `確認済み資料 ${current.references.length}件`) +
       (omittedCount ? t(` · ${omittedCount} for other codes/years named in the text`, `・別の型式・年の${omittedCount}件は本文に記載`) : '');

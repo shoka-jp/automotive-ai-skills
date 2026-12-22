@@ -46,7 +46,7 @@ Si la instalación contiene solo un skill independiente y esos recursos no está
 | Referencia no adjuntada (aparece bajo «Not attached») | El perfil tiene una referencia cuyas filas cubren códigos o años de producción distintos de los introducidos. Compruébala también cuando el año pueda ser el de matriculación o el del modelo, o cuando el código no sea seguro. |
 | Mercado desconocido u otro mercado | Pregunta por el mercado de origen y usa las fuentes oficiales de ese mercado; no apliques rangos que solo valen para Japón. |
 | Códigos en conflicto, código que no coincide o año fuera de la producción | Confirma la variante y si el año aportado es el de producción, el del modelo o el de matriculación. No adjuntes la referencia que no coincide. |
-| Sin perfil | Continúa con el procedimiento general del skill e indica que no hay evidencia específica del modelo disponible. Que no haya coincidencia no significa que no haya llamadas a revisión ni averías. |
+| Sin perfil | Continúa con el procedimiento general del skill e indica que no hay evidencia específica del modelo disponible. Que no haya coincidencia no significa que no haya llamadas a revisión ni averías. Para un coche vendido en Japón, el resumen enlaza de todos modos la lista de llamadas a revisión del ministerio de transporte para el código de tipo. |
 
 Mantén separadas las llamadas a revisión, las ampliaciones de garantía y las correcciones de especificaciones. Pregunta por separado por la protección provisional y por la reparación definitiva. Trata el registro del Step WGN RK como una corrección de la identificación de la transmisión, no como una avería generalizada demostrada. Las fechas de las fuentes muestran la última revisión registrada, no una verificación en directo.
 

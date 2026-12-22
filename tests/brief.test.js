@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { localDate, makeBrief, selectReferences, resolveProfile, shareURL, readPreset } from '../assets/js/brief-core.js';
+import { localDate, makeBrief, selectReferences, resolveProfile, resolveVehicle, shareURL, readPreset } from '../assets/js/brief-core.js';
 
 const data = JSON.parse(readFileSync(new URL('../assets/data/vehicle-brief.json', import.meta.url), 'utf8'));
 const inputs = { vehicle: 'nbox', code: 'JF3', year: '2019', market: 'Japan', task: 'buy', lang: 'en' };
@@ -120,7 +120,7 @@ test('every purpose produces its own request in both languages', () => {
 test('all six goals provide a human checklist with or without model references', () => {
   for (const w of data.workflows) for (const lang of ['en', 'ja']) {
     for (const vehicle of ['nbox', 'other']) {
-      const r = makeBrief(data, { ...inputs, vehicle, task: w.id, lang }, options);
+      const r = makeBrief(data, { ...inputs, vehicle, vehicleName: 'Custom car', task: w.id, lang }, options);
       assert.ok(w.checks[lang].length > 0, w.id + '/' + lang);
       for (const check of w.checks[lang]) {
         assert.ok(r.worksheetText.includes(check));
@@ -758,7 +758,7 @@ test('a family name with an exact model code reaches the profile that lists the 
   // The family name alone, a code no profile lists, or a name of another model is not matched.
   assert.equal(pick('Spacia').status, 'no-profile');
   assert.equal(pick('N-BOX').profile.id, 'nbox');
-  for (const [vehicle, code] of [['Spacia', 'MK32S'], ['Prius', 'ZVW30'], ['Note', 'E13'], ['Corolla', 'MK54S'], ['Honda', 'MK54S'], ['other', 'JF5']]) {
+  for (const [vehicle, code] of [['Spacia', 'MK32S'], ['Prius', 'ZVW30'], ['Note', 'E13'], ['Corolla', 'MK54S'], ['Honda', 'MK54S']]) {
     assert.equal(pick(vehicle, code).status, 'no-profile', `${vehicle} ${code}`);
   }
   for (const [vehicle, code] of [['Serena', 'HC26'], ['86', 'ZC6'], ['Spacia Base', 'MK54S'], ['N-BOX JF5', 'JF3'], ['stepwgn-rp', 'RK1']]) {
@@ -844,18 +844,59 @@ test('references whose rows cover only some codes or years are left out for the 
   assert.match(cli, /### Not attached[\s\S]*\(notice 5823\)/);
 });
 
-test('a brief with references says that the car can have other recalls and where to search', () => {
+test('a brief with references says that the car can have other recalls', () => {
   for (const [lang, notComplete] of [['en', /not a complete list/], ['ja', /すべて載せたものではありません/]]) {
     const make = input => makeBrief(data, { market: 'Japan', task: 'buy', lang, ...input }, options);
     for (const input of [{ vehicle: '5AA-SKE', year: '2021' }, { vehicle: '6BA-JF6', year: '2025' }]) { // one match, one year outside the profile
-      for (const text of [make(input).text, make(input).worksheetText]) {
-        assert.match(text, notComplete);
-        assert.ok(text.includes('https://renrakuda.mlit.go.jp/renrakuda/recall-search.html'));
-      }
+      for (const text of [make(input).text, make(input).worksheetText]) assert.match(text, notComplete);
     }
-    // Without a Japanese profile, a search of Japanese notices would point the wrong way.
     for (const input of [{ vehicle: 'Unknown car' }, { vehicle: '5AA-SKE', market: 'other' }]) {
       assert.doesNotMatch(make(input).text, notComplete);
     }
   }
+});
+
+test('the brief links the official recall list for the type code, also for cars without a profile', () => {
+  const make = input => makeBrief(data, { market: 'Japan', task: 'buy', lang: 'en', ...input }, options);
+  const codes = input => make(input).official.map(l => new URL(l.url).searchParams.get('model_name')).filter(Boolean);
+  // A known code gives one list, a profile without a code one for each of its codes.
+  // The hyphen stands for the unknown prefix: FC26 alone would also list notices for HFC26.
+  assert.deepEqual(codes({ vehicle: 'serena', code: 'fc26' }), ['-FC26']);
+  assert.deepEqual(codes({ vehicle: 'nbox' }), ['-JF3', '-JF4']);
+  assert.deepEqual(codes({ vehicle: 'spacia-mk53s' }), ['-MK53S']); // two production windows, one list
+  assert.deepEqual(codes({ vehicle: '6BA-JF6', year: '2025' }), ['6BA-JF6']);
+  assert.deepEqual(codes({ vehicle: 'Toyota Prius', code: 'daa－zvw30' }), ['DAA-ZVW30']);
+  assert.deepEqual(codes({ vehicle: 'Leaf', code: ' ZE1 ' }), ['-ZE1']);
+  assert.deepEqual(codes({ vehicle: 'nbox', code: 'JF1' }), ['-JF1']); // a code of another generation
+  // No list for something that is not a code, and none that could belong to the wrong car.
+  assert.deepEqual(codes({ vehicle: 'Unknown car' }), []);
+  assert.deepEqual(codes({ vehicle: 'Unknown car', code: 'V6&x=1' }), []);
+  assert.deepEqual(codes({ vehicle: 'JF3', code: 'JF4' }), []);
+  for (const { label, url } of make({ vehicle: 'nbox' }).official.slice(0, 2)) {
+    assert.ok(label.endsWith(new URL(url).searchParams.get('model_name').slice(1)), label);
+  }
+  // The general search and the newest notices are always there, except for a car from another market.
+  for (const input of [{ vehicle: 'nbox' }, { vehicle: 'Unknown car' }, { vehicle: 'JF3', code: 'JF4' }, { vehicle: 'nbox', market: 'unknown' }]) {
+    for (const lang of ['en', 'ja']) {
+      const brief = make({ ...input, lang });
+      for (const { label, url } of brief.official) {
+        for (const text of [brief.text, brief.worksheetText]) assert.ok(text.includes(`- ${label}: ${url}`), url);
+      }
+      assert.ok(brief.text.includes('https://renrakuda.mlit.go.jp/renrakuda/recall-search.html'));
+      assert.ok(brief.text.includes('https://www.mlit.go.jp/jidosha/recall.html'));
+      // The page shows "0 件" until its rows are loaded: the reader must not take that for an answer.
+      assert.match(brief.text, lang === 'ja' ? /0件でも、リコールがないとは言えません/ : /does not mean that there is no recall/);
+    }
+  }
+  assert.deepEqual(make({ vehicle: 'nbox', market: 'other' }).official, []);
+  assert.doesNotMatch(make({ vehicle: 'nbox', market: 'other' }).text, /mlit\.go\.jp/);
+});
+
+test('for a car that is not in the list, the code finds a profile unless the typed name contradicts it', () => {
+  const id = (vehicleName, code) => resolveVehicle(data, { vehicle: 'other', vehicleName, code })?.id;
+  assert.equal(id('', 'ABA-SE3P'), 'rx8-se3p');
+  assert.equal(id('RX-8', 'SE3P'), 'rx8-se3p');
+  assert.equal(id('インプレッサ', 'DBA-GK3'), undefined); // GK3 is a Honda Fit and a Subaru Impreza
+  assert.equal(id('N-BOX', ''), undefined); // the reader said that the listed N-BOX is another one
+  assert.equal(id('N-BOX', 'JF1'), undefined);
 });
