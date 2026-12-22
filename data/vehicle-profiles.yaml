@@ -875,7 +875,19 @@ profiles:
     - 2019
     - 2024
   entry_ids:
+  - mitsubishi-ek-nissan-dayz-brake-booster-vacuum
   - mitsubishi-ek-nissan-dayz-alternator-pulley
+  entry_windows:
+    # 4735 rows: to 2020-03-27; 4956 rows: to 2020-12-22. B33W starts 2019-03-13, B36W 2019-03-14.
+    mitsubishi-ek-nissan-dayz-brake-booster-vacuum:
+    - code: B33W
+      years:
+      - 2019
+      - 2020
+    - code: B36W
+      years:
+      - 2019
+      - 2020
 - id: dayz-b43w
   label:
     en: Nissan Dayz B43W/B46W
@@ -900,7 +912,19 @@ profiles:
     - 2019
     - 2024
   entry_ids:
+  - mitsubishi-ek-nissan-dayz-brake-booster-vacuum
   - mitsubishi-ek-nissan-dayz-alternator-pulley
+  entry_windows:
+    # 4735 rows: 2019-03-13 to 2020-03-27; 4956 rows: 2019-03-13 to 2020-12-22, the same for both codes.
+    mitsubishi-ek-nissan-dayz-brake-booster-vacuum:
+    - code: B43W
+      years:
+      - 2019
+      - 2020
+    - code: B46W
+      years:
+      - 2019
+      - 2020
 # The names Forester, Crosstrek, XV and Impreza alone are not aliases: they also cover other generations and other
 # engines. Notice 5910 uses GUD/GUE for the Crosstrek and the Impreza, and GTE for the XV and the Impreza, so these
 # profiles follow the type codes instead of one model name each.

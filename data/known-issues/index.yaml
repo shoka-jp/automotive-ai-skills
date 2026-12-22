@@ -831,3 +831,33 @@ entries:
     files:
       en: mazda-rx8-atenza-cx7-airbag-inflator.md
       ja: mazda-rx8-atenza-cx7-airbag-inflator.ja.md
+  - id: mitsubishi-ek-nissan-dayz-brake-booster-vacuum
+    title: Mitsubishi eK Wagon and Nissan Dayz — two engine-computer recalls (brake assistance may be weak or late)
+    make: Mitsubishi / Nissan
+    platform: B33W / B36W / B43W / B46W
+    models: Mitsubishi eK Wagon B33W/B36W, Nissan Dayz B43W/B46W (both notices also list 16 other eK X, eK Space, Dayz and Roox types)
+    years: 2019-2020 (code-specific subranges)
+    severity: critical
+    tags:
+    - brakes
+    - brake-booster
+    - engine-ecu
+    - software
+    - recall
+    - kei-car
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '4735'
+    - '4956'
+    source_urls:
+    - https://recall.mitsubishi-motors.co.jp/Recall/displayselect.do?orderno=14735
+    - https://www.nissan.co.jp/RECALL/DATA/report4735.html
+    - https://recall.mitsubishi-motors.co.jp/Recall/displayselect.do?orderno=14956
+    - https://www.nissan.co.jp/RECALL/DATA/report4956.html
+    - https://www.nissan.co.jp/RECALL/
+    last_verified: '2026-12-23'
+    files:
+      en: mitsubishi-ek-nissan-dayz-brake-booster-vacuum.md
+      ja: mitsubishi-ek-nissan-dayz-brake-booster-vacuum.ja.md

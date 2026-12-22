@@ -24,6 +24,7 @@
  "data/known-issues/mazda-fd3s-13b-rew-compression-loss": {"en": "/data/known-issues/mazda-fd3s-13b-rew-compression-loss.html", "ja": "/data/known-issues/mazda-fd3s-13b-rew-compression-loss.ja.html"},
  "data/known-issues/mazda-rx8-atenza-cx7-airbag-inflator": {"en": "/data/known-issues/mazda-rx8-atenza-cx7-airbag-inflator.html", "ja": "/data/known-issues/mazda-rx8-atenza-cx7-airbag-inflator.ja.html"},
  "data/known-issues/mitsubishi-ek-nissan-dayz-alternator-pulley": {"en": "/data/known-issues/mitsubishi-ek-nissan-dayz-alternator-pulley.html", "ja": "/data/known-issues/mitsubishi-ek-nissan-dayz-alternator-pulley.ja.html"},
+ "data/known-issues/mitsubishi-ek-nissan-dayz-brake-booster-vacuum": {"en": "/data/known-issues/mitsubishi-ek-nissan-dayz-brake-booster-vacuum.html", "ja": "/data/known-issues/mitsubishi-ek-nissan-dayz-brake-booster-vacuum.ja.html"},
  "data/known-issues/nissan-epower-blowby-hose": {"en": "/data/known-issues/nissan-epower-blowby-hose.html", "ja": "/data/known-issues/nissan-epower-blowby-hose.ja.html"},
  "data/known-issues/nissan-epower-vcm-cruise-control": {"en": "/data/known-issues/nissan-epower-vcm-cruise-control.html", "ja": "/data/known-issues/nissan-epower-vcm-cruise-control.ja.html"},
  "data/known-issues/nissan-jatco-cvt-failure": {"en": "/data/known-issues/nissan-jatco-cvt-failure.html", "ja": "/data/known-issues/nissan-jatco-cvt-failure.ja.html"},

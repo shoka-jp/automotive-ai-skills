@@ -115,6 +115,21 @@ class Matching(unittest.TestCase):
         self.assertEqual(rw.match_profiles([row('三菱', '5BA-B43W', '2020-01-01', '2020-12-31')], self.profiles), [])
         self.assertEqual(rw.indexed_campaigns(rw.repo_index())['5912'], ['mitsubishi-ek-nissan-dayz-alternator-pulley'])
 
+    def test_4735_and_4956_rows_match_the_profile_of_their_own_maker(self):
+        # Both notices list the same 20 types. Four of them have a profile; one entry covers both notices.
+        row = lambda maker, code, start, end: {**self.row(code, start, end), 'maker': maker}
+        for last in ('2020-03-27', '2020-12-22'):  # 4735, 4956
+            rows = [row('三菱', '5BA-B33W', '2019-03-13', last), row('三菱', '5BA-B36W', '2019-03-14', last),
+                    row('日産', '5BA-B43W', '2019-03-13', last), row('日産', '5BA-B46W', '2019-03-13', last)]
+            self.assertEqual([(h['profile'], h['code'], h['overlap']) for h in rw.match_profiles(rows, self.profiles)],
+                             [('dayz-b43w', 'B43W', True), ('dayz-b43w', 'B46W', True),
+                              ('ek-wagon-b33w', 'B33W', True), ('ek-wagon-b33w', 'B36W', True)])
+        others = [row('三菱', '5AA-B34W', '2019-03-13', '2020-12-22'), row('三菱', '4AA-B35A', '2020-03-02', '2021-03-18'),
+                  row('日産', '5AA-B44W', '2019-03-13', '2020-12-23'), row('日産', '4AA-B45A', '2020-03-02', '2021-03-19')]
+        self.assertEqual(rw.match_profiles(others, self.profiles), [])
+        for number in ('4735', '4956'):
+            self.assertEqual(rw.indexed_campaigns(rw.repo_index())[number], ['mitsubishi-ek-nissan-dayz-brake-booster-vacuum'])
+
     def test_honda_5823_rows_match_the_six_fuel_pump_profiles(self):
         # Recall 5823 (redo of earlier fuel-pump recall work): the JH2 rows (2018-02 to 2019-04) now fall
         # inside the N-WGN profile; Shuttle, Odyssey and Civic rows are not profiled.

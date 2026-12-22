@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "library_entry_count": 39,
+  "library_entry_count": 40,
   "profiles": [
     {
       "id": "nbox",
@@ -1317,8 +1317,27 @@
         }
       ],
       "entry_ids": [
+        "mitsubishi-ek-nissan-dayz-brake-booster-vacuum",
         "mitsubishi-ek-nissan-dayz-alternator-pulley"
-      ]
+      ],
+      "entry_windows": {
+        "mitsubishi-ek-nissan-dayz-brake-booster-vacuum": [
+          {
+            "code": "B33W",
+            "years": [
+              2019,
+              2020
+            ]
+          },
+          {
+            "code": "B36W",
+            "years": [
+              2019,
+              2020
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "dayz-b43w",
@@ -1352,8 +1371,27 @@
         }
       ],
       "entry_ids": [
+        "mitsubishi-ek-nissan-dayz-brake-booster-vacuum",
         "mitsubishi-ek-nissan-dayz-alternator-pulley"
-      ]
+      ],
+      "entry_windows": {
+        "mitsubishi-ek-nissan-dayz-brake-booster-vacuum": [
+          {
+            "code": "B43W",
+            "years": [
+              2019,
+              2020
+            ]
+          },
+          {
+            "code": "B46W",
+            "years": [
+              2019,
+              2020
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "forester-ske",
@@ -2813,6 +2851,54 @@
             "2026年4月1日以降に修理した場合、日産は検索結果の「実施済」を識別としている。それより前の修理は車両への識別（ペイントの塗布等）で、リコールステッカーは2020年11月1日から貼付を廃止している。検索結果が分からない場合は日産販売会社に記録を確認する。",
             "キャップを付けたかだけでなく、ハーネスの損傷が見つかって修理したかも確認する。",
             "セレナ e-POWER（C27）は届出5350と5352にも掲載されている。届出番号ごとに確認する。"
+          ]
+        }
+      }
+    },
+    "mitsubishi-ek-nissan-dayz-brake-booster-vacuum": {
+      "id": "mitsubishi-ek-nissan-dayz-brake-booster-vacuum",
+      "evidence_type": "recall",
+      "campaign_ids": [
+        "4735",
+        "4956"
+      ],
+      "source_urls": [
+        "https://recall.mitsubishi-motors.co.jp/Recall/displayselect.do?orderno=14735",
+        "https://www.nissan.co.jp/RECALL/DATA/report4735.html",
+        "https://recall.mitsubishi-motors.co.jp/Recall/displayselect.do?orderno=14956",
+        "https://www.nissan.co.jp/RECALL/DATA/report4956.html",
+        "https://www.nissan.co.jp/RECALL/"
+      ],
+      "last_verified": "2026-12-23",
+      "localized": {
+        "en": {
+          "title": "Mitsubishi eK Wagon and Nissan Dayz — two engine-computer recalls (brake assistance may be weak or late)",
+          "path": "data/known-issues/mitsubishi-ek-nissan-dayz-brake-booster-vacuum.html",
+          "scope": "- **Vehicles:** Two recalls about the program of the engine computer. Recall 4956 (filed 2021-05-27) covers 302,097 vehicles and recall 4735 (filed 2020-04-16) covers 140,682. Each lists the same 20 types from Mitsubishi and Nissan. Four of them have a profile in this project: the Mitsubishi eK Wagon 5BA-B33W (14,403 vehicles in 4956, 10,111 in 4735) and 5BA-B36W (3,524 and 2,388), and the Nissan Dayz 5BA-B43W (56,023 and 34,261) and 5BA-B46W (9,703 and 6,030). The other 16 types are Mitsubishi's eK X, eK Space and eK X Space, and Nissan's other Dayz types and the Roox.\n- **Engines/components:** The control program of the engine computer (engine ECU); in recall 4735, the part of it that controls the alternator. What suffers is the vacuum supply of the brake booster, the device that adds to the driver's force on the brake pedal.\n- **Production window:** Recall 4956: 2019-03-13 to 2021-03-19 overall; B33W, B43W and B46W 2019-03-13 to 2020-12-22, B36W 2019-03-14 to 2020-12-22. Recall 4735: 2019-03-13 to 2020-03-28 overall; B33W, B43W and B46W 2019-03-13 to 2020-03-27, B36W 2019-03-14 to 2020-03-27. The makers' pages note that the production period differs from the time of purchase and that a chassis range can include vehicles that are not covered.\n- **Markets:** Japan. Neither notice has a row for a B33W, B36W, B43W or B46W built after 2020-12-22.",
+          "issue": "A brake booster needs vacuum from the engine to take work off the driver's foot. Both notices trace a shortage of it to the program in the engine computer. In the worst case, stopping takes both more leg force and more distance than usual. The two differ in when this can happen. With recall 4735, the moments to think of are driving off with a cold engine and going down a long slope. If the battery is low on charge then, engine vacuum can drop, because the program does not control the alternator properly. Recall 4956 is about timing: the vacuum can reach the booster too late for strong braking. That takes several conditions at once, and the notice does not say which.",
+          "checks": [
+            "Treat this as two repairs. For these four types, the ranges of recall 4956 include those of recall 4735, so a car built up to 2020-03-27 can need both. Neither notice mentions the other, and the pages do not say whether the later program contains the earlier correction. Proof for 4735 is not proof for 4956.",
+            "Enter the chassis number in the recall lookup of the car's own maker, Mitsubishi for the eK Wagon and Nissan for the Dayz, and look for both numbers. Nissan shows repairs done since 2026-04-01 there as \"実施済\" (done). Mitsubishi says that a finished repair can take two weeks or more to appear.",
+            "If recall 4735 is still open, follow the makers' interim advice until the repair: with the air conditioner and electrical equipment off, let the engine warm up before driving.",
+            "Look the car up even if its build date is outside the ranges. Nissan says that it has found vehicles missing from earlier notices and added them to its lookup; its list of them was not read for this entry.",
+            "The new program cannot be seen on the car, but the makers' drawings show a mark for a finished repair: white or yellow paint on the head of the pin in a door's lower hinge. On the eK Wagon this is the driver's door for 4735 and the passenger's door for 4956. On the Dayz it is the driver's door for both, so the paint does not show which recall was done.",
+            "Ask for the dealer record and check that it names the recall number. Work done before 2021-05-28 cannot be the remedy for 4956, because that recall had not started. \"Program rewritten\" alone is not enough: a Nissan service campaign for the Dayz, dated 2020-04-17, also rewrites a program, but that of the Intelligent Key system.",
+            "A first registration in 2021 does not rule a car out; what counts is the build date. Recall 5912 (alternator pulley) lists the same four types and needs its own check."
+          ]
+        },
+        "ja": {
+          "title": "三菱 eKワゴン・日産 デイズ — エンジン制御プログラムのリコール2件（ブレーキの補助が弱まる・遅れるおそれ）",
+          "path": "data/known-issues/mitsubishi-ek-nissan-dayz-brake-booster-vacuum.ja.html",
+          "scope": "- **車種:** エンジンを制御するコンピューター（エンジンECU）のプログラムについての、2件のリコールです。届出4956（2021年5月27日）は302,097台、届出4735（2020年4月16日）は140,682台が対象で、どちらにも三菱と日産の同じ20型式が載っています。このうち本プロジェクトに車種プロフィールがあるのは4型式です。三菱 eKワゴンの5BA-B33W（4956で14,403台、4735で10,111台）と5BA-B36W（3,524台と2,388台）、日産 デイズの5BA-B43W（56,023台と34,261台）と5BA-B46W（9,703台と6,030台）。残りの16型式は、三菱のeKクロス・eKスペース・eKクロス スペースと、日産のデイズのほかの型式・ルークスです。\n- **エンジン/部位:** エンジンECUの制御プログラム。4735では、そのうち発電機（オルタネーター）を制御する部分です。影響を受けるのは、ペダルを踏む力を補うブレーキブースターに送られる負圧です。\n- **生産時期:** 4956は、全体では2019年3月13日〜2021年3月19日。B33W・B43W・B46Wは2019年3月13日〜2020年12月22日、B36Wは2019年3月14日〜2020年12月22日です。4735は、全体では2019年3月13日〜2020年3月28日。B33W・B43W・B46Wは2019年3月13日〜2020年3月27日、B36Wは2019年3月14日〜2020年3月27日です。メーカーのページには、製作期間が購入の時期と異なること、車台番号の範囲に対象でない車が含まれる場合があることが注記されています。\n- **仕向け:** 日本。2020年12月23日以降に作られたB33W・B36W・B43W・B46Wの行は、どちらの届出にもありません。",
+          "issue": "ブレーキブースターは、エンジンが生む負圧を使って、足の力を補う装置です。どちらの届出も、この負圧が足りなくなる原因は、エンジンECUのプログラムにあるとしています。行き着く先は同じで、最悪の場合は、踏む力も止まるまでの距離も、いつもより多く必要になります。違うのは、起こる場面です。4735で気をつけたいのは、エンジンが冷えたまま走り出すときと、長い坂を下るときです。バッテリーの充電が少ないと、そこでエンジンの負圧が下がることがあります。発電機の制御が適切でなかったためです。4956は、タイミングの問題です。強いブレーキが必要な場面で、負圧がブースターに届くのが間に合わないことがあります。それには複数の条件がそろう必要がありますが、どんな条件かは書かれていません。",
+          "checks": [
+            "2件を別々の改善として確認する。この4型式では4956の範囲が4735の範囲を含むため、2020年3月27日までに作られた車は両方が必要なことがある。どちらの届出も、もう一方には触れていない。後のプログラムに前の対策が入っているかどうかも書かれていない。4735の記録は、4956が済んだ証拠にならない。",
+            "メーカーのリコール対象検索（eKワゴンは三菱自動車、デイズは日産）に車台番号を入力し、両方の届出番号を探す。日産の検索では、2026年4月1日以降に行った改善が「実施済」と表示される。三菱自動車は、作業の後、検索結果に反映されるまで2週間以上かかる場合があるとしている。",
+            "4735が残っている車は、改善を受けるまで、メーカーの案内のとおり、エアコンや電装品を切って暖機してから走り出す。",
+            "製作日が範囲の外でも検索する。日産は、過去の届出から漏れていた車が見つかり、検索の対象に加えたと案内している。その一覧は、この項目では確認していない。",
+            "書き換えたプログラムは車を見ても分からないが、メーカーの図には改善済みの目印がある。ドアの下側のヒンジのピンの頭に付ける、白か黄色のペイントである。eKワゴンでは、4735が運転席側、4956が助手席側。デイズではどちらも運転席側なので、ペイントを見ても、どちらのリコールが済んだのかは分からない。",
+            "販売店の作業記録に、届出番号が書かれていることを確認する。2021年5月28日より前の作業は、まだ始まっていなかった4956の改善ではありえない。「プログラムの書き換え」だけでは足りない。2020年4月17日付のデイズのサービスキャンペーンもプログラムを書き換えるが、対象はインテリジェントキーのシステムである。",
+            "初度登録が2021年でも対象外とは決められない。見るのは製作日である。同じ4型式はリコール5912（オルタネータープーリー）にも載っているため、そちらは別に確認する。"
           ]
         }
       }

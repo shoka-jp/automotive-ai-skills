@@ -2,7 +2,7 @@
 
 [English](./README.md) | **日本語**
 
-**車種別の既知問題と確認事項を39件**収録しています。対象の型式・製作時期・仕向けを確認し、AIへの質問や購入前の確認に使うための資料です。
+**車種別の既知問題と確認事項を40件**収録しています。対象の型式・製作時期・仕向けを確認し、AIへの質問や購入前の確認に使うための資料です。
 
 各エントリは「1つのプラットフォーム(車種/世代/エンジン)の1つの問題」を1つのMarkdownファイルで記述します。AIとの会話にスキルと一緒に貼り付けて使うことも、購入検討者・オーナーがそのまま読むこともできます。
 
@@ -69,6 +69,7 @@
 | [三菱 eKワゴン・日産 デイズ（ハイブリッドシステム非搭載車） — オルタネータープーリーのリコール（エンジン停止・プーリー脱落のおそれ）](./mitsubishi-ek-nissan-dayz-alternator-pulley.ja.md)([EN](./mitsubishi-ek-nissan-dayz-alternator-pulley.md)) | 日本仕様：B33W / B36W / B43W / B46Wのハイブリッドシステム非搭載車（2019〜2024年。正確な製作範囲は本文参照） | 致命的 |
 | [スバル フォレスター・クロストレック・インプレッサ・XVのe-BOXER搭載車 — ベルトテンショナーのリコール（エンジンが止まり再始動できなくなるおそれ）](./subaru-e-boxer-belt-tensioner.ja.md)([EN](./subaru-e-boxer-belt-tensioner.md)) | 日本仕様：SKE / GUE / GUD / GTEのe-BOXER搭載車（2018〜2026年。2020年6月中旬より前の車は、対象の交換部品が付いた可能性のある車のみ。対象の交換部品462個が付いた車も含む。正確な製作範囲は本文参照） | 致命的 |
 | [マツダ RX-8・アテンザ・CX-7 — 交換済みの助手席エアバッグ用インフレータの再リコール（容器が壊れるおそれ）](./mazda-rx8-atenza-cx7-airbag-inflator.ja.md)([EN](./mazda-rx8-atenza-cx7-airbag-inflator.md)) | 日本仕様：SE3P / ER3P / GG3P / GG3S / GGEP / GGES / GY3W / GYEW / GH5AP / GH5AS / GH5AW / GH5FP / GH5FS / GH5FW / GHEFP / GHEFS / GHEFW（2002〜2012年。過去のリコールでタカタ製の乾燥剤入りインフレータに取り替えた車。正確な製作範囲は本文参照） | 致命的 |
+| [三菱 eKワゴン・日産 デイズ — エンジン制御プログラムのリコール2件（ブレーキの補助が弱まる・遅れるおそれ）](./mitsubishi-ek-nissan-dayz-brake-booster-vacuum.ja.md)([EN](./mitsubishi-ek-nissan-dayz-brake-booster-vacuum.md)) | 日本仕様：B33W / B36W / B43W / B46W（2019〜2020年。届出4735と4956の2件で、eK・デイズ・ルークスのほかの16型式も載っている。正確な製作範囲は本文参照） | 致命的 |
 
 *(この一覧は手動管理です — エントリ追加のPRでは同時にこの表にも行を追加してください。)*
 
