@@ -752,3 +752,29 @@ entries:
     files:
       en: honda-n-series-rear-axle-beam.md
       ja: honda-n-series-rear-axle-beam.ja.md
+  - id: mitsubishi-ek-nissan-dayz-alternator-pulley
+    title: Mitsubishi eK Wagon and Nissan Dayz without hybrid system — alternator pulley recall (engine may stop, pulley may come off)
+    make: Mitsubishi / Nissan
+    platform: B33W / B36W / B43W / B46W
+    models: Mitsubishi eK Wagon B33W/B36W, Nissan Dayz B43W/B46W (cars without the hybrid system)
+    years: 2019-2024 (code-specific subranges)
+    severity: critical
+    tags:
+    - electrical
+    - alternator
+    - stalling
+    - recall
+    - kei-car
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '5912'
+    source_urls:
+    - https://recall.mitsubishi-motors.co.jp/Recall/displayselect.do?orderno=15912
+    - https://www.nissan.co.jp/RECALL/DATA/report5912.html
+    - https://www.mlit.go.jp/report/press/content/002048867.pdf
+    last_verified: '2026-12-22'
+    files:
+      en: mitsubishi-ek-nissan-dayz-alternator-pulley.md
+      ja: mitsubishi-ek-nissan-dayz-alternator-pulley.ja.md

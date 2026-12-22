@@ -849,3 +849,55 @@ profiles:
   entry_ids:
   - nissan-epower-blowby-hose
   - nissan-epower-vcm-cruise-control
+# The names eK, eK Wagon, eKワゴン, Dayz and デイズ alone are not aliases: they also cover other generations and
+# hybrid versions. Two profiles, because the recall watch compares a notice row's maker with the label's first word.
+- id: ek-wagon-b33w
+  label:
+    en: Mitsubishi eK Wagon B33W/B36W
+    ja: 三菱 eKワゴン B33W/B36W
+  aliases:
+  - eK Wagon B33W
+  - eK Wagon B36W
+  - eKワゴンB33W
+  - eKワゴンB36W
+  - B33W
+  - B36W
+  market: Japan
+  variants:
+  # Recall 5912 lists 5BA-B33W built 2019-03-13 to 2024-10-28 and 5BA-B36W built
+  # 2019-03-14 to 2024-10-25, cars without the hybrid system only.
+  - code: B33W
+    years:
+    - 2019
+    - 2024
+  - code: B36W
+    years:
+    - 2019
+    - 2024
+  entry_ids:
+  - mitsubishi-ek-nissan-dayz-alternator-pulley
+- id: dayz-b43w
+  label:
+    en: Nissan Dayz B43W/B46W
+    ja: 日産 デイズ B43W/B46W
+  aliases:
+  - Dayz B43W
+  - Dayz B46W
+  - デイズB43W
+  - デイズB46W
+  - B43W
+  - B46W
+  market: Japan
+  variants:
+  # Recall 5912 lists 5BA-B43W and 5BA-B46W built 2019-03-13 to 2024-10-28, cars
+  # without the hybrid system (Smart Simple Hybrid) only.
+  - code: B43W
+    years:
+    - 2019
+    - 2024
+  - code: B46W
+    years:
+    - 2019
+    - 2024
+  entry_ids:
+  - mitsubishi-ek-nissan-dayz-alternator-pulley

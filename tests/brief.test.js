@@ -432,6 +432,30 @@ test('Honda recall 5927 (rear axle beam welds of 4WD cars) applies to 2026 JF6 a
   for (const n of ['5423', '5613', '5667', '5823']) assert.doesNotMatch(ja.text, new RegExp('届出番号: ' + n));
   assert.equal(selectReferences(data, { vehicle: '6BA-JF6', year: '2026', market: 'other' }).references.length, 0);
 });
+test('recall 5912 (alternator clutch pulley) covers the eK Wagon and the Dayz as two profiles', () => {
+  const entry = 'mitsubishi-ek-nissan-dayz-alternator-pulley';
+  const select = (vehicle, year, code) => selectReferences(data, { vehicle, code, year: year && String(year), market: 'Japan' });
+  for (const [code, profile] of [['B33W', 'ek-wagon-b33w'], ['B36W', 'ek-wagon-b33w'], ['B43W', 'dayz-b43w'], ['B46W', 'dayz-b43w']]) {
+    for (const value of [code, `5BA-${code}`]) assert.equal(resolveProfile(data, value)?.id, profile, value);
+    for (const year of [2019, 2024]) assert.deepEqual(select(`5BA-${code}`, year).references.map(x => x.id), [entry], code + '/' + year);
+    for (const year of [2018, 2025]) assert.equal(select(`5BA-${code}`, year).status, 'outside-years', code + '/' + year);
+  }
+  // The family names also cover other generations and hybrid cars, so they need an exact code.
+  for (const name of ['eK', 'eK Wagon', 'eKワゴン', 'Dayz', 'デイズ', 'B44W', 'B47W', 'B34W', 'B21W', 'ルークス']) {
+    assert.equal(resolveProfile(data, name), null, 'must not guess: ' + name);
+  }
+  assert.equal(select('デイズ', 2021, 'B43W').profile.id, 'dayz-b43w');
+  assert.equal(select('eKワゴン', 2021, 'B36W').profile.id, 'ek-wagon-b33w');
+  const en = makeBrief(data, { vehicle: '5BA-B43W', year: '2021', market: 'Japan', task: 'buy' }, options);
+  assert.match(en.text, /Notice IDs: 5912/);
+  assert.match(en.text, /without the hybrid system/);
+  assert.match(en.text, /514 reported defects|charge warning light/);
+  const ja = makeBrief(data, { vehicle: '5BA-B33W', year: '2020', market: 'Japan', task: 'recall', lang: 'ja' }, options);
+  assert.match(ja.text, /届出番号: 5912/);
+  assert.match(ja.text, /ハイブリッドシステム/);
+  assert.match(ja.text, /充電警告灯/);
+  assert.equal(selectReferences(data, { vehicle: '5BA-B43W', year: '2021', market: 'other' }).references.length, 0);
+});
 test('Subaru recall 5434 (low-pressure fuel pump) joins the 86 and BRZ profiles with its own windows', () => {
   const ids = vehicle => selectReferences(data, { vehicle, market: 'Japan' }).references.map(x => x.id);
   const entry = 'subaru-low-pressure-fuel-pump';

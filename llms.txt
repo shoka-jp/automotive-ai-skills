@@ -56,7 +56,7 @@ Key facts:
 
 ## Data
 
-- [Known-Issues Database](https://shoka-jp.github.io/automotive-ai-skills/data/known-issues/): community-contributed model-specific issues — 36 entries covering BMW, Toyota, Subaru, Honda, Nissan, Mazda, Suzuki, and Daihatsu (engines, transmissions, fuel systems, brakes, and A/C) and growing, with a machine-readable index.yaml
+- [Known-Issues Database](https://shoka-jp.github.io/automotive-ai-skills/data/known-issues/): community-contributed model-specific issues — 37 entries covering BMW, Toyota, Subaru, Honda, Nissan, Mazda, Mitsubishi, Suzuki, and Daihatsu (engines, transmissions, fuel systems, brakes, and A/C) and growing, with a machine-readable index.yaml
 - [Example Conversations](https://shoka-jp.github.io/automotive-ai-skills/examples/): six bilingual illustrative conversations, not verified customer results — P0420 diagnosis, used-car inspection, maintenance catch-up, intermittent service intake, estimate scope and diagnostic credits, evidence-based listing revisions
 
 ## Optional
@@ -70,7 +70,7 @@ Key facts:
 
 ## Interactive entry point
 
-- [Vehicle Brief Builder](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html): browser-only source-linked checklist and AI prompt builder; twenty-five Japan-market profiles and six tasks; no AI inference or official eligibility lookup
+- [Vehicle Brief Builder](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html): browser-only source-linked checklist and AI prompt builder; twenty-seven Japan-market profiles and six tasks; no AI inference or official eligibility lookup
 - [車種別チェックメーカー](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.ja.html): 日本語版。入力はページ内だけで処理し、質問文のコピー・保存・印刷が可能
 - [Vehicle brief CLI](https://shoka-jp.github.io/automotive-ai-skills/docs/vehicle-brief-cli.html): the same brief from the command line with Node.js 22 or later (`node scripts/vehicle_brief.mjs`); AI prompt or human-readable checklist, English or Japanese output; no network calls, AI service or API key; not an inspection or a recall-eligibility check
 - [車両確認メモのCLI（日本語）](https://shoka-jp.github.io/automotive-ai-skills/docs/vehicle-brief-cli.ja.html): コマンドライン版の日本語ページ。`--lang ja` で日本語出力。通信・AIサービス・APIキーは不要
