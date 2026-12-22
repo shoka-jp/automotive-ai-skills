@@ -35,7 +35,7 @@ The cited pages give no number of reported defects, fires or accidents, so this 
 ## Buyer checklist
 
 - Enter the chassis number in Toyota's recall lookup and look for recall 4327. A repair done since 2026-04-01 is shown there as "実施済" (done), also for older notices like this one.
-- For an earlier repair, Toyota's drawing for this recall shows a mark: yellow paint below the end of the stamped chassis number. The position matters: on the same Prius, yellow paint to the left of the number belongs to recall 3905 (parking brake), and above its fifth character to recall 4649 (seat belt warning).
+- For a repair before April 2026, Toyota's drawing for this recall shows a mark: yellow paint below the end of the stamped chassis number. The position matters: on the same Prius, yellow paint to the left of the number belongs to recall 3905 (parking brake), and above its fifth character to recall 4649 (seat belt warning). Repairs up to 2020-10-31 also left a recall sticker with the recall number, usually near the striker of the driver's door.
 - Ask for the dealer record of recall 4327, and whether protective material was added or the wiring was replaced. "Inspected, no fault found" does not show that the material was added.
 - If the recall is still open, ask the dealer when you book whether the car should be used until then. The notice does not say.
 - Go by the build date. A car first registered in the second half of 2018 can still be in range, and a chassis number inside a range is not proof that the car is covered.
@@ -51,8 +51,9 @@ Example prompt for an evidence-based check:
 
 - [Toyota: Prius, Prius PHV and C-HR recall 4327 (engine-bay wiring), 2018-09-05](https://toyota.jp/recall/2018/0905.html) and its [drawing with the mark](https://toyota.jp/recall/2018/drawing/0905.html)
 - Toyota: drawings with the marks for [recall 3905](https://toyota.jp/recall/2016/drawing/1012.html) and [recall 4649](https://toyota.jp/recall/2020/drawing/0129_2.html)
-- [Toyota: how a finished recall repair is shown](https://www.toyota.co.jp/jpn/auto/recall/shikibetsu.html)
+- [Toyota: how a finished repair is shown since 2026-04-01](https://www.toyota.co.jp/jpn/auto/recall/shikibetsu.html)
 - [Toyota: chassis-number lookup](https://www.toyota.co.jp/recall-search/dc/search)
+- [MLIT: recall stickers with the recall number, used until 2020-10-31](https://renrakuda.mlit.go.jp/renrakuda/recall-labelinfo.html)
 - [MLIT recall search: recall 4327](https://renrakuda.mlit.go.jp/renrakuda/ris-detail-car.html?selCarTp=1&model_name=DAA-ZVW50&id=3004334)
 
 Sources checked: 2026-12-23. Toyota's page and MLIT's page agree on all types and chassis ranges, and Toyota's rows add up to MLIT's total of 553,870. MLIT's page gives no dates or counts per row, so those rest on Toyota's page alone. Neither page mentions a correction or service parts. Recheck current official status before relying on this entry. Buyer questions are this project's evidence-review workflow.

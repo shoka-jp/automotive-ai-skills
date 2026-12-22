@@ -33,7 +33,9 @@ MLIT's table lists 111 reported defects and no accidents at the time of filing (
 
 ## Buyer checklist
 
-- Enter the chassis number in Honda's recall lookup and ask for the dealer record. A program rewrite alone is only the interim step; ask whether the EGR pipe has also been replaced.
+- Enter the chassis number in Honda's recall lookup and look for recall 5613. A repair done since 2026-04-01 is shown there as "実施済" (done).
+- Ask for the dealer record. A program rewrite alone is only the interim step; ask whether the EGR pipe has also been replaced.
+- For a repair before April 2026, Honda's drawing shows a mark: yellow paint above the third digit from the end of the chassis number stamped on the car. Improvement measure 711 uses the same paint above the last digit. Honda's pages do not say whether a car that only got the new program is marked too, or shown as "実施済" (done) in the lookup. So ask for the dealer record even if you see the mark or "実施済".
 - Confirm the type and build date; Honda says the ranges include vehicles that are not subject to the repair, so a chassis number inside a range is not proof that the car is covered.
 - N-BOX JF3/JF4 and N-WGN JH3/JH4 built up to February 2020 may also be in recall 5423 (low-pressure fuel pump). Check that recall and its record separately.
 - N-BOX JF5/JF6 cars may also need improvement measure 711 (brake control program), which is not a recall. It rewrites another program, so "program rewritten" does not say which of the two was done.
@@ -47,10 +49,13 @@ Example prompt for an evidence-based check:
 
 ## Sources
 
-- [Honda: N-BOX and seven other models, recall 5613 (EGR), 2025-01-31](https://www.honda.co.jp/recall/auto/info/250131_5613.html)
+- [Honda: N-BOX and seven other models, recall 5613 (EGR), 2025-01-31](https://www.honda.co.jp/recall/auto/info/250131_5613.html) and its [drawing with the mark](https://www.honda.co.jp/content/dam/site/www/recall/cq_img/rc5613.png)
 - [MLIT: recall notification table for 5613 (PDF)](https://www.mlit.go.jp/report/press/content/001859967.pdf)
+- [Honda: drawing for improvement measure 711, with the mark above another digit](https://www.honda.co.jp/content/dam/site/www/recall/cq_img/K711.png)
+- [Honda: how a finished repair is shown since 2026-04-01](https://www.honda.co.jp/recall/auto/info/260331.html)
+- [Honda: recall information and chassis-number lookup](https://www.honda.co.jp/recall/)
 
-Sources checked: 2026-11-29. The Honda page has no correction; it still carries a notice for owners waiting for parts. Recheck current official status before relying on this entry. Buyer questions are this project's evidence-review workflow.
+Sources checked: 2026-11-29; how a finished repair is shown: 2026-12-23. The Honda page has no correction; it still carries a notice for owners waiting for parts. Recheck current official status before relying on this entry. Buyer questions are this project's evidence-review workflow.
 
 Related entry: [improvement measure 711, brake control program of the N-BOX JF5/JF6](./honda-nbox-jf5-jf6-vsa-brake-program.md)
 

@@ -34,10 +34,12 @@ The cited notices do not establish a failure probability for an individual vehic
 
 ## Buyer checklist
 
+- Enter the chassis number in Toyota's recall lookup and look for recall 5416. A repair done since 2026-04-01 is shown there as "実施済" (done).
 - Recall 5416 covers two faults: the bolt of the parking brake pedal, and front pillar clips that let in water, which can make a power sliding door open while driving. Ask for the completion record of both repairs, or the dealer's confirmation that only the bolt applies to this chassis number.
 - Check the build date: a 2020 Sienta is listed for the bolt only, while a 2016 one is listed for both faults.
 - Look for water marks near the front pillars and footwells, and test door locks and power sliding doors before buying.
 - Check the parking brake repair and the pillar clip repair, which includes a new program for the power sliding door, separately; a record for one does not prove the other.
+- For a repair before April 2026, Toyota's drawings show a mark of its own for each of the two, yellow paint at the chassis number stamped on the car: above the first digit after the hyphen for the parking brake, and at the lower left of the number for the pillar clips. On a Sienta Hybrid, paint at the hyphen itself belongs to recall 5131 (water in the engine).
 
 ```text
 Japan-market 2017 Sienta Hybrid NHP170G with power sliding doors: what recall 5416 records should I ask for, and what should I check on a test drive?
@@ -45,10 +47,13 @@ Japan-market 2017 Sienta Hybrid NHP170G with power sliding doors: what recall 54
 
 ## Sources
 
-- [Toyota: Sienta and JPN TAXI recall 5416, 2023-11-22](https://toyota.jp/recall/2023/1122_2.html)
+- [Toyota: Sienta and JPN TAXI recall 5416, 2023-11-22](https://toyota.jp/recall/2023/1122_2.html), with its drawings of the two marks: [parking brake](https://toyota.jp/recall/2023/drawing/1122_2_1.html) and [pillar clips](https://toyota.jp/recall/2023/drawing/1122_2_2.html)
 - [MLIT: recall notification table for 5416 (PDF)](https://www.mlit.go.jp/report/press/content/001709337.pdf)
+- [Toyota: drawing for recall 5131, with the mark at the hyphen](https://toyota.jp/recall/2022/drawing/0413_2.html)
+- [Toyota: how a finished repair is shown since 2026-04-01](https://www.toyota.co.jp/jpn/auto/recall/shikibetsu.html)
+- [Toyota: chassis-number lookup](https://www.toyota.co.jp/recall-search/dc/search)
 
-Sources checked: 2026-11-29. Recheck current official status. Buyer questions are this project's evidence-review workflow.
+Sources checked: 2026-11-29; how a finished repair is shown: 2026-12-23. Recheck current official status. Buyer questions are this project's evidence-review workflow.
 
 Related entries: [recall 4522, DC-DC converter of the Sienta Hybrid built in 2018](./toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter.md)
 

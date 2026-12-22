@@ -62,6 +62,7 @@ The pages read for this entry give no number of failures or injuries for these f
 - For a repair done since 2026-04-01, "実施済み" (done) with the date in the lookup replaces the pen mark on the car. For an older one, ask for the dealer record as well.
 - A valid vehicle inspection (shaken) does not prove these repairs. By MLIT's list, a car fails it with 3142, 3376, 3579, 3580, 3586, 3769 or 4595 open, but not with 3585, 3731, 3840, 4594 or 5920 open.
 - Do not rely on the pen marks that dealers leave. In Mazda's drawings, 3585 is yellow at the front suspension (right on the RX-8, left on the Atenza), and 4594 and 4595 are yellow on the upper bolt of the lower hinge of the right rear door. On an RX-8, yellow on the lower bolt of that hinge belongs to the fuel tank recall 3916. White at the right front suspension stands for the first passenger recalls, but on an Atenza built from May 2005 also for the driver's recalls 3580 and 3769. No drawing tells a stopgap from the final part.
+- A recall sticker with the recall number says more than a pen mark. Repairs up to 2020-10-31 left such stickers, usually near the striker of the driver's door; recall 5920 is too new for one. This project could not find out whether a stopgap left one too, so ask for the part that was fitted.
 - A chassis number inside a range is not proof that the car is covered, and one outside it is not proof that no recall is open.
 
 Example prompt for an evidence-based check:
@@ -81,6 +82,7 @@ Example prompt for an evidence-based check:
 - [Mazda: all its Takata recalls, with the inspection rule](https://www2.mazda.co.jp/service/recall/oa/20170918004/)
 - [Mazda: how a finished repair is shown since 2026-04-01](https://www2.mazda.co.jp/service/recall/oa/20260227001/)
 - [Mazda: recall information and chassis-number lookup](https://www2.mazda.co.jp/service/recall/)
+- [MLIT: recall stickers with the recall number, used until 2020-10-31](https://renrakuda.mlit.go.jp/renrakuda/recall-labelinfo.html)
 - [MLIT: Takata recalls by maker and model; those that stop the inspection are red](https://renrakuda.mlit.go.jp/renrakuda/recallinfo-000.html), and [the rule itself](https://renrakuda.mlit.go.jp/renrakuda/recallinfo-003.html)
 - MLIT recall search: [3585](https://renrakuda.mlit.go.jp/renrakuda/ris-detail-car.html?selCarTp=1&model_name=ABA-SE3P&id=3003541) · [4594](https://renrakuda.mlit.go.jp/renrakuda/ris-detail-car.html?selCarTp=1&model_name=LA-GG3S&id=3004615) · [4595](https://renrakuda.mlit.go.jp/renrakuda/ris-detail-car.html?selCarTp=1&model_name=DBA-GG3S&id=3004616) · [3580](https://renrakuda.mlit.go.jp/renrakuda/ris-detail-car.html?selCarTp=1&model_name=DBA-GG3S&id=3003535) · [3769](https://renrakuda.mlit.go.jp/renrakuda/ris-detail-car.html?selCarTp=1&model_name=DBA-GG3S&id=3003734)
 

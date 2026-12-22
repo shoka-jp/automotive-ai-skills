@@ -36,7 +36,8 @@ Neither the campaign population nor the vehicle's mileage establishes its failur
 - For recall 5423, dealers check the fuel pump's identification mark and replace only affected pumps. Ask for the result of the check and for any replacement record.
 - Distinguish "countermeasure part identified," "replacement completed," and "not checked." A chassis-range match alone proves none of these.
 - On GB7/GB8 hybrids, keep hybrid-transmission and software records separate from the fuel-pump remedy.
-- Recall 5423 lists the Freed in several separate chassis ranges, so have the chassis number checked in Honda's recall lookup or by a dealer. Old parts-supply announcements do not establish today's appointment or completion date.
+- Recall 5423 lists the Freed in several separate chassis ranges, so have the chassis number checked in Honda's recall lookup or by a dealer. A repair done since 2026-04-01 is shown in the lookup as "実施済" (done). Old parts-supply announcements do not establish today's appointment or completion date.
+- For a repair before April 2026, Honda's drawing shows a mark: yellow paint above the fifth digit from the front of the chassis number stamped on the car. Other Honda recalls use the same paint above other digits, so look at which digit is marked. If the lookup lists recall 5423 without "実施済" and this mark is missing, treat the recall as open until a dealer record proves the repair.
 
 ```text
 Japan-market 2018 Freed+ Hybrid GB7: the seller says "the recalls were done at the last inspection." What pump-identification and completion records should I request for recall 5423?
@@ -44,10 +45,12 @@ Japan-market 2018 Freed+ Hybrid GB7: the seller says "the recalls were done at t
 
 ## Sources
 
-- [Honda: recall 5423, corrected 2024-06-14 and updated 2025-02-05](https://www.honda.co.jp/recall/auto/info/231208_5423.html)
+- [Honda: recall 5423, corrected 2024-06-14 and updated 2025-02-05](https://www.honda.co.jp/recall/auto/info/231208_5423.html) and its [drawing with the mark](https://www.honda.co.jp/content/dam/site/www/recall/cq_img/rc5423.png)
 - [MLIT: correction of 2024-06-14 to recall 5423](https://www.mlit.go.jp/report/press/jidosha08_hh_005150.html)
+- [Honda: how a finished repair is shown since 2026-04-01](https://www.honda.co.jp/recall/auto/info/260331.html)
+- [Honda: recall information and chassis-number lookup](https://www.honda.co.jp/recall/)
 
-Sources checked: 2026-11-29. Recheck current official status. Buyer questions are this project's evidence-review workflow.
+Sources checked: 2026-11-29; how a finished repair is shown: 2026-12-23. Recheck current official status. Buyer questions are this project's evidence-review workflow.
 
 Related entries: [hybrids GB7/GB8 built up to November 2017: longer clutch warranty and what to do when the clutch gets hot](./honda-idcd-first-gear-clutch.md) · [recall 4274, brake master cylinder of the GB5 and GB6](./honda-stepwgn-freed-brake-master-cylinder.md) · [improvement measures 683, 684 and 693, brakes of the hybrids GB7 and GB8](./honda-brake-operating-simulator.md)
 

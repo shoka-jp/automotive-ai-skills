@@ -1186,13 +1186,63 @@ test('Mazda recall 3877 (rear gate gas stays) joins the diesel CX-5 and six Aten
   assert.match(ja.text, /運転席側のステーに付ける、黄色のペンの印/);
   assert.equal(selectReferences(data, { vehicle: 'LDA-KE2AW', year: '2014', market: 'other' }).references.length, 0);
 });
-test('a point about paint marks says that repairs since April 2026 are shown in the lookup instead', () => {
-  // The makers stopped the marks on 2026-04-01, for older recalls too. Without this, a missing mark looks like an open recall.
-  for (const id of ['subaru-low-pressure-fuel-pump', 'subaru-forester-ske-xv-gte-rear-stabilizer-bolts', 'subaru-forester-ske-xv-gte-pcv-valve',
-    'daihatsu-tanto-la600s-rear-brake-adjuster', 'toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter', 'mazda-cx7-atenza-gh-takata-passenger-airbag']) {
-    const { en, ja } = data.entries[id].localized;
-    assert.ok(en.checks.some(check => /since 2026-04-01/.test(check) && /"実施済み?" \(done\)/.test(check)), id);
-    assert.ok(ja.checks.some(check => /2026年4月1日以降の改善/.test(check) && /「実施済み?」/.test(check)), id);
+// The makers show a finished repair in different ways over the years, for older notices too: up to 2020-10-31 a recall also left a
+// sticker with its number, up to 2026-03-31 there was paint or a coloured sticker of the maker, and since then there is only the
+// lookup. An entry that leaves one out makes a repaired car look like one with an open recall, or the other way round.
+test('every reviewed recall and improvement measure says how to tell a finished repair from an open one', () => {
+  const rules = {
+    'names the lookup of the maker': { en: [/\blookups?\b/], ja: [/検索/] },
+    'says that the lookup shows repairs since 2026-04-01 as done': { en: [/2026-04-01/, /"実施済み?" \(done\)/], ja: [/2026年4月1日/, /「実施済み?」/] },
+    'says that this repair leaves no mark on the car': { applies: notices => notices.every(([, date]) => date >= '2026-04-01'),
+      en: [/leaves no mark on the car/], ja: [/車に目印が付かない/] },
+    'describes the mark that the maker put on the car until March 2026': { applies: notices => notices.some(([, date]) => date < '2026-04-01'),
+      en: [/\b(?:yellow|white|gold|silver|blue|red)\b/, /\b(?:paint|pen|stickers?)\b/], ja: [/黄|白|金色|銀色|青|赤/, /ペイント|ペン|ステッカー|シール/] },
+    // Improvement measures (改-) had no such sticker.
+    'names the sticker with the recall number, used until October 2020': { applies: notices => notices.some(([number, date]) => date < '2020-11-01' && !number.startsWith('改-')),
+      en: [/2020-10-31|October 2020/, /sticker (?:with (?:the|this) (?:recall |notice |same )?number|"No\.\d+")/, /striker/],
+      ja: [/2020年10月/, /番号(?:の書かれた|が書かれた|の)リコールステッカー|No\.\d+」?のステッカー/, /金具|ドアストライカー/] },
+  };
+  // Entries without these rules, each with the reason. An entry about a recall or an improvement measure does not belong here.
+  const exceptions = {
+    'honda-rk-stepwgn-cvt-judder': 'about the specification of the car; there is no notice whose repair could be finished',
+    'honda-idcd-first-gear-clutch': 'a service campaign and a longer warranty; the dealer record is the proof',
+    'suzuki-wagon-r-mh23s-evaporator-leak': 'a warranty extension; the bill for the repair is the proof',
+    'toyota-aqua-nhp10-brake-actuator': 'a service campaign; its status in the lookup is always an asterisk, as the entry says',
+  };
+  for (const id of Object.keys(exceptions)) assert.ok(data.entries[id], `${id} is gone: remove the exception`);
+  for (const [id, entry] of Object.entries(data.entries)) {
+    if (exceptions[id]) {
+      assert.ok(!['recall', 'improvement_measure'].includes(entry.evidence_type), `${id} is a recall or a measure`);
+      continue;
+    }
+    for (const [rule, { applies = () => true, ...patterns }] of Object.entries(rules)) {
+      if (!applies(Object.entries(entry.filed))) continue;
+      for (const lang of ['en', 'ja']) {
+        assert.ok(entry.localized[lang].checks.some(check => patterns[lang].every(pattern => pattern.test(check))), `${id} ${lang}: no point ${rule}`);
+      }
+    }
+  }
+});
+test('the marks of finished repairs stand where the drawings of the makers put them', () => {
+  // The same paint in another place, or on another digit of the chassis number, belongs to another recall.
+  for (const [ids, en, ja] of [
+    [['honda-fit-gk-gp-fuel-pump', 'honda-freed-gb5-gb8-fuel-pump', 'honda-nbox-jf3-jf4-fuel-pump', 'honda-nwgn-jh-fuel-pump', 'honda-stepwgn-rp-fuel-pump', 'honda-vezel-ru-fuel-pump'],
+      /yellow paint above the fifth digit from the front of the chassis number/, /車台番号の、前から5番目の数字の上に塗った黄色いペイント/],
+    [['honda-n-series-egr-pipe'], /yellow paint above the third digit from the end of the chassis number/, /車台番号の、後ろから3番目の数字の上に塗った黄色いペイント/],
+    [['honda-fuel-pump-wrong-packing'], /yellow paint above the last digit of the chassis number/, /車台番号の、最後の数字の上に塗った黄色いペイント/],
+    [['toyota-prius-zvw50-parking-brake'], /yellow paint to the left of the chassis number/, /車台番号の左側に塗った黄色いペイント/],
+    [['toyota-sienta-170-parking-brake-pillar-clip'], /above the first digit after the hyphen for the parking brake, and at the lower left of the number for the pillar clips/,
+      /パーキングブレーキはハイフンの次の数字の上、ピラーのクリップは番号の左下/],
+    [['toyota-86-subaru-brz-valve-spring'], /yellow paint on the right side of the right strut tower/, /右ストラットタワー（[^）]+）の右側に塗った黄色いペイント/],
+    [['daihatsu-tanto-la600s-brake-booster-corrosion'], /yellow paint above the end of the chassis number.+ Paint below the end belongs to recall 4470/,
+      /末尾の上に塗った黄色いペイントである。末尾の下の黄色いペイントは、4470の目印/],
+    [['mazda-cx5-ke2-injector-seal-oil-strainer'], /white pen on the head of the upper bolt of the lower hinge of the left rear door/, /左後ろのドアの下側のヒンジで、上側のボルトの頭に付ける白いペン/],
+    [['nissan-epower-blowby-hose', 'nissan-serena-c27-epower-engine-harness', 'nissan-epower-vcm-cruise-control'],
+      /a yellow sticker to the right of the model number plate\. Recalls 5350, 5351 and 5352, filed on the same day, all use it/, /右側に貼る、黄色いシールである。同じ日に届け出られた5350・5351・5352が、どれもこのシールを使う/],
+  ]) for (const id of ids) {
+    const { localized } = data.entries[id];
+    assert.ok(localized.en.checks.some(check => en.test(check)), id);
+    assert.ok(localized.ja.checks.some(check => ja.test(check)), id);
   }
 });
 test('Daihatsu recall 4470 (Tanto rear drum brake adjuster) covers 2016 and 2017 builds, recall 4471 the earlier ones', () => {

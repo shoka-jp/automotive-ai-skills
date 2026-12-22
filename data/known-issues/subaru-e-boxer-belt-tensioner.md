@@ -33,7 +33,7 @@ MLIT's table lists 240 reported defects and no accidents at the time of filing (
 
 ## Buyer checklist
 
-- Enter the chassis number in Subaru's recall lookup. According to the notice, a completed car is shown there as "実施済" (done).
+- Enter the chassis number in Subaru's recall lookup. According to the notice, a completed car is shown there as "実施済" (done). This recall leaves no mark on the car: since 2026-04-01, Subaru uses the lookup instead. A finished repair can take two weeks or more to appear there.
 - Ask for the dealer record of recall 5910 and check that it shows a replaced belt tensioner. A new belt alone does not show that the improved tensioner was fitted.
 - Confirm the type on the inspection certificate: 5AA-SKE, 5AA-GUE, 5AA-GUD or 5AA-GTE. A chassis number inside a range is not proof that the car is covered. Of the Forester SKE and XV GTE built before mid-June 2020, the notice lists only 1,651 identified cars; others can still be covered if an affected tensioner was fitted later as a replacement part.
 - If the car's belt tensioner was replaced from June 2020 on, ask the dealer whether part 23769AA090 was used. Such a car can be covered even though it is outside the listed ranges.
@@ -51,8 +51,10 @@ Example prompt for an evidence-based check:
 - [Subaru: Impreza, Crosstrek, XV and Forester recall 5910 (belt tensioner), 2026-11-26](https://www.subaru.co.jp/recall/data/26-11-26.html)
 - [MLIT: recall notification table for 5910 (PDF)](https://www.mlit.go.jp/report/press/content/002047589.pdf)
 - [MLIT: diagram of the repaired part for 5910, with the "実施済" marking (PDF)](https://www.mlit.go.jp/report/press/content/002047590.pdf)
+- [Subaru: how a finished repair is shown since 2026-04-01 (PDF)](https://www.subaru.co.jp/recall/pdf/abolished_recall2.pdf)
+- [Subaru: recall information and chassis-number lookup](https://www.subaru.co.jp/recall/)
 
-Sources checked: 2026-12-22. Subaru's page and MLIT's table agree on all nine vehicle rows and on the service part, and the two lists add up to 178,007 and 1,651. Neither shows a correction. Recheck current official status before relying on this entry. Buyer questions are this project's evidence-review workflow.
+Sources checked: 2026-12-22; how a finished repair is shown: 2026-12-23. Subaru's page and MLIT's table agree on all nine vehicle rows and on the service part, and the two lists add up to 178,007 and 1,651. Neither shows a correction. Recheck current official status before relying on this entry. Buyer questions are this project's evidence-review workflow.
 
 Related entries, for 2018 and 2019 builds of the Forester SKE and the XV GTE: [recall 5434, low-pressure fuel pump](./subaru-low-pressure-fuel-pump.md) · [recall 4612, PCV valve](./subaru-forester-ske-xv-gte-pcv-valve.md) · [recall 4937, rear stabilizer bolts](./subaru-forester-ske-xv-gte-rear-stabilizer-bolts.md)
 
