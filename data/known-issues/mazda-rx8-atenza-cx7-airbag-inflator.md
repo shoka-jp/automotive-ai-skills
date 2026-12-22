@@ -37,8 +37,8 @@ MLIT's table lists no reported defects and no accidents at the time of filing, a
 - Enter the chassis number in Mazda's recall lookup. According to the notice, a completed car is shown there as "実施済み" (done). Make sure that the result is for 5920 and not only for an earlier notice.
 - If there is no record of the earlier replacement, ask a Mazda dealer whether an earlier airbag recall is still open for the car. The cited pages do not describe cars that never had that work.
 - Check the type and build date, but do not rely on them alone: a chassis number inside a range is not proof that the car is covered, and Mazda says that the production period differs from the time of purchase.
-- An earlier Takata airbag recall that was never done is a separate problem. Mazda's page on those recalls says that some cars with an open one, the RX-8 and the Atenza among them, cannot renew their vehicle inspection (shaken), and that the lookup result can show this. That page does not mention recall 5920.
-- This notice is about the passenger airbag only. Check other recalls separately.
+- An earlier Takata airbag recall that was never done is a separate problem. Of the eight earlier notices, an open 3142, 3376, 3579 or 3586 stops the vehicle inspection (shaken), and Mazda's lookup can show this. MLIT does not list recall 5920 among those that do, so a valid inspection is no proof that it was done.
+- This notice is only about passenger airbag inflators with a drying agent. The driver's airbag of the RX-8 (built up to February 2008) and of the Atenza GG and GY has recalls of its own: 3585, 3580 and 3769. Passenger inflators without a drying agent are in recalls 4594 and 4595. A separate entry compares them all. Check other recalls as well.
 
 Example prompt for an evidence-based check:
 
@@ -51,9 +51,12 @@ Example prompt for an evidence-based check:
 - [Mazda: Atenza, RX-8 and CX-7 recall 5920 (passenger airbag inflator), 2026-12-10](https://www2.mazda.co.jp/service/recall/ra/20261208001/)
 - [Mazda: recall information and chassis-number lookup](https://www2.mazda.co.jp/service/recall/)
 - [Mazda: page on the earlier Takata airbag recalls, with the inspection rule](https://www2.mazda.co.jp/service/recall/oa/20170918004/)
+- [MLIT: Takata recalls by maker and model; those that stop the inspection are red](https://renrakuda.mlit.go.jp/renrakuda/recallinfo-000.html)
 - [MLIT: recall notification table for 5920 (PDF)](https://www.mlit.go.jp/report/press/content/002049773.pdf)
 - [MLIT: diagram of the repaired part for 5920, with the "実施済み" marking (PDF)](https://www.mlit.go.jp/report/press/content/002049774.pdf)
 
-Sources checked: 2026-12-22. Mazda's page and MLIT's table agree on all 26 rows, and the rows add up to 65,407. Neither shows a correction. Recheck current official status before relying on this entry. Buyer questions are this project's evidence-review workflow.
+Sources checked: 2026-12-22. Mazda's page and MLIT's table agree on all 26 rows, and the rows add up to 65,407. Neither shows a correction. MLIT's list of Takata recalls was read on 2026-12-23. Recheck current official status before relying on this entry. Buyer questions are this project's evidence-review workflow.
+
+Related entries: [the Takata recalls of the RX-8 and the Atenza GG/GY side by side, with the driver's airbag](./mazda-rx8-atenza-gg-gy-takata-airbags.md)
 
 [Recall checks](../../skills/vehicle-recall-checker/) · [Used-car inspection](../../skills/used-car-inspector/)

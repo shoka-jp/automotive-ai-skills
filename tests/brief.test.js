@@ -684,9 +684,13 @@ test('Mazda recall 5920 (passenger airbag inflators fitted in earlier recalls) c
   // The earlier Takata work is what this recall is about, so a buyer must not take it as the answer.
   assert.match(en.text, /covers cars whose passenger airbag inflator was replaced in an earlier recall/);
   assert.match(en.text, /"The Takata recall was done" is not an answer here/);
+  // It is not the only one: the driver's airbag and inflators without a drying agent have recalls of their own.
+  assert.match(en.text, /recalls of its own: 3585, 3580 and 3769\./);
+  assert.match(en.text, /a valid inspection is no proof that it was done/);
   const ja = makeBrief(data, { vehicle: 'UA-GG3S', year: '2004', market: 'Japan', task: 'recall', lang: 'ja' }, options);
   assert.match(ja.text, /届出番号: 5920/);
   assert.match(ja.text, /タカタ製の乾燥剤入り/);
+  assert.match(ja.text, /乾燥剤なしのインフレータは、4594と4595の対象になる/);
   assert.match(ja.text, /「実施済み」/);
   assert.equal(selectReferences(data, { vehicle: 'RX-8', year: '2008', market: 'other' }).references.length, 0);
 });
@@ -1178,6 +1182,36 @@ test('Mazda recalls 3916 and 5013 (fuel tank pump rings) cover all RX-8 years an
   const ja = makeBrief(data, { vehicle: 'DBA-GH5AP', year: '2011', market: 'Japan', task: 'recall', lang: 'ja' }, options);
   for (const text of [/届出番号: 3916, 5013/, /右後ろのドアにあれば、3916の目印である/, /助手席エアバッグのリコール3938もここに同じ目印を付ける/, /「点検済み・ひびなし」では足りない/]) assert.match(ja.text, text);
   assert.doesNotMatch(ja.text, /届出番号: 4045/);
+});
+test('Mazda recalls 3585, 3580, 3769, 4594 and 4595 (Takata airbags) join the RX-8 to 2008 and every Atenza GG and GY', () => {
+  const entry = 'mazda-rx8-atenza-gg-gy-takata-airbags', again = 'mazda-rx8-atenza-cx7-airbag-inflator';
+  const select = (vehicle, year, market = 'Japan') => selectReferences(data, { vehicle, year: String(year), market });
+  const attached = (...input) => select(...input).references.some(x => x.id === entry);
+  // RX-8: 3585 ends on 2008-02-16. Atenza: 3585, 3580 and 3769 follow on from each other from 2002-03-01 to 2007-11-16.
+  for (const [type, profile, first, last] of [['LA-SE3P', 'rx8-se3p', 2003, 2008], ['ABA-SE3P', 'rx8-se3p', 2003, 2008],
+    ...['GG3P', 'GG3S', 'GGEP', 'GGES', 'GY3W', 'GYEW'].flatMap(code => ['LA-', 'UA-', 'DBA-'].map(p => [p + code, 'atenza-gg-gy', 2002, 2007]))]) {
+    assert.equal(resolveProfile(data, type)?.id, profile, type);
+    for (let year = 2001; year <= 2013; year += 1) assert.equal(attached(type, year), year >= first && year <= last, type + '/' + year);
+  }
+  // The later Atenza and the CX-7 are in recall 5920, but not in these five.
+  for (const [type, year] of [['DBA-GH5FS', 2008], ['CBA-GH5AW', 2008], ['CBA-ER3P', 2007]]) {
+    assert.ok(select(type, year).references.some(x => x.id === again) && !attached(type, year), type);
+  }
+  assert.ok(!attached('LA-SE3P', 2004, 'other'));
+  // The table of the entry is not part of the brief, so the checklist has to say which recall stands for which airbag.
+  const en = makeBrief(data, { vehicle: 'ABA-SE3P', year: '2005', market: 'Japan', task: 'buy' }, options);
+  assert.doesNotMatch(en.text, /\| Recall \| Airbag \|/);
+  for (const text of [/Notice IDs: 3580, 3585, 3769, 4594, 4595/, /Notice IDs: 5920/, /look for recall 3585 on an RX-8 built up to 2008-02-16/,
+    /a new inflator \("新品"\) was only a stopgap/, /but not with 3585, 3731, 3840, 4594 or 5920 open/, /Look at the passenger's sun visor/]) {
+    assert.match(en.text, text);
+  }
+  const ja = makeBrief(data, { vehicle: 'UA-GY3W', year: '2004', market: 'Japan', task: 'recall', lang: 'ja' }, options);
+  for (const text of [/届出番号: 3580, 3585, 3769, 4594, 4595/, /「新品」への交換は暫定措置だった/, /車検が残っていることは、修理が済んだ証拠にならない/,
+    /3580と3769も同じ白を使う/]) assert.match(ja.text, text);
+  // A later RX-8 has only recall 5920; its brief names the entry that was left out.
+  const late = makeBrief(data, { vehicle: 'ABA-SE3P', year: '2010', market: 'Japan', task: 'buy' }, options);
+  assert.doesNotMatch(late.text, /Notice IDs: 3580/);
+  assert.match(late.text, /### Not attached[\s\S]*3585/);
 });
 test('Mazda recall 4045 (RX-8 fuel pump pipe and lower arm ball joints) covers 2003 to 2008 builds only', () => {
   const entry = 'mazda-rx8-se3p-fuel-pump-ball-joint', airbag = 'mazda-rx8-atenza-cx7-airbag-inflator';
