@@ -102,6 +102,7 @@ invalidates existing links or skill usage patterns.
 
 ### Fixed
 
+- Search results showed the same general text about the whole project for 82 pages, among them most known-issue entries. Each of them now has a description made from its own title; pages with a description of their own keep it. `scripts/validate_site.py` fails when two of these pages share a description.
 - Suzuki Wagon R MH23S evaporator entry: it called the notice “a warranty extension, not a recall” and did not say that the air conditioner of the same cars has two recalls in which the engine may stall, 3162 (evaporator) and 3765 (compressor, 737,981 Wagon Rs). The entry now names both and sends the buyer to Suzuki's chassis-number lookup first.
 - Vehicle brief (browser and CLI): a model code typed with a Japanese long-vowel mark or minus sign as the hyphen, with a space instead of the hyphen, or with 改 at the end is now read like the plain code. Of a chassis number such as JF3-1234567 only the model code is used, so the number itself does not get into the brief. Links to other sites open in a new tab, because coming back could lose the brief.
 - Vehicle brief and checklist (browser and CLI): when a reference is attached, the text now says that it is not a complete list of the car's recalls. Before, only the results without a match said that other recalls are possible, so a buyer could take one attached recall for the only one. The same line appears when the year lies outside the reviewed range.
