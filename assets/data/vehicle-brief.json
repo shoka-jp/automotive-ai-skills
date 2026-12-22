@@ -917,6 +917,9 @@
         "en": "Subaru BRZ ZC6",
         "ja": "スバル BRZ ZC6"
       },
+      "sisters": [
+        "86"
+      ],
       "aliases": [
         "BRZ",
         "スバルBRZ",
@@ -3805,6 +3808,9 @@
         "en": "Nissan Dayz B43W/B46W",
         "ja": "日産 デイズ B43W/B46W"
       },
+      "sisters": [
+        "ek-wagon-b33w"
+      ],
       "aliases": [
         "Dayz B43W",
         "Dayz B46W",

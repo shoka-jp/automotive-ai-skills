@@ -94,6 +94,10 @@ def split_title(entry, lang):
 def car_data(bundle):
     profiles, entries, former = bundle['profiles'], bundle['entries'], bundle.get('former_ids') or {}
     names = {p['id']: model_names(p) for p in profiles}
+    sisters = {frozenset((p['id'], other)) for p in profiles for other in p.get('sisters', [])}
+    for p in profiles:
+        for other in p.get('sisters', []):
+            assert other in names, f"{p['id']}: sisters names {other}, which is no profile"
     makers, cars = {}, {}
     for profile in profiles:
         key, label = profile['id'], profile['label']
@@ -103,7 +107,7 @@ def car_data(bundle):
         group['cars'].append(key)
         others = [p for p in profiles if p['id'] != key]
         family = [p['id'] for p in others if same_model(names[key], names[p['id']])]
-        twins = [p['id'] for p in others if p['id'] not in family and set(p['entry_ids']) == set(profile['entry_ids'])]
+        same_car = [p['id'] for p in others if p['id'] not in family and {key, p['id']} in sisters]
         versions = {variant['code']: variant.get('version') for variant in profile['variants']}
         items = references(profile, entries, versions)
         cars[key] = {
@@ -112,7 +116,7 @@ def car_data(bundle):
             'filed': any(notices(item) for item in items), 'unnumbered': not all(notices(item) for item in items),
             # The buyer asks for the records of so many pieces of work.
             'work': sum(entries[item['entry']]['evidence_type'] != 'manufacturer_specification' for item in items),
-            'items': items, 'related': family + twins,
+            'items': items, 'related': family + same_car,
             'checked': ends(entries[item['entry']]['last_verified'] for item in items),
         }
     used = {}

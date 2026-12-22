@@ -87,11 +87,11 @@ test('the brief leads to the page of its car, also when nothing was attached', (
   assert.equal(makeBrief(data, { vehicle: 'other', vehicleName: 'Toyota Prius', ...Japan }).page, null);
   assert.equal(makeBrief(data, { vehicle: 'nbox', market: 'other' }).page, null, 'the pages are about cars sold in Japan');
 });
-test('the related cars are other generations and cars with the same references', () => {
+test('the related cars are other generations and the same car under another badge', () => {
   const related = id => pages.cars[id].related;
   for (const [a, b] of [['nbox', 'nbox-jf5'], ['stepwgn', 'stepwgn-rp'], ['serena', 'serena-c27-epower'], ['atenza-gg-gy', 'atenza-gh'], ['spacia-mk53s', 'spacia-base-mk33v'],
     ['86', 'brz'], ['ek-wagon-b33w', 'dayz-b43w'], ['xv-gte', 'crosstrek-gu']]) assert.ok(related(a).includes(b) && related(b).includes(a), `${a} ${b}`);
-  for (const [a, b] of [['cx5', 'cx7-er3p'], ['nbox', 'nwgn-jh'], ['fit-gk-gp', 'freed-gb'], ['rx8-se3p', 'cx7-er3p']]) assert.ok(!related(a).includes(b), `${a} ${b}`);
+  for (const [a, b] of [['aqua', 'sienta-170'], ['spacia-mk53s', 'hustler-mr52s'], ['cx5', 'cx7-er3p'], ['nbox', 'nwgn-jh'], ['fit-gk-gp', 'freed-gb'], ['rx8-se3p', 'cx7-er3p']]) assert.ok(!related(a).includes(b), `${a} ${b}`);
   for (const id of Object.keys(pages.cars)) for (const other of related(id)) assert.ok(related(other).includes(id), `${id} ${other}`);
 });
 test('the Python tests of the car pages pass', t => {

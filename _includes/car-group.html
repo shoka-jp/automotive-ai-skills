@@ -3,7 +3,7 @@ because the first question is whether it is one's own car: 「2013〜2014年製�
 group: from _data/cars.json; kind: its kind; t: the words of the page language; lang: en or ja. {%- endcomment -%}
 {%- for row in include.group.rows -%}
   {%- capture years %}{% include car-years.html years=row.years t=include.t %}{% endcapture -%}
-  <strong>{{ years | capitalize }}{{ include.t.colon }}</strong>{{ row.codes | join: include.t.joiner }}{% if row.version %} {{ include.t.versions[row.version] }}{% endif %}<br>
+  <strong>{{ years | capitalize }}{{ include.t.colon }}</strong>{{ row.codes | join: include.t.joiner }}{% if row.version %} <span class="car-word">{{ include.t.versions[row.version] }}</span>{% endif %}<br>
 {%- endfor -%}
 {{ include.t.kinds[include.kind] }}{% if include.group.notices.size > 1 %}{{ include.t.plural }}{% endif %}
 {%- for notice in include.group.notices -%}

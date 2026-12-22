@@ -31,14 +31,14 @@ def profile(key, en, ja, variants, entries, **windows):
 
 
 def bundle():
-    """Acme One has two generations, Bolt Twin the same references as the first one, and Acme Two only shares one of them."""
+    """Acme One has two generations, Bolt Twin is the first one under another badge, and Acme Two only shares a reference with it."""
     several = {'9001': [rows('AA1', 2010, 2012)], '9002': [rows('AA1', 2012, 2016), rows('AA2', 2012, 2016), rows('BB1', 2015, 2016)], '9003': []}
     one = [rows('AA1', 2010, 2020), rows('AA2', 2010, 2020), {**rows('BB1', 2014, 2018), 'version': 'hybrid'}]
     return {'former_ids': {'one-old': 'one-a', 'gone': None}, 'profiles': [
         profile('one-a', 'Acme One AA1/AA2', 'アクメ ワン AA1/AA2', one, ['none', 'several', 'plain'],
                 entry_windows={'several': [r for own in several.values() for r in own]}, notice_windows={'several': several}),
         profile('86', 'Acme One XA (e-MOTOR)', 'アクメ ワン XA系', [rows('XA9', 2021, 2022), rows('XA9', 2024, 2024)], ['plain']),
-        profile('twin', 'Bolt Twin CC1', 'ボルト ツイン CC1', [rows('CC1', 2010, 2020)], ['plain', 'none', 'several'],
+        profile('twin', 'Bolt Twin CC1', 'ボルト ツイン CC1', [rows('CC1', 2010, 2020)], ['plain', 'none', 'several'], sisters=['one-a'],
                 entry_windows={'several': [rows('CC1', 2012, 2012)]}, notice_windows={'several': {'9001': [], '9002': [], '9003': [rows('CC1', 2012, 2012)]}}),
         profile('two', 'Acme Two DD1', 'アクメ ツー DD1', [rows('DD1', 2010, 2010)], ['none']),
     ], 'entries': {
@@ -113,9 +113,18 @@ class CarData(unittest.TestCase):
         self.assertEqual({key: value['on'] for key, value in self.data['entries'].items()},
                          {'several': ['one-a', 'twin'], 'plain': ['one-a', '86', 'twin'], 'none': ['one-a', 'twin', 'two']})
 
-    def test_the_other_generations_come_first_and_then_cars_with_the_same_references(self):
+    def test_the_other_generations_come_first_and_then_the_same_car_under_another_badge(self):
         related = {key: car['related'] for key, car in self.data['cars'].items()}
-        self.assertEqual(related, {'one-a': ['86', 'twin'], '86': ['one-a'], 'twin': ['one-a'], 'two': []})
+        self.assertEqual(related, {'one-a': ['86', 'twin'], '86': ['one-a'], 'twin': ['one-a'], 'two': []}, 'one of the two profiles names the other')
+        # It does not depend on the references: a new recall of one of them changes nothing, and the same recalls make no sisters.
+        fewer, unnamed, wrong = bundle(), bundle(), bundle()
+        fewer['profiles'][2]['entry_ids'] = ['plain']
+        self.assertEqual({key: car['related'] for key, car in cars.car_data(fewer)['cars'].items()}, related)
+        del unnamed['profiles'][2]['sisters']
+        self.assertEqual(cars.car_data(unnamed)['cars']['twin']['related'], [])
+        wrong['profiles'][2]['sisters'] = ['one-z']
+        with self.assertRaisesRegex(AssertionError, 'twin: sisters names one-z'):
+            cars.car_data(wrong)
         # "Spacia" and "Spacia Base", "XV / Impreza" and "Crosstrek / Impreza": one shared name is enough, a shared word is not.
         for a, b, same in (('Acme Spacia MK53S', 'Acme Spacia Base MK53S', True), ('Acme XV / Impreza MK53S', 'Acme Crosstrek / Impreza MK53S', True),
                            ('Acme CX-5 MK5 diesel', 'Acme CX-7 MK53S', False), ('Acme Step WGN MK53S', 'Acme N WGN MK53S', False),

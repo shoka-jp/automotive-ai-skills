@@ -9,6 +9,8 @@
 # a number left out by mistake is worse than one too many.
 # In the year after its last build year a reference stays, and the brief says "for cars built in
 # 2008 or earlier". That year is the last one of the window, or of the variant if there is no window.
+# sisters (optional) names the profile of the same car under another badge, so that their pages link to each other.
+# One of the two is enough.
 # version (optional) is a word that stands beside a code on the page of the car, where it tells buyers more than the code:
 # hybrid. Take it only from the entries. The words are in _data/car_texts.yml under `versions`.
 schema_version: 1
@@ -493,6 +495,7 @@ profiles:
   label:
     en: Subaru BRZ ZC6
     ja: スバル BRZ ZC6
+  sisters: ['86']
   aliases:
   - BRZ
   - スバルBRZ
@@ -1764,6 +1767,7 @@ profiles:
   label:
     en: Nissan Dayz B43W/B46W
     ja: 日産 デイズ B43W/B46W
+  sisters: [ek-wagon-b33w]
   aliases:
   - Dayz B43W
   - Dayz B46W
