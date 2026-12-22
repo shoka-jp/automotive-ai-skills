@@ -202,6 +202,26 @@ class Matching(unittest.TestCase):
         self.assertEqual(rw.header('改善対策届出番号 ７１１')['number'], '改-711')
         self.assertEqual(rw.header_from_tables([[['リコール届出番号', '７１１']]])['number'], '711')
 
+    def test_a_label_can_stand_before_several_numbers(self):
+        for text, numbers in {
+                'リコール届出番号５４２３、５６１３に係る訂正報告について': ['5423', '5613'], '届出番号５４２３及び５６１３': ['5423', '5613'],
+                '届出番号 5423・5613、5667': ['5423', '5613', '5667'], '届出番号５４２３，５６１３，５６６７': ['5423', '5613', '5667'],
+                '改善対策届出番号７１１、７１２': ['改-711', '改-712'], '改善対策の届出番号７１１': ['改-711'], '改善対策 届出番号 711': ['改-711'],
+                'リコール届出番号５４２３及び改善対策届出番号７１１': ['5423', '改-711'],
+                # A year or a count after the number is not another notice.
+                '届出番号５４２３、２０２４年６月１４日': ['5423'], '届出番号5423、1200台': ['5423'], '届出番号5423、12,491台': ['5423'], '届出番号5423、112,491台': ['5423'],
+                '届出番号5423、令和6年6月14日': ['5423'], '届出番号５４２３のリコール届出': ['5423'], '届出番号': []}.items():
+            self.assertEqual(rw.notice_numbers(text), numbers, text)
+
+    def test_on_a_press_page_the_title_names_the_kind_only_where_the_label_does_not(self):
+        def mentions(title, text=''):
+            return rw.parse_press(f'<title>{title} - 国土交通省</title><div id="contents"><h2>{title}</h2><p>{text}</p></div>', 'https://www.mlit.go.jp/x.html')['mentions']
+        self.assertEqual(mentions('届出番号７１１の改善対策に係る訂正報告について'), ['改-711'])
+        self.assertEqual(mentions('改善対策の届出番号７１１に係る訂正報告について', 'リコール届出番号５４２３とは別の届出です。'), ['5423', '改-711'])
+        self.assertEqual(mentions('リコール届出番号５４２３に係る訂正報告について', '改善対策届出番号７１１とは別の届出です。'), ['5423', '改-711'])
+        # A title that names both kinds decides nothing.
+        self.assertEqual(mentions('リコール及び改善対策に係る訂正報告について', '届出番号７１１'), ['711'])
+
     def test_subaru_5434_rows_match_only_the_profiled_codes(self):
         # Recall 5434 (low-pressure fuel pump), filed by Subaru: the 86 rows are Toyota's, the others Subaru's.
         # Only the BRZ, the Forester SKE and the XV GTE are profiled; the other Subaru rows are not.
@@ -838,6 +858,41 @@ class NothingForgotten(unittest.TestCase):
         self.assertIn('- **改-711** · ', digest['Already covered by an entry, nothing to decide'])
         [issue] = self.github.own_issues()
         self.assertTrue(issue['title'].endswith('— correction to the-measure'), issue['title'])
+
+    def test_the_title_tells_a_measure_from_a_recall_when_the_label_does_not(self):
+        self.index = [{'id': 'the-measure', 'campaign_ids': ['改-711']}, {'id': 'a-recall', 'campaign_ids': ['711']}]
+        cars = [('ホンダ', '6BA-JF6', 2026, 100)]
+        for kind, number, entry in (('改善対策', '改-711', 'the-measure'), ('リコール', '711', 'a-recall')):
+            for label, header in {
+                    'two cells': ([[kind, '届出番号', '７１１']], ''), 'no kind': ([['届出番号', '７１１']], ''),
+                    'text with a space': ([], f'{kind} 届出番号 ７１１\n'), 'text with の': ([], f'{kind}の届出番号 ７１１\n')}.items():
+                with self.subTest(label, kind=kind):
+                    self.site, self.github = FakeSite(), FakeGitHub()
+                    notice = pdf('', *cars, kind=kind)
+                    notice['tables'][0], notice['text'] = header[0], header[1] + '\n'.join(notice['text'].split('\n')[1:])
+                    self.site.add(7001, '2027-01-14', f'{kind}の届出について（ホンダ　N-BOX　他）', notice)
+                    digest = self.week('2027-01-18')
+                    self.assertEqual(list(digest), ['Already covered by an entry, nothing to decide'])
+                    self.assertIn(f'- **{number}** · ', digest['Already covered by an entry, nothing to decide'])
+            for title in (f'{kind}の届出番号７１１に係る訂正報告について', f'{kind} 届出番号７１１に係る訂正報告について'):
+                with self.subTest(title):
+                    self.site, self.github = FakeSite(), FakeGitHub()
+                    self.site.add(7002, '2027-01-14', title, pdf('', *cars, kind=kind))
+                    self.week('2027-01-18')
+                    [issue] = self.github.own_issues()
+                    self.assertTrue(issue['title'].endswith(f'— correction to {entry}'), issue['title'])
+
+    def test_a_correction_of_several_notices_names_all_their_entries(self):
+        self.index = [{'id': 'pump', 'campaign_ids': ['5423']}, {'id': 'pipe', 'campaign_ids': ['5613']}, {'id': 'the-measure', 'campaign_ids': ['改-711']}]
+        for title, entries in {'リコール届出番号５４２３、５６１３に係る訂正報告について': 'pipe, pump',
+                               # Each number keeps the kind that stands before it.
+                               'リコール届出番号５４２３及び改善対策届出番号７１１に係る訂正報告について': 'pump, the-measure'}.items():
+            with self.subTest(title):
+                self.site, self.github = FakeSite(), FakeGitHub()
+                self.site.add(7003, '2027-01-14', title, pdf('', ('ホンダ', '6BA-JF6', 2026, 100)))
+                self.week('2027-01-18')
+                [issue] = self.github.own_issues()
+                self.assertTrue(issue['title'].endswith(f'— correction to {entries}'), issue['title'])
 
     def test_the_monthly_list_of_small_recalls_is_searched(self):
         entry = '5921 会社名 ホンダ 型式 ZAA-RM7 INSIGHT 12台'
