@@ -677,9 +677,13 @@ test('Mazda recall 5920 (passenger airbag inflators fitted in earlier recalls) c
   // The earlier Takata work is what this recall is about, so a buyer must not take it as the answer.
   assert.match(en.text, /covers cars whose passenger airbag inflator was replaced in an earlier recall/);
   assert.match(en.text, /"The Takata recall was done" is not an answer here/);
+  // It is not the only one: the driver's airbag and inflators without a drying agent have recalls of their own.
+  assert.match(en.text, /recalls of its own: 3585, 3580 and 3769\./);
+  assert.match(en.text, /a valid inspection is no proof that it was done/);
   const ja = makeBrief(data, { vehicle: 'UA-GG3S', year: '2004', market: 'Japan', task: 'recall', lang: 'ja' }, options);
   assert.match(ja.text, /届出番号: 5920/);
   assert.match(ja.text, /タカタ製の乾燥剤入り/);
+  assert.match(ja.text, /乾燥剤なしのインフレータは、4594と4595の対象になる/);
   assert.match(ja.text, /「実施済み」/);
   assert.equal(selectReferences(data, { vehicle: 'RX-8', year: '2008', market: 'other' }).references.length, 0);
 });
