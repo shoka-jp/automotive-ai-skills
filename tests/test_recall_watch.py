@@ -188,6 +188,18 @@ class Matching(unittest.TestCase):
         self.assertEqual(rw.match_profiles(others, self.profiles), [])
         self.assertEqual(rw.indexed_campaigns(rw.repo_index())['5667'], ['honda-fuel-pump-wrong-packing'])
 
+    def test_honda_711_rows_match_the_jf5_profile_and_the_index_marks_the_number(self):
+        # Improvement measure 711 (brake control program): N-BOX JF5/JF6, first and last date over all ten rows.
+        honda = lambda code, start, end: {**self.row(code, start, end), 'maker': 'ホンダ'}
+        rows = [honda('6BA-JF5', '2023-09-12', '2024-11-20'), honda('6BA-JF6', '2023-09-12', '2024-11-18')]
+        self.assertEqual([(h['profile'], h['code'], h['overlap']) for h in rw.match_profiles(rows, self.profiles)],
+                         [('nbox-jf5', 'JF5', True), ('nbox-jf5', 'JF6', True)])
+        # Improvement measures and recalls are numbered separately, so a bare 711 could be read as a recall.
+        campaigns = rw.indexed_campaigns(rw.repo_index())
+        self.assertEqual(campaigns['改-711'], ['honda-nbox-jf5-jf6-vsa-brake-program'])
+        self.assertNotIn('711', campaigns)
+        self.assertEqual(rw.header_from_tables([[['改善対策届出番号', '改-711']]])['number'], '改-711')
+
     def test_subaru_5434_rows_match_only_the_profiled_codes(self):
         # Recall 5434 (low-pressure fuel pump), filed by Subaru: the 86 rows are Toyota's, the others Subaru's.
         # Only the BRZ, the Forester SKE and the XV GTE are profiled; the other Subaru rows are not.

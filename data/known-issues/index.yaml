@@ -1022,3 +1022,30 @@ entries:
     files:
       en: suzuki-wagon-r-mh23s-4wd-drive-shaft.md
       ja: suzuki-wagon-r-mh23s-4wd-drive-shaft.ja.md
+  - id: honda-nbox-jf5-jf6-vsa-brake-program
+    title: Honda N-BOX JF5/JF6 — brake control program, improvement measure (pedal may need more force just after starting)
+    make: Honda
+    platform: JF5 / JF6
+    models: N-BOX / N-BOX CUSTOM / N-BOX JOY JF5 / JF6
+    years: 2023-2024 (September 2023 to November 2024; also cars fitted with one of 11 service parts)
+    severity: critical
+    tags:
+    - brakes
+    - brake-booster
+    - vsa
+    - software
+    - improvement-measure
+    - kei-car
+    markets:
+    - Japan
+    evidence_type: improvement_measure
+    campaign_ids:
+    - 改-711
+    source_urls:
+    - https://www.honda.co.jp/recall/auto/info/250131_711.html
+    - https://www.honda.co.jp/recall/auto/info/260331.html
+    - https://www.honda.co.jp/recall/
+    last_verified: '2026-12-23'
+    files:
+      en: honda-nbox-jf5-jf6-vsa-brake-program.md
+      ja: honda-nbox-jf5-jf6-vsa-brake-program.ja.md

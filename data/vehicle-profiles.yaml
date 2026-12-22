@@ -71,7 +71,7 @@ profiles:
   market: Japan
   variants:
   # Recall 5613 lists 6BA-JF5/JF6 (N-BOX, N-BOX CUSTOM, N-BOX JOY) built
-  # 2023-09-12 to 2024-11-14.
+  # 2023-09-12 to 2024-11-14, improvement measure 711 the same types to 2024-11-20.
   - code: JF5
     years:
     - 2023
@@ -88,9 +88,19 @@ profiles:
     - 2026
   entry_ids:
   - honda-n-series-egr-pipe
+  - honda-nbox-jf5-jf6-vsa-brake-program
   - honda-n-series-rear-axle-beam
   entry_windows:
     honda-n-series-egr-pipe:
+    - code: JF5
+      years:
+      - 2023
+      - 2024
+    - code: JF6
+      years:
+      - 2023
+      - 2024
+    honda-nbox-jf5-jf6-vsa-brake-program:
     - code: JF5
       years:
       - 2023

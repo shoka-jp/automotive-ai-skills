@@ -2,7 +2,7 @@
 
 **English** | [日本語](./README.ja.md)
 
-A collection of **46 model-specific issue and verification entries**. Match the platform, production period, and market before using them to inform an AI conversation or a pre-purchase check.
+A collection of **47 model-specific issue and verification entries**. Match the platform, production period, and market before using them to inform an AI conversation or a pre-purchase check.
 
 Each entry is one Markdown file describing one issue on one platform (model/generation/engine). Entries are designed to be pasted into an AI session alongside a skill, or read directly by a buyer or owner.
 
@@ -76,6 +76,7 @@ Japanese-language entries are welcome — use [`TEMPLATE.ja.md`](./TEMPLATE.ja.m
 | [Nissan Serena C26 without idling stop — alternator pulley recall (engine may stop, fire risk)](./nissan-serena-c26-alternator-pulley.md) | Japan: C26 / FC26 / NC26 / FNC26 / FPC26 / FNPC26, cars without idling stop; 2010-2016 (code-specific subranges only; the recall also lists the Suzuki Landy SC26 and SNC26) | Critical | [あり](./nissan-serena-c26-alternator-pulley.ja.md) |
 | [Mazda RX-8 SE3P — recall of the fuel pump pipe and the front lower arm ball joints (fire risk, car may become undrivable)](./mazda-rx8-se3p-fuel-pump-ball-joint.md) | Japan: SE3P (LA- and ABA-); 2003-2008 (fuel pump: builds to February 2008; ball joints: builds to May 2004) | Critical | [あり](./mazda-rx8-se3p-fuel-pump-ball-joint.ja.md) |
 | [Suzuki Wagon R MH23S with four-wheel drive — drive shaft recall (car may lose drive or move while parked)](./suzuki-wagon-r-mh23s-4wd-drive-shaft.md) | Japan: MH23S with four-wheel drive; 2008-2009 (September 2008 to October 2009 builds; the recall also lists the Palette, Alto, Alto Lapin, MR Wagon, Kei, Cervo, Nissan Moco and Pino, and Mazda AZ-Wagon, Carol and Spiano) | Critical | [あり](./suzuki-wagon-r-mh23s-4wd-drive-shaft.ja.md) |
+| [Honda N-BOX JF5/JF6 — brake control program, improvement measure (pedal may need more force just after starting)](./honda-nbox-jf5-jf6-vsa-brake-program.md) | Japan: JF5 / JF6; 2023-2024 (September 2023 to November 2024 builds; also cars fitted with one of 11 service parts) | Critical | [あり](./honda-nbox-jf5-jf6-vsa-brake-program.ja.md) |
 
 *(This index is maintained by hand — add your entry to the table in the same PR.)*
 
@@ -83,4 +84,4 @@ Japanese-language entries are welcome — use [`TEMPLATE.ja.md`](./TEMPLATE.ja.m
 
 [`index.yaml`](./index.yaml) mirrors the table above with structured metadata (make, platform, years, severity, tags, file paths per language) for programmatic consumption — e.g., filtering entries for a specific vehicle before injecting them into an AI session. When contributing an entry, add it to `index.yaml` in the same PR.
 
-New or reverified entries also record optional `markets`, `evidence_type` (`recall`, `service_campaign`, `warranty_extension`, or `manufacturer_specification`), `campaign_ids`, `source_urls`, and `last_verified` (verification date in Japan). Absence of these fields on a legacy entry means they have not been recorded, not that its evidence was rechecked. Summary years alone never establish eligibility; read the entry and use the manufacturer’s individual-vehicle lookup.
+New or reverified entries also record optional `markets`, `evidence_type` (`recall`, `improvement_measure`, `service_campaign`, `warranty_extension`, or `manufacturer_specification`), `campaign_ids`, `source_urls`, and `last_verified` (verification date in Japan). An improvement measure (改善対策) gets the notice ID `改-` plus its number, because recalls have a separate numbering. Absence of these fields on a legacy entry means they have not been recorded, not that its evidence was rechecked. Summary years alone never establish eligibility; read the entry and use the manufacturer’s individual-vehicle lookup.

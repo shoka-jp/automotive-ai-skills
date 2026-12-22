@@ -338,7 +338,7 @@ test('Honda EGR recall 5613 joins N-BOX and N-WGN, and the JF5/JF6 N-BOX is its 
     'honda-fuel-pump-recall-rework']);
   assert.deepEqual(ids('nwgn-jh'), ['honda-nwgn-jh-fuel-pump', 'honda-n-series-egr-pipe', 'honda-fuel-pump-wrong-packing',
     'honda-fuel-pump-recall-rework', 'honda-n-series-rear-axle-beam']);
-  assert.deepEqual(ids('nbox-jf5'), ['honda-n-series-egr-pipe', 'honda-n-series-rear-axle-beam']);
+  assert.deepEqual(ids('nbox-jf5'), ['honda-n-series-egr-pipe', 'honda-nbox-jf5-jf6-vsa-brake-program', 'honda-n-series-rear-axle-beam']);
   for (const value of ['JF5', '6BA-JF5', '6BA-JF6', 'N-BOX JOY', 'N-BOX JF5', 'Ｎ－ＢＯＸ ＪＯＹ']) {
     assert.equal(resolveProfile(data, value)?.id, 'nbox-jf5', value);
   }
@@ -447,7 +447,7 @@ test('Honda recall 5927 (rear axle beam welds of 4WD cars) applies to 2026 JF6 a
     assert.equal(select(vehicle, 2027).status, 'outside-years', vehicle);
     assert.ok(!ids(vehicle, 2024).includes(entry), vehicle);
   }
-  assert.deepEqual(ids('6BA-JF6', 2024), ['honda-n-series-egr-pipe']);
+  assert.deepEqual(ids('6BA-JF6', 2024), ['honda-n-series-egr-pipe', 'honda-nbox-jf5-jf6-vsa-brake-program']);
   // The front-wheel-drive JF5 and JH3 are not listed.
   for (const code of ['6BA-JF5', '6BA-JH3']) {
     assert.equal(select(code, 2026).status, 'outside-years', code);
@@ -466,6 +466,32 @@ test('Honda recall 5927 (rear axle beam welds of 4WD cars) applies to 2026 JF6 a
   assert.match(ja.text, /右の後輪が傾き/);
   for (const n of ['5423', '5613', '5667', '5823']) assert.doesNotMatch(ja.text, new RegExp('届出番号: ' + n));
   assert.equal(selectReferences(data, { vehicle: '6BA-JF6', year: '2026', market: 'other' }).references.length, 0);
+});
+test('Honda improvement measure 711 (brake control program) covers 2023 and 2024 JF5/JF6 builds and is not called a recall', () => {
+  const egr = 'honda-n-series-egr-pipe', brake = 'honda-nbox-jf5-jf6-vsa-brake-program', axle = 'honda-n-series-rear-axle-beam';
+  const select = (vehicle, year) => selectReferences(data, { vehicle, year: year && String(year), market: 'Japan' });
+  // Rows: JF5 2023-09-12 to 2024-11-20, JF6 2023-09-12 to 2024-11-18.
+  for (const code of ['6BA-JF5', '6BA-JF6']) {
+    for (const year of [2023, 2024]) assert.deepEqual(select(code, year).references.map(x => x.id), [egr, brake], code + '/' + year);
+    for (const year of [2022, 2025]) assert.equal(select(code, year).status, 'outside-years', code + '/' + year);
+  }
+  // A 2026 JF6 only has the rear axle beam recall; the two older notices are named, not attached.
+  const late = select('6BA-JF6', 2026);
+  assert.deepEqual([late.references.map(x => x.id), late.omitted.map(x => x.id)], [[axle], [egr, brake]]);
+  assert.ok(!select('nbox').references.some(x => x.id === brake), 'JF3/JF4');
+  // The label and the number show another kind of notice: improvement measures are not numbered with the recalls.
+  // The paint mark is on another digit of the chassis number than that of recall 5613.
+  for (const [lang, ...patterns] of [
+    ['en', /Improvement measure — not a recall/, /Notice IDs: 改-711/, /above the last digit of the chassis number/, /above the third digit from the end/],
+    ['ja', /改善対策の届出（リコールではありませんが/, /届出番号: 改-711/, /最後の数字の上/, /後ろから3番目の数字の上/]]) {
+    const brief = makeBrief(data, { vehicle: '6BA-JF5', year: '2024', market: 'Japan', task: 'buy', lang }, options);
+    for (const text of [brief.text, brief.worksheetText]) for (const pattern of patterns) assert.match(text, pattern);
+  }
+  // Every notice type in use has a label in both languages.
+  for (const entry of Object.values(data.entries)) {
+    for (const lang of ['en', 'ja']) assert.equal(typeof messages[lang][entry.evidence_type], 'string', entry.id);
+  }
+  assert.equal(selectReferences(data, { vehicle: '6BA-JF5', year: '2024', market: 'other' }).references.length, 0);
 });
 test('recall 5912 (alternator clutch pulley) covers the eK Wagon and the Dayz as two profiles', () => {
   const entry = 'mitsubishi-ek-nissan-dayz-alternator-pulley';

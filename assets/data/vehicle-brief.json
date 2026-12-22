@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "library_entry_count": 46,
+  "library_entry_count": 47,
   "profiles": [
     {
       "id": "nbox",
@@ -121,10 +121,27 @@
       ],
       "entry_ids": [
         "honda-n-series-egr-pipe",
+        "honda-nbox-jf5-jf6-vsa-brake-program",
         "honda-n-series-rear-axle-beam"
       ],
       "entry_windows": {
         "honda-n-series-egr-pipe": [
+          {
+            "code": "JF5",
+            "years": [
+              2023,
+              2024
+            ]
+          },
+          {
+            "code": "JF6",
+            "years": [
+              2023,
+              2024
+            ]
+          }
+        ],
+        "honda-nbox-jf5-jf6-vsa-brake-program": [
           {
             "code": "JF5",
             "years": [
@@ -2283,6 +2300,7 @@
             "Enter the chassis number in Honda's recall lookup and ask for the dealer record. For rows marked ①, a program rewrite alone is the interim step; ask whether the EGR pipe has also been replaced.",
             "Confirm the type and build date; Honda says the ranges include vehicles that are not subject to the repair, so a chassis number inside a range is not proof that the car is covered.",
             "N-BOX JF3/JF4 and N-WGN JH3/JH4 built in the 2017–2020 rows may also be in recall 5423 (low-pressure fuel pump). Check that recall and its record separately.",
+            "N-BOX JF5/JF6 cars may also need improvement measure 711 (brake control program), which is not a recall. It rewrites another program, so \"program rewritten\" does not say which of the two was done.",
             "Ask the seller whether the car has shown large vibration at idle or failure to accelerate, and how it was dealt with. A quiet test drive does not show that the remedy was done."
           ]
         },
@@ -2295,6 +2313,7 @@
             "ホンダのリコール対象検索に車台番号を入力し、販売店の作業記録を確認する。①の行では、プログラムの書き換えだけは暫定の段階なので、EGRパイプの交換まで済んでいるかを確認する。",
             "型式と製作日を確認する。範囲には改修対象ではない車両も含まれるため、車台番号が範囲内でも対象とは限らない。",
             "2017〜2020年の行にあるN-BOX JF3/JF4とN-WGN JH3/JH4は、リコール5423（低圧燃料ポンプ）の対象でもありうる。そちらも記録を別に確認する。",
+            "N-BOX JF5/JF6は、リコールではない改善対策711（ブレーキの制御プログラム）の対象でもありうる。書き換えるプログラムが違うので、「プログラムの書き換え」だけでは、どちらが済んだのか分からない。",
             "アイドリング時の大きな振動や加速しない症状が出たことがあるか、どう対処したかを売主に聞く。試乗で静かだったことは、改善済みの証拠にならない。"
           ]
         }
@@ -2372,6 +2391,49 @@
             "5823の販売店の作業記録（ロックナットとパッキンを新品に交換し、指定工具で締め付けたこと）を別に確認する。",
             "型式と製作日を該当する行と照らし合わせる。範囲には対象とならない車両も含まれる。ホンダは使用者にダイレクトメール等で通知するため、対象検索と販売店の記録で確認する。",
             "ガソリンの臭いに気付いたことがあるか、どう対処したかを売主に聞く。燃料の臭いがする車は、試乗の前に点検を受けてもらう。"
+          ]
+        }
+      }
+    },
+    "honda-nbox-jf5-jf6-vsa-brake-program": {
+      "id": "honda-nbox-jf5-jf6-vsa-brake-program",
+      "evidence_type": "improvement_measure",
+      "campaign_ids": [
+        "改-711"
+      ],
+      "source_urls": [
+        "https://www.honda.co.jp/recall/auto/info/250131_711.html",
+        "https://www.honda.co.jp/recall/auto/info/260331.html",
+        "https://www.honda.co.jp/recall/"
+      ],
+      "last_verified": "2026-12-23",
+      "localized": {
+        "en": {
+          "title": "Honda N-BOX JF5/JF6 — brake control program, improvement measure (pedal may need more force just after starting)",
+          "path": "data/known-issues/honda-nbox-jf5-jf6-vsa-brake-program.html",
+          "scope": "- **Vehicles:** Honda's improvement measure 711 (改善対策 711, filed 2025-01-31) covers 245,739 cars: N-BOX, N-BOX CUSTOM and N-BOX JOY of the types 6BA-JF5 (208,053 vehicles) and 6BA-JF6 (37,686).\n- **Engines/components:** The program in the VSA modulator, which is part of the brake system. VSA (Vehicle Stability Assist) is Honda's stability control. What suffers is the brake booster, the device that adds to the driver's force on the brake pedal.\n- **Production window:** JF5 2023-09-12 to 2024-11-20, JF6 2023-09-12 to 2024-11-18. The N-BOX JOY rows of both types begin on 2024-08-21. Honda notes that the chassis ranges include some vehicles that are not covered.\n- **Markets:** Japan. There is no row for cars built after 2024-11-20 or for the older N-BOX types JF3 and JF4. The notice also covers 11 VSA modulators shipped as service parts, because Honda could not identify the cars they were fitted to.",
+          "issue": "This notice is an improvement measure (改善対策), not a recall. It is used for a fault that the safety standards do not cover but that still has to be put right for safety or for the environment. As with a recall, the maker files it with the transport ministry, contacts the owners and repairs the cars free of charge.\n\nOn these cars, the brake pedal may need more force than usual just after the engine has started, while the car is moving slowly. Two settings in the program are to blame. One stops the air conditioner, and it can leave the brake booster short of vacuum. The other should then help the driver by adjusting the brake pressure, but this help may not work properly either.",
+          "checks": [
+            "Do not stop at \"there are no open recalls\", because this notice is not a recall. Whatever the build date, enter the chassis number in Honda's lookup, which covers both kinds of notice, and look for improvement measure 711 (改善対策 711). A repair done since 2026-04-01 is shown there as \"実施済\" (done).",
+            "For an earlier repair, Honda's drawing shows a mark: yellow paint above the last digit of the chassis number stamped on the car. Recall 5613 (EGR) lists many of the same cars and uses the same yellow paint, but above the third digit from the end. So look at which digit is marked. A car that had both repairs can have both marks.",
+            "If this mark is missing and the lookup does not show \"実施済\", treat the repair as open until a dealer record proves it.",
+            "Ask for the dealer record of improvement measure 711. \"Program rewritten\" alone is not enough: recall 5613 also rewrites a program, but the one in the engine control computer.",
+            "If any N-BOX, whatever its type code or build date, got another VSA modulator since late December 2023, for example after an accident, ask the dealer whether it was one of the 11 listed service parts (shipped 2023-12-24 to 2024-12-22). Such a car needs the same repair, even if its chassis number is outside the ranges.",
+            "A chassis number inside a range is not proof that the car is covered."
+          ]
+        },
+        "ja": {
+          "title": "ホンダ N-BOX JF5/JF6 — ブレーキ制御プログラムの改善対策（始動直後にペダルが重くなるおそれ）",
+          "path": "data/known-issues/honda-nbox-jf5-jf6-vsa-brake-program.ja.html",
+          "scope": "- **車種:** ホンダの改善対策711（2025年1月31日届出）の対象は、245,739台です。車種はN-BOX・N-BOX CUSTOM・N-BOX JOY、型式は6BA-JF5（208,053台）と6BA-JF6（37,686台）です。\n- **エンジン/部位:** ブレーキ装置の一部である、VSAモジュレーターのプログラム。VSA（ビークル・スタビリティ・アシスト）は、車の動きを安定させるホンダの制御装置です。影響を受けるのは、ペダルを踏む力を補うブレーキ倍力装置です。\n- **生産時期:** JF5は2023年9月12日〜2024年11月20日、JF6は2023年9月12日〜2024年11月18日です。N-BOX JOYの行は、どちらの型式も2024年8月21日に始まります。車台番号の範囲の一部に対象でない車も含まれることを、ホンダは注記しています。\n- **仕向け:** 日本。2024年11月20日より後に作られた車と、以前の型式のN-BOX（JF3・JF4）の行はありません。このほか、交換修理用部品として出荷され、付いた車を特定できないVSAモジュレーター11個も対象です。",
+          "issue": "この届出は、リコールではなく「改善対策」です。保安基準に定めのない不具合でも、安全や環境のために直す必要があるときに、メーカーが国土交通省に届け出ます。持ち主に連絡が届き、無料で修理を受けられる点は、リコールと変わりません。\n\n対象の車では、エンジンをかけてすぐ、ゆっくり走っているときに、ブレーキペダルをいつもより強く踏まなければならないことがあります。原因は、プログラムの2つの設定です。1つはエアコンを止める制御で、このためにブレーキ倍力装置の負圧が足りなくなることがあります。もう1つは、負圧が足りないときにブレーキの液圧を調整して運転者を助ける制御で、これもうまく働かないことがあります。",
+          "checks": [
+            "「未実施のリコールはない」という答えで終わらせない。この届出はリコールではないからである。製作日にかかわらず、ホンダの検索に車台番号を入力し、改善対策711を探す。この検索は、リコールと改善対策の両方に対応している。2026年4月1日以降に行った改善は「実施済」と表示される。",
+            "それより前の改善には、ホンダの図に目印が示されている。車に打刻された車台番号の、最後の数字の上に塗った黄色いペイントである。同じ車が多く載っているリコール5613（EGR）も同じ黄色のペイントを使うが、位置は後ろから3番目の数字の上である。どの数字の上かを確かめる。両方の改善を受けた車には、両方の目印が付いていることがある。",
+            "この目印がなく、検索でも「実施済」と出なければ、販売店の記録で確認できるまで、改善は済んでいないものとして扱う。",
+            "販売店の作業記録で、改善対策711の作業であることを確認する。「プログラムの書き換え」だけでは足りない。リコール5613もプログラムを書き換えるが、そちらはエンジン制御コンピューターのものである。",
+            "型式や製作日にかかわらず、2023年12月下旬以降に、事故の修理などでVSAモジュレーターを交換したN-BOXでは、対象の交換修理用部品11個（2023年12月24日〜2024年12月22日出荷）のどれかが使われたかを販売店に確認する。該当すれば、車台番号が範囲の外でも、同じ改善が必要になる。",
+            "車台番号が範囲内でも、対象とは限らない。"
           ]
         }
       }
