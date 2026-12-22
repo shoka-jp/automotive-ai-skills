@@ -27,10 +27,16 @@ const link = (label, href) => {
   const node = element('a', label);
   node.href = href;
   node.rel = 'noreferrer';
+  // Another site opens in a new tab: coming back to this page could lose the brief.
+  if (new URL(href, window.location).origin !== window.location.origin) node.target = '_blank';
   return node;
 };
 
-function input() { return { ...Object.fromEntries(new FormData(form)), lang }; }
+function input() {
+  const values = { ...Object.fromEntries(new FormData(form)), lang };
+  if (values.vehicle === 'other') values.code = values.customCode;
+  return values;
+}
 
 function selectedChecklist() {
   return $('omit-notes').checked ? checklistWithoutNotes : current.worksheetText;
@@ -48,7 +54,9 @@ function variants() {
   $('code').replaceChildren(new Option(t('Unknown / check the record', '不明・記録で確認'), ''));
   // A code can have several production windows (for example MK53S); list it once.
   for (const code of new Set((profile?.variants ?? []).map(v => v.code))) $('code').add(new Option(code, code));
-  $('custom-vehicle').hidden = $('vehicle').value !== 'other';
+  const custom = $('vehicle').value === 'other';
+  $('custom-vehicle').hidden = $('custom-code').hidden = !custom;
+  $('profile-code').hidden = custom;
   $('code').disabled = !profile;
 }
 
@@ -62,6 +70,17 @@ function stale() {
 
 function referenceCards(result) {
   $('references').replaceChildren();
+  if (result.official) {
+    const box = element('section', undefined, 'workflow-checklist official-lists');
+    box.append(element('h3', messages[lang].official), element('p', messages[lang]['official-note']));
+    if (result.official.length) {
+      const codes = element('p', messages[lang]['official-code'] + t(': ', '：'));
+      for (const { code, url } of result.official) codes.append(link(code, url));
+      box.append(codes);
+    }
+    box.append(link(messages[lang]['official-search'] + ' →', RECALL_SEARCH));
+    $('references').append(box);
+  }
   for (const entry of result.references) {
     const local = entry.localized[lang];
     const article = element('article', undefined, 'reference-card');
@@ -103,11 +122,7 @@ function generate() {
     $('workflow-link').href = `../skills/${current.workflow.skill}/${ja ? 'README.ja.html' : ''}`;
     $('result-title').textContent = current.profile?.label[lang] ?? t('Your vehicle brief', '車両確認メモ');
     $('result-task').textContent = current.workflow.label[lang];
-    $('selection-status').textContent = messages[lang][current.status];
-    if (current.partial) {
-      $('selection-status').append(' ' + messages[lang]['not-complete'] + ' ',
-        link(t('MLIT recall search (Japanese) →', '国土交通省のリコール検索 →'), RECALL_SEARCH));
-    }
+    $('selection-status').textContent = current.notes.join(' ');
     const omittedCount = current.omitted?.length ?? 0;
     $('reference-count').textContent = t(`${current.references.length} reviewed reference(s)`, `確認済み資料 ${current.references.length}件`) +
       (omittedCount ? t(` · ${omittedCount} for other codes/years named in the text`, `・別の型式・年の${omittedCount}件は本文に記載`) : '');

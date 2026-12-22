@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { localDate, makeBrief, selectReferences, resolveProfile, shareURL, readPreset } from '../assets/js/brief-core.js';
+import { localDate, makeBrief, messages, RECALL_SEARCH, selectReferences, resolveProfile, shareURL, readPreset } from '../assets/js/brief-core.js';
 
 const data = JSON.parse(readFileSync(new URL('../assets/data/vehicle-brief.json', import.meta.url), 'utf8'));
 const inputs = { vehicle: 'nbox', code: 'JF3', year: '2019', market: 'Japan', task: 'buy', lang: 'en' };
@@ -844,18 +844,72 @@ test('references whose rows cover only some codes or years are left out for the 
   assert.match(cli, /### Not attached[\s\S]*\(notice 5823\)/);
 });
 
-test('a brief with references says that the car can have other recalls and where to search', () => {
+test('a brief with references says that the car can have other recalls', () => {
   for (const [lang, notComplete] of [['en', /not a complete list/], ['ja', /すべて載せたものではありません/]]) {
     const make = input => makeBrief(data, { market: 'Japan', task: 'buy', lang, ...input }, options);
     for (const input of [{ vehicle: '5AA-SKE', year: '2021' }, { vehicle: '6BA-JF6', year: '2025' }]) { // one match, one year outside the profile
-      for (const text of [make(input).text, make(input).worksheetText]) {
-        assert.match(text, notComplete);
-        assert.ok(text.includes('https://renrakuda.mlit.go.jp/renrakuda/recall-search.html'));
-      }
+      for (const text of [make(input).text, make(input).worksheetText]) assert.match(text, notComplete);
     }
-    // Without a Japanese profile, a search of Japanese notices would point the wrong way.
     for (const input of [{ vehicle: 'Unknown car' }, { vehicle: '5AA-SKE', market: 'other' }]) {
       assert.doesNotMatch(make(input).text, notComplete);
     }
   }
+});
+
+test('the brief links the official recall list for the model code, also for cars without a profile', () => {
+  const make = input => makeBrief(data, { market: 'Japan', task: 'buy', lang: 'en', ...input }, options);
+  const codes = input => make(input).official.map(l => new URL(l.url).searchParams.get('model_name'));
+  // Without a code there is one list for each code of the profile. The hyphen stands for the prefix that was not
+  // given: FC26 alone would also list notices for HFC26.
+  assert.deepEqual(codes({ vehicle: 'serena', code: 'fc26' }), ['-FC26']);
+  assert.deepEqual(codes({ vehicle: 'nbox' }), ['-JF3', '-JF4']);
+  assert.deepEqual(codes({ vehicle: 'spacia-mk53s' }), ['-MK53S']); // two production windows, one list
+  assert.deepEqual(codes({ vehicle: 'nbox', code: 'JF1' }), ['-JF1']); // a code of another generation
+  assert.deepEqual(codes({ vehicle: 'Leaf', code: ' ZE1 ' }), ['-ZE1']);
+  // A prefix that was typed is kept, whatever hyphen or width, in either field.
+  for (const code of ['daa-zvw30', 'ＤＡＡ－ＺＶＷ３０', 'DAAーZVW30', 'DAA−ZVW30', 'DAA ZVW30', 'DAA - ZVW30', 'DAA-ZVW30改']) {
+    assert.deepEqual(codes({ vehicle: 'Toyota Prius', code }), ['DAA-ZVW30'], code);
+  }
+  assert.deepEqual(codes({ vehicle: 'DAA-ZVW30' }), ['DAA-ZVW30']);
+  assert.deepEqual(codes({ vehicle: '6BA-JF6', year: '2025' }), ['6BA-JF6']);
+  assert.deepEqual(codes({ vehicle: 'Mercedes', code: 'DBA-204049' }), ['DBA-204049']);
+  // Of a chassis number only the front part is a code, and the rest does not get into the brief.
+  const chassis = make({ vehicle: 'nbox', code: 'JF3-1234567' });
+  assert.deepEqual([chassis.status, chassis.official.map(l => l.code)], ['candidate', ['JF3']]);
+  assert.doesNotMatch(chassis.text, /1234567/);
+  assert.deepEqual(codes({ vehicle: 'Impreza', code: 'GDB-012345' }), ['-GDB']);
+  // A listed code is linked in its own spelling, because the search finds only that one.
+  assert.deepEqual(codes({ vehicle: 'tanto', code: 'LA-600S' }), ['-LA600S']);
+  assert.deepEqual(codes({ vehicle: 'nbox', code: 'JF-3' }), ['-JF3']);
+  // No list for something that is not a code (one is a 17-character VIN), and none while two codes conflict.
+  for (const input of [{ vehicle: 'Unknown car' }, { vehicle: 'X', code: 'WDD2040492A123456' }, { vehicle: 'X', code: 'V6&x=1' }, { vehicle: 'X', code: 'JF3 or JF4' }, { vehicle: 'JF3', code: 'JF4' }]) {
+    assert.deepEqual(codes(input), [], JSON.stringify(input));
+  }
+  // The text carries the links, the search page and the warning that the page shows "0 件" until its rows are loaded.
+  for (const input of [{ vehicle: 'nbox' }, { vehicle: 'Unknown car' }, { vehicle: 'JF3', code: 'JF4' }, { vehicle: 'nbox', market: 'unknown' }]) {
+    for (const lang of ['en', 'ja']) {
+      const brief = make({ ...input, lang });
+      for (const text of [brief.text, brief.worksheetText]) {
+        for (const { code, url } of brief.official) assert.ok(text.includes(` ${code}: ${url}\n`), url);
+        assert.ok(text.includes(`: ${RECALL_SEARCH}\n`));
+        assert.match(text, lang === 'ja' ? /見つからなくても、リコールがないとは言えません/ : /does not mean that there is no recall/);
+      }
+      assert.ok(brief.text.includes(messages[lang]['official-ai']) && !brief.worksheetText.includes(messages[lang]['official-ai']));
+    }
+  }
+  // Japanese lists do not fit a car from another market.
+  const abroad = make({ vehicle: 'nbox', market: 'other' });
+  assert.equal(abroad.official, null);
+  assert.doesNotMatch(abroad.text, /mlit\.go\.jp|0 件/);
+});
+
+test('a listed code of a car that was not found is named, not chosen, because makers share codes', () => {
+  for (const [lang, name] of [['en', 'Honda Fit'], ['ja', 'ホンダ フィット']]) {
+    const brief = makeBrief(data, { vehicle: 'other', vehicleName: '', code: 'DBA-GK3', market: 'Japan', task: 'buy', lang }, options);
+    assert.equal(brief.status, 'no-profile'); // GK3 is a Honda Fit and a Subaru Impreza
+    assert.deepEqual(brief.references, []);
+    assert.ok(brief.notes.at(-1).includes('GK3') && brief.notes.at(-1).includes(name), brief.notes.at(-1));
+    assert.ok(brief.text.includes(brief.notes.at(-1)));
+  }
+  assert.equal(makeBrief(data, { vehicle: 'other', code: 'ZVW30', market: 'Japan', task: 'buy' }, options).notes.length, 1);
 });

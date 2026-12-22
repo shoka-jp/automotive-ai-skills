@@ -58,9 +58,10 @@ try {
     assert.deepEqual(new Set(loadedVersions.keys()), versionedAssets);
     assert.equal(new Set(loadedVersions.values()).size, 1, 'UI, core, data and styles must share the deployment version');
     assert.ok((await page.locator('#output').inputValue()).includes('5423'));
-    // The page itself must say that other recalls are possible, and lead to the search of all notices.
+    // The page itself must say that other recalls are possible, and lead to the official list for this type code.
     assert.match(await page.locator('#selection-status').textContent(), lang === 'ja' ? /すべて載せたものではありません/ : /not a complete list/);
-    assert.equal(await page.locator('#selection-status a').getAttribute('href'), 'https://renrakuda.mlit.go.jp/renrakuda/recall-search.html');
+    assert.equal(await page.locator('#references a').first().getAttribute('href'),
+      'https://renrakuda.mlit.go.jp/renrakuda/ris-search-result-car.html?selCarTp=1&model_name=-JF3');
     assert.ok((await page.locator('#output').inputValue()).includes('5613'));
     // The 2019 JF3 sample attaches the fuel-pump (5423), EGR (5613) and fuel-pump rework (5823) recalls.
     // Wrong-packing recall 5667 lists JF4 rows only, so it is named in the text but gets no card.
@@ -82,7 +83,9 @@ try {
     await page.emulateMedia({ media: 'print' });
     assert.equal(await page.locator('#print-output').isVisible(), true);
     assert.equal(await page.locator('#print-output').textContent(), checklist);
-    assert.equal(await page.locator('.workflow-checklist').isVisible(), false, 'Print should not duplicate the checklist');
+    for (const box of await page.locator('.workflow-checklist').all()) {
+      assert.equal(await box.isVisible(), false, 'Print should not duplicate the checklist');
+    }
     await page.emulateMedia({ media: 'screen' });
     await page.click('#copy');
     assert.ok((await page.evaluate(() => navigator.clipboard.readText())).includes('5423'));
@@ -143,8 +146,21 @@ try {
     await page.click('#generate');
     assert.equal(await page.locator('.reference-card').count(), 0);
     assert.ok(!(await page.locator('#output').inputValue()).includes('5423'));
+    assert.equal(await page.locator('#references a').count(), 0, 'Japanese recall lists do not fit a car from another market');
     await page.selectOption('#vehicle', 'other');
+    await page.selectOption('#market', 'Japan');
     await page.fill('#vehicleName', 'Custom car');
+    // A car that is not in the list still gets the official list for its code, in a new tab.
+    assert.equal(await page.locator('#code').isVisible(), false);
+    await page.fill('#customCode', 'daa-zvw30');
+    await page.click('#generate');
+    assert.match(await page.locator('#references a').first().getAttribute('href'), /model_name=DAA-ZVW30$/);
+    assert.equal(await page.locator('#references a').first().getAttribute('target'), '_blank');
+    // If the list does have the code, the page says so and leaves the choice to the reader.
+    await page.fill('#customCode', 'ABA-SE3P');
+    await page.click('#generate');
+    assert.match(await page.locator('#selection-status').textContent(), /SE3P.*RX-8/);
+    await page.fill('#customCode', '');
     await page.click('#generate');
     assert.ok((await page.locator('#output').inputValue()).includes('Custom car'));
     // A missing model profile must still give visible, goal-specific questions.

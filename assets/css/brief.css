@@ -72,6 +72,7 @@ details { font-size: 13px; } summary { cursor: pointer; color: var(--blue); font
 .workflow-checklist .check-list { font-size: 14px; line-height: 1.7; }
 .workflow-checklist li { padding: 6px 0; }
 .workflow-checklist > a { font-size: 12px; }
+.official-lists > p > a { display: inline-block; padding: 4px 6px; font-size: 14px; }
 #share-value { margin: 0 0 16px; font-size: 11px; }
 #status { margin: 16px 0; color: var(--blue); font-size: 12px; min-height: 20px; }
 .after-use { margin-top: 24px; padding: 18px; background: var(--paper); border: 1px dashed var(--rule); border-radius: 8px; }

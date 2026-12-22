@@ -42,7 +42,7 @@ If the installation contains only a standalone skill and those resources are abs
 | Reference not attached (listed under “Not attached”) | The profile has a reference whose rows cover other codes or production years than the ones entered. Check it as well when the year may be a registration or model year or the code is uncertain. |
 | Unknown or other market | Ask for original market and use that market's official sources; do not apply Japan-only ranges. |
 | Conflicting codes, code mismatch or outside production years | Confirm the variant and whether the supplied year is production, model or registration year. Do not attach the mismatched reference. |
-| No profile | Continue the general skill workflow and label model-specific evidence as unavailable. No match does not mean no recalls or faults. |
+| No profile | Continue the general skill workflow and label model-specific evidence as unavailable. No match does not mean no recalls or faults. For a car sold in Japan the brief still links the transport ministry's recall list for the type code. |
 
 Keep recalls, warranty extensions and specification corrections distinct. Ask separately about temporary protection and final repairs. Treat the RK Step WGN record as a transmission-identification correction, not a proven widespread fault. Source dates show the last recorded review, not live verification.
 
