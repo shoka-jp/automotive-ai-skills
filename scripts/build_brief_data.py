@@ -8,6 +8,8 @@ from pathlib import Path
 
 import yaml
 
+import build_recall_lookups
+
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / 'assets/data/vehicle-brief.json'
 
@@ -128,7 +130,7 @@ def build():
             assert all(isinstance(check, str) and check.strip() for check in checks)
         assert len(workflow['checks']['en']) == len(workflow['checks']['ja']), workflow['id']
     return {'schema_version': 1, 'library_entry_count': len(rows), 'profiles': [bundle_windows(p) for p in profiles],
-            'workflows': workflows, 'entries': entries}
+            'workflows': workflows, 'recall_lookups': build_recall_lookups.load(), 'entries': entries}
 
 
 def main():

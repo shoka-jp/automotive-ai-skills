@@ -70,6 +70,14 @@ try {
     assert.match(await page.locator('#selection-status').textContent(), lang === 'ja' ? /すべて載せたものではありません/ : /not a complete list/);
     assert.equal(await page.locator('#references a').first().getAttribute('href'),
       'https://renrakuda.mlit.go.jp/renrakuda/ris-search-result-car.html?selCarTp=1&model_name=-JF3');
+    // The first step stands above everything else: Honda's own lookup, in a new tab so that the brief stays, and its phone number.
+    const lookup = page.locator('#lookup a');
+    assert.deepEqual(await lookup.evaluateAll(links => links.map(a => [a.textContent, a.getAttribute('href'), a.target])), [
+      [lang === 'ja' ? 'ホンダのリコール対象検索 →' : 'Honda recall lookup for cars sold in Japan (in Japanese) →', 'https://recallsearch4.honda.co.jp/sqs/r001/R00101.do?fn=link.disp', '_blank'],
+      ['0120-280524', 'tel:0120280524', '']]);
+    assert.match(await page.locator('#lookup').textContent(), lang === 'ja' ? /「実施済」なら修理は終わっています.*AIのチャットには書かないで/ : /実施済 means that the repair is done.*never in an AI chat/);
+    assert.equal(await page.getByRole('region', { name: await page.locator('#lookup h3').textContent() }).count(), 1, 'A screen reader names the box');
+    assert.deepEqual(await page.locator('#lookup, #overview, #workflow-checks, #references').evaluateAll(nodes => nodes.map(node => node.id)), ['lookup', 'overview', 'workflow-checks', 'references']);
     assert.ok((await page.locator('#output').inputValue()).includes('5613'));
     // The 2019 JF3 sample attaches the fuel-pump (5423), EGR (5613) and fuel-pump rework (5823) recalls.
     // Wrong-packing recall 5667 lists JF4 rows only, so it is named in the text but gets no card.
@@ -176,6 +184,7 @@ try {
     assert.equal(await page.locator('#overview').textContent(), '');
     assert.ok(!(await page.locator('#output').inputValue()).includes('5423'));
     assert.equal(await page.locator('#references a').count(), 0, 'Japanese recall lists do not fit a car from another market');
+    assert.equal(await page.locator('#lookup').textContent(), '', 'nor do the lookups of the makers in Japan');
     await page.selectOption('#vehicle', 'other');
     await page.selectOption('#market', 'Japan');
     await page.fill('#vehicleName', 'Custom car');
@@ -192,6 +201,14 @@ try {
     await page.fill('#customCode', '');
     await page.click('#generate');
     assert.ok((await page.locator('#output').inputValue()).includes('Custom car'));
+    // Without a known maker two links lead to all lookups; a maker in the typed name gives its own one.
+    const lookups = () => page.locator('#lookup a').evaluateAll(links => links.map(a => a.target + ' ' + a.href));
+    assert.deepEqual(await lookups(), ['_blank https://www.jaspa.or.jp/portals/recallsearch/index.html',
+      `_blank https://shoka-jp.github.io/automotive-ai-skills/docs/recall-lookups${lang === 'ja' ? '.ja' : ''}.html`]);
+    await page.fill('#vehicleName', lang === 'ja' ? '2020年式 トヨタ カローラ' : '2020 Toyota Corolla');
+    await page.click('#generate');
+    assert.deepEqual(await lookups(), ['_blank https://www.toyota.co.jp/recall-search/dc/search', ' tel:08007007700']);
+    await page.fill('#vehicleName', 'Custom car');
     // A missing model profile must still give visible, goal-specific questions.
     const questionSets = new Set();
     for (const task of ['buy', 'symptom', 'recall', 'maintenance', 'estimate', 'sell']) {
@@ -312,6 +329,7 @@ try {
     assert.equal(await page.locator('#output').inputValue(), '');
     assert.equal(await page.locator('#checklist-output').inputValue(), '');
     assert.equal(await page.locator('#print-output').textContent(), '');
+    assert.equal(await page.locator('#lookup').textContent(), '');
     assert.equal(await page.locator('#overview').textContent(), '');
     assert.equal(await page.locator('#result').isVisible(), false);
   }

@@ -34,7 +34,7 @@ locale: en_US
       <div>
         <p class="brief-eyebrow">AUTOMOTIVE AI SKILLS / FIELD GUIDE 01</p>
         <h1 id="brief-title">Better questions.<br>Better car decisions.</h1>
-        <p class="lead">Turn your vehicle details into a practical checklist and a prompt for your preferred AI. Keep the evidence, the unknowns, and the next questions together. For any car sold in Japan, the type code leads to the official recall list.</p>
+        <p class="lead">Turn your vehicle details into a practical checklist and a prompt for your preferred AI. Keep the evidence, the unknowns, and the next questions together. For any car sold in Japan it leads to the maker’s recall lookup and the official recall list.</p>
         <div class="trust-row"><span>No account or API key</span><span>Inputs stay in this page</span><span>English + Japanese</span></div>
       </div>
       <div class="brief-spec"><strong>06</strong>practical workflows<br>for any vehicle</div>
@@ -49,7 +49,7 @@ locale: en_US
         <div class="panel-heading"><span class="step">01</span><h2>Your vehicle &amp; goal</h2></div>
         <div class="form-body">
           <div class="field"><label for="vehicle">Vehicle profile</label><select id="vehicle" name="vehicle" required><option value="">Choose a vehicle</option></select></div>
-          <div class="field" id="custom-vehicle" hidden><label for="vehicleName">Vehicle / generation</label><input id="vehicleName" name="vehicleName" maxlength="120" placeholder="e.g. 2020 Corolla hybrid"></div>
+          <div class="field" id="custom-vehicle" hidden><label for="vehicleName">Maker, model, generation</label><input id="vehicleName" name="vehicleName" maxlength="120" placeholder="e.g. 2020 Toyota Corolla hybrid"></div>
           <div class="field"><label for="task">What would you like to do?</label><select id="task" name="task" required></select></div>
           <div class="field"><label for="market">Original market</label><select id="market" name="market"><option value="unknown">Unknown</option><option value="Japan">Japan</option><option value="other">Outside Japan</option></select></div>
           <div class="field-pair">
@@ -88,6 +88,7 @@ locale: en_US
           </div>
           <input id="share-value" readonly hidden aria-label="Preset link (no personal details)">
           <p id="selection-status" class="selection-note"></p>
+          <div id="lookup"></div>
           <div id="overview"></div>
           <section class="workflow-checklist" aria-labelledby="workflow-title">
             <h3 id="workflow-title">Questions for this visit</h3>

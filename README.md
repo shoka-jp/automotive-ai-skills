@@ -40,7 +40,7 @@ node scripts/vehicle_brief.mjs --vehicle JF3 --market Japan --year 2019 --format
 
 `--omit-notes` replaces history and concern with explicit omission markers; vehicle details remain. The default output is still an AI prompt. [CLI options and examples](./docs/vehicle-brief-cli.md).
 
-For a growing set of common used cars of the Japanese market it attaches entries on recalls and other official notices, checked against the pages of the makers and the transport ministry. Every other vehicle gets the general workflow, and a car sold in Japan also gets a link to the official recall list. [Quality and limits](./docs/quality.md) · [Request a vehicle](https://github.com/shoka-jp/automotive-ai-skills/issues/new?template=vehicle-request.yml)
+For a growing set of common used cars of the Japanese market it attaches entries on recalls and other official notices, checked against the pages of the makers and the transport ministry. Every other vehicle gets the general workflow. For any car sold in Japan, the brief starts with the [recall lookup of its maker](./docs/recall-lookups.md) and also links the official recall list. [Quality and limits](./docs/quality.md) · [Request a vehicle](https://github.com/shoka-jp/automotive-ai-skills/issues/new?template=vehicle-request.yml)
 
 If this helps your next viewing or workshop visit, **Star** the repository to find it again and support its development. Documented findings and corrections are welcome.
 

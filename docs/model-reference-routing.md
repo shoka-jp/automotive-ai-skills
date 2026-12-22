@@ -44,7 +44,7 @@ If the installation contains only a standalone skill and those resources are abs
 | Other notices in an attached entry (“for other cars or build dates”) | The entry also describes notices without a row for the code and year entered. Ask about them as well when the code or year is uncertain. |
 | Unknown or other market | Ask for original market and use that market's official sources; do not apply Japan-only ranges. |
 | Conflicting codes, code mismatch or outside production years | Confirm the variant and whether the supplied year is production, model or registration year. Do not attach the mismatched reference. |
-| No profile | Continue the general skill workflow and label model-specific evidence as unavailable. No match does not mean no recalls or faults. For a car sold in Japan the brief still links the transport ministry's recall list for the type code. |
+| No profile | Continue the general skill workflow and label model-specific evidence as unavailable. No match does not mean no recalls or faults. For a car sold in Japan the brief still names the [recall lookup of the maker](./recall-lookups.md) and links the transport ministry's recall list for the type code. |
 
 Keep recalls, warranty extensions and specification corrections distinct. Ask separately about temporary protection and final repairs. Treat the RK Step WGN record as a transmission-identification correction, not a proven widespread fault. Source dates show the last recorded review, not live verification.
 

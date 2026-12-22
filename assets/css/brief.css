@@ -73,6 +73,7 @@ details { font-size: 13px; } summary { cursor: pointer; color: var(--blue); font
 .workflow-checklist li { padding: 6px 0; }
 .workflow-checklist > a { font-size: 12px; }
 .official-lists > p > a { display: inline-block; padding: 4px 6px; font-size: 14px; }
+.recall-lookup > a { display: block; padding: 6px 0; font-size: 15px; font-weight: 650; line-height: 1.5; }
 #overview a { display: block; color: var(--ink-soft); text-decoration: none; }
 #overview strong { color: var(--blue); text-decoration: underline; }
 #share-value { margin: 0 0 16px; font-size: 11px; }
