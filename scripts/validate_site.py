@@ -27,6 +27,8 @@ class Page(HTMLParser):
         self.alternates = {}
         self.hrefs = []
         self.ids = set()
+        self.menu = []
+        self.in_menu = False
         self.structured = []
         self.in_title = False
         self.in_json = False
@@ -40,6 +42,10 @@ class Page(HTMLParser):
             self.ids.add(a['id'])
         if tag == 'a' and a.get('name'):
             self.ids.add(a['name'])
+        if tag == 'nav' and a.get('class') == 'shell-nav':
+            self.in_menu = True
+        if tag == 'a' and self.in_menu:
+            self.menu.append((a.get('href', ''), a.get('hreflang')))
         if tag == 'html':
             self.lang = a.get('lang', '')
         if tag == 'title':
@@ -63,6 +69,8 @@ class Page(HTMLParser):
             self.json_text += data
 
     def handle_endtag(self, tag):
+        if tag == 'nav':
+            self.in_menu = False
         if tag == 'title':
             self.in_title = False
         if tag == 'script' and self.in_json:
@@ -121,6 +129,10 @@ def check_site(root):
                 fragment = unquote(urlsplit(url).fragment)
                 if fragment and fragment not in pages[target].ids:
                     fail(path, f'missing anchor: {href}')
+        for href, lang in page.menu:
+            target = pages.get(local_path(urljoin(public, href)))
+            if target and target.lang != (lang or page.lang):
+                fail(path, f'menu link leads to a {target.lang} page without saying so: {href}')
         for lang, url in page.alternates.items():
             target = pages.get(local_path(url))
             if not target:

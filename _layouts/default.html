@@ -32,16 +32,16 @@
   <link rel="icon" type="image/svg+xml" href="{{ '/assets/automotive-ai-skills-logo.svg' | relative_url }}">
   {% include theme-init.html %}
 </head>
+{%- comment -%} Menu, wordmark and footer in the language of the page: _data/menu.yml {%- endcomment -%}
+{%- assign shell = site.data.menu[pagelang] %}
 <body>
   <header class="shell-header">
     <div class="bar">
-      <a class="wordmark" href="{{ '/' | relative_url }}"><span class="tick">▮</span> Automotive AI Skills</a>
-      <nav class="shell-nav" aria-label="Site">
-        <a href="{{ '/tools/vehicle-brief.html' | relative_url }}">Try the builder</a>
-        <a href="{{ '/skills/' | relative_url }}">Skills</a>
-        <a href="{{ '/docs/' | relative_url }}">Docs</a>
-        <a href="{{ '/data/known-issues/' | relative_url }}">Known issues</a>
-        <a href="{{ '/examples/' | relative_url }}">Examples</a>
+      <a class="wordmark" href="{{ shell.home | relative_url }}"><span class="tick">▮</span> Automotive AI Skills</a>
+      <nav class="shell-nav" aria-label="{{ shell.label }}">
+        {%- for link in shell.menu %}
+        <a href="{{ link.url | relative_url }}"{% if link.hreflang %} hreflang="{{ link.hreflang }}"{% endif %}>{{ link.text }}</a>
+        {%- endfor %}
         <a href="https://github.com/shoka-jp/automotive-ai-skills">GitHub</a>
         {% include theme-toggle.html %}
       </nav>
@@ -49,7 +49,7 @@
   </header>
   <div class="docbar">
     <div class="bar">
-      <span class="doc-tag">Doc</span>
+      <span class="doc-tag">{{ shell.tag }}</span>
       <span class="doc-path">{{ page.url }}</span>
       <span class="doc-langs">
         {%- if langs.en %}<a{% if pagelang == 'en' %} class="on"{% endif %} href="{{ langs.en | relative_url }}" hreflang="en">EN</a>{% endif -%}
@@ -64,8 +64,9 @@
   <footer class="shell-footer">
     <div class="bar">
       <span><a href="https://github.com/shoka-jp/automotive-ai-skills/blob/main/LICENSE">MIT License</a> © 2026 Sho Kamakura</span>
-      <a href="{{ '/docs/safety-disclaimer.html' | relative_url }}">Safety disclaimer</a>
-      <a href="{{ '/CONTRIBUTING.html' | relative_url }}">Contributing</a>
+      {%- for link in shell.footer %}
+      <a href="{{ link.url | relative_url }}"{% if link.hreflang %} hreflang="{{ link.hreflang }}"{% endif %}>{{ link.text }}</a>
+      {%- endfor %}
       <a href="https://github.com/shoka-jp/automotive-ai-skills">github.com/shoka-jp/automotive-ai-skills</a>
     </div>
   </footer>
