@@ -130,6 +130,19 @@ class Matching(unittest.TestCase):
         for number in ('4735', '4956'):
             self.assertEqual(rw.indexed_campaigns(rw.repo_index())[number], ['mitsubishi-ek-nissan-dayz-brake-booster-vacuum'])
 
+    def test_toyota_4327_rows_match_the_prius_profile_only(self):
+        # Recall 4327 (engine-bay wiring): the Prius PHV (ZVW52) and the C-HR (ZYX10) are not profiled.
+        toyota = lambda code, start, end: {**self.row(code, start, end), 'maker': 'トヨタ'}
+        rows = [toyota('DAA-ZVW50', '2015-10-26', '2018-05-15'), toyota('DAA-ZVW51', '2015-10-26', '2018-05-16'),
+                toyota('DAA-ZVW51', '2015-10-26', '2018-05-14'), toyota('DAA-ZVW55', '2015-10-26', '2018-05-15')]
+        self.assertEqual([(h['profile'], h['code'], h['overlap']) for h in rw.match_profiles(rows, self.profiles)],
+                         [('prius-50', 'ZVW50', True), ('prius-50', 'ZVW51', True), ('prius-50', 'ZVW55', True)])
+        # Builds after the last row are outside the profile, so a recall for them is listed for a decision.
+        self.assertFalse(rw.match_profiles([toyota('DAA-ZVW51', '2019-01-07', '2019-12-20')], self.profiles)[0]['overlap'])
+        others = [toyota('DLA-ZVW52', '2016-08-31', '2018-05-15'), toyota('DAA-ZYX10', '2016-11-08', '2018-05-14')]
+        self.assertEqual(rw.match_profiles(others, self.profiles), [])
+        self.assertEqual(rw.indexed_campaigns(rw.repo_index())['4327'], ['toyota-prius-zvw50-engine-wiring'])
+
     def test_honda_5823_rows_match_the_six_fuel_pump_profiles(self):
         # Recall 5823 (redo of earlier fuel-pump recall work): the JH2 rows (2018-02 to 2019-04) now fall
         # inside the N-WGN profile; Shuttle, Odyssey and Civic rows are not profiled.

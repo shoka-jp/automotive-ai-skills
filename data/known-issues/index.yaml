@@ -861,3 +861,28 @@ entries:
     files:
       en: mitsubishi-ek-nissan-dayz-brake-booster-vacuum.md
       ja: mitsubishi-ek-nissan-dayz-brake-booster-vacuum.ja.md
+  - id: toyota-prius-zvw50-engine-wiring
+    title: Toyota Prius ZVW50/ZVW51/ZVW55 — engine-bay wiring recall (short circuit, fire risk)
+    make: Toyota
+    platform: ZVW50 / ZVW51 / ZVW55
+    models: Prius ZVW50 / ZVW51 / ZVW55 (the recall also lists the Prius PHV ZVW52 and the C-HR ZYX10)
+    years: 2015-2018 (code-specific subranges)
+    severity: critical
+    tags:
+    - electrical
+    - wiring
+    - fire-risk
+    - hybrid
+    - recall
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '4327'
+    source_urls:
+    - https://toyota.jp/recall/2018/0905.html
+    - https://www.toyota.co.jp/jpn/auto/recall/shikibetsu.html
+    last_verified: '2026-12-23'
+    files:
+      en: toyota-prius-zvw50-engine-wiring.md
+      ja: toyota-prius-zvw50-engine-wiring.ja.md

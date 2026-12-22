@@ -320,20 +320,37 @@ profiles:
   - ZVW55
   market: Japan
   variants:
+  # Recall 4327 lists all three codes built 2015-10-26 to mid-May 2018; recall 3905 ends in 2016.
   - code: ZVW50
     years:
     - 2015
-    - 2016
+    - 2018
   - code: ZVW51
     years:
     - 2015
-    - 2016
+    - 2018
   - code: ZVW55
     years:
     - 2015
-    - 2016
+    - 2018
   entry_ids:
   - toyota-prius-zvw50-parking-brake
+  - toyota-prius-zvw50-engine-wiring
+  entry_windows:
+    # 3905 rows: chassis subranges within 2015-10-26 to 2016-10-03.
+    toyota-prius-zvw50-parking-brake:
+    - code: ZVW50
+      years:
+      - 2015
+      - 2016
+    - code: ZVW51
+      years:
+      - 2015
+      - 2016
+    - code: ZVW55
+      years:
+      - 2015
+      - 2016
 - id: fit-gk-gp
   label:
     en: Honda Fit GK3–GK6 / GP5–GP6

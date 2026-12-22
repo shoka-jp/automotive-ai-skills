@@ -255,7 +255,7 @@ test('CLI runs without API keys and routes exact model code', () => {
 test('new compact-car variants preserve production bounds with full type prefixes', () => {
   const cases = [
     ['aqua', 'DAA-NHP10', 2011, 2021], ['aqua', '6AA-NHP10H', 2017, 2021],
-    ...['ZVW50', 'ZVW51', 'ZVW55'].map(code => ['prius-50', `DAA-${code}`, 2015, 2016]),
+    ...['ZVW50', 'ZVW51', 'ZVW55'].map(code => ['prius-50', `DAA-${code}`, 2015, 2018]),
     ...['GK3', 'GK4', 'GK5', 'GK6'].map(code => ['fit-gk-gp', `DBA-${code}`, 2017, 2019]),
     ...['GP5', 'GP6'].map(code => ['fit-gk-gp', `DAA-${code}`, 2017, 2019]),
     ...['GB5', 'GB6'].map(code => ['freed-gb', `DBA-${code}`, 2017, 2019]),
@@ -762,6 +762,34 @@ test('Prius brief keeps parking-cable completion distinct from other brake work'
   assert.match(r.text, /2015-10-26 to 2016-10-03/);
   assert.match(r.text, /Separate the parking-cable record from actuator/);
   assert.doesNotMatch(r.text, /5423/);
+});
+test('Prius recall 4327 (engine-bay wiring) covers 2015-2018 builds, and the parking brake recall 3905 keeps 2015 and 2016', () => {
+  const cable = 'toyota-prius-zvw50-parking-brake', wiring = 'toyota-prius-zvw50-engine-wiring';
+  const select = (vehicle, year, code) => selectReferences(data, { vehicle, code, year: year && String(year), market: 'Japan' });
+  // 4327 rows: 2015-10-26 to 2018-05-15 (ZVW50, ZVW55) and 2018-05-16 (ZVW51); 3905 ends on 2016-10-03.
+  for (const code of ['ZVW50', 'ZVW51', 'ZVW55']) {
+    for (const year of [2015, 2016]) assert.deepEqual(select(`DAA-${code}`, year).references.map(x => x.id), [cable, wiring], code + '/' + year);
+    for (const year of [2017, 2018]) {
+      assert.deepEqual(select(`DAA-${code}`, year).references.map(x => x.id), [wiring], code + '/' + year);
+      assert.deepEqual(select(`DAA-${code}`, year).omitted.map(x => x.id), [cable], code + '/' + year);
+    }
+    for (const year of [2014, 2019]) assert.equal(select(`DAA-${code}`, year).status, 'outside-years', code + '/' + year);
+  }
+  // The notice also lists the Prius PHV (ZVW52) and the C-HR (ZYX10), which have no profile.
+  for (const name of ['ZVW52', 'DLA-ZVW52', 'Prius PHV', 'プリウスPHV', 'ZYX10', 'DAA-ZYX10', 'C-HR', 'プリウス']) {
+    assert.equal(resolveProfile(data, name), null, 'must not guess: ' + name);
+  }
+  const en = makeBrief(data, { vehicle: 'DAA-ZVW50', year: '2018', market: 'Japan', task: 'buy' }, options);
+  assert.match(en.text, /Notice IDs: 4327/);
+  assert.doesNotMatch(en.text, /Notice IDs: 3905/);
+  assert.match(en.text, /### Not attached[\s\S]*\(notice 3905\)/);
+  // The position of the paint tells this recall from others, and an inspection does not finish it.
+  assert.match(en.text, /yellow paint below the end of the stamped chassis number/);
+  assert.match(en.text, /"Inspected, no fault found" leaves the protection open/);
+  const ja = makeBrief(data, { vehicle: 'DAA-ZVW55', year: '2016', market: 'Japan', task: 'recall', lang: 'ja' }, options);
+  for (const n of ['3905', '4327']) assert.match(ja.text, new RegExp('届出番号: ' + n));
+  assert.match(ja.text, /打刻の末尾の下に付ける、黄色のペイント/);
+  assert.equal(selectReferences(data, { vehicle: 'DAA-ZVW50', year: '2017', market: 'other' }).references.length, 0);
 });
 test('Fit Hybrid brief requires fuel-pump evidence independently of transmission records', () => {
   const r = makeBrief(data, { vehicle: 'DAA-GP5', year: '2018', market: 'Japan', task: 'buy' });
