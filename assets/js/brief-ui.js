@@ -6,7 +6,7 @@ const assetURL = path => {
   if (version) url.searchParams.set('v', version);
   return url.href;
 };
-const { localDate, makeBrief, messages, readPreset, shareURL } = await import(assetURL('./brief-core.js'));
+const { localDate, makeBrief, messages, readPreset, RECALL_SEARCH, shareURL } = await import(assetURL('./brief-core.js'));
 
 const lang = document.documentElement.lang === 'ja' ? 'ja' : 'en';
 const ja = lang === 'ja';
@@ -27,6 +27,8 @@ const link = (label, href) => {
   const node = element('a', label);
   node.href = href;
   node.rel = 'noreferrer';
+  // Another site opens in a new tab: coming back to this page could lose the brief.
+  if (new URL(href, window.location).origin !== window.location.origin) node.target = '_blank';
   return node;
 };
 
@@ -68,16 +70,15 @@ function stale() {
 
 function referenceCards(result) {
   $('references').replaceChildren();
-  if (result.official.length) {
-    const box = element('section', undefined, 'workflow-checklist');
+  if (result.official) {
+    const box = element('section', undefined, 'workflow-checklist official-lists');
     box.append(element('h3', messages[lang].official), element('p', messages[lang]['official-note']));
-    const list = element('ul', undefined, 'check-list');
-    for (const { label, url } of result.official) {
-      const item = element('li');
-      item.append(link(label, url));
-      list.append(item);
+    if (result.official.length) {
+      const codes = element('p', messages[lang]['official-code'] + t(': ', '：'));
+      for (const { code, url } of result.official) codes.append(link(code, url));
+      box.append(codes);
     }
-    box.append(list);
+    box.append(link(messages[lang]['official-search'] + ' →', RECALL_SEARCH));
     $('references').append(box);
   }
   for (const entry of result.references) {
@@ -121,7 +122,7 @@ function generate() {
     $('workflow-link').href = `../skills/${current.workflow.skill}/${ja ? 'README.ja.html' : ''}`;
     $('result-title').textContent = current.profile?.label[lang] ?? t('Your vehicle brief', '車両確認メモ');
     $('result-task').textContent = current.workflow.label[lang];
-    $('selection-status').textContent = messages[lang][current.status] + (current.partial ? ' ' + messages[lang]['not-complete'] : '');
+    $('selection-status').textContent = current.notes.join(' ');
     const omittedCount = current.omitted?.length ?? 0;
     $('reference-count').textContent = t(`${current.references.length} reviewed reference(s)`, `確認済み資料 ${current.references.length}件`) +
       (omittedCount ? t(` · ${omittedCount} for other codes/years named in the text`, `・別の型式・年の${omittedCount}件は本文に記載`) : '');

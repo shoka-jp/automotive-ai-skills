@@ -150,17 +150,17 @@ try {
     await page.selectOption('#vehicle', 'other');
     await page.selectOption('#market', 'Japan');
     await page.fill('#vehicleName', 'Custom car');
-    // A car that is not in the list still gets the official list, and a known code finds its profile.
+    // A car that is not in the list still gets the official list for its code, in a new tab.
     assert.equal(await page.locator('#code').isVisible(), false);
     await page.fill('#customCode', 'daa-zvw30');
     await page.click('#generate');
     assert.match(await page.locator('#references a').first().getAttribute('href'), /model_name=DAA-ZVW30$/);
+    assert.equal(await page.locator('#references a').first().getAttribute('target'), '_blank');
+    // If the list does have the code, the page says so and leaves the choice to the reader.
     await page.fill('#customCode', 'ABA-SE3P');
-    await page.fill('#vehicleName', '');
     await page.click('#generate');
-    assert.match(await page.locator('#result-title').textContent(), /RX-8/);
+    assert.match(await page.locator('#selection-status').textContent(), /SE3P.*RX-8/);
     await page.fill('#customCode', '');
-    await page.fill('#vehicleName', 'Custom car');
     await page.click('#generate');
     assert.ok((await page.locator('#output').inputValue()).includes('Custom car'));
     // A missing model profile must still give visible, goal-specific questions.

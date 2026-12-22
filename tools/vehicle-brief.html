@@ -54,7 +54,7 @@ locale: en_US
           <div class="field"><label for="market">Original market</label><select id="market" name="market"><option value="unknown">Unknown</option><option value="Japan">Japan</option><option value="other">Outside Japan</option></select></div>
           <div class="field-pair">
             <div class="field" id="profile-code"><label for="code">Model code <span class="optional">optional</span></label><select id="code" name="code"></select></div>
-            <div class="field" id="custom-code" hidden><label for="customCode">Model code <span class="optional">optional</span></label><input id="customCode" name="customCode" maxlength="24" placeholder="e.g. ZVW30" aria-describedby="custom-code-hint"><small id="custom-code-hint">On the Japanese registration (型式)</small></div>
+            <div class="field" id="custom-code" hidden><label for="customCode">Model code <span class="optional">optional</span></label><input id="customCode" name="customCode" maxlength="24" autocapitalize="characters" spellcheck="false" placeholder="e.g. ZVW30" aria-describedby="custom-code-hint"><small id="custom-code-hint">On the Japanese registration (型式)</small></div>
             <div class="field"><label for="year">Production year <span class="optional">optional</span></label><input id="year" name="year" type="number" inputmode="numeric" min="1900" max="2100" step="1" placeholder="2019" aria-describedby="year-hint"><small id="year-hint">Not the first-registration year</small></div>
           </div>
           <div class="field"><label for="context">Engine, mileage &amp; history <span class="optional">optional</span></label><textarea id="context" name="context" maxlength="1000" rows="2" placeholder="Only details you know; leave unknowns blank."></textarea></div>
