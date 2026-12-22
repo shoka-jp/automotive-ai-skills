@@ -65,6 +65,6 @@
 
 出典確認日: 2026-12-23。国土交通省と各メーカーのページは、型式と車台番号の範囲がすべて一致します。日産とスズキの台数を足すと、92,682台（90,708台と1,974台）、256,538台（251,876台と4,662台）、251,225台（247,297台と3,928台）になり、日産の訂正の一覧と合います。国土交通省は、3476の2つの内容を別々に数えています。訂正の一覧によると、届出の後に、それぞれ3台・19台・31台が追加されました。届出のページの合計は追加後の台数ですが、追加があったことは書かれていません。国土交通省のページには行ごとの製作期間と台数がないため、これらはメーカーのページに基づきます。交換修理用部品の記載は、どのページにもありません。利用時に公式の最新状況を再確認してください。購入前の質問は本プロジェクトの根拠確認用の整理です。
 
-関連する資料: [リコール3803（バックドアのガスステー、同じ銀色のステッカー）](./nissan-serena-c26-back-door-gas-stay.ja.md) · [リコール4770（HC26・HFC26のCVT）](./nissan-serena-c26-hybrid-cvt-belt.ja.md) · [リコール5268（C26・FC26・NC26・FNC26のECOモーター）](./nissan-serena-c26-eco-motor-bearing.ja.md) · [リコール5269（HC26・HFC26のECOモーター）](./nissan-serena-c26-hybrid-eco-motor-bearing.ja.md) · [リコール5379（アイドリングストップのない車のオルタネータープーリー）](./nissan-serena-c26-alternator-pulley.ja.md)
+関連する資料: [リコール3803（バックドアのガスステー、同じ銀色のステッカー）](./nissan-serena-c26-back-door-gas-stay.ja.md) · [リコール4164・4517（HC26・HFC26以外の電源分配器、火災のおそれ）](./nissan-serena-c26-power-distributor.ja.md) · [リコール4770（HC26・HFC26のCVT）](./nissan-serena-c26-hybrid-cvt-belt.ja.md) · [リコール5268（C26・FC26・NC26・FNC26のECOモーター）](./nissan-serena-c26-eco-motor-bearing.ja.md) · [リコール5269（HC26・HFC26のECOモーター）](./nissan-serena-c26-hybrid-eco-motor-bearing.ja.md) · [リコール5379（アイドリングストップのない車のオルタネータープーリー）](./nissan-serena-c26-alternator-pulley.ja.md)
 
 [リコール確認](../../skills/vehicle-recall-checker/README.ja.md) · [中古車チェック](../../skills/used-car-inspector/README.ja.md)

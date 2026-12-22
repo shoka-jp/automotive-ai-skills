@@ -1880,6 +1880,37 @@ test('Serena recall 3595 (start button) covers five C26 codes, for 2013 builds o
     for (const text of [brief.text, brief.worksheetText]) for (const pattern of patterns) assert.match(text, pattern);
   }
 });
+test('Serena recalls 4164 and 4517 (power distributor) keep the six types without Smart Simple Hybrid, and 4164 alone is not enough', () => {
+  const entry = 'nissan-serena-c26-power-distributor';
+  const select = (vehicle, year, market = 'Japan') => selectReferences(data, { vehicle, year: year && String(year), market });
+  const has = rows => rows.some(x => x.id === entry);
+  const numbers = (type, year) => select(type, year).references.find(x => x.id === entry)?.notices.map(n => n.until ? `${n.id} until ${n.until}` : n.id);
+  // Type, years of its 4517 row, last year of its 4164 row (none for the last two). All 4164 rows begin in November 2010.
+  for (const [type, first, last, firstRecall] of [['DBA-C26', 2010, 2016, 2014], ['DBA-FC26', 2010, 2012, 2012], ['DBA-NC26', 2010, 2016, 2014],
+    ['DBA-FNC26', 2010, 2016, 2013], ['DBA-FPC26', 2015, 2016], ['DBA-FNPC26', 2015, 2016]]) {
+    for (let year = 2009; year <= 2018; year += 1) assert.equal(place(select(type, year), entry), rowYears(first, last, year), type + '/' + year);
+    for (let year = first; year <= last; year += 1) {
+      const older = year <= firstRecall ? ['4164'] : year === firstRecall + 1 ? ['4164 until ' + firstRecall] : [];
+      assert.deepEqual(numbers(type, year), ['4517', ...older], type + '/' + year);
+    }
+  }
+  for (const type of ['DAA-HC26', 'DAA-HFC26']) for (const year of [2012, 2014, 2016]) assert.ok(!has(select(type, year).references), type + '/' + year);
+  assert.ok(!has(select('DBA-NC26', 2012, 'other').references));
+  // The buyer must hear first that a record of the older recall does not settle the matter.
+  const { en: enEntry, ja: jaEntry } = data.entries[entry].localized;
+  assert.match(enEntry.title, /\(short circuit, fire risk\)$/);
+  assert.match(jaEntry.title, /（ショートによる火災のおそれ）$/);
+  assert.match(enEntry.checks[0], /^First, before any test drive, enter the chassis number .* look for recall 4517\. A finished recall 4164 is not enough/);
+  assert.match(jaEntry.checks[0], /^まず、試乗の前に、日産のリコール対象検索に車台番号を入力し、リコール4517を探す。リコール4164が済んでいるだけでは足りない/);
+  for (const [lang, ...patterns] of [
+    ['en', /Notice IDs: 4517 \(filed 2019-06-27\), 4164 \(2017-12-14\)/, /Without proof, treat the recall as open and have it done before you drive the car/, /gold for recall 4517, silver for recall 4164/,
+      /A silver sticker alone proves nothing for recall 4517/, /a check without a new part can complete it/, /call the fire service \(119 in Japan\)\. Do not open the bonnet/],
+    ['ja', /届出番号: 4517（2019年6月27日届出）、4164（2017年12月14日）/, /証拠がなければ未実施と考え、乗る前、引き渡しを受ける前に直してもらう/, /4517は金色、4164は銀色である/,
+      /銀色だけでは、4517の証拠にならない/, /確認だけで完了する車もある/, /119番に通報する。火元を探すためにボンネットを開けない/]]) {
+    const brief = makeBrief(data, { vehicle: 'DBA-NC26', year: '2013', market: 'Japan', task: 'buy', lang }, options);
+    for (const text of [brief.text, brief.worksheetText]) for (const pattern of patterns) assert.match(text, pattern);
+  }
+});
 test('Serena recall 4770 (CVT) covers only HC26 and HFC26 builds of 2012 and 2013', () => {
   const entry = 'nissan-serena-c26-hybrid-cvt-belt';
   const select = (vehicle, year, market = 'Japan') => selectReferences(data, { vehicle, year: year && String(year), market });

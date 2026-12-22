@@ -57,6 +57,6 @@
 
 出典確認日: 2026-12-23。国土交通省のページは、セレナの6行が日産のページと、ランディの2行がスズキのページと、型式・車台番号の範囲で一致します。両社の行を足すと、国土交通省の合計48,360台になります。国土交通省のページには行ごとの製作期間と台数がないため、これらはメーカーのページだけに基づきます。いずれのページにも、訂正や交換修理用部品の記載はありません。利用時に公式の最新状況を再確認してください。購入前の質問は本プロジェクトの根拠確認用の整理です。
 
-関連する資料: [リコール5268（アイドリングストップ付きのセレナC26系）](./nissan-serena-c26-eco-motor-bearing.ja.md) · [リコール5269（セレナC26系のハイブリッド車）](./nissan-serena-c26-hybrid-eco-motor-bearing.ja.md) · [リコール5912（eKワゴン・デイズ）](./mitsubishi-ek-nissan-dayz-alternator-pulley.ja.md)
+関連する資料: [リコール4164・4517（同じ型式の電源分配器、火災のおそれ）](./nissan-serena-c26-power-distributor.ja.md) · [リコール5268（アイドリングストップ付きのセレナC26系）](./nissan-serena-c26-eco-motor-bearing.ja.md) · [リコール5269（セレナC26系のハイブリッド車）](./nissan-serena-c26-hybrid-eco-motor-bearing.ja.md) · [リコール5912（eKワゴン・デイズ）](./mitsubishi-ek-nissan-dayz-alternator-pulley.ja.md)
 
 [リコール確認](../../skills/vehicle-recall-checker/README.ja.md) · [中古車チェック](../../skills/used-car-inspector/README.ja.md)

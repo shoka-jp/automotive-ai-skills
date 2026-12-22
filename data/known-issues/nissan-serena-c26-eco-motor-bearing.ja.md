@@ -55,6 +55,6 @@ AIに渡す例（対象・完了を断定しないための質問）:
 
 出典確認日: 2026-12-23。日産とスズキのページの各行を足すと、国土交通省の277,462台になります。届出や予定は利用時に再確認してください。購入前の確認事項は本プロジェクトの実務向け整理であり、メーカーの点検手順の転載ではありません。
 
-関連する資料: [リコール5269（HC26・HFC26のハイブリッド車のECOモーター）](./nissan-serena-c26-hybrid-eco-motor-bearing.ja.md) · [リコール5379（アイドリングストップのない車のオルタネータープーリー）](./nissan-serena-c26-alternator-pulley.ja.md)
+関連する資料: [リコール4164・4517（同じ型式の電源分配器、火災のおそれ）](./nissan-serena-c26-power-distributor.ja.md) · [リコール5269（HC26・HFC26のハイブリッド車のECOモーター）](./nissan-serena-c26-hybrid-eco-motor-bearing.ja.md) · [リコール5379（アイドリングストップのない車のオルタネータープーリー）](./nissan-serena-c26-alternator-pulley.ja.md)
 
 [リコール確認スキル](../../skills/vehicle-recall-checker/README.ja.md) · [中古車チェック](../../skills/used-car-inspector/README.ja.md)

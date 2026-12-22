@@ -55,6 +55,6 @@ Example prompt for an evidence-based check:
 
 Sources checked: 2026-12-23. The rows of Nissan's and Suzuki's pages add up to MLIT's total of 277,462. Recheck notices and schedules when using this entry. The buyer checklist is this project’s verification workflow, not a reproduction of a factory inspection procedure.
 
-Related entries: [recall 5269, ECO motor of the hybrid types HC26 and HFC26](./nissan-serena-c26-hybrid-eco-motor-bearing.md) · [recall 5379, alternator pulley of cars without idling stop](./nissan-serena-c26-alternator-pulley.md)
+Related entries: [recalls 4164 and 4517, power distributor of the same types, fire risk](./nissan-serena-c26-power-distributor.md) · [recall 5269, ECO motor of the hybrid types HC26 and HFC26](./nissan-serena-c26-hybrid-eco-motor-bearing.md) · [recall 5379, alternator pulley of cars without idling stop](./nissan-serena-c26-alternator-pulley.md)
 
 [Vehicle Recall Checker](../../skills/vehicle-recall-checker/) · [Used Car Inspector](../../skills/used-car-inspector/)

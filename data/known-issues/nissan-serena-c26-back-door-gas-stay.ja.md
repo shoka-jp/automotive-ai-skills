@@ -60,6 +60,6 @@
 
 出典確認日: 2026-12-23。国土交通省と各メーカーのページは、型式と車台番号の範囲がすべて一致します。国土交通省のページには行ごとの製作期間と台数がないため、これらはメーカーのページだけに基づきます。日産の訂正の一覧には3803が載っています。573台が追加され、対象は727,012台から727,585台に増えました。届出のページの合計は訂正後の台数ですが、訂正があったことは書かれていません。日産のページの各行を足すと704,401台で、合計欄の704,501台（727,585台に合う数）に100台足りません。どの行が違うのかは書かれておらず、セレナの行の可能性もあります。交換修理用部品の記載は、どの届出のページにもありません。利用時に公式の最新状況を再確認してください。購入前の質問は本プロジェクトの根拠確認用の整理です。
 
-関連する資料: [リコール2897・3248・3476（燃料装置、同じ銀色のステッカー）](./nissan-serena-c26-fuel-sensor-pump.ja.md) · [リコール5268（C26・FC26・NC26・FNC26のECOモーター）](./nissan-serena-c26-eco-motor-bearing.ja.md) · [リコール5269（HC26・HFC26のECOモーター）](./nissan-serena-c26-hybrid-eco-motor-bearing.ja.md) · [リコール5379（アイドリングストップのない車のオルタネータープーリー）](./nissan-serena-c26-alternator-pulley.ja.md)
+関連する資料: [リコール2897・3248・3476（燃料装置、同じ銀色のステッカー）](./nissan-serena-c26-fuel-sensor-pump.ja.md) · [リコール4164・4517（HC26・HFC26以外の電源分配器、火災のおそれ）](./nissan-serena-c26-power-distributor.ja.md) · [リコール5268（C26・FC26・NC26・FNC26のECOモーター）](./nissan-serena-c26-eco-motor-bearing.ja.md) · [リコール5269（HC26・HFC26のECOモーター）](./nissan-serena-c26-hybrid-eco-motor-bearing.ja.md) · [リコール5379（アイドリングストップのない車のオルタネータープーリー）](./nissan-serena-c26-alternator-pulley.ja.md)
 
 [リコール確認](../../skills/vehicle-recall-checker/README.ja.md) · [中古車チェック](../../skills/used-car-inspector/README.ja.md)

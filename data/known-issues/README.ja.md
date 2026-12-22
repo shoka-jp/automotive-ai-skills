@@ -103,6 +103,7 @@
 | [トヨタ ヴォクシー・ノア・エスクァイア・シエンタ・プリウス（2015年製） — エアバッグのセンサーのリコール（エアバッグが正常に作動しないおそれ）](./toyota-voxy-noah-sienta-prius-airbag-sensors.ja.md)([EN](./toyota-voxy-noah-sienta-prius-airbag-sensors.md)) | 日本仕様：ヴォクシー・ノア・エスクァイアのZRR80G・ZRR80W・ZRR85G・ZRR85W・ZWR80G、シエンタのNHP170G・NSP170G・NSP172G・NCP175G、プリウスのZVW50・ZVW51・ZVW55（2015年5月〜12月製。4264はシエンタだけ。アルファード、ヴェルファイア、プロボックス、サクシード、レクサスも載っている。正確な製作範囲は本文参照） | 致命的 |
 | [トヨタ アクア、ヴォクシー・ノア・エスクァイア・シエンタのハイブリッド車（2020〜2021年製） — 電力変換モジュールのリコール（一時的に動力を失うおそれ）](./toyota-aqua-voxy-sienta-hybrid-power-module.ja.md)([EN](./toyota-aqua-voxy-sienta-hybrid-power-module.md)) | 日本仕様：アクアのNHP10（Lグレード）、ヴォクシー・ノア・エスクァイアのハイブリッド車のZWR80G・ZWR80W、シエンタ ハイブリッドのNHP170G（2020年12月〜2021年4月製。プロボックスのハイブリッド車、JPN TAXI、プリウスα、レクサス CT200h、ダイハツ メビウスも載っている。正確な製作範囲は本文参照） | 致命的 |
 | [トヨタ ヴォクシー・ノア・エスクァイア 80系のガソリン車（2019年8月〜9月製） — 後席シートベルトのリコール（ベルトがロックしないおそれ）](./toyota-voxy-noah-esquire-80-rear-seat-belts.ja.md)([EN](./toyota-voxy-noah-esquire-80-rear-seat-belts.md)) | 日本仕様：ZRR80G・ZRR80W・ZRR85G・ZRR85W（2019年8月21日〜9月9日製。アルファード、ヴェルファイア、カムリ、コースター、ダイハツ アルティス、日野 リエッセIIも載っている。正確な製作範囲は本文参照） | 致命的 |
+| [日産 セレナ C26系（スマートシンプルハイブリッド車を除く） — 電源分配器のリコール（ショートによる火災のおそれ）](./nissan-serena-c26-power-distributor.ja.md)([EN](./nissan-serena-c26-power-distributor.md)) | 日本仕様：セレナのC26・FC26・NC26・FNC26・FPC26・FNPC26（2010年9月〜2016年6月製、型式により異なる。日産 キューブとNV200、スズキ ランディ、三菱 デリカD:3とデリカバンも載っている。正確な製作範囲は本文参照） | 致命的 |
 
 *(この一覧は手動管理です — エントリ追加のPRでは同時にこの表にも行を追加してください。)*
 
