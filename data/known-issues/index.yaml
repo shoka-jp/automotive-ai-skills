@@ -718,10 +718,13 @@ entries:
     - Japan
     evidence_type: recall
     campaign_ids:
+    - '4994'
     - '5434'
     source_urls:
     - https://www.subaru.co.jp/pdf/recall/2024_0126_1r_2024-01-22-110344_2024-02-02-113531.pdf
     - https://toyota.jp/recall/2024/0126.html
+    - https://www.subaru.co.jp/recall/data/21-07-29.html
+    - https://toyota.jp/recall/2021/0729_1.html
     - https://www.mlit.go.jp/report/press/content/R5434_ichiranhyou.pdf
     - https://www.mlit.go.jp/report/press/content/001416826.pdf
     last_verified: '2026-11-29'

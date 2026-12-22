@@ -220,7 +220,13 @@ class Matching(unittest.TestCase):
                   subaru('DBA-BS9', '2017-07-12', '2019-08-07'), subaru('DBA-VAG', '2017-07-07', '2019-08-08')]
         # Subaru's GK3 Impreza row must not reach the Honda Fit GK3 profile.
         self.assertEqual(rw.match_profiles(others, self.profiles), [])
-        self.assertEqual(rw.indexed_campaigns(rw.repo_index())['5434'], ['subaru-low-pressure-fuel-pump'])
+        # The forerunner 4994 has the BRZ and the 86, but neither the Forester SKE nor the XV GTE.
+        first = [{**self.row('DBA-ZC6', '2018-04-06', '2018-11-05'), 'maker': 'スバル'}, {**self.row('DBA-ZN6', '2018-04-06', '2018-11-05'), 'maker': 'トヨタ'},
+                 {**self.row('DBA-SJG', '2018-04-20', '2018-06-28'), 'maker': 'スバル'}]
+        self.assertEqual({(h['profile'], h['code'], h['overlap']) for h in rw.match_profiles(first, self.profiles)}, {('brz', 'ZC6', True), ('86', 'ZN6', True)})
+        campaigns = rw.indexed_campaigns(rw.repo_index())
+        for number in ('4994', '5434'):
+            self.assertEqual(campaigns[number], ['subaru-low-pressure-fuel-pump'])
 
     def test_subaru_4937_rows_match_the_e_boxer_profiles_only(self):
         # Rear stabilizer bolts: five rows, two of them with a profile.

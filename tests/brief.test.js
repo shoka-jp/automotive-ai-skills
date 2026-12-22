@@ -561,7 +561,7 @@ test('recalls 4735 and 4956 (engine computer, brake booster vacuum) cover 2019 a
   assert.match(later.text, /### Not attached[\s\S]*\(notice 4735, 4956\)/);
   assert.equal(selectReferences(data, { vehicle: '5BA-B33W', year: '2019', market: 'other' }).references.length, 0);
 });
-test('Subaru recall 5434 (low-pressure fuel pump) joins the 86, BRZ, Forester SKE and XV GTE profiles with its own windows', () => {
+test('Subaru recalls 5434 and 4994 (low-pressure fuel pump) join the 86, BRZ, Forester SKE and XV GTE profiles with their own windows', () => {
   const ids = vehicle => selectReferences(data, { vehicle, market: 'Japan' }).references.map(x => x.id);
   const entry = 'subaru-low-pressure-fuel-pump';
   // Filing order: 4361 (valve springs), then 5434.
@@ -585,15 +585,19 @@ test('Subaru recall 5434 (low-pressure fuel pump) joins the 86, BRZ, Forester SK
   assert.equal(selectReferences(data, { vehicle: '86', code: 'ZN6', year: '2015', market: 'Japan' }).status, 'outside-years');
   // The valve-spring rows (4361) end in July 2013, so a 2019 BRZ gets 5434 and only the name of 4361.
   const brz = makeBrief(data, { vehicle: '4BA-ZC6', year: '2019', market: 'Japan', task: 'buy' }, options);
-  assert.match(brz.text, /Notice IDs: 5434/);
+  assert.match(brz.text, /Notice IDs: 4994, 5434/);
   assert.doesNotMatch(brz.text, /Notice IDs: 4361/);
   assert.match(brz.text, /### Not attached[\s\S]*\(notice 4361\)/);
   assert.match(brz.text, /4BA-ZC6 2019-04-03 to 2019-08-07/);
-  // The scope names the earlier recall 4994 and the replacement-pump rows.
-  assert.match(brz.text, /recall 4994 \(2021-07-29\)/);
+  // The scope names the forerunner 4994, which has only some of the types, and the replacement-pump rows.
+  for (const text of [/5434 \(filed 2024-01-26\) and its forerunner 4994 \(filed 2021-07-29\)/, /No Forester SKE and no XV GTE is in recall 4994\./,
+    /a record of one recall does not answer for the other/, /First, enter the chassis number in the maker's recall lookup/,
+    /above the first digit for 4994, above the second for 5434/]) assert.match(brz.text, text);
   assert.match(brz.text, /64 BRZ DBA-ZC6 built 2012-03-13 to 2017-06-19/);
   const gt86 = makeBrief(data, { vehicle: 'DBA-ZN6', year: '2018', market: 'Japan', task: 'recall', lang: 'ja' }, options);
-  assert.match(gt86.text, /届出番号: 5434/);
+  assert.match(gt86.text, /届出番号: 4994, 5434/);
+  assert.match(gt86.text, /2018年4月〜11月製のBRZと86では、4994も探す/);
+  assert.match(gt86.text, /片方の記録で、もう片方も済んでいるとは言えません/);
   assert.match(gt86.text, /インペラ/);
   assert.match(gt86.text, /86 DBA-ZN6が2017年7月10日〜2019年4月2日/);
   assert.equal(selectReferences(data, { vehicle: 'DBA-ZN6', year: '2018', market: 'other' }).references.length, 0);
@@ -639,7 +643,7 @@ test('Subaru recall 5910 (belt tensioner of e-BOXER cars) follows the type codes
   assert.equal(select('forester-ske', 2021, '5BA-SK9').status, 'code-mismatch');
   assert.equal(select('5AA-SKE', 2021, 'GTE').status, 'conflicting-codes');
   const en = makeBrief(data, { vehicle: '5AA-SKE', year: '2019', market: 'Japan', task: 'buy' }, options);
-  for (const n of ['5434', '5910']) assert.match(en.text, new RegExp('Notice IDs: ' + n));
+  for (const n of ['4994, 5434', '5910']) assert.match(en.text, new RegExp('Notice IDs: ' + n));
   assert.match(en.text, /Forester 5AA-SKE 2018-08-24 to 2019-08-03/);
   // A car outside the listed ranges can still be covered through a replacement tensioner.
   assert.match(en.text, /462 belt tensioners shipped as service parts are covered \(part number 23769AA090/);
@@ -648,7 +652,7 @@ test('Subaru recall 5910 (belt tensioner of e-BOXER cars) follows the type codes
   assert.match(ja.text, /届出番号: 5910/);
   assert.match(ja.text, /水温警告灯/);
   assert.match(ja.text, /掲載範囲の外でも対象になりうる/);
-  assert.doesNotMatch(ja.text, /届出番号: 5434/);
+  assert.doesNotMatch(ja.text, /届出番号: 4994, 5434/);
   assert.equal(selectReferences(data, { vehicle: '5AA-SKE', year: '2021', market: 'other' }).references.length, 0);
 });
 test('Subaru recall 4937 (rear stabilizer bolts) joins the Forester SKE and XV GTE for 2018 and 2019 builds', () => {
