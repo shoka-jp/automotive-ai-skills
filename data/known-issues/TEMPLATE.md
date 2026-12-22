@@ -36,6 +36,7 @@
 ## Buyer checklist
 
 - <what to check/ask before purchasing an affected vehicle; each point must make sense without the sections above, because readers also get the points on their own>
+- <recall or improvement measure in Japan: how to tell a finished repair. The maker's lookup, which shows repairs since 2026-04-01 as "実施済" (done); the mark that the maker put on the car before, with its place; and for a recall filed before November 2020 the recall sticker with the number. `npm test` checks this for reviewed entries>
 
 ## Sources
 
