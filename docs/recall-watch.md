@@ -16,26 +16,29 @@ Every Monday (09:17 JST) the [Recall watch workflow](https://github.com/shoka-jp
    - every listed vehicle row: type, name, chassis range, production period, count and note.
 
    Some PDFs hold more than one vehicle list, for example vehicles repaired under an earlier notice. For each list, it adds up the row counts and compares them with the total that list states. A mismatch is flagged as a misread.
-3. **Matches reviewed profiles.** Each listed code is compared with the profiles in `data/vehicle-profiles.yaml`, including whether the production period overlaps the profile years. The row's maker must agree with the profile's make, because some codes are used by more than one maker (Honda Fit GK3 and Subaru Impreza GK3). Each notice number is compared with the `campaign_ids` in `data/known-issues/index.yaml`.
+3. **Matches reviewed profiles.** Each listed code is compared with the profiles in `data/vehicle-profiles.yaml`, including whether the production period overlaps the profile years. If a profile has several year ranges for a code, overlapping one of them is enough. The row's maker must agree with the profile's make, because some codes are used by more than one maker (Honda Fit GK3 and Subaru Impreza GK3). Each notice number is compared with the `campaign_ids` in `data/known-issues/index.yaml`.
 4. **Re-checks reviewed sources.** It reads every source URL of the source-reviewed entries and extracts their facts: dates, vehicle counts, defect counts, notice numbers and type codes. These are compared with `data/known-issues/source-facts.json`, so a page redesign does not raise an alert but a changed production date or count does. Index pages such as a manufacturer's recall top page are only checked for availability. Entries last verified more than a year ago are listed too.
 
 ## Issues it opens
 
 | Situation | Result |
 |---|---|
-| A new notice lists a code of a reviewed profile, its period overlaps the profile years, and the notice number is not indexed | One issue per notice, with the extracted rows and a review checklist (up to 10 per run) |
+| A new notice lists a code of a reviewed profile, its period overlaps the profile years, and the notice number is not indexed | One issue per notice, with the extracted rows and a review checklist (up to 10 per run; any others are listed in the weekly digest) |
 | A correction notice mentions a notice number that is already indexed | One issue per notice |
-| Any other new notice | A comment on the weekly digest issue, largest first, to help choose models to add |
+| A new notice lists a code of a reviewed profile, but only for cars built in other years, and the notice number is not indexed | The “To decide” part at the top of the weekly digest comment, with the profile, the code, the years in the notice and the years in the profile. A maintainer decides whether to extend the profile |
+| Any other new notice | The same weekly digest comment, largest first, to help choose models to add. Notices whose number is already indexed come last, as already covered |
 | A reviewed source changed or cannot be reached, has no stored facts yet, or an entry is stale | A comment on the “Reviewed sources changed” issue, listing the facts that were added or removed |
 
-Notices already reported are recognised by a hidden marker in the issue or comment, so re-runs do not duplicate them. On pull requests that change the watcher, the workflow runs the same checks as a dry run and opens nothing.
+A profile's years come from the recalls it already has. A recall for newer cars with the same model code is outside them at first, so read the “To decide” part of every digest. The report in the summary of the workflow run has the same parts.
+
+Notices already reported are recognised by a hidden marker in the issue or comment, so re-runs do not duplicate them. If a digest does not fit into one comment (a look back over many months), notices are left out from the end of the list. They get no marker, so running the workflow again with the same `since` date lists the next ones; the summary of the workflow run lists every notice. On pull requests that change the watcher, the workflow runs the same checks as a dry run and opens nothing.
 
 ## What still needs a person
 
 The extracted rows are leads, not a source. Before any data changes, a maintainer:
 
 - opens the manufacturer's notice and compares codes, production dates, counts and conditions. Watch for equipment-only scope, partial chassis ranges, other makers' vehicles in the same notice, and later corrections;
-- decides whether an existing entry changes or a new entry and profile are needed, and adds boundary tests;
+- decides whether an existing entry changes, a profile gets more years, or a new entry and profile are needed, and adds boundary tests;
 - writes the bilingual entry from the official wording, rebuilds the brief data and runs the tests.
 
 This keeps the promise in [quality and limits](./quality.md): every reference that the builder attaches has been checked against its sources by a person.

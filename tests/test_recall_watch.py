@@ -1,9 +1,13 @@
 """Offline tests for scripts/recall_watch.py (no network)."""
+import contextlib
 import datetime as dt
+import io
 import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
@@ -165,7 +169,8 @@ class Publishing(unittest.TestCase):
     def notice(self, i, matched):
         return {'id': f'jidosha08_hh_{i:06d}', 'url': 'https://www.mlit.go.jp/x', 'title': f'notice {i}', 'kind': 'recall',
                 'number': str(5000 + i), 'date': '2026-11-20', 'rows': [], 'list_pdf': None,
-                'matches': [{'profile': 'nbox', 'code': 'JF3', 'profile_years': [2017, 2023], 'overlap': True}] if matched else [],
+                'matches': [{'profile': 'nbox', 'label': 'Honda N-BOX JF3/JF4', 'code': 'JF3', 'profile_years': [[2017, 2023]],
+                             'notice_years': [[2019, 2019]], 'overlap': True}] if matched else [],
                 'indexed_as': []}
 
     def test_dry_run_caps_issues_and_lists_the_rest(self):
@@ -173,6 +178,231 @@ class Publishing(unittest.TestCase):
         actions = rw.publish_scan(result, 'owner/repo', dry_run=True, max_issues=3)
         self.assertEqual(sum(a.startswith('issue:') for a in actions), 3)
         self.assertIn('digest comment: 2 notice(s), 1 over the issue limit', actions)
+
+
+class FakeGitHub:
+    """Stands in for the gh command: keeps the issues and comments that a run creates.
+    With late_list, the issue list does not show new issues yet, as GitHub's does for a moment."""
+
+    def __init__(self, late_list=False):
+        self.issues, self.comments, self.late_list = [], [], late_list
+
+    def __call__(self, *args, stdin=None):
+        if args[:2] == ('issue', 'list'):
+            return json.dumps([] if self.late_list else self.issues)
+        if args[0] == 'api':
+            return json.dumps([{'body': body} for body in self.comments])
+        if args[:2] == ('issue', 'create'):
+            self.issues.append({'number': len(self.issues) + 1, 'title': args[args.index('--title') + 1], 'body': stdin, 'state': 'OPEN'})
+            return f'https://github.com/owner/repo/issues/{len(self.issues)}\n'
+        if args[:2] == ('issue', 'comment'):
+            number = int(args[2].rsplit('/')[-1])  # gh accepts a number or a URL
+            assert self.issues[number - 1]['title'] == rw.DIGEST_TITLE, args
+            self.comments.append(stdin)
+            return ''
+        raise AssertionError(f'unexpected gh call: {args}')
+
+    def own_issues(self):
+        return [i for i in self.issues if i['title'] != rw.DIGEST_TITLE]
+
+    def markers(self):
+        return [m for body in [i['body'] for i in self.issues] + self.comments for m in rw.MARKER_RE.findall(body)]
+
+
+def parts(text):
+    """{heading: text below it} of a run report or digest comment, in order."""
+    return dict(part.split('\n', 1) for part in ('\n' + text).split('\n## ')[1:])
+
+
+class OtherProductionYears(unittest.TestCase):
+    """A notice can list a reviewed model code only for cars built outside the profile's years.
+    MLIT notice 5927 did, and was overlooked in the digest of 2026-12-14.
+
+    The profiles are defined here, so extending the real ones does not change these tests."""
+
+    PROFILES = [
+        {'id': 'nbox-jf5', 'label': {'en': 'Honda N-BOX JF5/JF6'}, 'variants': [
+            {'code': 'JF5', 'years': [2023, 2024]}, {'code': 'JF6', 'years': [2023, 2024]}]},
+        {'id': 'nwgn-jh', 'label': {'en': 'Honda N-WGN JH1–JH4'}, 'variants': [
+            {'code': 'JH1', 'years': [2017, 2019]}, {'code': 'JH2', 'years': [2017, 2019]},
+            {'code': 'JH3', 'years': [2019, 2024]}, {'code': 'JH4', 'years': [2019, 2024]}]},
+        {'id': 'fit-gk-gp', 'label': {'en': 'Honda Fit GK3–GK6 / GP5–GP6'}, 'variants': [{'code': 'GK3', 'years': [2017, 2019]}]},
+        {'id': '86', 'label': {'en': 'Toyota 86 ZN6'}, 'variants': [
+            {'code': 'ZN6', 'years': [2012, 2013]}, {'code': 'ZN6', 'years': [2017, 2019]}]},
+    ]
+    DECIDE = 'To decide (1): reviewed model code, other production years'
+    NO_MATCH = 'New MLIT notices since 2026-11-30 with no reviewed-profile match (largest first)'
+    COVERED = 'Already covered by an entry, nothing to decide'
+
+    def rows(self, *listed):
+        return [{'maker': maker, 'type': t, 'types': [t], 'code': rw.code_of(t), 'name': '', 'chassis': None,
+                 'start': start, 'end': end, 'count': 100, 'note': '', 'list': 0} for maker, t, start, end in listed]
+
+    def notice(self, number, *listed, profiles=None, **fields):
+        """A notice as publish reads it: matched, written to scan.json and read back."""
+        rows = self.rows(*listed)
+        return json.loads(json.dumps({
+            'id': f'jidosha08_hh_{number:06d}', 'url': f'https://www.mlit.go.jp/{number}', 'list_pdf': None, 'title': f'notice {number}',
+            'kind': 'recall', 'number': str(number), 'date': '2026-12-10', 'rows': rows, 'indexed_as': [],
+            'matches': rw.match_profiles(rows, profiles or self.PROFILES), **fields}))
+
+    def notice_5927(self, **fields):
+        # Filed 2026-12-10: 11,085 Honda cars with the codes JF6, JG4 and JH4, built 2026-02 to 2026-06.
+        # The type prefix and the days are placeholders. JG4 (N-ONE) has no profile.
+        listed = [('ホンダ', f'6BA-{code}', '2026-02-01', '2026-06-30') for code in ('JF6', 'JG4', 'JH4')]
+        return self.notice(5927, *listed, **{'title': 'リコールの届出について(ホンダ N-BOX 他)', 'total': 11085, **fields})
+
+    def publish(self, *notices, github=None, **options):
+        github = github or FakeGitHub()
+        with mock.patch.object(rw, 'gh', github):
+            rw.publish_scan({'since': '2026-11-30', 'notices': list(notices)}, 'owner/repo', dry_run=False, **options)
+        return github
+
+    def test_notice_5927_is_put_up_for_a_decision(self):
+        n = self.notice_5927()
+        self.assertEqual([(m['profile'], m['code'], m['notice_years'], m['profile_years'], m['overlap']) for m in n['matches']],
+                         [('nbox-jf5', 'JF6', [[2026, 2026]], [[2023, 2024]], False),
+                          ('nwgn-jh', 'JH4', [[2026, 2026]], [[2019, 2024]], False)])
+        github = self.publish(self.notice(5920, ('マツダ', 'ABA-SE3P', '2006-01-01', '2012-06-30'), total=65407), n)
+        self.assertEqual(github.own_issues(), [])
+        digest = parts(github.comments[0])
+        self.assertEqual(list(digest), [self.DECIDE, self.NO_MATCH])  # the decision comes first, although 5920 is larger
+        self.assertTrue(github.comments[0].startswith('## ' + self.DECIDE))
+        self.assertIn('**5927**', digest[self.DECIDE])
+        self.assertIn('Honda N-BOX JF5/JF6 — **JF6** built 2026, our data covers only 2023–2024 (profile `nbox-jf5`)', digest[self.DECIDE])
+        self.assertIn('Honda N-WGN JH1–JH4 — **JH4** built 2026, our data covers only 2019–2024 (profile `nwgn-jh`)', digest[self.DECIDE])
+        self.assertNotIn('5927', digest[self.NO_MATCH])
+        self.assertIn('**5920**', digest[self.NO_MATCH])
+
+    def test_run_report_shows_the_decision_first_too(self):
+        result = {'since': '2026-11-30', 'generated': 'now', 'notices': [self.notice(5920, total=65407), self.notice_5927()]}
+        report = parts(rw.scan_report(result))
+        self.assertEqual(list(report), [self.DECIDE, self.NO_MATCH])
+        self.assertIn('**JH4** built 2026, our data covers only 2019–2024', report[self.DECIDE])
+        self.assertNotIn('5927', report[self.NO_MATCH])
+
+    def test_each_notice_is_reported_once(self):
+        notices = [self.notice(5920, total=65407), self.notice_5927(), self.notice(5613, ('ホンダ', '6BA-JF5', '2023-09-12', '2024-11-12'))]
+        github = self.publish(*notices)
+        self.assertEqual(sorted(github.markers()), sorted(n['id'] for n in notices))
+        self.publish(*notices, github=github)  # next week's run still sees these notices
+        self.assertEqual((len(github.comments), len(github.own_issues())), (1, 1))
+
+    def test_first_digest_does_not_wait_for_the_issue_list(self):
+        # On 2026-11-30 the digest issue was created, was not in the issue list yet, and the run stopped without its digest.
+        github = self.publish(self.notice(5613, ('ホンダ', '6BA-JF5', '2023-09-12', '2024-11-12')), self.notice_5927(),
+                              github=FakeGitHub(late_list=True))
+        self.assertEqual([i['title'] for i in github.issues][1:], [rw.DIGEST_TITLE])
+        self.assertEqual(list(parts(github.comments[0])), [self.DECIDE])
+
+    def test_an_overlapping_match_still_gets_its_own_issue(self):
+        profiles = [{**self.PROFILES[0], 'variants': [*self.PROFILES[0]['variants'], {'code': 'JF6', 'years': [2026, 2026]}]},
+                    self.PROFILES[1]]
+        github = self.publish(self.notice_5927(profiles=profiles))
+        self.assertEqual(github.comments, [])
+        [issue] = github.own_issues()
+        self.assertTrue(issue['title'].endswith('— nbox-jf5'), issue['title'])
+        self.assertIn('**JF6** built 2026, our data covers 2023–2024, 2026 (profile `nbox-jf5`)', issue['body'])
+        # JH4 has no overlap: the issue must not let it pass unnoticed.
+        self.assertIn('**JH4** built 2026, our data covers only 2019–2024 (profile `nwgn-jh`)', issue['body'])
+        self.assertIn('- [ ] Other production years than the profile: decide whether to extend nwgn-jh (JH4).', issue['body'])
+
+    def test_a_code_with_several_year_ranges(self):
+        match = lambda *periods: rw.match_profiles(self.rows(*(('トヨタ', 'DBA-ZN6', *p) for p in periods)), self.PROFILES)
+        [between] = match(('2014-01-01', '2016-12-31'))
+        self.assertEqual((between['overlap'], between['profile_years'], between['rows']), (False, [[2012, 2013], [2017, 2019]], 1))
+        for period in (('2013-01-01', '2013-03-31'), ('2018-01-01', '2018-12-31')):  # one range is enough, first or last
+            self.assertTrue(match(period)[0]['overlap'], period)
+        # The years of the notice are not merged into one range that would seem to overlap.
+        [around] = match(('2010-01-01', '2010-12-31'), ('2011-01-01', '2011-06-30'), ('2021-01-01', '2021-12-31'))
+        self.assertEqual((around['overlap'], around['notice_years'], around['rows']), (False, [[2010, 2011], [2021, 2021]], 3))
+        self.assertEqual(rw.match_lines([around]),
+                         ['Toyota 86 ZN6 — **ZN6** built 2010–2011, 2021, our data covers only 2012–2013, 2017–2019 (profile `86`)'])
+
+    def test_codes_with_the_same_years_share_a_line(self):
+        codes = [('ホンダ', f'6BA-{code}', '2026-02-01', '2026-06-30') for code in ('JF5', 'JF6', 'JH2', 'JH3', 'JH4')]
+        self.assertEqual([line.split(' (profile')[0] for line in rw.match_lines(self.notice(5999, *codes)['matches'])],
+                         ['Honda N-BOX JF5/JF6 — **JF5, JF6** built 2026, our data covers only 2023–2024',
+                          'Honda N-WGN JH1–JH4 — **JH2** built 2026, our data covers only 2017–2019',
+                          'Honda N-WGN JH1–JH4 — **JH3, JH4** built 2026, our data covers only 2019–2024'])
+
+    def test_an_indexed_notice_needs_no_decision(self):
+        old = self.notice(5613, ('ホンダ', '6BA-JF5', '2023-09-12', '2024-11-12'), indexed_as=['honda-n-series-egr-pipe'])
+        github = self.publish(self.notice_5927(indexed_as=['new-entry']), old, self.notice(5920))
+        self.assertEqual(github.own_issues(), [])
+        digest = parts(github.comments[0])
+        self.assertEqual(list(digest), [self.NO_MATCH, self.COVERED])
+        self.assertNotRegex(digest[self.NO_MATCH], '5927|5613')
+        self.assertRegex(digest[self.COVERED], r'(?s)\*\*5927\*\*.*\n  - entry: new-entry\n.*\*\*5613\*\*.*\n  - entry: honda-n-series-egr-pipe\n')
+        self.assertEqual(len(github.markers()), 3)
+
+    def test_another_makers_code_needs_no_decision(self):
+        # GK3 is a Honda Fit and a Subaru Impreza; a Honda built in the same year is up for a decision.
+        github = self.publish(self.notice(5910, ('スバル', '5AA-GK3', '2022-01-01', '2022-12-31')))
+        self.assertEqual(list(parts(github.comments[0])), [self.NO_MATCH])
+        github = self.publish(self.notice(5911, ('ホンダ', '5AA-GK3', '2022-01-01', '2022-12-31')))
+        self.assertEqual(list(parts(github.comments[0])), [self.DECIDE])
+
+    def test_corrections(self):
+        indexed = self.notice_5927(kind='correction', indexed_as=['some-entry'])
+        [issue] = self.publish(indexed).own_issues()
+        self.assertTrue(issue['title'].endswith('— correction to some-entry'), issue['title'])
+        self.assertIn('decide whether to extend nbox-jf5 (JF6), nwgn-jh (JH4).', issue['body'])
+        over_the_limit = self.publish(indexed, max_issues=0)
+        self.assertEqual(over_the_limit.own_issues(), [])
+        [(heading, text)] = parts(over_the_limit.comments[0]).items()
+        self.assertEqual(heading, 'Needs review (1): no issue opened, limit of 0 per run reached')
+        self.assertIn('\n  - correction to an indexed notice: some-entry\n', text)
+        not_indexed = self.publish(self.notice_5927(kind='correction'))
+        self.assertEqual(list(parts(not_indexed.comments[0])), [self.DECIDE])
+
+    def test_a_long_digest_keeps_the_decisions_and_loses_nothing(self):
+        # A dry run over 2024-2026 read 743 notices.
+        built = ('2023-10-01', '2023-12-31')
+        matched = [self.notice(100 + i, ('ホンダ', '6BA-JF5', *built)) for i in range(12)]
+        plain = [self.notice(1000 + i, total=i + 1, title='リコールの届出について' * 8) for i in range(730)]
+        notices = plain + matched + [self.notice_5927()]
+        github = self.publish(*notices)
+        self.assertEqual(len(github.own_issues()), 10)
+        [comment] = github.comments
+        self.assertLess(len(comment), 65536)
+        digest = parts(comment)
+        self.assertEqual(list(digest), ['Needs review (2): no issue opened, limit of 10 per run reached', self.DECIDE, self.NO_MATCH])
+        self.assertIn('**JH4** built 2026, our data covers only 2019–2024', digest[self.DECIDE])
+        shown = rw.MARKER_RE.findall(comment)
+        self.assertEqual(shown[:4], [matched[10]['id'], matched[11]['id'], 'jidosha08_hh_005927', plain[-1]['id']])  # largest first
+        self.assertEqual(shown[3:], [n['id'] for n in reversed(plain)][:len(shown) - 3])
+        self.assertIn(f'… {len(notices) - 10 - len(shown)} more notice(s) did not fit', comment)
+        # What was not shown is not marked as reported, so repeating the run lists it, each notice once.
+        while len(github.markers()) < len(notices):
+            before = len(github.markers())
+            self.publish(*notices, github=github)
+            self.assertGreater(len(github.markers()), before)
+        self.assertEqual(sorted(github.markers()), sorted(n['id'] for n in notices))
+        self.assertNotIn('did not fit', github.comments[-1])
+
+    def test_a_long_digest_is_cut_at_its_end(self):
+        # A smaller notice that would still fit must not take the place of a larger one that does not.
+        notices = [self.notice(1, total=3), self.notice(2, total=2, title='long ' * 100), self.notice(3, total=1)]
+        with mock.patch.object(rw, 'COMMENT_LIMIT', 500):
+            comment, left_out = rw.digest_comment(notices, '2026-11-30', max_issues=10)
+        self.assertEqual((rw.MARKER_RE.findall(comment), left_out), ([notices[0]['id']], 2))
+
+    def test_largest_first_counts_the_rows_when_no_total_is_stated(self):
+        # On 2026-12-14 a notice of 4,660 vehicles without a stated total was listed last.
+        rows = [('BYD', 'ZAA-X1', '2024-01-01', '2024-12-31')] * 3
+        github = self.publish(self.notice(1, total=235), self.notice(2, *rows), self.notice(3, total=301))
+        self.assertEqual(rw.MARKER_RE.findall(github.comments[0]), [f'jidosha08_hh_{i:06d}' for i in (3, 2, 1)])
+
+    def test_dry_run_names_the_decisions_and_touches_nothing(self):
+        result = {'since': '2026-11-30', 'notices': [self.notice(5920), self.notice_5927()]}
+        with tempfile.TemporaryDirectory() as out, mock.patch.object(rw, 'gh', side_effect=AssertionError('GitHub was called')), \
+                contextlib.redirect_stdout(io.StringIO()) as printed:
+            (Path(out) / 'scan.json').write_text(json.dumps(result), encoding='utf-8')
+            self.assertEqual(rw.main(['publish', '--repo', 'owner/repo', '--out', out, '--dry-run']), 0)
+        self.assertEqual(printed.getvalue().splitlines(), [
+            'digest comment: 2 notice(s), 0 over the issue limit',
+            'to decide: MLIT 5927: リコールの届出について(ホンダ N-BOX 他) — nbox-jf5 (JF6), nwgn-jh (JH4)'])
 
 
 class Facts(unittest.TestCase):
