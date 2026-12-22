@@ -33,6 +33,8 @@ The cited manufacturer information does not establish a failure probability for 
 
 ## Buyer checklist
 
+- Enter the chassis number in Honda's recall lookup and look for recall 5423. A repair done since 2026-04-01 is shown there as "実施済" (done).
+- For a repair before April 2026, Honda's drawing shows a mark: yellow paint above the fifth character from the front of the chassis number stamped on the car, letters included. That is the first or the second digit after the hyphen, because Honda does not say whether the hyphen counts. Other Honda recalls use the same paint above other characters, so look at which one is marked. If the lookup lists recall 5423 without "実施済" and this mark is missing, treat the recall as open until a dealer record proves the repair.
 - For recall 5423, dealers check the fuel pump's identification mark and replace only affected pumps. Ask which applies to this car: checked and not affected, replaced, or not yet checked.
 - Confirm the date and scope of the dealer result; earlier fuel-pump campaigns do not establish the current status.
 - Do not quote an old parts-supply announcement as a current appointment or completion promise.
@@ -45,9 +47,11 @@ Example prompt for an evidence-based check:
 
 ## Sources
 
-- [Honda: recall 5423, corrected 2024-06-14; page updated 2025-02-05](https://www.honda.co.jp/recall/auto/info/231208_5423.html)
+- [Honda: recall 5423, corrected 2024-06-14; page updated 2025-02-05](https://www.honda.co.jp/recall/auto/info/231208_5423.html) and its [drawing with the mark](https://www.honda.co.jp/content/dam/site/www/recall/cq_img/rc5423.png)
 - [MLIT: original notification and correction notice](https://www.mlit.go.jp/report/press/jidosha08_hh_004984.html)
+- [Honda: how a finished repair is shown since 2026-04-01](https://www.honda.co.jp/recall/auto/info/260331.html)
+- [Honda: recall information and chassis-number lookup](https://www.honda.co.jp/recall/)
 
-Sources checked: 2026-10-30. Recheck notices and schedules when using this entry. The buyer checklist is this project’s verification workflow, not a reproduction of a factory inspection procedure.
+Sources checked: 2026-10-30; how a finished repair is shown: 2026-12-23. Recheck notices and schedules when using this entry. The buyer checklist is this project’s verification workflow, not a reproduction of a factory inspection procedure.
 
 [Vehicle Recall Checker](../../skills/vehicle-recall-checker/) · [Used Car Inspector](../../skills/used-car-inspector/)

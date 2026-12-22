@@ -38,7 +38,8 @@ The cited pages give no number of reported defects or accidents, so this entry c
 
 - First, before any test drive, enter the chassis number in Nissan's recall lookup (Suzuki's for a Landy) and look for recall 4770. Nissan's lookup shows a repair done since 2026-04-01 as "実施済" (done). If the recall is open, have it done before you drive the car or take it over: the notice names no early sign, and a car that loses drive can be left standing in moving traffic. This is this project's advice. The repair is free, and nobody knows whether the CVT has to be replaced until the dealer has read the fault history.
 - Ask for the dealer record of recall 4770. It should say that the CVT program was rewritten, what the fault history showed, and whether the CVT was replaced. "Software updated" does not tell you whether the history was read.
-- For a repair before April 2026, Nissan's drawing shows a mark: a gold sticker to the right of the model number plate. The drawing does not say that the sticker tells a car with a new CVT from one with only a new program. White and silver stickers in this place belong to other recalls. If the gold sticker is missing and the lookup does not show "実施済", treat the recall as open until a dealer record proves it.
+- For a repair before April 2026, Nissan's drawing shows a mark: a gold sticker to the right of the model number plate. The drawing does not say that the sticker tells a car with a new CVT from one with only a new program. White and silver stickers in this place belong to other recalls.
+- Repairs up to 2020-10-31 also left a recall sticker with the recall number, usually near the striker of the driver's door. If the car has neither of the two stickers, the gold and the numbered one, and the lookup does not show "実施済", treat the recall as open until a dealer record proves the repair.
 - An invoice for a repaired or replaced gearbox does not prove this recall. The recall also changes the program, so ask for a record with the number 4770 as well.
 - If the car loses drive during a test drive, switch on the hazard lights, let it roll to the safest place within reach, get everyone out of the traffic and call roadside assistance. Do not keep trying to drive on. This is this project's advice.
 - Check the build date too. Recall 4770 concerns only cars built from 2012-07-03 to 2013-12-02, but HC26 and HFC26 cars were built until 2016. A chassis number inside a range is not proof that the car is covered.
@@ -54,6 +55,7 @@ Example prompt for an evidence-based check:
 - [Nissan: recall 4770 (Serena, CVT), 2020-07-02](https://www.nissan.co.jp/RECALL/DATA/report4770.html) and its [drawing with the mark](https://www.nissan.co.jp/RECALL/DATA/figure4770.html)
 - [Suzuki: Landy, the same recall 4770](https://www.suzuki.co.jp/recall/car/2020/0702b/)
 - [Nissan: recall information (free repairs, how a finished repair is shown)](https://www.nissan.co.jp/RECALL/)
+- [MLIT: recall stickers with the recall number, used until 2020-10-31](https://renrakuda.mlit.go.jp/renrakuda/recall-labelinfo.html)
 - [Nissan: recall 5269 for the same types (name of the hybrid system, builds until 2016)](https://www.nissan.co.jp/RECALL/DATA/report5269.html)
 - Nissan: drawings with stickers of other colours for [recall 5269](https://www.nissan.co.jp/RECALL/DATA/figure5269.html) and [recall 3803](https://www.nissan.co.jp/RECALL/DATA/figure3803.html)
 - [MLIT recall search: recall 4770](https://renrakuda.mlit.go.jp/renrakuda/ris-detail-car.html?selCarTp=1&model_name=DAA-HFC26&id=3004776)

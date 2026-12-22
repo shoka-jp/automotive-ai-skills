@@ -36,7 +36,7 @@ The cited pages give no number of reported defects, fires or accidents, so this 
 ## Buyer checklist
 
 - Enter the chassis number in Nissan's recall lookup (Suzuki's for a Landy) and look for recall 5379. A repair done since 2026-04-01 is shown there as "実施済" (done).
-- For an earlier repair, Nissan's drawing shows a mark: a white sticker to the right of the model number plate (on the Landy, the ID plate). Its drawing for recall 5268 shows the same sticker in the same place. So the sticker alone does not say which recall was done.
+- For a repair before April 2026, Nissan's drawing shows a mark: a white sticker to the right of the model number plate (on the Landy, the ID plate). Its drawing for recall 5268 shows the same sticker in the same place. So the sticker alone does not say which recall was done.
 - Find out whether the car has idling stop. The type code does not tell: C26, FC26, NC26 and FNC26 are listed both in recall 5379 (without idling stop) and in recall 5268 (with it). A record for one says nothing about the other.
 - Ask for the dealer record of recall 5379, and check that the alternator was replaced. A heat shield belongs to recall 5268. A new belt or battery, or an alternator from another repair, does not show that the improved part was fitted.
 - Go by the chassis number, not by the year of sale. A car first registered in the second half of 2016 can still be in range, and a number inside a range is not proof that the car is covered.

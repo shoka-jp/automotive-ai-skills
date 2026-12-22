@@ -34,7 +34,8 @@ The listed production scope does not establish a failure rate for an individual 
 ## Buyer checklist
 
 - Ask specifically for the recall 3905 parking-cable remedy, not just a generic "brake recall done" statement. Do not try the parking brake on a slope; if you doubt that it holds, have a workshop check it.
-- Enter the chassis number in Toyota's recall lookup and look for recall 3905; a listed range can include vehicles outside the recall.
+- Enter the chassis number in Toyota's recall lookup and look for recall 3905. A repair done since 2026-04-01 is shown there as "実施済" (done). A listed range can include vehicles outside the recall.
+- For a repair before April 2026, Toyota's drawing shows a mark: yellow paint to the left of the chassis number stamped on the car. The position matters: yellow paint below the end of the number belongs to recall 4327 (engine-bay wiring), and above its fifth character to recall 4649 (seat belt warning). Repairs up to 2020-10-31 also left a recall sticker with the recall number, usually near the striker of the driver's door.
 - Separate the parking-cable record from actuator, software, or other campaign records.
 - Do not treat a 2017 registration as proof of 2017 production: recall 3905 covers cars built up to 2016-10-03. A car outside it can still have other recalls.
 
@@ -44,9 +45,13 @@ A Japan-market Prius ZVW51 was first registered in 2017, but its production date
 
 ## Sources
 
-- [Toyota: recall 3905, filed 2016-10-12](https://toyota.jp/recall/2016/1012.html)
+- [Toyota: recall 3905, filed 2016-10-12](https://toyota.jp/recall/2016/1012.html) and its [drawing with the mark](https://toyota.jp/recall/2016/drawing/1012.html)
 - [MLIT: Toyota Prius recall filing, 2016-10-12](https://www.mlit.go.jp/report/press/jidosha08_hh_002409.html)
+- Toyota: drawings with the marks for [recall 4327](https://toyota.jp/recall/2018/drawing/0905.html) and [recall 4649](https://toyota.jp/recall/2020/drawing/0129_2.html)
+- [Toyota: how a finished repair is shown since 2026-04-01](https://www.toyota.co.jp/jpn/auto/recall/shikibetsu.html)
+- [Toyota: chassis-number lookup](https://www.toyota.co.jp/recall-search/dc/search)
+- [MLIT: recall stickers with the recall number, used until 2020-10-31](https://renrakuda.mlit.go.jp/renrakuda/recall-labelinfo.html)
 
-Sources checked: 2026-11-03. Recheck current official status. Buyer questions are this project's workflow, not a manufacturer inspection procedure.
+Sources checked: 2026-11-03; how a finished repair is shown: 2026-12-23. Recheck current official status. Buyer questions are this project's workflow, not a manufacturer inspection procedure.
 
 [Recall checks](../../skills/vehicle-recall-checker/) · [Used-car inspection](../../skills/used-car-inspector/)

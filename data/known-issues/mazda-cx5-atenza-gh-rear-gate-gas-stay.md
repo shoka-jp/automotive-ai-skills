@@ -35,7 +35,7 @@ The cited pages give no number of reported defects or accidents, so this entry c
 
 - Until there is proof of the repair, ask that nobody opens the rear gate at the viewing. This is the project's advice, not Mazda's.
 - Enter the chassis number in Mazda's recall lookup and look for recall 3877. A repair done since 2026-04-01 is shown there as "実施済み" (done) with its date.
-- For an earlier repair, Mazda's drawing shows a mark: yellow pen on the driver's side stay. Let a dealer look for it instead of opening the gate yourself.
+- For a repair before April 2026, Mazda's drawing shows a mark: yellow pen on the driver's side stay. Let a dealer look for it instead of opening the gate yourself. Repairs up to 2020-10-31 also left a recall sticker with the recall number, usually near the striker of the driver's door; you can look for that one without opening the gate.
 - Ask for the dealer record of recall 3877, and check that it says the stays were replaced. On an Atenza built in 2010 or earlier, a rear gate that does not open can be the interim step.
 - Do not rely on where the car is sold. The notice links the corrosion to areas with salt damage, but the recall is not limited to cars used there, and the seller may not know where the car was before.
 - Read the type and build date, and keep other recalls apart: 3997 (CX-5 injector sealing and oil strainer) and 5920 (Atenza passenger airbag inflator) need their own records.
@@ -49,8 +49,9 @@ Example prompt for an evidence-based check:
 ## Sources
 
 - [Mazda: recall 3877 (rear gate stays), 2016-09-01](https://www2.mazda.co.jp/service/recall/ra/20160901221/) and its [drawing with the mark](https://www2.mazda.co.jp/service/recall/ra/20160901221/3877.html)
-- [Mazda: how a finished recall repair is shown since April 2026](https://www2.mazda.co.jp/service/recall/oa/20260227001/)
+- [Mazda: how a finished repair is shown since 2026-04-01](https://www2.mazda.co.jp/service/recall/oa/20260227001/)
 - [Mazda: chassis-number lookup](https://www2.mazda.co.jp/service/recall/vsearch)
+- [MLIT: recall stickers with the recall number, used until 2020-10-31](https://renrakuda.mlit.go.jp/renrakuda/recall-labelinfo.html)
 - [Nissan: Lafesta, the same recall 3877](https://www.nissan.co.jp/RECALL/DATA/report3877.html)
 - [MLIT recall search: recall 3877](https://renrakuda.mlit.go.jp/renrakuda/ris-detail-car.html?selCarTp=1&model_name=LDA-KE2FW&id=3003842)
 

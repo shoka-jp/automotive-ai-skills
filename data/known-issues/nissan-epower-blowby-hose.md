@@ -33,8 +33,8 @@ MLIT's notification lists 53 reported defects and no accidents at the time of fi
 
 ## Buyer checklist
 
-- Enter the chassis number in Nissan's recall lookup. Nissan says the listed chassis ranges also contain vehicles that are not covered, so a number inside a range is not proof either way.
-- For repairs made on or after 2026-04-01, Nissan uses "実施済" (done) in that lookup as the identification. Earlier repairs were marked on the vehicle (for example with paint), and Nissan stopped applying recall stickers on 2020-11-01. If the lookup is unclear, ask a Nissan dealer for the record.
+- Enter the chassis number in Nissan's recall lookup and look for recall 5350. A repair done since 2026-04-01 is shown there as "実施済" (done). Nissan says the listed chassis ranges also contain vehicles that are not covered, so a number inside a range is not proof either way.
+- For a repair before April 2026, Nissan's drawing shows a mark: a yellow sticker to the right of the model number plate. Recalls 5350, 5351 and 5352, filed on the same day, all use it, so it does not show which of them was done. Ask a Nissan dealer for the record of each number.
 - Nissan sent some owners this notice together with recalls 5351 and 5352; check each number separately, because one completed recall does not prove the others.
 - Confirm the type on the inspection certificate: a Note or Serena without e-POWER is not covered by this recall.
 
@@ -44,10 +44,11 @@ Japan-market 2018 Note e-POWER DAA-HE12: how do I confirm recalls 5350 and 5352 
 
 ## Sources
 
-- [Nissan: Note, Serena and Kicks recall 5350, 2023-07-14](https://www.nissan.co.jp/RECALL/DATA/report5350.html)
+- [Nissan: Note, Serena and Kicks recall 5350, 2023-07-14](https://www.nissan.co.jp/RECALL/DATA/report5350.html) and its [drawing with the mark](https://www.nissan.co.jp/RECALL/DATA/figure5350.html)
 - [MLIT: recall notification table for 5350 (PDF)](https://www.mlit.go.jp/report/press/content/001619790.pdf)
+- Nissan: drawings with the same yellow sticker for [recall 5351](https://www.nissan.co.jp/RECALL/DATA/figure5351.html) and [recall 5352](https://www.nissan.co.jp/RECALL/DATA/figure5352.html)
 - [Nissan: recall information, lookup and how completed repairs are identified](https://www.nissan.co.jp/RECALL/)
 
-Sources checked: 2026-11-29. Recheck current official status. Buyer questions are this project's evidence-review workflow.
+Sources checked: 2026-11-29; how a finished repair is shown: 2026-12-23. Recheck current official status. Buyer questions are this project's evidence-review workflow.
 
 [Recall checks](../../skills/vehicle-recall-checker/) · [Used-car inspection](../../skills/used-car-inspector/)

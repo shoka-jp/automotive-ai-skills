@@ -33,8 +33,9 @@ The cited manufacturer information does not establish a failure probability for 
 
 ## Buyer checklist
 
-- Compare the chassis identifier privately against the Toyota or Subaru notice and official lookup.
+- Check the chassis number privately in the maker's recall lookup (Toyota for the 86, Subaru for the BRZ) and look for recall 4361. A repair done since 2026-04-01 is shown there as "実施済" (done); in Subaru's lookup, it can take two weeks or more to appear.
 - Obtain the workshop record with the recall number (4361) and the completion date, rather than a general “recalls done” statement.
+- For a repair before April 2026, both makers' drawings show a mark: yellow paint on the right side of the right strut tower, the upper mount of the front suspension under the hood. Yellow paint in front of the same tower is not this mark. By Toyota's drawings, it belongs to four recalls about the final inspection at the factory (4137, 4188, 4352 and 4369), and 4137 covers 86s built in the same period. Repairs up to 2020-10-31 also left a recall sticker with the recall number, usually near the striker of the driver's door.
 - Ask the seller about engine noise, rough running or stalling, and have any of them diagnosed separately; recall completion does not certify overall engine condition.
 
 Example prompt for an evidence-based check:
@@ -45,9 +46,13 @@ Example prompt for an evidence-based check:
 
 ## Sources
 
-- [Toyota: 86 recall 4361 (2018-11-01)](https://toyota.jp/recall/2018/1101_1.html)
-- [Subaru: recall 4361, including the BRZ-specific row (2018-11-01)](https://www.subaru.co.jp/recall/data/18-11-01-01.html)
+- [Toyota: 86 recall 4361 (2018-11-01)](https://toyota.jp/recall/2018/1101_1.html) and its [drawing with the mark](https://toyota.jp/recall/2018/drawing/1101_1.html)
+- [Subaru: recall 4361, including the BRZ-specific row (2018-11-01)](https://www.subaru.co.jp/recall/data/18-11-01-01.html) and its [drawing with the same mark](https://www.subaru.co.jp/recall/attachment?imagepath=press/file/uploads/recall/2018_1101_02z.jpg)
+- Toyota: drawings of the four recalls about the final inspection, with the paint in front of the tower: [4137](https://toyota.jp/recall/2017/drawing/1116.html) · [4188](https://toyota.jp/recall/2018/drawing/0208.html) · [4352](https://toyota.jp/recall/2018/drawing/1011.html) · [4369](https://toyota.jp/recall/2018/drawing/1108.html); [the cars of recall 4137](https://toyota.jp/recall/2017/1116.html)
+- [Toyota: how a finished repair is shown since 2026-04-01](https://www.toyota.co.jp/jpn/auto/recall/shikibetsu.html) · [Subaru: how a finished repair is shown since 2026-04-01 (PDF)](https://www.subaru.co.jp/recall/pdf/abolished_recall2.pdf)
+- [Toyota: chassis-number lookup](https://www.toyota.co.jp/recall-search/dc/search) · [Subaru: recall information and chassis-number lookup](https://www.subaru.co.jp/recall/)
+- [MLIT: recall stickers with the recall number, used until 2020-10-31](https://renrakuda.mlit.go.jp/renrakuda/recall-labelinfo.html)
 
-Sources checked: 2026-10-30. Recheck notices and schedules when using this entry. The buyer checklist is this project’s verification workflow, not a reproduction of a factory inspection procedure.
+Sources checked: 2026-10-30; how a finished repair is shown: 2026-12-23. Recheck notices and schedules when using this entry. The buyer checklist is this project’s verification workflow, not a reproduction of a factory inspection procedure.
 
 [Vehicle Recall Checker](../../skills/vehicle-recall-checker/) · [Used Car Inspector](../../skills/used-car-inspector/)

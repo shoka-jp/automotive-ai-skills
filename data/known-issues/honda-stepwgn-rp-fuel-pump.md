@@ -36,7 +36,8 @@ Neither the campaign population nor the vehicle's mileage establishes its failur
 - Confirm the model code first: this recall is about the RP Step WGN, not the older RK.
 - For recall 5423, dealers check the fuel pump's identification mark and replace only affected pumps. Ask for the result of the check and for any replacement record.
 - Distinguish "countermeasure part identified," "replacement completed," and "not checked." A chassis-range match alone proves none of these.
-- Recall 5423 lists the Step WGN in several separate chassis ranges, so have the chassis number checked in Honda's recall lookup or by a dealer. Old parts-supply announcements do not establish today's appointment or completion date.
+- Recall 5423 lists the Step WGN in several separate chassis ranges, so have the chassis number checked in Honda's recall lookup or by a dealer. A repair done since 2026-04-01 is shown in the lookup as "実施済" (done). Old parts-supply announcements do not establish today's appointment or completion date.
+- For a repair before April 2026, Honda's drawing shows a mark: yellow paint above the fifth character from the front of the chassis number stamped on the car, letters included. That is the first or the second digit after the hyphen, because Honda does not say whether the hyphen counts. Other Honda recalls use the same paint above other characters, so look at which one is marked. If the lookup lists recall 5423 without "実施済" and this mark is missing, treat the recall as open until a dealer record proves the repair.
 
 ```text
 Japan-market 2018 Step WGN RP3: the listing says "all recalls completed." What recall 5423 records should I ask to see before buying?
@@ -44,10 +45,12 @@ Japan-market 2018 Step WGN RP3: the listing says "all recalls completed." What r
 
 ## Sources
 
-- [Honda: recall 5423, corrected 2024-06-14 and updated 2025-02-05](https://www.honda.co.jp/recall/auto/info/231208_5423.html)
+- [Honda: recall 5423, corrected 2024-06-14 and updated 2025-02-05](https://www.honda.co.jp/recall/auto/info/231208_5423.html) and its [drawing with the mark](https://www.honda.co.jp/content/dam/site/www/recall/cq_img/rc5423.png)
 - [MLIT: correction of 2024-06-14 to recall 5423](https://www.mlit.go.jp/report/press/jidosha08_hh_005150.html)
+- [Honda: how a finished repair is shown since 2026-04-01](https://www.honda.co.jp/recall/auto/info/260331.html)
+- [Honda: recall information and chassis-number lookup](https://www.honda.co.jp/recall/)
 
-Sources checked: 2026-11-29. Recheck current official status. Buyer questions are this project's evidence-review workflow.
+Sources checked: 2026-11-29; how a finished repair is shown: 2026-12-23. Recheck current official status. Buyer questions are this project's evidence-review workflow.
 
 Related entries: [recall 4274, brake master cylinder of the RP1 to RP4](./honda-stepwgn-freed-brake-master-cylinder.md) · [improvement measures 558 and 614, tailgate](./honda-stepwgn-nbox-plus-tailgate-stay.md) · [recall 4755, rear seat belts of cars built in August and September 2019](./honda-rear-seat-belt-retractor.md) · [improvement measures 683, 684 and 693, brakes of the hybrid RP5](./honda-brake-operating-simulator.md)
 
