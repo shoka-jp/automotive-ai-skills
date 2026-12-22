@@ -6,28 +6,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {% include seo.html %}
   {% if page.noindex %}<meta name="robots" content="noindex">{% endif %}
-  {%- comment -%} hreflang alternates: pair README.md / README.ja.md / README.es.md
-      (and foo.md / foo.ja.md) siblings in the same directory.
-      The English home is the landing page at /, so the root README cluster
-      points its "en" (and x-default) alternate at / instead of /README.html —
-      this keeps the hreflang cluster reciprocal with index.html and consistent
-      with the canonical_url on /README.html. {%- endcomment -%}
-  {%- assign mybase = page.name | remove: '.ja.md' | remove: '.es.md' | remove: '.md' -%}
-  {%- assign sibs = site.pages | where: 'dir', page.dir -%}
-  {%- for p in sibs -%}
-    {%- assign pbase = p.name | remove: '.ja.md' | remove: '.es.md' | remove: '.md' -%}
-    {%- if pbase == mybase -%}
-      {%- assign plang = 'en' -%}
-      {%- if p.name contains '.ja.md' or p.dir contains '/ja/' -%}{%- assign plang = 'ja' -%}
-      {%- elsif p.name contains '.es.md' -%}{%- assign plang = 'es' -%}{%- endif %}
-      {%- if plang == 'en' and p.url == '/README.html' %}
-  <link rel="alternate" hreflang="en" href="{{ '/' | absolute_url }}">
+  {%- comment -%} hreflang alternates and the language switch below: the other language
+      versions of this page, from _data/page_languages.json. Do not search site.pages for
+      them; see scripts/build_page_languages.py. The English home is the landing page at /,
+      so the root README cluster points its "en" (and x-default) alternate there, which keeps
+      it reciprocal with index.html and with the canonical_url on /README.html. {%- endcomment -%}
+  {%- assign langkey = page.path | remove: '.ja.md' | remove: '.es.md' | remove: '.md' -%}
+  {%- assign langs = site.data.page_languages[langkey] -%}
+  {%- if langs.es %}
+  <link rel="alternate" hreflang="es" href="{{ langs.es | absolute_url }}">
+  {%- endif -%}
+  {%- if langs.ja %}
+  <link rel="alternate" hreflang="ja" href="{{ langs.ja | absolute_url }}">
+  {%- endif -%}
+  {%- if langs.en %}
+  <link rel="alternate" hreflang="en" href="{{ langs.en | absolute_url }}">
+  {%- endif -%}
+  {%- if langs.en == '/' %}
   <link rel="alternate" hreflang="x-default" href="{{ '/' | absolute_url }}">
-      {%- else %}
-  <link rel="alternate" hreflang="{{ plang }}" href="{{ p.url | absolute_url }}">
-      {%- endif -%}
-    {%- endif -%}
-  {%- endfor %}
+  {%- endif %}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@600;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
@@ -54,19 +51,10 @@
     <div class="bar">
       <span class="doc-tag">Doc</span>
       <span class="doc-path">{{ page.url }}</span>
-      {%- assign en_sib = nil -%}{%- assign ja_sib = nil -%}{%- assign es_sib = nil -%}
-      {%- for p in sibs -%}
-        {%- assign pbase = p.name | remove: '.ja.md' | remove: '.es.md' | remove: '.md' -%}
-        {%- if pbase == mybase -%}
-          {%- if p.name contains '.ja.md' or p.dir contains '/ja/' -%}{%- assign ja_sib = p -%}
-          {%- elsif p.name contains '.es.md' -%}{%- assign es_sib = p -%}
-          {%- else -%}{%- assign en_sib = p -%}{%- endif -%}
-        {%- endif -%}
-      {%- endfor -%}
       <span class="doc-langs">
-        {%- if en_sib %}<a{% if en_sib.url == page.url %} class="on"{% endif %} href="{% if en_sib.url == '/README.html' %}{{ '/' | relative_url }}{% else %}{{ en_sib.url | relative_url }}{% endif %}" hreflang="en">EN</a>{% endif -%}
-        {%- if ja_sib %}<a{% if ja_sib.url == page.url %} class="on"{% endif %} href="{{ ja_sib.url | relative_url }}" hreflang="ja">JA</a>{% endif -%}
-        {%- if es_sib %}<a{% if es_sib.url == page.url %} class="on"{% endif %} href="{{ es_sib.url | relative_url }}" hreflang="es">ES</a>{% endif -%}
+        {%- if langs.en %}<a{% if pagelang == 'en' %} class="on"{% endif %} href="{{ langs.en | relative_url }}" hreflang="en">EN</a>{% endif -%}
+        {%- if langs.ja %}<a{% if pagelang == 'ja' %} class="on"{% endif %} href="{{ langs.ja | relative_url }}" hreflang="ja">JA</a>{% endif -%}
+        {%- if langs.es %}<a{% if pagelang == 'es' %} class="on"{% endif %} href="{{ langs.es | relative_url }}" hreflang="es">ES</a>{% endif -%}
       </span>
     </div>
   </div>
