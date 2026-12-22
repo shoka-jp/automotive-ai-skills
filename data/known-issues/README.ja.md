@@ -33,7 +33,7 @@
 | [BMW N20 タイミングチェーン](./bmw-n20-timing-chain.ja.md)([EN](./bmw-n20-timing-chain.md)) | BMW N20/N26 2.0ターボ(〜2015年頃生産) | 致命的 |
 | [トヨタ 2AZ-FE オイル消費](./toyota-2az-fe-oil-consumption.ja.md)([EN](./toyota-2az-fe-oil-consumption.md)) | 2AZ-FE 2.4L(〜2006〜2011年頃) | 重大 |
 | [スバル EJ25 ヘッドガスケット](./subaru-ej25-head-gasket.ja.md)([EN](./subaru-ej25-head-gasket.md)) | SOHC EJ25(〜1999〜2011年頃) | 重大 |
-| [ホンダ i-DCD ジャダー](./honda-idcd-dct-judder.ja.md)([EN](./honda-idcd-dct-judder.md)) | i-DCD搭載ハイブリッド(2013〜2015年中心) | 重大 |
+| [ホンダ フィット・ヴェゼルのハイブリッド車（i-DCD、2014年10月までに製作） — 変速機・クラッチ・エンジンのリコール（発進できない、急に発進する、エンジンが止まるおそれ）](./honda-idcd-dct-judder.ja.md)([EN](./honda-idcd-dct-judder.md)) | 日本仕様：フィット GP5 / GP6、ヴェゼル RU3 / RU4 のハイブリッド車（2013年7月〜2014年10月製。正確な製作範囲は本文参照） | 致命的 |
 | [日産(ジヤトコ)CVT 早期故障](./nissan-jatco-cvt-failure.ja.md)([EN](./nissan-jatco-cvt-failure.md)) | ジヤトコ製CVT搭載日産車(〜2003〜2018年頃) | 重大 |
 | [トヨタ 30プリウス EGR詰まり・ヘッドガスケット](./toyota-zvw30-prius-egr-head-gasket.ja.md)([EN](./toyota-zvw30-prius-egr-head-gasket.md)) | ZVW30プリウス / 2ZR-FXE(2009〜2015年) | 重大 |
 | [マツダ FD3S 13B-REW 圧縮低下](./mazda-fd3s-13b-rew-compression-loss.ja.md)([EN](./mazda-fd3s-13b-rew-compression-loss.md)) | RX-7 FD3S(1991〜2002年、全年式) | 重大 |
@@ -91,6 +91,11 @@
 | [ホンダ フィット・フリード・ヴェゼル・ステップワゴンのハイブリッド車ほか — ブレーキオペレーティングシミュレーターの改善対策（ペダルが重くなるおそれ）](./honda-brake-operating-simulator.ja.md)([EN](./honda-brake-operating-simulator.md)) | 日本仕様：フィット GP5 / GP6（2018〜2019年製）、フリード GB7 / GB8（2018〜2022年製）、ヴェゼル RU3 / RU4 とステップワゴン RP5（2018〜2021年製）。対象の交換修理用部品6,391個が付いた車を含む。届出の対象は、フィットGR系、ヴェゼルRV系、シャトル、オデッセイ、CR-V、インサイト、グレイス、ジェイド、アコード、Honda e、クラリティも（正確な製作範囲は本文参照） | 致命的 |
 | [日産 セレナ C26系 スマートシンプルハイブリッド車（HC26/HFC26） — CVTのリコール（走れなくなるおそれ）](./nissan-serena-c26-hybrid-cvt-belt.ja.md)([EN](./nissan-serena-c26-hybrid-cvt-belt.md)) | 日本仕様：セレナ HC26 / HFC26（2012年7月〜2013年12月初め製。スズキ ランディ SHC26も載っている。正確な製作範囲は本文参照） | 致命的 |
 | [日産 セレナC26系 — 燃料装置のリコール（燃料漏れ、厳しい寒さでエンストのおそれ）](./nissan-serena-c26-fuel-sensor-pump.ja.md)([EN](./nissan-serena-c26-fuel-sensor-pump.md)) | 日本仕様：セレナ C26 / FC26 / NC26 / FNC26 / HC26 / HFC26（2010年11月〜2014年10月製。FC26は2012年6月まで、HC26とHFC26は2012年7月から。ジューク、エクストレイル、スズキ ランディも載っている。正確な製作範囲は本文参照） | 致命的 |
+| [ホンダ ステップワゴン・フィット・ヴェゼル・シビック（2019年8月〜9月製作） — 後席シートベルトのリコール（ベルトがロックしないおそれ）](./honda-rear-seat-belt-retractor.ja.md)([EN](./honda-rear-seat-belt-retractor.md)) | 日本仕様：ステップワゴン RP1〜RP5、フィット GK3〜GK6 / GP5 / GP6、ヴェゼル RU1〜RU4、シビック FC1（2019年8月22日〜9月13日製。正確な製作範囲は本文参照） | 致命的 |
+| [ホンダ ステップワゴン（RK系・RP系）・N-BOX+ — テールゲートを支えるステーの改善対策（後ろのドアが突然下がるおそれ）](./honda-stepwgn-nbox-plus-tailgate-stay.ja.md)([EN](./honda-stepwgn-nbox-plus-tailgate-stay.md)) | 日本仕様：ステップワゴン RK1〜RK7（2009〜2015年製）と RP1〜RP5（2015〜2018年製）、N-BOX+ JF1 / JF2（2012〜2017年製）。614は、2016年11月14日〜2018年8月22日に作られた RP1〜RP5 だけ（正確な製作範囲は本文参照） | 致命的 |
+| [日産 セレナ C26系・ノート E12（2013年7月〜11月製作）ほか — エンジンのスタートボタンのリコール（走行中にエンジンが止まるおそれ）](./nissan-serena-c26-note-e12-start-button.ja.md)([EN](./nissan-serena-c26-note-e12-start-button.md)) | 日本仕様：セレナ C26 / NC26 / FNC26 / HC26 / HFC26、ノート E12 / NE12（2013年7月5日〜11月13日製）。ジューク、マーチ、キューブ、シルフィ、NV350キャラバン、リーフ、ラティオ、スズキ ランディも載っている（全体で2013年6月14日〜2014年4月10日製。正確な製作範囲は本文参照） | 致命的 |
+| [ホンダ ステップワゴン RP1〜RP4・フリード GB5/GB6 — ブレーキマスターシリンダーのリコール（止まるまでの距離が延びるおそれ）](./honda-stepwgn-freed-brake-master-cylinder.ja.md)([EN](./honda-stepwgn-freed-brake-master-cylinder.md)) | 日本仕様：ステップワゴン RP1 / RP2 / RP3 / RP4（2015年4月1日〜2017年8月10日製）、フリード・フリード+ GB5 / GB6（2016年8月3日〜2018年2月19日製。正確な製作範囲は本文参照） | 致命的 |
+| [ホンダ フィット・ヴェゼル・フリードのハイブリッド車（i-DCD） — 1速のサービスキャンペーンとクラッチの保証期間延長（発進できなくなるおそれ）](./honda-idcd-first-gear-clutch.ja.md)([EN](./honda-idcd-first-gear-clutch.md)) | 日本仕様：フィット GP5 / GP6（2013年8月〜2017年11月製）、ヴェゼル RU3 / RU4（2013年12月〜2018年1月製）、フリード GB7 / GB8（2016年9月〜2017年11月製、クラッチの保証期間延長のみ）。シャトル・グレイス・ジェイドも対象（正確な製作範囲は本文参照） | 重大 |
 
 *(この一覧は手動管理です — エントリ追加のPRでは同時にこの表にも行を追加してください。)*
 

@@ -410,15 +410,18 @@ test('new compact-car variants preserve production bounds with full type prefixe
     ['aqua', 'DAA-NHP10', 2011, 2021], ['aqua', '6AA-NHP10H', 2017, 2021],
     ...['ZVW50', 'ZVW51', 'ZVW55'].map(code => ['prius-50', `DAA-${code}`, 2015, 2018]),
     ...['GK3', 'GK4', 'GK5', 'GK6'].map(code => ['fit-gk-gp', `DBA-${code}`, 2017, 2019]),
-    ...['GP5', 'GP6'].map(code => ['fit-gk-gp', `DAA-${code}`, 2017, 2019]),
-    ...['GB5', 'GB6'].map(code => ['freed-gb', `DBA-${code}`, 2017, 2019]),
-    // The hybrids run on with the prefix 6AA- to the last rows of improvement measure 683.
-    ...['DAA-GB7', 'DAA-GB8', '6AA-GB7', '6AA-GB8'].map(code => ['freed-gb', code, 2017, 2022]),
+    // The hybrids with i-DCD start with the first rows of recalls 3278 and 3312.
+    ['fit-gk-gp', 'DAA-GP5', 2013, 2019], ['fit-gk-gp', 'DAA-GP6', 2014, 2019],
+    // GB5 and GB6 start with the first rows of recall 4274.
+    ...['GB5', 'GB6'].map(code => ['freed-gb', `DBA-${code}`, 2016, 2019]),
+    // The hybrids start with the first rows of the longer clutch warranty and run on with the prefix 6AA- to the last rows of improvement measure 683.
+    ...['DAA-GB7', 'DAA-GB8', '6AA-GB7', '6AA-GB8'].map(code => ['freed-gb', code, 2016, 2022]),
     ...['RU1', 'RU2'].map(code => ['vezel-ru', `DBA-${code}`, 2017, 2019]),
-    ...['DAA-RU3', 'DAA-RU4', '6AA-RU3', '6AA-RU4'].map(code => ['vezel-ru', code, 2017, 2021]),
+    ...['DAA-RU3', 'DAA-RU4', '6AA-RU3', '6AA-RU4'].map(code => ['vezel-ru', code, 2013, 2021]),
     ...['JH1', 'JH2'].map(code => ['nwgn-jh', `DBA-${code}`, 2017, 2019]),
     ...['JH3', 'JH4'].map(code => ['nwgn-jh', `6BA-${code}`, 2019, 2024]),
-    ...['RP1', 'RP2', 'RP3', 'RP4'].map(code => ['stepwgn-rp', `DBA-${code}`, 2017, 2019]),
+    // The petrol types start with the first rows of improvement measure 558.
+    ...['RP1', 'RP2', 'RP3', 'RP4'].map(code => ['stepwgn-rp', `DBA-${code}`, 2015, 2019]),
     ['stepwgn-rp', '6AA-RP5', 2017, 2021],
   ];
   for (const [vehicle, code, first, last] of cases) {
@@ -501,9 +504,13 @@ test('Honda recall 5823 (redo of faulty fuel-pump recall work) joins the six fue
   for (const [vehicle, oldest] of [['nbox', 'honda-nbox-jf3-jf4-fuel-pump'], ['fit-gk-gp', 'honda-fit-gk-gp-fuel-pump'],
     ['freed-gb', 'honda-freed-gb5-gb8-fuel-pump'], ['vezel-ru', 'honda-vezel-ru-fuel-pump'],
     ['nwgn-jh', 'honda-nwgn-jh-fuel-pump'], ['stepwgn-rp', 'honda-stepwgn-rp-fuel-pump']]) {
-    assert.equal(ids(vehicle).at(-1), oldest, vehicle);
+    // The i-DCD recalls and campaign, 4274 (brakes), 558 (tailgate) and the seat belt recall 4755 came before it and have their own tests.
+    const older = ['honda-idcd-dct-judder', 'honda-idcd-first-gear-clutch', 'honda-stepwgn-freed-brake-master-cylinder', 'honda-stepwgn-nbox-plus-tailgate-stay',
+      'honda-rear-seat-belt-retractor'];
+    const others = ids(vehicle).filter(id => !older.includes(id));
+    assert.equal(others.at(-1), oldest, vehicle);
     // Only the N-WGN profile has a newer notice (5927, see its own test).
-    assert.equal(ids(vehicle)[vehicle === 'nwgn-jh' ? 1 : 0], 'honda-fuel-pump-recall-rework', vehicle);
+    assert.equal(others[vehicle === 'nwgn-jh' ? 1 : 0], 'honda-fuel-pump-recall-rework', vehicle);
   }
   // The JF5/JF6 N-BOX was built after every 5823 row.
   assert.ok(!ids('nbox-jf5').includes('honda-fuel-pump-recall-rework'));
@@ -621,8 +628,209 @@ test('Honda improvement measure 711 (brake control program) covers 2023 and 2024
   }
   assert.equal(selectReferences(data, { vehicle: '6BA-JF5', year: '2024', market: 'other' }).references.length, 0);
 });
+test('the i-DCD recalls cover the Fit and Vezel hybrids of 2013 and 2014 only, and the older references keep their own years', () => {
+  const entry = 'honda-idcd-dct-judder', campaign = 'honda-idcd-first-gear-clutch';
+  const select = (vehicle, year, market = 'Japan') => selectReferences(data, { vehicle, year: year && String(year), market });
+  const has = rows => rows.some(x => x.id === entry);
+  // GP5 from 2013-07-17, GP6 from 2014-01-17, RU3/RU4 from 2013-12-05; the last rows (3457) end on 2014-10-17.
+  for (const [type, first, end] of [['DAA-GP5', 2013, 2019], ['DAA-GP6', 2014, 2019], ['DAA-RU3', 2013, 2021], ['DAA-RU4', 2013, 2021]]) {
+    assert.equal(select(type, first - 1).status, 'outside-years', type);
+    for (let year = first; year <= end; year += 1) {
+      if (year === 2015) continue; // a car built in October 2014 can have been registered in 2015
+      const r = select(type, year);
+      assert.deepEqual([has(r.references), has(r.omitted)], [year <= 2014, year > 2014], type + '/' + year);
+      // The fuel pump recalls start with builds of 2017, the brake measure with builds of 2018. A later car gets no number of the early recalls.
+      if (year < 2017) assert.deepEqual(r.references.map(x => x.id).sort(), year <= 2014 ? [entry, campaign] : [campaign], type + '/' + year);
+    }
+  }
+  // The petrol versions keep their years and never get the entry.
+  for (const type of ['DBA-GK3', 'DBA-GK4', 'DBA-GK5', 'DBA-GK6', 'DBA-RU1', 'DBA-RU2']) {
+    assert.equal(select(type, 2014).status, 'outside-years', type);
+    assert.ok(!has(select(type, 2018).references) && has(select(type, 2018).omitted), type);
+  }
+  // The checklist is printed without the scope: the first points name the numbers for each code, and that one number is not enough.
+  const { en, ja } = data.entries[entry].localized;
+  assert.match(en.title, /built up to October 2014 — .*\(car may not move off, may start suddenly, or the engine may stop\)$/);
+  assert.match(ja.title, /2014年10月までに製作） — .*（発進できない、急に発進する、エンジンが止まるおそれ）$/);
+  assert.match(en.checks[0], /^First, before any test drive, enter the chassis number .*3254, 3278, 3312, 3391 and 3457 \(Fit GP5\), for 3312, 3391 and 3457 \(Fit GP6\), or for 3312, 3391, 3457 and 3630 \(Vezel RU3 and RU4\)/);
+  assert.match(ja.checks[0], /^まず、試乗の前に、.*フィットGP5なら3254・3278・3312・3391・3457、フィットGP6なら3312・3391・3457、ヴェゼルRU3\/RU4なら3312・3391・3457・3630を探す/);
+  for (const [lang, ...patterns] of [
+    ['en', /Notice IDs: 3457 \(filed 2014-10-23\), 3391 \(2014-07-10\), 3312 \(2014-02-10\), 3278 \(2013-12-20\), 3254 \(2013-10-24\)\n/, /for other cars or build dates: 3630\n/, /Without proof, treat the recall as open and have the car repaired before you drive it/,
+      /Do not take proof for the newest recall as proof for the older ones/, /from top to bottom, these bolts stand for recalls 3278, 3312, 3391 and 3457/,
+      /first hint of a repair up to March 2026, look for yellow paint on bolt heads/,
+      /Honda's lookup does not show them, because it lists only service campaigns announced since May 2017/,
+      /The fourth began in October 2015 and is small: 74 cars/, /lower bolt of the upper hinge of the front passenger's door/],
+    ['ja', /届出番号: 3457（2014年10月23日届出）、3391（2014年7月10日）、3312（2014年2月10日）、3278（2013年12月20日）、3254（2013年10月24日）\n/, /（別の車や製造時期が対象）: 3630\n/, /証拠がなければ未実施と考え、乗る前、引き渡しを受ける前に直してもらう/,
+      /一番新しいリコールの証拠があっても、それより前のリコールまで済んだとは考えない/, /上から順に、3278・3312・3391・3457の目印/,
+      /2026年3月までの改善の手がかりとして、ボルトの頭の黄色いペイントを見る/,
+      /検索で表示されるサービスキャンペーンは、2017年5月以降に通知したものだけ/,
+      /4つ目は、2015年10月に始まった小さなものである。対象は74台/, /助手席ドアの上のヒンジの、下のボルトに付く/]]) {
+    const brief = makeBrief(data, { vehicle: 'DAA-GP5', year: '2013', market: 'Japan', task: 'buy', lang }, options);
+    for (const text of [brief.text, brief.worksheetText]) {
+      for (const pattern of patterns) assert.match(text, pattern);
+      // Prices and advice of the old community entry had no source.
+      assert.doesNotMatch(text, /15–30万円|15〜30万円|2016\+|2016年以降/);
+    }
+  }
+  assert.ok(!has(select('DAA-GP5', 2014, 'other').references));
+});
+test('the i-DCD service campaign of 2019 and the longer clutch warranty reach the Fit, Vezel and Freed hybrids of later years', () => {
+  const entry = 'honda-idcd-first-gear-clutch';
+  const select = (vehicle, year, market = 'Japan') => selectReferences(data, { vehicle, year: String(year), market });
+  const has = rows => rows.some(x => x.id === entry);
+  // Campaign: Fit to 2017-06-02, Vezel to 2018-01-10. Warranty: Fit to 2017-11-28, Vezel to 2017-09-01, Freed 2016-09-15 to 2017-11-24.
+  for (const [type, first, last, end] of [['DAA-GP5', 2013, 2017, 2019], ['DAA-GP6', 2014, 2017, 2019], ['DAA-RU3', 2013, 2018, 2021],
+    ['DAA-RU4', 2013, 2018, 2021], ['DAA-GB7', 2016, 2017, 2022], ['DAA-GB8', 2016, 2017, 2022]]) {
+    assert.equal(select(type, first - 1).status, 'outside-years', type);
+    for (let year = first; year <= end; year += 1) {
+      if (year === last + 1) continue; // a car can be registered in the year after it was built
+      const r = select(type, year);
+      assert.deepEqual([has(r.references), has(r.omitted)], [year <= last, year > last], type + '/' + year);
+    }
+  }
+  // Versions without the hybrid system have no row.
+  for (const type of ['DBA-GK3', 'DBA-GK5', 'DBA-RU1', 'DBA-RU2', 'DBA-GB5', 'DBA-GB6']) assert.ok(!has(select(type, 2017).references), type);
+  assert.ok(!has(select('DAA-RU3', 2016, 'other').references));
+  // The other models of the two measures are named in the entry but are not profiled.
+  for (const code of ['DAA-GP7', 'DAA-GP8', 'DAA-GM4', 'DAA-GM5', 'DAA-FR4']) assert.equal(resolveProfile(data, code), null, 'must not guess: ' + code);
+  assert.deepEqual([data.entries[entry].evidence_type, data.entries[entry].campaign_ids], ['service_campaign', []]);
+  const { en, ja } = data.entries[entry].localized;
+  assert.match(en.title, /\(car may not move off\)$/);
+  assert.match(ja.title, /（発進できなくなるおそれ）$/);
+  assert.match(en.checks[0], /^First, enter the chassis number in Honda's recall lookup and look for the service campaign \(サービスキャンペーン\) that began on 2019-07-26/);
+  assert.match(ja.checks[0], /^まず、ホンダのリコール検索に車台番号を入力し、2019年7月26日に始まった「サービスキャンペーン」を探す/);
+  for (const [lang, ...patterns] of [
+    ['en', /Do not stop at "there are no open recalls": a service campaign is not a recall/, /but no Freed/, /upper bolt of the upper hinge of the rear door on the driver's side/,
+      /A new program does not repair a worn gear/, /In December 2026 that time was over for nearly all of these cars, so a new clutch would be at your cost/,
+      /To keep the clutch cool in slow traffic uphill, stop with the brake/],
+    ['ja', /「未実施のリコールはない」という答えで終わらせない/, /フリードは対象に入っていない/, /運転席側の後ろのドアで、上のヒンジの上のボルトの頭に付く黄色いペイント/,
+      /プログラムを新しくしても、すり減ったギヤは直らない/, /これから交換する費用は自分持ちになる/, /渋滞の上り坂でクラッチを熱くしないためには、ブレーキで止まる/]]) {
+    const brief = makeBrief(data, { vehicle: 'DAA-RU3', year: '2016', market: 'Japan', task: 'buy', lang }, options);
+    for (const text of [brief.text, brief.worksheetText]) {
+      for (const pattern of patterns) assert.match(text, pattern);
+      // None of the six recall numbers of the early cars can apply to a car of 2016.
+      assert.doesNotMatch(text.split(/### (Not attached|添付していない資料)/)[0], /3254|3278|3312|3391|3457|3630/);
+    }
+  }
+});
+test('Honda recall 4755 (rear seat belts) covers every code of the Step WGN, Fit and Vezel profiles, but only builds of 2019', () => {
+  const entry = 'honda-rear-seat-belt-retractor';
+  const select = (vehicle, year, market = 'Japan') => selectReferences(data, { vehicle, year: String(year), market });
+  const has = rows => rows.some(x => x.id === entry);
+  // All 23 rows were built from 2019-08-22 to 2019-09-13.
+  for (const type of ['DBA-RP1', 'DBA-RP2', 'DBA-RP3', 'DBA-RP4', '6AA-RP5', 'DBA-GK3', 'DBA-GK4', 'DBA-GK5', 'DBA-GK6', 'DAA-GP5', 'DAA-GP6',
+    'DBA-RU1', 'DBA-RU2', 'DAA-RU3', 'DAA-RU4']) {
+    assert.ok(has(select(type, 2019).references), type);
+    assert.ok(!has(select(type, 2018).references) && has(select(type, 2018).omitted), type);
+    assert.ok(!has(select(type, 2021).references), type);
+  }
+  assert.ok(!has(select('DBA-RP3', 2019, 'other').references));
+  // Filing order: i-DCD recalls (2013 to 2015), i-DCD service campaign (2019), 4755 (2020), fuel pump recall 5423 (2023).
+  assert.deepEqual(data.profiles.find(p => p.id === 'fit-gk-gp').entry_ids.slice(0, 4),
+    ['honda-idcd-dct-judder', 'honda-idcd-first-gear-clutch', entry, 'honda-fit-gk-gp-fuel-pump']);
+  const { en, ja } = data.entries[entry].localized;
+  assert.match(en.title, /\(belt may not lock\)$/);
+  assert.match(ja.title, /（ベルトがロックしないおそれ）$/);
+  assert.match(en.checks[0], /^First, enter the chassis number in Honda's recall lookup and look for recall 4755/);
+  assert.match(ja.checks[0], /^まず、ホンダのリコール検索に車台番号を入力し、リコール4755を探す/);
+  for (const [lang, ...patterns] of [
+    ['en', /Notice IDs: 4755/, /a sticker "No\.4755" near the striker of the driver's door\. Only repairs up to 2020-10-31 left such a sticker/,
+      /For a repair up to March 2026, .*yellow paint on a bolt at the driver's door/, /leave the rear seats empty, and do not fasten a child seat with a rear belt/,
+      /If it locks, recall 4755 can still be open/, /built from 22 August to 13 September 2019/],
+    ['ja', /届出番号: 4755/, /「No\.4755」のステッカーである。このステッカーが貼られたのは、2020年10月31日までの改善だけ/,
+      /2026年3月までの改善では、.*運転席ドアのボルトに付ける、黄色いペイント/, /後席には誰も乗せず、後席のベルトでチャイルドシートを固定することもしない/,
+      /ロックしても、リコール4755が済んだとは限らない/, /2019年8月22日〜9月13日に作られ/]]) {
+    const brief = makeBrief(data, { vehicle: 'DBA-RP3', year: '2019', market: 'Japan', task: 'buy', lang }, options);
+    for (const text of [brief.text, brief.worksheetText]) for (const pattern of patterns) assert.match(text, pattern);
+  }
+});
+test('Honda recall 4274 (brake master cylinder) covers Step WGN RP1 to RP4 from 2015 to 2017 and Freed GB5/GB6 from 2016 to 2018', () => {
+  const entry = 'honda-stepwgn-freed-brake-master-cylinder';
+  const select = (vehicle, year, market = 'Japan') => selectReferences(data, { vehicle, year: String(year), market });
+  const has = rows => rows.some(x => x.id === entry);
+  // Rows: Step WGN 2015-04-01 to 2017-08-10, Freed 2016-08-03 to 2018-02-19.
+  for (const [type, first, last] of [['DBA-RP1', 2015, 2017], ['DBA-RP2', 2015, 2017], ['DBA-RP3', 2015, 2017], ['DBA-RP4', 2015, 2017],
+    ['DBA-GB5', 2016, 2018], ['DBA-GB6', 2016, 2018]]) {
+    assert.equal(select(type, first - 1).status, 'outside-years', type);
+    for (let year = first; year <= 2019; year += 1) {
+      if (year === last + 1) continue; // a car can be registered in the year after it was built
+      const r = select(type, year);
+      assert.deepEqual([has(r.references), has(r.omitted)], [year <= last, year > last], type + '/' + year);
+      // Every other notice of these cars is newer.
+      if (year <= last) assert.equal(r.references.at(-1).id, entry, type + '/' + year);
+    }
+  }
+  // The hybrids have no row. The Step WGN hybrid keeps its years, and a Freed hybrid of 2016 has only the longer clutch warranty.
+  assert.equal(select('6AA-RP5', 2016).status, 'outside-years');
+  for (const type of ['DAA-GB7', 'DAA-GB8']) assert.deepEqual(select(type, 2016).references.map(x => x.id), ['honda-idcd-first-gear-clutch'], type);
+  for (const type of ['6AA-RP5', 'DAA-GB7', 'DAA-GB8']) {
+    assert.ok(!has(select(type, 2017).references) && has(select(type, 2017).omitted), type);
+  }
+  // Freed cars of 2016 have only this reference: the fuel pump recalls start with builds of 2017.
+  assert.deepEqual(select('DBA-GB5', 2016).references.map(x => x.id), [entry]);
+  assert.ok(!has(select('DBA-RP3', 2016, 'other').references));
+  const { en, ja } = data.entries[entry].localized;
+  assert.match(en.title, /\(stopping distance may get longer\)$/);
+  assert.match(ja.title, /（止まるまでの距離が延びるおそれ）$/);
+  assert.match(en.checks[0], /^First, before any test drive, enter the chassis number .* look for recall 4274/);
+  assert.match(ja.checks[0], /^まず、試乗の前に、ホンダのリコール検索に車台番号を入力し、リコール4274を探す/);
+  for (const [lang, ...patterns] of [
+    ['en', /Notice IDs: 4274/, /have the master cylinder replaced before you drive the car/, /Expect recall 4274 on almost every Step WGN RP1 to RP4/,
+      /upper bolt of the lower hinge of the driver's door/, /New brake pads, new brake fluid or a passed vehicle inspection do not prove recall 4274/,
+      /Normal braking on a test drive does not prove recall 4274/],
+    ['ja', /届出番号: 4274/, /乗る前、引き渡しを受ける前に、マスターシリンダーを交換してもらう/, /ほぼすべてがリコール4274の対象/,
+      /運転席ドアの下のヒンジで、上のボルトの頭に付く黄色いペイント/, /車検に通ったことは、リコール4274の証拠にならない/,
+      /試乗で普通にブレーキが効いても、リコール4274が済んだ証拠にはならない/]]) {
+    for (const [vehicle, year] of [['DBA-RP3', '2016'], ['DBA-GB5', '2017']]) {
+      const brief = makeBrief(data, { vehicle, year, market: 'Japan', task: 'buy', lang }, options);
+      for (const text of [brief.text, brief.worksheetText]) for (const pattern of patterns) assert.match(text, pattern);
+    }
+  }
+});
+test('Honda improvement measures 558 and 614 (tailgate stays) cover the Step WGN RK, and the RP from 2015 to 2018', () => {
+  const entry = 'honda-stepwgn-nbox-plus-tailgate-stay';
+  const select = (vehicle, year, market = 'Japan') => selectReferences(data, { vehicle, year: String(year), market });
+  const has = rows => rows.some(x => x.id === entry);
+  // 558 has rows for every code and year of the RK profile.
+  for (const type of ['DBA-RK1', 'DBA-RK2', 'DBA-RK5', 'DBA-RK6']) {
+    for (let year = 2009; year <= 2015; year += 1) assert.equal(select(type, year).references[0].id, entry, type + '/' + year);
+  }
+  // RP rows of 558: RP1 to RP4 from 2015-04-01, RP5 from 2017-09-05, all to 2018-09-20.
+  for (const [type, first, end] of [['DBA-RP1', 2015, 2019], ['DBA-RP2', 2015, 2019], ['DBA-RP3', 2015, 2019], ['DBA-RP4', 2015, 2019], ['6AA-RP5', 2017, 2021]]) {
+    assert.equal(select(type, first - 1).status, 'outside-years', type);
+    for (let year = first; year <= end; year += 1) {
+      if (year === 2019) continue; // a car built in September 2018 can have been registered in 2019
+      const r = select(type, year);
+      assert.deepEqual([has(r.references), has(r.omitted)], [year <= 2018, year > 2018], type + '/' + year);
+      // Of the other notices, only the brake recall 4274 covers builds before 2017. It comes second, because it was filed half a year earlier.
+      if (year < 2017) assert.deepEqual(r.references.map(x => x.id), [entry, 'honda-stepwgn-freed-brake-master-cylinder'], type + '/' + year);
+    }
+  }
+  assert.ok(!has(select('DBA-RP3', 2017, 'other').references));
+  // The N-BOX+ (JF1/JF2) has no profile; the N-BOX profiles do not get the entry.
+  for (const id of ['nbox', 'nbox-jf5']) assert.ok(!data.profiles.find(p => p.id === id).entry_ids.includes(entry), id);
+  const { en, ja } = data.entries[entry].localized;
+  assert.match(en.title, /\(tailgate may drop suddenly\)$/);
+  assert.match(ja.title, /（後ろのドアが突然下がるおそれ）$/);
+  assert.match(en.checks[0], /^First, before anyone stands under the open tailgate, enter the chassis number .*measure 558 .*also for 614/);
+  assert.match(ja.checks[0], /^まず、開けたテールゲートの下に誰かが立つ前に、.*改善対策558を探し、ステップワゴンRP1〜RP5では614も探す/);
+  for (const [lang, ...patterns] of [
+    ['en', /Improvement measure — not a recall/, /Notice IDs: (改-614 \(filed 2021-05-20\), 改-558 \(2018-11-15\)|改-558 \(filed 2018-11-15\))\n/, /a record for 558 does not prove 614/,
+      /repair up to March 2026, .*On the head of the upper bolt it stands for 558, on the head of the lower bolt for 614/, /keep children away from it/,
+      /Honda cannot tell which cars have them/, /For this type it shows a single chassis number/, /ask for the dealer record that says that the stays were replaced with new ones/],
+    ['ja', /改善対策の届出（リコールではありませんが/, /届出番号: (改-614（2021年5月20日届出）、改-558（2018年11月15日）|改-558（2018年11月15日届出）)\n/, /558の記録があっても、614が済んだ証拠にはならない/,
+      /2026年3月までの改善の手がかりとして、.*上のボルトの頭なら558、下のボルトの頭なら614の目印/, /子どもも近づけない/, /どの車に付いているかをホンダは特定できていない/,
+      /載っている車台番号は1つだけ/, /どちらかがあっても、ステーを新品に替えたと分かる販売店の記録を確かめる/]]) {
+    for (const [vehicle, year] of [['DBA-RP3', '2017'], ['DBA-RK5', '2012']]) {
+      const brief = makeBrief(data, { vehicle, year, market: 'Japan', task: 'buy', lang }, options);
+      for (const text of [brief.text, brief.worksheetText]) for (const pattern of patterns) assert.match(text, pattern);
+    }
+  }
+});
 test('Honda improvement measures 683, 684 and 693 (brake operating simulator) cover only the hybrid codes and the years of the rows', () => {
   const entry = 'honda-brake-operating-simulator', rework = 'honda-fuel-pump-recall-rework';
+  const older = ['honda-idcd-dct-judder', 'honda-idcd-first-gear-clutch', 'honda-stepwgn-freed-brake-master-cylinder', 'honda-stepwgn-nbox-plus-tailgate-stay',
+    'honda-rear-seat-belt-retractor'];
   const select = (vehicle, year) => selectReferences(data, { vehicle, year: year && String(year), market: 'Japan' });
   const ids = (...args) => select(...args).references.map(x => x.id);
   // Rows: GP5/GP6 2018-07 to 2019-09, GB7/GB8 2018-07 to 2022-02, RU3/RU4 2018-07 to 2021-02, RP5 2018-07 to 2021-12.
@@ -630,8 +838,10 @@ test('Honda improvement measures 683, 684 and 693 (brake operating simulator) co
     ['honda-freed-gb5-gb8-fuel-pump', 2022, 'DAA-GB7', '6AA-GB7', '6AA-GB8'],
     ['honda-vezel-ru-fuel-pump', 2021, 'DAA-RU3', '6AA-RU3', '6AA-RU4'], ['honda-stepwgn-rp-fuel-pump', 2021, '6AA-RP5']]) {
     for (const code of codes) {
-      assert.deepEqual(ids(code, 2017), [rework, pump], code);
-      for (const year of [2018, 2019]) assert.deepEqual(ids(code, year), [rework, entry, pump], code + '/' + year);
+      // The older notices of these models have their own tests.
+      const others = rows => rows.map(x => x.id).filter(id => !older.includes(id));
+      assert.deepEqual(others(select(code, 2017).references), [rework, pump], code);
+      for (const year of [2018, 2019]) assert.deepEqual(others(select(code, year).references), [rework, entry, pump], code + '/' + year);
       for (let year = 2016; year <= last + 2; year += 1) {
         const pumps = rowYears(2017, 2019, year);
         assert.deepEqual([rework, entry, pump].map(id => place(select(code, year), id)), [pumps, rowYears(2018, last, year), pumps], code + '/' + year);
@@ -639,7 +849,7 @@ test('Honda improvement measures 683, 684 and 693 (brake operating simulator) co
       // The fuel pump recalls end with 2019 builds: from 2021 on they are named, not attached.
       for (let year = 2021; year <= last + 1; year += 1) {
         const later = select(code, year);
-        assert.deepEqual([later.references.map(x => x.id), later.omitted.map(x => x.id)], [[entry], [rework, pump]], code + '/' + year);
+        assert.deepEqual([later.references.map(x => x.id), others(later.omitted)], [[entry], [rework, pump]], code + '/' + year);
       }
       assert.equal(select(code, last + 2).status, 'outside-years', code);
     }
@@ -1456,6 +1666,39 @@ test('Serena recalls 2897, 3248 and 3476 (fuel system) cover six C26 codes, up t
     for (const text of [brief.text, brief.worksheetText]) for (const pattern of patterns) assert.match(text, pattern);
   }
   assert.ok(!has(select('DBA-NC26', 2012, 'other').references));
+});
+test('Serena recall 3595 (start button) covers five C26 codes, for 2013 builds only', () => {
+  const entry = 'nissan-serena-c26-note-e12-start-button';
+  const select = (vehicle, year, market = 'Japan') => selectReferences(data, { vehicle, year: year && String(year), market });
+  const has = rows => rows.some(x => x.id === entry);
+  // Serena rows: 2013-07-05 to 2013-11-13.
+  for (const type of ['DBA-C26', 'DBA-NC26', 'DBA-FNC26', 'DAA-HC26', 'DAA-HFC26']) {
+    // 2014 is left open: a car built in November 2013 can have been registered in 2014.
+    for (const year of [2010, 2011, 2012, 2013, 2015, 2016]) assert.equal(has(select(type, year).references), year === 2013, type + '/' + year);
+    assert.ok(has(select(type, 2015).omitted), type);
+  }
+  for (const type of ['DBA-FC26', 'DBA-FPC26', 'DBA-FNPC26']) assert.ok(!has(select(type).references), type);
+  // The recall also lists the Note E12 and NE12, but not the Note e-POWER.
+  assert.ok(!data.profiles.find(p => p.id === 'note-e12-epower').entry_ids.includes(entry));
+  assert.ok(!has(select('DAA-HFC26', 2013, 'other').references));
+  // Filing order: fuel system (2012 to 2014), start button (2015), back door stays (2016).
+  assert.deepEqual(data.profiles.find(p => p.id === 'serena').entry_ids.slice(0, 3),
+    ['nissan-serena-c26-fuel-sensor-pump', entry, 'nissan-serena-c26-back-door-gas-stay']);
+  const { en, ja } = data.entries[entry].localized;
+  assert.match(en.title, /\(engine may stop while driving\)$/);
+  assert.match(ja.title, /（走行中にエンジンが止まるおそれ）$/);
+  assert.match(en.checks[0], /^First, before any test drive, enter the chassis number .* look for recall 3595/);
+  assert.match(ja.checks[0], /^まず、試乗の前に、日産（ランディはスズキ）のリコール対象検索に車台番号を入力し、リコール3595を探す/);
+  for (const [lang, ...patterns] of [
+    ['en', /Notice IDs: 3595/, /Without proof, treat the recall as open and have it done before you drive the car/,
+      /For a repair up to March 2026, .*recalls 2897, 3248, 3476, 3803 and 4164 leave the same sticker in the same place/, /If it is stiff or stays in, do not drive the car/,
+      /3248 and 3476 \(high-pressure fuel pump\), 5268 and 5269 \(ECO motor\) and 5379 \(alternator\)/],
+    ['ja', /届出番号: 3595/, /証拠がなければ未実施と考え、乗る前、引き渡しを受ける前に直してもらう/,
+      /2026年3月までの改善について、.*リコール2897・3248・3476・3803・4164でも、同じ場所に同じステッカーを貼る/, /押し込まれたまま戻らない、のどちらかなら、車を走らせず/,
+      /3248と3476（高圧燃料ポンプ）、5268と5269（ECOモーター）、5379（オルタネーター）も探す/]]) {
+    const brief = makeBrief(data, { vehicle: 'DAA-HFC26', year: '2013', market: 'Japan', task: 'buy', lang }, options);
+    for (const text of [brief.text, brief.worksheetText]) for (const pattern of patterns) assert.match(text, pattern);
+  }
 });
 test('Serena recall 4770 (CVT) covers only HC26 and HFC26 builds of 2012 and 2013', () => {
   const entry = 'nissan-serena-c26-hybrid-cvt-belt';

@@ -395,6 +395,28 @@ test('the 86 and the BRZ keep recall 5434 for every year, and get its forerunner
     assert.equal(shown(code, 2021, pump), undefined, code);
   }
 });
+// Rows of the i-DCD recalls: 3254 and 3278 GP5 of 2013, 3312, 3391 and 3457 all four codes to 2014, 3630 only the Vezel. 614 redoes a part of 558 (RP from November 2016).
+test('the early i-DCD hybrids and the Step WGN get only the numbers that can apply to their code and year', () => {
+  const idcd = 'honda-idcd-dct-judder', stay = 'honda-stepwgn-nbox-plus-tailgate-stay';
+  const late = ids => ids.map(id => id + ' until 2014');
+  for (const [vehicle, years, ids, first = []] of [
+    ['DAA-GP5', [2013, ''], ['3457', '3391', '3312'], ['3278', '3254']], ['DAA-GP6', [2014, ''], ['3457', '3391', '3312']],
+    ['DAA-RU3', [2013, 2014, ''], ['3630', '3457', '3391', '3312']], ['DAA-RU4', [2013, 2014, ''], ['3630', '3457', '3391', '3312']]]) {
+    for (const year of years) assert.deepEqual(shown(vehicle, year, idcd), [...ids, ...first], vehicle + '/' + year);
+    // The first two recalls end with builds of 2013, the others with builds of 2014.
+    assert.deepEqual(shown(vehicle, 2014, idcd), [...ids, ...first.map(id => id + ' until 2013')], vehicle);
+    assert.deepEqual(shown(vehicle, 2015, idcd), late(ids), vehicle);
+    for (const year of [2016, 2017]) assert.equal(shown(vehicle, year, idcd), undefined, vehicle + '/' + year);
+    // The service campaign of 2019 has no notice number and stays with the later cars.
+    for (const year of [2015, 2016, 2017]) assert.deepEqual(shown(vehicle, year, 'honda-idcd-first-gear-clutch'), [], vehicle + '/' + year);
+  }
+  for (const code of ['RK1', 'RK2', 'RK5', 'RK6']) for (const year of [2009, 2012, 2015, '']) assert.deepEqual(shown(code, year, stay), ['改-558'], code + '/' + year);
+  for (const code of ['RP1', 'RP2', 'RP3', 'RP4']) {
+    assert.deepEqual(shown(code, 2015, stay), ['改-558'], code);
+    for (const year of [2016, 2017, 2018, '']) assert.deepEqual(shown(code, year, stay), ['改-614', '改-558'], code + '/' + year);
+  }
+  for (const year of [2017, 2018]) assert.deepEqual(shown('6AA-RP5', year, stay), ['改-614', '改-558'], String(year));
+});
 test('a number is left out only with a reason, and never without being named', () => {
   let left = 0, late = 0, away = 0;
   // Up to the year after the last production year of the code.
