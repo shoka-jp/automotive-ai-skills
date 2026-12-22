@@ -537,14 +537,18 @@ test('Honda improvement measures 683, 684 and 693 (brake operating simulator) co
   assert.match(jaEntry.checks[0], /^試乗より先に、ホンダの検索に車台番号を入力し、改善対策683/);
   assert.match(jaEntry.checks[1], /^警告灯が点いている車や.*試乗せず/);
   for (const [lang, ...patterns] of [
-    ['en', /Improvement measure — not a recall/, /Notice IDs: 改-683, 改-684, 改-693, 改-661/,
+    ['en', /Improvement measure — not a recall/, /Notice IDs: 改-683, 改-684, 改-693, 改-661, 改-662/, /On an Accord CV3, the older measure is 662, not 661/,
       /do not prove the repair: a record of measure 661, the words "sensor checked", and the added software/,
+      /If the repair is still open, the brake pedal may still come to need more force/, /That is a warning, not a repair/,
       /above the fourth digit from the end stands for measure 683 or 684\. Above the second digit from the end, it only stands for the older measure 661/,
-      /check its serial number for measure 693, however old the car is/, /yellow paint above the second digit from the front/],
-    ['ja', /改善対策の届出（リコールではありませんが/, /届出番号: 改-683, 改-684, 改-693, 改-661/,
+      /check its serial number for measure 693, however old the car is/, /this project's inference from the dates/, /yellow paint above the second digit from the front/,
+      /ask for the dealer record even if you see the mark or "実施済"/],
+    ['ja', /改善対策の届出（リコールではありませんが/, /届出番号: 改-683, 改-684, 改-693, 改-661, 改-662/, /アコードCV3では、前の届出は661ではなく662である/,
       /改善が済んだ証拠にならない。661の記録、「センサーは点検済み」という説明、追加したソフト/,
+      /ブレーキペダルが重くなる不具合が、これから起こるおそれがある/, /これは知らせるための機能で、修理ではない/,
       /後ろから4番目の数字の上なら、683か684の目印である。後ろから2番目の数字の上なら、前の届出661だけの目印/,
-      /車の古さにかかわらず、693に当てはまるかを、販売店に部品の製造番号で調べてもらう/, /前から2番目の上の黄色いペイント/]]) {
+      /車の古さにかかわらず、693に当てはまるかを、販売店に部品の製造番号で調べてもらう/, /時期の重なりによる本プロジェクトの推測/, /前から2番目の上の黄色いペイント/,
+      /目印や「実施済」の表示があっても、販売店の記録を確かめる/]]) {
     const brief = makeBrief(data, { vehicle: '6AA-GB7', year: '2020', market: 'Japan', task: 'buy', lang }, options);
     for (const text of [brief.text, brief.worksheetText]) for (const pattern of patterns) assert.match(text, pattern);
   }
@@ -1195,10 +1199,10 @@ test('Serena recalls 2897, 3248 and 3476 (fuel system) cover six C26 codes, up t
   for (const [lang, ...patterns] of [
     ['en', /Notice IDs: 2897, 3248, 3476/, /Without proof, treat the recall as open and have the car repaired before you drive it/,
       /\(NC26, FNC26\), do not accept a record of recall 3248 as the end of the matter/, /The silver sticker .* is not enough as proof/,
-      /If you smell fuel in or near the car, do not start the engine/],
+      /If you smell fuel in or near the car, do not start the engine/, /The notices mention no fire\. Treating the leak as a fire hazard is this project's judgement/],
     ['ja', /届出番号: 2897, 3248, 3476/, /証拠がなければ未実施と考え、乗る前、引き渡しを受ける前に直してもらう/,
       /四輪駆動車（NC26・FNC26）では、3248の記録だけで済んだと考えない/, /銀色のステッカーは、証拠として足りない/,
-      /燃料のにおいがしたら、エンジンをかけない/]]) {
+      /燃料のにおいがしたら、エンジンをかけない/, /届出に火災の記載はない。燃料漏れを火災につながる危険とみるのは本プロジェクトの判断/]]) {
     const brief = makeBrief(data, { vehicle: 'DBA-NC26', year: '2012', market: 'Japan', task: 'buy', lang }, options);
     for (const text of [brief.text, brief.worksheetText]) for (const pattern of patterns) assert.match(text, pattern);
   }
@@ -1219,8 +1223,8 @@ test('Serena recall 4770 (CVT) covers only HC26 and HFC26 builds of 2012 and 201
   for (const type of ['DBA-C26', 'DBA-FC26', 'DBA-NC26', 'DBA-FNC26', 'DBA-FPC26', 'DBA-FNPC26']) assert.ok(!has(select(type).references), type);
   // The lookup comes first. The record must show what the fault history said, and the gold sticker does not tell that.
   const { en: enEntry, ja: jaEntry } = data.entries[entry].localized;
-  assert.match(enEntry.checks[0], /^First, enter the chassis number .* look for recall 4770/);
-  assert.match(jaEntry.checks[0], /^まず、日産（ランディはスズキ）のリコール対象検索に車台番号を入力し、リコール4770/);
+  assert.match(enEntry.checks[0], /^First, before any test drive, enter the chassis number .* look for recall 4770.* before you drive the car or take it over/);
+  assert.match(jaEntry.checks[0], /^まず、試乗の前に、日産（ランディはスズキ）のリコール対象検索に車台番号を入力し、リコール4770.*乗る前、引き渡しを受ける前に改善を受けてもらう/);
   for (const [lang, ...patterns] of [
     ['en', /Notice IDs: 4770/, /what the fault history showed, and whether the CVT was replaced/, /a gold sticker to the right of the model number plate/,
       /An invoice for a repaired or replaced gearbox does not prove this recall/],

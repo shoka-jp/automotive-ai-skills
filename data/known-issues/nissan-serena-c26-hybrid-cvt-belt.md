@@ -7,7 +7,7 @@
 - **Vehicles:** Recall 4770 (filed 2020-07-02) covers 111,546 cars. The Serena types DAA-HC26 and DAA-HFC26 make up 110,319 of them. The other 1,227 are Suzuki Landys (DAA-SHC26), which Nissan supplied to Suzuki. Nissan calls the hybrid system of these types Smart Simple Hybrid.
 - **Engines/components:** The CVT, which is the stepless gearbox of these cars, with the steel belt inside it and its control unit.
 - **Production window:** Both Serena types 2012-07-03 to 2013-12-02; the Landy 2012-07-12 to 2013-11-22. The makers say that the chassis ranges can include cars that are not covered, and that the production period differs from the time of purchase.
-- **Markets:** Japan. There is no row for HC26 and HFC26 cars built later, or for the types without the hybrid system.
+- **Markets:** Japan. There is no row for HC26 and HFC26 cars built before or after these dates, or for the types without the hybrid system.
 
 ## The issue
 
@@ -36,12 +36,12 @@ The cited pages give no number of reported defects or accidents, so this entry c
 
 ## Buyer checklist
 
-- First, enter the chassis number in Nissan's recall lookup (Suzuki's for a Landy) and look for recall 4770. Nissan's lookup shows a repair done since 2026-04-01 as "実施済" (done). If the recall is open, have it done before you take the car over. The repair is free, and nobody knows whether the CVT has to be replaced until the dealer has read the fault history.
+- First, before any test drive, enter the chassis number in Nissan's recall lookup (Suzuki's for a Landy) and look for recall 4770. Nissan's lookup shows a repair done since 2026-04-01 as "実施済" (done). If the recall is open, have it done before you drive the car or take it over: the notice names no early sign, and a car that loses drive can be left standing in moving traffic. This is this project's advice. The repair is free, and nobody knows whether the CVT has to be replaced until the dealer has read the fault history.
 - Ask for the dealer record of recall 4770. It should say that the CVT program was rewritten, what the fault history showed, and whether the CVT was replaced. "Software updated" does not tell you whether the history was read.
 - For a repair before April 2026, Nissan's drawing shows a mark: a gold sticker to the right of the model number plate. The drawing does not say that the sticker tells a car with a new CVT from one with only a new program. White and silver stickers in this place belong to other recalls. If the gold sticker is missing and the lookup does not show "実施済", treat the recall as open until a dealer record proves it.
 - An invoice for a repaired or replaced gearbox does not prove this recall. The recall also changes the program, so ask for a record with the number 4770 as well.
 - If the car loses drive during a test drive, switch on the hazard lights, let it roll to the safest place within reach, get everyone out of the traffic and call roadside assistance. Do not keep trying to drive on. This is this project's advice.
-- Check the build date too. HC26 and HFC26 cars were built until 2016, but the rows of this recall end on 2013-12-02. A chassis number inside a range is not proof that the car is covered.
+- Check the build date too. Recall 4770 concerns only cars built from 2012-07-03 to 2013-12-02, but HC26 and HFC26 cars were built until 2016. A chassis number inside a range is not proof that the car is covered.
 
 Example prompt for an evidence-based check:
 

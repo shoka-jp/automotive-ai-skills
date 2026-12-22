@@ -1243,11 +1243,13 @@ entries:
     - 改-684
     - 改-693
     - 改-661
+    - 改-662
     source_urls:
     - https://www.honda.co.jp/recall/auto/info/231208_683.html
     - https://www.honda.co.jp/recall/auto/info/231208_684.html
     - https://www.honda.co.jp/recall/auto/info/240613_693.html
     - https://www.honda.co.jp/recall/auto/info/230331_661.html
+    - https://www.honda.co.jp/recall/auto/info/230331_662.html
     - https://www.honda.co.jp/recall/auto/info/260331.html
     - https://www.honda.co.jp/recall/
     last_verified: '2026-12-23'

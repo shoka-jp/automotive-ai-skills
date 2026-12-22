@@ -227,7 +227,7 @@ class Matching(unittest.TestCase):
         self.assertEqual(rw.match_profiles(others, self.profiles), [])
         self.assertFalse(rw.match_profiles([honda('6BA-GB5', '2020-01-01', '2022-02-04')], self.profiles)[0]['overlap'])
         campaigns = rw.indexed_campaigns(rw.repo_index())
-        for number in ('661', '683', '684', '693'):
+        for number in ('661', '662', '683', '684', '693'):
             self.assertEqual(campaigns[f'改-{number}'], ['honda-brake-operating-simulator'])
             self.assertNotIn(number, campaigns)
 
