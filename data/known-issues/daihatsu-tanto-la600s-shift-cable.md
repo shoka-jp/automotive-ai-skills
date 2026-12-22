@@ -60,6 +60,6 @@ Japan-market Daihatsu Tanto LA600S built in December 2013: the seller says that 
 
 Sources checked: 2026-12-23. Daihatsu's page and MLIT's page agree on the filing date, the text, the types, the chassis ranges, the build period and the total. MLIT's page gives no build dates or counts per row, so those rest on Daihatsu's page, whose two rows add up to 128,866. The page gives no start date. According to MLIT's page about them, the numbered recall stickers have not been used since 2020-11-01. Recheck current official status before relying on this entry. Buyer questions are this project's evidence-review workflow.
 
-Related entries: [recall 4471, brake booster corrosion of the Tanto built up to October 2016](./daihatsu-tanto-la600s-brake-booster-corrosion.md)
+Related entries: [recall 3469, airbag computer of the Tanto built January to May 2014](./daihatsu-tanto-la600s-airbag-computer.md) · [recall 4471, brake booster corrosion of the Tanto built up to October 2016](./daihatsu-tanto-la600s-brake-booster-corrosion.md)
 
 [Recall checks](../../skills/vehicle-recall-checker/) · [Used-car inspection](../../skills/used-car-inspector/)

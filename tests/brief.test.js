@@ -1285,6 +1285,21 @@ test('Daihatsu recall 3697 (Tanto shift cable) covers 2013 and 2014 builds, and 
   for (const text of [/Notice IDs: 3697 \(filed 2015-12-03\)/, /creeps in N or P or does not move off in D/, /A gearbox that follows the lever at the viewing does not prove that recall 3697 was done/, /a sticker with the number 3697/]) assert.match(brief('en'), text);
   for (const text of [/届出番号: 3697（2015年12月3日届出）/, /シフトレバーのとおりに動いても、リコール3697が済んだ証拠にはならない/, /No\.3697のステッカー/]) assert.match(brief('ja'), text);
 });
+test('Daihatsu recall 3469 (Tanto airbag computer) stays with 2014 builds, and a check without a new computer can complete it', () => {
+  const entry = 'daihatsu-tanto-la600s-airbag-computer';
+  const at = (vehicle, year, market = 'Japan') => place(selectReferences(data, { vehicle, year: String(year), market }), entry);
+  // Rows: both types 2014-01-09 to 2014-05-27.
+  for (const vehicle of ['DBA-LA600S', 'DBA-LA610S', 'Tanto', 'タント']) for (let year = 2012; year <= 2017; year += 1) assert.equal(at(vehicle, year), rowYears(2014, 2014, year), vehicle + '/' + year);
+  assert.equal(at('DBA-LA610S', 2014, 'other'), null);
+  const { en: enEntry, ja: jaEntry } = data.entries[entry].localized;
+  assert.match(enEntry.title, /\(airbags may open without a crash\)$/);
+  assert.match(enEntry.checks[0], /^First, before any test drive, enter the chassis number .* look for recall 3469\. .* in which an airbag can open without a crash/);
+  assert.match(jaEntry.checks[0], /^まず、試乗の前に、ダイハツのリコール等情報対象車両検索に車台番号を入力し、リコール3469を探す。.*衝突していないのにエアバッグが開くおそれがある/);
+  const brief = lang => makeBrief(data, { vehicle: 'DBA-LA610S', year: '2014', market: 'Japan', task: 'buy', lang }, options).text;
+  for (const text of [/Notice IDs: 3469 \(filed 2014-11-27\)/, /only checked or also replaced\. Both complete the recall/, /A light that works normally does not prove that recall 3469 was done/,
+    /near the mounting nut of the right front strut/, /can also be in recall 3697 \(shift cable\)/]) assert.match(brief('en'), text);
+  for (const text of [/届出番号: 3469（2014年11月27日届出）/, /どちらでもリコールは完了である/, /普通に動いても、リコール3469が済んだ証拠にはならない/, /右前のストラットの、取り付けナットの近く/]) assert.match(brief('ja'), text);
+});
 test('Toyota recall 4522 (DC-DC converter) covers the hybrid Aqua and Sienta built in 2018 only', () => {
   const entry = 'toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter';
   const select = (vehicle, year, market = 'Japan') => selectReferences(data, { vehicle, year: String(year), market });

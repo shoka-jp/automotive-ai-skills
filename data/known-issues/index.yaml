@@ -1989,3 +1989,27 @@ entries:
     files:
       en: daihatsu-tanto-la600s-shift-cable.md
       ja: daihatsu-tanto-la600s-shift-cable.ja.md
+  - id: daihatsu-tanto-la600s-airbag-computer
+    title: Daihatsu Tanto LA600S/LA610S built January to May 2014 — airbag computer recall (airbags may open without a crash)
+    make: Daihatsu
+    platform: LA600S / LA610S
+    models: Tanto
+    years: 2014 (January to May builds)
+    severity: critical
+    tags:
+    - airbag
+    - recall
+    - kei-car
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '3469'
+    filed:
+      '3469': '2014-11-27'
+    source_urls:
+    - https://www.daihatsu.co.jp/info/recall/99222.htm
+    last_verified: '2026-12-23'
+    files:
+      en: daihatsu-tanto-la600s-airbag-computer.md
+      ja: daihatsu-tanto-la600s-airbag-computer.ja.md

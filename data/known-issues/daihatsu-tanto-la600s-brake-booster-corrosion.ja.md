@@ -56,6 +56,6 @@ AIに渡す例（対象・完了を断定しないための質問）:
 
 出典確認日: 2026-10-30（改善済みの表示方法は2026-12-23）。 届出や予定は利用時に再確認してください。購入前の確認事項は本プロジェクトの実務向け整理であり、メーカーの点検手順の転載ではありません。
 
-関連する資料: [リコール3697（2014年4月までに作られたタントのシフトケーブル）](./daihatsu-tanto-la600s-shift-cable.ja.md) · [リコール4470（後に作られたタントの、後輪ドラムブレーキの自動調整機構）](./daihatsu-tanto-la600s-rear-brake-adjuster.ja.md)
+関連する資料: [リコール3697（2014年4月までに作られたタントのシフトケーブル）](./daihatsu-tanto-la600s-shift-cable.ja.md) · [リコール3469（2014年1月〜5月に作られたタントのエアバッグのコンピューター）](./daihatsu-tanto-la600s-airbag-computer.ja.md) · [リコール4470（後に作られたタントの、後輪ドラムブレーキの自動調整機構）](./daihatsu-tanto-la600s-rear-brake-adjuster.ja.md)
 
 [リコール確認スキル](../../skills/vehicle-recall-checker/README.ja.md) · [中古車チェック](../../skills/used-car-inspector/README.ja.md)

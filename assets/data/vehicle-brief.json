@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "library_entry_count": 76,
+  "library_entry_count": 77,
   "profiles": [
     {
       "id": "nbox",
@@ -289,6 +289,7 @@
       "entry_ids": [
         "daihatsu-tanto-la600s-brake-booster-corrosion",
         "daihatsu-tanto-la600s-shift-cable",
+        "daihatsu-tanto-la600s-airbag-computer",
         "daihatsu-tanto-la600s-rear-brake-adjuster"
       ],
       "entry_windows": {
@@ -320,6 +321,22 @@
             "code": "LA610S",
             "years": [
               2013,
+              2014
+            ]
+          }
+        ],
+        "daihatsu-tanto-la600s-airbag-computer": [
+          {
+            "code": "LA600S",
+            "years": [
+              2014,
+              2014
+            ]
+          },
+          {
+            "code": "LA610S",
+            "years": [
+              2014,
               2014
             ]
           }
@@ -5953,6 +5970,51 @@
             "現車確認でシフトレバーのとおりに動いても、リコール3697が済んだ証拠にはならない。ケーブルは後から外れることもある。",
             "3697の番号が入った販売店の記録を求める。作業は、ケーブルの差し込み具合の確認と、必要なときの手直しである。新しい部品は使わないので、明細に何も載っていないこともある。",
             "目印は、改善した時期で違う。2020年10月までの改善では2つ付く。運転席側のドア開口部で、ドアストライカーの近くに貼るNo.3697のステッカーと、車内で車台番号が打刻されている場所の右側（車の前を向いて右）に塗る黄色いペイントである。2020年11月以降の改善では、ペイントだけになる。2026年4月1日以降の改善では、ペイントの代わりに、ダイハツの検索結果の「実施済」が目印になる。同じ番号の、末尾の上にある黄色いペイントは、リコール4471（ブレーキ倍力装置）の目印である。",
+            "購入した年や初度登録年ではなく、製作日で判断する。車台番号が範囲内でも、対象とは限らない。"
+          ]
+        }
+      }
+    },
+    "daihatsu-tanto-la600s-airbag-computer": {
+      "id": "daihatsu-tanto-la600s-airbag-computer",
+      "severity": "critical",
+      "evidence_type": "recall",
+      "campaign_ids": [
+        "3469"
+      ],
+      "source_urls": [
+        "https://www.daihatsu.co.jp/info/recall/99222.htm"
+      ],
+      "last_verified": "2026-12-23",
+      "filed": {
+        "3469": "2014-11-27"
+      },
+      "localized": {
+        "en": {
+          "title": "Daihatsu Tanto LA600S/LA610S built January to May 2014 — airbag computer recall (airbags may open without a crash)",
+          "path": "data/known-issues/daihatsu-tanto-la600s-airbag-computer.html",
+          "scope": "- **Vehicles:** Recall 3469 (filed 2014-11-27) covers 40,506 cars, all of them Tantos: DBA-LA600S (33,280) and DBA-LA610S (7,226).\n- **Engines/components:** Airbags: the control computer, which decides whether they open, and the acceleration sensor inside it.\n- **Production window:** Both types 2014-01-09 to 2014-05-27, chassis numbers LA600S-0046396 to LA600S-0131651 and LA610S-0009070 to LA610S-0026530. Daihatsu notes that the ranges include cars that are not covered, and that the production period differs from the time of purchase.\n- **Markets:** Japan. Tantos built before or after these dates have no row.",
+          "issue": "An airbag can open without a crash. The command for it comes from a computer with a sensor that measures how suddenly the car slows down. In some of these computers the sensor was badly made: the circuit for the opening signal can crack, and the computer then gives the signal by mistake.",
+          "checks": [
+            "First, before any test drive, enter the chassis number in Daihatsu's recall lookup and look for recall 3469. It lists Tantos built from 9 January to 27 May 2014, in which an airbag can open without a crash. If it is open, the work is free. This project's advice: have it done before you drive the car or take it over.",
+            "Ask for the dealer record with the number 3469, and whether the airbag computer was only checked or also replaced. Both complete the recall.",
+            "Watch the airbag warning light when the ignition is switched on: it should come on and go out again. If it stays on or never comes on at all, have a dealer check the car before you drive it. A light that works normally does not prove that recall 3469 was done. This is this project's advice.",
+            "The marks depend on the date of the repair. Up to October 2020, a finished car got two: a sticker with the number 3469 in the driver's door opening, near the door striker, and yellow paint in the engine bay, near the mounting nut of the right front strut. Repairs from November 2020 on left only the paint. For a repair done since 2026-04-01, Daihatsu uses \"実施済\" (done) in its lookup instead.",
+            "A Tanto built from 9 January to 14 April 2014 can also be in recall 3697 (shift cable). A record for one recall says nothing about the other, so ask for the numbers.",
+            "Go by the build date and not by the year of purchase or first registration. A chassis number inside a range is not proof that the car is covered."
+          ]
+        },
+        "ja": {
+          "title": "ダイハツ タント LA600S/LA610S（2014年1月〜5月製） — エアバッグのコンピューターのリコール（衝突していないのにエアバッグが開くおそれ）",
+          "path": "data/known-issues/daihatsu-tanto-la600s-airbag-computer.ja.html",
+          "scope": "- **車種:** リコール3469（2014年11月27日届出）の対象は40,506台で、すべてタントです。DBA-LA600Sが33,280台、DBA-LA610Sが7,226台です。\n- **エンジン/部位:** エアバッグ。開くかどうかを決めるコンピューターと、その中の加速度センサー。\n- **生産時期:** 2型式とも2014年1月9日〜5月27日で、車台番号はLA600S-0046396〜LA600S-0131651とLA610S-0009070〜LA610S-0026530です。範囲に対象でない車も含まれることと、製作期間が購入の時期と違うことは、ダイハツのページに注記があります。\n- **仕向け:** 日本。この期間より前や後に作られたタントは載っていません。",
+          "issue": "ぶつかっていないのに、エアバッグが開くおそれがあります。開く合図を出すのは、車が急に減速したことをセンサーで測るコンピューターです。このコンピューターの一部は、センサーの作り方に問題があります。合図を送る回路に亀裂が入り、間違った合図を出すことがあります。",
+          "checks": [
+            "まず、試乗の前に、ダイハツのリコール等情報対象車両検索に車台番号を入力し、リコール3469を探す。対象は、2014年1月9日〜5月27日に作られたタントで、衝突していないのにエアバッグが開くおそれがある。未実施なら、作業は無料である。本プロジェクトの助言：乗る前、引き渡しを受ける前に直してもらう。",
+            "3469の番号が入った販売店の記録を求め、コンピューターを確認しただけか、交換もしたかを聞く。どちらでもリコールは完了である。",
+            "電源を入れたときに、エアバッグの警告灯を見る。いったんついて、消えるのが普通である。ついたままのとき、一度もつかないときは、走らせる前に販売店で点検を受ける。普通に動いても、リコール3469が済んだ証拠にはならない。これは本プロジェクトの助言である。",
+            "目印は、改善した時期で違う。2020年10月までの改善では2つ付く。運転席側のドア開口部で、ドアストライカーの近くに貼るNo.3469のステッカーと、エンジンルームの右前のストラットの、取り付けナットの近くに塗る黄色いペイントである。2020年11月以降の改善では、ペイントだけになる。2026年4月1日以降の改善では、ペイントの代わりに、ダイハツの検索結果の「実施済」が目印になる。",
+            "2014年1月9日〜4月14日に作られたタントは、リコール3697（シフトケーブル）の対象でもありうる。1つのリコールの記録は、もう1つが済んだ証拠にならない。番号で確かめる。",
             "購入した年や初度登録年ではなく、製作日で判断する。車台番号が範囲内でも、対象とは限らない。"
           ]
         }

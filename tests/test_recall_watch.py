@@ -363,13 +363,14 @@ class Matching(unittest.TestCase):
 
     def test_daihatsu_rows_match_the_tanto_profile(self):
         # Rear drum brake adjuster (4470) and brake booster (4471): filed on the same day, for builds that follow on from each other.
-        # Shift cable (3697): the first months only.
+        # Shift cable (3697) and airbag computer (3469): the first months only.
         daihatsu = lambda code, start, end: {**self.row(code, start, end), 'maker': 'ダイハツ'}
         campaigns = rw.indexed_campaigns(rw.repo_index())
         for number, entry, rows in (
             ('4471', 'daihatsu-tanto-la600s-brake-booster-corrosion', [daihatsu('DBA-LA600S', '2013-09-26', '2016-10-04'), daihatsu('DBA-LA610S', '2013-09-27', '2016-10-04')]),
             ('4470', 'daihatsu-tanto-la600s-rear-brake-adjuster', [daihatsu('DBA-LA600S', '2016-11-02', '2017-05-18'), daihatsu('DBA-LA610S', '2016-11-08', '2017-05-30')]),
-            ('3697', 'daihatsu-tanto-la600s-shift-cable', [daihatsu('DBA-LA600S', '2013-09-26', '2014-04-14'), daihatsu('DBA-LA610S', '2013-09-27', '2014-04-14')])):
+            ('3697', 'daihatsu-tanto-la600s-shift-cable', [daihatsu('DBA-LA600S', '2013-09-26', '2014-04-14'), daihatsu('DBA-LA610S', '2013-09-27', '2014-04-14')]),
+            ('3469', 'daihatsu-tanto-la600s-airbag-computer', [daihatsu('DBA-LA600S', '2014-01-09', '2014-05-27'), daihatsu('DBA-LA610S', '2014-01-09', '2014-05-27')])):
             hits = rw.match_profiles(rows, self.profiles)
             self.assertEqual([(h['profile'], h['code'], h['overlap']) for h in hits], [('tanto', 'LA600S', True), ('tanto', 'LA610S', True)], number)
             for hit in hits:
