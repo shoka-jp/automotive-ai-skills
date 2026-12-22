@@ -241,8 +241,8 @@ try {
       ['aqua', 'NHP10H', '2020', lang === 'ja' ? 'サービスキャンペーン（リコールではありません）' : 'Service campaign — not a recall', 1],
       // Parking brake recall 3905 and wiring recall 4327.
       ['prius-50', 'ZVW51', '2016', '3905', 2],
-      // Fuel-pump recall 5423 and its rework recall 5823.
-      ['fit-gk-gp', 'GP5', '2018', '5823', 2],
+      // Fuel-pump recall 5423, its rework recall 5823 and brake measure 683.
+      ['fit-gk-gp', 'GP5', '2018', '5823', 3],
     ]) {
       await page.selectOption('#vehicle', vehicle);
       await page.selectOption('#code', code);
