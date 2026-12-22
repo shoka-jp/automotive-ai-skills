@@ -1,13 +1,13 @@
-# Nissan Serena C26 — ECO motor bearing recall
+# Nissan Serena C26/FC26/NC26/FNC26 — ECO motor bearing recall (engine may stop, fire risk)
 
 **English** | [日本語](./nissan-serena-c26-eco-motor-bearing.ja.md)
 
 ## Scope
 
-- **Vehicles:** ECO-motor idle-stop cars in the C26/FC26/NC26/FNC26 rows of recall 5268. The C26 family name alone is not enough to establish eligibility.
+- **Vehicles:** ECO-motor idle-stop cars in the C26/FC26/NC26/FNC26 rows of recall 5268 (filed 2023-01-27): C26 27,934 vehicles, FC26 70,181, NC26 14,193 and FNC26 28,046. Together with the Nissan X-Trail and the Suzuki Landy, the recall covers 277,462 vehicles. The C26 family name alone is not enough to establish eligibility.
 - **Engines/components:** ECO motor internal bearings and seals.
 - **Production window:** C26: 2010-09-20 to 2012-06-30; FC26: 2010-11-15 to 2012-06-30; NC26: 2010-09-20 to 2016-06-16; FNC26: 2010-10-28 to 2016-06-17. Each requires chassis confirmation.
-- **Markets:** Japan. Do not substitute these rows for HC26/HFC26, later Serenas, or the separate X-Trail rows.
+- **Markets:** Japan. Do not substitute these rows for HC26/HFC26, which have their own ECO motor recall (5269), for later Serenas, or for the separate X-Trail rows.
 
 ## The issue
 
@@ -29,13 +29,14 @@ The cited manufacturer information does not establish a failure probability for 
 ## Fix and cost
 
 - **Repair:** Confirm both interim and final actions with Nissan. The announced final remedy is a revised ECO motor; parts scheduling can change. Do not turn a temporary heat-shield installation into an “all work completed” statement.
-- **Typical cost:** Japan: confirm individual eligibility and the current remedy terms with the dealer first. No verified general retail price is supplied. Do not promise that all associated repairs are free; obtain an itemized quote for work outside the remedy.
+- **Typical cost:** Nissan's general recall page describes recall repairs as free of charge. Japan: confirm individual eligibility and the current remedy terms with the dealer first. No verified general retail price is supplied. Do not promise that all associated repairs are free; obtain an itemized quote for work outside the remedy.
 
 ## Buyer checklist
 
-- Read the model code, not only the vehicle name, and obtain the current chassis-specific result.
+- Read the model code, not only the vehicle name, and obtain the current chassis-specific result. Nissan's lookup shows a repair done since 2026-04-01 as "実施済" (done).
 - Ask separately whether the heat shield was fitted and whether the revised motor was installed.
-- Confirm current parts and appointment availability with the dealer instead of relying on an old schedule.
+- Do not take the repair mark as proof of the new motor. For repairs before 2026-04-01, Nissan's drawing shows a white sticker to the right of the model number plate, but it does not say whether the sticker comes with the heat shield or only with the motor. Recall 5379 uses the same sticker.
+- Compare the build month with Nissan's plan for the new motor in these Serenas, last updated on 2026-02-25: built September 2010 to November 2011 in the second half of 2025; December 2011 to November 2013 in the first half of 2026; from December 2013 in the second half of 2026. The plan can change, so confirm current parts and appointment availability with the dealer.
 
 Example prompt for an evidence-based check:
 
@@ -45,9 +46,14 @@ Example prompt for an evidence-based check:
 
 ## Sources
 
-- [Nissan: recall 5268, 2023-01-27; includes subsequent parts-supply updates](https://www.nissan.co.jp/RECALL/DATA/report5268.html)
+- [Nissan: recall 5268, 2023-01-27; includes subsequent parts-supply updates](https://www.nissan.co.jp/RECALL/DATA/report5268.html) and its [drawing with the mark](https://www.nissan.co.jp/RECALL/DATA/figure5268.html)
+- [Suzuki: Landy, the same recall 5268](https://www.suzuki.co.jp/recall/car/2023/0127a/)
+- [Nissan: recall information (free repairs, how a finished repair is shown)](https://www.nissan.co.jp/RECALL/)
+- [MLIT recall search: recall 5268](https://renrakuda.mlit.go.jp/renrakuda/ris-detail-car.html?selCarTp=1&model_name=DBA-FC26&id=3009129)
 - [Consumer Affairs Agency: ECO motor recall listing](https://www.recall.caa.go.jp/result/detail.php?rcl=00000030366&screenkbn=03)
 
-Sources checked: 2026-10-30. Recheck notices and schedules when using this entry. The buyer checklist is this project’s verification workflow, not a reproduction of a factory inspection procedure.
+Sources checked: 2026-12-23. The rows of Nissan's and Suzuki's pages add up to MLIT's total of 277,462. Recheck notices and schedules when using this entry. The buyer checklist is this project’s verification workflow, not a reproduction of a factory inspection procedure.
+
+Related entries: [recall 5269, ECO motor of the hybrid types HC26 and HFC26](./nissan-serena-c26-hybrid-eco-motor-bearing.md) · [recall 5379, alternator pulley of cars without idling stop](./nissan-serena-c26-alternator-pulley.md)
 
 [Vehicle Recall Checker](../../skills/vehicle-recall-checker/) · [Used Car Inspector](../../skills/used-car-inspector/)

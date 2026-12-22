@@ -1074,6 +1074,40 @@ test('a listed code of a car that was not found is named, not chosen, because ma
   }
   assert.equal(makeBrief(data, { vehicle: 'other', code: 'ZVW30', market: 'Japan', task: 'buy' }, options).notes.length, 1);
 });
+test('Serena recall 5269 (ECO motor) covers the hybrid types HC26 and HFC26 only, and its sister recall 5268 the four others', () => {
+  const hybrid = 'nissan-serena-c26-hybrid-eco-motor-bearing', motor = 'nissan-serena-c26-eco-motor-bearing', stay = 'nissan-serena-c26-back-door-gas-stay';
+  const select = (vehicle, year) => selectReferences(data, { vehicle, year: String(year), market: 'Japan' });
+  // Only these two are compared, so that other recalls of the same cars can join the profile.
+  const ids = rows => rows.map(x => x.id).filter(id => [hybrid, motor].includes(id));
+  // Rows: HC26 2012-06-15 to 2016-06-17, HFC26 2012-07-03 to 2016-06-21.
+  for (const type of ['DAA-HC26', 'DAA-HFC26']) {
+    for (const year of [2012, 2014, 2016]) {
+      const r = select(type, year);
+      assert.deepEqual([ids(r.references), ids(r.omitted)], [[hybrid], [motor]], type + '/' + year);
+    }
+    for (const year of [2011, 2017]) assert.equal(select(type, year).status, 'outside-years', type + '/' + year);
+  }
+  for (const type of ['DBA-C26', 'DBA-FC26', 'DBA-NC26', 'DBA-FNC26']) {
+    const r = select(type, 2012);
+    assert.deepEqual([ids(r.references), ids(r.omitted)], [[motor], [hybrid]], type);
+  }
+  for (const type of ['DBA-FPC26', 'DBA-FNPC26']) assert.deepEqual(ids(select(type, 2016).references), [], type);
+  // The gas stay rows of the HC26 end in 2015; only the ECO motor recall reaches 2016.
+  assert.ok(!select('DAA-HC26', 2016).references.some(x => x.id === stay));
+  for (const name of ['SHC26', 'DAA-SHC26']) assert.equal(resolveProfile(data, name), null, 'must not guess: ' + name);
+  // The two notices differ in the interim repair, the fire risk and the plan for the new motor.
+  const en = makeBrief(data, { vehicle: 'DAA-HFC26', year: '2015', market: 'Japan', task: 'buy' }, options);
+  for (const text of [/Notice IDs: 5269/, /The notice for 5269 names no fire and no interim repair/, /A record about a heat shield does not fit this recall/,
+    /from November 2014 in the first half of 2027/, /a flashing idling-stop indicator, the charge warning light, or an unusual noise/, /### Not attached[\s\S]*\(notice 5268\)/]) assert.match(en.text, text);
+  const ja = makeBrief(data, { vehicle: 'DAA-HC26', year: '2013', market: 'Japan', task: 'recall', lang: 'ja' }, options);
+  for (const text of [/届出番号: 5269/, /遮熱カバーの記録は、このリコールのものではない/, /2014年11月以降が2027年前半/]) assert.match(ja.text, text);
+  const sister = makeBrief(data, { vehicle: 'DBA-FC26', year: '2011', market: 'Japan', task: 'buy' }, options);
+  for (const text of [/Notice IDs: 5268/, /from December 2013 in the second half of 2026/, /does not say whether the sticker comes with the heat shield or only with the motor/]) {
+    assert.match(sister.text, text);
+  }
+  assert.doesNotMatch(sister.text, /Notice IDs: 5269/);
+  assert.equal(selectReferences(data, { vehicle: 'DAA-HFC26', year: '2015', market: 'other' }).references.length, 0);
+});
 test('Serena recalls 5268 (cars with idling stop) and 5379 (cars without it) keep their own codes and years', () => {
   const motor = 'nissan-serena-c26-eco-motor-bearing', pulley = 'nissan-serena-c26-alternator-pulley';
   // Only these two are compared, so that other recalls of the same cars can join the profile.

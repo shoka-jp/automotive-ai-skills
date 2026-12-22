@@ -2,7 +2,7 @@
 
 [English](./README.md) | **日本語**
 
-**車種別の既知問題と確認事項を47件**収録しています。対象の型式・製作時期・仕向けを確認し、AIへの質問や購入前の確認に使うための資料です。
+**車種別の既知問題と確認事項を48件**収録しています。対象の型式・製作時期・仕向けを確認し、AIへの質問や購入前の確認に使うための資料です。
 
 各エントリは「1つのプラットフォーム(車種/世代/エンジン)の1つの問題」を1つのMarkdownファイルで記述します。AIとの会話にスキルと一緒に貼り付けて使うことも、購入検討者・オーナーがそのまま読むこともできます。
 
@@ -45,7 +45,7 @@
 | [N-BOX 燃料ポンプ](./honda-nbox-jf3-jf4-fuel-pump.ja.md)([EN](./honda-nbox-jf3-jf4-fuel-pump.md)) | 日本仕様・JF3/JF4（2017〜2020年の指定製作範囲） | 致命的 |
 | [ワゴンR エバポレータ漏れ](./suzuki-wagon-r-mh23s-evaporator-leak.ja.md)([EN](./suzuki-wagon-r-mh23s-evaporator-leak.md)) | 日本仕様・MH23S（2008〜2012年の指定製作範囲） | 重大 |
 | [タント ブレーキブースタ腐食](./daihatsu-tanto-la600s-brake-booster-corrosion.ja.md)([EN](./daihatsu-tanto-la600s-brake-booster-corrosion.md)) | 日本仕様・LA600S/LA610S（2013〜2016年の指定製作範囲） | 致命的 |
-| [セレナ ECOモータ軸受](./nissan-serena-c26-eco-motor-bearing.ja.md)([EN](./nissan-serena-c26-eco-motor-bearing.md)) | 日本仕様・C26/FC26/NC26/FNC26（2010〜2016年、型式別に異なる） | 致命的 |
+| [日産 セレナ C26/FC26/NC26/FNC26 — ECOモーターのベアリングのリコール（エンジン停止・火災のおそれ）](./nissan-serena-c26-eco-motor-bearing.ja.md)([EN](./nissan-serena-c26-eco-motor-bearing.md)) | 日本仕様・C26/FC26/NC26/FNC26（2010〜2016年、型式別に異なる） | 致命的 |
 | [CX-5 インジェクタ気密・オイルストレーナ](./mazda-cx5-ke2-injector-seal-oil-strainer.ja.md)([EN](./mazda-cx5-ke2-injector-seal-oil-strainer.md)) | 日本仕様・KE2FW/KE2AW（2012〜2016年、届出3997の不具合(1)該当車） | 致命的 |
 | [トヨタ アクア NHP10/NHP10H — ブレーキアクチュエータのサービスキャンペーン](./toyota-aqua-nhp10-brake-actuator.ja.md)([EN](./toyota-aqua-nhp10-brake-actuator.md)) | 日本仕様：NHP10 / NHP10H（正確な製作範囲は本文参照） | 致命的 |
 | [トヨタ プリウス ZVW50/ZVW51/ZVW55 — 駐車ブレーキケーブルのリコール](./toyota-prius-zvw50-parking-brake.ja.md)([EN](./toyota-prius-zvw50-parking-brake.md)) | 日本仕様：ZVW50 / ZVW51 / ZVW55（正確な製作範囲は本文参照） | 致命的 |
@@ -77,6 +77,7 @@
 | [マツダ RX-8 SE3P — 燃料ポンプのパイプと前輪ロアアームのボールジョイントのリコール（火災・走行不能のおそれ）](./mazda-rx8-se3p-fuel-pump-ball-joint.ja.md)([EN](./mazda-rx8-se3p-fuel-pump-ball-joint.md)) | 日本仕様：SE3P（LA-・ABA-。2003〜2008年。燃料ポンプは2008年2月製まで、ボールジョイントは2004年5月製まで。正確な製作範囲は本文参照） | 致命的 |
 | [スズキ ワゴンR MH23S（四輪駆動車） — ドライブシャフトのリコール（走れなくなる・駐車中に動き出すおそれ）](./suzuki-wagon-r-mh23s-4wd-drive-shaft.ja.md)([EN](./suzuki-wagon-r-mh23s-4wd-drive-shaft.md)) | 日本仕様：MH23Sの四輪駆動車（2008年9月〜2009年10月製。パレット・アルト・アルト ラパン・MRワゴン・Kei・セルボ、日産のモコ・ピノ、マツダのAZ-ワゴン・キャロル・スピアーノも載っている。正確な製作範囲は本文参照） | 致命的 |
 | [ホンダ N-BOX JF5/JF6 — ブレーキ制御プログラムの改善対策（始動直後にペダルが重くなるおそれ）](./honda-nbox-jf5-jf6-vsa-brake-program.ja.md)([EN](./honda-nbox-jf5-jf6-vsa-brake-program.md)) | 日本仕様：JF5 / JF6（2023年9月〜2024年11月製。対象の交換修理用部品11個が付いた車を含む。正確な製作範囲は本文参照） | 致命的 |
+| [日産 セレナ C26系 スマートシンプルハイブリッド車（HC26/HFC26） — ECOモーターのリコール（エンジン停止のおそれ）](./nissan-serena-c26-hybrid-eco-motor-bearing.ja.md)([EN](./nissan-serena-c26-hybrid-eco-motor-bearing.md)) | 日本仕様：セレナ HC26 / HFC26（2012年6月〜2016年6月製。スズキ ランディ SHC26も載っている。正確な製作範囲は本文参照） | 致命的 |
 
 *(この一覧は手動管理です — エントリ追加のPRでは同時にこの表にも行を追加してください。)*
 

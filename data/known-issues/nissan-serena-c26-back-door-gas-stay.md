@@ -38,7 +38,7 @@ The cited pages give no number of reported defects or accidents, so this entry c
 - Whatever the build date, enter the chassis number in Nissan's recall lookup and look for recall 3803. Nissan later added 573 vehicles to this recall, and its list does not say which models they are. A repair done since 2026-04-01 is shown there as "実施済" (done).
 - For an earlier repair, Nissan's drawing shows a mark: a silver sticker to the right of the model number plate. It does not prove this repair. Other Serena C26 recalls, such as 3248 and 3476, use the same sticker in the same place, and the drawing does not say whether the interim step gets one too. If it is missing and the lookup does not show "実施済", treat the repair as open until a dealer record proves it.
 - Ask for the dealer record of recall 3803, and check that it says the stays were replaced with improved parts. "Inspected, no problem" is only the interim step.
-- In the same lookup, look for three more recalls about faults that can stop the engine: 5268 (ECO motor of C26, FC26, NC26 and FNC26), 5269 (ECO motor of HC26 and HFC26) and 5379 (alternator of cars without idling stop, all types except HC26 and HFC26). This project has entries for 5268 and 5379. A record for one recall says nothing about the others.
+- In the same lookup, look for three more recalls about faults that can stop the engine: 5268 (ECO motor of C26, FC26, NC26 and FNC26), 5269 (ECO motor of HC26 and HFC26) and 5379 (alternator of cars without idling stop, all types except HC26 and HFC26). This project has an entry for each of them. A record for one recall says nothing about the others.
 
 Example prompt for an evidence-based check:
 
@@ -60,6 +60,6 @@ Example prompt for an evidence-based check:
 
 Sources checked: 2026-12-23. MLIT's page and the makers' pages agree on all types and chassis ranges. MLIT's page gives no dates or counts per row, so those rest on the makers' pages alone. Nissan's list of corrected recalls names 3803: 573 vehicles were added, and the total rose from 727,012 to 727,585. The notice pages already use the new total but do not mention the change. Nissan's rows still add up to 704,401, while its own total says 704,501, the figure that fits 727,585. So the row counts are probably 100 short somewhere, and it could be a Serena row. None of the notice pages mentions service parts. Recheck current official status before relying on this entry. Buyer questions are this project's evidence-review workflow.
 
-Related entries: [recall 5268, Serena C26 with idling stop](./nissan-serena-c26-eco-motor-bearing.md) · [recall 5379, Serena C26 without idling stop](./nissan-serena-c26-alternator-pulley.md)
+Related entries: [recall 5268, ECO motor of the C26, FC26, NC26 and FNC26](./nissan-serena-c26-eco-motor-bearing.md) · [recall 5269, ECO motor of the HC26 and HFC26](./nissan-serena-c26-hybrid-eco-motor-bearing.md) · [recall 5379, alternator pulley of cars without idling stop](./nissan-serena-c26-alternator-pulley.md)
 
 [Recall checks](../../skills/vehicle-recall-checker/) · [Used-car inspection](../../skills/used-car-inspector/)

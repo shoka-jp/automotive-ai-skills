@@ -2,7 +2,7 @@
 
 **English** | [日本語](./README.ja.md)
 
-A collection of **47 model-specific issue and verification entries**. Match the platform, production period, and market before using them to inform an AI conversation or a pre-purchase check.
+A collection of **48 model-specific issue and verification entries**. Match the platform, production period, and market before using them to inform an AI conversation or a pre-purchase check.
 
 Each entry is one Markdown file describing one issue on one platform (model/generation/engine). Entries are designed to be pasted into an AI session alongside a skill, or read directly by a buyer or owner.
 
@@ -45,7 +45,7 @@ Japanese-language entries are welcome — use [`TEMPLATE.ja.md`](./TEMPLATE.ja.m
 | [N-BOX fuel pump](./honda-nbox-jf3-jf4-fuel-pump.md) | Japan: N-BOX JF3 / JF4; 2017-2020 (listed DBA/6BA chassis subranges only) | Critical | [あり](./honda-nbox-jf3-jf4-fuel-pump.ja.md) |
 | [Wagon R evaporator leak](./suzuki-wagon-r-mh23s-evaporator-leak.md) | Japan: Wagon R MH23S; 2008-2012 (specified production subranges only) | Major | [あり](./suzuki-wagon-r-mh23s-evaporator-leak.ja.md) |
 | [Tanto brake booster corrosion](./daihatsu-tanto-la600s-brake-booster-corrosion.md) | Japan: Tanto LA600S / LA610S; 2013-2016 (specified production ranges only) | Critical | [あり](./daihatsu-tanto-la600s-brake-booster-corrosion.ja.md) |
-| [Serena ECO motor bearing](./nissan-serena-c26-eco-motor-bearing.md) | Japan: Serena C26 / FC26 / NC26 / FNC26; 2010-2016 (model-code-specific production ranges) | Critical | [あり](./nissan-serena-c26-eco-motor-bearing.ja.md) |
+| [Nissan Serena C26/FC26/NC26/FNC26 — ECO motor bearing recall (engine may stop, fire risk)](./nissan-serena-c26-eco-motor-bearing.md) | Japan: Serena C26 / FC26 / NC26 / FNC26; 2010-2016 (model-code-specific production ranges) | Critical | [あり](./nissan-serena-c26-eco-motor-bearing.ja.md) |
 | [CX-5 injector sealing / oil strainer](./mazda-cx5-ke2-injector-seal-oil-strainer.md) | Japan: CX-5 KE2FW / KE2AW diesel; 2012-2016 (campaign envelope; item (1) is a subset) | Critical | [あり](./mazda-cx5-ke2-injector-seal-oil-strainer.ja.md) |
 | [Toyota Aqua NHP10/NHP10H — brake actuator service campaign](./toyota-aqua-nhp10-brake-actuator.md) | Japan: NHP10 / NHP10H; 2011-2021; NHP10H from 2017 (listed subranges only) | Critical | [あり](./toyota-aqua-nhp10-brake-actuator.ja.md) |
 | [Toyota Prius ZVW50/ZVW51/ZVW55 — parking brake cable recall](./toyota-prius-zvw50-parking-brake.md) | Japan: ZVW50 / ZVW51 / ZVW55; 2015-2016 (listed subranges only) | Critical | [あり](./toyota-prius-zvw50-parking-brake.ja.md) |
@@ -77,6 +77,7 @@ Japanese-language entries are welcome — use [`TEMPLATE.ja.md`](./TEMPLATE.ja.m
 | [Mazda RX-8 SE3P — recall of the fuel pump pipe and the front lower arm ball joints (fire risk, car may become undrivable)](./mazda-rx8-se3p-fuel-pump-ball-joint.md) | Japan: SE3P (LA- and ABA-); 2003-2008 (fuel pump: builds to February 2008; ball joints: builds to May 2004) | Critical | [あり](./mazda-rx8-se3p-fuel-pump-ball-joint.ja.md) |
 | [Suzuki Wagon R MH23S with four-wheel drive — drive shaft recall (car may lose drive or move while parked)](./suzuki-wagon-r-mh23s-4wd-drive-shaft.md) | Japan: MH23S with four-wheel drive; 2008-2009 (September 2008 to October 2009 builds; the recall also lists the Palette, Alto, Alto Lapin, MR Wagon, Kei, Cervo, Nissan Moco and Pino, and Mazda AZ-Wagon, Carol and Spiano) | Critical | [あり](./suzuki-wagon-r-mh23s-4wd-drive-shaft.ja.md) |
 | [Honda N-BOX JF5/JF6 — brake control program, improvement measure (pedal may need more force just after starting)](./honda-nbox-jf5-jf6-vsa-brake-program.md) | Japan: JF5 / JF6; 2023-2024 (September 2023 to November 2024 builds; also cars fitted with one of 11 service parts) | Critical | [あり](./honda-nbox-jf5-jf6-vsa-brake-program.ja.md) |
+| [Nissan Serena C26 Smart Simple Hybrid (HC26/HFC26) — ECO motor recall (engine may stop)](./nissan-serena-c26-hybrid-eco-motor-bearing.md) | Japan: Serena HC26 / HFC26; 2012-2016 (June 2012 to June 2016 builds; the recall also lists the Suzuki Landy SHC26) | Critical | [あり](./nissan-serena-c26-hybrid-eco-motor-bearing.ja.md) |
 
 *(This index is maintained by hand — add your entry to the table in the same PR.)*
 

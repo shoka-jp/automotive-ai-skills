@@ -237,7 +237,7 @@ entries:
       en: daihatsu-tanto-la600s-brake-booster-corrosion.md
       ja: daihatsu-tanto-la600s-brake-booster-corrosion.ja.md
   - id: nissan-serena-c26-eco-motor-bearing
-    title: Nissan Serena C26 — ECO motor bearing recall
+    title: Nissan Serena C26/FC26/NC26/FNC26 — ECO motor bearing recall (engine may stop, fire risk)
     make: Nissan
     platform: Serena C26 / FC26 / NC26 / FNC26
     models: ECO-motor idle-stop Serena C26, FC26, NC26, FNC26
@@ -257,7 +257,7 @@ entries:
     source_urls:
     - https://www.nissan.co.jp/RECALL/DATA/report5268.html
     - https://www.recall.caa.go.jp/result/detail.php?rcl=00000030366&screenkbn=03
-    last_verified: '2026-10-30'
+    last_verified: '2026-12-23'
     files:
       en: nissan-serena-c26-eco-motor-bearing.md
       ja: nissan-serena-c26-eco-motor-bearing.ja.md
@@ -1049,3 +1049,30 @@ entries:
     files:
       en: honda-nbox-jf5-jf6-vsa-brake-program.md
       ja: honda-nbox-jf5-jf6-vsa-brake-program.ja.md
+  - id: nissan-serena-c26-hybrid-eco-motor-bearing
+    title: Nissan Serena C26 Smart Simple Hybrid (HC26/HFC26) — ECO motor recall (engine may stop)
+    make: Nissan
+    platform: Serena HC26 / HFC26
+    models: Serena HC26 and HFC26 with the Smart Simple Hybrid system (the recall also lists the Suzuki Landy SHC26)
+    years: 2012-2016 (June 2012 to June 2016)
+    severity: critical
+    tags:
+    - electrical
+    - eco-motor
+    - hybrid
+    - stalling
+    - recall
+    - minivan
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '5269'
+    source_urls:
+    - https://www.nissan.co.jp/RECALL/DATA/report5269.html
+    - https://www.suzuki.co.jp/recall/car/2023/0127b/
+    - https://www.nissan.co.jp/RECALL/
+    last_verified: '2026-12-23'
+    files:
+      en: nissan-serena-c26-hybrid-eco-motor-bearing.md
+      ja: nissan-serena-c26-hybrid-eco-motor-bearing.ja.md

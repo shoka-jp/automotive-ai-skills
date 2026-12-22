@@ -176,7 +176,8 @@ profiles:
   - FNPC26
   market: Japan
   variants:
-  # Outer years of recalls 3803 (all eight codes), 5268 (C26, FC26, NC26 and FNC26) and 5379 (all codes except HC26 and HFC26).
+  # Outer years of recalls 3803 (all eight codes), 5268 (C26, FC26, NC26 and FNC26), 5269 (HC26 and HFC26)
+  # and 5379 (all codes except HC26 and HFC26).
   - code: C26
     years:
     - 2010
@@ -196,7 +197,7 @@ profiles:
   - code: HC26
     years:
     - 2012
-    - 2015
+    - 2016
   - code: HFC26
     years:
     - 2012
@@ -212,6 +213,7 @@ profiles:
   entry_ids:
   - nissan-serena-c26-back-door-gas-stay
   - nissan-serena-c26-eco-motor-bearing
+  - nissan-serena-c26-hybrid-eco-motor-bearing
   - nissan-serena-c26-alternator-pulley
   entry_windows:
     # 3803 rows: from 2010-11-15 (HC26 and HFC26 from July 2012, FPC26 and FNPC26 from 2015-11-10); FC26 to 2012-06-30,
@@ -266,6 +268,16 @@ profiles:
     - code: FNC26
       years:
       - 2010
+      - 2016
+    # 5269 rows: HC26 2012-06-15 to 2016-06-17, HFC26 2012-07-03 to 2016-06-21.
+    nissan-serena-c26-hybrid-eco-motor-bearing:
+    - code: HC26
+      years:
+      - 2012
+      - 2016
+    - code: HFC26
+      years:
+      - 2012
       - 2016
     # 5379 rows: C26 and NC26 2010-11-24 to mid-June 2016, FC26 2011-02-07 to 2011-07-02, FNC26 2011-02-07 to 2011-06-29,
     # FPC26 and FNPC26 2015-11-10 to mid-June 2016.

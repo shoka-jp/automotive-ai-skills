@@ -7,7 +7,7 @@
 - **Vehicles:** Recall 5379 (filed 2023-09-28) covers 48,360 vehicles, all without idling stop (the function that switches the engine off at a standstill). The Serena rows are DBA-C26 (26,226 vehicles), DBA-FC26 (7,070), DBA-NC26 (6,299), DBA-FPC26 (4,051), DBA-FNC26 (886) and DBA-FNPC26 (870), together 45,402. The other 2,958 are Suzuki Landys, which Nissan supplied to Suzuki: DBA-SC26 (2,398) and DBA-SNC26 (560).
 - **Engines/components:** The alternator (the car's generator), specifically the one-way clutch inside its pulley.
 - **Production window:** 2010-11-24 to 2016-06-17 overall. Serena C26 2010-11-24 to 2016-06-17; NC26 2010-11-24 to 2016-06-15; FC26 2011-02-07 to 2011-07-02; FNC26 2011-02-07 to 2011-06-29; FPC26 2015-11-10 to 2016-06-16; FNPC26 2015-11-10 to 2016-06-17. Landy SC26 2010-12-10 to 2016-06-15; SNC26 2010-12-10 to 2016-05-17. Nissan says that the chassis ranges include vehicles that are not covered, and that the production period differs from the time of purchase.
-- **Markets:** Japan. The recall is not for cars with idling stop. Their ECO motor has recalls of its own: 5268 (C26, FC26, NC26, FNC26) and 5269 (HC26, HFC26; no entry here yet). The later Serena C27 has no row.
+- **Markets:** Japan. The recall is not for cars with idling stop. Their ECO motor has recalls of its own: 5268 (C26, FC26, NC26, FNC26) and 5269 (HC26, HFC26). The later Serena C27 has no row.
 
 ## The issue
 
@@ -59,6 +59,6 @@ Example prompt for an evidence-based check:
 
 Sources checked: 2026-12-23. MLIT's page agrees with Nissan's page on the six Serena rows and with Suzuki's page on the two Landy rows (type and chassis range), and the makers' rows add up to MLIT's total of 48,360. MLIT's page gives no dates or counts per row, so those rest on the makers' pages alone. No page mentions a correction or service parts. Recheck current official status before relying on this entry. Buyer questions are this project's evidence-review workflow.
 
-Related entries: [recall 5268, Serena C26 with idling stop](./nissan-serena-c26-eco-motor-bearing.md) · [recall 5912, eK Wagon and Dayz](./mitsubishi-ek-nissan-dayz-alternator-pulley.md)
+Related entries: [recall 5268, Serena C26 with idling stop](./nissan-serena-c26-eco-motor-bearing.md) · [recall 5269, Serena C26 with the hybrid system](./nissan-serena-c26-hybrid-eco-motor-bearing.md) · [recall 5912, eK Wagon and Dayz](./mitsubishi-ek-nissan-dayz-alternator-pulley.md)
 
 [Recall checks](../../skills/vehicle-recall-checker/) · [Used-car inspection](../../skills/used-car-inspector/)
