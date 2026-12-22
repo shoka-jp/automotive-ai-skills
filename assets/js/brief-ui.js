@@ -6,7 +6,7 @@ const assetURL = path => {
   if (version) url.searchParams.set('v', version);
   return url.href;
 };
-const { localDate, makeBrief, messages, noticeName, readPreset, RECALL_SEARCH, shareURL } = await import(assetURL('./brief-core.js'));
+const { localDate, makeBrief, messages, noticeName, noticeNumbers, otherNotices, overviewTitle, readPreset, RECALL_SEARCH, shareURL } = await import(assetURL('./brief-core.js'));
 
 const lang = document.documentElement.lang === 'ja' ? 'ja' : 'en';
 const ja = lang === 'ja';
@@ -73,7 +73,7 @@ function overview(result) {
   $('overview').replaceChildren();
   if (!result.references.length) return;
   const box = element('nav', undefined, 'workflow-checklist');
-  const title = element('h3', messages[lang].overview);
+  const title = element('h3', overviewTitle(result.references, lang));
   title.id = 'overview-title';
   box.setAttribute('aria-labelledby', title.id);
   const list = element('ol', undefined, 'check-list');
@@ -118,8 +118,10 @@ function referenceCards(result) {
     heading.id = entry.id + '-title';
     article.setAttribute('aria-labelledby', heading.id);
     article.append(heading);
-    const ids = entry.campaign_ids.length ? t('Notice IDs: ', '届出番号：') + entry.campaign_ids.join(', ') + ' · ' : '';
+    const ids = entry.notices.length ? t('Notice IDs: ', '届出番号：') + noticeNumbers(entry, lang) + ' · ' : '';
     article.append(element('p', ids + t('Sources checked: ', '出典確認日：') + entry.last_verified, 'muted small'));
+    const others = otherNotices(entry);
+    if (others.length) article.append(element('p', messages[lang]['other-notices'] + t(': ', '：') + others.join(', '), 'muted small'));
     const list = element('ul', undefined, 'check-list');
     for (const check of local.checks) list.append(element('li', check));
     article.append(list);

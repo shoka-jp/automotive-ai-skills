@@ -3,6 +3,10 @@
 # entry_windows (optional) lists the codes and production years for which a reference applies
 # when its rows cover only part of the profile. A reference without windows applies to every
 # variant. A window only narrows the selection when the code or year is known.
+# A reference with several notices always needs the windows of each notice number, because the
+# brief shows only the numbers that can apply to the car. [] means that a notice has no row for
+# this car. Take the windows from the rows of the notices, and make them wider when in doubt:
+# a number left out by mistake is worse than one too many.
 schema_version: 1
 profiles:
 - id: nbox
@@ -135,6 +139,12 @@ profiles:
   - suzuki-wagon-r-mh23s-rear-wheel-speed-sensor
   - suzuki-wagon-r-mh23s-evaporator-leak
   entry_windows:
+    # 3765 rows: 2008-09-02 to 2012-08-11. 3162 rows: 2008-09-02 to 2008-10-10.
+    suzuki-wagon-r-mh23s-ac-compressor-evaporator:
+      '3765':
+      - {code: MH23S, years: [2008, 2012]}
+      '3162':
+      - {code: MH23S, years: [2008, 2008]}
     # 3992 rows (four-wheel drive only): 2008-09-19 to 2009-10-19.
     suzuki-wagon-r-mh23s-4wd-drive-shaft:
     - code: MH23S
@@ -1058,14 +1068,12 @@ profiles:
   entry_windows:
     # 4735 rows: to 2020-03-27; 4956 rows: to 2020-12-22. B33W starts 2019-03-13, B36W 2019-03-14.
     mitsubishi-ek-nissan-dayz-brake-booster-vacuum:
-    - code: B33W
-      years:
-      - 2019
-      - 2020
-    - code: B36W
-      years:
-      - 2019
-      - 2020
+      '4735':
+      - {code: B33W, years: [2019, 2020]}
+      - {code: B36W, years: [2019, 2020]}
+      '4956':
+      - {code: B33W, years: [2019, 2020]}
+      - {code: B36W, years: [2019, 2020]}
 - id: dayz-b43w
   label:
     en: Nissan Dayz B43W/B46W
@@ -1095,14 +1103,12 @@ profiles:
   entry_windows:
     # 4735 rows: 2019-03-13 to 2020-03-27; 4956 rows: 2019-03-13 to 2020-12-22, the same for both codes.
     mitsubishi-ek-nissan-dayz-brake-booster-vacuum:
-    - code: B43W
-      years:
-      - 2019
-      - 2020
-    - code: B46W
-      years:
-      - 2019
-      - 2020
+      '4735':
+      - {code: B43W, years: [2019, 2020]}
+      - {code: B46W, years: [2019, 2020]}
+      '4956':
+      - {code: B43W, years: [2019, 2020]}
+      - {code: B46W, years: [2019, 2020]}
 # The names Forester, Crosstrek, XV and Impreza alone are not aliases: they also cover other generations and other
 # engines. Notice 5910 uses GUD/GUE for the Crosstrek and the Impreza, and GTE for the XV and the Impreza, so these
 # profiles follow the type codes instead of one model name each.
@@ -1216,6 +1222,12 @@ profiles:
   - mazda-rx8-atenza-gg-gy-takata-airbags
   - mazda-rx8-atenza-cx7-airbag-inflator
   entry_windows:
+    # 3916 rows (LA- and ABA-SE3P): 2003-02-14 to 2008-02-16. 5013 rows (ABA- and CBA-SE3P): 2008-01-08 to 2012-06-23.
+    mazda-rx8-atenza-fuel-tank-pump-ring:
+      '3916':
+      - {code: SE3P, years: [2003, 2008]}
+      '5013':
+      - {code: SE3P, years: [2008, 2012]}
     # 4045 rows (LA- and ABA-SE3P): part 1, the fuel pump, to 2008-02-16; part 2, the front lower arms, to 2004-05-07.
     mazda-rx8-se3p-fuel-pump-ball-joint:
     - code: SE3P
@@ -1223,11 +1235,15 @@ profiles:
       - 2003
       - 2008
     # 3585 (driver's airbag, LA- and ABA-SE3P) 2003-02-14 to 2008-02-16; 4594 (passenger airbag, LA-SE3P) 2003-02-15 to 2003-06-27.
+    # 3580, 3769 and 4595 have rows for the Atenza, but none for the RX-8.
     mazda-rx8-atenza-gg-gy-takata-airbags:
-    - code: SE3P
-      years:
-      - 2003
-      - 2008
+      '3585':
+      - {code: SE3P, years: [2003, 2008]}
+      '4594':
+      - {code: SE3P, years: [2003, 2003]}
+      '3580': []
+      '3769': []
+      '4595': []
 - id: cx7-er3p
   label:
     en: Mazda CX-7 ER3P
@@ -1293,11 +1309,50 @@ profiles:
   - mazda-rx8-atenza-cx7-airbag-inflator
   entry_windows:
     # 5013 row: DBA-GG3P with four-wheel drive, 2005-02-10 to 2007-11-09. No other GG or GY code.
+    # 3916 has rows for the RX-8 only.
     mazda-rx8-atenza-fuel-tank-pump-ring:
-    - code: GG3P
-      years:
-      - 2005
-      - 2007
+      '3916': []
+      '5013':
+      - {code: GG3P, years: [2005, 2007]}
+    # Each notice has a row for every code. The first and last days differ between the codes, but the years do not.
+    # Driver's airbag: 3585 from 2002-03-01 to 2005-05-17, 3580 from 2005-05-12 to 2006-03-31, 3769 from 2006-04-03 to 2007-11-16.
+    # Passenger airbag: 4594 from 2002-03-01 to 2005-05-17, 4595 from 2005-05-12 to 2007-11-16.
+    mazda-rx8-atenza-gg-gy-takata-airbags:
+      '3585':
+      - {code: GG3P, years: [2002, 2005]}
+      - {code: GG3S, years: [2002, 2005]}
+      - {code: GGEP, years: [2002, 2005]}
+      - {code: GGES, years: [2002, 2005]}
+      - {code: GY3W, years: [2002, 2005]}
+      - {code: GYEW, years: [2002, 2005]}
+      '3580':
+      - {code: GG3P, years: [2005, 2006]}
+      - {code: GG3S, years: [2005, 2006]}
+      - {code: GGEP, years: [2005, 2006]}
+      - {code: GGES, years: [2005, 2006]}
+      - {code: GY3W, years: [2005, 2006]}
+      - {code: GYEW, years: [2005, 2006]}
+      '3769':
+      - {code: GG3P, years: [2006, 2007]}
+      - {code: GG3S, years: [2006, 2007]}
+      - {code: GGEP, years: [2006, 2007]}
+      - {code: GGES, years: [2006, 2007]}
+      - {code: GY3W, years: [2006, 2007]}
+      - {code: GYEW, years: [2006, 2007]}
+      '4594':
+      - {code: GG3P, years: [2002, 2005]}
+      - {code: GG3S, years: [2002, 2005]}
+      - {code: GGEP, years: [2002, 2005]}
+      - {code: GGES, years: [2002, 2005]}
+      - {code: GY3W, years: [2002, 2005]}
+      - {code: GYEW, years: [2002, 2005]}
+      '4595':
+      - {code: GG3P, years: [2005, 2007]}
+      - {code: GG3S, years: [2005, 2007]}
+      - {code: GGEP, years: [2005, 2007]}
+      - {code: GGES, years: [2005, 2007]}
+      - {code: GY3W, years: [2005, 2007]}
+      - {code: GYEW, years: [2005, 2007]}
 - id: atenza-gh
   label:
     en: Mazda Atenza GH
@@ -1386,20 +1441,13 @@ profiles:
       years:
       - 2007
       - 2012
-    # 5013 rows (four-wheel drive): GH5AP and GH5AS 2008-01-15 to 2012-06-20, GH5AW to 2012-06-22.
+    # 5013 rows (four-wheel drive): GH5AP and GH5AS 2008-01-15 to 2012-06-20, GH5AW to 2012-06-22. 3916 has rows for the RX-8 only.
     mazda-rx8-atenza-fuel-tank-pump-ring:
-    - code: GH5AP
-      years:
-      - 2008
-      - 2012
-    - code: GH5AS
-      years:
-      - 2008
-      - 2012
-    - code: GH5AW
-      years:
-      - 2008
-      - 2012
+      '3916': []
+      '5013':
+      - {code: GH5AP, years: [2008, 2012]}
+      - {code: GH5AS, years: [2008, 2012]}
+      - {code: GH5AW, years: [2008, 2012]}
     # 5920 rows: GH5AP, GH5AS and GH5AW from 2008-01-15, the other codes from December 2007, all to December 2009.
     mazda-rx8-atenza-cx7-airbag-inflator:
     - code: GH5AP
