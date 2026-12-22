@@ -166,7 +166,7 @@ profiles:
   - FNPC26
   market: Japan
   variants:
-  # Outer years of recalls 3803 (all eight codes) and 5268 (C26, FC26, NC26 and FNC26 only).
+  # Outer years of recalls 3803 (all eight codes), 5268 (C26, FC26, NC26 and FNC26) and 5379 (all codes except HC26 and HFC26).
   - code: C26
     years:
     - 2010

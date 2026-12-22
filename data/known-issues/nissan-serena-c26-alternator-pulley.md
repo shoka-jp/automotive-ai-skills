@@ -7,13 +7,13 @@
 - **Vehicles:** Recall 5379 (filed 2023-09-28) covers 48,360 vehicles, all without idling stop (the function that switches the engine off at a standstill). The Serena rows are DBA-C26 (26,226 vehicles), DBA-FC26 (7,070), DBA-NC26 (6,299), DBA-FPC26 (4,051), DBA-FNC26 (886) and DBA-FNPC26 (870), together 45,402. The other 2,958 are Suzuki Landys, which Nissan supplied to Suzuki: DBA-SC26 (2,398) and DBA-SNC26 (560).
 - **Engines/components:** The alternator (the car's generator), specifically the one-way clutch inside its pulley.
 - **Production window:** 2010-11-24 to 2016-06-17 overall. Serena C26 2010-11-24 to 2016-06-17; NC26 2010-11-24 to 2016-06-15; FC26 2011-02-07 to 2011-07-02; FNC26 2011-02-07 to 2011-06-29; FPC26 2015-11-10 to 2016-06-16; FNPC26 2015-11-10 to 2016-06-17. Landy SC26 2010-12-10 to 2016-06-15; SNC26 2010-12-10 to 2016-05-17. Nissan says that the chassis ranges include vehicles that are not covered, and that the production period differs from the time of purchase.
-- **Markets:** Japan. The recall is not for cars with idling stop, and HC26, HFC26 and the later Serena C27 have no row.
+- **Markets:** Japan. The recall is not for cars with idling stop. Their ECO motor has recalls of its own: 5268 (C26, FC26, NC26, FNC26) and 5269 (HC26, HFC26; no entry here yet). The later Serena C27 has no row.
 
 ## The issue
 
-The engine drives the alternator through a pulley. A small clutch inside this pulley passes on the turning force in one direction only, and on these cars its grease does not stand the heat for long. As the grease ages, the clutch wears and may break. The pulley can then turn without driving the alternator, so the car runs short of electricity and the engine may stop. Spinning freely also makes the pulley hot. It may slide off its shaft into the engine bay, and if it meets something flammable there, the worst case is a fire.
+This fault can end in two ways: the engine stops, or, at worst, a fire starts in the engine bay. Both begin in the pulley through which the engine drives the alternator. A small clutch inside it passes on the turning force in one direction only. If this clutch breaks, the pulley can turn without driving the alternator. The car then runs short of electricity, which can stop the engine, and friction makes the pulley hot. A hot pulley that slides off its shaft may set fire to something flammable nearby. The clutch can break because it wears, and it wears because its grease does not stand the heat for long.
 
-Two similar recalls have their own entries. Recall 5268 is for Serena C26 cars with idling stop: the faulty part is the ECO motor, and the car gets a heat shield first and a new motor later. Recall 5912 is about the same kind of pulley on Mitsubishi eK Wagon and Nissan Dayz cars built from 2019 to 2024: only the pulley is replaced, and the notice names no fire. Recall 5379 has a single step, a new alternator.
+Recall 5268 has its own entry. It is for Serena C26 cars with idling stop: the faulty part is the ECO motor, and the car gets a heat shield first and a new motor later. Recall 5379 has a single step, a new alternator.
 
 ## Symptoms an owner can detect
 
@@ -52,6 +52,7 @@ Example prompt for an evidence-based check:
 
 - [Nissan: recall 5379 (Serena without idling stop, alternator), 2023-09-28](https://www.nissan.co.jp/RECALL/DATA/report5379.html) and its [drawing with the mark](https://www.nissan.co.jp/RECALL/DATA/figure5379.html)
 - [Nissan: drawing for recall 5268, with the same mark](https://www.nissan.co.jp/RECALL/DATA/figure5268.html)
+- [Nissan: recall 5269 (ECO motor of the S-HYBRID types HC26 and HFC26), 2023-01-27](https://www.nissan.co.jp/RECALL/DATA/report5269.html)
 - [Nissan: recall information (free repairs, how a finished repair is shown)](https://www.nissan.co.jp/RECALL/)
 - [Suzuki: Landy, the same recall 5379](https://www.suzuki.co.jp/recall/car/2023/0928/)
 - [MLIT recall search: recall 5379](https://renrakuda.mlit.go.jp/renrakuda/ris-detail-car.html?selCarTp=1&model_name=DBA-FNC26&id=3009458)
