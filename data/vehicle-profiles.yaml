@@ -122,6 +122,7 @@ profiles:
   - suzuki-wagon-r-mh23s-ac-compressor-evaporator
   - suzuki-wagon-r-mh23s-evaporator-leak
   - suzuki-wagon-r-mh23s-4wd-drive-shaft
+  - suzuki-wagon-r-mh23s-back-door-latch
   entry_windows:
     # 3992 rows (four-wheel drive only): 2008-09-19 to 2009-10-19.
     suzuki-wagon-r-mh23s-4wd-drive-shaft:
@@ -129,6 +130,12 @@ profiles:
       years:
       - 2008
       - 2009
+    # 2673 rows: 2010-01-08 to 2010-05-12.
+    suzuki-wagon-r-mh23s-back-door-latch:
+    - code: MH23S
+      years:
+      - 2010
+      - 2010
 - id: tanto
   label:
     en: Daihatsu Tanto LA600S/LA610S

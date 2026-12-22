@@ -1053,3 +1053,30 @@ entries:
     files:
       en: suzuki-wagon-r-mh23s-ac-compressor-evaporator.md
       ja: suzuki-wagon-r-mh23s-ac-compressor-evaporator.ja.md
+  - id: suzuki-wagon-r-mh23s-back-door-latch
+    title: Suzuki Wagon R MH23S built January to May 2010 — back door latch recall (door may open while driving)
+    make: Suzuki
+    platform: MH23S
+    models: Wagon R MH23S (the recall also lists other Suzuki, Nissan and Mazda models)
+    years: 2010 (8 January to 12 May 2010 only)
+    severity: critical
+    tags:
+    - body
+    - back-door
+    - door-latch
+    - recall
+    - kei-car
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '2673'
+    source_urls:
+    - https://www.suzuki.co.jp/about/recall/2010/1209a/index.html
+    - https://www.suzuki.co.jp/recall/check/
+    - https://www.nissan.co.jp/RECALL/DATA/report2673.html
+    - https://www2.mazda.co.jp/service/recall/ra/20101209224/
+    last_verified: '2026-12-23'
+    files:
+      en: suzuki-wagon-r-mh23s-back-door-latch.md
+      ja: suzuki-wagon-r-mh23s-back-door-latch.ja.md

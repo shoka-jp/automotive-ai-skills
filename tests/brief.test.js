@@ -1138,9 +1138,9 @@ test('Suzuki recall 3992 (Wagon R MH23S with four-wheel drive) covers 2008 and 2
 });
 test('each Wagon R MH23S entry applies to its own build years, the recalls of the air conditioner first', () => {
   const ac = 'suzuki-wagon-r-mh23s-ac-compressor-evaporator', evaporator = 'suzuki-wagon-r-mh23s-evaporator-leak';
-  const shaft = 'suzuki-wagon-r-mh23s-4wd-drive-shaft';
+  const shaft = 'suzuki-wagon-r-mh23s-4wd-drive-shaft', latch = 'suzuki-wagon-r-mh23s-back-door-latch';
   const expected = {
-    2008: [ac, evaporator, shaft], 2009: [ac, evaporator, shaft], 2010: [ac, evaporator], 2011: [ac, evaporator], 2012: [ac, evaporator],
+    2008: [ac, evaporator, shaft], 2009: [ac, evaporator, shaft], 2010: [ac, evaporator, latch], 2011: [ac, evaporator], 2012: [ac, evaporator],
   };
   for (const vehicle of ['CBA-MH23S', 'DBA-MH23S', 'Wagon R', 'ワゴンR']) {
     for (let year = 2007; year <= 2013; year += 1) {
@@ -1167,4 +1167,24 @@ test('Suzuki recalls 3765 and 3162 (Wagon R MH23S air conditioner) stay two sepa
   assert.match(ja.text, /届出番号: 3765, 3162/);
   assert.match(ja.text, /3162の記録は、3765が済んだ証拠にならない/);
   assert.match(ja.text, /3765は黄緑色、3162は赤色である/);
+});
+test('Suzuki recall 2673 (Wagon R MH23S back door latch) names its build dates and is left out for other years', () => {
+  // The other models of the notice have no profile.
+  for (const name of ['HA25S', 'HA25V', 'MK21S', 'HE22S', 'ML21S', 'MJ23S', 'HB25S', 'Alto', 'アルト', 'Carol', 'キャロル']) {
+    assert.equal(resolveProfile(data, name), null, 'must not guess: ' + name);
+  }
+  const en = makeBrief(data, { vehicle: 'DBA-MH23S', year: '2010', market: 'Japan', task: 'buy' }, options);
+  assert.match(en.text, /Notice IDs: 2673/);
+  assert.match(en.text, /built from 2010-01-08 to 2010-05-12/);
+  assert.match(en.text, /an old latch does not show that it is still open/);
+  assert.match(en.text, /a white sticker on the ID plate/);
+  const ja = makeBrief(data, { vehicle: 'CBA-MH23S', year: '2010', market: 'Japan', task: 'recall', lang: 'ja' }, options);
+  assert.match(ja.text, /届出番号: 2673/);
+  assert.match(ja.text, /2010年1月8日〜2010年5月12日に作られたMH23S/);
+  assert.match(ja.text, /白いステッカー/);
+  for (const year of ['2009', '2011']) {
+    const other = makeBrief(data, { vehicle: 'DBA-MH23S', year, market: 'Japan', task: 'buy' }, options);
+    assert.doesNotMatch(other.text, /Notice IDs: 2673/);
+    assert.match(other.text, /### Not attached[\s\S]*\(notice 2673\)/);
+  }
 });

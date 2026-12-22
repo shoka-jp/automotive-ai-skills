@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "library_entry_count": 47,
+  "library_entry_count": 48,
   "profiles": [
     {
       "id": "nbox",
@@ -175,7 +175,8 @@
       "entry_ids": [
         "suzuki-wagon-r-mh23s-ac-compressor-evaporator",
         "suzuki-wagon-r-mh23s-evaporator-leak",
-        "suzuki-wagon-r-mh23s-4wd-drive-shaft"
+        "suzuki-wagon-r-mh23s-4wd-drive-shaft",
+        "suzuki-wagon-r-mh23s-back-door-latch"
       ],
       "entry_windows": {
         "suzuki-wagon-r-mh23s-4wd-drive-shaft": [
@@ -184,6 +185,15 @@
             "years": [
               2008,
               2009
+            ]
+          }
+        ],
+        "suzuki-wagon-r-mh23s-back-door-latch": [
+          {
+            "code": "MH23S",
+            "years": [
+              2010,
+              2010
             ]
           }
         ]
@@ -2541,6 +2551,50 @@
             "縁石や段差に強くぶつけたことがあるか、その後に異音・オイル漏れ・加速の鈍さが出たかを売主に聞く。車の下にオイルの跡があれば、さらに尋ねる理由になる。跡がなく試乗で異常がなくても、改善済みの証拠にはならない。",
             "売られた年ではなく、車台番号で判断する。2010年に初めて登録された車でも、範囲に入ることがある。番号が範囲内でも、対象とは限らない。",
             "リコール4154（2018年1月18日）もMH23Sの四輪駆動車が対象だが、部品は後輪の車輪速センサーである。一方の記録は、もう一方が済んだ証拠にならない。"
+          ]
+        }
+      }
+    },
+    "suzuki-wagon-r-mh23s-back-door-latch": {
+      "id": "suzuki-wagon-r-mh23s-back-door-latch",
+      "evidence_type": "recall",
+      "campaign_ids": [
+        "2673"
+      ],
+      "source_urls": [
+        "https://www.suzuki.co.jp/about/recall/2010/1209a/index.html",
+        "https://www.suzuki.co.jp/recall/check/",
+        "https://www.nissan.co.jp/RECALL/DATA/report2673.html",
+        "https://www2.mazda.co.jp/service/recall/ra/20101209224/"
+      ],
+      "last_verified": "2026-12-23",
+      "localized": {
+        "en": {
+          "title": "Suzuki Wagon R MH23S built January to May 2010 — back door latch recall (door may open while driving)",
+          "path": "data/known-issues/suzuki-wagon-r-mh23s-back-door-latch.html",
+          "scope": "- **Vehicles:** Recall 2673 (filed 2010-12-09) covers 177,692 vehicles. The Wagon R rows are DBA-MH23S (64,447 vehicles) and CBA-MH23S (5,104), together 69,551. The others are the Suzuki Alto, Palette and Alto Lapin (together 76,456), the Nissan Roox (16,853) and the Mazda AZ-Wagon and Carol (14,832).\n- **Engines/components:** The latch that holds the back door shut.\n- **Production window:** 2010-01-08 to 2010-05-12, for the Wagon R and overall. The CBA-MH23S range ends on 2010-05-06; the DBA-MH23S has four ranges, the largest up to 2010-05-12. Suzuki says that the ranges can include vehicles that are not covered, and that the production period differs from the time of purchase.\n- **Markets:** Japan. A Wagon R built in 2010 before or after this period has no row in this recall.",
+          "issue": "On some of these cars the back door does not stay shut reliably. The latch has a plastic body, and when that was made with the wrong dimensions, the lock inside does not work. In the worst case the door opens while the car is moving, and things carried in the back can fall out.",
+          "checks": [
+            "Think of the production date, not the year of sale. The recall is about MH23S cars built from 2010-01-08 to 2010-05-12, and one of them can have been registered for the first time later in 2010 or in 2011. The chassis number decides, although a number inside a range is not proof that the car is covered.",
+            "Enter the chassis number in Suzuki's recall lookup and look for recall 2673. According to Suzuki, the lookup gives a summary of each recall that is still open. A repair done since 2026-04-01 is shown there as \"実施済\" (done), also for older notices like this one; Suzuki notes that there are exceptions. For the Nissan and Mazda models, use the lookup of that maker.",
+            "For an earlier repair, the drawings of all three makers show the same mark: a white sticker on the ID plate. Suzuki says that a car with this sticker has been repaired. Other colours on that plate belong to other recalls of this car: yellow-green (3765), red (3162), blue (3992) and gold (4154). Cars repaired up to 2020-10-31 also got a recall sticker that shows the notice number, usually near the striker of the driver's door; cars repaired later did not.",
+            "Ask for the dealer record of recall 2673 and whether the latch was only inspected or also replaced. Either can complete the recall, so an old latch does not show that it is still open.",
+            "At the viewing, open and close the back door several times and pull at it when it is closed. If it does not catch or hold, have a dealer check it before you go on with the purchase. If it does hold, that does not show that the recall was done.",
+            "Ask whether the back door or the rear of the car was ever repaired. A newer latch without a record does not show that it was fitted in this recall."
+          ]
+        },
+        "ja": {
+          "title": "スズキ ワゴンR MH23S（2010年1月〜5月製） — バックドアラッチのリコール（走行中にドアが開くおそれ）",
+          "path": "data/known-issues/suzuki-wagon-r-mh23s-back-door-latch.ja.html",
+          "scope": "- **車種:** 届出2673（2010年12月9日）の対象は177,692台です。ワゴンRの行は、DBA-MH23S（64,447台）とCBA-MH23S（5,104台）で、合わせて69,551台です。ほかは、スズキのアルト・パレット・アルト ラパン（合計76,456台）、日産のルークス（16,853台）、マツダのAZ-ワゴン・キャロル（14,832台）です。\n- **エンジン/部位:** バックドアを閉じた状態に保つラッチ。\n- **生産時期:** ワゴンRも、載っている車種の全体も、2010年1月8日〜2010年5月12日です。CBA-MH23Sの範囲は2010年5月6日で終わります。DBA-MH23Sの範囲は4つに分かれ、台数がいちばん多い範囲が5月12日まで続きます。範囲に対象でない車が含まれる場合があること、製作期間と購入の時期が異なることを、スズキは注記しています。\n- **仕向け:** 日本。2010年製でも、この期間の前後に作られたワゴンRの行は、この届出にありません。",
+          "issue": "対象の車の一部では、バックドアを閉めても、しっかり固定されないことがあります。ラッチには樹脂製のボディーがあり、これが誤った寸法で作られていると、中のロックが働かないためです。最悪の場合、走っている間にドアが開き、積んでいた物が落ちるおそれがあります。",
+          "checks": [
+            "売られた年ではなく、製作日で考える。対象は、2010年1月8日〜2010年5月12日に作られたMH23Sで、初めての登録が2010年の後半や2011年の車もありうる。決め手は車台番号だが、番号が範囲内でも、対象とは限らない。",
+            "スズキのリコール等対象車両検索に車台番号を入力し、届出2673を探す。スズキによると、まだ済んでいないリコールは、その概要が表示される。2026年4月1日以降に行った改善は、2673のような以前の届出でも「実施済」と表示される（一部に例外がある）。日産とマツダの車種は、そのメーカーの検索を使う。",
+            "それより前の改善には、3社の図に同じ目印が示されている。IDプレートに貼る、白いステッカーである。スズキは、このステッカーがあれば改善済みだと説明している。同じプレートの別の色は、この車の別のリコールの目印である（黄緑色は3765、赤色は3162、青色は3992、金色は4154）。2020年10月31日までに改善した車には、届出番号が書かれたリコールステッカーも貼られていた。代表的な位置は、運転席ドアの開口部にある金具の近くである。その後に改善した車にはない。",
+            "販売店に2673の作業記録を求め、ラッチの点検だけだったのか、交換もしたのかを確かめる。どちらでも改善は完了しうるので、古いラッチが付いていることは、改善が済んでいない証拠にならない。",
+            "現車を見るときは、バックドアを何度か開け閉めし、閉めた状態で手で引いてみる。かからない、または固定されないなら、購入の話を進める前に販売店で点検してもらう。固定されていても、リコールが済んだ証拠にはならない。",
+            "バックドアや車の後部を修理したことがあるかを売主に聞く。ラッチが新しくても、記録がなければ、このリコールで交換したものかどうかは分からない。"
           ]
         }
       }

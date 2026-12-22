@@ -61,6 +61,6 @@ Japan-market Suzuki Wagon R DBA-MH23S built in September 2008: there is a red st
 
 Sources checked: 2026-12-23. For both recalls, MLIT's pages and the makers' pages agree on all types and chassis ranges, with one exception outside the Wagon R: the last number of a Flair Wagon range begins with MM22S at MLIT and with MM21S at Mazda. The makers' rows add up to MLIT's totals. MLIT's pages give no dates or counts per row, so those rest on the makers' pages alone. Suzuki's page says that 3765 refiles 3162; MLIT's and Mazda's pages do not mention it. No page mentions a correction. Recheck current official status before relying on this entry. Buyer questions are this project's evidence-review workflow.
 
-Related entries: [Wagon R MH23S evaporator leak (warranty extension)](./suzuki-wagon-r-mh23s-evaporator-leak.md) · [Wagon R MH23S drive shaft recall 3992](./suzuki-wagon-r-mh23s-4wd-drive-shaft.md)
+Related entries: [Wagon R MH23S evaporator leak (warranty extension)](./suzuki-wagon-r-mh23s-evaporator-leak.md) · [Wagon R MH23S drive shaft recall 3992](./suzuki-wagon-r-mh23s-4wd-drive-shaft.md) · [Wagon R MH23S back door latch recall 2673](./suzuki-wagon-r-mh23s-back-door-latch.md)
 
 [Recall checks](../../skills/vehicle-recall-checker/) · [Used-car inspection](../../skills/used-car-inspector/)
