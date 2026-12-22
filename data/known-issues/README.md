@@ -2,7 +2,7 @@
 
 **English** | [日本語](./README.ja.md)
 
-A collection of **46 model-specific issue and verification entries**. Match the platform, production period, and market before using them to inform an AI conversation or a pre-purchase check.
+A collection of **47 model-specific issue and verification entries**. Match the platform, production period, and market before using them to inform an AI conversation or a pre-purchase check.
 
 Each entry is one Markdown file describing one issue on one platform (model/generation/engine). Entries are designed to be pasted into an AI session alongside a skill, or read directly by a buyer or owner.
 
@@ -76,6 +76,7 @@ Japanese-language entries are welcome — use [`TEMPLATE.ja.md`](./TEMPLATE.ja.m
 | [Nissan Serena C26 without idling stop — alternator pulley recall (engine may stop, fire risk)](./nissan-serena-c26-alternator-pulley.md) | Japan: C26 / FC26 / NC26 / FNC26 / FPC26 / FNPC26, cars without idling stop; 2010-2016 (code-specific subranges only; the recall also lists the Suzuki Landy SC26 and SNC26) | Critical | [あり](./nissan-serena-c26-alternator-pulley.ja.md) |
 | [Mazda RX-8 SE3P — recall of the fuel pump pipe and the front lower arm ball joints (fire risk, car may become undrivable)](./mazda-rx8-se3p-fuel-pump-ball-joint.md) | Japan: SE3P (LA- and ABA-); 2003-2008 (fuel pump: builds to February 2008; ball joints: builds to May 2004) | Critical | [あり](./mazda-rx8-se3p-fuel-pump-ball-joint.ja.md) |
 | [Suzuki Wagon R MH23S with four-wheel drive — drive shaft recall (car may lose drive or move while parked)](./suzuki-wagon-r-mh23s-4wd-drive-shaft.md) | Japan: MH23S with four-wheel drive; 2008-2009 (September 2008 to October 2009 builds; the recall also lists the Palette, Alto, Alto Lapin, MR Wagon, Kei, Cervo, Nissan Moco and Pino, and Mazda AZ-Wagon, Carol and Spiano) | Critical | [あり](./suzuki-wagon-r-mh23s-4wd-drive-shaft.ja.md) |
+| [Suzuki Wagon R MH23S — two air conditioner recalls (compressor may seize, engine may stall)](./suzuki-wagon-r-mh23s-ac-compressor-evaporator.md) | Japan: MH23S; 2008-2012 (recall 3765: September 2008 to August 2012 builds; recall 3162: builds to October 2008; the recalls also list the Palette, Alto Lapin, Nissan Roox, and Mazda AZ-Wagon and Flair Wagon) | Critical | [あり](./suzuki-wagon-r-mh23s-ac-compressor-evaporator.ja.md) |
 
 *(This index is maintained by hand — add your entry to the table in the same PR.)*
 

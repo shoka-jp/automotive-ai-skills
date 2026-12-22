@@ -288,6 +288,24 @@ class Matching(unittest.TestCase):
         self.assertEqual(rw.match_profiles(others, self.profiles), [])
         self.assertEqual(rw.indexed_campaigns(rw.repo_index())['3992'], ['suzuki-wagon-r-mh23s-4wd-drive-shaft'])
 
+    def test_suzuki_3765_and_3162_rows_match_the_wagon_r_profile_only(self):
+        # Recalls 3765 and 3162 (air conditioner): the MH23S rows match; no other model of either notice is profiled.
+        maker = lambda name: lambda code, start, end: {**self.row(code, start, end), 'maker': name}
+        suzuki, nissan, mazda = maker('スズキ'), maker('日産'), maker('マツダ')
+        newer = [suzuki('DBA-MH23S', '2008-09-02', '2012-08-10'), suzuki('CBA-MH23S', '2008-09-03', '2012-08-11')]
+        older = [suzuki('DBA-MH23S', '2008-09-02', '2008-10-08'), suzuki('DBA-MH23S', '2008-09-16', '2008-10-10'),
+                 suzuki('CBA-MH23S', '2008-09-03', '2008-10-01'), suzuki('CBA-MH23S', '2008-09-16', '2008-10-03')]
+        for rows in (newer, older):
+            self.assertEqual([(h['profile'], h['code'], h['overlap']) for h in rw.match_profiles(rows, self.profiles)],
+                             [('wagon-r', 'MH23S', True)])
+        others = [suzuki('DBA-MK21S', '2008-01-09', '2013-02-26'), suzuki('DBA-HE22S', '2008-11-03', '2015-05-18'),
+                  nissan('DBA-ML21S', '2009-11-02', '2013-02-25'), mazda('DBA-MJ23S', '2008-09-15', '2012-08-11'),
+                  mazda('CBA-MM21S', '2012-06-05', '2013-02-22')]
+        self.assertEqual(rw.match_profiles(others, self.profiles), [])
+        campaigns = rw.indexed_campaigns(rw.repo_index())
+        for notice in ('3765', '3162'):
+            self.assertEqual(campaigns[notice], ['suzuki-wagon-r-mh23s-ac-compressor-evaporator'])
+
     def test_same_code_from_another_maker_is_not_a_match(self):
         subaru_gk3 = {**self.row('5AA-GK3', '2018-01-01', '2020-01-01'), 'maker': 'スバル'}
         self.assertEqual(rw.match_profiles([subaru_gk3], self.profiles), [])

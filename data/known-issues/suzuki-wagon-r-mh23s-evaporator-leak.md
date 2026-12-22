@@ -7,7 +7,7 @@
 - **Vehicles:** Wagon R MH23S rows in the 2015-12-18 warranty-extension notice. Palette and Alto Lapin have separate rows in that notice.
 - **Engines/components:** Air-conditioning evaporator.
 - **Production window:** Discontinuous listed MH23S ranges within 2008-09-03 to 2012-08-20; verify the actual chassis row.
-- **Markets:** Japan; this notice is a warranty extension, not a recall or an unlimited free-repair offer. The air conditioner of the same cars also has two recalls, in which the engine may stall: 3162 (filed 2013-06-06, evaporator, Wagon R MH23S built 2008-09-02 to 2008-10-10) and 3765 (filed 2016-03-03, compressor, built 2008-09-02 to 2012-08-11). They have no entry here yet.
+- **Markets:** Japan; this notice is a warranty extension, not a recall or an unlimited free-repair offer. The air conditioner of the same cars also has two recalls, in which the engine may stall: 3162 (filed 2013-06-06, evaporator, Wagon R MH23S built 2008-09-02 to 2008-10-10) and 3765 (filed 2016-03-03, compressor, built 2008-09-02 to 2012-08-11). They have an entry of their own.
 
 ## The issue
 
@@ -50,5 +50,7 @@ Example prompt for an evidence-based check:
 - Suzuki: [recall 3162 (evaporator), 2013-06-06](https://www.suzuki.co.jp/about/recall/2013/0606/index.html) and [recall 3765 (compressor), 2016-03-03](https://www.suzuki.co.jp/about/recall/2016/0303/), checked 2026-12-23
 
 Sources checked: 2026-10-30. Recheck notices and schedules when using this entry. The buyer checklist is this project’s verification workflow, not a reproduction of a factory inspection procedure.
+
+Related entry: [the two air conditioner recalls 3765 and 3162](./suzuki-wagon-r-mh23s-ac-compressor-evaporator.md). A new evaporator under this warranty extension proves neither of them.
 
 [Vehicle Recall Checker](../../skills/vehicle-recall-checker/) · [Used Car Inspector](../../skills/used-car-inspector/)

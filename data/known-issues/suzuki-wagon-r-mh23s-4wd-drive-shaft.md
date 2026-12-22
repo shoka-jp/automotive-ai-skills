@@ -59,6 +59,6 @@ Example prompt for an evidence-based check:
 
 Sources checked: 2026-12-23. MLIT's page and the three makers' pages agree on all 24 types and all chassis ranges, and the makers' rows add up to MLIT's total of 71,808. The two cars that got the part in a later repair appear on the makers' pages only and are not in that total. MLIT's page gives no dates or counts per row, so those rest on the makers' pages alone. No page mentions a correction. Recheck current official status before relying on this entry. Buyer questions are this project's evidence-review workflow.
 
-Related entry: [Wagon R MH23S evaporator leak (warranty extension)](./suzuki-wagon-r-mh23s-evaporator-leak.md). Recalls 3162 and 3765 also concern the air conditioner of this car; they have no entry here yet.
+Related entries: [Wagon R MH23S air conditioner recalls 3765 and 3162](./suzuki-wagon-r-mh23s-ac-compressor-evaporator.md) · [Wagon R MH23S evaporator leak (warranty extension)](./suzuki-wagon-r-mh23s-evaporator-leak.md)
 
 [Recall checks](../../skills/vehicle-recall-checker/) · [Used-car inspection](../../skills/used-car-inspector/)

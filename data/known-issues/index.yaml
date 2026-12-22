@@ -1022,3 +1022,34 @@ entries:
     files:
       en: suzuki-wagon-r-mh23s-4wd-drive-shaft.md
       ja: suzuki-wagon-r-mh23s-4wd-drive-shaft.ja.md
+  - id: suzuki-wagon-r-mh23s-ac-compressor-evaporator
+    title: Suzuki Wagon R MH23S — two air conditioner recalls (compressor may seize, engine may stall)
+    make: Suzuki
+    platform: MH23S
+    models: Wagon R MH23S (the recalls also list other Suzuki, Nissan and Mazda models)
+    years: 2008-2012 (recall 3765 September 2008 to August 2012; recall 3162 September to October 2008)
+    severity: critical
+    tags:
+    - air-conditioning
+    - compressor
+    - evaporator
+    - engine-stall
+    - recall
+    - kei-car
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '3765'
+    - '3162'
+    source_urls:
+    - https://www.suzuki.co.jp/about/recall/2016/0303/
+    - https://www.suzuki.co.jp/about/recall/2013/0606/index.html
+    - https://www.suzuki.co.jp/recall/check/
+    - https://www.nissan.co.jp/RECALL/DATA/report3765.html
+    - https://www2.mazda.co.jp/service/recall/ra/20160301107/
+    - https://www2.mazda.co.jp/service/recall/ra/20130606117/
+    last_verified: '2026-12-23'
+    files:
+      en: suzuki-wagon-r-mh23s-ac-compressor-evaporator.md
+      ja: suzuki-wagon-r-mh23s-ac-compressor-evaporator.ja.md

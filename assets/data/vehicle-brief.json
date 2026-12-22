@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "library_entry_count": 46,
+  "library_entry_count": 47,
   "profiles": [
     {
       "id": "nbox",
@@ -173,6 +173,7 @@
         }
       ],
       "entry_ids": [
+        "suzuki-wagon-r-mh23s-ac-compressor-evaporator",
         "suzuki-wagon-r-mh23s-evaporator-leak",
         "suzuki-wagon-r-mh23s-4wd-drive-shaft"
       ],
@@ -2414,6 +2415,55 @@
         }
       }
     },
+    "suzuki-wagon-r-mh23s-ac-compressor-evaporator": {
+      "id": "suzuki-wagon-r-mh23s-ac-compressor-evaporator",
+      "evidence_type": "recall",
+      "campaign_ids": [
+        "3765",
+        "3162"
+      ],
+      "source_urls": [
+        "https://www.suzuki.co.jp/about/recall/2016/0303/",
+        "https://www.suzuki.co.jp/about/recall/2013/0606/index.html",
+        "https://www.suzuki.co.jp/recall/check/",
+        "https://www.nissan.co.jp/RECALL/DATA/report3765.html",
+        "https://www2.mazda.co.jp/service/recall/ra/20160301107/",
+        "https://www2.mazda.co.jp/service/recall/ra/20130606117/"
+      ],
+      "last_verified": "2026-12-23",
+      "localized": {
+        "en": {
+          "title": "Suzuki Wagon R MH23S — two air conditioner recalls (compressor may seize, engine may stall)",
+          "path": "data/known-issues/suzuki-wagon-r-mh23s-ac-compressor-evaporator.html",
+          "scope": "- **Vehicles:** Two recalls about the air conditioner. Recall 3765 (filed 2016-03-03) covers 1,616,125 vehicles and recall 3162 (filed 2013-06-06) covers 86,288. The Wagon R rows are DBA-MH23S (682,605 vehicles in 3765, 12,519 in 3162) and CBA-MH23S (55,376 and 2,930), together 737,981 and 15,449. The other models in 3765 are the Suzuki Palette and Alto Lapin (598,232), the Nissan Roox (173,394) and the Mazda AZ-Wagon and Flair Wagon (106,518). In 3162 they are the Suzuki Palette (68,853) and the Mazda AZ-Wagon (1,986).\n- **Engines/components:** The compressor of the air conditioner and, in recall 3162, the evaporator, the part that cools the cabin air. The repair for recall 3765 also changes the program of the engine computer.\n- **Production window:** Recall 3765: Wagon R 2008-09-02 to 2012-08-11, all models 2008-01-09 to 2015-05-18. Recall 3162: Wagon R 2008-09-02 to 2008-10-10, all models 2008-01-09 to 2008-10-10. Every Wagon R range of 3162 lies inside a range of 3765, so a car built up to 2008-10-10 can be in both. Suzuki says that the ranges can include vehicles that are not covered, and that the production period differs from the time of purchase.\n- **Markets:** Japan. In both recalls, no Wagon R row goes beyond 2012-08-11.",
+          "issue": "In both recalls, a compressor that is short of oil can lock up, and at worst the engine then stalls while the car is moving. They differ in why the oil is short. In recall 3162 it leaks away: because of the way it was made, the evaporator can corrode from the inside when it works with certain compressors, until it has a hole. Refrigerant escapes too, so the air conditioner cools less well. In recall 3765 the affected compressors were not filled with the right amount of oil, and they can seize if the air conditioner stays in use like that. Suzuki found this second cause later, revised the repair and the list of cars, and filed again. The notices place the stall at low speed (3162) or at the moment the engine speed drops (3765).",
+          "checks": [
+            "First sort out which recalls can apply. Going by the production dates, an MH23S built up to 2008-10-10 can be in both, and one built after that, up to 2012-08-11, only in 3765. The year of sale does not show this; the chassis number decides.",
+            "Enter the chassis number in Suzuki's recall lookup and look for both 3765 and 3162. According to Suzuki, the lookup gives a summary of each recall that is still open. A repair done since 2026-04-01 is shown there as \"実施済\" (done), also for older notices like these; Suzuki notes that there are exceptions. For the Nissan and Mazda models, use the lookup of that maker.",
+            "For an earlier repair, each recall has its own sticker on the ID plate: yellow-green for 3765, red for 3162. Suzuki says that a car with the sticker named in the notice has been repaired. If there is only a red one, treat 3765 as open until the lookup or a record shows otherwise. The same plate can also carry gold (4154), blue (3992) and white (2673) stickers. Cars repaired up to 2020-10-31 also got a recall sticker that shows the notice number, usually near the striker of the driver's door; cars repaired later did not.",
+            "A record for recall 3162 does not prove recall 3765. It can show a new evaporator and perhaps a new compressor, but not the added oil and the corrected engine program. The notice for 3765 names no exception for cars repaired under 3162, and work done before 2016-03-04 cannot be its remedy. The other way round, a record for 3765 says nothing about the evaporator.",
+            "Ask for the dealer record with the recall number. For 3765 it should name the added oil and the rewritten program, for 3162 the evaporator. If you are told that the car has a different compressor, have a dealer confirm the result of that check.",
+            "A refrigerant refill or a new evaporator alone proves neither recall. On 2015-12-18 Suzuki also extended the warranty on the evaporator, for leaks from corrosion in heat and humidity. That is a separate measure.",
+            "Ask the seller whether the cooling was ever weak, how often refrigerant was refilled and whether the engine ever stalled. The answers do not replace the record."
+          ]
+        },
+        "ja": {
+          "title": "スズキ ワゴンR MH23S — エアコンのリコール2件（コンプレッサーの焼き付き・エンストのおそれ）",
+          "path": "data/known-issues/suzuki-wagon-r-mh23s-ac-compressor-evaporator.ja.html",
+          "scope": "- **車種:** エアコンについての、2件のリコールです。届出3765（2016年3月3日）は1,616,125台、届出3162（2013年6月6日）は86,288台が対象です。ワゴンRの行は、DBA-MH23S（3765で682,605台、3162で12,519台）とCBA-MH23S（55,376台と2,930台）で、合わせて737,981台と15,449台です。3765にはほかに、スズキのパレット・アルト ラパン（598,232台）、日産のルークス（173,394台）、マツダのAZ-ワゴン・フレアワゴン（106,518台）が載っています。3162のほかの車は、スズキのパレット（68,853台）とマツダのAZ-ワゴン（1,986台）です。\n- **エンジン/部位:** エアコンのコンプレッサー。3162では、車内の空気を冷やす部品であるエバポレータも対象です。3765の改善では、エンジンを制御するコンピューターのプログラムも書き換えます。\n- **生産時期:** 3765は、ワゴンRが2008年9月2日〜2012年8月11日、全体では2008年1月9日〜2015年5月18日です。3162は、ワゴンRが2008年9月2日〜2008年10月10日、全体では2008年1月9日〜2008年10月10日です。3162のワゴンRの範囲は、どれも3765の範囲に含まれるため、2008年10月10日までに作られた車は両方に入ることがあります。範囲に対象でない車が含まれる場合があること、製作期間と購入の時期が異なることを、スズキは注記しています。\n- **仕向け:** 日本。どちらの届出にも、2012年8月11日より後に作られたワゴンRの行はありません。",
+          "issue": "どちらのリコールでも心配されているのは、油の足りないコンプレッサーが固まって回らなくなり、最悪の場合、走っている間にエンジンが止まることです。違うのは、油が足りなくなる理由です。3162では、油が漏れて減ります。エバポレータの作り方に問題があり、特定のコンプレッサーと組み合わさると、内側から腐食して穴があくことがあるためです。冷媒も一緒に抜けるので、エアコンの冷えが悪くなります。3765では、問題のコンプレッサーに入れた油の量が、初めから適切ではありませんでした。その状態でエアコンを使い続けると、中が焼き付くことがあります。スズキは、この2つ目の原因が後から分かったため、改善の内容と対象の車を見直して、届出をやり直しました。エンジンが止まるおそれがある場面は、3162では低速で走っているとき、3765ではエンジンの回転が下がったときとされています。",
+          "checks": [
+            "まず、どのリコールが関係しうるかを整理する。製作日でみると、2008年10月10日までに作られたMH23Sは両方に、それより後の2012年8月11日までの車は3765だけに入る可能性がある。売られた年では分からず、決め手は車台番号である。",
+            "スズキのリコール等対象車両検索に車台番号を入力し、3765と3162の両方を探す。スズキによると、まだ済んでいないリコールは、その概要が表示される。2026年4月1日以降に行った改善は、この2件のような以前の届出でも「実施済」と表示される（一部に例外がある）。日産とマツダの車種は、そのメーカーの検索を使う。",
+            "それより前の改善は、IDプレートのステッカーで見分ける。3765は黄緑色、3162は赤色である。スズキは、届出に示したステッカーがあれば改善済みだと説明している。赤色だけなら、検索か記録で確かめられるまで、3765は済んでいないものとして扱う。同じプレートには、金色（4154）・青色（3992）・白色（2673）のステッカーもありうる。2020年10月31日までに改善した車には、届出番号が書かれたリコールステッカーも貼られていた。代表的な位置は、運転席ドアの開口部にある金具の近くである。その後に改善した車にはない。",
+            "3162の記録は、3765が済んだ証拠にならない。3162の記録から分かるのは、エバポレータの交換と、場合によってはコンプレッサーの交換までで、油の補充やプログラムの書き換えは分からない。3765の届出に、3162で改善した車を除くという記載はない。2016年3月4日より前の作業は、3765の改善ではありえない。逆に、3765の記録からエバポレータのことは分からない。",
+            "販売店の作業記録で、届出番号を確認する。3765なら油の補充とプログラムの書き換え、3162ならエバポレータの交換が書かれているはずである。該当しないコンプレッサーだと言われたら、その確認結果を販売店に確かめる。",
+            "冷媒（ガス）の補充やエバポレータの交換だけでは、どちらのリコールの証拠にもならない。スズキは2015年12月18日に、高温多湿の環境での腐食による冷媒漏れについて、エバポレータの保証期間も延長している。これはリコールとは別の対応である。",
+            "冷えが悪くなったことがあるか、ガスを何度補充したか、エンジンが止まったことがあるかを売主に聞く。答えは、記録の代わりにはならない。"
+          ]
+        }
+      }
+    },
     "suzuki-wagon-r-mh23s-evaporator-leak": {
       "id": "suzuki-wagon-r-mh23s-evaporator-leak",
       "evidence_type": "warranty_extension",
@@ -2426,7 +2476,7 @@
         "en": {
           "title": "Suzuki Wagon R MH23S — evaporator refrigerant leak",
           "path": "data/known-issues/suzuki-wagon-r-mh23s-evaporator-leak.html",
-          "scope": "- **Vehicles:** Wagon R MH23S rows in the 2015-12-18 warranty-extension notice. Palette and Alto Lapin have separate rows in that notice.\n- **Engines/components:** Air-conditioning evaporator.\n- **Production window:** Discontinuous listed MH23S ranges within 2008-09-03 to 2012-08-20; verify the actual chassis row.\n- **Markets:** Japan; this notice is a warranty extension, not a recall or an unlimited free-repair offer. The air conditioner of the same cars also has two recalls, in which the engine may stall: 3162 (filed 2013-06-06, evaporator, Wagon R MH23S built 2008-09-02 to 2008-10-10) and 3765 (filed 2016-03-03, compressor, built 2008-09-02 to 2012-08-11). They have no entry here yet.",
+          "scope": "- **Vehicles:** Wagon R MH23S rows in the 2015-12-18 warranty-extension notice. Palette and Alto Lapin have separate rows in that notice.\n- **Engines/components:** Air-conditioning evaporator.\n- **Production window:** Discontinuous listed MH23S ranges within 2008-09-03 to 2012-08-20; verify the actual chassis row.\n- **Markets:** Japan; this notice is a warranty extension, not a recall or an unlimited free-repair offer. The air conditioner of the same cars also has two recalls, in which the engine may stall: 3162 (filed 2013-06-06, evaporator, Wagon R MH23S built 2008-09-02 to 2008-10-10) and 3765 (filed 2016-03-03, compressor, built 2008-09-02 to 2012-08-11). They have an entry of their own.",
           "issue": "Suzuki describes corrosion-related refrigerant leakage and poor cooling. The historical extension was nine years from first registration. Do not infer present coverage from the model name or from a previous refrigerant refill.",
           "checks": [
             "Enter the chassis number in Suzuki's recall lookup and look for recalls 3162 and 3765 first. Suzuki describes both repairs as free of charge.",
@@ -2438,7 +2488,7 @@
         "ja": {
           "title": "スズキ・ワゴンR MH23S — エバポレータの冷媒漏れ",
           "path": "data/known-issues/suzuki-wagon-r-mh23s-evaporator-leak.ja.html",
-          "scope": "- **車種:** 2015年12月18日の保証延長案内にあるワゴンR MH23S。パレットとアルトラパンは同じ案内の別の行です。\n- **エンジン/部位:** エアコンのエバポレータ。\n- **生産時期:** 2008年9月3日〜2012年8月20日の間にある複数の区間。連続範囲とみなさず、該当する車台番号の行を確認します。\n- **仕向け:** 日本。この案内は保証期間延長であり、リコールや無期限の無償修理制度ではありません。ただし、同じ車のエアコンには、エンジンが止まるおそれのあるリコールが2件あります。3162（2013年6月6日、エバポレータ。2008年9月2日〜2008年10月10日製のワゴンR MH23S）と、3765（2016年3月3日、コンプレッサー。2008年9月2日〜2012年8月11日製）です。本プロジェクトの資料はまだありません。",
+          "scope": "- **車種:** 2015年12月18日の保証延長案内にあるワゴンR MH23S。パレットとアルトラパンは同じ案内の別の行です。\n- **エンジン/部位:** エアコンのエバポレータ。\n- **生産時期:** 2008年9月3日〜2012年8月20日の間にある複数の区間。連続範囲とみなさず、該当する車台番号の行を確認します。\n- **仕向け:** 日本。この案内は保証期間延長であり、リコールや無期限の無償修理制度ではありません。ただし、同じ車のエアコンには、エンジンが止まるおそれのあるリコールが2件あります。3162（2013年6月6日、エバポレータ。2008年9月2日〜2008年10月10日製のワゴンR MH23S）と、3765（2016年3月3日、コンプレッサー。2008年9月2日〜2012年8月11日製）です。この2件は、別の資料にまとめています。",
           "issue": "スズキは腐食に伴う冷媒漏れと冷え不良を案内しています。当時の延長条件は新車登録から9年間です。車名や過去のガス補充だけから、現在も保証対象と判断しません。",
           "checks": [
             "まず、スズキのリコール等対象車両検索に車台番号を入力し、リコール3162と3765を探す。スズキは、どちらの修理も無料としている。",

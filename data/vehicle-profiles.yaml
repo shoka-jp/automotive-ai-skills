@@ -119,6 +119,7 @@ profiles:
     - 2008
     - 2012
   entry_ids:
+  - suzuki-wagon-r-mh23s-ac-compressor-evaporator
   - suzuki-wagon-r-mh23s-evaporator-leak
   - suzuki-wagon-r-mh23s-4wd-drive-shaft
   entry_windows:
