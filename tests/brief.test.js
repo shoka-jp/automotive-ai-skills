@@ -739,7 +739,7 @@ test('Subaru recall 5910 (belt tensioner of e-BOXER cars) follows the type codes
   const ja = makeBrief(data, { vehicle: '5AA-GUE', year: '2024', market: 'Japan', task: 'recall', lang: 'ja' }, options);
   assert.match(ja.text, /届出番号: 5910/);
   assert.match(ja.text, /水温警告灯/);
-  assert.match(ja.text, /掲載範囲の外でも対象になりうる/);
+  assert.match(ja.text, /届出の範囲の外でも対象になりうる/);
   assert.doesNotMatch(ja.text, /届出番号: [^\n]*(4994|5434)/);
   assert.equal(selectReferences(data, { vehicle: '5AA-SKE', year: '2021', market: 'other' }).references.length, 0);
 });

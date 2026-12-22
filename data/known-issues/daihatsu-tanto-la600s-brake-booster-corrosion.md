@@ -35,7 +35,7 @@ The cited manufacturer information does not establish a failure probability for 
 
 - Ask for the dealer record of recall 4471. It should show both the new water seal and the result of the brake booster inspection; a receipt for the seal alone is not enough.
 - If brake feel is abnormal, have the workshop decide safe transport before any purchase test drive.
-- Separate cosmetic rust elsewhere on the car from this specific brake-system assessment.
+- Rust elsewhere on the car is a separate question; it does not show the condition of the brake booster.
 - This recall lists Tantos built up to 2016-10-04. Those built from November 2016 to May 2017 can be in recall 4470 instead, which was filed on the same day and is about the automatic adjuster of the rear drum brakes. Ask for the recall number, not only for "the brake recall".
 
 Example prompt for an evidence-based check:

@@ -3779,7 +3779,7 @@
           "checks": [
             "Ask for the dealer record of recall 4471. It should show both the new water seal and the result of the brake booster inspection; a receipt for the seal alone is not enough.",
             "If brake feel is abnormal, have the workshop decide safe transport before any purchase test drive.",
-            "Separate cosmetic rust elsewhere on the car from this specific brake-system assessment.",
+            "Rust elsewhere on the car is a separate question; it does not show the condition of the brake booster.",
             "This recall lists Tantos built up to 2016-10-04. Those built from November 2016 to May 2017 can be in recall 4470 instead, which was filed on the same day and is about the automatic adjuster of the rear drum brakes. Ask for the recall number, not only for \"the brake recall\"."
           ]
         },
@@ -3791,7 +3791,7 @@
           "checks": [
             "販売店の作業記録で、リコール4471として止水シールを交換したことと、ブレーキブースタの点検の結果の両方を確認する。シールだけの交換記録では足りない。",
             "ブレーキの感触に異常があれば、試乗前に整備工場へ安全な搬送方法を相談する。",
-            "車両の別の箇所の外観上の錆と、このブレーキ系の評価を混同しない。",
+            "車のほかの場所の錆は別の問題で、ブレーキブースタの状態を示すものではない。",
             "このリコールに載っているタントは、2016年10月4日までに作られた車である。2016年11月〜2017年5月に作られた車は、同じ日に届け出られた4470（後輪ドラムブレーキの自動調整機構）の対象になりうる。「ブレーキのリコール」というだけでなく、届出番号を聞く。"
           ]
         }
@@ -4181,7 +4181,7 @@
             "Ask for the dealer record. It should name the recall number and say that the low-pressure fuel pump was replaced with the improved part.",
             "A record for 4994 shows that the pump was replaced, but not whether recall 5434 still applies to the car. The notices do not say how such cars are treated, so read the lookup for both numbers or ask a dealer instead of assuming either way.",
             "For finished cars, the makers' drawings show yellow paint above the six digits of the chassis number that is stamped on the car: above the first digit for 4994, above the second for 5434. The notice for 5434 first named the first digit as well and was corrected on 2024-02-28. On a Forester SKE or XV GTE, other recalls use the same area (4937 below the first digit, 4612 to the right of the end, 4434 above the first character). For a repair done since 2026-04-01, Subaru and Toyota use \"実施済\" (done) in their lookups instead of the paint. Trust the lookup and the record more than the paint.",
-            "For a BRZ built 2012 to June 2017, or a car of any of the eight models whose fuel pump was replaced from June 2017 on, ask for the invoice and have a dealer check whether an affected replacement pump was fitted. The notice lists such pumps as shipped until September 2019 and names the models, not the type codes. The valve-spring recall 4361 is a separate record for 2012–2013 cars.",
+            "For a BRZ built 2012 to June 2017, or a BRZ, 86, XV, Impreza, Forester, Levorg, Legacy or WRX whose fuel pump was replaced from June 2017 on, ask for the invoice and have a dealer check whether an affected replacement pump was fitted. The notice lists such pumps as shipped until September 2019 and names the models, not the type codes. The valve-spring recall 4361 is a separate record for 2012–2013 cars.",
             "The makers notify the registered owner (by direct mail or through dealers), which may not reach a later buyer; rely on the lookup and the dealer record. Ask the seller about hard starting, a warning light, hesitation or stalling and how it was handled."
           ]
         },
@@ -4195,7 +4195,7 @@
             "販売店の記録を求める。届出番号と、低圧燃料ポンプを対策品に交換したことが書かれているかを確かめる。",
             "4994の記録は、ポンプを交換したことを示すが、5434の対象でなくなったことまでは示さない。そうした車の扱いは届出に書かれていないため、どちらとも決めつけず、検索で両方の番号を見るか、販売店で確認する。",
             "改善が済んだ車には、メーカーの図によると、車体に打刻された車台番号の6桁の数字の上に、黄色いペイントが塗られる。4994は先頭の数字の上、5434は2桁目の上である。5434も、初めの届出では先頭の数字の上だったが、2024年2月28日に訂正された。フォレスターSKEとXV GTEでは、ほかのリコールも近くに塗る（4937は先頭の数字の下、4612は末尾の右、4434は番号の1文字目の上）。2026年4月1日以降の改善では、スバルもトヨタも、ペイントの代わりに検索結果の「実施済」を目印にしている。ペイントよりも、検索結果と記録を頼りにする。",
-            "2012年〜2017年6月製のBRZや、2017年6月以降に燃料ポンプを交換した車（この届出の8車種のどれでも）では、請求書を見せてもらい、対象の交換修理用部品が付いているかを販売店に確認してもらう。届出によると、これらの部品は2019年9月まで出荷されており、示されているのは車種名だけで型式はない。2012〜2013年製の車のバルブスプリングのリコール4361は別の記録になる。",
+            "2012年〜2017年6月製のBRZや、2017年6月以降に燃料ポンプを交換したBRZ・86・XV・インプレッサ・フォレスター・レヴォーグ・レガシィ・WRXでは、請求書を見せてもらい、対象の交換修理用部品が付いているかを販売店に確認してもらう。届出によると、これらの部品は2019年9月まで出荷されており、示されているのは車種名だけで型式はない。2012〜2013年製の車のバルブスプリングのリコール4361は別の記録になる。",
             "メーカーは登録上の使用者に（ダイレクトメールや販売店から）知らせるため、後の購入者には届かないことがある。対象検索と販売店の記録で確認する。始動しにくい、警告灯、加速の息つき、エンストがあったか、どう対処したかを売主に聞く。"
           ]
         }
@@ -5044,7 +5044,7 @@
             "Confirm the type on the inspection certificate: 5AA-SKE, 5AA-GUE, 5AA-GUD or 5AA-GTE. A chassis number inside a range is not proof that the car is covered. Of the Forester SKE and XV GTE built before mid-June 2020, the notice lists only 1,651 identified cars; others can still be covered if an affected tensioner was fitted later as a replacement part.",
             "If the car's belt tensioner was replaced from June 2020 on, ask the dealer whether part 23769AA090 was used. Such a car can be covered even though it is outside the listed ranges.",
             "Forester SKE built 2018-08-24 to 2019-08-03 and XV GTE built 2018-09-12 to 2019-07-31 are also listed in recall 5434 (low-pressure fuel pump). Check that record separately. Builds of 2018 and 2019 can also be in recall 4937 (rear stabilizer bolts), and those up to October 2018 in recall 4612 (PCV valve).",
-            "Ask the seller whether the coolant temperature warning light has ever come on and how it was dealt with."
+            "Ask the seller whether the coolant temperature warning light has ever come on and how it was dealt with. With this fault, it comes on after the belt has come off and the water pump has stopped, so do not drive on with it."
           ]
         },
         "ja": {
@@ -5055,10 +5055,10 @@
           "checks": [
             "スバルのリコール対象検索に車台番号を入力する。届出の資料によると、改善が済んだ車両は検索結果に「実施済」と表示される。",
             "販売店の作業記録で、リコール5910としてベルトテンショナーを交換したことを確認する。ベルトだけの交換は、対策品が付いている証拠にならない。",
-            "車検証の型式が5AA-SKE・5AA-GUE・5AA-GUD・5AA-GTEのどれかを確認する。車台番号が範囲内でも対象とは限らない。2020年6月中旬より前に作られたフォレスターSKEとXV GTEのうち、掲載されているのは特定された1,651台だけだが、ほかの車も交換部品によって対象になりうる（次の項目）。",
-            "2020年6月以降にベルトテンショナーを交換したことがある車は、部品番号23769AA090が使われていないか販売店に確認する。掲載範囲の外でも対象になりうる。",
-            "2018年8月24日〜2019年8月3日製のフォレスターSKEと、2018年9月12日〜2019年7月31日製のXV GTEは、リコール5434（低圧燃料ポンプ）の表にも載っている。その記録は別に確認する。2018年と2019年に作られた車は4937（リヤスタビライザーのボルト）、2018年10月までの車は4612（PCVバルブ）の対象にもなりうる。",
-            "水温警告灯がついたことがあるか、どう対処したかを売主に聞く。"
+            "車検証の型式が5AA-SKE・5AA-GUE・5AA-GUD・5AA-GTEのどれかを確認する。車台番号が範囲内でも対象とは限らない。2020年6月中旬より前に作られたフォレスターSKEとXV GTEのうち、届出に載っているのは特定された1,651台だけだが、ほかの車も、対象の交換部品が後から付けられていれば対象になりうる。",
+            "2020年6月以降にベルトテンショナーを交換したことがある車は、部品番号23769AA090が使われていないか販売店に確認する。届出の範囲の外でも対象になりうる。",
+            "2018年8月24日〜2019年8月3日製のフォレスターSKEと、2018年9月12日〜2019年7月31日製のXV GTEは、リコール5434（低圧燃料ポンプ）にも載っている。その記録は別に確認する。2018年と2019年に作られた車は4937（リヤスタビライザーのボルト）、2018年10月までの車は4612（PCVバルブ）の対象にもなりうる。",
+            "水温警告灯がついたことがあるか、どう対処したかを売主に聞く。この不具合でつくのは、ベルトが外れてウォーターポンプが止まった後なので、ついたまま走り続けない。"
           ]
         }
       }
@@ -5347,7 +5347,7 @@
             "If there is no record of the earlier replacement, ask a Mazda dealer whether an earlier airbag recall is still open for the car. The notice does not describe cars that never had that work.",
             "Check the type and build date, but do not rely on them alone: a chassis number inside a range is not proof that the car is covered, and Mazda says that the production period differs from the time of purchase.",
             "An earlier Takata airbag recall that was never done is a separate problem. Of the eight earlier notices, an open 3142, 3376, 3579 or 3586 stops the vehicle inspection (shaken), and Mazda's lookup can show this. The other four do not, among them 3938 and 4291, the two for the CX-7 and the Atenza GH. MLIT does not list recall 5920 among those that stop it either, so a valid inspection is no proof that it was done.",
-            "This notice is only about passenger airbag inflators with a drying agent. The driver's airbag of the RX-8 (built up to February 2008) and of the Atenza GG and GY has recalls of its own: 3585, 3580 and 3769. Passenger inflators without a drying agent are in recalls 4594 and 4595. A separate entry compares them all. Another one describes the first replacement on the CX-7 and the Atenza GH (3938 and 4291). Check other recalls as well."
+            "This notice is only about passenger airbag inflators with a drying agent. The driver's airbag of the RX-8 (built up to February 2008) and of the Atenza GG and GY has recalls of its own: 3585, 3580 and 3769. Passenger inflators without a drying agent are in recalls 4594 and 4595. The entry on recalls 3585 and 4594 compares them all, and the entry on recalls 3938 and 4291 describes the first replacement on the CX-7 and the Atenza GH. Check other recalls as well."
           ]
         },
         "ja": {
@@ -5361,7 +5361,7 @@
             "過去の交換の記録がない車は、以前のエアバッグのリコールが残っていないかを販売店に確認する。その作業を受けていない車の扱いは、届出に書かれていない。",
             "型式と製作日は確認するが、それだけで判断しない。車台番号が範囲内でも対象とは限らず、マツダは製作期間が購入の時期と異なるとも注記している。",
             "過去のタカタ製エアバッグのリコールが未実施のままなら、それは別の問題になる。過去の8件のうち、3142・3376・3579・3586が未実施の車は車検に通らず、マツダの検索結果にその旨が表示されることがある。残りの4件は、CX-7とアテンザGH系の3938と4291も含めて、未実施でも車検で止まらない。国土交通省は、5920も車検で通さない対象に入れていない。そのため、車検が残っていても、5920が済んだ証拠にはならない。",
-            "今回の届出の対象は、助手席エアバッグの乾燥剤入りのインフレータだけである。RX-8（2008年2月までに製作）とアテンザのGG系・GY系の運転席エアバッグには、別のリコール（3585・3580・3769）がある。助手席の乾燥剤なしのインフレータは、4594と4595の対象になる。これらを比べた資料と、CX-7とアテンザGH系の1回目の交換（3938と4291）の資料を、別に用意している。ほかのリコールも確認する。"
+            "今回の届出の対象は、助手席エアバッグの乾燥剤入りのインフレータだけである。RX-8（2008年2月までに製作）とアテンザのGG系・GY系の運転席エアバッグには、別のリコール（3585・3580・3769）がある。助手席の乾燥剤なしのインフレータは、4594と4595の対象になる。これらは、3585や4594の資料で比べている。CX-7とアテンザGH系の1回目の交換は、3938と4291の資料にまとめている。ほかのリコールも確認する。"
           ]
         }
       }
