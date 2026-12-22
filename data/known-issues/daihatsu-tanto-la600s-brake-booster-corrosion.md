@@ -56,6 +56,6 @@ Example prompt for an evidence-based check:
 
 Sources checked: 2026-10-30; how a finished repair is shown: 2026-12-23. Recheck notices and schedules when using this entry. The buyer checklist is this project’s verification workflow, not a reproduction of a factory inspection procedure.
 
-Related entries: [recall 3697, shift cable of the Tanto built up to April 2014](./daihatsu-tanto-la600s-shift-cable.md) · [recall 3469, airbag computer of the Tanto built January to May 2014](./daihatsu-tanto-la600s-airbag-computer.md) · [recalls 4470 and 4818, automatic adjuster of the rear drum brakes on later builds](./daihatsu-tanto-la600s-rear-brake-adjuster.md)
+Related entries: [recall 3697, shift cable of the Tanto built up to April 2014](./daihatsu-tanto-la600s-shift-cable.md) · [recall 3469, airbag computer of the Tanto built January to May 2014](./daihatsu-tanto-la600s-airbag-computer.md) · [recall 3530, front brake caliper bolts of the Tanto built October 2014 to February 2015](./daihatsu-tanto-la600s-front-caliper-bolts.md) · [recalls 4470 and 4818, automatic adjuster of the rear drum brakes on later builds](./daihatsu-tanto-la600s-rear-brake-adjuster.md)
 
 [Vehicle Recall Checker](../../skills/vehicle-recall-checker/) · [Used Car Inspector](../../skills/used-car-inspector/)

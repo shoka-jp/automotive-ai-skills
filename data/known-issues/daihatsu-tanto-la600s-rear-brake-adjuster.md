@@ -58,6 +58,6 @@ Japan-market Daihatsu Tanto LA600S built in March 2017: the seller shows an invo
 
 Sources checked: 2026-12-23. For both recalls, Daihatsu and MLIT agree on the filing date, the text, the overall production period and the chassis ranges of both Tanto types; the ranges of the other models were not compared. MLIT's pages give no build dates or counts per row, so those rest on Daihatsu's pages, whose rows add up to 260,048 (20 rows of recall 4470) and 230,659 (19 rows of recall 4818). The pages give no start date. The lookup page was not opened; Daihatsu's menu leads to it. According to MLIT's page about them, the numbered recall stickers have not been used since 2020-11-01. Recheck current official status before relying on this entry. Buyer questions are this project's evidence-review workflow.
 
-Related entries: [recall 4471, brake booster corrosion of the earlier Tanto](./daihatsu-tanto-la600s-brake-booster-corrosion.md)
+Related entries: [recall 4471, brake booster corrosion of the earlier Tanto](./daihatsu-tanto-la600s-brake-booster-corrosion.md) · [recall 3530, front brake caliper bolts of the Tanto built October 2014 to February 2015](./daihatsu-tanto-la600s-front-caliper-bolts.md)
 
 [Recall checks](../../skills/vehicle-recall-checker/) · [Used-car inspection](../../skills/used-car-inspector/)

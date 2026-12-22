@@ -109,6 +109,7 @@ Japanese-language entries are welcome — use [`TEMPLATE.ja.md`](./TEMPLATE.ja.m
 | [Daihatsu Tanto LA600S/LA610S built January to May 2014 — airbag computer recall (airbags may open without a crash)](./daihatsu-tanto-la600s-airbag-computer.md) | Japan: Tanto LA600S / LA610S; 2014 (builds from 9 January to 27 May 2014) | Critical | [あり](./daihatsu-tanto-la600s-airbag-computer.ja.md) |
 | [Honda Freed and Freed+ GB5–GB8 built in September to November 2016 — front seat belt recall (belt may not tighten in a crash)](./honda-freed-gb5-gb8-front-seat-belt.md) | Japan: Freed / Freed+ GB5 / GB6 / GB7 / GB8; 2016 (builds from 30 September to 5 November 2016) | Critical | [あり](./honda-freed-gb5-gb8-front-seat-belt.ja.md) |
 | [Nissan Note E12 and Note e-POWER built up to early 2019 — front coil spring recall (spring may break)](./nissan-note-e12-front-coil-spring.md) | Japan: Note e-POWER HE12 / SNE12, 2016-2019 (August 2016 to January 2019 builds); Note E12 / NE12 without e-POWER, 2012-2019 (July 2012 to February 2019 builds) | Major | [あり](./nissan-note-e12-front-coil-spring.ja.md) |
+| [Daihatsu Tanto LA600S/LA610S and Move built October 2014 to February 2015 — front brake caliper bolt recall (braking force may drop)](./daihatsu-tanto-la600s-front-caliper-bolts.md) | Japan: Tanto LA600S / LA610S; 2014-2015 (October 2014 to February 2015 builds); the recall also lists the Move and the Subaru Stella | Critical | [あり](./daihatsu-tanto-la600s-front-caliper-bolts.ja.md) |
 
 *(This index is maintained by hand — add your entry to the table in the same PR.)*
 

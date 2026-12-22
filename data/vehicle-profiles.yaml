@@ -189,6 +189,7 @@ profiles:
   - daihatsu-tanto-la600s-brake-booster-corrosion
   - daihatsu-tanto-la600s-shift-cable
   - daihatsu-tanto-la600s-airbag-computer
+  - daihatsu-tanto-la600s-front-caliper-bolts
   - daihatsu-tanto-la600s-rear-brake-adjuster
   entry_windows:
     # 4471 rows: LA600S 2013-09-26 to 2016-10-04, LA610S 2013-09-27 to 2016-10-04.
@@ -209,6 +210,10 @@ profiles:
     daihatsu-tanto-la600s-airbag-computer:
     - {code: LA600S, years: [2014, 2014]}
     - {code: LA610S, years: [2014, 2014]}
+    # 3530 rows: LA600S 2014-10-20 to 2015-02-24, LA610S to 2015-02-23.
+    daihatsu-tanto-la600s-front-caliper-bolts:
+    - {code: LA600S, years: [2014, 2015]}
+    - {code: LA610S, years: [2014, 2015]}
     # 4470 rows: LA600S 2016-11-02 to 2017-05-18, LA610S 2016-11-08 to 2017-05-30.
     # 4818 rows: LA600S 2017-10-10 to 2018-05-07, LA610S 2017-10-11 to 2018-05-16.
     daihatsu-tanto-la600s-rear-brake-adjuster:

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "library_entry_count": 79,
+  "library_entry_count": 80,
   "profiles": [
     {
       "id": "nbox",
@@ -290,6 +290,7 @@
         "daihatsu-tanto-la600s-brake-booster-corrosion",
         "daihatsu-tanto-la600s-shift-cable",
         "daihatsu-tanto-la600s-airbag-computer",
+        "daihatsu-tanto-la600s-front-caliper-bolts",
         "daihatsu-tanto-la600s-rear-brake-adjuster"
       ],
       "entry_windows": {
@@ -338,6 +339,22 @@
             "years": [
               2014,
               2014
+            ]
+          }
+        ],
+        "daihatsu-tanto-la600s-front-caliper-bolts": [
+          {
+            "code": "LA600S",
+            "years": [
+              2014,
+              2015
+            ]
+          },
+          {
+            "code": "LA610S",
+            "years": [
+              2014,
+              2015
             ]
           }
         ],
@@ -6113,6 +6130,51 @@
             "電源を入れたときに、エアバッグの警告灯を見る。いったんついて、消えるのが普通である。ついたままのとき、一度もつかないときは、走らせる前に販売店で点検を受ける。普通に動いても、リコール3469が済んだ証拠にはならない。これは本プロジェクトの助言である。",
             "目印は、改善した時期で違う。2020年10月までの改善では2つ付く。運転席側のドア開口部で、ドアストライカーの近くに貼るNo.3469のステッカーと、エンジンルームの右前のストラットの、取り付けナットの近くに塗る黄色いペイントである。2020年11月以降の改善では、ペイントだけになる。2026年4月1日以降の改善では、ペイントの代わりに、ダイハツの検索結果の「実施済」が目印になる。",
             "2014年1月9日〜4月14日に作られたタントは、リコール3697（シフトケーブル）の対象でもありうる。1つのリコールの記録は、もう1つが済んだ証拠にならない。番号で確かめる。",
+            "購入した年や初度登録年ではなく、製作日で判断する。車台番号が範囲内でも、対象とは限らない。"
+          ]
+        }
+      }
+    },
+    "daihatsu-tanto-la600s-front-caliper-bolts": {
+      "id": "daihatsu-tanto-la600s-front-caliper-bolts",
+      "severity": "critical",
+      "evidence_type": "recall",
+      "campaign_ids": [
+        "3530"
+      ],
+      "source_urls": [
+        "https://www.daihatsu.co.jp/info/recall/99226.htm"
+      ],
+      "last_verified": "2026-12-23",
+      "filed": {
+        "3530": "2015-03-31"
+      },
+      "localized": {
+        "en": {
+          "title": "Daihatsu Tanto LA600S/LA610S and Move built October 2014 to February 2015 — front brake caliper bolt recall (braking force may drop)",
+          "path": "data/known-issues/daihatsu-tanto-la600s-front-caliper-bolts.html",
+          "scope": "- **Vehicles:** Recall 3530 (filed 2015-03-31) lists 7,081 Tantos: DBA-LA600S (5,812) and DBA-LA610S (1,269). With the Move LA150S (2,757), LA160S (552), LA100S (11) and LA110S (9), Daihatsu's page counts 10,410 cars. MLIT's total is 11,029, because its table also has the Subaru Stella.\n- **Engines/components:** The front disc brakes: the bolts that fasten the brake calipers.\n- **Production window:** Tanto LA600S 2014-10-20 to 2015-02-24, chassis numbers LA600S-0206458 to LA600S-0261115; LA610S 2014-10-20 to 2015-02-23, LA610S-0040245 to LA610S-0050629. All models together 2014-10-20 to 2015-02-25. Daihatsu notes that the ranges include cars that are not covered, and that the production period differs from the time of purchase.\n- **Markets:** Japan. Tantos built earlier or later have no row.",
+          "issue": "The front brakes can lose braking force. It begins with bolts that were not tightened enough when the car was built. They fasten the front calipers; in use they work loose, and the brakes make a noise. At worst, one of the bolts falls out.",
+          "checks": [
+            "First, before any test drive, enter the chassis number in Daihatsu's recall lookup and look for recall 3530. It lists Tantos built from 20 October 2014 to 24 February 2015, whose front brakes can lose braking force because the caliper bolts were not tight. If it is open, the work is free. This project's advice: have it done before you drive the car or take it over.",
+            "If the front brakes make a noise when you brake, do not drive on, and have the car checked by a dealer. Loose bolts are one possible cause, worn brake pads another. A brake that makes no noise does not prove that recall 3530 was done. This is this project's advice.",
+            "Ask for the dealer record with the number 3530. New front brake pads, or a vehicle inspection that the car has passed, are not this recall.",
+            "The marks depend on the date of the repair. Up to October 2020, a finished car got two: a sticker with the number 3530 in the driver's door opening, near the door striker, and yellow paint in the engine bay, near the left end (the vehicle's left) of the name plate. Repairs from November 2020 on left only the paint. For a repair done since 2026-04-01, Daihatsu uses \"実施済\" (done) in its lookup instead.",
+            "Such a Tanto can also be in recall 4471 (brake booster, builds up to 2016-10-04). \"The brake recall was done\" is not an answer, so ask for the numbers.",
+            "Go by the build date and not by the year of purchase or first registration. A chassis number inside a range is not proof that the car is covered."
+          ]
+        },
+        "ja": {
+          "title": "ダイハツ タント LA600S/LA610S・ムーヴ（2014年10月〜2015年2月製） — 前輪ブレーキのキャリパー取り付けボルトのリコール（制動力が落ちるおそれ）",
+          "path": "data/known-issues/daihatsu-tanto-la600s-front-caliper-bolts.ja.html",
+          "scope": "- **車種:** リコール3530（2015年3月31日届出）の対象のうち、タントは7,081台で、DBA-LA600Sが5,812台、DBA-LA610Sが1,269台です。ダイハツのページの合計は10,410台で、ほかはムーヴのLA150S（2,757台）、LA160S（552台）、LA100S（11台）、LA110S（9台）です。国土交通省の合計は11,029台です。スバルのステラも入っているためです。\n- **エンジン/部位:** 前輪のディスクブレーキ。キャリパー（パッドでディスクを挟む部品）を留めているボルト。\n- **生産時期:** タントLA600Sは2014年10月20日〜2015年2月24日で、車台番号はLA600S-0206458〜LA600S-0261115です。LA610Sは2014年10月20日〜2015年2月23日で、LA610S-0040245〜LA610S-0050629です。全車種では2014年10月20日〜2015年2月25日です。範囲に対象でない車も含まれることと、製作期間が購入の時期と違うことは、ダイハツのページに注記があります。\n- **仕向け:** 日本。この期間より前や後に作られたタントは載っていません。",
+          "issue": "前輪のブレーキの制動力が落ちるおそれがあります。始まりは、車を組み立てたときのボルトの締め付け不足です。キャリパーを留めるボルトが、使ううちにゆるみ、ブレーキをかけると音がするようになります。最悪の場合は、ボルトが抜け落ちます。",
+          "checks": [
+            "まず、試乗の前に、ダイハツのリコール等情報対象車両検索に車台番号を入力し、リコール3530を探す。対象は、2014年10月20日〜2015年2月24日に作られたタントで、前輪のキャリパーを留めるボルトの締め付けが足りず、制動力が落ちるおそれがある。未実施なら、作業は無料である。本プロジェクトの助言：乗る前、引き渡しを受ける前に直してもらう。",
+            "ブレーキをかけて前輪のあたりから音がするときは、走り続けず、販売店で点検を受ける。ボルトのゆるみは考えられる原因の1つで、パッドの摩耗のこともある。音がしなくても、リコール3530が済んだ証拠にはならない。これは本プロジェクトの助言である。",
+            "3530の番号が入った販売店の記録を求める。前輪のブレーキパッドの交換や、車検に通ったことは、このリコールの証拠にならない。",
+            "目印は、改善した時期で違う。2020年10月までの改善では2つ付く。運転席側のドア開口部で、ドアストライカーの近くに貼るNo.3530のステッカーと、エンジンルームのネームプレートの左端（車の前を向いて左）の近くに塗る黄色いペイントである。2020年11月以降の改善では、ペイントだけになる。2026年4月1日以降の改善では、ペイントの代わりに、ダイハツの検索結果の「実施済」が目印になる。",
+            "この時期のタントは、リコール4471（ブレーキ倍力装置、2016年10月4日までに作られた車）の対象でもありうる。「ブレーキのリコールは済んだ」だけでは答えにならない。届出番号を聞く。",
             "購入した年や初度登録年ではなく、製作日で判断する。車台番号が範囲内でも、対象とは限らない。"
           ]
         }
