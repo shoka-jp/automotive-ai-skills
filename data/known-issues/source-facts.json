@@ -21,6 +21,36 @@
    "type:0120-112010"
   ]
  },
+ "https://recall.mitsubishi-motors.co.jp/Recall/displayselect.do?orderno=15912": {
+  "digest": "00c12b037e589712",
+  "entries": [
+   "mitsubishi-ek-nissan-dayz-alternator-pulley"
+  ],
+  "facts": [
+   "count:10914",
+   "count:42965",
+   "count:53879",
+   "date:2016-03-16",
+   "date:2016-03-25",
+   "date:2016-06-28",
+   "date:2016-07-07",
+   "date:2018-01-25",
+   "date:2019-03-13",
+   "date:2019-03-14",
+   "date:2024-10-25",
+   "date:2024-10-28",
+   "date:2026-11-04",
+   "date:2026-12-03",
+   "date:2026-12-04",
+   "notice:5912",
+   "type:5BA-B33W",
+   "type:5BA-B36W",
+   "type:B33W-0000202",
+   "type:B33W-0502138",
+   "type:B36W-0000201",
+   "type:B36W-0500576"
+  ]
+ },
  "https://toyota.jp/recall/2016/1012.html": {
   "digest": "e7f6d7fa369091e1",
   "entries": [
@@ -1670,6 +1700,58 @@
    "type:ZC5-1000426"
   ]
  },
+ "https://www.honda.co.jp/recall/auto/info/261210_5927.html": {
+  "digest": "d72c4c00d10f7ed2",
+  "entries": [
+   "honda-n-series-rear-axle-beam"
+  ],
+  "facts": [
+   "count:11085",
+   "date:2026-02-27",
+   "date:2026-03-02",
+   "date:2026-03-03",
+   "date:2026-03-06",
+   "date:2026-03-13",
+   "date:2026-04-13",
+   "date:2026-04-23",
+   "date:2026-05-26",
+   "date:2026-06-08",
+   "date:2026-06-09",
+   "date:2026-06-10",
+   "date:2026-06-12",
+   "date:2026-06-19",
+   "date:2026-12-10",
+   "date:2026-12-11",
+   "notice:5927",
+   "type:00-17",
+   "type:0120-280524",
+   "type:5BA-JG4",
+   "type:5BA-JH4",
+   "type:6BA-JF6",
+   "type:JF6-1115363",
+   "type:JF6-1121296",
+   "type:JF6-2105831",
+   "type:JF6-2107784",
+   "type:JF6-5004630",
+   "type:JF6-5005544",
+   "type:JF6-6003922",
+   "type:JF6-6004456",
+   "type:JF6-8100620",
+   "type:JF6-8100854",
+   "type:JG4-1200485",
+   "type:JG4-1200756",
+   "type:JG4-2200168",
+   "type:JG4-2200306",
+   "type:JH4-1201739",
+   "type:JH4-1202657",
+   "type:JH4-2200392",
+   "type:JH4-2200582",
+   "type:JH4-8200010",
+   "type:JH4-8200012",
+   "type:TKS-J00",
+   "type:TTB-020"
+  ]
+ },
  "https://www.mlit.go.jp/common/001289447.pdf": {
   "digest": "6d3ede033d71c31d",
   "entries": [
@@ -2734,6 +2816,92 @@
    "type:DAA-MM53S"
   ]
  },
+ "https://www.mlit.go.jp/report/press/content/002048867.pdf": {
+  "digest": "f0a40b9bf8021bdd",
+  "entries": [
+   "mitsubishi-ek-nissan-dayz-alternator-pulley"
+  ],
+  "facts": [
+   "count:10914",
+   "count:140115",
+   "count:220075",
+   "count:26081",
+   "count:42965",
+   "date:2019-03-13",
+   "date:2019-03-14",
+   "date:2024-10-25",
+   "date:2024-10-28",
+   "date:2026-12-03",
+   "date:2026-12-04",
+   "defects:514",
+   "type:0120-324",
+   "type:03-5253",
+   "type:5BA-B33W",
+   "type:5BA-B36W",
+   "type:5BA-B43W",
+   "type:5BA-B46W",
+   "type:B33W-0000202",
+   "type:B33W-0502138",
+   "type:B36W-0000201",
+   "type:B36W-0500576",
+   "type:B43W-0000201",
+   "type:B43W-0506475",
+   "type:B46W-0000201",
+   "type:B46W-0501291"
+  ]
+ },
+ "https://www.mlit.go.jp/report/press/content/002049652.pdf": {
+  "digest": "7e9669d8aaaa5713",
+  "entries": [
+   "honda-n-series-rear-axle-beam"
+  ],
+  "facts": [
+   "count:11085",
+   "date:2026-02-27",
+   "date:2026-03-02",
+   "date:2026-03-03",
+   "date:2026-03-06",
+   "date:2026-03-13",
+   "date:2026-04-13",
+   "date:2026-04-23",
+   "date:2026-05-26",
+   "date:2026-06-08",
+   "date:2026-06-09",
+   "date:2026-06-10",
+   "date:2026-06-12",
+   "date:2026-06-19",
+   "date:2026-12-10",
+   "date:2026-12-11",
+   "defects:12",
+   "type:0120-280524",
+   "type:03-5253",
+   "type:5BA-JG4",
+   "type:5BA-JH4",
+   "type:6BA-JF6",
+   "type:JF6-1115363",
+   "type:JF6-1121296",
+   "type:JF6-2105831",
+   "type:JF6-2107784",
+   "type:JF6-5004630",
+   "type:JF6-5005544",
+   "type:JF6-6003922",
+   "type:JF6-6004456",
+   "type:JF6-8100620",
+   "type:JF6-8100854",
+   "type:JG4-1200485",
+   "type:JG4-1200756",
+   "type:JG4-2200168",
+   "type:JG4-2200306",
+   "type:JH4-1201739",
+   "type:JH4-1202657",
+   "type:JH4-2200392",
+   "type:JH4-2200582",
+   "type:JH4-8200010",
+   "type:JH4-8200012",
+   "type:TKS-J00",
+   "type:TTB-020"
+  ]
+ },
  "https://www.mlit.go.jp/report/press/content/R5434_ichiranhyou.pdf": {
   "digest": "694ba6796732bee3",
   "entries": [
@@ -3124,6 +3292,28 @@
    "type:ZAA-ZE1",
    "type:ZE1-000081",
    "type:ZE1-212614"
+  ]
+ },
+ "https://www.nissan.co.jp/RECALL/DATA/report5912.html": {
+  "digest": "1e835d86a4c05347",
+  "entries": [
+   "mitsubishi-ek-nissan-dayz-alternator-pulley"
+  ],
+  "facts": [
+   "count:140115",
+   "count:166196",
+   "count:26081",
+   "date:2019-03-13",
+   "date:2024-10-28",
+   "date:2026-12-03",
+   "date:2026-12-04",
+   "notice:5912",
+   "type:5BA-B43W",
+   "type:5BA-B46W",
+   "type:B43W-000201",
+   "type:B43W-506475",
+   "type:B46W-000201",
+   "type:B46W-501291"
   ]
  },
  "https://www.recall.caa.go.jp/result/detail.php?rcl=00000017281&screenkbn=01": {

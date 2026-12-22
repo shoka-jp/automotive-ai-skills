@@ -728,3 +728,53 @@ entries:
     files:
       en: subaru-low-pressure-fuel-pump.md
       ja: subaru-low-pressure-fuel-pump.ja.md
+  - id: honda-n-series-rear-axle-beam
+    title: Honda N-BOX, N-WGN and N-ONE 4WD — rear axle beam weld recall (right rear wheel may tilt)
+    make: Honda
+    platform: JF6 / JH4 / JG4
+    models: N-BOX / N-BOX CUSTOM / N-BOX JOY JF6, N-WGN / N-WGN CUSTOM JH4, N-ONE JG4 (four-wheel drive)
+    years: 2026 (February to June builds only; code-specific subranges; also cars fitted with one of 13 service parts)
+    severity: critical
+    tags:
+    - suspension
+    - rear-axle
+    - recall
+    - kei-car
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '5927'
+    source_urls:
+    - https://www.honda.co.jp/recall/auto/info/261210_5927.html
+    - https://www.mlit.go.jp/report/press/content/002049652.pdf
+    last_verified: '2026-12-22'
+    files:
+      en: honda-n-series-rear-axle-beam.md
+      ja: honda-n-series-rear-axle-beam.ja.md
+  - id: mitsubishi-ek-nissan-dayz-alternator-pulley
+    title: Mitsubishi eK Wagon and Nissan Dayz without hybrid system — alternator pulley recall (engine may stop, pulley may come off)
+    make: Mitsubishi / Nissan
+    platform: B33W / B36W / B43W / B46W
+    models: Mitsubishi eK Wagon B33W/B36W, Nissan Dayz B43W/B46W (cars without the hybrid system)
+    years: 2019-2024 (code-specific subranges)
+    severity: critical
+    tags:
+    - electrical
+    - alternator
+    - stalling
+    - recall
+    - kei-car
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '5912'
+    source_urls:
+    - https://recall.mitsubishi-motors.co.jp/Recall/displayselect.do?orderno=15912
+    - https://www.nissan.co.jp/RECALL/DATA/report5912.html
+    - https://www.mlit.go.jp/report/press/content/002048867.pdf
+    last_verified: '2026-12-22'
+    files:
+      en: mitsubishi-ek-nissan-dayz-alternator-pulley.md
+      ja: mitsubishi-ek-nissan-dayz-alternator-pulley.ja.md

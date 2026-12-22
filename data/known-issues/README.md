@@ -2,7 +2,7 @@
 
 **English** | [日本語](./README.ja.md)
 
-A collection of **35 model-specific issue and verification entries**. Match the platform, production period, and market before using them to inform an AI conversation or a pre-purchase check.
+A collection of **37 model-specific issue and verification entries**. Match the platform, production period, and market before using them to inform an AI conversation or a pre-purchase check.
 
 Each entry is one Markdown file describing one issue on one platform (model/generation/engine). Entries are designed to be pasted into an AI session alongside a skill, or read directly by a buyer or owner.
 
@@ -65,6 +65,8 @@ Japanese-language entries are welcome — use [`TEMPLATE.ja.md`](./TEMPLATE.ja.m
 | [Honda N-BOX, Fit, Freed, N-WGN, Vezel, Step WGN and others — redo of faulty fuel-pump recall work (gasoline may leak)](./honda-fuel-pump-recall-rework.md) | Japan: JF3 / JF4 / GK3–GK5 / GP5 / GP6 / GB5–GB8 / JH1–JH4 / RU1–RU4 / RP1–RP5 and other Honda types; 2017-2020 (cars that had earlier fuel-pump recall work; code-specific subranges only) | Critical | [あり](./honda-fuel-pump-recall-rework.ja.md) |
 | [Honda Odyssey, N-BOX JF4, N-WGN JH4 and others — wrong packing fitted during fuel-pump recall work (fuel may leak when the tank is full)](./honda-fuel-pump-wrong-packing.md) | Japan: JF4 / JH4 / RC1 / RC4 / FR4 / JJ2; 2017-2020 (cars that had earlier fuel-pump recall work; code-specific subranges only) | Critical | [あり](./honda-fuel-pump-wrong-packing.ja.md) |
 | [Subaru BRZ ZC6, Toyota 86 ZN6, XV, Impreza, Forester and others — low-pressure fuel pump recall (engine may stall)](./subaru-low-pressure-fuel-pump.md) | Japan: ZC6 / ZN6 / GT2 / GT3 / GT6 / GT7 / GTE / GK2 / GK3 / GK6 / GK7 / SK9 / SKE / SJ5 / SJG / VM4 / VMG / BS9 / BN9 / VAG; 2017-2020 (code-specific subranges only; also older cars fitted with an affected replacement pump) | Critical | [あり](./subaru-low-pressure-fuel-pump.ja.md) |
+| [Honda N-BOX, N-WGN and N-ONE 4WD — rear axle beam weld recall (right rear wheel may tilt)](./honda-n-series-rear-axle-beam.md) | Japan: JF6 / JH4 / JG4 (four-wheel drive); 2026 (February to June builds; code-specific subranges only; also cars fitted with one of 13 service parts) | Critical | [あり](./honda-n-series-rear-axle-beam.ja.md) |
+| [Mitsubishi eK Wagon and Nissan Dayz without hybrid system — alternator pulley recall (engine may stop, pulley may come off)](./mitsubishi-ek-nissan-dayz-alternator-pulley.md) | Japan: B33W / B36W / B43W / B46W, cars without the hybrid system; 2019-2024 (code-specific subranges only) | Critical | [あり](./mitsubishi-ek-nissan-dayz-alternator-pulley.ja.md) |
 
 *(This index is maintained by hand — add your entry to the table in the same PR.)*
 
