@@ -1,0 +1,41 @@
+# Menu and footer of the documentation pages (_layouts/default.html), by page language.
+# A link leads to a page in the same language. Where there is none, it has "hreflang: en" and its text says so.
+en:
+  label: Site
+  tag: Doc
+  home: /
+  menu:
+  - {text: Try the builder, url: /tools/vehicle-brief.html}
+  - {text: Skills, url: /skills/}
+  - {text: Docs, url: /docs/}
+  - {text: Known issues, url: /data/known-issues/}
+  - {text: Examples, url: /examples/}
+  footer:
+  - {text: Safety disclaimer, url: /docs/safety-disclaimer.html}
+  - {text: Contributing, url: /CONTRIBUTING.html}
+ja:
+  label: サイトメニュー
+  tag: 文書
+  home: /README.ja.html
+  menu:
+  - {text: チェックメーカー, url: /tools/vehicle-brief.ja.html}
+  - {text: 日本語ガイド, url: /docs/ja/}
+  - {text: 車種別の資料, url: /data/known-issues/README.ja.html}
+  - {text: スキル (EN), url: /skills/, hreflang: en}
+  - {text: 実例 (EN), url: /examples/, hreflang: en}
+  footer:
+  - {text: 安全に関する免責事項, url: /docs/safety-disclaimer.ja.html}
+  - {text: 参加の方法（英日併記）, url: /CONTRIBUTING.html, hreflang: en}
+es:
+  label: Menú del sitio
+  tag: Doc
+  home: /README.es.html
+  menu:
+  - {text: Documentos, url: /docs/README.es.html}
+  - {text: Builder (EN), url: /tools/vehicle-brief.html, hreflang: en}
+  - {text: Habilidades (EN), url: /skills/, hreflang: en}
+  - {text: Problemas conocidos (EN), url: /data/known-issues/, hreflang: en}
+  - {text: Ejemplos (EN), url: /examples/, hreflang: en}
+  footer:
+  - {text: Aviso de seguridad, url: /docs/safety-disclaimer.es.html}
+  - {text: Contribuir (EN), url: /CONTRIBUTING.html, hreflang: en}
