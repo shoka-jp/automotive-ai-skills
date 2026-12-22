@@ -37,7 +37,7 @@ The cited notices do not establish a failure probability for an individual vehic
 - Enter the chassis number in Toyota's recall lookup and look for recall 5416. A repair done since 2026-04-01 is shown there as "実施済" (done).
 - Recall 5416 covers two faults: the bolt of the parking brake pedal, and front pillar clips that let in water, which can make a power sliding door open while driving. Ask for the completion record of both repairs, or the dealer's confirmation that only the bolt applies to this chassis number.
 - Check the build date: a 2020 Sienta is listed for the bolt only, while a 2016 one is listed for both faults.
-- Look for water marks near the front pillars and footwells, and test door locks and power sliding doors before buying.
+- Look for water marks near the front pillars and footwells, and test door locks and power sliding doors before buying. Water at the sliding doors belongs to another matter, Toyota's service campaign that started on 2024-05-30: the tape of the waterproof sheet inside these doors can come off. The dealer checks it free of charge and adds drain holes to the door seal. It covers Sientas built 2015-05-12 to 2022-07-07, and Toyota's lookup shows it.
 - Check the parking brake repair and the pillar clip repair, which includes a new program for the power sliding door, separately; a record for one does not prove the other.
 - For a repair before April 2026, Toyota's drawings show a mark of its own for each of the two, yellow paint at the chassis number stamped on the car: above the first digit after the hyphen for the parking brake, and at the lower left of the number for the pillar clips. Paint next to these places belongs to other recalls. On a Sienta Hybrid, that is 5131 at the hyphen itself and 4521 to the left of the first character (both about water in the engine); on a petrol Sienta, 5305 at the upper left of the number (starter).
 
@@ -51,10 +51,11 @@ Japan-market 2017 Sienta Hybrid NHP170G with power sliding doors: what recall 54
 - [MLIT: recall notification table for 5416 (PDF)](https://www.mlit.go.jp/report/press/content/001709337.pdf)
 - Toyota: drawings with the marks of [recall 5131](https://toyota.jp/recall/2022/drawing/0413_2.html) (at the hyphen), [recall 4521](https://toyota.jp/recall/2019/drawing/0626_2.html) (left) and [recall 5305](https://toyota.jp/recall/2023/drawing/0406_2.html) (upper left)
 - [Toyota: how a finished repair is shown since 2026-04-01](https://www.toyota.co.jp/jpn/auto/recall/shikibetsu.html)
+- [Toyota: Sienta, service campaign started 2024-05-30 (water in the cabin, sliding doors)](https://toyota.jp/recall/campaign/240530.html)
 - [Toyota: chassis-number lookup](https://www.toyota.co.jp/recall-search/dc/search)
 
-Sources checked: 2026-11-29; how a finished repair is shown: 2026-12-23. Recheck current official status. Buyer questions are this project's evidence-review workflow.
+Sources checked: 2026-11-29; how a finished repair is shown and the service campaign of 2024: 2026-12-23. Recheck current official status. Buyer questions are this project's evidence-review workflow.
 
-Related entries: [recall 4522, DC-DC converter of the Sienta Hybrid built in 2018](./toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter.md)
+Related entries: [recalls 5131 and 4521, rainwater in the engine of the Sienta Hybrid](./toyota-sienta-nhp170g-cowl-louver-water.md) · [recall 4522, DC-DC converter of the Sienta Hybrid built in 2018](./toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter.md) · [recalls 4185 and 4264, airbag sensors of cars built in 2015](./toyota-voxy-noah-sienta-prius-airbag-sensors.md) · [recall 4966, power conversion module of hybrids built 2020 to 2021](./toyota-aqua-voxy-sienta-hybrid-power-module.md)
 
 [Recall checks](../../skills/vehicle-recall-checker/) · [Used-car inspection](../../skills/used-car-inspector/)
