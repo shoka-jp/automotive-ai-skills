@@ -740,19 +740,21 @@ test('Subaru recalls 5434 and 4994 (low-pressure fuel pump) join the 86, BRZ, Fo
   }
   // 5434 lists DBA/4BA-ZN6 built 2017-07-10 to 2019-08-09 and DBA/4BA-ZC6 to 2019-08-07; the BRZ
   // also has 64 DBA-ZC6 built 2012-03-13 to 2017-06-19 that may have an affected replacement pump.
-  const inside = [['DBA-ZN6', 2012], ['DBA-ZN6', 2013], ['DBA-ZN6', 2017], ['4BA-ZN6', 2019], ['ZN6', 2018],
+  // Such a pump cannot always be traced to a car, so the 86 gets the recall for the years without a row too.
+  const inside = [['DBA-ZN6', 2012], ['DBA-ZN6', 2013], ['DBA-ZN6', 2015], ['DBA-ZN6', 2017], ['4BA-ZN6', 2019], ['ZN6', 2018],
     ['DBA-ZC6', 2012], ['DBA-ZC6', 2015], ['DBA-ZC6', 2017], ['4BA-ZC6', 2019]];
   for (const [code, year] of inside) {
     const r = selectReferences(data, { vehicle: code, year: String(year), market: 'Japan' });
     assert.equal(r.status, 'candidate', code + '/' + year);
     assert.ok(r.references.some(x => x.id === entry), code + '/' + year);
   }
-  // The 86 has no row in either table for 2014-2016 builds, and neither model has a row after 2019.
-  for (const [code, year] of [['DBA-ZN6', 2015], ['DBA-ZN6', 2016], ['4BA-ZN6', 2021], ['4BA-ZC6', 2021], ['DBA-ZC6', 2011]]) {
+  // Neither model has a row before 2012 or after 2019.
+  for (const [code, year] of [['DBA-ZN6', 2011], ['4BA-ZN6', 2021], ['4BA-ZC6', 2021], ['DBA-ZC6', 2011]]) {
     assert.equal(selectReferences(data, { vehicle: code, year: String(year), market: 'Japan' }).status, 'outside-years', code + '/' + year);
   }
   for (const code of ['4BA-ZN6', '4BA-ZC6']) assert.equal(place(selectReferences(data, { vehicle: code, year: '2020', market: 'Japan' }), entry), 'the year after', code);
-  assert.equal(selectReferences(data, { vehicle: '86', code: 'ZN6', year: '2015', market: 'Japan' }).status, 'outside-years');
+  const between = selectReferences(data, { vehicle: '86', code: 'ZN6', year: '2015', market: 'Japan' });
+  assert.deepEqual([between.references, between.omitted].map(list => list.map(x => x.id)), [[entry], ['toyota-86-subaru-brz-valve-spring']]);
   // The valve-spring rows (4361) end in July 2013, so a 2019 BRZ gets 5434 and only the name of 4361.
   const brz = makeBrief(data, { vehicle: '4BA-ZC6', year: '2019', market: 'Japan', task: 'buy' }, options);
   assert.match(brz.text, /Notice IDs: 5434 \(filed 2024-01-26\), 4994 \(2021-07-29, for cars built up to 2018\)\n/);

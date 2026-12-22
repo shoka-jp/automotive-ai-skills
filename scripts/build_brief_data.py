@@ -28,16 +28,12 @@ def inside(row, outer):
     return row['code'] == outer['code'] and outer['years'][0] <= row['years'][0] and row['years'][1] <= outer['years'][1]
 
 
-def listed(rows, code, year):
-    return any(row['code'] == code and row['years'][0] <= year <= row['years'][1] for row in rows)
-
-
 def check_entry_windows(profile, index):
     """entry_windows narrows a reference to some codes and years of the profile. A reference with
     several notices needs the windows of each number, and [] for a notice without a row for this
-    car, so that a number is neither forgotten nor left out by accident. Each window must start
-    and end in a production year of its code (it may span a gap between two variants), and every
-    year of every variant must keep at least one reference, so a candidate is never empty."""
+    car, so that a number is neither forgotten nor left out by accident. Each window must lie
+    inside a variant with that code, and every year of every variant must keep at least one
+    reference, so a candidate is never empty."""
     windows = {}
     pid = profile['id']
     for key in profile.get('entry_windows') or {}:
@@ -55,12 +51,12 @@ def check_entry_windows(profile, index):
         for row in rows:
             assert set(row) == {'code', 'years'}, f'{pid}/{key}: a window has code and years only'
             assert row['years'][0] <= row['years'][1], f'{pid}/{key}: {row}'
-            assert all(listed(profile['variants'], row['code'], year) for year in row['years']), f'{pid}/{key}: {row} is outside the profile variants'
+            assert any(inside(row, variant) for variant in profile['variants']), f'{pid}/{key}: {row} is outside the profile variants'
         windows[key] = rows
 
     def applies(key, code, year):
         rows = windows.get(key)
-        return not rows or listed(rows, code, year)
+        return not rows or any(r['code'] == code and r['years'][0] <= year <= r['years'][1] for r in rows)
 
     for variant in profile['variants']:
         for year in range(variant['years'][0], variant['years'][1] + 1):

@@ -322,14 +322,6 @@ test('a late registration keeps the recall of the last cars, also after the last
     assert.equal(selectReferences(data, { vehicle, year: String(year), market: 'Japan' }).status, 'outside-years', vehicle + '/' + year);
   }
 });
-test('recall 5434 has no last build year on an 86 between its two production windows', () => {
-  // Its 86 rows start in July 2017, and an older car can have an affected replacement pump. Only the valve springs (4361) end in 2013.
-  const notices = year => selectReferences(data, { vehicle: 'DBA-ZN6', year: String(year), market: 'Japan' }).references.flatMap(entry => entry.notices).map(n => `${n.id} until ${n.until}`);
-  assert.deepEqual(notices(2013), ['5434 until undefined', '4361 until undefined']);
-  assert.deepEqual(notices(2014), ['5434 until undefined', '4361 until 2013']);
-  for (const year of [2015, 2016]) assert.deepEqual(notices(year), []);
-  assert.deepEqual(notices(2020), ['5434 until 2019']);
-});
 test('the CX-7 and the Atenza GH get recall 4291 only with the codes and years of its 18 cars', () => {
   const both = ['4291', '3938'], first = ['3938'], after = ['3938 until 2009'], bothAfter = ['4291 until 2009', ...after];
   // 3938 has a row for every code: the CX-7 from October 2006, the Atenza from December 2007 or January 2008, all to 2009.
@@ -346,12 +338,17 @@ test('the CX-7 and the Atenza GH get recall 4291 only with the codes and years o
   for (const code of Object.keys(expected)) assert.equal(shown(code, 2011, 'mazda-cx7-atenza-gh-takata-passenger-airbag'), undefined, code);
 });
 test('the 86 and the BRZ keep recall 5434 for every year, and get its forerunner 4994 only for 2018 builds', () => {
-  const pump = 'subaru-low-pressure-fuel-pump';
-  // An older car can have an affected replacement pump (5434). 4994: ZN6 and ZC6 2018-04-06 to 2018-11-05, no SKE and no GTE row.
-  for (const [code, years] of [['ZN6', [2012, 2013, 2017, 2018, 2019]], ['ZC6', [2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019]]]) {
-    const first = { 2018: ['4994'], 2019: ['4994 until 2018'], '': ['4994'] };
-    for (const year of [...years, '']) assert.deepEqual(shown(code, year, pump), ['5434', ...first[year] ?? []], code + '/' + year);
+  const pump = 'subaru-low-pressure-fuel-pump', springs = 'toyota-86-subaru-brz-valve-spring';
+  // No row of 5434 has an 86 built before July 2017, but an older car can have an affected replacement pump.
+  // 4994: ZN6 and ZC6 2018-04-06 to 2018-11-05, no SKE and no GTE row. 4361 (valve springs): ZN6 and ZC6 to 2013-07-02.
+  const first = { 2018: ['4994'], 2019: ['4994 until 2018'], '': ['4994'] };
+  const spring = { 2012: ['4361'], 2013: ['4361'], 2014: ['4361 until 2013'], '': ['4361'] };
+  for (const code of ['ZN6', 'ZC6']) {
+    for (const year of [2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, '']) {
+      assert.deepEqual([shown(code, year, pump), shown(code, year, springs)], [['5434', ...first[year] ?? []], spring[year]], code + '/' + year);
+    }
     assert.deepEqual(shown(code, 2020, pump), ['5434 until 2019'], code);
+    for (const year of [2011, 2021]) assert.equal(shown(code, year, pump), undefined, code + '/' + year);
   }
   for (const code of ['5AA-SKE', '5AA-GTE']) {
     for (const year of [2018, 2019, '']) assert.deepEqual(shown(code, year, pump), ['5434'], code + '/' + year);
