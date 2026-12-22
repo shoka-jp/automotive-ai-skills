@@ -48,6 +48,7 @@
 
 - [マツダ：アテンザ・RX-8・CX-7のリコール 届出番号5920（助手席エアバッグのインフレータ、2026年12月10日）](https://www2.mazda.co.jp/service/recall/ra/20261208001/)
 - [マツダ：リコール等の情報と車台番号での検索](https://www2.mazda.co.jp/service/recall/)
+- [マツダ：以前のタカタ製エアバッグのリコールの案内（車検の扱いを含む）](https://www2.mazda.co.jp/service/recall/oa/20170918004/)
 - [国土交通省：届出5920のリコール届出一覧表（PDF）](https://www.mlit.go.jp/report/press/content/002049773.pdf)
 - [国土交通省：届出5920の改善箇所説明図（「実施済み」の表示、PDF）](https://www.mlit.go.jp/report/press/content/002049774.pdf)
 
