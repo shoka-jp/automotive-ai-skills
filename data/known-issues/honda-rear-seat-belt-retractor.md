@@ -58,6 +58,6 @@ Japan-market Honda Fit DBA-GK3, first registered in October 2019: the lookup lis
 
 Sources checked: 2026-12-23. MLIT's page agrees with Honda's on the filing date, the 16 types, all 23 chassis ranges, the build period and the total, and Honda's rows add up to 8,390. MLIT's page gives no dates or counts per row, so those rest on Honda's page. No page mentions a correction or service parts. Recheck current official status before relying on this entry. Buyer questions are this project's evidence-review workflow.
 
-Related entries: fuel pump recall 5423 for the [Step WGN](./honda-stepwgn-rp-fuel-pump.md), the [Fit](./honda-fit-gk-gp-fuel-pump.md) and the [Vezel](./honda-vezel-ru-fuel-pump.md)
+Related entries: fuel pump recall 5423 for the [Step WGN](./honda-stepwgn-rp-fuel-pump.md), the [Fit](./honda-fit-gk-gp-fuel-pump.md) and the [Vezel](./honda-vezel-ru-fuel-pump.md) · [improvement measures 558 and 614, tailgate of the Step WGN](./honda-stepwgn-nbox-plus-tailgate-stay.md)
 
 [Recall checks](../../skills/vehicle-recall-checker/) · [Used-car inspection](../../skills/used-car-inspector/)

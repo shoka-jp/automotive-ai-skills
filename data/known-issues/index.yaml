@@ -1367,3 +1367,31 @@ entries:
     files:
       en: honda-rear-seat-belt-retractor.md
       ja: honda-rear-seat-belt-retractor.ja.md
+  - id: honda-stepwgn-nbox-plus-tailgate-stay
+    title: Honda Step WGN (RK and RP) and N-BOX+ — tailgate stays, improvement measures 558 and 614 (tailgate may drop suddenly)
+    make: Honda
+    platform: RK1 / RK2 / RK3 / RK4 / RK5 / RK6 / RK7 / RP1 / RP2 / RP3 / RP4 / RP5 / JF1 / JF2
+    models: Step WGN and Step WGN Spada RK1-RK7, Step WGN RP1-RP5, N-BOX+ JF1 / JF2 (not the N-BOX without the plus sign)
+    years: 2009-2018 (RK 2009-2015, RP1-RP4 2015-2018, RP5 2017-2018, N-BOX+ 2012-2017; code-specific subranges only)
+    severity: critical
+    tags:
+    - tailgate
+    - gas-stay
+    - body
+    - improvement-measure
+    - minivan
+    markets:
+    - Japan
+    evidence_type: improvement_measure
+    campaign_ids:
+    - 改-558
+    - 改-614
+    source_urls:
+    - https://www.honda.co.jp/recall/auto/info/181115_558.html
+    - https://www.honda.co.jp/recall/auto/info/210520_614.html
+    - https://www.honda.co.jp/content/dam/site/www/recall/cq_img/k614.png
+    - https://renrakuda.mlit.go.jp/renrakuda/ris-detail-car.html?selCarTp=1&model_name=-RP5&id=3008916
+    last_verified: '2026-12-23'
+    files:
+      en: honda-stepwgn-nbox-plus-tailgate-stay.md
+      ja: honda-stepwgn-nbox-plus-tailgate-stay.ja.md

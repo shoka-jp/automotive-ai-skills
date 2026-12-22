@@ -484,6 +484,7 @@ profiles:
     - 2009
     - 2015
   entry_ids:
+  - honda-stepwgn-nbox-plus-tailgate-stay
   - honda-rk-stepwgn-cvt-judder
 - id: aqua
   label:
@@ -1006,30 +1007,53 @@ profiles:
   variants:
   - code: RP1
     years:
-    - 2017
+    - 2015
     - 2019
   - code: RP2
     years:
-    - 2017
+    - 2015
     - 2019
   - code: RP3
     years:
-    - 2017
+    - 2015
     - 2019
   - code: RP4
     years:
-    - 2017
+    - 2015
     - 2019
   - code: RP5
     years:
     - 2017
     - 2021
   entry_ids:
+  - honda-stepwgn-nbox-plus-tailgate-stay
   - honda-rear-seat-belt-retractor
   - honda-stepwgn-rp-fuel-pump
   - honda-brake-operating-simulator
   - honda-fuel-pump-recall-rework
   entry_windows:
+    # Rows of improvement measure 558: RP1 to RP4 2015-04-01 to 2018-09-20, RP5 from 2017-09-05. Measure 614 lies inside them.
+    honda-stepwgn-nbox-plus-tailgate-stay:
+    - code: RP1
+      years:
+      - 2015
+      - 2018
+    - code: RP2
+      years:
+      - 2015
+      - 2018
+    - code: RP3
+      years:
+      - 2015
+      - 2018
+    - code: RP4
+      years:
+      - 2015
+      - 2018
+    - code: RP5
+      years:
+      - 2017
+      - 2018
     # 4755 rows: built 2019-08-22 to 2019-09-13 only.
     honda-rear-seat-belt-retractor:
     - code: RP1

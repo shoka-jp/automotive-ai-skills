@@ -87,6 +87,7 @@
 | [日産 セレナ C26系 スマートシンプルハイブリッド車（HC26/HFC26） — CVTのリコール（走れなくなるおそれ）](./nissan-serena-c26-hybrid-cvt-belt.ja.md)([EN](./nissan-serena-c26-hybrid-cvt-belt.md)) | 日本仕様：セレナ HC26 / HFC26（2012年7月〜2013年12月初め製。スズキ ランディ SHC26も載っている。正確な製作範囲は本文参照） | 致命的 |
 | [日産 セレナC26系 — 燃料装置のリコール3件（燃料漏れ、厳しい寒さでエンストのおそれ）](./nissan-serena-c26-fuel-sensor-pump.ja.md)([EN](./nissan-serena-c26-fuel-sensor-pump.md)) | 日本仕様：セレナ C26 / FC26 / NC26 / FNC26 / HC26 / HFC26（2010年11月〜2014年10月製。FC26は2012年6月まで、HC26とHFC26は2012年7月から。ジューク、エクストレイル、スズキ ランディも載っている。正確な製作範囲は本文参照） | 致命的 |
 | [ホンダ ステップワゴン・フィット・ヴェゼル・シビック（2019年8月〜9月製作） — 後席シートベルトのリコール（ベルトがロックしないおそれ）](./honda-rear-seat-belt-retractor.ja.md)([EN](./honda-rear-seat-belt-retractor.md)) | 日本仕様：ステップワゴン RP1〜RP5、フィット GK3〜GK6 / GP5 / GP6、ヴェゼル RU1〜RU4、シビック FC1（2019年8月22日〜9月13日製。正確な製作範囲は本文参照） | 致命的 |
+| [ホンダ ステップワゴン（RK系・RP系）・N-BOX+ — テールゲートを支えるステーの改善対策（後ろのドアが突然下がるおそれ）](./honda-stepwgn-nbox-plus-tailgate-stay.ja.md)([EN](./honda-stepwgn-nbox-plus-tailgate-stay.md)) | 日本仕様：ステップワゴン RK1〜RK7（2009〜2015年製）と RP1〜RP5（2015〜2018年製）、N-BOX+ JF1 / JF2（2012〜2017年製）。614は、2016年11月14日〜2018年8月22日に作られた RP1〜RP5 だけ（正確な製作範囲は本文参照） | 致命的 |
 
 *(この一覧は手動管理です — エントリ追加のPRでは同時にこの表にも行を追加してください。)*
 

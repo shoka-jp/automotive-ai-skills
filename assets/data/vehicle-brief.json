@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "library_entry_count": 57,
+  "library_entry_count": 58,
   "profiles": [
     {
       "id": "nbox",
@@ -735,6 +735,7 @@
         }
       ],
       "entry_ids": [
+        "honda-stepwgn-nbox-plus-tailgate-stay",
         "honda-rk-stepwgn-cvt-judder"
       ]
     },
@@ -1557,28 +1558,28 @@
         {
           "code": "RP1",
           "years": [
-            2017,
+            2015,
             2019
           ]
         },
         {
           "code": "RP2",
           "years": [
-            2017,
+            2015,
             2019
           ]
         },
         {
           "code": "RP3",
           "years": [
-            2017,
+            2015,
             2019
           ]
         },
         {
           "code": "RP4",
           "years": [
-            2017,
+            2015,
             2019
           ]
         },
@@ -1591,12 +1592,50 @@
         }
       ],
       "entry_ids": [
+        "honda-stepwgn-nbox-plus-tailgate-stay",
         "honda-rear-seat-belt-retractor",
         "honda-stepwgn-rp-fuel-pump",
         "honda-brake-operating-simulator",
         "honda-fuel-pump-recall-rework"
       ],
       "entry_windows": {
+        "honda-stepwgn-nbox-plus-tailgate-stay": [
+          {
+            "code": "RP1",
+            "years": [
+              2015,
+              2018
+            ]
+          },
+          {
+            "code": "RP2",
+            "years": [
+              2015,
+              2018
+            ]
+          },
+          {
+            "code": "RP3",
+            "years": [
+              2015,
+              2018
+            ]
+          },
+          {
+            "code": "RP4",
+            "years": [
+              2015,
+              2018
+            ]
+          },
+          {
+            "code": "RP5",
+            "years": [
+              2017,
+              2018
+            ]
+          }
+        ],
         "honda-rear-seat-belt-retractor": [
           {
             "code": "RP1",
@@ -3739,6 +3778,59 @@
             "2018年4月〜11月製のBRZや86には4994の記録もあり得る。5434の資料は4994で修理した車の扱いを書いていないため、どちらとも決めつけず、対象検索か販売店で確認する。",
             "2012年〜2017年6月製のBRZや、2017年6月以降に燃料ポンプを交換した車（この届出の8車種のどれでも）では、請求書を見せてもらい、対象の交換修理用部品が付いているかを販売店に確認してもらう。届出によると、これらの部品は2019年9月まで出荷されており、示されているのは車種名だけで型式はない。2012〜2013年製の車のバルブスプリングのリコール4361は別の記録になる。",
             "メーカーは登録上の使用者に（ダイレクトメールや販売店から）知らせるため、後の購入者には届かないことがある。対象検索と販売店の記録で確認する。始動しにくい、警告灯、加速の息つき、エンストがあったか、どう対処したかを売主に聞く。"
+          ]
+        }
+      }
+    },
+    "honda-stepwgn-nbox-plus-tailgate-stay": {
+      "id": "honda-stepwgn-nbox-plus-tailgate-stay",
+      "evidence_type": "improvement_measure",
+      "campaign_ids": [
+        "改-558",
+        "改-614"
+      ],
+      "source_urls": [
+        "https://www.honda.co.jp/recall/auto/info/181115_558.html",
+        "https://www.honda.co.jp/recall/auto/info/210520_614.html",
+        "https://www.honda.co.jp/content/dam/site/www/recall/cq_img/k614.png",
+        "https://renrakuda.mlit.go.jp/renrakuda/ris-detail-car.html?selCarTp=1&model_name=-RP5&id=3008916"
+      ],
+      "last_verified": "2026-12-23",
+      "localized": {
+        "en": {
+          "title": "Honda Step WGN (RK and RP) and N-BOX+ — tailgate stays, improvement measures 558 and 614 (tailgate may drop suddenly)",
+          "path": "data/known-issues/honda-stepwgn-nbox-plus-tailgate-stay.html",
+          "scope": "- **Vehicles:** There are two improvement measures. Measure 558 (改善対策 558, filed 2018-11-15) covers 593,815 cars: 325,278 of the Step WGN and Step WGN Spada RK1 to RK7, 191,019 of the Step WGN RP1 to RP5, and 77,518 of the N-BOX+ and N-BOX+ Custom JF1 and JF2. Measure 614 (改善対策 614, filed 2021-05-20) takes 88,865 of the Step WGN RP1 to RP5 back in once more. It also covers 5,331 stays that were sold as spare parts.\n- **Engines/components:** The two stays (struts) that hold the open tailgate up, and the ball joints at their ends.\n- **Production window:** Step WGN RK 2009-09-21 to 2015-02-21, RP1 to RP4 2015-04-01 to 2018-09-20, RP5 2017-09-05 to 2018-09-20; N-BOX+ 2012-06-26 to 2017-12-04. Measure 614 is for RP1 to RP4 built 2016-11-14 to 2018-08-22 and RP5 built 2017-09-05 to 2018-08-22. Honda says that some cars inside the chassis ranges are not covered.\n- **Markets:** Japan. For the codes JF1 and JF2, measure 558 names only the N-BOX+ and the N-BOX+ Custom.",
+          "issue": "The open tailgate can suddenly drop and hit someone who stands under it. Two stays hold it up, one on each side. The ends of each stay sit on ball-shaped studs. When the tailgate is opened and closed many times, these joints can fail.\n\nMeasure 558 describes two weak points. The first is common to all of its cars: the stud for the upper end of the stay can work loose on the tailgate hinge, and at worst it breaks. The second is only on the Step WGN RP: a clip that keeps the stay on its stud can lift, and the stay then comes off.\n\nFor many Step WGN RP cars, the repair under 558 was not the end. Honda found another cause: the clip at the lower end of the stay can bend out of shape. In May 2021 it therefore filed measure 614, and cars built from November 2016 to August 2018 now get new stays.\n\nBoth notices are improvement measures (改善対策), not recalls. The repair is free, as with a recall.",
+          "checks": [
+            "First, before anyone stands under the open tailgate, enter the chassis number in Honda's recall lookup. Look for improvement measure 558 (改善対策 558) and, on a Step WGN RP1 to RP5, also for 614. Do not stop at \"there are no open recalls\": these two notices are not recalls. A repair done since 2026-04-01 is shown there as \"実施済\" (done).",
+            "At the viewing, do not stand under the open tailgate until you have proof that its stays were repaired, and keep children away from it. If it has to be open, let a second person hold it. This is this project's advice; Honda's notices give none.",
+            "If measure 558 or 614 is listed without \"実施済\", look for proof of an earlier repair: a dealer record with this number. For 558, the car's maintenance record book (点検整備記録簿) should have an entry too. Without proof, treat the measure as open and have the repair done before you take the car over. This is this project's advice; the repair is free.",
+            "On a Step WGN RP1 to RP5, a record for 558 does not prove 614. Measure 614 was filed later, for cars built from November 2016 to August 2018. Ask for a record that names 614 and says that the stays and their covers were replaced with new ones.",
+            "A cable tie at the lower end of a stay of a Step WGN RP is probably only the interim step of measure 614. Honda's pages do not say whether such a car already has the paint mark or is shown as \"実施済\" (done). So even if you see one of them, ask for the dealer record that says that the stays were replaced with new ones.",
+            "As a first hint, look for yellow paint at the lower hinge of the front passenger's door. On the head of the upper bolt it stands for 558, on the head of the lower bolt for 614. Paint carries no number and other work can use the same bolts, so it does not replace the record.",
+            "Look at both ends of the two stays, the struts at the sides of the tailgate. If one is loose or crooked, or if the tailgate does not stay up by itself, do not use the tailgate, and have a Honda dealer check it. A stay that looks good does not prove that the repair was done. This is this project's advice.",
+            "Ask whether a stay of a Step WGN was ever replaced, and when. From September 2016 to December 2018, 5,331 stays with the fault were sold as spare parts, and Honda cannot tell which cars have them. A car with such a stay gets the same repair as under measure 614, but the lookup may not list it.",
+            "For a Step WGN RP5, do not rely on the transport ministry's page for measure 614. For this type it shows a single chassis number, while Honda lists RP5-1050001 to RP5-1074131. Use Honda's lookup.",
+            "A chassis number inside a range is not proof that the car is covered."
+          ]
+        },
+        "ja": {
+          "title": "ホンダ ステップワゴン（RK系・RP系）・N-BOX+ — テールゲートを支えるステーの改善対策（後ろのドアが突然下がるおそれ）",
+          "path": "data/known-issues/honda-stepwgn-nbox-plus-tailgate-stay.ja.html",
+          "scope": "- **車種:** 改善対策が2件あります。558（2018年11月15日届出）の対象は593,815台です。内訳は、ステップワゴンとステップワゴン スパーダのRK1〜RK7が325,278台、ステップワゴンのRP1〜RP5が191,019台、N-BOX+とN-BOX+ カスタムのJF1・JF2が77,518台です。614（2021年5月20日届出）では、このうちステップワゴンRP1〜RP5の88,865台が、もう一度対象になりました。交換修理用に出荷されたステー5,331本も対象です。\n- **エンジン/部位:** 開けたテールゲート（後ろのドア）を左右で支える2本のステーと、その両端のボールジョイント。\n- **生産時期:** ステップワゴンのRK系は2009年9月21日〜2015年2月21日、RP1〜RP4は2015年4月1日〜2018年9月20日、RP5は2017年9月5日〜2018年9月20日です。N-BOX+は2012年6月26日〜2017年12月4日です。614の対象は、2016年11月14日〜2018年8月22日に作られたRP1〜RP4と、2017年9月5日〜2018年8月22日に作られたRP5です。車台番号の範囲の一部に対象でない車も含まれることを、ホンダは注記しています。\n- **仕向け:** 日本。JF1とJF2のうち、558に載っているのはN-BOX+とN-BOX+ カスタムだけです。",
+          "issue": "開けたテールゲートが突然下がり、下にいる人に当たるおそれがあります。テールゲートを支えているのは、左右に1本ずつあるステーです。ステーの両端は、先が球の形をした部品（ボールスタッド）にはまっています。開け閉めを何度も繰り返すと、このつなぎ目に不具合が出ることがあります。\n\n558には、弱い場所が2つ書かれています。1つ目は、すべての対象車に共通です。ステーの上の端を留めるボールスタッドが、だんだん緩んできます。ひどくなると、折れることもあります。2つ目は、ステップワゴンのRP系だけです。ステーをボールスタッドに留めているクリップが浮き、ステーが外れます。\n\nRP系の多くの車では、558の修理だけでは終わりませんでした。ステーの下の端にあるクリップが曲がってしまうという、別の原因が分かったためです。ホンダは2021年5月に614を届け出て、2016年11月から2018年8月までに作られた車のステーを新品にすることにしました。\n\n2件とも、リコールではなく「改善対策」です。修理が無料なのは、リコールと同じです。",
+          "checks": [
+            "まず、開けたテールゲートの下に誰かが立つ前に、ホンダのリコール検索に車台番号を入力する。改善対策558を探し、ステップワゴンRP1〜RP5では614も探す。「未実施のリコールはない」という答えで終わらせない。この2件はリコールではないからである。2026年4月1日以降に行った改善は「実施済」と表示される。",
+            "車を見るときは、ステーの改善が済んだと分かるまで、開けたテールゲートの下に立たず、子どもも近づけない。開ける必要があれば、もう1人に支えてもらう。これは本プロジェクトの助言である。ホンダの届出には、使い方の案内がない。",
+            "558か614が「実施済」の表示なしで出てきたら、それより前に改善を受けた証拠を探す。その番号が入った、販売店の作業記録である。558なら、車の点検整備記録簿にも書いてあるはずである。証拠がなければ未実施と考え、引き渡しの前に改善を受けてもらう。これは本プロジェクトの助言である。修理は無料。",
+            "ステップワゴンRP1〜RP5では、558の記録があっても、614が済んだ証拠にはならない。614は後から届け出たもので、2016年11月〜2018年8月に作られた車が対象である。614の番号と、ステーとカバーを新品に替えたことが書かれた記録を見せてもらう。",
+            "ステップワゴンのRP系で、ステーの下の端が結束バンドで留めてあれば、おそらく614の暫定の処置である。暫定の処置だけの車にも黄色い目印が付くのか、検索で「実施済」と出るのかは、ホンダのページに書かれていない。このため、どちらかがあっても、ステーを新品に替えたと分かる販売店の記録を確かめる。",
+            "手がかりとして、助手席ドアの下のヒンジで、黄色いペイントを探す。上のボルトの頭なら558、下のボルトの頭なら614の目印である。ペイントには番号がなく、ほかの作業で同じボルトを使うこともあるので、記録の代わりにはならない。",
+            "テールゲートの左右にある2本のステーの、両端を見る。ぐらつく、曲がって見える、テールゲートが開いたままにならない、のどれかがあれば、テールゲートを使わず、ホンダの販売店で点検を受ける。見た目に異常がなくても、改善が済んだ証拠にはならない。これは本プロジェクトの助言である。",
+            "ステップワゴンでは、ステーを交換したことがあるか、それはいつかを聞く。2016年9月〜2018年12月に、不具合のあるステー5,331本が交換修理用に出荷され、どの車に付いているかをホンダは特定できていない。このステーが付いた車も614と同じ修理を受けられるが、検索には出てこないことがある。",
+            "ステップワゴンRP5では、国土交通省のページにある614の範囲を当てにしない。載っている車台番号は1つだけだが、ホンダのページではRP5-1050001〜RP5-1074131である。ホンダのリコール検索で確かめる。",
+            "車台番号が範囲内でも、対象とは限らない。"
           ]
         }
       }

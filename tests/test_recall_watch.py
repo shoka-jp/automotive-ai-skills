@@ -236,6 +236,30 @@ class Matching(unittest.TestCase):
         self.assertEqual(rw.match_profiles([honda('DBA-FC1', '2019-09-02', '2019-09-04')], self.profiles), [])
         self.assertEqual(rw.indexed_campaigns(rw.repo_index())['4755'], ['honda-rear-seat-belt-retractor'])
 
+    def test_honda_558_and_614_rows_match_both_step_wgn_profiles(self):
+        # Tailgate stays: first and last date of each type over the rows of 558 (filed 2018-11-15).
+        honda = lambda code, start, end: {**self.row(code, start, end), 'maker': 'ホンダ'}
+        rows = [honda('DBA-RK1', '2009-09-21', '2015-02-21'), honda('DBA-RK2', '2009-09-21', '2015-02-21'),
+                honda('DBA-RK5', '2009-10-14', '2015-02-21'), honda('DBA-RK6', '2009-10-14', '2015-02-21'),
+                honda('DBA-RP1', '2015-04-02', '2018-09-20'), honda('DBA-RP2', '2015-04-10', '2018-09-20'),
+                honda('DBA-RP3', '2015-04-01', '2018-09-20'), honda('DBA-RP4', '2015-04-01', '2018-09-20'),
+                honda('6AA-RP5', '2017-09-05', '2018-09-20')]
+        hits = rw.match_profiles(rows, self.profiles)
+        self.assertEqual({(h['profile'], h['code'], h['overlap']) for h in hits},
+                         {('stepwgn', c, True) for c in ('RK1', 'RK2', 'RK5', 'RK6')}
+                         | {('stepwgn-rp', c, True) for c in ('RP1', 'RP2', 'RP3', 'RP4', 'RP5')})
+        # The RP profile starts with the first year of these rows.
+        self.assertEqual({h['code']: h['profile_years'] for h in hits if h['profile'] == 'stepwgn-rp'},
+                         {**{c: [[2015, 2019]] for c in ('RP1', 'RP2', 'RP3', 'RP4')}, 'RP5': [[2017, 2021]]})
+        # RK3, RK4 and RK7 (992 cars) and the N-BOX+ have no profile.
+        others = [honda('DBA-RK3', '2009-10-14', '2015-02-10'), honda('DBA-RK4', '2009-10-14', '2015-02-17'),
+                  honda('DBA-RK7', '2009-10-21', '2015-01-26'), honda('DBA-JF1', '2012-06-26', '2017-12-04'),
+                  honda('DBA-JF2', '2012-06-26', '2017-12-04')]
+        self.assertEqual(rw.match_profiles(others, self.profiles), [])
+        campaigns = rw.indexed_campaigns(rw.repo_index())
+        for number in ('改-558', '改-614'):
+            self.assertEqual(campaigns[number], ['honda-stepwgn-nbox-plus-tailgate-stay'], number)
+
     def test_honda_683_rows_match_only_the_hybrid_codes(self):
         # Improvement measure 683 (brake operating simulator): first and last date of each type over all 84 rows.
         honda = lambda code, start, end: {**self.row(code, start, end), 'maker': 'ホンダ'}

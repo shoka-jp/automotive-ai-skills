@@ -56,6 +56,6 @@
 
 出典確認日: 2026-12-23。国土交通省のページは、届出日、16型式、23区間の車台番号、製作期間、台数のすべてでホンダのページと一致し、ホンダの各行の合計も8,390台になります。国土交通省のページには行ごとの製作期間と台数がないため、これらはホンダのページに基づきます。どのページにも、訂正や交換修理用部品の記載はありません。利用時に公式の最新状況を再確認してください。購入前の質問は本プロジェクトの根拠確認用の整理です。
 
-関連する資料: 燃料ポンプのリコール5423：[ステップワゴン](./honda-stepwgn-rp-fuel-pump.ja.md)、[フィット](./honda-fit-gk-gp-fuel-pump.ja.md)、[ヴェゼル](./honda-vezel-ru-fuel-pump.ja.md)
+関連する資料: 燃料ポンプのリコール5423：[ステップワゴン](./honda-stepwgn-rp-fuel-pump.ja.md)、[フィット](./honda-fit-gk-gp-fuel-pump.ja.md)、[ヴェゼル](./honda-vezel-ru-fuel-pump.ja.md) · [改善対策558・614（ステップワゴンのテールゲート）](./honda-stepwgn-nbox-plus-tailgate-stay.ja.md)
 
 [リコール確認](../../skills/vehicle-recall-checker/README.ja.md) · [中古車チェック](../../skills/used-car-inspector/README.ja.md)
