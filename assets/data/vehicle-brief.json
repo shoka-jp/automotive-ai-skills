@@ -4811,7 +4811,7 @@
           "checks": [
             "Until there is proof of the repair, ask that nobody opens the rear gate at the viewing. This is the project's advice, not Mazda's.",
             "Enter the chassis number in Mazda's recall lookup and look for recall 3877. A repair done since 2026-04-01 is shown there as \"実施済み\" (done) with its date.",
-            "For an earlier repair, Mazda's drawing shows a mark: yellow pen on the driver's side stay. Let a dealer look for it instead of opening the gate yourself.",
+            "For a repair before April 2026, Mazda's drawing shows a mark: yellow pen on the driver's side stay. Let a dealer look for it instead of opening the gate yourself. Repairs up to 2020-10-31 also left a recall sticker with the recall number, usually near the striker of the driver's door; you can look for that one without opening the gate.",
             "Ask for the dealer record of recall 3877, and check that it says the stays were replaced. On an Atenza built in 2010 or earlier, a rear gate that does not open can be the interim step.",
             "Do not rely on where the car is sold. The notice links the corrosion to areas with salt damage, but the recall is not limited to cars used there, and the seller may not know where the car was before.",
             "Read the type and build date, and keep other recalls apart: 3997 (CX-5 injector sealing and oil strainer) and 5920 (Atenza passenger airbag inflator) need their own records."
@@ -4825,7 +4825,7 @@
           "checks": [
             "改善の証拠を見るまで、現車確認ではリアゲートを開けないよう頼む。これはマツダの案内ではなく、本プロジェクトの助言である。",
             "マツダのリコール等情報検索に車台番号を入力し、届出3877を探す。2026年4月1日以降に行った改善は、日付とともに「実施済み」と表示される。",
-            "それより前の改善には、マツダの図に目印が示されている。運転席側のステーに付ける、黄色のペンの印である。自分でゲートを開けずに、販売店に見てもらう。",
+            "2026年3月までに行った改善には、マツダの図に目印が示されている。運転席側のステーに付ける、黄色のペンの印である。自分でゲートを開けずに、販売店に見てもらう。2020年10月31日までの改善では、届出番号の書かれたリコールステッカーも貼られた。代表的な位置は、運転席ドアの開口部にある金具（ドアストライカー）の近くである。こちらは、ゲートを開けなくても探せる。",
             "販売店の作業記録で、3877としてステーを交換したことを確認する。2010年までに作られたアテンザで、リアゲートが開かないときは、暫定の処置かもしれない。",
             "売られている場所で判断しない。届出はさびを塩害のある地域と結びつけているが、対象はその地域で使われた車に限られない。売主が以前の使用地を知らないこともある。",
             "型式と製作日を読み、ほかのリコールと分けて確認する。3997（CX-5のインジェクタの密封とオイルストレーナ）と5920（アテンザの助手席エアバッグのインフレータ）には、それぞれの記録が必要である。"
@@ -4855,7 +4855,9 @@
           "scope": "- **Vehicles:** Diesel CX-5 LDA-KE2FW/KE2AW, specifically item (1) of recall 3997 (filed 2017-02-23). Do not assume all vehicles listed for its five issues need this particular repair.\n- **Engines/components:** Injector mounting/sealing, engine-oil contamination, and oil strainer.\n- **Production window:** The CX-5 campaign envelope is KE2FW 2012-02-13 to 2016-11-16 and KE2AW 2012-02-17 to 2016-11-16. The item (1) subset requires separate manufacturer confirmation.\n- **Markets:** Japan. This entry does not extend the claim to gasoline CX-5s, KF-generation vehicles, or overseas campaigns.",
           "issue": "Item (1) describes inadequate injector clamping that can allow combustion gas into the cylinder head. Carbonized oil can obstruct the strainer, reduce oil pressure, and lead to engine seizure. This is a specific published mechanism, not a diagnosis for every diesel warning light.",
           "checks": [
+            "Enter the chassis number in Mazda's recall lookup and look for recall 3997. A repair done since 2026-04-01 is shown there as \"実施済み\" (done) with the repair date.",
             "Recall 3997 covers five separate faults, and not every listed car needs the injector repair. Ask whether this car does, and for proof that the injector nuts were retightened and the oil pressure was checked. A software update belongs to another fault and does not prove this work.",
+            "For a repair before April 2026, Mazda's drawings show a mark: white pen on the head of the upper bolt of the lower hinge of the left rear door. Repairs up to 2020-10-31 also left a recall sticker with the recall number, usually near the striker of the driver's door. Neither says which of the five faults was repaired.",
             "Review oil-pressure assessment and repair records alongside the current symptoms and service history.",
             "Keep engine-health inspection separate from recall status; a completed campaign is not an engine-condition certificate."
           ]
@@ -4866,7 +4868,9 @@
           "scope": "- **車種:** ディーゼルのCX-5 LDA-KE2FW/KE2AWのうち、リコール3997（2017年2月23日届出）の不具合(1)に該当する車両。5つの不具合の一覧に載る全車が、この修理の対象とは限りません。\n- **エンジン/部位:** インジェクタの取付・密封、エンジンオイルの汚染、オイルストレーナ。\n- **生産時期:** CX-5全体の掲載範囲はKE2FWが2012年2月13日〜2016年11月16日、KE2AWが2012年2月17日〜2016年11月16日。不具合(1)への個別適用は別途メーカーに確認します。\n- **仕向け:** 日本。ガソリン車、KF型、海外向けキャンペーンへ一律に拡大しません。",
           "issue": "不具合(1)ではインジェクタの締結力不足から燃焼ガスが吹き抜け、炭化したオイルがストレーナを詰まらせ、油圧低下や焼き付きにつながる仕組みが説明されています。すべてのディーゼル警告灯の原因を示すものではありません。",
           "checks": [
+            "マツダのリコール等情報検索に車台番号を入力し、届出3997を探す。2026年4月1日以降に行った改善は、「実施済み」と修理日で表示される。",
             "リコール3997は5つの不具合をまとめた届出で、載っている車のすべてにインジェクタの修理が必要とは限らない。この車が対象かどうかと、取付ナットの増し締めと油圧の点検を受けた記録を確認する。ソフト更新は別の不具合の対策で、この作業の証拠にならない。",
+            "2026年3月までに行った改善には、マツダの図に目印が示されている。左後ろのドアの下側のヒンジで、上側のボルトの頭に付ける白いペンの印である。2020年10月31日までの改善では、届出番号の書かれたリコールステッカーも貼られた。代表的な位置は、運転席ドアの開口部にある金具（ドアストライカー）の近くである。どちらを見ても、5つの不具合のうちどれを直したのかは分からない。",
             "現在の症状・整備履歴とあわせて油圧評価と修理記録を確認する。",
             "リコールの状態とエンジンの健全性点検を分ける。対策完了はエンジン状態の証明書ではない。"
           ]
@@ -6022,8 +6026,9 @@
           "issue": "Fuel can leak at the top of the tank, and at worst the car catches fire. This can happen when a pump ring has cracked. Mazda names two causes. One is heat: on the RX-8, the rings are not protected well enough from the engine and the exhaust, and they can age. The other is tightening: a ring may be weaker than it should be, because the setting was not suitable. This second cause concerns every car of recall 5013, and for the Atenza it is the only one named.\n\nRecall 5013 exists because recall 3916 did not reach every car: Mazda says that it had chosen the range wrongly.\n\nA third recall concerns the same place on the RX-8. In recall 4045 (filed 2017-06-01), the leak comes from a plastic pipe of the fuel pump, and the pump is replaced, not the rings. It lists the same chassis numbers as recall 3916, so an RX-8 built up to February 2008 can need both repairs. RX-8s with chassis numbers from SE3P-300012 and the Atenza are not listed in recall 4045.",
           "checks": [
             "Whatever the build date, enter the chassis number in Mazda's recall lookup. On an RX-8, look for recalls 3916, 5013 and 4045 (fuel pump); on an Atenza, look for 5013. A repair done since 2026-04-01 is shown there as \"実施済み\" (done) with the repair date, also for older notices like these.",
-            "For an earlier repair, Mazda's drawings show a mark: yellow paint on the head of the lower bolt of the lower hinge of a rear door. Check the side of the car. The right rear door stands for recall 3916. The left rear door stands for recall 5013 on an Atenza and on an RX-8 with a chassis number from SE3P-300012, but for recall 4045 on an earlier RX-8. On an Atenza built in 2008 or 2009, the paint on the left can also come from the passenger airbag recall 3938, so it does not prove recall 5013.",
-            "If the mark is missing and the lookup does not show \"実施済み\", treat the repair as open until a dealer record proves it. If you smell fuel in or near the car, leave the engine off and have a dealer check it before any test drive.",
+            "For a repair before April 2026, Mazda's drawings show a mark: yellow paint on the head of the lower bolt of the lower hinge of a rear door. Check the side of the car. The right rear door stands for recall 3916. The left rear door stands for recall 5013 on an Atenza and on an RX-8 with a chassis number from SE3P-300012, but for recall 4045 on an earlier RX-8. On an Atenza built in 2008 or 2009, the paint on the left can also come from the passenger airbag recall 3938, so it does not prove recall 5013.",
+            "Repairs up to 2020-10-31 also left a recall sticker with the recall number, usually near the striker of the driver's door. On an RX-8, the number shows whether it was recall 3916 or 4045; recall 5013 is too new for such a sticker. This project could not find out whether a car that was only inspected got one too, so ask for the record as well.",
+            "If the car has neither a paint mark nor a recall sticker and the lookup does not show \"実施済み\", treat the recall as open until a dealer record proves the repair. If you smell fuel in or near the car, leave the engine off and have a dealer check it before any test drive.",
             "Ask for the dealer record. It should name recall 3916 or 5013 and say that the pump rings were replaced; on an RX-8 it should also name the heat pads. \"Inspected, no cracks\" is not enough: under recall 3916, the plan was to begin with inspections, because the parts needed time.",
             "If the seller says \"the fuel leak recall was done\", ask for the number. On an RX-8 built up to February 2008 it can be recall 4045 (fuel pump). On one built up to June 2005 it can also be recall 1489 (filed 2005-07-21): a fault in the engine computer could overheat the fuel tank, and dealers fitted heat pads then too. Neither notice names new pump rings.",
             "For an Atenza, do not rely on what the seller says about four-wheel drive; the chassis number decides. A number inside a range is not proof that the car is covered.",
@@ -6037,8 +6042,9 @@
           "issue": "燃料がタンクの上から漏れ、最悪の場合は車が燃えるおそれがあります。漏れるのは、ポンプリングにひびが入ったときです。マツダは原因を2つ挙げています。1つは熱です。RX-8では、エンジンや排気管の熱からリングを守る対策が足りず、リングが傷むことがあります。もう1つは締め付けです。強さの設定が合っていなかったため、リングが本来より弱くなっていることがあります。こちらは5013のどの車にも関係し、アテンザについて挙げられているのはこれだけです。\n\n5013があるのは、3916だけでは対象の車をすべて拾えていなかったためです。マツダは、範囲の決め方を誤ったと説明しています。\n\nRX-8の同じ場所には、もう1件、リコール4045（2017年6月1日届出）があります。漏れるのは燃料ポンプの樹脂製パイプからで、交換するのもリングではなく燃料ポンプです。車台番号の範囲は3916と同じなので、2008年2月までに作られたRX-8では、両方の改善が必要なことがあります。車台番号がSE3P-300012以降のRX-8と、アテンザは、4045には載っていません。",
           "checks": [
             "製作日にかかわらず、マツダのリコール等情報検索に車台番号を入力する。RX-8では3916・5013と4045（燃料ポンプ）、アテンザでは5013を探す。2026年4月1日以降に行った改善は、これらのような以前の届出でも、「実施済み」と修理日で表示される。",
-            "それより前の改善には、マツダの図に目印が示されている。後ろのドアの下側のヒンジで、下側のボルトの頭に塗った黄色いペイントである。左右を確かめる。右後ろのドアにあれば、3916の目印である。左後ろのドアにあれば、アテンザと、車台番号がSE3P-300012以降のRX-8では5013、それより前のRX-8では4045の目印である。ただし、2008年か2009年に作られたアテンザでは、助手席エアバッグのリコール3938もここに同じ目印を付けるので、5013が済んだ証拠にはならない。",
-            "目印がなく、検索でも「実施済み」と出なければ、販売店の記録で確認できるまで、改善は済んでいないものとして扱う。車内や車の周りで燃料のにおいがしたら、エンジンをかけず、試乗の前に販売店で点検してもらう。",
+            "2026年3月までに行った改善には、マツダの図に目印が示されている。後ろのドアの下側のヒンジで、下側のボルトの頭に塗った黄色いペイントである。左右を確かめる。右後ろのドアにあれば、3916の目印である。左後ろのドアにあれば、アテンザと、車台番号がSE3P-300012以降のRX-8では5013、それより前のRX-8では4045の目印である。ただし、2008年か2009年に作られたアテンザでは、助手席エアバッグのリコール3938もここに同じ目印を付けるので、5013が済んだ証拠にはならない。",
+            "2020年10月31日までの改善では、届出番号の書かれたリコールステッカーも貼られた。代表的な位置は、運転席ドアの開口部にある金具（ドアストライカー）の近くである。RX-8では、その番号で3916と4045を見分けられる。5013は、それより後のリコールなので、このステッカーはない。点検だけの車にも貼られたかどうかは確認できていないので、記録も求める。",
+            "ペイントの目印もリコールステッカーもなく、検索でも「実施済み」と出なければ、販売店の記録で確認できるまで、改善は済んでいないものとして扱う。車内や車の周りで燃料のにおいがしたら、エンジンをかけず、試乗の前に販売店で点検してもらう。",
             "販売店の作業記録で、届出番号が3916か5013であることと、ポンプリングを交換したことを確認する。RX-8では、遮熱パッドも書かれているかを見る。「点検済み・ひびなし」では足りない。3916は、部品の用意に時間がかかるため、点検から始める計画だったからである。",
             "売主が「燃料漏れのリコールは済んでいる」と言うときは、届出番号を聞く。2008年2月までに作られたRX-8では、4045（燃料ポンプ）かもしれない。2005年6月までに作られたRX-8では、1489（2005年7月21日届出）の可能性もある。こちらは、エンジン制御コンピューターの不具合で燃料タンクが熱で傷むおそれのあるもので、このときも熱を防ぐパッドを付けている。4045と1489のどちらの届出にも、ポンプリングの交換は書かれていない。",
             "アテンザが四輪駆動かどうかは、売主の説明だけで決めず、車台番号で確かめる。番号が範囲内でも、対象とは限らない。",
@@ -6071,7 +6077,8 @@
           "issue": "Part 1 can at worst end in a fire, because fuel may leak from a plastic pipe on the fuel pump. The pipe is not durable enough for its place: it holds fuel under pressure and gets hot from the engine and the exhaust. It can age until it cracks, and further driving makes the damage worse.\n\nPart 2 can at worst leave the car unable to drive, because a ball joint may come apart. This joint is the movable link between a front lower arm and its wheel. A hard knock while driving can be enough if the socket that holds the ball is already cracked. Some cars have such cracks because the joints were not made properly.\n\nOther recalls concern the same areas, so the number on a record matters. The ball joints were already covered by recalls 1042 (filed 2004-02-26) and 1489 (filed 2005-07-21), in which the dealer checked the arm's lot number and replaced only arms from an affected lot. Fuel leaking at the top of the tank is also the subject of recalls 3916 (filed 2016-10-27) and 5013 (filed 2021-09-24), but there the faulty part is the pump ring.",
           "checks": [
             "Enter the chassis number in Mazda's recall lookup and look for recall 4045. A repair done since 2026-04-01 is shown there as \"実施済み\" (done) with the repair date, also for older notices like this one. If the recall is still open, do not put the repair off: driving on makes the damage to the fuel pipe worse. If you smell fuel in or near the car, leave the engine off and have a dealer check it before any test drive.",
-            "For an earlier repair, Mazda's drawings show a mark: yellow paint on the head of the lower bolt of the lower hinge of the left rear door. The mark is the same for both repairs of this recall. So it does not say whether the fuel pump, the front lower arms or both were replaced. Check the side of the car: the same mark on the right rear door belongs to recall 3916.",
+            "For a repair before April 2026, Mazda's drawings show a mark: yellow paint on the head of the lower bolt of the lower hinge of the left rear door. The mark is the same for both repairs of this recall. So it does not say whether the fuel pump, the front lower arms or both were replaced. Check the side of the car: the same mark on the right rear door belongs to recall 3916.",
+            "Repairs up to 2020-10-31 also left a recall sticker with the recall number, usually near the striker of the driver's door. The number shows whether it was recall 4045 or an older one such as 1042, 1489 or 3916, but not which of the two repairs of recall 4045 was done.",
             "Ask for the dealer record of recall 4045 and read which parts were replaced: the fuel pump and filter kit, and on a car built up to 2004-05-07 also the front lower arms.",
             "\"The lower arm recall was done\" can mean recall 1042 or 1489. An arm whose lot number was not affected stayed on the car, so such a record does not show that the arms were replaced under recall 4045.",
             "\"The fuel leak recall was done\" can mean recall 3916. It lists the same chassis range as the fuel pump repair of recall 4045, but it replaces the pump ring, not the fuel pump. It can also mean recall 1489, which besides the lower arms was about the engine computer and heat damage to the fuel tank.",
@@ -6086,7 +6093,8 @@
           "issue": "(1)は、燃料ポンプの樹脂製パイプから燃料が漏れ、最悪の場合は火災につながるおそれのある不具合です。このパイプは、圧力のかかった燃料を通すうえに、エンジンと排気管の熱も受ける場所にあり、それに耐える強さが足りません。傷みは乗り続けるうちに進み、ひびが入ることがあります。\n\n(2)は、ボールジョイントが外れ、最悪の場合は車が走れなくなるおそれのある不具合です。ボールジョイントは、ロアアームと前輪をつなぐ、動く継ぎ目です。球を受ける側（ソケット）にひびがあると、走行中の強い衝撃で外れることがあります。ひびの入った車があるのは、つくり方に問題があったためです。\n\n同じ場所には別のリコールもあるため、記録を見るときは届出番号が決め手になります。ボールジョイントは、1042（2004年2月26日）と1489（2005年7月21日）でも対象でした。このときは、ロアアームのロット番号を調べ、該当するものだけを交換しています。燃料タンクの上からの燃料漏れは、3916（2016年10月27日）と5013（2021年9月24日）の対象でもありますが、そちらの部品はポンプリングです。",
           "checks": [
             "マツダのリコール等情報検索に車台番号を入力し、届出4045を探す。2026年4月1日以降に行った改善は、4045のような以前の届出でも、「実施済み」と修理日で表示される。まだなら、修理を後回しにしない。燃料のパイプの傷みは、乗り続けるうちに進む。車内や車の周りで燃料のにおいがしたら、エンジンをかけず、試乗の前に販売店で点検してもらう。",
-            "それより前の改善には、マツダの図に目印が示されている。左後ろのドアの下側のヒンジで、下側のボルトの頭に塗った黄色いペイントである。目印は、このリコールの2つの修理で同じなので、燃料ポンプと前輪ロアアームのどちらを交換したのか、両方なのかは分からない。左右も確かめる。右後ろのドアにある同じ目印は、リコール3916のものである。",
+            "2026年3月までに行った改善には、マツダの図に目印が示されている。左後ろのドアの下側のヒンジで、下側のボルトの頭に塗った黄色いペイントである。目印は、このリコールの2つの修理で同じなので、燃料ポンプと前輪ロアアームのどちらを交換したのか、両方なのかは分からない。左右も確かめる。右後ろのドアにある同じ目印は、リコール3916のものである。",
+            "2020年10月31日までの改善では、届出番号の書かれたリコールステッカーも貼られた。代表的な位置は、運転席ドアの開口部にある金具（ドアストライカー）の近くである。その番号で、4045か、1042・1489・3916などの以前のリコールかを見分けられる。ただし、4045の2つの修理のどちらが済んだのかは分からない。",
             "販売店の作業記録で、届出番号が4045であることと、交換した部品を確認する。燃料ポンプとフィルターのキットに加え、2004年5月7日までに作られた車では、前輪のロアアームも確かめる。",
             "「ロアアームのリコールは済んでいる」は、1042か1489のことかもしれない。ロット番号が該当しなかったアームは、交換されずに残っている。その記録は、4045でロアアームを交換した証拠にならない。",
             "「燃料漏れのリコールは済んでいる」は、3916のことかもしれない。車台番号の範囲は4045の燃料ポンプの修理と同じだが、交換するのはポンプリングで、燃料ポンプではない。1489の可能性もある。1489には、ロアアームのほかに、エンジン制御コンピューターの不具合で燃料タンクが熱で傷むという内容もあった。",
@@ -6139,6 +6147,7 @@
             "For a repair done since 2026-04-01, \"実施済み\" (done) with the date in the lookup replaces the pen mark on the car. For an older one, ask for the dealer record as well.",
             "A valid vehicle inspection (shaken) does not prove these repairs. By MLIT's list, a car fails it with 3142, 3376, 3579, 3580, 3586, 3769 or 4595 open, but not with 3585, 3731, 3840, 4594 or 5920 open.",
             "Do not rely on the pen marks that dealers leave. In Mazda's drawings, 3585 is yellow at the front suspension (right on the RX-8, left on the Atenza), and 4594 and 4595 are yellow on the upper bolt of the lower hinge of the right rear door. On an RX-8, yellow on the lower bolt of that hinge belongs to the fuel tank recall 3916. White at the right front suspension stands for the first passenger recalls, but on an Atenza built from May 2005 also for the driver's recalls 3580 and 3769. No drawing tells a stopgap from the final part.",
+            "A recall sticker with the recall number says more than a pen mark. Repairs up to 2020-10-31 left such stickers, usually near the striker of the driver's door; recall 5920 is too new for one. This project could not find out whether a stopgap left one too, so ask for the part that was fitted.",
             "A chassis number inside a range is not proof that the car is covered, and one outside it is not proof that no recall is open."
           ]
         },
@@ -6157,6 +6166,7 @@
             "2026年4月1日以降の改善は、車に付けるペンの目印に代わって、検索結果の「実施済み」と修理日で示される。それより前のものは、販売店の記録も求める。",
             "車検が残っていることは、修理が済んだ証拠にならない。国土交通省の一覧では、未実施のとき車検に通らないのは3142・3376・3579・3580・3586・3769・4595で、3585・3731・3840・4594・5920は未実施でも止まらない。",
             "販売店が付けるペンの目印だけで判断しない。マツダの図では、3585は前のサスペンション付近の黄色（RX-8は右側、アテンザは左側）、4594と4595は右後ろのドアの下側ヒンジで上側のボルトに塗った黄色である。RX-8で同じヒンジの下側のボルトが黄色なら、それは燃料タンクのリコール3916の目印である。右前のサスペンション付近の白は助手席の1回目の目印だが、2005年5月以降のアテンザでは、運転席の3580と3769も同じ白を使う。暫定措置と最終的な修理の区別は、どの図にもない。",
+            "届出番号の書かれたリコールステッカーがあれば、ペンの目印よりはっきりする。2020年10月31日までの改善で貼られたもので、代表的な位置は、運転席ドアの開口部にある金具（ドアストライカー）の近くである。5920は、それより後のリコールなので、このステッカーはない。暫定措置だけの車にも貼られたかどうかは確認できていないので、付けた部品も聞く。",
             "車台番号が範囲内でも対象とは限らず、範囲外でも、残っているリコールがないとは言えない。"
           ]
         }
@@ -6186,7 +6196,8 @@
           "issue": "This recall is about a part that was itself fitted as a recall remedy. The danger comes at the moment the airbag opens: the container of such an inflator may break. The cause lies in the agent that produces the gas. Moisture is not kept away from it well enough, and it can degrade as temperature and humidity keep going up and down. Mazda files again now because a related company has predicted a product life for these inflators, and they are getting close to it.",
           "checks": [
             "\"The Takata recall was done\" is not an answer here: if that earlier work fitted a Takata inflator with a drying agent, that part is the one being recalled now. Ask for a record that names recall 5920. The recall started on 2026-12-11, so an older record belongs to an earlier notice.",
-            "Enter the chassis number in Mazda's recall lookup. According to the notice, a completed car is shown there as \"実施済み\" (done). Make sure that the result is for 5920 and not only for an earlier notice. If recall 5920 is open, the repair is free. This project's advice: call a Mazda dealer at once, and leave the front passenger seat empty until you have an answer.",
+            "Enter the chassis number in Mazda's recall lookup. According to the notice, a completed car is shown there as \"実施済み\" (done). Make sure that the result is for 5920 and not only for an earlier notice. This recall leaves no mark on the car: since 2026-04-01, Mazda uses the lookup instead. A pen mark or a recall sticker belongs to an earlier recall.",
+            "If recall 5920 is open, the repair is free. This project's advice: call a Mazda dealer at once, and leave the front passenger seat empty until you have an answer.",
             "If there is no record of the earlier replacement, ask a Mazda dealer whether an earlier airbag recall is still open for the car. The notice does not describe cars that never had that work.",
             "Check the type and build date, but do not rely on them alone: a chassis number inside a range is not proof that the car is covered, and Mazda says that the production period differs from the time of purchase.",
             "An earlier Takata airbag recall that was never done is a separate problem. Of the eight earlier notices, an open 3142, 3376, 3579 or 3586 stops the vehicle inspection (shaken), and Mazda's lookup can show this. The other four do not, among them 3938 and 4291, the two for the CX-7 and the Atenza GH. MLIT does not list recall 5920 among those that stop it either, so a valid inspection is no proof that it was done.",
@@ -6200,7 +6211,8 @@
           "issue": "過去のリコールで対策として付けた部品が、今度はリコールの対象になりました。危ないのはエアバッグが開く瞬間で、インフレータの容器が壊れるおそれがあります。原因は、中でガスを出す薬剤の劣化です。湿気への備えが足りないため、気温や湿度の上がり下がりを重ねるうちに進むことがあります。もう一度届け出た理由として、マツダは、関係会社が見込んだ寿命が近づいていることを挙げています。",
           "checks": [
             "「タカタのリコールは済んでいる」は、ここでは答えにならない。そのときタカタ製の乾燥剤入りインフレータが付けられていれば、それが今回のリコールの対象になる。届出番号5920と書かれた記録を求める。開始日は2026年12月11日なので、それより前の記録は過去の届出のもの。",
-            "マツダのリコール等情報検索に車台番号を入力する。届出の資料によると、改善が済んだ車両は「実施済み」と表示される。それが過去の届出だけでなく、5920の結果かどうかを確かめる。5920が未実施なら、修理は無料である。本プロジェクトの助言：すぐにマツダの販売店へ電話し、答えが出るまで助手席に人を乗せない。",
+            "マツダのリコール等情報検索に車台番号を入力する。届出の資料によると、改善が済んだ車両は「実施済み」と表示される。それが過去の届出だけでなく、5920の結果かどうかを確かめる。このリコールでは、車に目印が付かない。2026年4月1日以降、マツダは代わりに検索結果の表示を使っている。ペンの目印やリコールステッカーがあれば、それは以前のリコールのものである。",
+            "5920が未実施なら、修理は無料である。本プロジェクトの助言：すぐにマツダの販売店へ電話し、答えが出るまで助手席に人を乗せない。",
             "過去の交換の記録がない車は、以前のエアバッグのリコールが残っていないかを販売店に確認する。その作業を受けていない車の扱いは、届出に書かれていない。",
             "型式と製作日は確認するが、それだけで判断しない。車台番号が範囲内でも対象とは限らず、マツダは製作期間が購入の時期と異なるとも注記している。",
             "過去のタカタ製エアバッグのリコールが未実施のままなら、それは別の問題になる。過去の8件のうち、3142・3376・3579・3586が未実施の車は車検に通らず、マツダの検索結果にその旨が表示されることがある。残りの4件は、CX-7とアテンザGH系の3938と4291も含めて、未実施でも車検で止まらない。国土交通省は、5920も車検で通さない対象に入れていない。そのため、車検が残っていても、5920が済んだ証拠にはならない。",

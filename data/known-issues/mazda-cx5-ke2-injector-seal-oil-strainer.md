@@ -33,7 +33,9 @@ The cited manufacturer information does not establish a failure probability for 
 
 ## Buyer checklist
 
+- Enter the chassis number in Mazda's recall lookup and look for recall 3997. A repair done since 2026-04-01 is shown there as "実施済み" (done) with the repair date.
 - Recall 3997 covers five separate faults, and not every listed car needs the injector repair. Ask whether this car does, and for proof that the injector nuts were retightened and the oil pressure was checked. A software update belongs to another fault and does not prove this work.
+- For a repair before April 2026, Mazda's drawings show a mark: white pen on the head of the upper bolt of the lower hinge of the left rear door. Repairs up to 2020-10-31 also left a recall sticker with the recall number, usually near the striker of the driver's door. Neither says which of the five faults was repaired.
 - Review oil-pressure assessment and repair records alongside the current symptoms and service history.
 - Keep engine-health inspection separate from recall status; a completed campaign is not an engine-condition certificate.
 
@@ -45,9 +47,12 @@ Example prompt for an evidence-based check:
 
 ## Sources
 
-- [Mazda: recall 3997, especially item (1) and model-specific item counts, 2017-02-23](https://www2.mazda.co.jp/service/recall/ra/20170217107/)
+- [Mazda: recall 3997, especially item (1) and model-specific item counts, 2017-02-23](https://www2.mazda.co.jp/service/recall/ra/20170217107/), with the same mark in all five drawings: [1](https://www2.mazda.co.jp/service/recall/ra/20170217107/3997-1.html) · [2](https://www2.mazda.co.jp/service/recall/ra/20170217107/3997-2.html) · [3](https://www2.mazda.co.jp/service/recall/ra/20170217107/3997-3.html) · [4](https://www2.mazda.co.jp/service/recall/ra/20170217107/3997-4.html) · [5](https://www2.mazda.co.jp/service/recall/ra/20170217107/3997-5.html)
 - [Consumer Affairs Agency: recall 3997 notification and remedies](https://www.recall.caa.go.jp/result/detail.php?rcl=00000017281&screenkbn=01)
+- [Mazda: how a finished repair is shown since 2026-04-01](https://www2.mazda.co.jp/service/recall/oa/20260227001/)
+- [Mazda: recall information and chassis-number lookup](https://www2.mazda.co.jp/service/recall/)
+- [MLIT: recall stickers with the recall number, used until 2020-10-31](https://renrakuda.mlit.go.jp/renrakuda/recall-labelinfo.html)
 
-Sources checked: 2026-10-30. Recheck notices and schedules when using this entry. The buyer checklist is this project’s verification workflow, not a reproduction of a factory inspection procedure.
+Sources checked: 2026-10-30; how a finished repair is shown: 2026-12-23. Recheck notices and schedules when using this entry. The buyer checklist is this project’s verification workflow, not a reproduction of a factory inspection procedure.
 
 [Vehicle Recall Checker](../../skills/vehicle-recall-checker/) · [Used Car Inspector](../../skills/used-car-inspector/)

@@ -62,6 +62,7 @@
 - 2026年4月1日以降の改善は、車に付けるペンの目印に代わって、検索結果の「実施済み」と修理日で示される。それより前のものは、販売店の記録も求める。
 - 車検が残っていることは、修理が済んだ証拠にならない。国土交通省の一覧では、未実施のとき車検に通らないのは3142・3376・3579・3580・3586・3769・4595で、3585・3731・3840・4594・5920は未実施でも止まらない。
 - 販売店が付けるペンの目印だけで判断しない。マツダの図では、3585は前のサスペンション付近の黄色（RX-8は右側、アテンザは左側）、4594と4595は右後ろのドアの下側ヒンジで上側のボルトに塗った黄色である。RX-8で同じヒンジの下側のボルトが黄色なら、それは燃料タンクのリコール3916の目印である。右前のサスペンション付近の白は助手席の1回目の目印だが、2005年5月以降のアテンザでは、運転席の3580と3769も同じ白を使う。暫定措置と最終的な修理の区別は、どの図にもない。
+- 届出番号の書かれたリコールステッカーがあれば、ペンの目印よりはっきりする。2020年10月31日までの改善で貼られたもので、代表的な位置は、運転席ドアの開口部にある金具（ドアストライカー）の近くである。5920は、それより後のリコールなので、このステッカーはない。暫定措置だけの車にも貼られたかどうかは確認できていないので、付けた部品も聞く。
 - 車台番号が範囲内でも対象とは限らず、範囲外でも、残っているリコールがないとは言えない。
 
 ```text
@@ -79,6 +80,7 @@
 - [マツダ：タカタ製エアバッグのリコールの案内（全件の一覧と車検の扱い）](https://www2.mazda.co.jp/service/recall/oa/20170918004/)
 - [マツダ：2026年4月1日以降の改善済みの表示方法](https://www2.mazda.co.jp/service/recall/oa/20260227001/)
 - [マツダ：リコール等の情報と車台番号での検索](https://www2.mazda.co.jp/service/recall/)
+- [国土交通省：届出番号の書かれたリコールステッカー（2020年10月31日の改善まで）](https://renrakuda.mlit.go.jp/renrakuda/recall-labelinfo.html)
 - [国土交通省：タカタ製エアバッグのリコールの一覧（車検で通さない対象は赤字）](https://renrakuda.mlit.go.jp/renrakuda/recallinfo-000.html)と、[車検で通さない措置の説明](https://renrakuda.mlit.go.jp/renrakuda/recallinfo-003.html)
 - 国土交通省のリコール検索：[3585](https://renrakuda.mlit.go.jp/renrakuda/ris-detail-car.html?selCarTp=1&model_name=ABA-SE3P&id=3003541)・[4594](https://renrakuda.mlit.go.jp/renrakuda/ris-detail-car.html?selCarTp=1&model_name=LA-GG3S&id=3004615)・[4595](https://renrakuda.mlit.go.jp/renrakuda/ris-detail-car.html?selCarTp=1&model_name=DBA-GG3S&id=3004616)・[3580](https://renrakuda.mlit.go.jp/renrakuda/ris-detail-car.html?selCarTp=1&model_name=DBA-GG3S&id=3003535)・[3769](https://renrakuda.mlit.go.jp/renrakuda/ris-detail-car.html?selCarTp=1&model_name=DBA-GG3S&id=3003734)
 
