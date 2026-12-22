@@ -333,10 +333,10 @@ class Matching(unittest.TestCase):
                 subaru('5AA-SKE', '2018-08-24', '2019-08-03'), subaru('5AA-GTE', '2018-09-12', '2019-07-31')]
         self.assertEqual([(h['profile'], h['code'], h['overlap']) for h in rw.match_profiles(rows, self.profiles)],
                          [('86', 'ZN6', True), ('brz', 'ZC6', True), ('forester-ske', 'SKE', True), ('xv-gte', 'GTE', True)])
-        # The BRZ cars that may have an affected replacement pump fall inside the BRZ window; the 86
-        # has no row for 2014-2016 builds, so such a row would be outside both of its windows.
+        # The BRZ cars that may have an affected replacement pump fall inside the BRZ window. The 86 has no row for
+        # 2014-2016 builds, but it was built then too, so a new notice about such cars must not be missed.
         self.assertTrue(rw.match_profiles([subaru('DBA-ZC6', '2012-03-13', '2017-06-19')], self.profiles)[0]['overlap'])
-        self.assertFalse(rw.match_profiles([toyota('DBA-ZN6', '2014-01-01', '2016-12-31')], self.profiles)[0]['overlap'])
+        self.assertTrue(rw.match_profiles([toyota('DBA-ZN6', '2014-01-01', '2016-12-31')], self.profiles)[0]['overlap'])
         others = [subaru('DBA-GT7', '2017-07-05', '2019-07-31'), subaru('DBA-GT3', '2017-07-03', '2019-08-01'),
                   subaru('5BA-SK9', '2018-07-03', '2019-08-01'), subaru('DBA-SJG', '2017-07-07', '2018-04-20'),
                   subaru('DBA-GK3', '2017-07-13', '2019-07-31'), subaru('DBA-VM4', '2017-07-12', '2020-01-08'),

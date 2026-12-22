@@ -208,13 +208,17 @@ try {
     assert.equal(await page.locator('.reference-card').count(), 0);
     await page.click('[data-demo=cx5]');
     assert.ok((await page.locator('#output').inputValue()).includes('3997'));
-    // A code with two production windows is offered once, and the gap year attaches nothing.
+    // A code with two production windows is offered once. In the year after the first window, the car may have been built the year before.
     await page.selectOption('#vehicle', 'spacia-mk53s');
     assert.deepEqual(await page.locator('#code option').evaluateAll(o => o.map(x => x.value)), ['', 'MK53S']);
-    await page.selectOption('#code', 'MK53S');
     await page.fill('#year', '2021');
-    await page.click('#generate');
-    assert.equal(await page.locator('.reference-card').count(), 0);
+    for (const code of ['', 'MK53S']) {
+      await page.selectOption('#code', code);
+      await page.click('#generate');
+      assert.equal(await page.locator('.reference-card').count(), 1);
+      assert.match(await page.locator('.reference-card .small').first().textContent(), lang === 'ja' ? /5843（.*届出、2020年までに製造された車が対象）/ : /5843 \(filed .*, for cars built in 2020 or earlier\)/);
+      assert.match(await page.locator('#selection-status').textContent(), lang === 'ja' ? /2021年が初度登録年なら/ : /If 2021 is the year of registration/);
+    }
     await page.fill('#year', '2022');
     await page.click('#generate');
     assert.equal(await page.locator('.reference-card').count(), 1);
@@ -230,6 +234,26 @@ try {
     assert.match(small[0], /3585/);
     assert.doesNotMatch(small[0], /3580|3769|4594|4595/);
     assert.equal(small[1], (lang === 'ja' ? 'この資料のほかの届出（別の車や製造時期が対象）：' : 'Other notices in this entry, for other cars or build dates: ') + '3580, 3769, 4594, 4595');
+    // Whoever does not know the production year may enter the year of first registration.
+    assert.match(await page.locator('#year-hint').textContent(), lang === 'ja' ? /不明なら初度登録年でも可/ : /If unknown, the year of first registration/);
+    // In the year after its last build year a notice stays, and its line and its card say up to when its cars were built.
+    await page.fill('#year', '2009');
+    await page.click('#generate');
+    assert.deepEqual(await page.locator('#overview li strong').allTextContents(), lang === 'ja'
+      ? ['リコール 5920（2026年12月10日届出）', 'リコール 5013（2021年9月24日届出）、3916（2016年10月27日、2008年までに製造された車が対象）',
+        'リコール 4045（2017年6月1日届出、2008年までに製造された車が対象）', 'リコール 3585（2015年6月4日届出、2008年までに製造された車が対象）']
+      : ['Recall 5920 (filed 2026-12-10)', 'Recalls 5013 (filed 2021-09-24), 3916 (2016-10-27, for cars built in 2008 or earlier)',
+        'Recall 4045 (filed 2017-06-01, for cars built in 2008 or earlier)', 'Recall 3585 (filed 2015-06-04, for cars built in 2008 or earlier)']);
+    assert.match(await page.locator('.reference-card').last().locator('.small').first().textContent(), lang === 'ja' ? /2008年までに製造された車が対象/ : /for cars built in 2008 or earlier/);
+    // After the last production year too, a vehicle chosen from the list needs no model code: its label names the generation.
+    // A reference without a number says up to when its cars were built beside its kind.
+    await page.selectOption('#vehicle', 'wagon-r');
+    await page.fill('#year', '2013');
+    await page.click('#generate');
+    assert.equal(await page.locator('#code').inputValue(), '');
+    assert.equal(await page.locator('.reference-card').count(), 2);
+    assert.equal(await page.locator('.reference-kind').last().textContent(), lang === 'ja'
+      ? '保証期間延長（リコールではありません）。2012年までに製造された車が対象' : 'Warranty extension — not a recall; for cars built in 2012 or earlier');
     // A profile with several notices shows one card per notice.
     await page.selectOption('#vehicle', 'serena-c27-epower');
     await page.selectOption('#code', 'HFC27');

@@ -54,7 +54,7 @@ locale: ja_JP
           <div class="field-pair">
             <div class="field" id="profile-code"><label for="code">型式 <span class="optional">任意</span></label><select id="code" name="code"></select></div>
             <div class="field" id="custom-code" hidden><label for="customCode">型式 <span class="optional">任意</span></label><input id="customCode" name="customCode" maxlength="24" autocapitalize="characters" spellcheck="false" placeholder="例：ZVW30" aria-describedby="custom-code-hint"><small id="custom-code-hint">車検証の「型式」</small></div>
-            <div class="field"><label for="year">製造年 <span class="optional">任意</span></label><input id="year" name="year" type="number" inputmode="numeric" min="1900" max="2100" step="1" placeholder="2019" aria-describedby="year-hint"><small id="year-hint">初度登録年とは区別します</small></div>
+            <div class="field"><label for="year">製造年 <span class="optional">任意</span></label><input id="year" name="year" type="number" inputmode="numeric" min="1900" max="2100" step="1" placeholder="2019" aria-describedby="year-hint"><small id="year-hint">不明なら初度登録年でも可。前の年の製造も考慮します。</small></div>
           </div>
           <div class="field"><label for="context">エンジン・走行距離・履歴 <span class="optional">任意</span></label><textarea id="context" name="context" maxlength="1000" rows="2" placeholder="分かる範囲だけ記入。不明な情報は空欄で構いません。"></textarea></div>
           <div class="field"><label for="concern">気になっていること <span class="optional">任意</span></label><textarea id="concern" name="concern" maxlength="2000" rows="3" placeholder="例：売主はリコール済みと説明していますが、実施記録がありません。"></textarea></div>

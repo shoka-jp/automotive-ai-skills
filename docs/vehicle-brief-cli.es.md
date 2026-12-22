@@ -20,7 +20,7 @@ node scripts/vehicle_brief.mjs --vehicle JF3 --market Japan --year 2019 --task b
 
 Esto guarda en un archivo de texto el contexto del vehículo, las preguntas para la visita y las referencias candidatas aplicables. Las referencias empiezan con una línea por cada llamada a revisión u otro aviso por el que preguntar, con su número y su fecha de presentación. Primero va el más reciente; si algunos son menos graves, van al final. Después, cada una tiene sus puntos que comprobar, la fecha de revisión de las fuentes, un enlace a la entrada completa y las fuentes oficiales. La entrada completa indica los vehículos y fechas de fabricación afectados y describe el problema. El prompt para la IA incluye esos detalles; la lista de comprobación los omite, igual que las instrucciones destinadas a un asistente de IA. Las preguntas no son inspecciones realizadas ni conclusiones de seguridad. Revisa el texto guardado antes de compartirlo.
 
-Para obtener la salida en japonés, añade `--lang ja`. Los datos del vehículo son de ejemplo; sustitúyelos por información que hayas confirmado. El año de producción no es el año de matriculación.
+Para obtener la salida en japonés, añade `--lang ja`. Los datos del vehículo son de ejemplo; sustitúyelos por información que hayas confirmado. `--year` es el año de producción; si no lo conoces, usa el de la primera matriculación. El resumen tiene en cuenta también el año anterior.
 
 ## Elegir qué incluir
 

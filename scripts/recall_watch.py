@@ -553,7 +553,7 @@ def merge_years(ranges: list[list[int]]) -> list[list[int]]:
 
 def code_years(profile: dict) -> dict[str, list[list[int]]]:
     """The year ranges of each model code. A profile can list a code more than
-    once, for example the 86 ZN6 for 2012-2013 and for 2017-2019."""
+    once, for example the Spacia MK53S for 2019-2020 and for 2022-2023."""
     out = {}
     for variant in profile.get('variants', []):
         out.setdefault(variant['code'], []).append(variant['years'])

@@ -7,6 +7,8 @@
 # brief shows only the numbers that can apply to the car. [] means that a notice has no row for
 # this car. Take the windows from the rows of the notices, and make them wider when in doubt:
 # a number left out by mistake is worse than one too many.
+# In the year after its last build year a reference stays, and the brief says "for cars built in
+# 2008 or earlier". That year is the last one of the window, or of the variant if there is no window.
 schema_version: 1
 profiles:
 - id: nbox
@@ -456,16 +458,12 @@ profiles:
   variants:
   # Recall 4361 lists ZN6 built 2012-03-12 to 2013-07-02; recall 5434 lists
   # DBA-ZN6 and 4BA-ZN6 built 2017-07-10 to 2019-08-09, and its forerunner 4994
-  # DBA-ZN6 built 2018-04-06 to 2018-11-05. ZN6 built between those
-  # windows is in neither table (5434 also covers replacement pumps that cannot
-  # be traced to a car; see the entry).
+  # DBA-ZN6 built 2018-04-06 to 2018-11-05. No row has a ZN6 built between July
+  # 2013 and July 2017. It was built then too, and 5434 also covers replacement
+  # pumps that cannot be traced to a car (see the entry), so the years are one range.
   - code: ZN6
     years:
     - 2012
-    - 2013
-  - code: ZN6
-    years:
-    - 2017
     - 2019
   entry_ids:
   - toyota-86-subaru-brz-valve-spring
@@ -477,12 +475,11 @@ profiles:
       years:
       - 2012
       - 2013
-    # 5434 rows: 2017-07-10 to 2019-08-09. Older cars can have an affected replacement pump too, so its windows have
+    # 5434 rows: 2017-07-10 to 2019-08-09. Older cars can have an affected replacement pump too, so its window has
     # every year of the profile. 4994 row: 2018-04-06 to 2018-11-05.
     subaru-low-pressure-fuel-pump:
       '5434':
-      - {code: ZN6, years: [2012, 2013]}
-      - {code: ZN6, years: [2017, 2019]}
+      - {code: ZN6, years: [2012, 2019]}
       '4994':
       - {code: ZN6, years: [2018, 2018]}
 - id: brz
