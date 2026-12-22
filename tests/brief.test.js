@@ -925,7 +925,8 @@ test('the Voxy, Noah and Esquire 80 series is found by code and by name, and nev
   assert.deepEqual(status({ vehicle: id, code: 'ZRR70G' }), ['code-mismatch', id]);
   const years = { ZRR80G: [2014, 2019], ZRR80W: [2014, 2020], ZRR85G: [2014, 2019], ZRR85W: [2014, 2019], ZWR80G: [2013, 2019], ZWR80W: [2015, 2019] };
   for (const code of codes) for (let year = 2012; year <= 2022; year += 1) {
-    const inside = year >= years[code][0] && year <= years[code][1];
+    // No row lists a hybrid built in 2020; recall 4966 has hybrids built from February to April 2021.
+    const inside = (year >= years[code][0] && year <= years[code][1]) || (year === 2021 && code.startsWith('ZWR'));
     assert.equal(status({ vehicle: code, year: String(year) })[0], inside ? 'candidate' : 'outside-years', code + '/' + year);
   }
   assert.equal(selectReferences(data, { vehicle: id, year: '2018', market: 'other' }).references.length, 0);
@@ -965,6 +966,17 @@ test('Toyota recalls 4185 and 4264 (airbag sensors) reach the 80 series, the Sie
     /A check without a new sensor can complete the recall/, /or never comes on at all/]) assert.match(brief('DBA-NSP170G', 'en'), text);
   for (const text of [/Notice IDs: 4185 \(filed 2018-01-31\)\n/, /for other cars or build dates: 4264\n/, /lists only cars with side airbags and curtain shield airbags/]) assert.match(brief('DAA-ZWR80G', 'en'), text);
   for (const text of [/届出番号: 4185（2018年1月31日届出）\n/, /届出番号: 4327/, /一度もつかない車/, /4327は末尾の下（プリウス）/]) assert.match(brief('DAA-ZVW51', 'ja'), text);
+});
+test('Toyota recall 4966 (power conversion module) reaches the hybrids built at the turn of 2020 and 2021 only', () => {
+  const entry = 'toyota-aqua-voxy-sienta-hybrid-power-module';
+  const attached = (vehicle, year) => selectReferences(data, { vehicle, year: String(year), market: 'Japan' }).references.some(x => x.id === entry);
+  const first = { NHP10: 2020, NHP170G: 2021, ZWR80G: 2021, ZWR80W: 2021 };
+  for (const [code, from] of Object.entries(first)) for (const year of [2018, 2019, 2020, 2021]) assert.equal(attached('6AA-' + code, year), year >= from, code + '/' + year);
+  // The NHP10H and the petrol cars have no row.
+  for (const code of ['NHP10H', 'NSP170G', 'NSP172G', 'NCP175G', 'ZRR80G', 'ZRR80W']) for (const year of [2020, 2021]) assert.ok(!attached(code, year), code + '/' + year);
+  const brief = (vehicle, year, lang) => makeBrief(data, { vehicle, year, market: 'Japan', task: 'buy', lang }, options).text;
+  for (const text of [/Notice IDs: 4966 \(filed 2021-06-01\)/, /recall 4966 lists only the L grade, but the lookup decides/, /Both complete the recall\./, /There is no recall sticker with the number/]) assert.match(brief('6AA-NHP10', '2020', 'en'), text);
+  for (const text of [/届出番号: 4966（2021年6月1日届出）/, /番号の右下に黄色いペイント/, /警告灯を消しただけでは、修理にならない/]) assert.match(brief('6AA-ZWR80W', '2021', 'ja'), text);
 });
 test('two-letter type prefixes of older cars are read, but only before a letter', () => {
   // Notice 5920 lists LA-SE3P and UA-GG3P. The code field used to answer that such a code does not match.

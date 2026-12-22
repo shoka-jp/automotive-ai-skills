@@ -60,6 +60,6 @@ Japan-market Toyota Noah Hybrid DAA-ZWR80G, built in June 2017: the dealer recor
 
 Sources checked: 2026-12-23. Toyota and MLIT agree on the filing date, the text, the types, the chassis ranges and the production periods. Toyota's rows add up to MLIT's totals, 390,633 cars for the fuel pump and 202,917 for the seats. MLIT's pages give no build dates or counts per row, so those rest on Toyota's page; the sums per type are this project's. MLIT's page about the recall stickers was read for this project on 2026-12-23, but not again for this entry. Recheck current official status before relying on this entry. Buyer questions are this project's evidence-review workflow.
 
-Related entries: [recalls 5404, 4830 and 4683, low-pressure fuel pump of the 80 series](./toyota-voxy-noah-esquire-80-fuel-pump.md) · [recalls 4185 and 4264, airbag sensors of cars built in 2015](./toyota-voxy-noah-sienta-prius-airbag-sensors.md)
+Related entries: [recalls 5404, 4830 and 4683, low-pressure fuel pump of the 80 series](./toyota-voxy-noah-esquire-80-fuel-pump.md) · [recalls 4185 and 4264, airbag sensors of cars built in 2015](./toyota-voxy-noah-sienta-prius-airbag-sensors.md) · [recall 4966, power conversion module of hybrids built 2020 to 2021](./toyota-aqua-voxy-sienta-hybrid-power-module.md)
 
 [Recall checks](../../skills/vehicle-recall-checker/) · [Used-car inspection](../../skills/used-car-inspector/)

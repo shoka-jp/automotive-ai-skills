@@ -520,7 +520,11 @@ profiles:
   entry_ids:
   - toyota-aqua-nhp10-brake-actuator
   - toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter
+  - toyota-aqua-voxy-sienta-hybrid-power-module
   entry_windows:
+    # 4966 row: NHP10 (6AA-, L grade only) 2020-12-02 to 2021-04-14. NHP10H has no row.
+    toyota-aqua-voxy-sienta-hybrid-power-module:
+    - {code: NHP10, years: [2020, 2021]}
     # 4522 rows: NHP10 and NHP10H share two chassis ranges, 2018-02-06 to 2018-10-12 and 2018-08-10 to 2018-10-31.
     toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter:
     - code: NHP10
@@ -900,7 +904,11 @@ profiles:
   - toyota-sienta-nhp170g-cowl-louver-water
   - toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter
   - toyota-voxy-noah-sienta-prius-airbag-sensors
+  - toyota-aqua-voxy-sienta-hybrid-power-module
   entry_windows:
+    # 4966 row: NHP170G (6AA-) 2021-01-20 to 2021-04-12.
+    toyota-aqua-voxy-sienta-hybrid-power-module:
+    - {code: NHP170G, years: [2021, 2021]}
     # 4185 rows: all four codes within 2015-06-18 to 2015-10-27. 4264 rows: all four within 2015-09-12 to 2015-09-16.
     toyota-voxy-noah-sienta-prius-airbag-sensors:
       '4185':
@@ -976,12 +984,19 @@ profiles:
   - {code: ZRR85G, years: [2014, 2019]}
   - {code: ZRR85W, years: [2014, 2019]}
   - {code: ZWR80G, years: [2013, 2019]}
+  - {code: ZWR80G, years: [2021, 2021]}
   - {code: ZWR80W, years: [2015, 2019]}
+  - {code: ZWR80W, years: [2021, 2021]}
   entry_ids:
   - toyota-voxy-noah-esquire-80-fuel-pump
   - toyota-voxy-noah-esquire-80-hybrid-pump-front-seats
   - toyota-voxy-noah-sienta-prius-airbag-sensors
+  - toyota-aqua-voxy-sienta-hybrid-power-module
   entry_windows:
+    # 4966 row: ZWR80G and ZWR80W (6AA-) 2021-02-08 to 2021-04-07.
+    toyota-aqua-voxy-sienta-hybrid-power-module:
+    - {code: ZWR80G, years: [2021, 2021]}
+    - {code: ZWR80W, years: [2021, 2021]}
     # 4185 rows: 2015-05-20 to 2015-10-27 (ZRR80W to 2015-11-05), only cars with side and curtain shield airbags; no ZWR80W.
     # 4264 adds Sientas only.
     toyota-voxy-noah-sienta-prius-airbag-sensors:

@@ -48,6 +48,6 @@ Japan-market 2015 Aqua NHP10: the seller calls a '*' campaign result proof that 
 
 Sources checked: 2026-11-03. Recheck current official terms. Buyer questions are this project's evidence-review workflow, not a manufacturer repair procedure.
 
-Related entries: [recall 4522, DC-DC converter of cars built in 2018](./toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter.md)
+Related entries: [recall 4522, DC-DC converter of cars built in 2018](./toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter.md) · [recall 4966, power conversion module of hybrids built 2020 to 2021](./toyota-aqua-voxy-sienta-hybrid-power-module.md)
 
 [Recall and campaign checks](../../skills/vehicle-recall-checker/) · [Used-car inspection](../../skills/used-car-inspector/)

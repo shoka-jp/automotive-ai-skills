@@ -330,6 +330,17 @@ class Matching(unittest.TestCase):
         for number in ('4185', '4264'):
             self.assertEqual(rw.indexed_campaigns(rw.repo_index())[number], ['toyota-voxy-noah-sienta-prius-airbag-sensors'])
 
+    def test_toyota_4966_rows_match_three_hybrid_profiles(self):
+        # Power conversion module: one row with ZWR80G and ZWR80W, and no NHP10H.
+        toyota = lambda code, start, end: {**self.row(code, start, end), 'maker': 'トヨタ'}
+        rows = [toyota('6AA-ZWR80G', '2021-02-08', '2021-04-07'), toyota('6AA-ZWR80W', '2021-02-08', '2021-04-07'),
+                toyota('6AA-NHP170G', '2021-01-20', '2021-04-12'), toyota('6AA-NHP10', '2020-12-02', '2021-04-14')]
+        self.assertEqual({(h['profile'], h['code'], h['overlap']) for h in rw.match_profiles(rows, self.profiles)},
+                         {('voxy-noah-esquire-80', 'ZWR80G', True), ('voxy-noah-esquire-80', 'ZWR80W', True), ('sienta-170', 'NHP170G', True), ('aqua', 'NHP10', True)})
+        others = [toyota('6AE-NHP160V', '2020-11-27', '2021-04-12'), toyota('6AA-NTP10', '2021-01-16', '2021-04-06'), toyota('6AA-ZVW40W', '2021-02-12', '2021-04-08')]
+        self.assertEqual(rw.match_profiles(others, self.profiles), [])
+        self.assertEqual(rw.indexed_campaigns(rw.repo_index())['4966'], ['toyota-aqua-voxy-sienta-hybrid-power-module'])
+
     def test_subaru_4612_rows_match_the_e_boxer_profiles_only(self):
         # PCV valve: three rows, two of them with a profile.
         subaru = lambda code, start, end: {**self.row(code, start, end), 'maker': 'スバル'}

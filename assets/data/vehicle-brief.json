@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "library_entry_count": 63,
+  "library_entry_count": 64,
   "profiles": [
     {
       "id": "nbox",
@@ -850,9 +850,19 @@
       ],
       "entry_ids": [
         "toyota-aqua-nhp10-brake-actuator",
-        "toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter"
+        "toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter",
+        "toyota-aqua-voxy-sienta-hybrid-power-module"
       ],
       "entry_windows": {
+        "toyota-aqua-voxy-sienta-hybrid-power-module": [
+          {
+            "code": "NHP10",
+            "years": [
+              2020,
+              2021
+            ]
+          }
+        ],
         "toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter": [
           {
             "code": "NHP10",
@@ -1473,9 +1483,19 @@
         "toyota-sienta-170-parking-brake-pillar-clip",
         "toyota-sienta-nhp170g-cowl-louver-water",
         "toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter",
-        "toyota-voxy-noah-sienta-prius-airbag-sensors"
+        "toyota-voxy-noah-sienta-prius-airbag-sensors",
+        "toyota-aqua-voxy-sienta-hybrid-power-module"
       ],
       "entry_windows": {
+        "toyota-aqua-voxy-sienta-hybrid-power-module": [
+          {
+            "code": "NHP170G",
+            "years": [
+              2021,
+              2021
+            ]
+          }
+        ],
         "toyota-voxy-noah-sienta-prius-airbag-sensors": [
           {
             "code": "NSP170G",
@@ -1669,19 +1689,50 @@
           ]
         },
         {
+          "code": "ZWR80G",
+          "years": [
+            2021,
+            2021
+          ]
+        },
+        {
           "code": "ZWR80W",
           "years": [
             2015,
             2019
+          ]
+        },
+        {
+          "code": "ZWR80W",
+          "years": [
+            2021,
+            2021
           ]
         }
       ],
       "entry_ids": [
         "toyota-voxy-noah-esquire-80-fuel-pump",
         "toyota-voxy-noah-esquire-80-hybrid-pump-front-seats",
-        "toyota-voxy-noah-sienta-prius-airbag-sensors"
+        "toyota-voxy-noah-sienta-prius-airbag-sensors",
+        "toyota-aqua-voxy-sienta-hybrid-power-module"
       ],
       "entry_windows": {
+        "toyota-aqua-voxy-sienta-hybrid-power-module": [
+          {
+            "code": "ZWR80G",
+            "years": [
+              2021,
+              2021
+            ]
+          },
+          {
+            "code": "ZWR80W",
+            "years": [
+              2021,
+              2021
+            ]
+          }
+        ],
         "toyota-voxy-noah-sienta-prius-airbag-sensors": [
           {
             "code": "ZRR80G",
@@ -4896,6 +4947,51 @@
             "改善が済んだ車には、トヨタの図によると、車体に打刻された車台番号の右側に黄色いペイントが塗られる。シエンタで番号の1桁目の左にある黄色いペイントは、4521の目印である。2020年10月31日までの改善では、届出番号の書かれたリコールステッカーも貼られた。代表的な位置は、運転席ドアの開口部にある金具（ドアストライカー）の近くである。目印よりも、検索結果と記録を頼りにする。",
             "アクアのブレーキアクチュエータのサービスキャンペーンは、これとは別のもので、記録も別になる。",
             "購入した年や初度登録年ではなく、製作日で判断する。車台番号が範囲内でも、対象とは限らない。"
+          ]
+        }
+      }
+    },
+    "toyota-aqua-voxy-sienta-hybrid-power-module": {
+      "id": "toyota-aqua-voxy-sienta-hybrid-power-module",
+      "severity": "critical",
+      "evidence_type": "recall",
+      "campaign_ids": [
+        "4966"
+      ],
+      "source_urls": [
+        "https://toyota.jp/recall/2021/0601.html"
+      ],
+      "last_verified": "2026-12-23",
+      "filed": {
+        "4966": "2021-06-01"
+      },
+      "localized": {
+        "en": {
+          "title": "Toyota Aqua and Voxy, Noah, Esquire and Sienta hybrids built 2020 to 2021 — power conversion module recall (temporary loss of drive power)",
+          "path": "data/known-issues/toyota-aqua-voxy-sienta-hybrid-power-module.html",
+          "scope": "- **Vehicles:** Recall 4966 (filed 2021-06-01) covers 24,162 hybrid cars. This entry is about the Voxy, Noah and Esquire 6AA-ZWR80G and 6AA-ZWR80W (9,075 cars), the Sienta Hybrid 6AA-NHP170G (7,463) and the Aqua 6AA-NHP10 (1,210, L grade only). The notice also lists the Probox Hybrid (3,865), JPN TAXI (1,684), Prius α (613), Lexus CT200h and Daihatsu Mebius. No petrol car and no Aqua NHP10H is listed.\n- **Engines/components:** Hybrid system: the control board of the power conversion module, a part inside the inverter in the engine bay.\n- **Production window:** Voxy, Noah and Esquire 2021-02-08 to 2021-04-07; Sienta Hybrid 2021-01-20 to 2021-04-12; Aqua 2020-12-02 to 2021-04-14. The whole notice runs from 2020-11-27 to 2021-04-14. Toyota notes that the chassis ranges include cars that are not covered, and that the production period differs from the time of purchase.\n- **Markets:** Japan.",
+          "issue": "These cars can lose their drive power for a short time while driving. The cause is a control board in the inverter that electrical noise can disturb too easily. Such noise arises when the voltage in the high-voltage circuit changes. The circuit that controls the power supply then sees a fault that is not there and switches off for an instant. The supply voltage dips, the engine warning light comes on, and the drive can drop out until the supply is back.",
+          "checks": [
+            "First, enter the chassis number in Toyota's recall lookup and look for recall 4966. If it is open, the work is free. This project's advice: have it done before you rely on the car.",
+            "Only a few months of production are concerned: the Aqua from December 2020 to mid-April 2021, the Sienta Hybrid from late January to mid-April 2021, and the Voxy, Noah and Esquire hybrids from February to early April 2021. Go by the build date and not by the first registration. A chassis number inside a range is not proof that the car is covered.",
+            "Aqua: recall 4966 lists only the L grade, but the lookup decides.",
+            "Ask for the dealer record. It should name recall 4966 and say whether the power conversion module was only checked or also replaced. Both complete the recall.",
+            "Ask the seller whether the engine warning light ever came on together with a loss of power, and what was done about it. Switching the light off is not a repair.",
+            "For finished cars, Toyota's drawing shows yellow paint at the lower right of the chassis number that is stamped on the car. There is no recall sticker with the number, because such stickers were only used until October 2020. Trust the lookup and the record more than the paint."
+          ]
+        },
+        "ja": {
+          "title": "トヨタ アクア、ヴォクシー・ノア・エスクァイア・シエンタのハイブリッド車（2020〜2021年製） — 電力変換モジュールのリコール（一時的に動力を失うおそれ）",
+          "path": "data/known-issues/toyota-aqua-voxy-sienta-hybrid-power-module.ja.html",
+          "scope": "- **車種:** リコール4966（2021年6月1日届出）の対象は、ハイブリッド車24,162台です。この資料で扱うのは、ヴォクシー・ノア・エスクァイアの6AA-ZWR80G・6AA-ZWR80W（9,075台）、シエンタ ハイブリッドの6AA-NHP170G（7,463台）、アクアの6AA-NHP10（1,210台、Lグレードのみ）です。届出にはほかに、プロボックスのハイブリッド車（3,865台）、JPN TAXI（1,684台）、プリウスα（613台）、レクサス CT200h、ダイハツ メビウスが載っています。ガソリン車と、アクアのNHP10Hは載っていません。\n- **エンジン/部位:** ハイブリッドシステム。エンジンルームのインバーターの中にある、電力変換モジュールの制御基板です。\n- **生産時期:** ヴォクシー・ノア・エスクァイアは2021年2月8日〜2021年4月7日、シエンタ ハイブリッドは2021年1月20日〜2021年4月12日、アクアは2020年12月2日〜2021年4月14日です。届出全体では2020年11月27日〜2021年4月14日です。トヨタは、車台番号の範囲に対象でない車も含まれることと、製作期間が購入の時期と違うことを注記しています。\n- **仕向け:** 日本。",
+          "issue": "走行中に、車を動かす力が短い間なくなるおそれがあります。原因は、インバーターの中の制御基板が、電気的なノイズの影響を受けやすいことです。ノイズは、高電圧の回路で電圧が変わるときに出ます。電源を制御する回路がこれを故障と取り違えると、一瞬止まります。すると電源の電圧が下がり、エンジン警告灯がついて、動力が一時的に途切れることがあります。",
+          "checks": [
+            "まず、トヨタのリコール等情報対象車両検索に車台番号を入力し、リコール4966を探す。未実施なら、作業は無料である。本プロジェクトの助言：普段使いを始める前に受ける。",
+            "対象は、数か月の間に作られた車だけである。アクアは2020年12月〜2021年4月中旬、シエンタ ハイブリッドは2021年1月下旬〜4月中旬、ヴォクシー・ノア・エスクァイアのハイブリッド車は2021年2月〜4月初めに作られた車になる。初度登録ではなく、製作日で判断する。車台番号が範囲内でも、対象とは限らない。",
+            "アクアで4966に載っているのはLグレードだけだが、対象かどうかは検索結果で決まる。",
+            "販売店の記録を求める。リコール4966であることと、電力変換モジュールを点検しただけか、交換もしたかを確かめる。どちらでもリコールは完了している。",
+            "エンジン警告灯がついて動力がなくなったことがあるか、そのときどう対処したかを売主に聞く。警告灯を消しただけでは、修理にならない。",
+            "改善が済んだ車には、トヨタの図によると、車体に打刻された車台番号の右下に黄色いペイントが塗られる。届出番号の書かれたリコールステッカーは2020年10月までの制度なので、このリコールでは貼られない。ペイントよりも、検索結果と記録を頼りにする。"
           ]
         }
       }

@@ -48,6 +48,6 @@
 
 出典確認日: 2026-11-03。利用時に最新の条件を再確認してください。購入前の質問は本プロジェクトの確認手順であり、メーカーの修理手順ではありません。
 
-関連する資料: [リコール4522（2018年製の車のDC-DCコンバーター）](./toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter.ja.md)
+関連する資料: [リコール4522（2018年製の車のDC-DCコンバーター）](./toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter.ja.md) · [リコール4966（2020〜2021年製のハイブリッド車の電力変換モジュール）](./toyota-aqua-voxy-sienta-hybrid-power-module.ja.md)
 
 [リコール・対策確認](../../skills/vehicle-recall-checker/README.ja.md) · [中古車チェック](../../skills/used-car-inspector/README.ja.md)

@@ -1580,3 +1580,28 @@ entries:
     files:
       en: toyota-voxy-noah-sienta-prius-airbag-sensors.md
       ja: toyota-voxy-noah-sienta-prius-airbag-sensors.ja.md
+  - id: toyota-aqua-voxy-sienta-hybrid-power-module
+    title: Toyota Aqua and Voxy, Noah, Esquire and Sienta hybrids built 2020 to 2021 — power conversion module recall (temporary loss of drive power)
+    make: Toyota
+    platform: 6AA-NHP10 / 6AA-ZWR80G / 6AA-ZWR80W / 6AA-NHP170G
+    models: Aqua; Voxy, Noah, Esquire and Sienta hybrids (the recall also lists the Probox, JPN TAXI, Prius α, Lexus CT200h and Daihatsu Mebius)
+    years: 2020-2021 (code-specific subranges)
+    severity: critical
+    tags:
+    - hybrid
+    - inverter
+    - recall
+    - minivan
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '4966'
+    filed:
+      '4966': '2021-06-01'
+    source_urls:
+    - https://toyota.jp/recall/2021/0601.html
+    last_verified: '2026-12-23'
+    files:
+      en: toyota-aqua-voxy-sienta-hybrid-power-module.md
+      ja: toyota-aqua-voxy-sienta-hybrid-power-module.ja.md
