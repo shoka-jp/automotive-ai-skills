@@ -230,8 +230,8 @@ test('human checklists keep the points to check, the review date and all links, 
 });
 test('the references start with one line for each attached entry, by severity', () => {
   for (const [lang, ...lines] of [
-    ['en', '1. Recalls 3765, 3162: Suzuki Wagon R MH23S — two air conditioner recalls', '2. Recall 2673: ', '3. Recall 4154: ', '4. Warranty extension: Suzuki Wagon R MH23S — evaporator'],
-    ['ja', '1. リコール 3765, 3162：スズキ ワゴンR MH23S — エアコンのリコール2件', '2. リコール 2673：', '3. リコール 4154：', '4. 保証期間延長：スズキ・ワゴンR MH23S — エバポレータ']]) {
+    ['en', '1. Recalls 3765, 3162: Suzuki Wagon R MH23S — air conditioner recalls', '2. Recall 2673: ', '3. Recall 4154: ', '4. Warranty extension: Suzuki Wagon R MH23S — air conditioner evaporator'],
+    ['ja', '1. リコール 3765, 3162：スズキ ワゴンR MH23S — エアコンのリコール', '2. リコール 2673：', '3. リコール 4154：', '4. 保証期間延長：スズキ ワゴンR MH23S — エアコンのエバポレータ']]) {
     const brief = makeBrief(data, { vehicle: 'wagon-r', code: 'MH23S', year: '2010', market: 'Japan', task: 'buy', lang }, options);
     for (const text of [brief.text, brief.worksheetText]) {
       const overview = text.split(`### ${messages[lang].overview}\n`)[1].split('\n\n')[0].split('\n');
