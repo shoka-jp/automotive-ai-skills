@@ -831,3 +831,194 @@ entries:
     files:
       en: mazda-rx8-atenza-cx7-airbag-inflator.md
       ja: mazda-rx8-atenza-cx7-airbag-inflator.ja.md
+  - id: mitsubishi-ek-nissan-dayz-brake-booster-vacuum
+    title: Mitsubishi eK Wagon and Nissan Dayz — two engine-computer recalls (brake assistance may be weak or late)
+    make: Mitsubishi / Nissan
+    platform: B33W / B36W / B43W / B46W
+    models: Mitsubishi eK Wagon B33W/B36W, Nissan Dayz B43W/B46W (both notices also list 16 other eK X, eK Space, Dayz and Roox types)
+    years: 2019-2020 (code-specific subranges)
+    severity: critical
+    tags:
+    - brakes
+    - brake-booster
+    - engine-ecu
+    - software
+    - recall
+    - kei-car
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '4735'
+    - '4956'
+    source_urls:
+    - https://recall.mitsubishi-motors.co.jp/Recall/displayselect.do?orderno=14735
+    - https://www.nissan.co.jp/RECALL/DATA/report4735.html
+    - https://recall.mitsubishi-motors.co.jp/Recall/displayselect.do?orderno=14956
+    - https://www.nissan.co.jp/RECALL/DATA/report4956.html
+    - https://www.nissan.co.jp/RECALL/
+    last_verified: '2026-12-23'
+    files:
+      en: mitsubishi-ek-nissan-dayz-brake-booster-vacuum.md
+      ja: mitsubishi-ek-nissan-dayz-brake-booster-vacuum.ja.md
+  - id: toyota-prius-zvw50-engine-wiring
+    title: Toyota Prius ZVW50/ZVW51/ZVW55 — engine-bay wiring recall (short circuit, fire risk)
+    make: Toyota
+    platform: ZVW50 / ZVW51 / ZVW55
+    models: Prius ZVW50 / ZVW51 / ZVW55 (the recall also lists the Prius PHV ZVW52 and the C-HR ZYX10)
+    years: 2015-2018 (code-specific subranges)
+    severity: critical
+    tags:
+    - electrical
+    - wiring
+    - fire-risk
+    - hybrid
+    - recall
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '4327'
+    source_urls:
+    - https://toyota.jp/recall/2018/0905.html
+    - https://www.toyota.co.jp/jpn/auto/recall/shikibetsu.html
+    last_verified: '2026-12-23'
+    files:
+      en: toyota-prius-zvw50-engine-wiring.md
+      ja: toyota-prius-zvw50-engine-wiring.ja.md
+  - id: nissan-serena-c26-back-door-gas-stay
+    title: Nissan Serena C26 — back door gas stay recall (corroded stay may burst)
+    make: Nissan
+    platform: Serena C26 / FC26 / NC26 / FNC26 / HC26 / HFC26 / FPC26 / FNPC26
+    models: Serena C26, FC26, NC26, FNC26, HC26, HFC26, FPC26, FNPC26 (the recall also lists other Nissan, Suzuki, Mazda and Mitsubishi models)
+    years: 2010-2016 (code-specific subranges)
+    severity: critical
+    tags:
+    - body
+    - back-door
+    - gas-stay
+    - corrosion
+    - recall
+    - minivan
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '3803'
+    source_urls:
+    - https://www.nissan.co.jp/RECALL/DATA/report3803.html
+    - https://www2.mazda.co.jp/service/recall/ra/20160411107/
+    - https://www.nissan.co.jp/RECALL/
+    last_verified: '2026-12-23'
+    files:
+      en: nissan-serena-c26-back-door-gas-stay.md
+      ja: nissan-serena-c26-back-door-gas-stay.ja.md
+  - id: mazda-cx5-atenza-gh-rear-gate-gas-stay
+    title: Mazda CX-5 KE2 and Atenza GH — rear gate gas stay recall (corroded stay may burst)
+    make: Mazda
+    platform: KE2FW / KE2AW / GH5AS / GH5AW / GH5FS / GH5FW / GHEFS / GHEFW
+    models: CX-5 KE2 diesel, Atenza GH (the recall also lists the petrol CX-5, other Mazda models and the Nissan Lafesta)
+    years: 2007-2015 (code-specific subranges)
+    severity: critical
+    tags:
+    - body
+    - rear-gate
+    - gas-stay
+    - corrosion
+    - recall
+    - suv
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '3877'
+    source_urls:
+    - https://www2.mazda.co.jp/service/recall/ra/20160901221/
+    - https://www2.mazda.co.jp/service/recall/oa/20260227001/
+    last_verified: '2026-12-23'
+    files:
+      en: mazda-cx5-atenza-gh-rear-gate-gas-stay.md
+      ja: mazda-cx5-atenza-gh-rear-gate-gas-stay.ja.md
+  - id: nissan-serena-c26-alternator-pulley
+    title: Nissan Serena C26 without idling stop — alternator pulley recall (engine may stop, fire risk)
+    make: Nissan
+    platform: Serena C26 / FC26 / NC26 / FNC26 / FPC26 / FNPC26
+    models: Serena C26, FC26, NC26, FNC26, FPC26, FNPC26, cars without idling stop (the recall also lists the Suzuki Landy SC26 and SNC26)
+    years: 2010-2016 (code-specific subranges; only cars without idling stop)
+    severity: critical
+    tags:
+    - electrical
+    - alternator
+    - stalling
+    - fire-risk
+    - recall
+    - minivan
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '5379'
+    source_urls:
+    - https://www.nissan.co.jp/RECALL/DATA/report5379.html
+    - https://www.suzuki.co.jp/recall/car/2023/0928/
+    - https://www.nissan.co.jp/RECALL/
+    last_verified: '2026-12-23'
+    files:
+      en: nissan-serena-c26-alternator-pulley.md
+      ja: nissan-serena-c26-alternator-pulley.ja.md
+  - id: mazda-rx8-se3p-fuel-pump-ball-joint
+    title: Mazda RX-8 SE3P — recall of the fuel pump pipe and the front lower arm ball joints (fire risk, car may become undrivable)
+    make: Mazda
+    platform: SE3P
+    models: RX-8 SE3P (types LA-SE3P and ABA-SE3P)
+    years: 2003-2008 (fuel pump to February 2008, ball joints to May 2004)
+    severity: critical
+    tags:
+    - fuel-pump
+    - fuel-leak
+    - fire-risk
+    - suspension
+    - ball-joint
+    - recall
+    - sports-car
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '4045'
+    source_urls:
+    - https://www2.mazda.co.jp/service/recall/ra/20170601106/
+    - https://www2.mazda.co.jp/service/recall/ra/20170531107/
+    - https://www2.mazda.co.jp/service/recall/oa/20260227001/
+    last_verified: '2026-12-23'
+    files:
+      en: mazda-rx8-se3p-fuel-pump-ball-joint.md
+      ja: mazda-rx8-se3p-fuel-pump-ball-joint.ja.md
+  - id: suzuki-wagon-r-mh23s-4wd-drive-shaft
+    title: Suzuki Wagon R MH23S with four-wheel drive — drive shaft recall (car may lose drive or move while parked)
+    make: Suzuki
+    platform: MH23S
+    models: Wagon R MH23S with four-wheel drive (the recall also lists other Suzuki, Nissan and Mazda models)
+    years: 2008-2009 (September 2008 to October 2009; only four-wheel-drive cars)
+    severity: critical
+    tags:
+    - drivetrain
+    - transfer-case
+    - drive-shaft
+    - four-wheel-drive
+    - recall
+    - kei-car
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '3992'
+    source_urls:
+    - https://www.suzuki.co.jp/recall/car/2017/0223/
+    - https://www.suzuki.co.jp/recall/check/
+    - https://www.nissan.co.jp/RECALL/DATA/report3992.html
+    - https://www2.mazda.co.jp/service/recall/ra/20170222107/
+    last_verified: '2026-12-23'
+    files:
+      en: suzuki-wagon-r-mh23s-4wd-drive-shaft.md
+      ja: suzuki-wagon-r-mh23s-4wd-drive-shaft.ja.md

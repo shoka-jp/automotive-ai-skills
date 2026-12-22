@@ -120,6 +120,14 @@ profiles:
     - 2012
   entry_ids:
   - suzuki-wagon-r-mh23s-evaporator-leak
+  - suzuki-wagon-r-mh23s-4wd-drive-shaft
+  entry_windows:
+    # 3992 rows (four-wheel drive only): 2008-09-19 to 2009-10-19.
+    suzuki-wagon-r-mh23s-4wd-drive-shaft:
+    - code: MH23S
+      years:
+      - 2008
+      - 2009
 - id: tanto
   label:
     en: Daihatsu Tanto LA600S/LA610S
@@ -152,12 +160,17 @@ profiles:
   - FC26
   - NC26
   - FNC26
+  - HC26
+  - HFC26
+  - FPC26
+  - FNPC26
   market: Japan
   variants:
+  # Outer years of recalls 3803 (all eight codes), 5268 (C26, FC26, NC26 and FNC26) and 5379 (all codes except HC26 and HFC26).
   - code: C26
     years:
     - 2010
-    - 2012
+    - 2016
   - code: FC26
     years:
     - 2010
@@ -170,8 +183,107 @@ profiles:
     years:
     - 2010
     - 2016
+  - code: HC26
+    years:
+    - 2012
+    - 2015
+  - code: HFC26
+    years:
+    - 2012
+    - 2016
+  - code: FPC26
+    years:
+    - 2015
+    - 2016
+  - code: FNPC26
+    years:
+    - 2015
+    - 2016
   entry_ids:
+  - nissan-serena-c26-back-door-gas-stay
   - nissan-serena-c26-eco-motor-bearing
+  - nissan-serena-c26-alternator-pulley
+  entry_windows:
+    # 3803 rows: from 2010-11-15 (HC26 and HFC26 from July 2012, FPC26 and FNPC26 from 2015-11-10); FC26 to 2012-06-30,
+    # C26, FNC26 and HC26 to 2015-12-25, the others to early January 2016.
+    nissan-serena-c26-back-door-gas-stay:
+    - code: C26
+      years:
+      - 2010
+      - 2015
+    - code: FC26
+      years:
+      - 2010
+      - 2012
+    - code: NC26
+      years:
+      - 2010
+      - 2016
+    - code: FNC26
+      years:
+      - 2010
+      - 2015
+    - code: HC26
+      years:
+      - 2012
+      - 2015
+    - code: HFC26
+      years:
+      - 2012
+      - 2016
+    - code: FPC26
+      years:
+      - 2015
+      - 2016
+    - code: FNPC26
+      years:
+      - 2015
+      - 2016
+    # 5268 rows: C26 and FC26 to 2012-06-30, NC26 to 2016-06-16, FNC26 to 2016-06-17.
+    nissan-serena-c26-eco-motor-bearing:
+    - code: C26
+      years:
+      - 2010
+      - 2012
+    - code: FC26
+      years:
+      - 2010
+      - 2012
+    - code: NC26
+      years:
+      - 2010
+      - 2016
+    - code: FNC26
+      years:
+      - 2010
+      - 2016
+    # 5379 rows: C26 and NC26 2010-11-24 to mid-June 2016, FC26 2011-02-07 to 2011-07-02, FNC26 2011-02-07 to 2011-06-29,
+    # FPC26 and FNPC26 2015-11-10 to mid-June 2016.
+    nissan-serena-c26-alternator-pulley:
+    - code: C26
+      years:
+      - 2010
+      - 2016
+    - code: FC26
+      years:
+      - 2011
+      - 2011
+    - code: NC26
+      years:
+      - 2010
+      - 2016
+    - code: FNC26
+      years:
+      - 2011
+      - 2011
+    - code: FPC26
+      years:
+      - 2015
+      - 2016
+    - code: FNPC26
+      years:
+      - 2015
+      - 2016
 - id: cx5
   label:
     en: Mazda CX-5 KE2 diesel
@@ -192,7 +304,19 @@ profiles:
     - 2012
     - 2016
   entry_ids:
+  - mazda-cx5-atenza-gh-rear-gate-gas-stay
   - mazda-cx5-ke2-injector-seal-oil-strainer
+  entry_windows:
+    # 3877 rows: KE2FW from 2012-02-13 and KE2AW from 2012-02-17, both to 2015-12-26. 3997 runs to 2016-11-16.
+    mazda-cx5-atenza-gh-rear-gate-gas-stay:
+    - code: KE2FW
+      years:
+      - 2012
+      - 2015
+    - code: KE2AW
+      years:
+      - 2012
+      - 2015
 - id: '86'
   label:
     en: Toyota 86 ZN6
@@ -320,20 +444,37 @@ profiles:
   - ZVW55
   market: Japan
   variants:
+  # Recall 4327 lists all three codes built 2015-10-26 to mid-May 2018; recall 3905 ends in 2016.
   - code: ZVW50
     years:
     - 2015
-    - 2016
+    - 2018
   - code: ZVW51
     years:
     - 2015
-    - 2016
+    - 2018
   - code: ZVW55
     years:
     - 2015
-    - 2016
+    - 2018
   entry_ids:
   - toyota-prius-zvw50-parking-brake
+  - toyota-prius-zvw50-engine-wiring
+  entry_windows:
+    # 3905 rows: chassis subranges within 2015-10-26 to 2016-10-03.
+    toyota-prius-zvw50-parking-brake:
+    - code: ZVW50
+      years:
+      - 2015
+      - 2016
+    - code: ZVW51
+      years:
+      - 2015
+      - 2016
+    - code: ZVW55
+      years:
+      - 2015
+      - 2016
 - id: fit-gk-gp
   label:
     en: Honda Fit GK3–GK6 / GP5–GP6
@@ -875,7 +1016,19 @@ profiles:
     - 2019
     - 2024
   entry_ids:
+  - mitsubishi-ek-nissan-dayz-brake-booster-vacuum
   - mitsubishi-ek-nissan-dayz-alternator-pulley
+  entry_windows:
+    # 4735 rows: to 2020-03-27; 4956 rows: to 2020-12-22. B33W starts 2019-03-13, B36W 2019-03-14.
+    mitsubishi-ek-nissan-dayz-brake-booster-vacuum:
+    - code: B33W
+      years:
+      - 2019
+      - 2020
+    - code: B36W
+      years:
+      - 2019
+      - 2020
 - id: dayz-b43w
   label:
     en: Nissan Dayz B43W/B46W
@@ -900,7 +1053,19 @@ profiles:
     - 2019
     - 2024
   entry_ids:
+  - mitsubishi-ek-nissan-dayz-brake-booster-vacuum
   - mitsubishi-ek-nissan-dayz-alternator-pulley
+  entry_windows:
+    # 4735 rows: 2019-03-13 to 2020-03-27; 4956 rows: 2019-03-13 to 2020-12-22, the same for both codes.
+    mitsubishi-ek-nissan-dayz-brake-booster-vacuum:
+    - code: B43W
+      years:
+      - 2019
+      - 2020
+    - code: B46W
+      years:
+      - 2019
+      - 2020
 # The names Forester, Crosstrek, XV and Impreza alone are not aliases: they also cover other generations and other
 # engines. Notice 5910 uses GUD/GUE for the Crosstrek and the Impreza, and GTE for the XV and the Impreza, so these
 # profiles follow the type codes instead of one model name each.
@@ -1003,13 +1168,21 @@ profiles:
   - SE3P
   market: Japan
   variants:
-  # Recall 5920 lists LA-/ABA-/CBA-SE3P built 2003-02-17 to 2012-06-22.
+  # Recall 5920 lists LA-/ABA-/CBA-SE3P built 2003-02-17 to 2012-06-22; recall 4045 starts on 2003-02-14.
   - code: SE3P
     years:
     - 2003
     - 2012
   entry_ids:
+  - mazda-rx8-se3p-fuel-pump-ball-joint
   - mazda-rx8-atenza-cx7-airbag-inflator
+  entry_windows:
+    # 4045 rows (LA- and ABA-SE3P): part 1, the fuel pump, to 2008-02-16; part 2, the front lower arms, to 2004-05-07.
+    mazda-rx8-se3p-fuel-pump-ball-joint:
+    - code: SE3P
+      years:
+      - 2003
+      - 2008
 - id: cx7-er3p
   label:
     en: Mazda CX-7 ER3P
@@ -1088,8 +1261,7 @@ profiles:
   - GHEFW
   market: Japan
   variants:
-  # Recall 5920 lists GH5AP, GH5AS and GH5AW built from 2008-01-15 and the other codes built from
-  # 2007-12-12, all to December 2009.
+  # Outer years of recalls 3877 (S and W codes, to 2012 except GHEFS) and 5920 (all nine codes, to December 2009).
   - code: GH5AP
     years:
     - 2008
@@ -1097,11 +1269,11 @@ profiles:
   - code: GH5AS
     years:
     - 2008
-    - 2009
+    - 2012
   - code: GH5AW
     years:
     - 2008
-    - 2009
+    - 2012
   - code: GH5FP
     years:
     - 2007
@@ -1109,11 +1281,11 @@ profiles:
   - code: GH5FS
     years:
     - 2007
-    - 2009
+    - 2012
   - code: GH5FW
     years:
     - 2007
-    - 2009
+    - 2012
   - code: GHEFP
     years:
     - 2007
@@ -1125,6 +1297,73 @@ profiles:
   - code: GHEFW
     years:
     - 2007
-    - 2009
+    - 2012
   entry_ids:
+  - mazda-cx5-atenza-gh-rear-gate-gas-stay
   - mazda-rx8-atenza-cx7-airbag-inflator
+  entry_windows:
+    # 3877 rows: GH5AS and GH5AW 2008-01-15 to June 2012; GH5FS, GH5FW and GHEFW December 2007 to September 2012;
+    # GHEFS 2007-12-20 to 2009-12-18. GH5AP, GH5FP and GHEFP have no row.
+    mazda-cx5-atenza-gh-rear-gate-gas-stay:
+    - code: GH5AS
+      years:
+      - 2008
+      - 2012
+    - code: GH5AW
+      years:
+      - 2008
+      - 2012
+    - code: GH5FS
+      years:
+      - 2007
+      - 2012
+    - code: GH5FW
+      years:
+      - 2007
+      - 2012
+    - code: GHEFS
+      years:
+      - 2007
+      - 2009
+    - code: GHEFW
+      years:
+      - 2007
+      - 2012
+    # 5920 rows: GH5AP, GH5AS and GH5AW from 2008-01-15, the other codes from December 2007, all to December 2009.
+    mazda-rx8-atenza-cx7-airbag-inflator:
+    - code: GH5AP
+      years:
+      - 2008
+      - 2009
+    - code: GH5AS
+      years:
+      - 2008
+      - 2009
+    - code: GH5AW
+      years:
+      - 2008
+      - 2009
+    - code: GH5FP
+      years:
+      - 2007
+      - 2009
+    - code: GH5FS
+      years:
+      - 2007
+      - 2009
+    - code: GH5FW
+      years:
+      - 2007
+      - 2009
+    - code: GHEFP
+      years:
+      - 2007
+      - 2009
+    - code: GHEFS
+      years:
+      - 2007
+      - 2009
+    - code: GHEFW
+      years:
+      - 2007
+      - 2009

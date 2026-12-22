@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "library_entry_count": 39,
+  "library_entry_count": 46,
   "profiles": [
     {
       "id": "nbox",
@@ -173,8 +173,20 @@
         }
       ],
       "entry_ids": [
-        "suzuki-wagon-r-mh23s-evaporator-leak"
-      ]
+        "suzuki-wagon-r-mh23s-evaporator-leak",
+        "suzuki-wagon-r-mh23s-4wd-drive-shaft"
+      ],
+      "entry_windows": {
+        "suzuki-wagon-r-mh23s-4wd-drive-shaft": [
+          {
+            "code": "MH23S",
+            "years": [
+              2008,
+              2009
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "tanto",
@@ -221,7 +233,11 @@
         "C26",
         "FC26",
         "NC26",
-        "FNC26"
+        "FNC26",
+        "HC26",
+        "HFC26",
+        "FPC26",
+        "FNPC26"
       ],
       "market": "Japan",
       "variants": [
@@ -229,7 +245,7 @@
           "code": "C26",
           "years": [
             2010,
-            2012
+            2016
           ]
         },
         {
@@ -252,11 +268,175 @@
             2010,
             2016
           ]
+        },
+        {
+          "code": "HC26",
+          "years": [
+            2012,
+            2015
+          ]
+        },
+        {
+          "code": "HFC26",
+          "years": [
+            2012,
+            2016
+          ]
+        },
+        {
+          "code": "FPC26",
+          "years": [
+            2015,
+            2016
+          ]
+        },
+        {
+          "code": "FNPC26",
+          "years": [
+            2015,
+            2016
+          ]
         }
       ],
       "entry_ids": [
-        "nissan-serena-c26-eco-motor-bearing"
-      ]
+        "nissan-serena-c26-back-door-gas-stay",
+        "nissan-serena-c26-eco-motor-bearing",
+        "nissan-serena-c26-alternator-pulley"
+      ],
+      "entry_windows": {
+        "nissan-serena-c26-back-door-gas-stay": [
+          {
+            "code": "C26",
+            "years": [
+              2010,
+              2015
+            ]
+          },
+          {
+            "code": "FC26",
+            "years": [
+              2010,
+              2012
+            ]
+          },
+          {
+            "code": "NC26",
+            "years": [
+              2010,
+              2016
+            ]
+          },
+          {
+            "code": "FNC26",
+            "years": [
+              2010,
+              2015
+            ]
+          },
+          {
+            "code": "HC26",
+            "years": [
+              2012,
+              2015
+            ]
+          },
+          {
+            "code": "HFC26",
+            "years": [
+              2012,
+              2016
+            ]
+          },
+          {
+            "code": "FPC26",
+            "years": [
+              2015,
+              2016
+            ]
+          },
+          {
+            "code": "FNPC26",
+            "years": [
+              2015,
+              2016
+            ]
+          }
+        ],
+        "nissan-serena-c26-eco-motor-bearing": [
+          {
+            "code": "C26",
+            "years": [
+              2010,
+              2012
+            ]
+          },
+          {
+            "code": "FC26",
+            "years": [
+              2010,
+              2012
+            ]
+          },
+          {
+            "code": "NC26",
+            "years": [
+              2010,
+              2016
+            ]
+          },
+          {
+            "code": "FNC26",
+            "years": [
+              2010,
+              2016
+            ]
+          }
+        ],
+        "nissan-serena-c26-alternator-pulley": [
+          {
+            "code": "C26",
+            "years": [
+              2010,
+              2016
+            ]
+          },
+          {
+            "code": "FC26",
+            "years": [
+              2011,
+              2011
+            ]
+          },
+          {
+            "code": "NC26",
+            "years": [
+              2010,
+              2016
+            ]
+          },
+          {
+            "code": "FNC26",
+            "years": [
+              2011,
+              2011
+            ]
+          },
+          {
+            "code": "FPC26",
+            "years": [
+              2015,
+              2016
+            ]
+          },
+          {
+            "code": "FNPC26",
+            "years": [
+              2015,
+              2016
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "cx5",
@@ -288,8 +468,27 @@
         }
       ],
       "entry_ids": [
+        "mazda-cx5-atenza-gh-rear-gate-gas-stay",
         "mazda-cx5-ke2-injector-seal-oil-strainer"
-      ]
+      ],
+      "entry_windows": {
+        "mazda-cx5-atenza-gh-rear-gate-gas-stay": [
+          {
+            "code": "KE2FW",
+            "years": [
+              2012,
+              2015
+            ]
+          },
+          {
+            "code": "KE2AW",
+            "years": [
+              2012,
+              2015
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "86",
@@ -476,27 +675,53 @@
           "code": "ZVW50",
           "years": [
             2015,
-            2016
+            2018
           ]
         },
         {
           "code": "ZVW51",
           "years": [
             2015,
-            2016
+            2018
           ]
         },
         {
           "code": "ZVW55",
           "years": [
             2015,
-            2016
+            2018
           ]
         }
       ],
       "entry_ids": [
-        "toyota-prius-zvw50-parking-brake"
-      ]
+        "toyota-prius-zvw50-parking-brake",
+        "toyota-prius-zvw50-engine-wiring"
+      ],
+      "entry_windows": {
+        "toyota-prius-zvw50-parking-brake": [
+          {
+            "code": "ZVW50",
+            "years": [
+              2015,
+              2016
+            ]
+          },
+          {
+            "code": "ZVW51",
+            "years": [
+              2015,
+              2016
+            ]
+          },
+          {
+            "code": "ZVW55",
+            "years": [
+              2015,
+              2016
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "fit-gk-gp",
@@ -1317,8 +1542,27 @@
         }
       ],
       "entry_ids": [
+        "mitsubishi-ek-nissan-dayz-brake-booster-vacuum",
         "mitsubishi-ek-nissan-dayz-alternator-pulley"
-      ]
+      ],
+      "entry_windows": {
+        "mitsubishi-ek-nissan-dayz-brake-booster-vacuum": [
+          {
+            "code": "B33W",
+            "years": [
+              2019,
+              2020
+            ]
+          },
+          {
+            "code": "B36W",
+            "years": [
+              2019,
+              2020
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "dayz-b43w",
@@ -1352,8 +1596,27 @@
         }
       ],
       "entry_ids": [
+        "mitsubishi-ek-nissan-dayz-brake-booster-vacuum",
         "mitsubishi-ek-nissan-dayz-alternator-pulley"
-      ]
+      ],
+      "entry_windows": {
+        "mitsubishi-ek-nissan-dayz-brake-booster-vacuum": [
+          {
+            "code": "B43W",
+            "years": [
+              2019,
+              2020
+            ]
+          },
+          {
+            "code": "B46W",
+            "years": [
+              2019,
+              2020
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "forester-ske",
@@ -1496,8 +1759,20 @@
         }
       ],
       "entry_ids": [
+        "mazda-rx8-se3p-fuel-pump-ball-joint",
         "mazda-rx8-atenza-cx7-airbag-inflator"
-      ]
+      ],
+      "entry_windows": {
+        "mazda-rx8-se3p-fuel-pump-ball-joint": [
+          {
+            "code": "SE3P",
+            "years": [
+              2003,
+              2008
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "cx7-er3p",
@@ -1622,14 +1897,14 @@
           "code": "GH5AS",
           "years": [
             2008,
-            2009
+            2012
           ]
         },
         {
           "code": "GH5AW",
           "years": [
             2008,
-            2009
+            2012
           ]
         },
         {
@@ -1643,14 +1918,14 @@
           "code": "GH5FS",
           "years": [
             2007,
-            2009
+            2012
           ]
         },
         {
           "code": "GH5FW",
           "years": [
             2007,
-            2009
+            2012
           ]
         },
         {
@@ -1671,13 +1946,125 @@
           "code": "GHEFW",
           "years": [
             2007,
-            2009
+            2012
           ]
         }
       ],
       "entry_ids": [
+        "mazda-cx5-atenza-gh-rear-gate-gas-stay",
         "mazda-rx8-atenza-cx7-airbag-inflator"
-      ]
+      ],
+      "entry_windows": {
+        "mazda-cx5-atenza-gh-rear-gate-gas-stay": [
+          {
+            "code": "GH5AS",
+            "years": [
+              2008,
+              2012
+            ]
+          },
+          {
+            "code": "GH5AW",
+            "years": [
+              2008,
+              2012
+            ]
+          },
+          {
+            "code": "GH5FS",
+            "years": [
+              2007,
+              2012
+            ]
+          },
+          {
+            "code": "GH5FW",
+            "years": [
+              2007,
+              2012
+            ]
+          },
+          {
+            "code": "GHEFS",
+            "years": [
+              2007,
+              2009
+            ]
+          },
+          {
+            "code": "GHEFW",
+            "years": [
+              2007,
+              2012
+            ]
+          }
+        ],
+        "mazda-rx8-atenza-cx7-airbag-inflator": [
+          {
+            "code": "GH5AP",
+            "years": [
+              2008,
+              2009
+            ]
+          },
+          {
+            "code": "GH5AS",
+            "years": [
+              2008,
+              2009
+            ]
+          },
+          {
+            "code": "GH5AW",
+            "years": [
+              2008,
+              2009
+            ]
+          },
+          {
+            "code": "GH5FP",
+            "years": [
+              2007,
+              2009
+            ]
+          },
+          {
+            "code": "GH5FS",
+            "years": [
+              2007,
+              2009
+            ]
+          },
+          {
+            "code": "GH5FW",
+            "years": [
+              2007,
+              2009
+            ]
+          },
+          {
+            "code": "GHEFP",
+            "years": [
+              2007,
+              2009
+            ]
+          },
+          {
+            "code": "GHEFS",
+            "years": [
+              2007,
+              2009
+            ]
+          },
+          {
+            "code": "GHEFW",
+            "years": [
+              2007,
+              2009
+            ]
+          }
+        ]
+      }
     }
   ],
   "workflows": [
@@ -2039,9 +2426,10 @@
         "en": {
           "title": "Suzuki Wagon R MH23S — evaporator refrigerant leak",
           "path": "data/known-issues/suzuki-wagon-r-mh23s-evaporator-leak.html",
-          "scope": "- **Vehicles:** Wagon R MH23S rows in the 2015-12-18 warranty-extension notice. Palette and Alto Lapin have separate rows in that notice.\n- **Engines/components:** Air-conditioning evaporator.\n- **Production window:** Discontinuous listed MH23S ranges within 2008-09-03 to 2012-08-20; verify the actual chassis row.\n- **Markets:** Japan; a warranty extension, not a recall or an unlimited free-repair offer.",
+          "scope": "- **Vehicles:** Wagon R MH23S rows in the 2015-12-18 warranty-extension notice. Palette and Alto Lapin have separate rows in that notice.\n- **Engines/components:** Air-conditioning evaporator.\n- **Production window:** Discontinuous listed MH23S ranges within 2008-09-03 to 2012-08-20; verify the actual chassis row.\n- **Markets:** Japan; this notice is a warranty extension, not a recall or an unlimited free-repair offer. The air conditioner of the same cars also has two recalls, in which the engine may stall: 3162 (filed 2013-06-06, evaporator, Wagon R MH23S built 2008-09-02 to 2008-10-10) and 3765 (filed 2016-03-03, compressor, built 2008-09-02 to 2012-08-11). They have no entry here yet.",
           "issue": "Suzuki describes corrosion-related refrigerant leakage and poor cooling. The historical extension was nine years from first registration. Do not infer present coverage from the model name or from a previous refrigerant refill.",
           "checks": [
+            "Enter the chassis number in Suzuki's recall lookup and look for recalls 3162 and 3765 first. Suzuki describes both repairs as free of charge.",
             "Ask for leak-diagnosis and replacement records, not just a gas-refill receipt.",
             "Record first registration separately from production date when checking the historical nine-year condition.",
             "Obtain an out-of-warranty quote before treating a cooling complaint as a minor recharge job."
@@ -2050,12 +2438,59 @@
         "ja": {
           "title": "スズキ・ワゴンR MH23S — エバポレータの冷媒漏れ",
           "path": "data/known-issues/suzuki-wagon-r-mh23s-evaporator-leak.ja.html",
-          "scope": "- **車種:** 2015年12月18日の保証延長案内にあるワゴンR MH23S。パレットとアルトラパンは同じ案内の別の行です。\n- **エンジン/部位:** エアコンのエバポレータ。\n- **生産時期:** 2008年9月3日〜2012年8月20日の間にある複数の区間。連続範囲とみなさず、該当する車台番号の行を確認します。\n- **仕向け:** 日本。保証期間延長であり、リコールや無期限の無償修理制度ではありません。",
+          "scope": "- **車種:** 2015年12月18日の保証延長案内にあるワゴンR MH23S。パレットとアルトラパンは同じ案内の別の行です。\n- **エンジン/部位:** エアコンのエバポレータ。\n- **生産時期:** 2008年9月3日〜2012年8月20日の間にある複数の区間。連続範囲とみなさず、該当する車台番号の行を確認します。\n- **仕向け:** 日本。この案内は保証期間延長であり、リコールや無期限の無償修理制度ではありません。ただし、同じ車のエアコンには、エンジンが止まるおそれのあるリコールが2件あります。3162（2013年6月6日、エバポレータ。2008年9月2日〜2008年10月10日製のワゴンR MH23S）と、3765（2016年3月3日、コンプレッサー。2008年9月2日〜2012年8月11日製）です。本プロジェクトの資料はまだありません。",
           "issue": "スズキは腐食に伴う冷媒漏れと冷え不良を案内しています。当時の延長条件は新車登録から9年間です。車名や過去のガス補充だけから、現在も保証対象と判断しません。",
           "checks": [
+            "まず、スズキのリコール等対象車両検索に車台番号を入力し、リコール3162と3765を探す。スズキは、どちらの修理も無料としている。",
             "ガス補充の領収書だけでなく、漏れ診断と交換の記録を確認する。",
             "9年間の条件を確認する際は、製作日と初度登録日を分けて記録する。",
             "冷え不良を少額の補充だけで直ると決めず、保証外の場合の見積もりを確認する。"
+          ]
+        }
+      }
+    },
+    "suzuki-wagon-r-mh23s-4wd-drive-shaft": {
+      "id": "suzuki-wagon-r-mh23s-4wd-drive-shaft",
+      "evidence_type": "recall",
+      "campaign_ids": [
+        "3992"
+      ],
+      "source_urls": [
+        "https://www.suzuki.co.jp/recall/car/2017/0223/",
+        "https://www.suzuki.co.jp/recall/check/",
+        "https://www.nissan.co.jp/RECALL/DATA/report3992.html",
+        "https://www2.mazda.co.jp/service/recall/ra/20170222107/"
+      ],
+      "last_verified": "2026-12-23",
+      "localized": {
+        "en": {
+          "title": "Suzuki Wagon R MH23S with four-wheel drive — drive shaft recall (car may lose drive or move while parked)",
+          "path": "data/known-issues/suzuki-wagon-r-mh23s-4wd-drive-shaft.html",
+          "scope": "- **Vehicles:** Recall 3992 (filed 2017-02-23) covers 71,808 vehicles, all with four-wheel drive. The Wagon R rows are DBA-MH23S (22,692 vehicles) and CBA-MH23S (7,274), together 29,966. The others are the Suzuki Palette, Alto, Alto Lapin, MR Wagon, Kei and Cervo (together 25,970), the Nissan Moco and Pino (10,538) and the Mazda AZ-Wagon, Carol and Spiano (5,334). Two more cars got the part in a later repair and are listed one by one: a Wagon R CBA-MH22S and a Moco.\n- **Engines/components:** The transfer case, which passes the drive on to the rear wheels, and the right drive shaft. The faulty part is the intermediate shaft inside the transfer case.\n- **Production window:** 2008-09-19 to 2009-10-19, for the Wagon R and overall. One of the four Wagon R chassis ranges (CBA-MH23S) ends on 2009-09-30. Suzuki says that the ranges can include vehicles that are not covered, and that the production period differs from the time of purchase.\n- **Markets:** Japan. Cars with two-wheel drive are not in this recall, and no Wagon R row goes beyond 2009-10-19.",
+          "issue": "At worst, a car with this fault can no longer drive, or it starts to move while it is parked. Both can happen when the right drive shaft comes out of its place. On some of these cars that shaft is not seated properly, and a strong knock, such as driving over a step, can then be enough. The reason is the design of another shaft, the intermediate shaft inside the transfer case. An unusual noise, an oil leak or weak acceleration can follow when the drive shaft has come out.",
+          "checks": [
+            "First find out whether the car has four-wheel drive. The recall lists MH23S cars with four-wheel drive only, so the type code alone does not settle whether it applies.",
+            "Enter the chassis number in Suzuki's recall lookup and look for recall 3992. According to Suzuki, the lookup gives a summary of each recall that is still open. A repair done since 2026-04-01 is shown there as \"実施済\" (done), also for older notices like this one; Suzuki notes that there are exceptions. For the Nissan and Mazda models, use the lookup of that maker.",
+            "For an earlier repair, the drawings of all three makers show the same mark: a blue sticker on the ID plate. Suzuki says that a car with this sticker has been repaired. The colour matters: other recalls of this car mark the same plate in gold (4154), yellow-green (3765), red (3162) and white (2673). Cars repaired up to 2020-10-31 also got a recall sticker that shows the notice number, usually near the striker of the driver's door; cars repaired later did not.",
+            "Ask for the dealer record of recall 3992, and check that the intermediate shaft in the transfer case was replaced. Fresh transfer oil or a new drive shaft boot does not show that.",
+            "Ask the seller whether the car has hit a kerb or a step hard, and whether a noise, an oil leak or weak acceleration followed. Oil spots under the car are a reason to ask further. A clean car and a normal test drive do not show that the repair was done.",
+            "Go by the chassis number, not by the year of sale. A car first registered in 2010 can still be in range, and a number inside a range is not proof that the car is covered.",
+            "Recall 4154 (filed 2018-01-18) also concerns four-wheel-drive cars of the type MH23S, but it is about the rear wheel-speed sensors. A record for one says nothing about the other."
+          ]
+        },
+        "ja": {
+          "title": "スズキ ワゴンR MH23S（四輪駆動車） — ドライブシャフトのリコール（走れなくなる・駐車中に動き出すおそれ）",
+          "path": "data/known-issues/suzuki-wagon-r-mh23s-4wd-drive-shaft.ja.html",
+          "scope": "- **車種:** 届出3992（2017年2月23日）の対象は71,808台で、すべて四輪駆動車です。ワゴンRの行は、DBA-MH23S（22,692台）とCBA-MH23S（7,274台）で、合わせて29,966台です。ほかは、スズキのパレット・アルト・アルト ラパン・MRワゴン・Kei・セルボ（合計25,970台）、日産のモコ・ピノ（10,538台）、マツダのAZ-ワゴン・キャロル・スピアーノ（5,334台）です。このほか、後の修理で対象の部品が付いた車が2台、1台ずつ載っています。ワゴンR（CBA-MH22S）とモコです。\n- **エンジン/部位:** 後輪へ駆動力を分けるトランスファと、右側のドライブシャフト。問題の部品は、トランスファの中のインターミディエイトシャフトです。\n- **生産時期:** ワゴンRも、載っている車種の全体も、2008年9月19日〜2009年10月19日です。ワゴンRに4つある車台番号の範囲のうち、CBA-MH23Sの1つは2009年9月30日で終わります。範囲に対象でない車が含まれる場合があること、製作期間と購入の時期が異なることを、スズキは注記しています。\n- **仕向け:** 日本。二輪駆動車のリコールではありません。2009年10月19日より後に作られたワゴンRの行もありません。",
+          "issue": "最悪の場合、車が走れなくなるか、止めてある車が動き出すおそれがあります。どちらも、右側のドライブシャフトが抜けたときに起こります。対象の車の中には、このシャフトがきちんとはまっていないものがあり、段差を越えたときのような強い衝撃で抜けることがあります。原因は、トランスファの中にある別のシャフト（インターミディエイトシャフト）の設計です。抜けると、異音やオイル漏れが出たり、加速が鈍ったりすることもあります。",
+          "checks": [
+            "まず、四輪駆動車かどうかを確かめる。リコールの対象はMH23Sのうち四輪駆動車だけなので、型式だけでは決まらない。",
+            "スズキのリコール等対象車両検索に車台番号を入力し、届出3992を探す。スズキによると、まだ済んでいないリコールは、その概要が表示される。2026年4月1日以降に行った改善は、3992のような以前の届出でも「実施済」と表示される（一部に例外がある）。日産とマツダの車種は、そのメーカーの検索を使う。",
+            "それより前の改善には、3社の図に同じ目印が示されている。IDプレートに貼る、青いステッカーである。スズキは、このステッカーがあれば改善済みだと説明している。色まで確かめる。同じプレートに、4154は金色、3765は黄緑色、3162は赤色、2673は白色の目印を貼る。2020年10月31日までに改善した車には、届出番号が書かれたリコールステッカーも貼られていた。代表的な位置は、運転席ドアの開口部にある金具の近くである。その後に改善した車にはない。",
+            "販売店の作業記録で、3992としてトランスファのインターミディエイトシャフトを交換したことを確認する。トランスファのオイル交換やドライブシャフトのブーツ交換は、その証拠にならない。",
+            "縁石や段差に強くぶつけたことがあるか、その後に異音・オイル漏れ・加速の鈍さが出たかを売主に聞く。車の下にオイルの跡があれば、さらに尋ねる理由になる。跡がなく試乗で異常がなくても、改善済みの証拠にはならない。",
+            "売られた年ではなく、車台番号で判断する。2010年に初めて登録された車でも、範囲に入ることがある。番号が範囲内でも、対象とは限らない。",
+            "リコール4154（2018年1月18日）もMH23Sの四輪駆動車が対象だが、部品は後輪の車輪速センサーである。一方の記録は、もう一方が済んだ証拠にならない。"
           ]
         }
       }
@@ -2096,6 +2531,47 @@
         }
       }
     },
+    "nissan-serena-c26-back-door-gas-stay": {
+      "id": "nissan-serena-c26-back-door-gas-stay",
+      "evidence_type": "recall",
+      "campaign_ids": [
+        "3803"
+      ],
+      "source_urls": [
+        "https://www.nissan.co.jp/RECALL/DATA/report3803.html",
+        "https://www2.mazda.co.jp/service/recall/ra/20160411107/",
+        "https://www.nissan.co.jp/RECALL/"
+      ],
+      "last_verified": "2026-12-23",
+      "localized": {
+        "en": {
+          "title": "Nissan Serena C26 — back door gas stay recall (corroded stay may burst)",
+          "path": "data/known-issues/nissan-serena-c26-back-door-gas-stay.html",
+          "scope": "- **Vehicles:** Recall 3803 (filed 2016-04-14) covers 727,585 vehicles. Its Serena rows are DAA-HFC26 (174,666 vehicles), DBA-FC26 (82,962), DAA-HC26 (60,354), DBA-C26 (57,402), DBA-FNC26 (28,961), DBA-NC26 (20,885), DBA-FPC26 (2,590) and DBA-FNPC26 (372), together 428,192 (Nissan's row counts contain a small error; see Sources). Nissan's other models in the notice are the X-Trail (T32 series), NV200 Vanette, e-NV200, Wingroad and AD / AD Expert (together 276,209). Suzuki's Landy (7,923), Mazda's Familia Van (7,873) and Mitsubishi's Delica Van, Delica D:3 and Lancer Cargo (together 7,288) are in it too.\n- **Engines/components:** The gas stays that support the back door.\n- **Production window:** 2009-04-13 to 2016-03-08 overall. Serena C26 2010-11-16 to 2015-12-25; FC26 2010-11-15 to 2012-06-30; NC26 2010-11-15 to 2016-01-06; FNC26 2010-11-16 to 2015-12-25; HC26 2012-07-03 to 2015-12-25; HFC26 2012-07-04 to 2016-01-06; FPC26 2015-11-10 to 2016-01-06; FNPC26 2015-11-10 to 2016-01-08. Nissan notes that the chassis ranges include vehicles that are not covered, and that the production period differs from the time of purchase.\n- **Markets:** Japan. The later Serena C27 has no row.",
+          "issue": "A gas stay is a cylinder with gas sealed inside. On these cars, rust can weaken the cylinder until the gas makes it burst. If that happens while someone opens the back door, people nearby can be hurt; a stay that flies out of the car can also become an obstacle on the road. The rust comes early because the paint at the cylinder's end cap is not good enough, and it goes further the longer the car is used with the old stay.",
+          "checks": [
+            "Until there is proof of the repair, ask that nobody opens the back door at the viewing. This is the project's advice; Nissan's pages say nothing about it.",
+            "Whatever the build date, enter the chassis number in Nissan's recall lookup and look for recall 3803. Nissan later added 573 vehicles to this recall, and its list does not say which models they are. A repair done since 2026-04-01 is shown there as \"実施済\" (done).",
+            "For an earlier repair, Nissan's drawing shows a mark: a silver sticker to the right of the model number plate. It does not prove this repair. Other Serena C26 recalls, such as 3248 and 3476, use the same sticker in the same place, and the drawing does not say whether the interim step gets one too. If it is missing and the lookup does not show \"実施済\", treat the repair as open until a dealer record proves it.",
+            "Ask for the dealer record of recall 3803, and check that it says the stays were replaced with improved parts. \"Inspected, no problem\" is only the interim step.",
+            "In the same lookup, look for three more recalls about faults that can stop the engine: 5268 (ECO motor of C26, FC26, NC26 and FNC26), 5269 (ECO motor of HC26 and HFC26) and 5379 (alternator of cars without idling stop, all types except HC26 and HFC26). This project has entries for 5268 and 5379. A record for one recall says nothing about the others."
+          ]
+        },
+        "ja": {
+          "title": "日産 セレナC26系 — バックドアのガスステーのリコール（さびて破裂するおそれ）",
+          "path": "data/known-issues/nissan-serena-c26-back-door-gas-stay.ja.html",
+          "scope": "- **車種:** 届出3803（2016年4月14日）の対象は727,585台です。セレナの行は、DAA-HFC26（174,666台）・DBA-FC26（82,962台）・DAA-HC26（60,354台）・DBA-C26（57,402台）・DBA-FNC26（28,961台）・DBA-NC26（20,885台）・DBA-FPC26（2,590台）・DBA-FNPC26（372台）で、合わせて428,192台です（日産の行の台数には小さな誤りがあります。情報源の欄を参照）。日産のほかの車種は、エクストレイル（T32系）・NV200バネット・e-NV200・ウイングロード・AD／ADエキスパート（合わせて276,209台）。スズキのランディ（7,923台）、マツダのファミリアバン（7,873台）、三菱のデリカバン・デリカD:3・ランサーカーゴ（合わせて7,288台）も載っています。\n- **エンジン/部位:** バックドアを支えるガスステー。\n- **生産時期:** 全体では2009年4月13日〜2016年3月8日。セレナは、C26が2010年11月16日〜2015年12月25日、FC26が2010年11月15日〜2012年6月30日、NC26が2010年11月15日〜2016年1月6日、FNC26が2010年11月16日〜2015年12月25日、HC26が2012年7月3日〜2015年12月25日、HFC26が2012年7月4日〜2016年1月6日、FPC26が2015年11月10日〜2016年1月6日、FNPC26が2015年11月10日〜2016年1月8日です。車台番号の範囲に対象でない車が含まれること、製作期間と購入の時期が異なることを、日産は注記しています。\n- **仕向け:** 日本。後の世代のセレナC27の行はありません。",
+          "issue": "ガスステーは、ガスを封じた筒です。対象の車では、この筒がさびで弱り、中のガスの力で破裂することがあります。バックドアを開けた拍子に起これば、そばの人がけがをするおそれがあります。車の外へ飛び出したステーが、道路の障害物になるおそれもあります。さびが早く出るのは、筒の端にあるふたの塗装に問題があるためで、交換しないまま使うほど進みます。",
+          "checks": [
+            "改善の証拠を見るまで、現車確認ではバックドアを開けないよう頼む。これは本プロジェクトの助言で、日産のページには書かれていない。",
+            "製作日にかかわらず、日産のリコール対象検索に車台番号を入力し、届出3803を探す。日産はこの届出に後から573台を加えていて、どの車種かは一覧に書かれていない。2026年4月1日以降に行った改善は「実施済」と表示される。",
+            "それより前の改善には、日産の図に目印が示されている。型式番号プレートの右側に貼る、銀色のステッカーである。ただし、3803が済んだ証拠にはならない。3248や3476など、セレナC26系のほかのリコールも同じ場所に同じ銀色のステッカーを使い、暫定の処置でも貼られるのかは書かれていない。ステッカーがなく、検索にも「実施済」と出なければ、販売店の記録で確かめるまで、改善はまだと考える。",
+            "販売店の作業記録で、3803としてステーを対策品に交換したことを確認する。「点検済み・問題なし」は暫定の処置にすぎない。",
+            "同じ検索で、エンジンが止まるおそれのある別のリコール3件も探す。5268（ECOモーター。C26・FC26・NC26・FNC26）、5269（ECOモーター。HC26・HFC26）、5379（アイドリングストップのない車の発電機。HC26・HFC26以外の型式）である。5268と5379は、本プロジェクトの資料がある。一つのリコールの記録は、ほかが済んだ証拠にならない。"
+          ]
+        }
+      }
+    },
     "nissan-serena-c26-eco-motor-bearing": {
       "id": "nissan-serena-c26-eco-motor-bearing",
       "evidence_type": "recall",
@@ -2128,6 +2604,91 @@
             "通称名だけでなく型式を読み、最新の車台番号別結果を取得する。",
             "遮熱カバーの装着と対策品モーターの交換を別々に尋ねる。",
             "古い予定表に頼らず、現在の部品・予約状況を販売店に確認する。"
+          ]
+        }
+      }
+    },
+    "nissan-serena-c26-alternator-pulley": {
+      "id": "nissan-serena-c26-alternator-pulley",
+      "evidence_type": "recall",
+      "campaign_ids": [
+        "5379"
+      ],
+      "source_urls": [
+        "https://www.nissan.co.jp/RECALL/DATA/report5379.html",
+        "https://www.suzuki.co.jp/recall/car/2023/0928/",
+        "https://www.nissan.co.jp/RECALL/"
+      ],
+      "last_verified": "2026-12-23",
+      "localized": {
+        "en": {
+          "title": "Nissan Serena C26 without idling stop — alternator pulley recall (engine may stop, fire risk)",
+          "path": "data/known-issues/nissan-serena-c26-alternator-pulley.html",
+          "scope": "- **Vehicles:** Recall 5379 (filed 2023-09-28) covers 48,360 vehicles, all without idling stop (the function that switches the engine off at a standstill). The Serena rows are DBA-C26 (26,226 vehicles), DBA-FC26 (7,070), DBA-NC26 (6,299), DBA-FPC26 (4,051), DBA-FNC26 (886) and DBA-FNPC26 (870), together 45,402. The other 2,958 are Suzuki Landys, which Nissan supplied to Suzuki: DBA-SC26 (2,398) and DBA-SNC26 (560).\n- **Engines/components:** The alternator (the car's generator), specifically the one-way clutch inside its pulley.\n- **Production window:** 2010-11-24 to 2016-06-17 overall. Serena C26 2010-11-24 to 2016-06-17; NC26 2010-11-24 to 2016-06-15; FC26 2011-02-07 to 2011-07-02; FNC26 2011-02-07 to 2011-06-29; FPC26 2015-11-10 to 2016-06-16; FNPC26 2015-11-10 to 2016-06-17. Landy SC26 2010-12-10 to 2016-06-15; SNC26 2010-12-10 to 2016-05-17. Nissan says that the chassis ranges include vehicles that are not covered, and that the production period differs from the time of purchase.\n- **Markets:** Japan. The recall is not for cars with idling stop. Their ECO motor has recalls of its own: 5268 (C26, FC26, NC26, FNC26) and 5269 (HC26, HFC26; no entry here yet). The later Serena C27 has no row.",
+          "issue": "This fault can end in two ways: the engine stops, or, at worst, a fire starts in the engine bay. Both begin in the pulley through which the engine drives the alternator. A small clutch inside it passes on the turning force in one direction only. If this clutch breaks, the pulley can turn without driving the alternator. The car then runs short of electricity, which can stop the engine, and friction makes the pulley hot. A hot pulley that slides off its shaft may set fire to something flammable nearby. The clutch can break because it wears, and it wears because its grease does not stand the heat for long.\n\nRecall 5268 has its own entry. It is for Serena C26 cars with idling stop: the faulty part is the ECO motor, and the car gets a heat shield first and a new motor later. Recall 5379 has a single step, a new alternator.",
+          "checks": [
+            "Enter the chassis number in Nissan's recall lookup (Suzuki's for a Landy) and look for recall 5379. A repair done since 2026-04-01 is shown there as \"実施済\" (done).",
+            "For an earlier repair, Nissan's drawing shows a mark: a white sticker to the right of the model number plate (on the Landy, the ID plate). Its drawing for recall 5268 shows the same sticker in the same place. So the sticker alone does not say which recall was done.",
+            "Find out whether the car has idling stop. The type code does not tell: C26, FC26, NC26 and FNC26 have rows both in recall 5379 (without) and in recall 5268 (with). A record for one says nothing about the other.",
+            "Ask for the dealer record of recall 5379, and check that the alternator was replaced. A heat shield belongs to recall 5268. A new belt or battery, or an alternator from another repair, does not show that the improved part was fitted.",
+            "Go by the chassis number, not by the year of sale. A car first registered in the second half of 2016 can still be in range, and a number inside a range is not proof that the car is covered.",
+            "Ask the seller whether an unusual noise or the charge warning light has appeared, and what was done about it. A test drive without either does not show that the recall was done."
+          ]
+        },
+        "ja": {
+          "title": "日産 セレナC26系（アイドリングストップなし） — オルタネータープーリーのリコール（エンジン停止・火災のおそれ）",
+          "path": "data/known-issues/nissan-serena-c26-alternator-pulley.ja.html",
+          "scope": "- **車種:** 届出5379（2023年9月28日）の対象は48,360台で、すべてアイドリングストップ（停車中にエンジンを自動で止める機能）のない車です。セレナの行は、DBA-C26（26,226台）・DBA-FC26（7,070台）・DBA-NC26（6,299台）・DBA-FPC26（4,051台）・DBA-FNC26（886台）・DBA-FNPC26（870台）で、合わせて45,402台。残りの2,958台は、日産がスズキに供給したランディで、DBA-SC26（2,398台）とDBA-SNC26（560台）です。\n- **エンジン/部位:** オルタネーター（発電機）。その中でも、プーリーに内蔵されたワンウェイクラッチ。\n- **生産時期:** 全体では2010年11月24日〜2016年6月17日。セレナは、C26が2010年11月24日〜2016年6月17日、NC26が2010年11月24日〜2016年6月15日、FC26が2011年2月7日〜2011年7月2日、FNC26が2011年2月7日〜2011年6月29日、FPC26が2015年11月10日〜2016年6月16日、FNPC26が2015年11月10日〜2016年6月17日です。ランディは、SC26が2010年12月10日〜2016年6月15日、SNC26が2010年12月10日〜2016年5月17日です。車台番号の範囲に対象でない車が含まれること、製作期間と購入の時期が異なることを、日産は注記しています。\n- **仕向け:** 日本。アイドリングストップ付きの車のリコールではありません。それらの車のECOモーターには別のリコールがあり、C26・FC26・NC26・FNC26は5268、HC26・HFC26は5269です（5269の資料はまだありません）。後の世代のセレナC27の行はありません。",
+          "issue": "この不具合は、エンジンの停止や、最悪の場合はエンジンルームの火災につながるおそれがあります。どちらも、エンジンの力をオルタネーターに伝えるプーリーから始まります。プーリーの中には、力を片方向だけに伝える小さなクラッチがあります。これが壊れると、プーリーは回っていても発電機を動かさず、電気が足りなくなってエンジンが止まることがあります。から回りするプーリーは、こすれて熱くもなります。熱いまま軸から外れ、近くに燃えやすいものがあれば、火がつくことがあります。クラッチが壊れるのは、すり減るためです。すり減るのは、中のグリスが熱に弱く、乗るうちに傷むためです。\n\nリコール5268は別の届出で、資料も分けています。アイドリングストップ付きのセレナC26系が対象です。問題の部品はECOモーターで、先に遮熱カバーを付け、後からモーターを交換します。5379の改善は1段階で、オルタネーターの交換です。",
+          "checks": [
+            "日産のリコール対象検索（ランディはスズキの検索）に車台番号を入力し、届出5379を探す。2026年4月1日以降に行った改善は「実施済」と表示される。",
+            "それより前の改善には、日産の図に目印が示されている。モデルナンバープレート（ランディではIDプレート）の右側に貼る、白いステッカーである。リコール5268の図も、同じ場所の同じ色のステッカーを示している。ステッカーだけでは、どちらのリコールか分からない。",
+            "アイドリングストップが付いているかを確かめる。型式では区別できない。C26・FC26・NC26・FNC26の行は、届出5379（なしの車）と5268（付きの車）の両方にある。一方の記録は、もう一方が済んだ証拠にならない。",
+            "販売店の作業記録で、5379としてオルタネーターを交換したことを確認する。遮熱カバーは5268の処置である。ベルトやバッテリーの交換、別の修理で替えた発電機は、対策品が付いている証拠にならない。",
+            "売られた年ではなく、車台番号で判断する。2016年の後半に初めて登録された車でも、範囲に入ることがある。番号が範囲内でも、対象とは限らない。",
+            "異音や充電警告灯の点灯があったか、どう対処したかを売主に聞く。試乗でどちらも出なかったことは、改善済みの証拠にならない。"
+          ]
+        }
+      }
+    },
+    "mazda-cx5-atenza-gh-rear-gate-gas-stay": {
+      "id": "mazda-cx5-atenza-gh-rear-gate-gas-stay",
+      "evidence_type": "recall",
+      "campaign_ids": [
+        "3877"
+      ],
+      "source_urls": [
+        "https://www2.mazda.co.jp/service/recall/ra/20160901221/",
+        "https://www2.mazda.co.jp/service/recall/oa/20260227001/"
+      ],
+      "last_verified": "2026-12-23",
+      "localized": {
+        "en": {
+          "title": "Mazda CX-5 KE2 and Atenza GH — rear gate gas stay recall (corroded stay may burst)",
+          "path": "data/known-issues/mazda-cx5-atenza-gh-rear-gate-gas-stay.html",
+          "scope": "- **Vehicles:** Recall 3877 (filed 2016-09-01) covers 394,941 vehicles of 29 types. The types with a profile in this project are the diesel CX-5 LDA-KE2FW (56,736 vehicles) and LDA-KE2AW (44,679), and the Atenza CBA-GH5AS (497), CBA-GH5AW (1,152), DBA-GH5FS (7,141), DBA-GH5FW (7,242), DBA-GHEFS (556) and DBA-GHEFW (4,813). Petrol CX-5 cars (KE5FW, KE5AW, KEEFW and KEEAW, together 29,241) are covered too, but have no profile here. The notice also lists Mazda's Axela, the later Atenza GJ, CX-3 and Premacy, and Nissan's Lafesta (38,381).\n- **Engines/components:** The gas stays that support the rear gate.\n- **Production window:** 2007-12-12 to 2015-12-26 overall. CX-5 KE2FW 2012-02-13 to 2015-12-26 and KE2AW 2012-02-17 to 2015-12-26. Atenza GH5AS 2008-01-15 to 2012-06-20; GH5AW 2008-01-15 to 2012-06-22; GH5FS 2007-12-12 to 2012-09-14; GH5FW 2007-12-13 to 2012-09-07; GHEFS 2007-12-20 to 2009-12-18; GHEFW 2007-12-12 to 2012-09-11. Mazda notes that the chassis ranges include vehicles that are not covered, and that the production period differs from the time of purchase.\n- **Markets:** Japan. The Atenza types GH5AP, GH5FP and GHEFP have no row, and no row goes beyond 2015-12-26.",
+          "issue": "The moment to watch is when someone opens the rear gate: a gas stay can burst then, and at worst people nearby are injured. A stay that gets that far has already changed. Its cylinder has swollen and the end cap has cracked, because it stayed in use while it corroded. The corrosion comes from salt and starts where the paint is not good enough, at the end cap of the outer cylinder. Mazda names areas with salt damage as the place where this can happen.",
+          "checks": [
+            "Until there is proof of the repair, ask that nobody opens the rear gate at the viewing. This is the project's advice, not Mazda's.",
+            "Enter the chassis number in Mazda's recall lookup and look for recall 3877. A repair done since 2026-04-01 is shown there as \"実施済み\" (done) with its date.",
+            "For an earlier repair, Mazda's drawing shows a mark: yellow pen on the driver's side stay. Let a dealer look for it instead of opening the gate yourself.",
+            "Ask for the dealer record of recall 3877, and check that it says the stays were replaced. On an Atenza built in 2010 or earlier, a rear gate that does not open can be the interim step.",
+            "Do not rely on where the car is sold. The notice links the corrosion to areas with salt damage, but the recall is not limited to cars used there, and the seller may not know where the car was before.",
+            "Read the type and build date, and keep other recalls apart: 3997 (CX-5 injector sealing and oil strainer) and 5920 (Atenza passenger airbag inflator) need their own records."
+          ]
+        },
+        "ja": {
+          "title": "マツダ CX-5 KE2・アテンザ GH — リアゲートのガスステーのリコール（さびて破裂するおそれ）",
+          "path": "data/known-issues/mazda-cx5-atenza-gh-rear-gate-gas-stay.ja.html",
+          "scope": "- **車種:** 届出3877（2016年9月1日）の対象は、29型式の394,941台です。このうち本プロジェクトに車種プロフィールがあるのは、ディーゼルのCX-5のLDA-KE2FW（56,736台）・LDA-KE2AW（44,679台）と、アテンザのCBA-GH5AS（497台）・CBA-GH5AW（1,152台）・DBA-GH5FS（7,141台）・DBA-GH5FW（7,242台）・DBA-GHEFS（556台）・DBA-GHEFW（4,813台）です。ガソリンのCX-5（KE5FW・KE5AW・KEEFW・KEEAW、合わせて29,241台）も対象ですが、プロフィールはありません。ほかに、マツダのアクセラ・次の世代のアテンザ（GJ）・CX-3・プレマシーと、日産のラフェスタ（38,381台）も載っています。\n- **エンジン/部位:** リアゲートを支えるガスステー。\n- **生産時期:** 全体では2007年12月12日〜2015年12月26日。CX-5は、KE2FWが2012年2月13日〜2015年12月26日、KE2AWが2012年2月17日〜2015年12月26日です。アテンザは、GH5ASが2008年1月15日〜2012年6月20日、GH5AWが2008年1月15日〜2012年6月22日、GH5FSが2007年12月12日〜2012年9月14日、GH5FWが2007年12月13日〜2012年9月7日、GHEFSが2007年12月20日〜2009年12月18日、GHEFWが2007年12月12日〜2012年9月11日です。車台番号の範囲に対象でない車が含まれること、製作期間と購入の時期が異なることを、マツダは注記しています。\n- **仕向け:** 日本。アテンザのGH5AP・GH5FP・GHEFPの行はありません。2015年12月27日以降に作られた車の行もありません。",
+          "issue": "危ないのは、リアゲートを開けるときです。その拍子にガスステーが破裂し、最悪の場合、そばの人がけがをするおそれがあります。そこまで進んだステーでは、すでに外側の筒が膨らみ、端のふたに亀裂が入っています。さびたまま使い続けたためです。さびを招くのは塩分で、始まるのは、塗装に問題のあるふたの部分です。マツダは、これが起こりうる場所として、塩害のある地域を挙げています。",
+          "checks": [
+            "改善の証拠を見るまで、現車確認ではリアゲートを開けないよう頼む。これはマツダの案内ではなく、本プロジェクトの助言である。",
+            "マツダのリコール等情報検索に車台番号を入力し、届出3877を探す。2026年4月1日以降に行った改善は、日付とともに「実施済み」と表示される。",
+            "それより前の改善には、マツダの図に目印が示されている。運転席側のステーに付ける、黄色のペンの印である。自分でゲートを開けずに、販売店に見てもらう。",
+            "販売店の作業記録で、3877としてステーを交換したことを確認する。2010年までに作られたアテンザで、リアゲートが開かないときは、暫定の処置かもしれない。",
+            "売られている場所で判断しない。届出はさびを塩害のある地域と結びつけているが、対象はその地域で使われた車に限られない。売主が以前の使用地を知らないこともある。",
+            "型式と製作日を読み、ほかのリコールと分けて確認する。3997（CX-5のインジェクタの密封とオイルストレーナ）と5920（アテンザの助手席エアバッグのインフレータ）には、それぞれの記録が必要である。"
           ]
         }
       }
@@ -2350,6 +2911,48 @@
             "正確な製作日と車台番号の行を公式照会で確認する。範囲内に対象外の車両も含まれる。",
             "ケーブルの対策記録と、アクチュエータ・ソフト更新・他の対策の記録を分ける。",
             "2017年の初度登録から2017年製と決めない。この資料の範囲外をリコールなしの根拠にしない。"
+          ]
+        }
+      }
+    },
+    "toyota-prius-zvw50-engine-wiring": {
+      "id": "toyota-prius-zvw50-engine-wiring",
+      "evidence_type": "recall",
+      "campaign_ids": [
+        "4327"
+      ],
+      "source_urls": [
+        "https://toyota.jp/recall/2018/0905.html",
+        "https://www.toyota.co.jp/jpn/auto/recall/shikibetsu.html"
+      ],
+      "last_verified": "2026-12-23",
+      "localized": {
+        "en": {
+          "title": "Toyota Prius ZVW50/ZVW51/ZVW55 — engine-bay wiring recall (short circuit, fire risk)",
+          "path": "data/known-issues/toyota-prius-zvw50-engine-wiring.html",
+          "scope": "- **Vehicles:** Recall 4327 (filed 2018-09-05) covers 553,870 vehicles. The Prius types with a profile in this project are DAA-ZVW50 (215,921 vehicles), DAA-ZVW51 (113,099) and DAA-ZVW55 (62,593), together 391,613. The notice also lists the Prius PHV DLA-ZVW52 (33,630) and the C-HR DAA-ZYX10 (128,627).\n- **Engines/components:** The engine wiring harness, at the connector of the hybrid system's power control unit (PCU).\n- **Production window:** 2015-10-26 to 2018-05-16 overall. ZVW50 and ZVW55 2015-10-26 to 2018-05-15, ZVW51 2015-10-26 to 2018-05-16. ZVW50 and ZVW51 have two chassis-number series each; the ZVW51 series that starts with 8 ends on 2018-05-14. Toyota says that the ranges include vehicles that are not covered, and that the production period differs from the time of purchase.\n- **Markets:** Japan. Apart from the Prius PHV ZVW52, no other Prius type has a row, and no row goes beyond 2018-05-16.",
+          "issue": "At worst, wiring in the engine bay can set the car on fire. That can happen when wires with damaged insulation short-circuit, heat up and burn. The damage comes from vibration on the road, on cars where the wiring touches the parts next to it. One stretch of the wiring has no protective cover, and whether it touches anything there depends on how the car was put together. Toyota says that it did not consider this variation well enough.",
+          "checks": [
+            "Enter the chassis number in Toyota's recall lookup and look for recall 4327. A repair done since 2026-04-01 is shown there as \"実施済\" (done), also for older notices like this one.",
+            "For an earlier repair, Toyota's drawing for this recall shows a mark: yellow paint below the end of the stamped chassis number. The position matters: on the same Prius, yellow paint to the left of the number belongs to recall 3905 (parking brake), and above its fifth character to recall 4649 (seat belt warning).",
+            "Ask for the dealer record of recall 4327, and whether protective material was added or the wiring was replaced. \"Inspected, no fault found\" does not show that the material was added.",
+            "If the recall is still open, ask the dealer when you book whether the car should be used until then. The cited pages do not say.",
+            "Go by the build date. A car first registered in the second half of 2018 can still be in range, and a chassis number inside a range is not proof that the car is covered.",
+            "Recall 3905 (parking brake cable) covers some of the same cars, built up to 2016-10-03. It is a separate repair with its own record."
+          ]
+        },
+        "ja": {
+          "title": "トヨタ プリウス ZVW50/ZVW51/ZVW55 — エンジンルーム配線のリコール（ショートによる火災のおそれ）",
+          "path": "data/known-issues/toyota-prius-zvw50-engine-wiring.ja.html",
+          "scope": "- **車種:** 届出4327（2018年9月5日）の対象は553,870台です。このうち本プロジェクトに車種プロフィールがあるのは、プリウスのDAA-ZVW50（215,921台）・DAA-ZVW51（113,099台）・DAA-ZVW55（62,593台）で、合わせて391,613台です。ほかに、プリウスPHVのDLA-ZVW52（33,630台）とC-HRのDAA-ZYX10（128,627台）も載っています。\n- **エンジン/部位:** エンジンの配線（ワイヤハーネス）のうち、ハイブリッドシステムのパワーコントロールユニット（PCU）につながるコネクターの部分。\n- **生産時期:** 全体では2015年10月26日〜2018年5月16日。ZVW50とZVW55は2015年10月26日〜2018年5月15日、ZVW51は2015年10月26日〜2018年5月16日です。ZVW50とZVW51には車台番号の系列が2つずつあり、ZVW51のうち8で始まる系列は2018年5月14日で終わります。車台番号の範囲に対象でない車が含まれること、製作期間と購入の時期が異なることを、トヨタは注記しています。\n- **仕向け:** 日本。プリウスPHVのZVW52を除き、ほかの型式のプリウスの行はありません。2018年5月17日以降に作られた車の行もありません。",
+          "issue": "最悪の場合、エンジンルームの配線がもとで車が燃えるおそれがあります。危ないのは、被覆の傷ついた線どうしがショートし、熱を持って焼けることです。被覆を傷つけるのは走行中の振動で、配線が隣の部品に当たっている車で起こります。この配線には保護カバーのない部分があり、そこが当たるかどうかは、車ごとの組み付けの差によります。トヨタは、この差の検討が足りなかったとしています。",
+          "checks": [
+            "トヨタのリコール対象検索に車台番号を入力し、届出4327を探す。2026年4月1日以降に行った改善は、この届出のような以前のものでも「実施済」と表示される。",
+            "それより前の改善には、この届出の図に目印が示されている。車台番号の打刻の末尾の下に付ける、黄色のペイントである。位置まで確かめる。同じプリウスでも、打刻の左側の黄色は3905（駐車ブレーキ）、5桁目の上の黄色は4649（シートベルトの警報）の目印である。",
+            "販売店の作業記録で、4327として保護材を付けたのか、配線を取り替えたのかを確認する。「点検済み・異常なし」だけでは、保護材が付いたかどうか分からない。",
+            "改善がまだなら、予約のときに、それまで車を使ってよいかを販売店に尋ねる。参照した資料には書かれていない。",
+            "製作日で判断する。初度登録が2018年の後半でも、範囲に入ることがある。車台番号が範囲内でも、対象とは限らない。",
+            "リコール3905（駐車ブレーキのケーブル）は、2016年10月3日までに作られた車が対象で、一部の車が重なる。作業も記録も別である。"
           ]
         }
       }
@@ -2817,6 +3420,52 @@
         }
       }
     },
+    "mitsubishi-ek-nissan-dayz-brake-booster-vacuum": {
+      "id": "mitsubishi-ek-nissan-dayz-brake-booster-vacuum",
+      "evidence_type": "recall",
+      "campaign_ids": [
+        "4735",
+        "4956"
+      ],
+      "source_urls": [
+        "https://recall.mitsubishi-motors.co.jp/Recall/displayselect.do?orderno=14735",
+        "https://www.nissan.co.jp/RECALL/DATA/report4735.html",
+        "https://recall.mitsubishi-motors.co.jp/Recall/displayselect.do?orderno=14956",
+        "https://www.nissan.co.jp/RECALL/DATA/report4956.html",
+        "https://www.nissan.co.jp/RECALL/"
+      ],
+      "last_verified": "2026-12-23",
+      "localized": {
+        "en": {
+          "title": "Mitsubishi eK Wagon and Nissan Dayz — two engine-computer recalls (brake assistance may be weak or late)",
+          "path": "data/known-issues/mitsubishi-ek-nissan-dayz-brake-booster-vacuum.html",
+          "scope": "- **Vehicles:** Two recalls about the program of the engine computer. Recall 4956 (filed 2021-05-27) covers 302,097 vehicles and recall 4735 (filed 2020-04-16) covers 140,682. Each lists the same 20 types from Mitsubishi and Nissan. Four of them have a profile in this project: the Mitsubishi eK Wagon 5BA-B33W (14,403 vehicles in 4956, 10,111 in 4735) and 5BA-B36W (3,524 and 2,388), and the Nissan Dayz 5BA-B43W (56,023 and 34,261) and 5BA-B46W (9,703 and 6,030). The other 16 types are Mitsubishi's eK X, eK Space and eK X Space, and Nissan's other Dayz types and the Roox.\n- **Engines/components:** The control program of the engine computer (engine ECU); in recall 4735, the part of it that controls the alternator. What suffers is the vacuum supply of the brake booster, the device that adds to the driver's force on the brake pedal.\n- **Production window:** Recall 4956: 2019-03-13 to 2021-03-19 overall; B33W, B43W and B46W 2019-03-13 to 2020-12-22, B36W 2019-03-14 to 2020-12-22. Recall 4735: 2019-03-13 to 2020-03-28 overall; B33W, B43W and B46W 2019-03-13 to 2020-03-27, B36W 2019-03-14 to 2020-03-27. The makers' pages note that the production period differs from the time of purchase and that a chassis range can include vehicles that are not covered.\n- **Markets:** Japan. Neither notice has a row for a B33W, B36W, B43W or B46W built after 2020-12-22.",
+          "issue": "A brake booster needs vacuum from the engine to take work off the driver's foot. Both notices trace a shortage of it to the program in the engine computer. In the worst case, stopping takes both more leg force and more distance than usual. The two differ in when this can happen. With recall 4735, the moments to think of are driving off with a cold engine and going down a long slope. If the battery is low on charge then, engine vacuum can drop, because the program does not control the alternator properly. Recall 4956 is about timing: the vacuum can reach the booster too late for strong braking. That takes several conditions at once, and the notice does not say which.",
+          "checks": [
+            "Treat this as two repairs. For these four types, the ranges of recall 4956 include those of recall 4735, so a car built up to 2020-03-27 can need both. Neither notice mentions the other, and the pages do not say whether the later program contains the earlier correction. Proof for 4735 is not proof for 4956.",
+            "Whatever the build date, enter the chassis number in the recall lookup of the car's own maker, Mitsubishi for the eK Wagon and Nissan for the Dayz, and look for both numbers. Nissan shows repairs done since 2026-04-01 there as \"実施済\" (done). Mitsubishi says that a finished repair can take two weeks or more to appear.",
+            "If recall 4735 is still open, follow the makers' interim advice until the repair: with the air conditioner and electrical equipment off, let the engine warm up before driving.",
+            "The new program cannot be seen on the car, but the makers' drawings show a mark for a finished repair: white or yellow paint on the head of the pin in a door's lower hinge. On the eK Wagon this is the driver's door for 4735 and the passenger's door for 4956. On the Dayz it is the driver's door for both, so the paint does not show which recall was done.",
+            "Ask for the dealer record and check that it names the recall number. Work done before 2021-05-28 cannot be the remedy for 4956, because that recall had not started. \"Program rewritten\" alone is not enough: a Nissan service campaign for the Dayz, dated 2020-04-17, also rewrites a program, but that of the Intelligent Key system.",
+            "A first registration in 2021 does not rule a car out. Recall 5912 (alternator pulley) lists the same four types and needs its own check."
+          ]
+        },
+        "ja": {
+          "title": "三菱 eKワゴン・日産 デイズ — エンジン制御プログラムのリコール2件（ブレーキの補助が弱まる・遅れるおそれ）",
+          "path": "data/known-issues/mitsubishi-ek-nissan-dayz-brake-booster-vacuum.ja.html",
+          "scope": "- **車種:** エンジンを制御するコンピューター（エンジンECU）のプログラムについての、2件のリコールです。届出4956（2021年5月27日）は302,097台、届出4735（2020年4月16日）は140,682台が対象で、どちらにも三菱と日産の同じ20型式が載っています。このうち本プロジェクトに車種プロフィールがあるのは4型式です。三菱 eKワゴンの5BA-B33W（4956で14,403台、4735で10,111台）と5BA-B36W（3,524台と2,388台）、日産 デイズの5BA-B43W（56,023台と34,261台）と5BA-B46W（9,703台と6,030台）。残りの16型式は、三菱のeKクロス・eKスペース・eKクロス スペースと、日産のデイズのほかの型式・ルークスです。\n- **エンジン/部位:** エンジンECUの制御プログラム。4735では、そのうち発電機（オルタネーター）を制御する部分です。影響を受けるのは、ペダルを踏む力を補うブレーキブースターに送られる負圧です。\n- **生産時期:** 4956は、全体では2019年3月13日〜2021年3月19日。B33W・B43W・B46Wは2019年3月13日〜2020年12月22日、B36Wは2019年3月14日〜2020年12月22日です。4735は、全体では2019年3月13日〜2020年3月28日。B33W・B43W・B46Wは2019年3月13日〜2020年3月27日、B36Wは2019年3月14日〜2020年3月27日です。メーカーのページには、製作期間が購入の時期と異なること、車台番号の範囲に対象でない車が含まれる場合があることが注記されています。\n- **仕向け:** 日本。2020年12月23日以降に作られたB33W・B36W・B43W・B46Wの行は、どちらの届出にもありません。",
+          "issue": "ブレーキブースターは、エンジンが生む負圧を使って、足の力を補う装置です。どちらの届出も、この負圧が足りなくなる原因は、エンジンECUのプログラムにあるとしています。行き着く先は同じで、最悪の場合は、いつもより強く踏む必要があり、止まるまでの距離も延びます。違うのは、起こる場面です。4735で気をつけたいのは、エンジンが冷えたまま走り出すときと、長い坂を下るときです。バッテリーの充電が少ないと、そこでエンジンの負圧が下がることがあります。発電機の制御が適切でなかったためです。4956は、タイミングの問題です。強いブレーキが必要な場面で、負圧がブースターに届くのが間に合わないことがあります。それには複数の条件がそろう必要がありますが、どんな条件かは書かれていません。",
+          "checks": [
+            "2件を別々の改善として確認する。この4型式では4956の範囲が4735の範囲を含むため、2020年3月27日までに作られた車は両方が必要なことがある。どちらの届出も、もう一方には触れていない。後のプログラムに前の対策が入っているかどうかも書かれていない。4735の記録は、4956が済んだ証拠にならない。",
+            "製作日にかかわらず、メーカーのリコール対象検索（eKワゴンは三菱自動車、デイズは日産）に車台番号を入力し、両方の届出番号を探す。日産の検索では、2026年4月1日以降に行った改善が「実施済」と表示される。三菱自動車は、作業の後、検索結果に反映されるまで2週間以上かかる場合があるとしている。",
+            "4735が残っている車は、改善を受けるまで、メーカーの案内のとおり、エアコンや電装品を切って暖機してから走り出す。",
+            "書き換えたプログラムは車を見ても分からないが、メーカーの図には改善済みの目印がある。ドアの下側のヒンジのピンの頭に付ける、白か黄色のペイントである。eKワゴンでは、4735が運転席側、4956が助手席側。デイズではどちらも運転席側なので、ペイントを見ても、どちらのリコールが済んだのかは分からない。",
+            "販売店の作業記録に、届出番号が書かれていることを確認する。2021年5月28日より前の作業は、まだ始まっていなかった4956の改善ではありえない。「プログラムの書き換え」だけでは足りない。2020年4月17日付のデイズのサービスキャンペーンもプログラムを書き換えるが、対象はインテリジェントキーのシステムである。",
+            "初度登録が2021年でも対象外とは決められない。同じ4型式はリコール5912（オルタネータープーリー）にも載っているため、そちらは別に確認する。"
+          ]
+        }
+      }
+    },
     "mitsubishi-ek-nissan-dayz-alternator-pulley": {
       "id": "mitsubishi-ek-nissan-dayz-alternator-pulley",
       "evidence_type": "recall",
@@ -2896,6 +3545,51 @@
             "2020年6月以降にベルトテンショナーを交換したことがある車は、部品番号23769AA090が使われていないか販売店に確認する。掲載範囲の外でも対象になりうる。",
             "2018年8月24日〜2019年8月3日製のフォレスターSKEと、2018年9月12日〜2019年7月31日製のXV GTEは、リコール5434（低圧燃料ポンプ）の表にも載っている。その記録は別に確認する。",
             "水温警告灯がついたことがあるか、どう対処したかを売主に聞く。"
+          ]
+        }
+      }
+    },
+    "mazda-rx8-se3p-fuel-pump-ball-joint": {
+      "id": "mazda-rx8-se3p-fuel-pump-ball-joint",
+      "evidence_type": "recall",
+      "campaign_ids": [
+        "4045"
+      ],
+      "source_urls": [
+        "https://www2.mazda.co.jp/service/recall/ra/20170601106/",
+        "https://www2.mazda.co.jp/service/recall/ra/20170531107/",
+        "https://www2.mazda.co.jp/service/recall/oa/20260227001/"
+      ],
+      "last_verified": "2026-12-23",
+      "localized": {
+        "en": {
+          "title": "Mazda RX-8 SE3P — recall of the fuel pump pipe and the front lower arm ball joints (fire risk, car may become undrivable)",
+          "path": "data/known-issues/mazda-rx8-se3p-fuel-pump-ball-joint.html",
+          "scope": "- **Vehicles:** Recall 4045 (filed 2017-06-01) covers the RX-8 types LA-SE3P and ABA-SE3P. It has two parts, each with its own cars. Part 1, the fuel pump: 29,902 vehicles. Part 2, the front lower arms: 12,984 vehicles. A car can be in both parts.\n- **Engines/components:** Part 1: the plastic pipe of the fuel pump on top of the fuel tank. Part 2: the ball joints of the front lower arms (front suspension).\n- **Production window:** Part 1 2003-02-14 to 2008-02-16. Part 2 2003-02-14 to 2004-05-07. Mazda says that the chassis ranges include vehicles that are not covered, and that the production period differs from the time of purchase.\n- **Markets:** Japan. The type CBA-SE3P and cars built after 2008-02-16 have no row in this recall. For chassis numbers from SE3P-300012 there is a similar one, 5013 (fuel leak at the pump ring, fire risk).",
+          "issue": "Part 1 can at worst end in a fire, because fuel may leak from a plastic pipe on the fuel pump. The pipe is not durable enough for its place: it holds fuel under pressure and gets hot from the engine and the exhaust. It can age until it cracks, and further driving makes the damage worse.\n\nPart 2 can at worst leave the car unable to drive, because a ball joint may come apart. This joint is the movable link between a front lower arm and its wheel. A hard knock while driving can be enough if the socket that holds the ball is already cracked. Some cars have such cracks because the joints were not made properly.\n\nOther recalls concern the same areas, so the number on a record matters. The ball joints were already covered by recalls 1042 (filed 2004-02-26) and 1489 (filed 2005-07-21), in which the dealer checked the arm's lot number and replaced only arms from an affected lot. Fuel leaking at the top of the tank is also the subject of recalls 3916 (filed 2016-10-27) and 5013 (filed 2021-09-24), but there the faulty part is the pump ring.",
+          "checks": [
+            "Enter the chassis number in Mazda's recall lookup and look for recall 4045. A repair done since 2026-04-01 is shown there as \"実施済み\" (done) with the repair date, also for older notices like this one.",
+            "For an earlier repair, Mazda's drawings show a mark: yellow paint on the head of the lower bolt of the lower hinge of the left rear door. The mark is the same for both parts. So it does not say whether the fuel pump, the arms or both were replaced. Check the side of the car: the same mark on the right rear door belongs to recall 3916.",
+            "Ask for the dealer record of recall 4045 and read which parts were replaced: the fuel pump and filter kit, and on a car built up to 2004-05-07 also the front lower arms.",
+            "\"The lower arm recall was done\" can mean recall 1042 or 1489. An arm whose lot number was not affected stayed on the car, so such a record does not show that part 2 of recall 4045 was done.",
+            "\"The fuel leak recall was done\" can mean recall 3916. It lists the same chassis range as part 1, but it replaces the pump ring, not the fuel pump. It can also mean recall 1489, whose other part was about the engine computer and heat damage to the fuel tank.",
+            "Go by the chassis number, not by the year of sale. A number inside a range is not proof that the car is covered.",
+            "The passenger airbag is a separate matter. Check recall 5920 as well, which has its own entry."
+          ]
+        },
+        "ja": {
+          "title": "マツダ RX-8 SE3P — 燃料ポンプのパイプと前輪ロアアームのボールジョイントのリコール（火災・走行不能のおそれ）",
+          "path": "data/known-issues/mazda-rx8-se3p-fuel-pump-ball-joint.ja.html",
+          "scope": "- **車種:** 届出4045（2017年6月1日）の対象は、RX-8のLA-SE3PとABA-SE3Pです。1件の届出に不具合が2つあり、対象の車はそれぞれ別に決まっています。不具合(1)の燃料ポンプは29,902台、不具合(2)の前輪ロアアームは12,984台です。両方の対象になる車もあります。\n- **エンジン/部位:** (1)は、燃料タンクの上に付く燃料ポンプの樹脂製パイプ。(2)は、前輪サスペンションのロアアームにあるボールジョイント。\n- **生産時期:** (1)は2003年2月14日〜2008年2月16日、(2)は2003年2月14日〜2004年5月7日です。車台番号の範囲に対象でない車が含まれること、製作期間と購入の時期が異なることを、マツダは注記しています。\n- **仕向け:** 日本。CBA-SE3Pと、2008年2月16日より後に作られた車の行はありません。車台番号がSE3P-300012以降の車には、よく似たリコール5013（ポンプリングからの燃料漏れ、火災のおそれ）があります。",
+          "issue": "(1)は、燃料ポンプの樹脂製パイプから燃料が漏れ、最悪の場合は火災につながるおそれのある不具合です。このパイプは、圧力のかかった燃料を通すうえに、エンジンと排気管の熱も受ける場所にあり、それに耐える強さが足りません。傷みは乗り続けるうちに進み、ひびが入ることがあります。\n\n(2)は、ボールジョイントが外れ、最悪の場合は車が走れなくなるおそれのある不具合です。ボールジョイントは、ロアアームと前輪をつなぐ、動く継ぎ目です。球を受ける側（ソケット）にひびがあると、走行中の強い衝撃で外れることがあります。ひびの入った車があるのは、つくり方に問題があったためです。\n\n同じ場所には別のリコールもあるため、記録を見るときは届出番号が決め手になります。ボールジョイントは、1042（2004年2月26日）と1489（2005年7月21日）でも対象でした。このときは、ロアアームのロット番号を調べ、該当するものだけを交換しています。燃料タンクの上からの燃料漏れは、3916（2016年10月27日）と5013（2021年9月24日）の対象でもありますが、そちらの部品はポンプリングです。",
+          "checks": [
+            "マツダのリコール等情報検索に車台番号を入力し、届出4045を探す。2026年4月1日以降に行った改善は、4045のような以前の届出でも、「実施済み」と修理日で表示される。",
+            "それより前の改善には、マツダの図に目印が示されている。左後ろのドアの下側のヒンジで、下側のボルトの頭に塗った黄色いペイントである。目印は(1)と(2)で同じなので、燃料ポンプとロアアームのどちらを交換したのか、両方なのかは分からない。左右も確かめる。右後ろのドアにある同じ目印は、リコール3916のものである。",
+            "販売店の作業記録で、届出番号が4045であることと、交換した部品を確認する。燃料ポンプとフィルターのキットに加え、2004年5月7日までに作られた車では、前輪のロアアームも確かめる。",
+            "「ロアアームのリコールは済んでいる」は、1042か1489のことかもしれない。ロット番号が該当しなかったアームは、交換されずに残っている。その記録は、4045の(2)が済んだ証拠にならない。",
+            "「燃料漏れのリコールは済んでいる」は、3916のことかもしれない。車台番号の範囲は4045の(1)と同じだが、交換するのはポンプリングで、燃料ポンプではない。1489の可能性もある。この届出には、エンジン制御コンピューターの不具合で燃料タンクが熱で傷むという、別の内容もあった。",
+            "売られた年ではなく、車台番号で判断する。番号が範囲内でも、対象とは限らない。",
+            "助手席エアバッグは別の問題。資料を分けているリコール5920も確認する。"
           ]
         }
       }

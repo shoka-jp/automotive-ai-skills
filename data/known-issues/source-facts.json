@@ -21,6 +21,107 @@
    "type:0120-112010"
   ]
  },
+ "https://recall.mitsubishi-motors.co.jp/Recall/displayselect.do?orderno=14735": {
+  "digest": "8ef203e2aa916e29",
+  "entries": [
+   "mitsubishi-ek-nissan-dayz-brake-booster-vacuum"
+  ],
+  "facts": [
+   "count:34389",
+   "date:2019-03-13",
+   "date:2019-03-14",
+   "date:2020-03-02",
+   "date:2020-03-26",
+   "date:2020-03-27",
+   "date:2020-04-16",
+   "date:2020-04-17",
+   "notice:4735",
+   "type:4AA-B35A",
+   "type:4AA-B35W",
+   "type:4AA-B38A",
+   "type:4AA-B38W",
+   "type:5AA-B34A",
+   "type:5AA-B34W",
+   "type:5AA-B37A",
+   "type:5AA-B37W",
+   "type:5BA-B33W",
+   "type:5BA-B36W",
+   "type:B33W-0000202",
+   "type:B33W-0011397",
+   "type:B34A-0000201",
+   "type:B34A-0002986",
+   "type:B34W-0000201",
+   "type:B34W-0007847",
+   "type:B35A-0000203",
+   "type:B35A-0001884",
+   "type:B35W-0000201",
+   "type:B35W-0007406",
+   "type:B36W-0000201",
+   "type:B36W-0002815",
+   "type:B37A-0000202",
+   "type:B37A-0001079",
+   "type:B37W-0000201",
+   "type:B37W-0002553",
+   "type:B38A-0000203",
+   "type:B38A-0000830",
+   "type:B38W-0000201",
+   "type:B38W-0003997"
+  ]
+ },
+ "https://recall.mitsubishi-motors.co.jp/Recall/displayselect.do?orderno=14956": {
+  "digest": "dc8b8bb67615b780",
+  "entries": [
+   "mitsubishi-ek-nissan-dayz-brake-booster-vacuum"
+  ],
+  "facts": [
+   "count:58725",
+   "date:2016-03-16",
+   "date:2016-03-25",
+   "date:2016-06-28",
+   "date:2016-07-07",
+   "date:2018-01-25",
+   "date:2019-03-13",
+   "date:2019-03-14",
+   "date:2020-03-02",
+   "date:2020-12-22",
+   "date:2020-12-23",
+   "date:2021-03-17",
+   "date:2021-03-18",
+   "date:2021-05-27",
+   "date:2021-05-28",
+   "notice:4956",
+   "type:4AA-B35A",
+   "type:4AA-B35W",
+   "type:4AA-B38A",
+   "type:4AA-B38W",
+   "type:5AA-B34A",
+   "type:5AA-B34W",
+   "type:5AA-B37A",
+   "type:5AA-B37W",
+   "type:5BA-B33W",
+   "type:5BA-B36W",
+   "type:B33W-0000202",
+   "type:B33W-0103169",
+   "type:B34A-0000201",
+   "type:B34A-0007716",
+   "type:B34W-0000201",
+   "type:B34W-0100944",
+   "type:B35A-0000201",
+   "type:B35A-0005784",
+   "type:B35W-0000201",
+   "type:B35W-0100979",
+   "type:B36W-0000201",
+   "type:B36W-0100942",
+   "type:B37A-0000201",
+   "type:B37A-0002157",
+   "type:B37W-0000201",
+   "type:B37W-0100411",
+   "type:B38A-0000202",
+   "type:B38A-0002893",
+   "type:B38W-0000201",
+   "type:B38W-0100679"
+  ]
+ },
  "https://recall.mitsubishi-motors.co.jp/Recall/displayselect.do?orderno=15912": {
   "digest": "00c12b037e589712",
   "entries": [
@@ -64,6 +165,27 @@
    "type:DAA-ZVW50",
    "type:DAA-ZVW51",
    "type:DAA-ZVW55"
+  ]
+ },
+ "https://toyota.jp/recall/2018/0905.html": {
+  "digest": "eadb597f47228a08",
+  "entries": [
+   "toyota-prius-zvw50-engine-wiring"
+  ],
+  "facts": [
+   "date:2015-10-26",
+   "date:2016-08-31",
+   "date:2016-11-08",
+   "date:2018-05-14",
+   "date:2018-05-15",
+   "date:2018-05-16",
+   "date:2018-09-05",
+   "notice:4327",
+   "type:DAA-ZVW50",
+   "type:DAA-ZVW51",
+   "type:DAA-ZVW55",
+   "type:DAA-ZYX10",
+   "type:DLA-ZVW52"
   ]
  },
  "https://toyota.jp/recall/2018/1101_1.html": {
@@ -3306,6 +3428,261 @@
    "type:5253-8111"
   ]
  },
+ "https://www.nissan.co.jp/RECALL/DATA/report3803.html": {
+  "digest": "58d874a5bb0d447b",
+  "entries": [
+   "nissan-serena-c26-back-door-gas-stay"
+  ],
+  "facts": [
+   "count:11149",
+   "count:12418",
+   "count:14249",
+   "count:1496",
+   "count:16492",
+   "count:1670",
+   "count:174666",
+   "count:20300",
+   "count:20885",
+   "count:2481",
+   "count:2590",
+   "count:28961",
+   "count:3410",
+   "count:372",
+   "count:57402",
+   "count:58057",
+   "count:60354",
+   "count:6061",
+   "count:63127",
+   "count:63401",
+   "count:704501",
+   "count:82962",
+   "count:934",
+   "count:964",
+   "date:2009-04-13",
+   "date:2010-11-15",
+   "date:2010-11-16",
+   "date:2012-05-08",
+   "date:2012-06-30",
+   "date:2012-07-03",
+   "date:2012-07-04",
+   "date:2013-02-25",
+   "date:2013-11-22",
+   "date:2013-12-05",
+   "date:2014-08-07",
+   "date:2014-08-18",
+   "date:2014-09-19",
+   "date:2014-10-20",
+   "date:2015-04-20",
+   "date:2015-11-10",
+   "date:2015-11-11",
+   "date:2015-11-23",
+   "date:2015-11-27",
+   "date:2015-12-02",
+   "date:2015-12-03",
+   "date:2015-12-25",
+   "date:2016-01-06",
+   "date:2016-01-07",
+   "date:2016-01-08",
+   "date:2016-03-08",
+   "date:2016-04-14",
+   "date:2016-04-15",
+   "notice:3803",
+   "type:C26-000001",
+   "type:C26-086326",
+   "type:CBE-VAY12",
+   "type:CBF-VJY12",
+   "type:DAA-HC26",
+   "type:DAA-HFC26",
+   "type:DAA-HNT32",
+   "type:DAA-HT32",
+   "type:DBA-C26",
+   "type:DBA-FC26",
+   "type:DBA-FNC26",
+   "type:DBA-FNPC26",
+   "type:DBA-FPC26",
+   "type:DBA-JY12",
+   "type:DBA-M20",
+   "type:DBA-NC26",
+   "type:DBA-NT32",
+   "type:DBA-NY12",
+   "type:DBA-T32",
+   "type:DBA-Y12",
+   "type:DBF-VM20",
+   "type:DBF-VY12",
+   "type:DBF-VZNY12",
+   "type:FC26-000001",
+   "type:FC26-086596",
+   "type:HC26-000001",
+   "type:HC26-129691",
+   "type:HT32-100112",
+   "type:HT32-103961",
+   "type:JY12-041312",
+   "type:JY12-048951",
+   "type:M20-000002",
+   "type:M20-022004",
+   "type:ME0-500295",
+   "type:ME0-511195",
+   "type:NC26-000001",
+   "type:NC26-027166",
+   "type:NT32-000001",
+   "type:NT32-533957",
+   "type:NY12-032315",
+   "type:NY12-040401",
+   "type:T32-000012",
+   "type:T32-508997",
+   "type:VM20-000002",
+   "type:VM20-087145",
+   "type:VME0-500286",
+   "type:VME0-509878",
+   "type:VY12-130581",
+   "type:VY12-211002",
+   "type:Y12-140490",
+   "type:Y12-184922",
+   "type:ZAA-ME0",
+   "type:ZAB-VME0"
+  ]
+ },
+ "https://www.nissan.co.jp/RECALL/DATA/report3992.html": {
+  "digest": "94dbdafb058f1068",
+  "entries": [
+   "suzuki-wagon-r-mh23s-4wd-drive-shaft"
+  ],
+  "facts": [
+   "count:1",
+   "count:10538",
+   "count:1148",
+   "count:1546",
+   "count:2125",
+   "count:4985",
+   "count:734",
+   "date:2008-09-19",
+   "date:2009-05-29",
+   "date:2009-06-01",
+   "date:2009-10-19",
+   "date:2017-02-23",
+   "date:2017-02-24",
+   "notice:3992",
+   "type:CBA-HC24S",
+   "type:CBA-MG22S",
+   "type:DBA-HC24S",
+   "type:DBA-MG22S"
+  ]
+ },
+ "https://www.nissan.co.jp/RECALL/DATA/report4735.html": {
+  "digest": "5726557c0dabfa64",
+  "entries": [
+   "mitsubishi-ek-nissan-dayz-brake-booster-vacuum"
+  ],
+  "facts": [
+   "count:106293",
+   "count:15693",
+   "count:2898",
+   "count:3149",
+   "count:33596",
+   "count:34261",
+   "count:3931",
+   "count:544",
+   "count:5544",
+   "count:6030",
+   "count:647",
+   "date:2019-03-13",
+   "date:2020-03-02",
+   "date:2020-03-26",
+   "date:2020-03-27",
+   "date:2020-03-28",
+   "date:2020-04-16",
+   "date:2020-04-17",
+   "notice:4735",
+   "type:4AA-B45A",
+   "type:4AA-B45W",
+   "type:4AA-B48A",
+   "type:4AA-B48W",
+   "type:5AA-B44A",
+   "type:5AA-B44W",
+   "type:5AA-B47A",
+   "type:5AA-B47W",
+   "type:5BA-B43W",
+   "type:5BA-B46W",
+   "type:B43W-0000201",
+   "type:B43W-0039058",
+   "type:B44A-0000202",
+   "type:B44A-0007944",
+   "type:B44W-0000201",
+   "type:B44W-0038279",
+   "type:B45A-0000201",
+   "type:B45A-0300344",
+   "type:B45W-0000201",
+   "type:B45W-0018037",
+   "type:B46W-0000201",
+   "type:B46W-0006893",
+   "type:B47A-0000203",
+   "type:B47A-0001658",
+   "type:B47W-0000201",
+   "type:B47W-0006317",
+   "type:B48A-0000201",
+   "type:B48A-0300057",
+   "type:B48W-0000201",
+   "type:B48W-0003682"
+  ]
+ },
+ "https://www.nissan.co.jp/RECALL/DATA/report4956.html": {
+  "digest": "5528bf3217dfeab6",
+  "entries": [
+   "mitsubishi-ek-nissan-dayz-brake-booster-vacuum"
+  ],
+  "facts": [
+   "count:23853",
+   "count:243372",
+   "count:26509",
+   "count:4645",
+   "count:50087",
+   "count:51011",
+   "count:5591",
+   "count:56023",
+   "count:7836",
+   "count:8114",
+   "count:9703",
+   "date:2019-03-13",
+   "date:2020-03-02",
+   "date:2020-12-22",
+   "date:2020-12-23",
+   "date:2021-03-18",
+   "date:2021-03-19",
+   "date:2021-05-27",
+   "date:2021-05-28",
+   "notice:4956",
+   "type:4AA-B45A",
+   "type:4AA-B45W",
+   "type:4AA-B48A",
+   "type:4AA-B48W",
+   "type:5AA-B44A",
+   "type:5AA-B44W",
+   "type:5AA-B47A",
+   "type:5AA-B47W",
+   "type:5BA-B43W",
+   "type:5BA-B46W",
+   "type:B43W-0000201",
+   "type:B43W-0113410",
+   "type:B44A-0000202",
+   "type:B44A-0052176",
+   "type:B44W-0000201",
+   "type:B44W-0109062",
+   "type:B45A-0000201",
+   "type:B45A-0324429",
+   "type:B45W-0000201",
+   "type:B45W-0105037",
+   "type:B46W-0000201",
+   "type:B46W-0102570",
+   "type:B47A-0000201",
+   "type:B47A-0008136",
+   "type:B47W-0000201",
+   "type:B47W-0101661",
+   "type:B48A-0000201",
+   "type:B48A-0305148",
+   "type:B48W-0000201",
+   "type:B48W-0101041"
+  ]
+ },
  "https://www.nissan.co.jp/RECALL/DATA/report5268.html": {
   "digest": "af073e044d8a915e",
   "entries": [
@@ -3472,6 +3849,44 @@
    "type:ZAA-ZE1",
    "type:ZE1-000081",
    "type:ZE1-212614"
+  ]
+ },
+ "https://www.nissan.co.jp/RECALL/DATA/report5379.html": {
+  "digest": "f5bbe10c23f4d84f",
+  "entries": [
+   "nissan-serena-c26-alternator-pulley"
+  ],
+  "facts": [
+   "count:26226",
+   "count:4051",
+   "count:45402",
+   "count:6299",
+   "count:7070",
+   "count:870",
+   "count:886",
+   "date:2010-11-24",
+   "date:2011-02-07",
+   "date:2011-06-29",
+   "date:2011-07-02",
+   "date:2015-11-10",
+   "date:2016-06-15",
+   "date:2016-06-16",
+   "date:2016-06-17",
+   "date:2023-09-28",
+   "date:2023-09-29",
+   "notice:5379",
+   "type:C26-000006",
+   "type:C26-087786",
+   "type:DBA-C26",
+   "type:DBA-FC26",
+   "type:DBA-FNC26",
+   "type:DBA-FNPC26",
+   "type:DBA-FPC26",
+   "type:DBA-NC26",
+   "type:FC26-005738",
+   "type:FC26-024769",
+   "type:NC26-000001",
+   "type:NC26-028661"
   ]
  },
  "https://www.nissan.co.jp/RECALL/DATA/report5912.html": {
@@ -3839,6 +4254,76 @@
    "date:2015-12-18"
   ]
  },
+ "https://www.suzuki.co.jp/recall/car/2017/0223/": {
+  "digest": "bf84bf6c7e065aa2",
+  "entries": [
+   "suzuki-wagon-r-mh23s-4wd-drive-shaft"
+  ],
+  "facts": [
+   "count:55936",
+   "date:2008-09-19",
+   "date:2008-10-28",
+   "date:2008-10-29",
+   "date:2008-11-03",
+   "date:2009-04-24",
+   "date:2009-04-28",
+   "date:2009-05-06",
+   "date:2009-05-29",
+   "date:2009-06-08",
+   "date:2009-08-07",
+   "date:2009-08-18",
+   "date:2009-08-19",
+   "date:2009-09-01",
+   "date:2009-09-30",
+   "date:2009-10-05",
+   "date:2009-10-07",
+   "date:2009-10-16",
+   "date:2009-10-19",
+   "date:2017-02-23",
+   "date:2017-02-24",
+   "notice:3992",
+   "type:0120-402",
+   "type:ABA-HE21S",
+   "type:ABA-HN22S",
+   "type:CBA-HA24S",
+   "type:CBA-HE22S",
+   "type:CBA-HG21S",
+   "type:CBA-MF22S",
+   "type:CBA-MH22S",
+   "type:CBA-MH23S",
+   "type:CBA-MK21S",
+   "type:DBA-HA24S",
+   "type:DBA-HE22S",
+   "type:DBA-HG21S",
+   "type:DBA-MF22S",
+   "type:DBA-MH23S",
+   "type:DBA-MK21S",
+   "type:GBD-HA24V",
+   "type:SUZU-LOOM"
+  ]
+ },
+ "https://www.suzuki.co.jp/recall/car/2023/0928/": {
+  "digest": "67169f2fe789dcc3",
+  "entries": [
+   "nissan-serena-c26-alternator-pulley"
+  ],
+  "facts": [
+   "date:2010-12-10",
+   "date:2016-05-17",
+   "date:2016-06-15",
+   "date:2023-09-28",
+   "date:2023-09-29",
+   "notice:5379",
+   "type:0120-402",
+   "type:C26-900103",
+   "type:C26-905582",
+   "type:DBA-SC26",
+   "type:DBA-SNC26",
+   "type:NC26-900001",
+   "type:NC26-904541",
+   "type:SUZU-LOOM"
+  ]
+ },
  "https://www.suzuki.co.jp/recall/car/2024/0613/": {
   "digest": "596f9ef32b2f95ef",
   "entries": [
@@ -3910,6 +4395,26 @@
    "type:SUZU-LOOM"
   ]
  },
+ "https://www.suzuki.co.jp/recall/check/": {
+  "digest": "438bbd3800009935",
+  "entries": [
+   "suzuki-wagon-r-mh23s-4wd-drive-shaft"
+  ],
+  "facts": [
+   "type:0120-402",
+   "type:SUZU-LOOM"
+  ]
+ },
+ "https://www.toyota.co.jp/jpn/auto/recall/shikibetsu.html": {
+  "digest": "b12c97a13fc3531b",
+  "entries": [
+   "toyota-prius-zvw50-engine-wiring"
+  ],
+  "facts": [
+   "date:2026-03-31",
+   "date:2026-04-01"
+  ]
+ },
  "https://www2.mazda.co.jp/service/recall/oa/20170918004/": {
   "digest": "0cce7734e8a98abd",
   "entries": [
@@ -3935,6 +4440,112 @@
    "date:2020-05-01",
    "date:2022-05-01",
    "date:2024-05-01"
+  ]
+ },
+ "https://www2.mazda.co.jp/service/recall/oa/20260227001/": {
+  "digest": "15a6578fce9e4773",
+  "entries": [
+   "mazda-cx5-atenza-gh-rear-gate-gas-stay",
+   "mazda-rx8-se3p-fuel-pump-ball-joint"
+  ],
+  "facts": [
+   "date:2026-03-31",
+   "date:2026-04-01",
+   "type:0120-386"
+  ]
+ },
+ "https://www2.mazda.co.jp/service/recall/ra/20160411107/": {
+  "digest": "8c3e1ef65be31e8d",
+  "entries": [
+   "nissan-serena-c26-back-door-gas-stay"
+  ],
+  "facts": [
+   "date:2012-05-08",
+   "date:2012-05-09",
+   "date:2012-05-24",
+   "date:2013-02-21",
+   "date:2015-11-09",
+   "date:2015-11-11",
+   "date:2015-12-02",
+   "date:2016-04-14",
+   "date:2016-05-20",
+   "type:CBE-BVAY12",
+   "type:CBF-BVJY12",
+   "type:DBF-BVY12",
+   "type:DBF-BVZNY12",
+   "type:VY12-527098",
+   "type:VY12-534439"
+  ]
+ },
+ "https://www2.mazda.co.jp/service/recall/ra/20160901221/": {
+  "digest": "b15729f17ed0f088",
+  "entries": [
+   "mazda-cx5-atenza-gh-rear-gate-gas-stay"
+  ],
+  "facts": [
+   "date:2007-12-12",
+   "date:2007-12-13",
+   "date:2007-12-20",
+   "date:2008-01-15",
+   "date:2009-04-07",
+   "date:2009-04-21",
+   "date:2009-05-12",
+   "date:2009-12-18",
+   "date:2010-05-13",
+   "date:2010-08-18",
+   "date:2011-08-02",
+   "date:2011-08-30",
+   "date:2012-01-10",
+   "date:2012-01-11",
+   "date:2012-02-13",
+   "date:2012-02-17",
+   "date:2012-06-20",
+   "date:2012-06-22",
+   "date:2012-09-07",
+   "date:2012-09-11",
+   "date:2012-09-14",
+   "date:2012-10-02",
+   "date:2012-10-17",
+   "date:2012-10-31",
+   "date:2012-12-17",
+   "date:2013-06-15",
+   "date:2013-08-10",
+   "date:2013-09-27",
+   "date:2013-10-22",
+   "date:2014-08-28",
+   "date:2014-11-03",
+   "date:2014-12-16",
+   "date:2015-12-24",
+   "date:2015-12-25",
+   "date:2015-12-26",
+   "date:2016-09-01",
+   "date:2016-09-02",
+   "type:CBA-GH5AS",
+   "type:CBA-GH5AW",
+   "type:DBA-BL3FW",
+   "type:DBA-BL5FW",
+   "type:DBA-BLEAW",
+   "type:DBA-BLEFW",
+   "type:DBA-BLFFW",
+   "type:DBA-CWEAW",
+   "type:DBA-CWEFW",
+   "type:DBA-CWFFW",
+   "type:DBA-GH5FS",
+   "type:DBA-GH5FW",
+   "type:DBA-GHEFS",
+   "type:DBA-GHEFW",
+   "type:DBA-GJ5FW",
+   "type:DBA-GJEFW",
+   "type:DBA-KE5AW",
+   "type:DBA-KE5FW",
+   "type:DBA-KEEAW",
+   "type:DBA-KEEFW",
+   "type:LDA-DK5AW",
+   "type:LDA-DK5FW",
+   "type:LDA-GJ2AW",
+   "type:LDA-GJ2FW",
+   "type:LDA-KE2AW",
+   "type:LDA-KE2FW"
   ]
  },
  "https://www2.mazda.co.jp/service/recall/ra/20170217107/": {
@@ -3997,6 +4608,62 @@
    "type:LDA-GJ2FW",
    "type:LDA-KE2AW",
    "type:LDA-KE2FW"
+  ]
+ },
+ "https://www2.mazda.co.jp/service/recall/ra/20170222107/": {
+  "digest": "b891ad06cef80f89",
+  "entries": [
+   "suzuki-wagon-r-mh23s-4wd-drive-shaft"
+  ],
+  "facts": [
+   "date:2008-09-19",
+   "date:2008-09-22",
+   "date:2008-09-27",
+   "date:2008-09-29",
+   "date:2008-10-01",
+   "date:2009-08-26",
+   "date:2009-10-15",
+   "date:2009-10-16",
+   "date:2009-10-19",
+   "date:2017-02-23",
+   "date:2017-02-24",
+   "type:ABA-HF21S",
+   "type:CBA-HB24S",
+   "type:CBA-MJ23S",
+   "type:DBA-HB24S",
+   "type:DBA-MJ23S"
+  ]
+ },
+ "https://www2.mazda.co.jp/service/recall/ra/20170531107/": {
+  "digest": "739063a55111497d",
+  "entries": [
+   "mazda-rx8-se3p-fuel-pump-ball-joint"
+  ],
+  "facts": [
+   "date:2003-02-14",
+   "date:2004-05-07",
+   "date:2017-06-01",
+   "date:2017-06-02",
+   "type:ABA-SE3P",
+   "type:LA-SE3P",
+   "type:SE3P-100065",
+   "type:SE3P-120576"
+  ]
+ },
+ "https://www2.mazda.co.jp/service/recall/ra/20170601106/": {
+  "digest": "b83e7c8706f1d56c",
+  "entries": [
+   "mazda-rx8-se3p-fuel-pump-ball-joint"
+  ],
+  "facts": [
+   "date:2003-02-14",
+   "date:2008-02-16",
+   "date:2017-06-01",
+   "date:2017-06-02",
+   "type:ABA-SE3P",
+   "type:LA-SE3P",
+   "type:SE3P-100065",
+   "type:SE3P-144779"
   ]
  },
  "https://www2.mazda.co.jp/service/recall/ra/20261208001/": {
