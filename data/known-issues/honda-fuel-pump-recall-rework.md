@@ -34,6 +34,7 @@ MLIT's table lists 1 reported defect and no accidents at the time of filing (fou
 ## Buyer checklist
 
 - Run Honda's chassis-number lookup even if the seller says the fuel-pump recall was done: a completed record for 5423 or an earlier fuel-pump notice does not rule out 5823.
+- A finished repair under recall 5823 is shown in the lookup as "実施済" (done). This recall leaves no mark on the car: since 2026-04-01, Honda uses the lookup instead. Yellow paint at the chassis number belongs to other recalls, such as 5423.
 - Ask for the 5823 dealer record separately: lock nut and packing renewed and tightened with the specified tool.
 - Do not go by the type and build date alone: the ranges in recall 5823 include vehicles not subject to the repair. Honda notifies owners by direct mail, so rely on the lookup and the dealer record.
 - Ask whether anyone has noticed a smell of gasoline and how it was handled. If the car smells of fuel, have it inspected before a test drive.
@@ -46,9 +47,11 @@ Example prompt for an evidence-based check:
 
 ## Sources
 
-- [Honda: N-BOX and 22 other models, recall 5823 (low-pressure fuel pump), 2026-05-28](https://www.honda.co.jp/recall/auto/info/260528_5823.html)
+- [Honda: N-BOX and 22 other models, recall 5823 (low-pressure fuel pump), 2026-05-28](https://www.honda.co.jp/recall/auto/info/260528_5823.html) and its [drawing, with the "実施済" marking](https://www.honda.co.jp/content/dam/site/www/recall/cq_img/rc5823.png)
 - [MLIT: recall notification table for 5823 (PDF)](https://www.mlit.go.jp/report/press/content/002002842.pdf)
+- [Honda: how a finished repair is shown since 2026-04-01](https://www.honda.co.jp/recall/auto/info/260331.html)
+- [Honda: recall information and chassis-number lookup](https://www.honda.co.jp/recall/)
 
-Sources checked: 2026-11-29. Neither source shows a correction. Recheck current official status before relying on this entry. Buyer questions are this project's evidence-review workflow.
+Sources checked: 2026-11-29; how a finished repair is shown: 2026-12-23. Neither the notice nor MLIT's table shows a correction. Recheck current official status before relying on this entry. Buyer questions are this project's evidence-review workflow.
 
 [Recall checks](../../skills/vehicle-recall-checker/) · [Used-car inspection](../../skills/used-car-inspector/)

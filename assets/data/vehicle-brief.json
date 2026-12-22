@@ -3926,6 +3926,8 @@
           "scope": "- **Vehicles:** N-BOX and N-BOX Custom, DBA-JF3/JF4 and 6BA-JF3/JF4 rows in recall 5423 (filed 2023-12-08).\n- **Engines/components:** Low-pressure fuel pump and its resin impeller.\n- **Production window:** Listed subranges span 2017-07-26 to 2020-02-14 for JF3 and to 2020-02-12 for JF4. They are not continuous eligibility ranges; use the complete manufacturer table.\n- **Markets:** Japan. The same notice lists other Honda models; their ranges are not interchangeable with N-BOX ranges.",
           "issue": "The impeller can deform and prevent the pump from operating, potentially stalling the engine. The 2024-06-14 correction requires checking the pump identification mark and replacing the pump when applicable; a vehicle inside a listed range is not automatically a replacement case.",
           "checks": [
+            "Enter the chassis number in Honda's recall lookup and look for recall 5423. A repair done since 2026-04-01 is shown there as \"実施済\" (done).",
+            "For a repair before April 2026, Honda's drawing shows a mark: yellow paint above the fifth digit from the front of the chassis number stamped on the car. Other Honda recalls use the same paint above other digits, so look at which digit is marked. If the lookup lists recall 5423 without \"実施済\" and this mark is missing, treat the recall as open until a dealer record proves the repair.",
             "For recall 5423, dealers check the fuel pump's identification mark and replace only affected pumps. Ask which applies to this car: checked and not affected, replaced, or not yet checked.",
             "Confirm the date and scope of the dealer result; earlier fuel-pump campaigns do not establish the current status.",
             "Do not quote an old parts-supply announcement as a current appointment or completion promise."
@@ -3937,6 +3939,8 @@
           "scope": "- **車種:** リコール5423（2023年12月8日届出）に掲載されたN-BOX／N-BOX CustomのDBA-JF3/JF4、6BA-JF3/JF4。\n- **エンジン/部位:** 低圧燃料ポンプと樹脂製インペラ。\n- **生産時期:** 掲載された区間はJF3が2017年7月26日〜2020年2月14日、JF4が2017年7月26日〜2020年2月12日にまたがります。連続した対象範囲ではなく、メーカーの全車台番号表で確認します。\n- **仕向け:** 日本。同じ届出の他車種の車台番号範囲をN-BOXに流用しません。",
           "issue": "インペラが変形してポンプが作動しなくなり、エンストに至るおそれがあります。2024年6月14日の訂正後の対策は識別マークを確認して該当品を交換する内容です。車台番号が範囲内というだけで交換対象とは断定しません。",
           "checks": [
+            "ホンダのリコール対象検索に車台番号を入力し、届出5423を探す。2026年4月1日以降に行った改善は「実施済」と表示される。",
+            "2026年3月までに行った改善には、ホンダの図に目印が示されている。車に打刻された車台番号の、前から5番目の数字の上に塗った黄色いペイントである。ホンダのほかのリコールも、別の数字の上に同じペイントを使うので、どの数字の上かを確かめる。検索に5423が「実施済」の表示なしで出て、この目印もなければ、販売店の記録で確認できるまで、改善は済んでいないものとして扱う。",
             "リコール5423では、販売店が燃料ポンプの識別マークを確認し、該当するものだけを交換する。この車が「確認して対象外」「交換実施済み」「未確認」のどれなのかを聞く。",
             "販売店の確認日と対象範囲を確認する。過去の別の燃料ポンプ対策だけで今回の状態を決めない。",
             "古い部品供給の案内を現在の予約・完了予定の約束として扱わない。"
@@ -3966,7 +3970,9 @@
           "scope": "- **Vehicles:** All rows in recall 5613 are Honda kei cars: N-BOX / N-BOX Custom DBA-JF3/JF4 and 6BA-JF3/JF4 (975,064 vehicles); N-BOX / N-BOX CUSTOM and N-BOX JOY 6BA-JF5/JF6 (175,603); N-WGN / N-WGN Custom 6BA-JH3/JH4 (195,492); N-VAN HBD-/5BD-JJ1/JJ2 (162,988); N-ONE 6BA-JG3/JG4 (47,708). Total 1,556,855.\n- **Engines/components:** Engine: the exhaust gas recirculation (EGR) system fitted to the naturally aspirated engine — the EGR pipe flange material and the EGR control program.\n- **Production window:** The listed subranges span JF3 2017-07-26 to 2023-09-19, JF4 2017-07-26 to 2023-09-15, JF5 2023-09-12 to 2024-11-12, JF6 2023-09-12 to 2024-11-14, JH3 2019-07-04 to 2024-11-14, JH4 2019-07-04 to 2024-11-08, JJ1/JJ2 2018-06-12 to 2024-11-25, and JG3/JG4 2020-10-15 to 2024-11-11. Honda notes that the ranges include some vehicles that are not subject to the repair. The notice describes the naturally aspirated engine and does not mention turbo engines, so confirm by chassis number rather than by engine type.\n- **Markets:** Japan. Other generations (for example N-WGN JH1/JH2 or N-ONE JG1/JG2) are not in these rows.",
           "issue": "On the EGR system fitted to the naturally aspirated engine, the material of the EGR pipe flange and the EGR control program are inadequate. Repeated short trips from a cold start can leave condensed water on the pipe flange and around the EGR valve opening, which then corrode. Corrosion flakes can be caught between the EGR valve and its seat; in the worst case the engine stops while driving and cannot be restarted.",
           "checks": [
-            "Enter the chassis number in Honda's recall lookup and ask for the dealer record. A program rewrite alone is only the interim step; ask whether the EGR pipe has also been replaced.",
+            "Enter the chassis number in Honda's recall lookup and look for recall 5613. A repair done since 2026-04-01 is shown there as \"実施済\" (done).",
+            "Ask for the dealer record. A program rewrite alone is only the interim step; ask whether the EGR pipe has also been replaced.",
+            "For a repair before April 2026, Honda's drawing shows a mark: yellow paint above the third digit from the end of the chassis number stamped on the car. Improvement measure 711 uses the same paint above the last digit. Honda's pages do not say whether a car that only got the new program is marked too, or shown as \"実施済\" (done) in the lookup. So ask for the dealer record even if you see the mark or \"実施済\".",
             "Confirm the type and build date; Honda says the ranges include vehicles that are not subject to the repair, so a chassis number inside a range is not proof that the car is covered.",
             "N-BOX JF3/JF4 and N-WGN JH3/JH4 built up to February 2020 may also be in recall 5423 (low-pressure fuel pump). Check that recall and its record separately.",
             "N-BOX JF5/JF6 cars may also need improvement measure 711 (brake control program), which is not a recall. It rewrites another program, so \"program rewritten\" does not say which of the two was done.",
@@ -3979,7 +3985,9 @@
           "scope": "- **車種:** 届出5613の行はすべてホンダの軽自動車です。N-BOX／N-BOX CustomのDBA-JF3/JF4・6BA-JF3/JF4（975,064台）、N-BOX／N-BOX CUSTOMとN-BOX JOYの6BA-JF5/JF6（175,603台）、N-WGN／N-WGN Customの6BA-JH3/JH4（195,492台）、N-VANのHBD-/5BD-JJ1/JJ2（162,988台）、N-ONEの6BA-JG3/JG4（47,708台）。合計1,556,855台。\n- **エンジン/部位:** 原動機。自然吸気エンジンに搭載されている排気ガス再循環装置（EGR）のEGRパイプフランジ部の材質と、EGRの作動制御プログラム。\n- **生産時期:** 掲載された区間は、JF3が2017年7月26日〜2023年9月19日、JF4が2017年7月26日〜2023年9月15日、JF5が2023年9月12日〜2024年11月12日、JF6が2023年9月12日〜2024年11月14日、JH3が2019年7月4日〜2024年11月14日、JH4が2019年7月4日〜2024年11月8日、JJ1/JJ2が2018年6月12日〜2024年11月25日、JG3/JG4が2020年10月15日〜2024年11月11日にまたがります。対象範囲の一部には改修対象ではない車両も含まれるとホンダは書いています。届出は自然吸気エンジンについて述べており、ターボエンジンには触れていないため、エンジンの種類ではなく車台番号で確認します。\n- **仕向け:** 日本。他の世代（たとえばN-WGNのJH1/JH2やN-ONEのJG1/JG2）はこの行に含まれていません。",
           "issue": "自然吸気エンジンに搭載されている排気ガス再循環装置（EGR）において、EGRパイプフランジ部の材質とEGRの作動制御プログラムが不適切なため、冷間時の短距離走行を繰り返すと、パイプフランジ部とEGRバルブ開口部の周辺に凝縮水が付いて腐食することがあります。腐食片がEGRバルブとバルブシートの間に噛み込むと、最悪の場合、走行中にエンジンが停止し再始動できなくなるおそれがあります。",
           "checks": [
-            "ホンダのリコール対象検索に車台番号を入力し、販売店の作業記録を確認する。プログラムの書き換えだけなら暫定の段階なので、EGRパイプの交換まで済んでいるかを確認する。",
+            "ホンダのリコール対象検索に車台番号を入力し、届出5613を探す。2026年4月1日以降に行った改善は「実施済」と表示される。",
+            "販売店の作業記録を確認する。プログラムの書き換えだけなら暫定の段階なので、EGRパイプの交換まで済んでいるかを確認する。",
+            "2026年3月までに行った改善には、ホンダの図に目印が示されている。車に打刻された車台番号の、後ろから3番目の数字の上に塗った黄色いペイントである。改善対策711も同じペイントを使うが、位置は最後の数字の上である。プログラムを書き換えただけの車にも目印が付くのか、検索で「実施済」と出るのかは、ホンダのページに書かれていない。このため、目印や「実施済」の表示があっても、販売店の記録を確かめる。",
             "型式と製作日を確認する。範囲には改修対象ではない車両も含まれるため、車台番号が範囲内でも対象とは限らない。",
             "2020年2月までに作られたN-BOX JF3/JF4とN-WGN JH3/JH4は、リコール5423（低圧燃料ポンプ）の対象でもありうる。そちらも記録を別に確認する。",
             "N-BOX JF5/JF6は、リコールではない改善対策711（ブレーキの制御プログラム）の対象でもありうる。書き換えるプログラムが違うので、「プログラムの書き換え」だけでは、どちらが済んだのか分からない。",
@@ -4010,7 +4018,8 @@
           "scope": "- **Vehicles:** Recall 5667 lists 12,653 Honda vehicles (8 types, 7 models). Profiled here: N-BOX / N-BOX Custom DBA-JF4 and 6BA-JF4 (2,416) and N-WGN / N-WGN Custom 6BA-JH4 (93). The notice has no JF3, JF5, JF6 or JH1–JH3 row. The other 10,144 rows (Odyssey RC1/RC4, Jade FR4, N-VAN JJ2) are not profiled.\n- **Engines/components:** Fuel system: the packing (gasket) between a low-pressure fuel pump and the fuel tank, fitted during earlier fuel-pump recall work. Not a new pump defect.\n- **Production window:** 2017-07-08 to 2020-02-25 overall. Profiled subranges: N-BOX JF4 2017-07-28 to 2020-02-11 (DBA-JF4 to 2019-09-26, 6BA-JF4 from 2019-10-02); N-WGN JH4 2019-07-04 to 2020-02-25. Honda notes that the ranges include vehicles not subject to the repair.\n- **Markets:** Japan. Honda's remark says these vehicles were filed before as recalls 5395 (2023-10-13) and 5423 (2023-12-08), and are filed again because a wrong part was shipped as a remedy part. This library describes 5423 in separate entries; 5395 is not described.",
           "issue": "When remedy parts for the earlier low-pressure fuel-pump recalls were packed, some kits contained a packing of the wrong type. On cars where that packing was fitted during the recall work, the seal between the fuel pump and the fuel tank is insufficient, and fuel may leak when the tank is full. Only cars that already had the earlier fuel-pump recall work can be concerned.",
           "checks": [
-            "For an N-BOX JF4 or N-WGN JH4, run Honda's chassis-number lookup even if the seller says the fuel-pump recall was done: a completed 5423 record does not rule out 5667, and recall 5823 (a later redo of fuel-pump work) is a separate record again.",
+            "For an N-BOX JF4 or N-WGN JH4, run Honda's chassis-number lookup even if the seller says the fuel-pump recall was done: a completed 5423 record does not rule out 5667, and recall 5823 (a later redo of fuel-pump work) is a separate record again. A repair done since 2026-04-01 is shown there as \"実施済\" (done).",
+            "For a repair before April 2026, Honda's drawing shows a mark: yellow paint above the last digit of the chassis number stamped on the car. Recall 5423 uses the same paint above the fifth digit from the front, so look at which digit is marked.",
             "Ask for the 5667 dealer record separately: packing replaced with the correct part and the lock nut and other surrounding parts renewed.",
             "Do not go by the type and build date alone: recall 5667 lists no N-BOX JF3 and no N-WGN JH1–JH3, and its ranges include vehicles not subject to the repair. Honda notifies owners by direct mail, so rely on the lookup and the dealer record.",
             "Ask whether anyone has noticed a smell of gasoline after refuelling and how it was handled. If the car smells of fuel, have it inspected before a test drive."
@@ -4022,7 +4031,8 @@
           "scope": "- **車種:** 届出5667はホンダの12,653台（8型式・7車種）が対象です。この資料でプロフィールを持つのは、N-BOX／N-BOX Custom DBA-JF4・6BA-JF4（2,416台）と、N-WGN／N-WGN Custom 6BA-JH4（93台）です。JF3・JF5・JF6・JH1〜JH3の行はありません。残り10,144台の行（オデッセイ RC1/RC4、ジェイド FR4、N-VAN JJ2）はプロフィールを持ちません。\n- **エンジン/部位:** 燃料装置。以前の燃料ポンプのリコール作業で取り付けた、低圧燃料ポンプと燃料タンクの間のパッキン。ポンプの新たな不具合ではありません。\n- **生産時期:** 全体は2017年7月8日〜2020年2月25日。プロフィールを持つ車種の区間は、N-BOX JF4が2017年7月28日〜2020年2月11日（DBA-JF4は2019年9月26日まで、6BA-JF4は2019年10月2日から）、N-WGN JH4が2019年7月4日〜2020年2月25日です。範囲には改修対象ではない車両も含まれるとホンダは書いています。\n- **仕向け:** 日本。ホンダの備考によると、本件は届出5395（2023年10月13日）と5423（2023年12月8日）で届け出たもので、改善措置部品に異品を出荷したことが分かったため、組み付けられた可能性がある車両について再度届け出たものです。この資料集では5423を別資料で扱います。5395は扱っていません。",
           "issue": "以前の低圧燃料ポンプのリコールで使う改善措置部品の梱包作業が不適切で、異品のパッキンを出荷したものがありました。リコール作業でそのパッキンを組み付けた車では、燃料ポンプと燃料タンクの間の気密が不十分になり、燃料が満タンのときに燃料が漏れるおそれがあります。対象になり得るのは、以前の燃料ポンプのリコール作業を受けた車だけです。",
           "checks": [
-            "N-BOX JF4やN-WGN JH4では、売主が燃料ポンプのリコールは済んでいると言っても、ホンダの車台番号検索で確認する。5423が実施済みでも5667の対象外とは言えない。のちの燃料ポンプ作業のやり直しである5823も、さらに別の記録になる。",
+            "N-BOX JF4やN-WGN JH4では、売主が燃料ポンプのリコールは済んでいると言っても、ホンダの車台番号検索で確認する。5423が実施済みでも5667の対象外とは言えない。のちの燃料ポンプ作業のやり直しである5823も、さらに別の記録になる。検索では、2026年4月1日以降に行った改善が「実施済」と表示される。",
+            "2026年3月までに行った改善には、ホンダの図に目印が示されている。車に打刻された車台番号の、最後の数字の上に塗った黄色いペイントである。リコール5423も同じペイントを使うが、位置は前から5番目の数字の上である。どの数字の上かを確かめる。",
             "5667の販売店の作業記録（パッキンを正規品に交換し、ロックナットなどの周辺部品を新品にしたこと）を別に確認する。",
             "型式と製作日だけで判断しない。届出5667に、N-BOXのJF3とN-WGNのJH1〜JH3は載っていない。載っている範囲にも、改修対象ではない車両が含まれる。ホンダは使用者にダイレクトメール等で通知するため、対象検索と販売店の記録で確認する。",
             "給油後にガソリンの臭いに気付いたことがあるか、どう対処したかを売主に聞く。燃料の臭いがする車は、試乗の前に点検を受けてもらう。"
@@ -4053,6 +4063,7 @@
           "issue": "Some low-pressure fuel pumps replaced as recall work were fitted improperly: the lock nut, a part meant to be replaced, was reused, and the parts were tightened after assembly without the specified tool. Used in this state, the seal can lose its tightness and gasoline can leak from the pump mounting. Only cars that already had earlier fuel-pump recall work are concerned.",
           "checks": [
             "Run Honda's chassis-number lookup even if the seller says the fuel-pump recall was done: a completed record for 5423 or an earlier fuel-pump notice does not rule out 5823.",
+            "A finished repair under recall 5823 is shown in the lookup as \"実施済\" (done). This recall leaves no mark on the car: since 2026-04-01, Honda uses the lookup instead. Yellow paint at the chassis number belongs to other recalls, such as 5423.",
             "Ask for the 5823 dealer record separately: lock nut and packing renewed and tightened with the specified tool.",
             "Do not go by the type and build date alone: the ranges in recall 5823 include vehicles not subject to the repair. Honda notifies owners by direct mail, so rely on the lookup and the dealer record.",
             "Ask whether anyone has noticed a smell of gasoline and how it was handled. If the car smells of fuel, have it inspected before a test drive."
@@ -4065,6 +4076,7 @@
           "issue": "リコール作業で交換した低圧燃料ポンプの一部で作業が不適切でした。交換部品であるロックナットを再利用し、部品の組付け後に指定工具を使わずに締め付けたものがあります。そのまま使い続けると気密保持力が下がり、ポンプの固定部からガソリンが漏れるおそれがあります。対象は、以前の燃料ポンプのリコール作業を受けた車だけです。",
           "checks": [
             "売主が燃料ポンプのリコールは済んでいると言っても、ホンダの車台番号検索で確認する。5423や以前の燃料ポンプの届出が実施済みでも、5823の対象外とは言えない。",
+            "リコール5823の改善が済んだ車は、検索で「実施済」と表示される。このリコールでは、車に目印が付かない。2026年4月1日以降、ホンダは代わりに検索結果の表示を使っている。車台番号のところに黄色いペイントがあれば、それは5423など、ほかのリコールの目印である。",
             "5823の販売店の作業記録（ロックナットとパッキンを新品に交換し、指定工具で締め付けたこと）を別に確認する。",
             "型式と製作日だけで判断しない。届出5823の範囲には、対象とならない車両も含まれる。ホンダは使用者にダイレクトメール等で通知するため、対象検索と販売店の記録で確認する。",
             "ガソリンの臭いに気付いたことがあるか、どう対処したかを売主に聞く。燃料の臭いがする車は、試乗の前に点検を受けてもらう。"
@@ -4096,7 +4108,7 @@
           "issue": "This notice is an improvement measure (改善対策), not a recall. It is used for a fault that the safety standards do not cover but that still has to be put right for safety or for the environment. As with a recall, the maker files it with the transport ministry, contacts the owners and repairs the cars free of charge. The ministry tells owners not to skip either kind of repair.\n\nOn these cars, the brake pedal may need more force than usual just after the engine has started, while the car is moving slowly. Two settings in the program are to blame. One stops the air conditioner, and it can leave the brake booster short of vacuum. The other should then help the driver by adjusting the brake pressure, but this help may not work properly either.",
           "checks": [
             "Do not stop at \"there are no open recalls\". This notice is an improvement measure, not a recall, and the transport ministry tells owners not to skip either kind. Whatever the build date, enter the chassis number in Honda's lookup, which covers both kinds of notice, and look for improvement measure 711 (改善対策 711). A repair done since 2026-04-01 is shown there as \"実施済\" (done).",
-            "For an earlier repair, Honda's drawing shows a mark: yellow paint above the last digit of the chassis number stamped on the car. Recall 5613 (EGR) lists many of the same cars and uses the same yellow paint, but above the third digit from the end. So look at which digit is marked. A car that had both repairs can have both marks.",
+            "For a repair before April 2026, Honda's drawing shows a mark: yellow paint above the last digit of the chassis number stamped on the car. Recall 5613 (EGR) lists many of the same cars and uses the same yellow paint, but above the third digit from the end. So look at which digit is marked. A car that had both repairs can have both marks.",
             "If this mark is missing and the lookup does not show \"実施済\", treat the repair as open until a dealer record proves it.",
             "Ask for the dealer record of improvement measure 711. \"Program rewritten\" alone is not enough: recall 5613 also rewrites a program, but the one in the engine control computer.",
             "If the car got another VSA modulator since late December 2023, for example after an accident, ask the dealer whether it was one of the 11 service parts named in the notice (shipped 2023-12-24 to 2024-12-22). An N-BOX with one of them needs the same repair, even if the notice does not list its type code, build date or chassis number.",
@@ -4110,7 +4122,7 @@
           "issue": "この届出は、リコールではなく「改善対策」です。保安基準に定めのない不具合でも、安全や環境のために直す必要があるときに、メーカーが国土交通省に届け出ます。持ち主に連絡が届き、無料で修理を受けられる点は、リコールと変わりません。国土交通省は、どちらの修理も見送らないよう、車の持ち主に呼びかけています。\n\n対象の車では、エンジンをかけてすぐ、ゆっくり走っているときに、ブレーキペダルをいつもより強く踏まなければならないことがあります。原因は、プログラムの2つの設定です。1つはエアコンを止める制御で、このためにブレーキ倍力装置の負圧が足りなくなることがあります。もう1つは、負圧が足りないときにブレーキの液圧を調整して運転者を助ける制御で、これもうまく働かないことがあります。",
           "checks": [
             "「未実施のリコールはない」という答えで終わらせない。この届出はリコールではなく改善対策で、国土交通省は、どちらの修理も見送らないよう呼びかけている。製作日にかかわらず、ホンダの検索に車台番号を入力し、改善対策711を探す。この検索は、リコールと改善対策の両方に対応している。2026年4月1日以降に行った改善は「実施済」と表示される。",
-            "それより前の改善には、ホンダの図に目印が示されている。車に打刻された車台番号の、最後の数字の上に塗った黄色いペイントである。同じ車が多く載っているリコール5613（EGR）も同じ黄色のペイントを使うが、位置は後ろから3番目の数字の上である。どの数字の上かを確かめる。両方の改善を受けた車には、両方の目印が付いていることがある。",
+            "2026年3月までに行った改善には、ホンダの図に目印が示されている。車に打刻された車台番号の、最後の数字の上に塗った黄色いペイントである。同じ車が多く載っているリコール5613（EGR）も同じ黄色のペイントを使うが、位置は後ろから3番目の数字の上である。どの数字の上かを確かめる。両方の改善を受けた車には、両方の目印が付いていることがある。",
             "この目印がなく、検索でも「実施済」と出なければ、販売店の記録で確認できるまで、改善は済んでいないものとして扱う。",
             "販売店の作業記録で、改善対策711の作業であることを確認する。「プログラムの書き換え」だけでは足りない。リコール5613もプログラムを書き換えるが、そちらはエンジン制御コンピューターのものである。",
             "2023年12月下旬以降に、事故の修理などでVSAモジュレーターを交換した車では、届出に載っている交換修理用部品11個（2023年12月24日〜2024年12月22日出荷）のどれかが使われたかを販売店に確認する。該当すれば、型式・製作日・車台番号が届出に載っていないN-BOXでも、同じ改善が必要になる。",
@@ -4141,7 +4153,7 @@
           "scope": "- **Vehicles:** All rows in recall 5927 are four-wheel-drive Honda kei cars: N-BOX / N-BOX CUSTOM 6BA-JF6 (8,117 vehicles); N-BOX JOY 6BA-JF6 (1,449); N-WGN / N-WGN CUSTOM 5BA-JH4 (1,109); N-ONE 5BA-JG4 (410). Total 11,085 (3 types, 6 models).\n- **Engines/components:** Suspension: the welds of the rear axle beam fitted to four-wheel-drive cars.\n- **Production window:** 2026-02-27 to 2026-06-12 overall. Listed subranges: N-BOX / N-BOX CUSTOM JF6 2026-02-27 to 2026-06-12, N-BOX JOY JF6 2026-02-27 to 2026-06-10, N-WGN JH4 2026-03-02 to 2026-06-09, N-ONE JG4 2026-02-27 to 2026-06-08. The notice says that the chassis ranges can include vehicles that are not covered.\n- **Markets:** Japan. There is no row for the front-wheel-drive JF5, JH3 or JG3, or for other build dates of the listed types. In addition, 13 rear axle beams shipped as service parts are covered, because the cars they were fitted to could not be identified.",
           "issue": "The fault goes back to production. The welding equipment was not managed properly, so some rear axle beams for four-wheel-drive cars have welds that are too weak. Vibration, among other things, can crack such a weld as the car is driven, until it breaks. At worst the right rear wheel then tilts, and the car may become unstable.",
           "checks": [
-            "Enter the chassis number in Honda's recall lookup. According to the notice, a completed car is shown there as \"実施済\" (done).",
+            "Enter the chassis number in Honda's recall lookup. According to the notice, a completed car is shown there as \"実施済\" (done). This recall leaves no mark on the car: since 2026-04-01, Honda uses the lookup instead.",
             "Ask for the dealer record and whether the beam's serial number was only checked or the beam was replaced. Both can be a completed remedy.",
             "Confirm the type and build date: recall 5927 lists only 6BA-JF6, 5BA-JH4 and 5BA-JG4 cars built from 2026-02-27 to 2026-06-12, and a chassis number inside a range is not proof that the car is covered.",
             "If any four-wheel-drive N-BOX, N-WGN or N-ONE, whatever its type code or build date, had its rear axle beam replaced from March 2026 on, for example after an accident, ask the dealer whether one of the 13 affected replacement beams was used. Such a car can be covered even though it is outside the listed ranges: for these beams the notice gives model names only, no type code or build date."
@@ -4153,7 +4165,7 @@
           "scope": "- **車種:** 届出5927の行はすべてホンダの軽自動車の四輪駆動車です。N-BOX／N-BOX CUSTOMの6BA-JF6（8,117台）、N-BOX JOYの6BA-JF6（1,449台）、N-WGN／N-WGN CUSTOMの5BA-JH4（1,109台）、N-ONEの5BA-JG4（410台）。合計11,085台（3型式・6車種）。\n- **エンジン/部位:** 緩衝装置。四輪駆動車のリヤアクスルビームの溶接部。\n- **生産時期:** 全体では2026年2月27日〜6月12日。掲載された区間は、N-BOX／N-BOX CUSTOMのJF6が2026年2月27日〜6月12日、N-BOX JOYのJF6が2026年2月27日〜6月10日、N-WGNのJH4が2026年3月2日〜6月9日、N-ONEのJG4が2026年2月27日〜6月8日です。車台番号の範囲には対象とならない車両も含まれる場合があると書かれています。\n- **仕向け:** 日本。前輪駆動のJF5・JH3・JG3の行や、同じ型式でも製作日が異なる車の行はありません。このほか、交換修理用部品として出荷され、組み付けられた車両を特定できないリヤアクスルビーム13個も対象です。",
           "issue": "原因は製造段階にあります。溶接設備の管理に不備があり、4WD車に付いているリヤアクスルビームの一部で溶接の強度が足りません。乗り続けるうちに、振動などの影響で溶接した箇所にひびが入り、折れてしまうおそれがあります。最も悪いケースでは右の後輪が傾き、車の動きが不安定になりかねません。",
           "checks": [
-            "ホンダのリコール対象検索に車台番号を入力する。届出の資料によると、改善が済んだ車両は検索結果に「実施済」と表示される。",
+            "ホンダのリコール対象検索に車台番号を入力する。届出の資料によると、改善が済んだ車両は検索結果に「実施済」と表示される。このリコールでは、車に目印が付かない。2026年4月1日以降、ホンダは代わりに検索結果の表示を使っている。",
             "販売店の作業記録で、ビームのシリアル番号の確認だけだったのか、ビームを交換したのかを確認する。どちらも改善済みになりうる。",
             "型式と製作日を確認する。リコール5927に載っているのは2026年2月27日〜6月12日に製作された6BA-JF6・5BA-JH4・5BA-JG4だけで、車台番号が範囲内でも対象とは限らない。",
             "N-BOX・N-WGN・N-ONEの4WDで、2026年3月以降にリヤアクスルビームを交換したことがある場合（事故の修理など）は、型式や製作時期を問わず、対象の交換修理用ビーム13個のどれかが使われていないか販売店に確認する。その車は届出の範囲の外でも対象になりうる。届出がこれらのビームについて挙げているのは車種名だけで、型式や製作時期は示されていない。"
@@ -5183,7 +5195,8 @@
             "For recall 5423, dealers check the fuel pump's identification mark and replace only affected pumps. Ask for the result of the check and for any replacement record.",
             "Distinguish \"countermeasure part identified,\" \"replacement completed,\" and \"not checked.\" A chassis-range match alone proves none of these.",
             "Keep i-DCD clutch, transmission and software records separate from the fuel-pump remedy, especially on GP5/GP6 hybrids.",
-            "Recall 5423 lists the Fit in several separate chassis ranges, so have the chassis number checked in Honda's recall lookup or by a dealer. Old parts-supply announcements do not establish today's appointment or completion date."
+            "Recall 5423 lists the Fit in several separate chassis ranges, so have the chassis number checked in Honda's recall lookup or by a dealer. A repair done since 2026-04-01 is shown in the lookup as \"実施済\" (done). Old parts-supply announcements do not establish today's appointment or completion date.",
+            "For a repair before April 2026, Honda's drawing shows a mark: yellow paint above the fifth digit from the front of the chassis number stamped on the car. Other Honda recalls use the same paint above other digits, so look at which digit is marked. If the lookup lists recall 5423 without \"実施済\" and this mark is missing, treat the recall as open until a dealer record proves the repair."
           ]
         },
         "ja": {
@@ -5195,7 +5208,8 @@
             "リコール5423では、販売店が燃料ポンプの識別マークを確認し、該当するものだけを交換する。確認の結果と、交換した場合はその記録を求める。",
             "「対策品と識別」「交換実施済み」「未点検」を区別する。車台番号範囲内というだけではどれも証明できない。",
             "特にGP5/GP6では、i-DCDのクラッチ・変速機・ソフト更新の記録と燃料ポンプの対策を混同しない。",
-            "リコール5423のフィットの範囲は、いくつもの区間に分かれ、型式によっても異なる。ホンダのリコール対象検索か販売店で、車台番号を確かめる。古い部品供給案内から現在の予約日・完了日を決めない。"
+            "リコール5423のフィットの範囲は、いくつもの区間に分かれ、型式によっても異なる。ホンダのリコール対象検索か販売店で、車台番号を確かめる。検索では、2026年4月1日以降に行った改善が「実施済」と表示される。古い部品供給案内から現在の予約日・完了日を決めない。",
+            "2026年3月までに行った改善には、ホンダの図に目印が示されている。車に打刻された車台番号の、前から5番目の数字の上に塗った黄色いペイントである。ホンダのほかのリコールも、別の数字の上に同じペイントを使うので、どの数字の上かを確かめる。検索に5423が「実施済」の表示なしで出て、この目印もなければ、販売店の記録で確認できるまで、改善は済んでいないものとして扱う。"
           ]
         }
       }
@@ -5286,7 +5300,8 @@
             "For recall 5423, dealers check the fuel pump's identification mark and replace only affected pumps. Ask for the result of the check and for any replacement record.",
             "Distinguish \"countermeasure part identified,\" \"replacement completed,\" and \"not checked.\" A chassis-range match alone proves none of these.",
             "On GB7/GB8 hybrids, keep hybrid-transmission and software records separate from the fuel-pump remedy.",
-            "Recall 5423 lists the Freed in several separate chassis ranges, so have the chassis number checked in Honda's recall lookup or by a dealer. Old parts-supply announcements do not establish today's appointment or completion date."
+            "Recall 5423 lists the Freed in several separate chassis ranges, so have the chassis number checked in Honda's recall lookup or by a dealer. A repair done since 2026-04-01 is shown in the lookup as \"実施済\" (done). Old parts-supply announcements do not establish today's appointment or completion date.",
+            "For a repair before April 2026, Honda's drawing shows a mark: yellow paint above the fifth digit from the front of the chassis number stamped on the car. Other Honda recalls use the same paint above other digits, so look at which digit is marked. If the lookup lists recall 5423 without \"実施済\" and this mark is missing, treat the recall as open until a dealer record proves the repair."
           ]
         },
         "ja": {
@@ -5298,7 +5313,8 @@
             "リコール5423では、販売店が燃料ポンプの識別マークを確認し、該当するものだけを交換する。確認の結果と、交換した場合はその記録を求める。",
             "「対策品と識別」「交換実施済み」「未点検」を区別する。車台番号範囲内というだけではどれも証明できない。",
             "GB7/GB8のハイブリッドでは、変速機やソフト更新の記録と燃料ポンプの対策を混同しない。",
-            "リコール5423のフリードの範囲は、型式ごとに、いくつにも分かれている。ホンダのリコール対象検索か販売店で、車台番号を確かめる。古い部品供給案内から現在の予約日・完了日を決めない。"
+            "リコール5423のフリードの範囲は、型式ごとに、いくつにも分かれている。ホンダのリコール対象検索か販売店で、車台番号を確かめる。検索では、2026年4月1日以降に行った改善が「実施済」と表示される。古い部品供給案内から現在の予約日・完了日を決めない。",
+            "2026年3月までに行った改善には、ホンダの図に目印が示されている。車に打刻された車台番号の、前から5番目の数字の上に塗った黄色いペイントである。ホンダのほかのリコールも、別の数字の上に同じペイントを使うので、どの数字の上かを確かめる。検索に5423が「実施済」の表示なしで出て、この目印もなければ、販売店の記録で確認できるまで、改善は済んでいないものとして扱う。"
           ]
         }
       }
@@ -5328,7 +5344,8 @@
             "For recall 5423, dealers check the fuel pump's identification mark and replace only affected pumps. Ask for the result of the check and for any replacement record.",
             "Distinguish \"countermeasure part identified,\" \"replacement completed,\" and \"not checked.\" A chassis-range match alone proves none of these.",
             "On RU3/RU4 hybrids, keep hybrid-transmission clutch and software records separate from the fuel-pump remedy.",
-            "Recall 5423 lists the Vezel in separate chassis ranges with a gap around January 2018, so a car built then may not be covered. Have the chassis number checked in Honda's recall lookup or by a dealer."
+            "Recall 5423 lists the Vezel in separate chassis ranges with a gap around January 2018, so a car built then may not be covered. Have the chassis number checked in Honda's recall lookup or by a dealer. A repair done since 2026-04-01 is shown in the lookup as \"実施済\" (done).",
+            "For a repair before April 2026, Honda's drawing shows a mark: yellow paint above the fifth digit from the front of the chassis number stamped on the car. Other Honda recalls use the same paint above other digits, so look at which digit is marked. If the lookup lists recall 5423 without \"実施済\" and this mark is missing, treat the recall as open until a dealer record proves the repair."
           ]
         },
         "ja": {
@@ -5340,7 +5357,8 @@
             "リコール5423では、販売店が燃料ポンプの識別マークを確認し、該当するものだけを交換する。確認の結果と、交換した場合はその記録を求める。",
             "「対策品と識別」「交換実施済み」「未点検」を区別する。車台番号範囲内というだけではどれも証明できない。",
             "RU3/RU4のハイブリッドでは、変速機のクラッチやソフト更新の記録と燃料ポンプの対策を混同しない。",
-            "リコール5423のヴェゼルの範囲は2018年1月前後で途切れていて、その頃に作られた車は対象外のことがある。ホンダのリコール対象検索か販売店で、車台番号を確かめる。"
+            "リコール5423のヴェゼルの範囲は2018年1月前後で途切れていて、その頃に作られた車は対象外のことがある。ホンダのリコール対象検索か販売店で、車台番号を確かめる。検索では、2026年4月1日以降に行った改善が「実施済」と表示される。",
+            "2026年3月までに行った改善には、ホンダの図に目印が示されている。車に打刻された車台番号の、前から5番目の数字の上に塗った黄色いペイントである。ホンダのほかのリコールも、別の数字の上に同じペイントを使うので、どの数字の上かを確かめる。検索に5423が「実施済」の表示なしで出て、この目印もなければ、販売店の記録で確認できるまで、改善は済んでいないものとして扱う。"
           ]
         }
       }
@@ -5370,7 +5388,8 @@
             "Confirm the generation and build date first: a JH1/JH2 is a candidate only if built in July–August 2017, a JH3/JH4 only if built from July 2019 to February 2020.",
             "For recall 5423, dealers check the fuel pump's identification mark and replace only affected pumps. Ask for the result of the check and for any replacement record.",
             "Distinguish \"countermeasure part identified,\" \"replacement completed,\" and \"not checked.\" A chassis-range match alone proves none of these.",
-            "Have the chassis number checked in Honda's recall lookup or by a dealer. Old parts-supply announcements do not establish today's appointment or completion date."
+            "Have the chassis number checked in Honda's recall lookup or by a dealer. A repair done since 2026-04-01 is shown in the lookup as \"実施済\" (done). Old parts-supply announcements do not establish today's appointment or completion date.",
+            "For a repair before April 2026, Honda's drawing shows a mark: yellow paint above the fifth digit from the front of the chassis number stamped on the car. Other Honda recalls use the same paint above other digits, so look at which digit is marked. If the lookup lists recall 5423 without \"実施済\" and this mark is missing, treat the recall as open until a dealer record proves the repair."
           ]
         },
         "ja": {
@@ -5382,7 +5401,8 @@
             "まず世代と製作日を確認する。JH1/JH2は2017年7〜8月製、JH3/JH4は2019年7月〜2020年2月製の場合だけ候補になる。",
             "リコール5423では、販売店が燃料ポンプの識別マークを確認し、該当するものだけを交換する。確認の結果と、交換した場合はその記録を求める。",
             "「対策品と識別」「交換実施済み」「未点検」を区別する。車台番号範囲内というだけではどれも証明できない。",
-            "ホンダのリコール対象検索か販売店で、車台番号を確かめる。古い部品供給案内から現在の予約日・完了日を決めない。"
+            "ホンダのリコール対象検索か販売店で、車台番号を確かめる。検索では、2026年4月1日以降に行った改善が「実施済」と表示される。古い部品供給案内から現在の予約日・完了日を決めない。",
+            "2026年3月までに行った改善には、ホンダの図に目印が示されている。車に打刻された車台番号の、前から5番目の数字の上に塗った黄色いペイントである。ホンダのほかのリコールも、別の数字の上に同じペイントを使うので、どの数字の上かを確かめる。検索に5423が「実施済」の表示なしで出て、この目印もなければ、販売店の記録で確認できるまで、改善は済んでいないものとして扱う。"
           ]
         }
       }
@@ -5412,7 +5432,8 @@
             "Confirm the model code first: this recall is about the RP Step WGN, not the older RK.",
             "For recall 5423, dealers check the fuel pump's identification mark and replace only affected pumps. Ask for the result of the check and for any replacement record.",
             "Distinguish \"countermeasure part identified,\" \"replacement completed,\" and \"not checked.\" A chassis-range match alone proves none of these.",
-            "Recall 5423 lists the Step WGN in several separate chassis ranges, so have the chassis number checked in Honda's recall lookup or by a dealer. Old parts-supply announcements do not establish today's appointment or completion date."
+            "Recall 5423 lists the Step WGN in several separate chassis ranges, so have the chassis number checked in Honda's recall lookup or by a dealer. A repair done since 2026-04-01 is shown in the lookup as \"実施済\" (done). Old parts-supply announcements do not establish today's appointment or completion date.",
+            "For a repair before April 2026, Honda's drawing shows a mark: yellow paint above the fifth digit from the front of the chassis number stamped on the car. Other Honda recalls use the same paint above other digits, so look at which digit is marked. If the lookup lists recall 5423 without \"実施済\" and this mark is missing, treat the recall as open until a dealer record proves the repair."
           ]
         },
         "ja": {
@@ -5424,7 +5445,8 @@
             "まず型式を確認する。このリコールの対象はRP系で、前の世代のRK系ではない。",
             "リコール5423では、販売店が燃料ポンプの識別マークを確認し、該当するものだけを交換する。確認の結果と、交換した場合はその記録を求める。",
             "「対策品と識別」「交換実施済み」「未点検」を区別する。車台番号範囲内というだけではどれも証明できない。",
-            "リコール5423のステップワゴンの範囲は、型式ごとに、いくつにも分かれている。ホンダのリコール対象検索か販売店で、車台番号を確かめる。古い部品供給案内から現在の予約日・完了日を決めない。"
+            "リコール5423のステップワゴンの範囲は、型式ごとに、いくつにも分かれている。ホンダのリコール対象検索か販売店で、車台番号を確かめる。検索では、2026年4月1日以降に行った改善が「実施済」と表示される。古い部品供給案内から現在の予約日・完了日を決めない。",
+            "2026年3月までに行った改善には、ホンダの図に目印が示されている。車に打刻された車台番号の、前から5番目の数字の上に塗った黄色いペイントである。ホンダのほかのリコールも、別の数字の上に同じペイントを使うので、どの数字の上かを確かめる。検索に5423が「実施済」の表示なしで出て、この目印もなければ、販売店の記録で確認できるまで、改善は済んでいないものとして扱う。"
           ]
         }
       }

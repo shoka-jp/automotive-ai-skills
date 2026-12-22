@@ -33,7 +33,7 @@ MLIT's table lists 12 reported defects and no accidents at the time of filing (f
 
 ## Buyer checklist
 
-- Enter the chassis number in Honda's recall lookup. According to the notice, a completed car is shown there as "実施済" (done).
+- Enter the chassis number in Honda's recall lookup. According to the notice, a completed car is shown there as "実施済" (done). This recall leaves no mark on the car: since 2026-04-01, Honda uses the lookup instead.
 - Ask for the dealer record and whether the beam's serial number was only checked or the beam was replaced. Both can be a completed remedy.
 - Confirm the type and build date: recall 5927 lists only 6BA-JF6, 5BA-JH4 and 5BA-JG4 cars built from 2026-02-27 to 2026-06-12, and a chassis number inside a range is not proof that the car is covered.
 - If any four-wheel-drive N-BOX, N-WGN or N-ONE, whatever its type code or build date, had its rear axle beam replaced from March 2026 on, for example after an accident, ask the dealer whether one of the 13 affected replacement beams was used. Such a car can be covered even though it is outside the listed ranges: for these beams the notice gives model names only, no type code or build date.
@@ -49,7 +49,9 @@ April 2026 Japan-market N-BOX 4WD 6BA-JF6: the seller says recall 5927 was done.
 - [Honda: N-BOX, N-BOX CUSTOM and 4 other models, recall 5927 (rear axle beam), 2026-12-10](https://www.honda.co.jp/recall/auto/info/261210_5927.html)
 - [MLIT: recall notification table for 5927 (PDF)](https://www.mlit.go.jp/report/press/content/002049652.pdf)
 - [MLIT: diagram of the repaired part for 5927, with the "実施済" marking (PDF)](https://www.mlit.go.jp/report/press/content/002049653.pdf)
+- [Honda: how a finished repair is shown since 2026-04-01](https://www.honda.co.jp/recall/auto/info/260331.html)
+- [Honda: recall information and chassis-number lookup](https://www.honda.co.jp/recall/)
 
-Sources checked: 2026-12-22. Honda's notice and MLIT's table agree on all 10 rows, and the rows add up to 11,085. Neither shows a correction. Recheck current official status before relying on this entry. Buyer questions are this project's evidence-review workflow.
+Sources checked: 2026-12-22; how a finished repair is shown: 2026-12-23. Honda's notice and MLIT's table agree on all 10 rows, and the rows add up to 11,085. Neither shows a correction. Recheck current official status before relying on this entry. Buyer questions are this project's evidence-review workflow.
 
 [Recall checks](../../skills/vehicle-recall-checker/) · [Used-car inspection](../../skills/used-car-inspector/)
