@@ -1,4 +1,4 @@
-# Honda Step WGN (RK and RP) and N-BOX+ — tailgate stays, improvement measures 558 and 614 (tailgate may drop suddenly)
+# Honda Step WGN (RK and RP) and N-BOX+ — tailgate stays, improvement measures (tailgate may drop suddenly)
 
 **English** | [日本語](./honda-stepwgn-nbox-plus-tailgate-stay.ja.md)
 
