@@ -37,7 +37,7 @@ The pages read for this entry give no number of defects or accidents. The totals
 ## Buyer checklist
 
 - First, enter the chassis number in Toyota's recall lookup and look for recalls 5404, 4830 and 4683. If one of them is open, the work is free. This project's advice: have it done before you rely on the car, even if it runs well.
-- The build date shows which number to expect. Petrol cars: 4683 for September to early December 2014, 5404 for July 2017 to May 2019, and 4830 as well for June to December 2018. Hybrids: 4830 for late June to December 2018, and 5404 from then to May 2019. If the lookup names none of them although type and build date fit, ask a dealer.
+- The build date shows which of the fuel pump recalls to expect. Petrol cars: 4683 for September to early December 2014, 5404 for July 2017 to May 2019, and 4830 as well for June to December 2018. Hybrids: 4830 for late June to December 2018, and 5404 from then to May 2019. If the lookup names none of them although type and build date fit, ask a dealer.
 - Ask for the dealer record. It should name the recall number and say that the low-pressure fuel pump was replaced with the improved part. A record for 4830 does not show whether 5404 still applies to a petrol car, so check both numbers.
 - If the fuel pump of an 80 series of any year was replaced from June 2017 on, ask for the invoice, and have a dealer check whether an affected pump was fitted. Toyota shipped such pumps as spare parts until July 2019 and cannot say where 119 of them are.
 - On a hybrid, "the fuel pump recall was done" can also mean recall 4567. It replaced the pump of hybrids built December 2013 to July 2018 because of a different fault. Ask for the number.

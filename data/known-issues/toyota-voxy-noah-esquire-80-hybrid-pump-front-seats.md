@@ -37,11 +37,11 @@ The pages read for this entry give no number of defects or accidents. The totals
 ## Buyer checklist
 
 - First, enter the chassis number in Toyota's recall lookup and look for recall 4567. If it is open, the work is free. This project's advice: have it done before you rely on the car.
-- Type and build date show which repair the car needs. Hybrids (ZWR80G, ZWR80W) built from December 2013 to July 2018 get a new fuel pump. Petrol cars and hybrids built from April 2017 to May 2018 get an extra part in both front seats. A hybrid from those months needs both.
+- Type and build date show which repair the car needs under recall 4567. Hybrids (ZWR80G, ZWR80W) built from December 2013 to July 2018 get a new fuel pump. Petrol cars and hybrids built from April 2017 to May 2018 get an extra part in both front seats. A hybrid from those months needs both.
 - Ask for the dealer record. It should name recall 4567 and say what was done. For a hybrid built from April 2017 to May 2018, it must name the fuel pump and the front seats.
 - With the car parked, recline both front seats and put them up again a few times. The lever must go back by itself, and the backrest must hold when you lean on it. This project's advice: if one of them does not, do not drive the car until a dealer has repaired the seat.
 - On a hybrid, "the fuel pump was replaced in a recall" can also mean recall 4830 or 5404, which concern a different fault. Ask for the number. A hybrid built from late June to mid-July 2018 can have both 4567 and 4830.
-- For finished cars, Toyota's drawings show yellow paint to the right of the chassis number that is stamped on the car. It is the same mark for the fuel pump and for the front seats, so it does not tell which of the two was done. For a repair done since 2026-04-01, Toyota uses "実施済" (done) in its lookup instead of the paint. Repairs up to 2020-10-31 also left a recall sticker with the recall number, usually near the striker of the driver's door. Trust the lookup and the record more than a mark.
+- For cars finished under recall 4567, Toyota's drawings show yellow paint to the right of the chassis number that is stamped on the car. It is the same mark for the fuel pump and for the front seats, so it does not tell which of the two was done. For a repair done since 2026-04-01, Toyota uses "実施済" (done) in its lookup instead of the paint. Repairs up to 2020-10-31 also left a recall sticker with the recall number, usually near the striker of the driver's door. Trust the lookup and the record more than a mark.
 - Go by the build date and not by the year of purchase or first registration. A chassis number inside a range is not proof that the car is covered.
 
 Example prompt for an evidence-based check:

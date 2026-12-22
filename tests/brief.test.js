@@ -902,8 +902,8 @@ test('recall 5376 (rear spoiler bolts) stays with the BRZ of every year, because
   for (const year of [2012, 2013, 2018]) assert.ok(!attached('DBA-ZN6', year), String(year));
   for (const name of ['CBA-GVB', 'CBA-VAB', 'DBA-VAG', '3BA-VAG', 'WRX', 'Impreza']) assert.equal(resolveProfile(data, name), null, 'must not guess: ' + name);
   const brief = (year, lang) => makeBrief(data, { vehicle: 'BRZ', year, market: 'Japan', task: 'buy', lang }, options).text;
-  for (const text of [/Notice IDs: 5376 \(filed 2023-10-12\)/, /First look at the back of the BRZ/, /a BRZ of any year can have one/, /777 spoilers were shipped as parts/,
-    /yellow paint on the bracket that holds the spoiler/]) assert.match(brief('2017', 'en'), text);
+  for (const text of [/Notice IDs: 5376 \(filed 2023-10-12\)/, /First look at the back of the BRZ/, /a BRZ of any year can have one/, /777 dry-carbon spoilers were shipped as parts/,
+    /yellow paint on the bracket that holds the rear spoiler/]) assert.match(brief('2017', 'en'), text);
   for (const text of [/届出番号: 5376（2023年10月12日届出）/, /どの年に作られたBRZにも付いている可能性がある/, /ボルトを締め直しただけの記録は、証拠にならない/]) assert.match(brief('2014', 'ja'), text);
 });
 test('the Voxy, Noah and Esquire 80 series is found by code and by name, and never guessed for another generation', () => {
