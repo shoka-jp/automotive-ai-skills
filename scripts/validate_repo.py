@@ -28,6 +28,8 @@ Checks:
      the quality page (docs/quality*.md) matches the data
   10. _data/page_languages.json lists the language versions of every page
       (scripts/build_page_languages.py)
+  11. no front matter default in _config.yml has a wildcard in its path, because Jekyll 3
+      then needs minutes to build the site
 
 Exit code 0 = all checks pass; 1 = at least one failure (each printed).
 """
@@ -321,6 +323,13 @@ def check_published_counts() -> None:
             fail(f"{path}: the sentence with the numbers says {quoted or 'nothing (not found)'}, but the data has {actual}")
 
 
+def wildcard_defaults(config: dict) -> list[str]:
+    """Jekyll 3 searches the whole source tree for such a path each time it looks up a default, about 30 times
+    for each page. Four of them took two thirds of the build time."""
+    paths = [str((row.get("scope") or {}).get("path", "")) for row in config.get("defaults") or []]
+    return [path for path in paths if "*" in path]
+
+
 def main() -> int:
     check_known_issues_index()
     check_skill_folders()
@@ -329,6 +338,8 @@ def main() -> int:
     check_landing_languages()
     check_claude_ai_packaging()
     check_published_counts()
+    for path in wildcard_defaults(yaml.safe_load((ROOT / "_config.yml").read_text(encoding="utf-8"))):
+        fail(f"_config.yml: the default for '{path}' slows the site build down; name the files or folders without '*'")
     if not build_page_languages.is_current():
         fail("_data/page_languages.json is out of date; run python scripts/build_page_languages.py")
     if ERRORS:

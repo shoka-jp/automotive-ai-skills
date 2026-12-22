@@ -876,13 +876,13 @@ test('Honda improvement measures 683, 684 and 693 (brake operating simulator) co
       /do not prove the repair: a record of measure 661, the words "sensor checked", and the added software/,
       /If the repair is still open, the brake pedal may still come to need more force/, /That is a warning, not a repair/,
       /above the fourth digit from the end stands for measure 683 or 684\. Above the second digit from the end, it only stands for the older measure 661/,
-      /check its serial number for measure 693, however old the car is/, /this project's inference from the dates/, /yellow paint above the second digit from the front/,
+      /check its serial number for measure 693, however old the car is/, /this project's inference from the dates/, /yellow paint above the second character from the front, which is a letter/,
       /ask for the dealer record even if you see the mark or "実施済"/],
     ['ja', /改善対策の届出（リコールではありませんが/, /届出番号: 改-693（2024年6月13日届出）、改-683（2023年12月8日）、改-661（2023年3月31日）/, /アコードCV3では、前の届出は661ではなく662である/,
       /改善が済んだ証拠にならない。661の記録、「センサーは点検済み」という説明、追加したソフト/,
       /ブレーキペダルが重くなる不具合が、これから起こるおそれがある/, /これは知らせるための機能で、修理ではない/,
       /後ろから4番目の数字の上なら、683か684の目印である。後ろから2番目の数字の上なら、前の届出661だけの目印/,
-      /車の古さにかかわらず、693に当てはまるかを、販売店に部品の製造番号で調べてもらう/, /時期の重なりによる本プロジェクトの推測/, /前から2番目の上の黄色いペイント/,
+      /車の古さにかかわらず、693に当てはまるかを、販売店に部品の製造番号で調べてもらう/, /時期の重なりによる本プロジェクトの推測/, /前から2桁目の英字（GP5ならP）の上の黄色いペイント/,
       /目印や「実施済」の表示があっても、販売店の記録を確かめる/]]) {
     const brief = makeBrief(data, { vehicle: '6AA-GB7', year: '2020', market: 'Japan', task: 'buy', lang }, options);
     for (const text of [brief.text, brief.worksheetText]) for (const pattern of patterns) assert.match(text, pattern);
@@ -1225,19 +1225,26 @@ test('every reviewed recall and improvement measure says how to tell a finished 
   }
 });
 test('the marks of finished repairs stand where the drawings of the makers put them', () => {
+  // Honda counts places (桁) from the front of the number, so the letters of the model code count too: there is no "fifth digit".
+  for (const [id, { localized }] of Object.entries(data.entries)) for (const check of [...localized.en.checks, ...localized.ja.checks]) {
+    assert.doesNotMatch(check, /digit from the front|前から\d番目/, id);
+  }
   // The same paint in another place, or on another digit of the chassis number, belongs to another recall.
   for (const [ids, en, ja] of [
     [['honda-fit-gk-gp-fuel-pump', 'honda-freed-gb5-gb8-fuel-pump', 'honda-nbox-jf3-jf4-fuel-pump', 'honda-nwgn-jh-fuel-pump', 'honda-stepwgn-rp-fuel-pump', 'honda-vezel-ru-fuel-pump'],
-      /yellow paint above the fifth digit from the front of the chassis number/, /車台番号の、前から5番目の数字の上に塗った黄色いペイント/],
+      /yellow paint above the fifth character from the front of the chassis number stamped on the car, letters included\. That is the first or the second digit after the hyphen/,
+      /車台番号の、前から5桁目（英字も数える）の上に塗った黄色いペイントである。ハイフンを数えるかどうかは図に書かれていないので、ハイフンの後の1つ目か2つ目の数字の上を見る/],
     [['honda-n-series-egr-pipe'], /yellow paint above the third digit from the end of the chassis number/, /車台番号の、後ろから3番目の数字の上に塗った黄色いペイント/],
     [['honda-fuel-pump-wrong-packing'], /yellow paint above the last digit of the chassis number/, /車台番号の、最後の数字の上に塗った黄色いペイント/],
     [['toyota-prius-zvw50-parking-brake'], /yellow paint to the left of the chassis number/, /車台番号の左側に塗った黄色いペイント/],
-    [['toyota-sienta-170-parking-brake-pillar-clip'], /above the first digit after the hyphen for the parking brake, and at the lower left of the number for the pillar clips/,
-      /パーキングブレーキはハイフンの次の数字の上、ピラーのクリップは番号の左下/],
-    [['toyota-86-subaru-brz-valve-spring'], /yellow paint on the right side of the right strut tower/, /右ストラットタワー（[^）]+）の右側に塗った黄色いペイント/],
-    [['daihatsu-tanto-la600s-brake-booster-corrosion'], /yellow paint above the end of the chassis number.+ Paint below the end belongs to recall 4470/,
-      /末尾の上に塗った黄色いペイントである。末尾の下の黄色いペイントは、4470の目印/],
-    [['mazda-cx5-ke2-injector-seal-oil-strainer'], /white pen on the head of the upper bolt of the lower hinge of the left rear door/, /左後ろのドアの下側のヒンジで、上側のボルトの頭に付ける白いペン/],
+    [['toyota-sienta-170-parking-brake-pillar-clip'], /above the first digit after the hyphen for the parking brake, and at the lower left of the number for the pillar clips\..+4521 to the left of the first character.+5305 at the upper left/,
+      /パーキングブレーキはハイフンの次の数字の上、ピラーのクリップは番号の左下である。.+番号の1文字目の左が4521.+番号の左上が5305/],
+    [['toyota-86-subaru-brz-valve-spring'], /yellow paint on the right side of the right strut tower.+ Yellow paint in front of the same tower is not this mark/,
+      /右ストラットタワー（[^）]+）の右側に塗った黄色いペイントである。同じタワーの前側にある黄色いペイントは、この目印ではない/],
+    [['daihatsu-tanto-la600s-brake-booster-corrosion'], /yellow paint above the end of the chassis number.+4011 .+ on the side that faces the front of the car, 4470 below the end/,
+      /末尾の上に塗った黄色いペイントである。.+4011（[^）]+）は番号の車両前側、4470は末尾の下/],
+    [['mazda-cx5-ke2-injector-seal-oil-strainer'], /white pen on the head of the upper bolt of the lower hinge of the left rear door\. White pen on the lower bolt of the upper hinge of the same door belongs to other/,
+      /左後ろのドアの下側のヒンジで、上側のボルトの頭に付ける白いペンの印である。同じドアの上側のヒンジで、下側のボルトの頭にある白い印は、CX-5の別のリコール/],
     [['nissan-epower-blowby-hose', 'nissan-serena-c27-epower-engine-harness', 'nissan-epower-vcm-cruise-control'],
       /a yellow sticker to the right of the model number plate\. Recalls 5350, 5351 and 5352, filed on the same day, all use it/, /右側に貼る、黄色いシールである。同じ日に届け出られた5350・5351・5352が、どれもこのシールを使う/],
   ]) for (const id of ids) {

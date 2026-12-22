@@ -29,6 +29,12 @@ and examples it is made from the title, so that search results say what the page
     {%- assign metadata = metadata | replace: site.description, own_description -%}
   {%- endif -%}
 {%- endunless -%}
+{%- comment -%} The language is in the file name; without a locale of its own a page gets the one of the site. {%- endcomment -%}
+{%- if page.path contains '.ja.' or page.path contains '/ja/' -%}
+  {%- assign metadata = metadata | replace: 'property="og:locale" content="en_US"', 'property="og:locale" content="ja_JP"' -%}
+{%- elsif page.path contains '.es.' -%}
+  {%- assign metadata = metadata | replace: 'property="og:locale" content="en_US"', 'property="og:locale" content="es_ES"' -%}
+{%- endif -%}
 {%- if page.url contains '/README.html' -%}
   {%- assign alias_url = page.url | absolute_url -%}
   {%- assign preferred_url = page.url | remove: 'README.html' | absolute_url -%}
