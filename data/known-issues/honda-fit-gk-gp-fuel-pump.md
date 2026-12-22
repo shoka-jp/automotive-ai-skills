@@ -37,7 +37,7 @@ Neither the campaign population nor the vehicle's mileage establishes its failur
 - Distinguish "countermeasure part identified," "replacement completed," and "not checked." A chassis-range match alone proves none of these.
 - Keep i-DCD clutch, transmission and software records separate from the fuel-pump remedy, especially on GP5/GP6 hybrids.
 - Recall 5423 lists the Fit in several separate chassis ranges, so have the chassis number checked in Honda's recall lookup or by a dealer. A repair done since 2026-04-01 is shown in the lookup as "実施済" (done). Old parts-supply announcements do not establish today's appointment or completion date.
-- For a repair before April 2026, Honda's drawing shows a mark: yellow paint above the fifth digit from the front of the chassis number stamped on the car. Other Honda recalls use the same paint above other digits, so look at which digit is marked. If the lookup lists recall 5423 without "実施済" and this mark is missing, treat the recall as open until a dealer record proves the repair.
+- For a repair before April 2026, Honda's drawing shows a mark: yellow paint above the fifth character from the front of the chassis number stamped on the car, letters included. That is the first or the second digit after the hyphen, because Honda does not say whether the hyphen counts. Other Honda recalls use the same paint above other characters, so look at which one is marked. If the lookup lists recall 5423 without "実施済" and this mark is missing, treat the recall as open until a dealer record proves the repair.
 
 ```text
 Japan-market 2018 Fit Hybrid GP5: the seller has a transmission repair invoice and says all recalls are done. What pump-identification and completion records should I request for recall 5423?
