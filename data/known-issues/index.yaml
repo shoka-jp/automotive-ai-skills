@@ -1524,3 +1524,30 @@ entries:
     files:
       en: toyota-voxy-noah-esquire-80-fuel-pump.md
       ja: toyota-voxy-noah-esquire-80-fuel-pump.ja.md
+  - id: toyota-voxy-noah-esquire-80-hybrid-pump-front-seats
+    title: Toyota Voxy, Noah and Esquire 80 series — hybrid fuel pump and front seat recall (engine may stall, seatback may fall back while driving)
+    make: Toyota
+    platform: ZWR80G / ZWR80W / ZRR80G / ZRR80W / ZRR85G / ZRR85W
+    models: Voxy, Noah and Esquire of the 80 series (the recall also lists the Alphard and Vellfire Hybrids)
+    years: 2013-2018 (hybrids; front seats of all types 2017-2018; code-specific subranges)
+    severity: critical
+    tags:
+    - fuel-system
+    - fuel-pump
+    - seats
+    - recall
+    - minivan
+    - hybrid
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '4567'
+    filed:
+      '4567': '2019-09-19'
+    source_urls:
+    - https://toyota.jp/recall/2019/0919.html
+    last_verified: '2026-12-23'
+    files:
+      en: toyota-voxy-noah-esquire-80-hybrid-pump-front-seats.md
+      ja: toyota-voxy-noah-esquire-80-hybrid-pump-front-seats.ja.md

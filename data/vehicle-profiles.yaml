@@ -958,7 +958,17 @@ profiles:
   - {code: ZWR80W, years: [2015, 2019]}
   entry_ids:
   - toyota-voxy-noah-esquire-80-fuel-pump
+  - toyota-voxy-noah-esquire-80-hybrid-pump-front-seats
   entry_windows:
+    # 4567 rows: fuel pump of the hybrids, ZWR80G 2013-12-20 to 2018-07-18 and ZWR80W 2015-12-15 to 2018-07-04; front seats
+    # of all six types 2017-04-10 to 2018-05-11.
+    toyota-voxy-noah-esquire-80-hybrid-pump-front-seats:
+    - {code: ZWR80G, years: [2013, 2018]}
+    - {code: ZWR80W, years: [2015, 2018]}
+    - {code: ZRR80G, years: [2017, 2018]}
+    - {code: ZRR80W, years: [2017, 2018]}
+    - {code: ZRR85G, years: [2017, 2018]}
+    - {code: ZRR85W, years: [2017, 2018]}
     # 4683 rows: petrol 2014-09-01 to 2014-12-04. 4830 rows: petrol 2018-06-12 to 2018-12-24, hybrid from 2018-06-25.
     # 5404 rows: petrol 2017-07-07 to 2019-05-23, hybrid 2018-12-25 to 2019-05-20, and 210 petrol cars built 2014-01-15 to
     # 2020-04-30 that may have an affected replacement pump. 119 such pumps, shipped until July 2019, cannot be traced, and

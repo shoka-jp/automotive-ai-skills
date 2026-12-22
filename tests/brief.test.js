@@ -938,6 +938,20 @@ test('the fuel pump recalls of the 80 series tell petrol cars from hybrids and n
   for (const text of [/届出番号: 5404（2023年11月2日届出）、4683（2020年3月4日）\n/, /4830の記録があっても5404の対象かどうかは分からない/, /ハイフンの後の1桁目の下/,
     /4567のことかもしれない/]) assert.match(brief('ZRR85G', '2014', 'ja'), text);
 });
+test('Toyota recall 4567 reaches the hybrid 80 series from 2013, and the petrol cars only for the front seats', () => {
+  const entry = 'toyota-voxy-noah-esquire-80-hybrid-pump-front-seats';
+  const attached = (vehicle, year) => selectReferences(data, { vehicle, year: String(year), market: 'Japan' }).references.some(x => x.id === entry);
+  for (let year = 2013; year <= 2019; year += 1) {
+    assert.equal(attached('DAA-ZWR80G', year), year <= 2018, 'ZWR80G/' + year);
+    assert.equal(attached('DAA-ZWR80W', year), year >= 2015 && year <= 2018, 'ZWR80W/' + year);
+    for (const code of ['ZRR80G', 'ZRR80W', 'ZRR85G', 'ZRR85W']) assert.equal(attached('DBA-' + code, year), year === 2017 || year === 2018, code + '/' + year);
+  }
+  // Two repairs under one number and with one mark: the record has to name both.
+  const brief = lang => makeBrief(data, { vehicle: 'DAA-ZWR80G', year: '2017', market: 'Japan', task: 'buy', lang }, options).text;
+  for (const text of [/Notice IDs: 4567 \(filed 2019-09-19\)/, /it must name the fuel pump and the front seats/, /The lever must go back by itself/,
+    /it does not tell which of the two was done/, /can also mean recall 4830 or 5404/]) assert.match(brief('en'), text);
+  for (const text of [/届出番号: 4567（2019年9月19日届出）/, /燃料ポンプと前席の両方が書かれていなければならない/, /レバーがひとりでに戻り/, /燃料ポンプと前席で同じ目印/]) assert.match(brief('ja'), text);
+});
 test('two-letter type prefixes of older cars are read, but only before a letter', () => {
   // Notice 5920 lists LA-SE3P and UA-GG3P. The code field used to answer that such a code does not match.
   for (const value of ['LA-SE3P', 'la-se3p', 'ＬＡ－ＳＥ３Ｐ']) {

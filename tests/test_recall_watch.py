@@ -302,6 +302,16 @@ class Matching(unittest.TestCase):
         others = [toyota(code, '2018-01-01', '2018-12-31') for code in ('DBA-AGH30W', 'DBA-GRS210', 'DBA-TRH200K', 'DBA-ZRR70W', 'DBA-ZRR75G', '6BA-MZRA90W', '6AA-ZWR90W')]
         self.assertEqual(rw.match_profiles(others, self.profiles), [])
 
+    def test_toyota_4567_rows_match_the_80_series_only(self):
+        # Fuel pump of the hybrids and front seats of all types; the Alphard and Vellfire Hybrids have no profile.
+        toyota = lambda code, start, end: {**self.row(code, start, end), 'maker': 'トヨタ'}
+        rows = [toyota('DAA-ZWR80G', '2013-12-20', '2018-07-18'), toyota('DAA-ZWR80W', '2015-12-15', '2018-07-04'), toyota('DAA-AYH30W', '2014-12-08', '2018-05-09'),
+                toyota('DBA-ZRR80G', '2017-04-10', '2018-05-09'), toyota('DBA-ZRR85G', '2017-04-10', '2018-05-11'),
+                toyota('DBA-ZRR80W', '2017-04-10', '2018-05-10'), toyota('DBA-ZRR85W', '2017-04-10', '2018-05-09')]
+        self.assertEqual({(h['profile'], h['code'], h['overlap']) for h in rw.match_profiles(rows, self.profiles)},
+                         {('voxy-noah-esquire-80', code, True) for code in ('ZWR80G', 'ZWR80W', 'ZRR80G', 'ZRR85G', 'ZRR80W', 'ZRR85W')})
+        self.assertEqual(rw.indexed_campaigns(rw.repo_index())['4567'], ['toyota-voxy-noah-esquire-80-hybrid-pump-front-seats'])
+
     def test_subaru_4612_rows_match_the_e_boxer_profiles_only(self):
         # PCV valve: three rows, two of them with a profile.
         subaru = lambda code, start, end: {**self.row(code, start, end), 'maker': 'スバル'}
