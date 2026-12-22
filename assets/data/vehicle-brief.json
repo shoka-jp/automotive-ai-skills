@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "library_entry_count": 35,
+  "library_entry_count": 36,
   "profiles": [
     {
       "id": "nbox",
@@ -110,11 +110,46 @@
             2023,
             2024
           ]
+        },
+        {
+          "code": "JF6",
+          "years": [
+            2026,
+            2026
+          ]
         }
       ],
       "entry_ids": [
-        "honda-n-series-egr-pipe"
-      ]
+        "honda-n-series-egr-pipe",
+        "honda-n-series-rear-axle-beam"
+      ],
+      "entry_windows": {
+        "honda-n-series-egr-pipe": [
+          {
+            "code": "JF5",
+            "years": [
+              2023,
+              2024
+            ]
+          },
+          {
+            "code": "JF6",
+            "years": [
+              2023,
+              2024
+            ]
+          }
+        ],
+        "honda-n-series-rear-axle-beam": [
+          {
+            "code": "JF6",
+            "years": [
+              2026,
+              2026
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "wagon-r",
@@ -717,13 +752,21 @@
             2019,
             2024
           ]
+        },
+        {
+          "code": "JH4",
+          "years": [
+            2026,
+            2026
+          ]
         }
       ],
       "entry_ids": [
         "honda-nwgn-jh-fuel-pump",
         "honda-n-series-egr-pipe",
         "honda-fuel-pump-wrong-packing",
-        "honda-fuel-pump-recall-rework"
+        "honda-fuel-pump-recall-rework",
+        "honda-n-series-rear-axle-beam"
       ],
       "entry_windows": {
         "honda-nwgn-jh-fuel-pump": [
@@ -808,6 +851,15 @@
             "years": [
               2019,
               2020
+            ]
+          }
+        ],
+        "honda-n-series-rear-axle-beam": [
+          {
+            "code": "JH4",
+            "years": [
+              2026,
+              2026
             ]
           }
         ]
@@ -1539,6 +1591,44 @@
             "5823の販売店の作業記録（ロックナットとパッキンを新品に交換し、指定工具で締め付けたこと）を別に確認する。",
             "型式と製作日を該当する行と照らし合わせる。範囲には対象とならない車両も含まれる。ホンダは使用者にダイレクトメール等で通知するため、対象検索と販売店の記録で確認する。",
             "ガソリンの臭いに気付いたことがあるか、どう対処したかを売主に聞く。燃料の臭いがする車は、試乗の前に点検を受けてもらう。"
+          ]
+        }
+      }
+    },
+    "honda-n-series-rear-axle-beam": {
+      "id": "honda-n-series-rear-axle-beam",
+      "evidence_type": "recall",
+      "campaign_ids": [
+        "5927"
+      ],
+      "source_urls": [
+        "https://www.honda.co.jp/recall/auto/info/261210_5927.html",
+        "https://www.mlit.go.jp/report/press/content/002049652.pdf"
+      ],
+      "last_verified": "2026-12-22",
+      "localized": {
+        "en": {
+          "title": "Honda N-BOX, N-WGN and N-ONE 4WD — rear axle beam weld recall (right rear wheel may tilt)",
+          "path": "data/known-issues/honda-n-series-rear-axle-beam.html",
+          "scope": "- **Vehicles:** All rows in recall 5927 are four-wheel-drive Honda kei cars: N-BOX / N-BOX CUSTOM 6BA-JF6 (8,117 vehicles); N-BOX JOY 6BA-JF6 (1,449); N-WGN / N-WGN CUSTOM 5BA-JH4 (1,109); N-ONE 5BA-JG4 (410). Total 11,085 (3 types, 6 models).\n- **Engines/components:** Suspension: the welds of the rear axle beam fitted to four-wheel-drive cars.\n- **Production window:** 2026-02-27 to 2026-06-12 overall. Listed subranges: N-BOX / N-BOX CUSTOM JF6 2026-02-27 to 2026-06-12, N-BOX JOY JF6 2026-02-27 to 2026-06-10, N-WGN JH4 2026-03-02 to 2026-06-09, N-ONE JG4 2026-02-27 to 2026-06-08. The notice says that the chassis ranges can include vehicles that are not covered.\n- **Markets:** Japan. There is no row for the front-wheel-drive JF5, JH3 or JG3, or for other build dates of the listed types. In addition, 13 rear axle beams shipped as service parts are covered, because the cars they were fitted to could not be identified.",
+          "issue": "On some of these four-wheel-drive cars the strength of the rear axle beam's welds is insufficient, because the welding equipment was not controlled properly. If the car stays in use, vibration while driving can crack the weld until it breaks; in the worst case the right rear wheel tilts and driving stability is impaired.",
+          "checks": [
+            "Enter the chassis number in Honda's recall lookup. According to the notice, a completed car is shown there as \"実施済\" (done).",
+            "Ask for the dealer record and whether the beam's serial number was only checked or the beam was replaced. Both can be a completed remedy.",
+            "Confirm the type and build date: only 6BA-JF6, 5BA-JH4 and 5BA-JG4 cars built from 2026-02-27 to 2026-06-12 are listed, and a chassis number inside a range is not proof that the car is covered.",
+            "If any of these models had its rear axle beam replaced from March 2026 on, for example after an accident, ask the dealer whether one of the 13 service parts was used. Such a car can be outside the listed ranges."
+          ]
+        },
+        "ja": {
+          "title": "ホンダ N-BOX・N-WGN・N-ONE の4WD — リヤアクスルビーム溶接部のリコール（右後輪が傾くおそれ）",
+          "path": "data/known-issues/honda-n-series-rear-axle-beam.ja.html",
+          "scope": "- **車種:** 届出5927の行はすべてホンダの軽自動車の四輪駆動車です。N-BOX／N-BOX CUSTOMの6BA-JF6（8,117台）、N-BOX JOYの6BA-JF6（1,449台）、N-WGN／N-WGN CUSTOMの5BA-JH4（1,109台）、N-ONEの5BA-JG4（410台）。合計11,085台（3型式・6車種）。\n- **エンジン/部位:** 緩衝装置。四輪駆動車のリヤアクスルビームの溶接部。\n- **生産時期:** 全体では2026年2月27日〜6月12日。掲載された区間は、N-BOX／N-BOX CUSTOMのJF6が2026年2月27日〜6月12日、N-BOX JOYのJF6が2026年2月27日〜6月10日、N-WGNのJH4が2026年3月2日〜6月9日、N-ONEのJG4が2026年2月27日〜6月8日です。車台番号の範囲には対象とならない車両も含まれる場合があると書かれています。\n- **仕向け:** 日本。前輪駆動のJF5・JH3・JG3の行や、同じ型式でも製作日が異なる車の行はありません。このほか、交換修理用部品として出荷され、組み付けられた車両を特定できないリヤアクスルビーム13個も対象です。",
+          "issue": "四輪駆動車のリヤアクスルビームにおいて、溶接設備の管理が不適切だったため、溶接部の強度が不足しているものがあります。そのまま使い続けると、走行中の振動などで溶接部に亀裂が入って破断し、最悪の場合、右後輪が傾いて走行安定性を損なうおそれがあります。",
+          "checks": [
+            "ホンダのリコール対象検索に車台番号を入力する。届出の資料によると、改善が済んだ車両は検索結果に「実施済」と表示される。",
+            "販売店の作業記録で、ビームのシリアル番号の確認だけだったのか、ビームを交換したのかを確認する。どちらも改善済みになりうる。",
+            "型式と製作日を確認する。掲載されているのは2026年2月27日〜6月12日に製作された6BA-JF6・5BA-JH4・5BA-JG4だけで、車台番号が範囲内でも対象とは限らない。",
+            "これらの車種で2026年3月以降にリヤアクスルビームを交換したことがある場合（事故の修理など）は、対象の交換修理用部品13個のどれかが使われていないか販売店に確認する。その車は掲載範囲の外でも対象になりうる。"
           ]
         }
       }

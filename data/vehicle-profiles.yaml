@@ -80,8 +80,30 @@ profiles:
     years:
     - 2023
     - 2024
+  # Recall 5927 lists 6BA-JF6 (four-wheel drive) built 2026-02-27 to 2026-06-12.
+  # No reviewed row covers 2025.
+  - code: JF6
+    years:
+    - 2026
+    - 2026
   entry_ids:
   - honda-n-series-egr-pipe
+  - honda-n-series-rear-axle-beam
+  entry_windows:
+    honda-n-series-egr-pipe:
+    - code: JF5
+      years:
+      - 2023
+      - 2024
+    - code: JF6
+      years:
+      - 2023
+      - 2024
+    honda-n-series-rear-axle-beam:
+    - code: JF6
+      years:
+      - 2026
+      - 2026
 - id: wagon-r
   label:
     en: Suzuki Wagon R MH23S
@@ -479,11 +501,18 @@ profiles:
     years:
     - 2019
     - 2024
+  # Recall 5927 lists 5BA-JH4 (four-wheel drive) built 2026-03-02 to 2026-06-09.
+  # No reviewed row covers 2025.
+  - code: JH4
+    years:
+    - 2026
+    - 2026
   entry_ids:
   - honda-nwgn-jh-fuel-pump
   - honda-n-series-egr-pipe
   - honda-fuel-pump-wrong-packing
   - honda-fuel-pump-recall-rework
+  - honda-n-series-rear-axle-beam
   entry_windows:
     # 5423 rows: JH1/JH2 2017-07-07 to 2017-08-21; JH3/JH4 2019-07-04 to 2020-02-27.
     honda-nwgn-jh-fuel-pump:
@@ -537,6 +566,12 @@ profiles:
       years:
       - 2019
       - 2020
+    # 5927 has a JH4 row only (2026 builds).
+    honda-n-series-rear-axle-beam:
+    - code: JH4
+      years:
+      - 2026
+      - 2026
 - id: stepwgn-rp
   label:
     en: Honda Step WGN RP1–RP5
