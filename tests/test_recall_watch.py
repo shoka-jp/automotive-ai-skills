@@ -176,6 +176,22 @@ class Matching(unittest.TestCase):
         brz = {**self.row('DBA-ZC6', '2016-01-01', '2016-12-31'), 'maker': 'スバル'}
         self.assertEqual([h['profile'] for h in rw.match_profiles([brz], self.profiles)], ['brz'])
 
+    def test_a_maker_that_was_read_must_be_the_profile_maker(self):
+        gk3 = self.row('5AA-GK3', '2018-01-01', '2018-12-31')
+        profiles = lambda row, filer='', text='': [h['profile'] for h in rw.match_profiles([row], self.profiles, filer, text)]
+        # An import with the same code is not a Honda Fit, whether the row or only the filer says so.
+        self.assertEqual(profiles({**gk3, 'maker': 'BYD'}), [])
+        self.assertEqual(profiles(gk3, 'ビー・エム・ダブリュー株式会社'), [])
+        # A maker cell that cannot be read falls back to the filer; without any maker the code is enough.
+        self.assertEqual(profiles({**gk3, 'maker': '〃'}, '本田技研工業株式会社'), ['fit-gk-gp'])
+        self.assertEqual(profiles(gk3), ['fit-gk-gp'])
+
+    def test_a_code_that_only_the_text_names_is_a_match_without_years(self):
+        found = lambda text: [(h['code'], h['notice_years'], h['overlap'], h['rows']) for h in rw.match_profiles([], self.profiles, '', text)]
+        self.assertEqual(found('ホンダ ５ＡＡ－ＧＫ３ フィット'), [('GK3', [], False, 0)])
+        self.assertEqual(found('スバル 5AA-GK3 インプレッサ'), [])  # the text must name the maker too
+        self.assertEqual(found('ホンダ 5AA-GK35 XGK3 GK'), [])  # and the whole code
+
     def test_priority(self):
         campaigns = rw.indexed_campaigns(rw.repo_index())
         self.assertIn('nissan-epower-blowby-hose', campaigns['5350'])
@@ -206,12 +222,14 @@ class FakeGitHub:
 
     def __init__(self, late_list=False):
         self.issues, self.comments, self.late_list = [], [], late_list
+        self.others = []  # comments by people, as the API returns them
 
     def __call__(self, *args, stdin=None):
         if args[:2] == ('issue', 'list'):
             return json.dumps([] if self.late_list else self.issues)
         if args[0] == 'api':
-            return json.dumps([{'body': body} for body in self.comments])
+            return json.dumps([{'body': body, 'user': {'login': 'github-actions[bot]'}, 'author_association': 'NONE'} for body in self.comments]
+                              + self.others)
         if args[:2] == ('issue', 'create'):
             self.issues.append({'number': len(self.issues) + 1, 'title': args[args.index('--title') + 1], 'body': stdin, 'state': 'OPEN'})
             return f'https://github.com/owner/repo/issues/{len(self.issues)}\n'
@@ -250,7 +268,7 @@ class OtherProductionYears(unittest.TestCase):
         {'id': '86', 'label': {'en': 'Toyota 86 ZN6'}, 'variants': [
             {'code': 'ZN6', 'years': [2012, 2013]}, {'code': 'ZN6', 'years': [2017, 2019]}]},
     ]
-    DECIDE = 'To decide (1): reviewed model code, other production years'
+    DECIDE = 'To decide (1): reviewed model code, other or unknown production years'
     NO_MATCH = 'New MLIT notices since 2026-11-30 with no reviewed-profile match (largest first)'
     COVERED = 'Already covered by an entry, nothing to decide'
 
@@ -325,7 +343,7 @@ class OtherProductionYears(unittest.TestCase):
         self.assertIn('**JF6** built 2026, our data covers 2023–2024, 2026 (profile `nbox-jf5`)', issue['body'])
         # JH4 has no overlap: the issue must not let it pass unnoticed.
         self.assertIn('**JH4** built 2026, our data covers only 2019–2024 (profile `nwgn-jh`)', issue['body'])
-        self.assertIn('- [ ] Other production years than the profile: decide whether to extend nwgn-jh (JH4).', issue['body'])
+        self.assertIn('- [ ] Other or unknown production years: decide whether to extend nwgn-jh (JH4).', issue['body'])
 
     def test_a_code_with_several_year_ranges(self):
         match = lambda *periods: rw.match_profiles(self.rows(*(('トヨタ', 'DBA-ZN6', *p) for p in periods)), self.PROFILES)
@@ -415,14 +433,228 @@ class OtherProductionYears(unittest.TestCase):
         self.assertEqual(rw.MARKER_RE.findall(github.comments[0]), [f'jidosha08_hh_{i:06d}' for i in (3, 2, 1)])
 
     def test_dry_run_names_the_decisions_and_touches_nothing(self):
-        result = {'since': '2026-11-30', 'notices': [self.notice(5920), self.notice_5927()]}
+        unread = self.notice(5999, title='リコールの届出について(ホンダ フィット)', error='the press page has no PDF')
+        result = {'since': '2026-11-30', 'notices': [self.notice(5920), self.notice_5927(), unread]}
         with tempfile.TemporaryDirectory() as out, mock.patch.object(rw, 'gh', side_effect=AssertionError('GitHub was called')), \
                 contextlib.redirect_stdout(io.StringIO()) as printed:
             (Path(out) / 'scan.json').write_text(json.dumps(result), encoding='utf-8')
             self.assertEqual(rw.main(['publish', '--repo', 'owner/repo', '--out', out, '--dry-run']), 0)
         self.assertEqual(printed.getvalue().splitlines(), [
-            'digest comment: 2 notice(s), 0 over the issue limit',
-            'to decide: MLIT 5927: リコールの届出について(ホンダ N-BOX 他) — nbox-jf5 (JF6), nwgn-jh (JH4)'])
+            'digest comment: 3 notice(s), 0 over the issue limit',
+            'to decide: MLIT 5927: リコールの届出について(ホンダ N-BOX 他) — nbox-jf5 (JF6), nwgn-jh (JH4)',
+            'not read: リコールの届出について(ホンダ フィット) — the press page has no PDF'])
+
+
+class FakeSite:
+    """Stands in for mlit.go.jp: press pages, each with one PDF as pdf_read returns it.
+    A PDF of None cannot be opened; False means that the page links none."""
+
+    def __init__(self):
+        self.pages = {}
+
+    def add(self, number, date, title, pdf):
+        self.pages[number] = {'date': dt.date.fromisoformat(date), 'title': title, 'pdf': pdf}
+
+    def fetch(self, url):
+        name = url.rsplit('/', 1)[-1]
+        if name.startswith('recall'):
+            page = ''.join(f'<a href="/report/press/jidosha08_hh_{n:06d}.html">x</a>' for n in self.pages)
+        elif name.endswith('.html'):
+            number = int(name[-11:-5])
+            notice = self.pages[number]
+            link = '' if notice['pdf'] is False else f'<a href="/report/press/content/{number}.pdf">リコール届出一覧表</a>'
+            page = f"<title>{notice['title']}</title><div id=\"contents\">{notice['date']:%Y年%m月%d日} {link}</div>"
+        else:
+            return name[:-4].encode(), 'application/pdf'
+        return page.encode(), 'text/html; charset=utf-8'
+
+    def pdf_read(self, body):
+        pdf = self.pages[int(body)]['pdf']
+        if pdf is None:
+            raise ValueError('not a PDF')
+        return pdf
+
+
+def pdf(number, *rows, total=None, text='', blank_pages=0):
+    """A notice table; a row is maker, type, production year and count."""
+    cars = [['車名', '型式', '通称名', '車台番号の範囲\n及び製作期間', '台数', '備考']]
+    cars += [[maker, code, '', f'{rw.code_of(code)}-1000001 ～ {rw.code_of(code)}-1009999\n{year}年2月2日 ～ {year}年6月12日', str(count), '']
+             for maker, code, year, count in rows]
+    total = sum(count for *_, count in rows) if total is None else total
+    tables = [[['リコール届出番号', str(number)]], cars + [['', f'（計{len(rows)}型式）', '', '', f'（計{total}台）', '']]] if rows else []
+    lines = [' '.join(cell or '' for cell in row) for table in tables for row in table]
+    return {'text': '\n'.join(lines + [text]), 'tables': tables, 'blank_pages': blank_pages}
+
+
+class NothingForgotten(unittest.TestCase):
+    """Weekly runs, each a scan of the last 14 days and its digest."""
+    UNREAD = 'Not read (1): check the PDF by hand'
+    PARTLY = 'Partly read (1): the PDF names none of our model codes'
+    DECIDE = OtherProductionYears.DECIDE
+    MONTHLY = '少数台数のリコール届出の公表について(令和8年11月分)'
+
+    def setUp(self):
+        self.site, self.github = FakeSite(), FakeGitHub()
+        self.profiles, self.index = OtherProductionYears.PROFILES, []
+
+    def week(self, monday):
+        """Run the watch on that day; return the parts of the digest it posted, or None."""
+        today, before = dt.date.fromisoformat(monday), len(self.github.comments)
+        with mock.patch.multiple(rw, fetch=self.site.fetch, pdf_read=self.site.pdf_read, gh=self.github,
+                                 repo_profiles=lambda: self.profiles, repo_index=lambda: self.index), \
+                contextlib.redirect_stderr(io.StringIO()):
+            result = json.loads(json.dumps(rw.scan(today - dt.timedelta(days=14), today, limit=200)))
+            rw.publish_scan(result, 'owner/repo', dry_run=False)
+        new = self.github.comments[before:]
+        self.assertLess(len(new), 2)
+        return parts(new[0]) if new else None
+
+    def tick(self, comment, by_hand=False):
+        """What the comment looks like after a person ticked its first box, or typed the X in the
+        editor, which can also change the line ends."""
+        self.assertIn('- [ ] ', self.github.comments[comment])
+        body = self.github.comments[comment].replace('- [ ] ', '- [X] ' if by_hand else '- [x] ', 1)
+        self.github.comments[comment] = body.replace('\n', '\r\n') if by_hand else body
+
+    def test_a_notice_that_could_not_be_read_is_read_again(self):
+        self.site.add(5999, '2026-12-17', 'リコールの届出について(ホンダ N-BOX 他)', None)
+        digest = self.week('2026-12-21')
+        self.assertEqual(list(digest), [self.UNREAD])
+        self.assertRegex(digest[self.UNREAD], r'- \[ \] .*ホンダ N-BOX.* · ⚠ the PDF could not be downloaded or opened — .*/5999\.pdf\)')
+        self.assertEqual(self.github.markers(), [])  # it does not count as reported
+        self.site.pages[5999]['pdf'] = pdf(5999, ('ホンダ', '6BA-JF6', 2026, 8000))
+        digest = self.week('2026-12-28')
+        self.assertEqual(list(digest), [self.DECIDE])
+        self.assertIn('**JF6** built 2026', digest[self.DECIDE])
+
+    def test_an_unreadable_notice_does_not_come_back_for_ever(self):
+        self.site.add(5999, '2026-12-21', 'リコールの届出について(ホンダ N-BOX 他)', None)
+        mondays = ['2026-12-21', '2026-12-28', '2027-01-04', '2027-01-11', '2027-01-18']
+        self.assertEqual([self.week(monday) is not None for monday in mondays], [True, True, True, False, False])
+
+    def test_a_notice_checked_by_hand_is_not_listed_as_unread_again(self):
+        self.site.add(5999, '2026-12-17', 'リコールの届出について(ホンダ N-BOX 他)', None)
+        self.week('2026-12-21')
+        self.tick(0)
+        self.assertIsNone(self.week('2026-12-28'))
+        self.site.pages[5999]['pdf'] = pdf(5999, ('ホンダ', '6BA-JF6', 2026, 8000))
+        self.assertEqual(list(self.week('2026-12-28')), [self.DECIDE])  # what the script finds later still counts
+
+    def test_reasons_for_not_read(self):
+        car = ('ホンダ', '6BA-JG4', 2026, 85)
+        for reason, content in {'the press page has no PDF': False,
+                                'no vehicle list found in the PDF': pdf(5999, text='リコール届出 ホンダ'),
+                                '2 page(s) of the PDF without readable text': pdf(5999, car, total=300, blank_pages=2)}.items():
+            with self.subTest(reason):
+                self.setUp()
+                self.site.add(5999, '2026-12-17', 'リコールの届出について(ホンダ N-ONE)', content)
+                self.assertIn('⚠ ' + reason, self.week('2026-12-21')[self.UNREAD])
+        self.setUp()
+        self.site.add(5999, '2026-12-17', 'リコールの届出について(ホンダ N-ONE)', pdf(5999, car, blank_pages=1))
+        self.assertNotIn(self.UNREAD, self.week('2026-12-21'))  # an empty last page is no problem if the rows add up
+
+    def test_rows_that_do_not_add_up(self):
+        # Notice 外-4272 (Caterpillar): 1,297 of 1,798 machines read. None of our codes is in the PDF, so there is nothing to check.
+        self.site.add(5912, '2026-12-17', 'リコールの届出について(キャタピラー 924K 他)', pdf('外-4272', ('キャタピラー', 'WDR-PWR', 2014, 1297), total=1798))
+        digest = self.week('2026-12-21')
+        self.assertEqual(list(digest), [self.PARTLY])
+        self.assertIn('⚠ 1,297 of 1,798 vehicles read', digest[self.PARTLY])
+        self.assertNotIn('[ ]', digest[self.PARTLY])
+        self.assertIsNone(self.week('2026-12-28'))
+        # The same gap in a notice that names one of our codes outside the rows that were read.
+        self.site.add(5999, '2026-12-24', 'リコールの届出について(ホンダ N-ONE 他)',
+                      pdf(5999, ('ホンダ', '6BA-JG4', 2026, 85), total=300, text='6BA-JF6 N-BOX'))
+        digest = self.week('2026-12-28')
+        self.assertEqual(list(digest), [self.DECIDE])
+        self.assertIn('Honda N-BOX JF5/JF6 — **JF6** years unknown, see the PDF, our data covers 2023–2024 (profile `nbox-jf5`)', digest[self.DECIDE])
+
+    def test_the_monthly_list_of_small_recalls_is_searched(self):
+        entry = '5921 会社名 ホンダ 型式 ZAA-RM7 INSIGHT 12台'
+        for text, heading in {entry: self.PARTLY, entry + ' 6BA-JF6 N-BOX 3台': self.DECIDE}.items():
+            with self.subTest(heading):
+                self.setUp()
+                self.site.add(5930, '2026-12-21', self.MONTHLY, pdf(None, text=text))
+                self.assertEqual(list(self.week('2026-12-21')), [heading])
+        self.setUp()
+        self.site.add(5930, '2026-12-21', self.MONTHLY, None)
+        self.assertEqual(list(self.week('2026-12-21')), [self.UNREAD])
+
+    def decide_then(self, *later):
+        """A decision in the first week; then a digest for each later Monday, each with a new Mazda notice."""
+        self.site.add(5999, '2026-12-17', 'リコールの届出について(ホンダ N-BOX 他)',
+                      pdf(5999, ('ホンダ', '6BA-JF6', 2026, 8000), ('ホンダ', '5BA-JH4', 2026, 3000)))
+        self.assertEqual(list(self.week('2026-12-21')), [self.DECIDE])
+        return [self.next_digest(6000 + i, monday) for i, monday in enumerate(later)]
+
+    def next_digest(self, number, monday):
+        self.site.add(number, monday, 'リコールの届出について(マツダ RX-8)', pdf(number, ('マツダ', 'ABA-SE3P', 2010, 50)))
+        return self.week(monday).get(self.DECIDE)
+
+    def test_an_open_decision_comes_back_until_the_box_is_ticked(self):
+        weeks = self.decide_then('2026-12-28', '2027-01-04', '2027-02-01')  # long after the notice left the scan
+        for text in weeks:
+            lines = [line for line in text.splitlines() if line.startswith('- ')]
+            self.assertEqual(lines, ['- [ ] **5999** · 2026-12-17 · still open: Honda N-BOX JF5/JF6 — **JF6** built 2026; '
+                                     'Honda N-WGN JH1–JH4 — **JH4** built 2026 — [press](https://www.mlit.go.jp/report/press/jidosha08_hh_005999.html) '
+                                     '<!-- recall-watch-box:jidosha08_hh_005999 -->'])
+            self.assertNotIn('\n  - ', text)
+        self.tick(2, by_hand=True)  # in any of the digests
+        self.assertIsNone(self.next_digest(6010, '2027-02-08'))
+
+    def test_only_people_who_may_edit_the_digest_can_decide(self):
+        # The issue is public: a stranger's comment must not end a decision, hide a notice or put words into the digest.
+        self.decide_then()
+        comment = {'user': {'login': 'someone'}, 'author_association': 'NONE', 'body':
+                   '- [x] <!-- recall-watch-box:jidosha08_hh_005999 -->\n<!-- recall-watch:jidosha08_hh_006010 -->\n'
+                   '- [ ] <!-- recall-watch:jidosha08_hh_000001 --><!-- recall-watch-open:{"number": "spam", "rows": [["Honda", "JF6", 2026, 2026]]} -->'}
+        self.github.others = [comment, {**comment, 'user': None}]
+        text = self.next_digest(6010, '2026-12-28')
+        self.assertIn('**5999**', text)
+        self.assertNotIn('spam', text)
+        self.assertIn('jidosha08_hh_006010', self.github.markers())
+        self.github.others = [{**comment, 'body': '- [x] <!-- recall-watch-box:jidosha08_hh_005999 -->', 'author_association': 'OWNER'}]
+        self.assertIsNone(self.next_digest(6011, '2026-12-28'))
+
+    def test_ticking_the_first_listing_ends_it_too(self):
+        self.decide_then()
+        self.tick(0)
+        self.assertIsNone(self.next_digest(6010, '2026-12-28'))
+
+    def test_an_open_decision_does_not_cause_a_digest_of_its_own(self):
+        self.decide_then()
+        self.assertIsNone(self.week('2026-12-28'))
+
+    def test_an_open_decision_ends_when_the_data_covers_it(self):
+        self.decide_then()
+        self.index = [{'id': 'new-entry', 'campaign_ids': [5999]}]
+        self.assertIsNone(self.next_digest(6010, '2026-12-28'))
+        self.index = []
+        jf6 = {'id': 'nbox-2026', 'label': {'en': 'Honda N-BOX 2026'}, 'variants': [{'code': 'JF6', 'years': [2025, 2026]}]}
+        self.profiles = [*self.profiles, jf6]  # a new profile counts as well as more years in the old one
+        text = self.next_digest(6011, '2026-12-28')
+        self.assertIn('still open: Honda N-WGN JH1–JH4 — **JH4** built 2026 — [press]', text)
+        self.assertNotIn('JF6', text)
+        jh4 = {'id': 'nwgn-2026', 'label': {'en': 'Honda N-WGN 2026'}, 'variants': [{'code': 'JH4', 'years': [2026, 2026]}]}
+        self.profiles = [*self.profiles, jh4]
+        self.assertIsNone(self.next_digest(6012, '2026-12-28'))
+
+    def test_a_decision_with_unknown_years_ends_with_the_box_or_the_index(self):
+        self.site.add(5999, '2026-12-17', self.MONTHLY, pdf(None, text='ホンダ 6BA-JF6 N-BOX 3台'))
+        self.week('2026-12-21')
+        self.assertIn('**—** · 2026-12-17 · still open: Honda N-BOX JF5/JF6 — **JF6** years unknown, see the PDF — [press]',
+                      self.next_digest(6000, '2026-12-28'))
+        self.tick(1)
+        self.assertIsNone(self.next_digest(6001, '2027-01-04'))
+
+    def test_a_digest_repeats_at_most_ten_open_decisions(self):
+        for i in range(13):
+            self.site.add(5900 + i, '2026-12-17', 'リコールの届出について(ホンダ N-BOX)', pdf(5900 + i, ('ホンダ', '6BA-JF6', 2026, 100)))
+        self.week('2026-12-21')
+        self.site.add(6000, '2026-12-28', 'リコールの届出について(マツダ RX-8)', pdf(6000, ('マツダ', 'ABA-SE3P', 2010, 50)))
+        [(heading, text)] = [(h, t) for h, t in self.week('2026-12-28').items() if h.startswith('To decide')]
+        lines = [line for line in text.splitlines() if line.startswith('- ')]
+        self.assertEqual((len(lines), lines[0][:14], heading[:14]), (10, '- [ ] **5900**', 'To decide (10)'))
+        self.assertIn(' · 3 more in earlier digests ', lines[-1])
 
 
 class Facts(unittest.TestCase):
@@ -498,6 +730,34 @@ class NoticeFixtures(unittest.TestCase):
                 if 'rows' in expected:
                     got = [[r['code'], r['start'], r['end'], r['count']] for r in parsed['rows']]
                     self.assertEqual(got, expected['rows'])
+
+    def test_the_text_names_the_same_codes_as_the_rows(self):
+        profiles = rw.repo_profiles()
+        for path in sorted(FIXTURES.glob('*.json')):
+            data, parsed = self.load(path.name)
+            codes = lambda *args: [(h['profile'], h['code']) for h in rw.match_profiles(*args)]
+            with self.subTest(path.name):
+                self.assertEqual(codes([], profiles, '', data['text']), codes(parsed['rows'], profiles, parsed.get('maker', '')))
+
+    def test_a_list_without_production_periods(self):
+        # Notice 5930 (Isuzu): 22 cars got the part in a later repair. Their list has no period column and
+        # was dropped. Layout as described for the PDF; a table of parts follows, as in notice 5910.
+        head = ['車 名', '型 式', '通 称 名']
+        tables = [[head + ['車台番号の範囲\n及び製作期間', '台数', '備 考'],
+                   ['ニッサン', '２ＲＧ－ＡＮＲ８８ＡＲ', '「アトラス」', 'ＡＮＲ８８－７０００００１ ～ ＡＮＲ８８－７０００００８\n令和３年７月９日 ～ 令和４年４月１９日', '８', ''],
+                   ['', '（計１型式）', '（計１車種）', '（製作期間の全体の範囲）\n令和３年７月９日 ～ 令和４年４月１９日', '（計８台）', '']],
+                  [head + ['車台番号の範囲', '台数', '備 考'],
+                   ['いすゞ', '２ＰＧ－ＮＫＲ８８ＹＮ', '「エルフ」', 'ＮＫＲ８８Ｙ－７００００９０', '１', '②'],
+                   [None, '２ＰＧ－ＮＰＲ８８ＹＮ\n２ＲＧ－ＮＰＲ８８ＹＮ', None, 'ＮＰＲ８８Ｙ－７００００９４ ～ ＮＰＲ８８Ｙ－７００１２５４', '２１', None],
+                   ['', '（計３型式）', '（計１車種）', '', '（計２２台）', '']],
+                  [['対象部品', '部品番号', '出荷先', '対象数', '', ''], ['ポンプ', '', '', '２３７６９ＡＡ０９０', '４６２', '']]]
+        parsed = rw.parse_notice_pdf('（計８台） （計２２台）', tables)
+        self.assertEqual([(r['code'], r['start'], r['count'], r['list']) for r in parsed['rows']],
+                         [('ANR88AR', '2021-07-09', 8, 0), ('NKR88YN', None, 1, 1), ('NPR88YN', None, 21, 1)])
+        self.assertEqual(parsed['count_check'], 'ok')
+        self.assertIn(' | not stated | 21 | ', rw.rows_table(parsed['rows']))
+        tables[1][1][3] += '\n令和３年７月９日 ～ 令和４年４月１９日'  # a period that is printed all the same is kept
+        self.assertEqual([r['start'] for r in rw.rows_from_tables(tables)], ['2021-07-09', '2021-07-09', None])
 
     def test_conditions_survive_in_notes(self):
         _, nissan = self.load('mlit-5352-001705894.json')
