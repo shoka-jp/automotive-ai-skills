@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "library_entry_count": 75,
+  "library_entry_count": 76,
   "profiles": [
     {
       "id": "nbox",
@@ -288,6 +288,7 @@
       ],
       "entry_ids": [
         "daihatsu-tanto-la600s-brake-booster-corrosion",
+        "daihatsu-tanto-la600s-shift-cable",
         "daihatsu-tanto-la600s-rear-brake-adjuster"
       ],
       "entry_windows": {
@@ -304,6 +305,22 @@
             "years": [
               2013,
               2016
+            ]
+          }
+        ],
+        "daihatsu-tanto-la600s-shift-cable": [
+          {
+            "code": "LA600S",
+            "years": [
+              2013,
+              2014
+            ]
+          },
+          {
+            "code": "LA610S",
+            "years": [
+              2013,
+              2014
             ]
           }
         ],
@@ -5892,6 +5909,51 @@
             "ブレーキの感触に異常があれば、試乗前に整備工場へ安全な搬送方法を相談する。",
             "車のほかの場所の錆は別の問題で、ブレーキブースタの状態を示すものではない。",
             "このリコールに載っているタントは、2016年10月4日までに作られた車である。2016年11月〜2017年5月に作られた車は、同じ日に届け出られた4470（後輪ドラムブレーキの自動調整機構）の対象になりうる。「ブレーキのリコール」というだけでなく、届出番号を聞く。"
+          ]
+        }
+      }
+    },
+    "daihatsu-tanto-la600s-shift-cable": {
+      "id": "daihatsu-tanto-la600s-shift-cable",
+      "severity": "critical",
+      "evidence_type": "recall",
+      "campaign_ids": [
+        "3697"
+      ],
+      "source_urls": [
+        "https://www.daihatsu.co.jp/info/recall/99237.htm"
+      ],
+      "last_verified": "2026-12-23",
+      "filed": {
+        "3697": "2015-12-03"
+      },
+      "localized": {
+        "en": {
+          "title": "Daihatsu Tanto LA600S/LA610S built up to April 2014 — shift cable recall (car may move off unintentionally)",
+          "path": "data/known-issues/daihatsu-tanto-la600s-shift-cable.html",
+          "scope": "- **Vehicles:** Recall 3697 (filed 2015-12-03) covers 128,866 cars, all of them Tantos: DBA-LA600S (107,118) and DBA-LA610S (21,748).\n- **Engines/components:** Automatic transmission: the cable that carries the movement of the shift lever to the gearbox, at its holder just below the lever.\n- **Production window:** LA600S 2013-09-26 to 2014-04-14, chassis numbers LA600S-0000073 to LA600S-0108679. LA610S 2013-09-27 to 2014-04-14, LA610S-0000063 to LA610S-0022087. Daihatsu notes that the ranges include cars that are not covered, and that the production period differs from the time of purchase.\n- **Markets:** Japan. Tantos built after 2014-04-14 have no row.",
+          "issue": "The gearbox can be in another position than the shift lever shows. At worst, the car starts to move although the driver does not intend it.\n\nThe link between the two is a cable. On some cars it was not pushed all the way into its holder when the car was built, and it can slip out. From then on, the lever moves, but the gearbox no longer follows.",
+          "checks": [
+            "First, enter the chassis number in Daihatsu's recall lookup and look for recall 3697, which lists Tantos built from 26 September 2013 to 14 April 2014. As long as there is no proof that it was done, do not rely on P: the gearbox can be in another position than the shift lever shows, and the car can start to move. Put the parking brake on every time before you leave the car. If the recall is open, the work is free. The advice is this project's.",
+            "If the car does not do what the shift lever says, for example creeps in N or P or does not move off in D, keep your foot on the brake pedal, put the parking brake on and switch the engine off. Do not drive on, and have a dealer check the car. This is this project's advice.",
+            "A gearbox that follows the lever at the viewing does not prove that recall 3697 was done, because the cable can slip out later.",
+            "Ask for the dealer record with the number 3697. The dealer checks how the cable sits and corrects it if necessary; no new part is needed, so there may be nothing to see on the bill.",
+            "The marks depend on the date of the repair. Up to October 2020, a finished car got two: a sticker with the number 3697 in the driver's door opening, near the door striker, and yellow paint on the right (the vehicle's right) of the place inside the cabin where the chassis number is stamped. Repairs from November 2020 on left only the paint. For a repair done since 2026-04-01, Daihatsu uses \"実施済\" (done) in its lookup instead. Yellow paint above the end of the same number belongs to recall 4471 (brake booster).",
+            "Go by the build date and not by the year of purchase or first registration. A chassis number inside a range is not proof that the car is covered."
+          ]
+        },
+        "ja": {
+          "title": "ダイハツ タント LA600S/LA610S（2014年4月までに製作） — シフトケーブルのリコール（意図せず車が動き出すおそれ）",
+          "path": "data/known-issues/daihatsu-tanto-la600s-shift-cable.ja.html",
+          "scope": "- **車種:** リコール3697（2015年12月3日届出）の対象は128,866台で、すべてタントです。DBA-LA600Sが107,118台、DBA-LA610Sが21,748台です。\n- **エンジン/部位:** 自動変速機。シフトレバーの動きを変速機に伝えるケーブルの、レバーのすぐ下にある取り付け部分。\n- **生産時期:** LA600Sは2013年9月26日〜2014年4月14日で、車台番号はLA600S-0000073〜LA600S-0108679です。LA610Sは2013年9月27日〜2014年4月14日で、LA610S-0000063〜LA610S-0022087です。範囲に対象でない車も含まれることと、製作期間が購入の時期と違うことは、ダイハツのページに注記があります。\n- **仕向け:** 日本。2014年4月15日以降に作られたタントは載っていません。",
+          "issue": "シフトレバーの位置と、変速機の実際の状態が食い違うおそれがあります。最悪の場合、運転する人が意図しないのに車が動き出します。\n\nレバーと変速機は、ケーブルでつながっています。このケーブルが、車を組み立てたときに取り付け部分の奥まで差し込まれていない車があり、外れることがあります。外れると、レバーを動かしても変速機はついてきません。",
+          "checks": [
+            "まず、ダイハツのリコール等情報対象車両検索に車台番号を入力し、リコール3697を探す。対象は、2013年9月26日〜2014年4月14日に作られたタントである。済んだ証拠を見るまでは、Pに入れただけで安心しない。変速機がシフトレバーの位置と違う状態になり、車が動き出すおそれがある。車を離れる前に、必ず駐車ブレーキをかける。未実施なら、作業は無料である。どうするかは、本プロジェクトの助言である。",
+            "NやPに入れたのに進む、Dに入れたのに走り出さないなど、車がシフトレバーのとおりに動かないときは、ブレーキペダルを踏んだまま駐車ブレーキをかけ、エンジンを切る。走り続けず、販売店で点検を受ける。これは本プロジェクトの助言である。",
+            "現車確認でシフトレバーのとおりに動いても、リコール3697が済んだ証拠にはならない。ケーブルは後から外れることもある。",
+            "3697の番号が入った販売店の記録を求める。作業は、ケーブルの差し込み具合の確認と、必要なときの手直しである。新しい部品は使わないので、明細に何も載っていないこともある。",
+            "目印は、改善した時期で違う。2020年10月までの改善では2つ付く。運転席側のドア開口部で、ドアストライカーの近くに貼るNo.3697のステッカーと、車内で車台番号が打刻されている場所の右側（車の前を向いて右）に塗る黄色いペイントである。2020年11月以降の改善では、ペイントだけになる。2026年4月1日以降の改善では、ペイントの代わりに、ダイハツの検索結果の「実施済」が目印になる。同じ番号の、末尾の上にある黄色いペイントは、リコール4471（ブレーキ倍力装置）の目印である。",
+            "購入した年や初度登録年ではなく、製作日で判断する。車台番号が範囲内でも、対象とは限らない。"
           ]
         }
       }

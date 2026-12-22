@@ -187,6 +187,7 @@ profiles:
     - 2017
   entry_ids:
   - daihatsu-tanto-la600s-brake-booster-corrosion
+  - daihatsu-tanto-la600s-shift-cable
   - daihatsu-tanto-la600s-rear-brake-adjuster
   entry_windows:
     # 4471 rows: LA600S 2013-09-26 to 2016-10-04, LA610S 2013-09-27 to 2016-10-04.
@@ -199,6 +200,10 @@ profiles:
       years:
       - 2013
       - 2016
+    # 3697 rows: LA600S 2013-09-26 to 2014-04-14, LA610S 2013-09-27 to 2014-04-14.
+    daihatsu-tanto-la600s-shift-cable:
+    - {code: LA600S, years: [2013, 2014]}
+    - {code: LA610S, years: [2013, 2014]}
     # 4470 rows: LA600S 2016-11-02 to 2017-05-18, LA610S 2016-11-08 to 2017-05-30.
     daihatsu-tanto-la600s-rear-brake-adjuster:
     - code: LA600S

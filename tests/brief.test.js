@@ -1272,6 +1272,19 @@ test('Daihatsu recall 4470 (Tanto rear drum brake adjuster) covers 2016 and 2017
   for (const text of [/届出番号: 4471/, /届出番号: 4470/, /2019年4月11日届出/, /No\.4470のステッカー/, /同じ日に届け出られた4471と取り違えない/,
     /「ブレーキのリコール」というだけでなく、届出番号を聞く/]) assert.match(ja.text, text);
 });
+test('Daihatsu recall 3697 (Tanto shift cable) covers 2013 and 2014 builds, and says first that P alone is no protection', () => {
+  const entry = 'daihatsu-tanto-la600s-shift-cable';
+  const at = (vehicle, year, market = 'Japan') => place(selectReferences(data, { vehicle, year: String(year), market }), entry);
+  // Rows: LA600S 2013-09-26 to 2014-04-14, LA610S from 2013-09-27.
+  for (const vehicle of ['DBA-LA600S', 'DBA-LA610S', 'Tanto', 'タント']) for (let year = 2012; year <= 2017; year += 1) assert.equal(at(vehicle, year), rowYears(2013, 2014, year), vehicle + '/' + year);
+  assert.equal(at('DBA-LA600S', 2014, 'other'), null);
+  const { en: enEntry, ja: jaEntry } = data.entries[entry].localized;
+  assert.match(enEntry.checks[0], /^First, enter the chassis number .* look for recall 3697.* do not rely on P.* Put the parking brake on every time before you leave the car/);
+  assert.match(jaEntry.checks[0], /^まず、ダイハツのリコール等情報対象車両検索に車台番号を入力し、リコール3697を探す。.*Pに入れただけで安心しない。.*必ず駐車ブレーキをかける/);
+  const brief = lang => makeBrief(data, { vehicle: 'DBA-LA600S', year: '2014', market: 'Japan', task: 'buy', lang }, options).text;
+  for (const text of [/Notice IDs: 3697 \(filed 2015-12-03\)/, /creeps in N or P or does not move off in D/, /A gearbox that follows the lever at the viewing does not prove that recall 3697 was done/, /a sticker with the number 3697/]) assert.match(brief('en'), text);
+  for (const text of [/届出番号: 3697（2015年12月3日届出）/, /シフトレバーのとおりに動いても、リコール3697が済んだ証拠にはならない/, /No\.3697のステッカー/]) assert.match(brief('ja'), text);
+});
 test('Toyota recall 4522 (DC-DC converter) covers the hybrid Aqua and Sienta built in 2018 only', () => {
   const entry = 'toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter';
   const select = (vehicle, year, market = 'Japan') => selectReferences(data, { vehicle, year: String(year), market });
