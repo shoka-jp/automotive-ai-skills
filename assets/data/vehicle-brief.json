@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "library_entry_count": 49,
+  "library_entry_count": 50,
   "profiles": [
     {
       "id": "nbox",
@@ -1795,10 +1795,20 @@
       "entry_ids": [
         "mazda-rx8-atenza-fuel-tank-pump-ring",
         "mazda-rx8-se3p-fuel-pump-ball-joint",
+        "mazda-rx8-atenza-gg-gy-takata-airbags",
         "mazda-rx8-atenza-cx7-airbag-inflator"
       ],
       "entry_windows": {
         "mazda-rx8-se3p-fuel-pump-ball-joint": [
+          {
+            "code": "SE3P",
+            "years": [
+              2003,
+              2008
+            ]
+          }
+        ],
+        "mazda-rx8-atenza-gg-gy-takata-airbags": [
           {
             "code": "SE3P",
             "years": [
@@ -1898,6 +1908,7 @@
       ],
       "entry_ids": [
         "mazda-rx8-atenza-fuel-tank-pump-ring",
+        "mazda-rx8-atenza-gg-gy-takata-airbags",
         "mazda-rx8-atenza-cx7-airbag-inflator"
       ],
       "entry_windows": {
@@ -3797,6 +3808,62 @@
             "「燃料漏れのリコールは済んでいる」は、3916のことかもしれない。車台番号の範囲は4045の(1)と同じだが、交換するのはポンプリングで、燃料ポンプではない。1489の可能性もある。この届出には、エンジン制御コンピューターの不具合で燃料タンクが熱で傷むという、別の内容もあった。",
             "売られた年ではなく、車台番号で判断する。番号が範囲内でも、対象とは限らない。",
             "助手席エアバッグは別の問題。資料を分けているリコール5920も確認する。"
+          ]
+        }
+      }
+    },
+    "mazda-rx8-atenza-gg-gy-takata-airbags": {
+      "id": "mazda-rx8-atenza-gg-gy-takata-airbags",
+      "evidence_type": "recall",
+      "campaign_ids": [
+        "3580",
+        "3585",
+        "3769",
+        "4594",
+        "4595"
+      ],
+      "source_urls": [
+        "https://www2.mazda.co.jp/service/recall/ra/20150604213/",
+        "https://www2.mazda.co.jp/service/recall/ra/20191029001/",
+        "https://www2.mazda.co.jp/service/recall/ra/20191029002/",
+        "https://www2.mazda.co.jp/service/recall/ra/20150522106/",
+        "https://www2.mazda.co.jp/service/recall/ra/20160219107/",
+        "https://www2.mazda.co.jp/service/recall/oa/20170918004/"
+      ],
+      "last_verified": "2026-12-23",
+      "localized": {
+        "en": {
+          "title": "Mazda RX-8 SE3P and Atenza GG/GY — Takata airbag recalls for driver and passenger (inflator may break)",
+          "path": "data/known-issues/mazda-rx8-atenza-gg-gy-takata-airbags.html",
+          "scope": "- **Vehicles:** There are five recalls here; the airbag and the build date decide which one applies. For the driver's airbag, recall 3585 (filed 2015-06-04) covers 72,949 cars: RX-8 LA-/ABA-SE3P (32,784) and Atenza LA-/UA- GG3P (2,972), GG3S (12,598), GGEP (3,392), GGES (1,574), GY3W (17,733) and GYEW (1,896). Later Atenzas with the same six codes are in recalls 3580 (filed 2015-05-22; 9,975 Atenzas) and 3769 (filed 2016-02-19; 9,016 Atenzas), which also list vans and trucks. For the passenger airbag, recall 4594 (filed 2019-10-31) covers 23,610 cars: RX-8 LA-SE3P (72) and Atenza GG3P (2,165), GG3S (7,376), GGEP (2,350), GGES (947), GY3W (9,577) and GYEW (1,123). Recall 4595 (filed 2019-10-31) covers 9,669 later Atenzas. These two are only for cars that got a Takata inflator without a drying agent in an earlier recall.\n- **Engines/components:** Airbag system: the inflators of the driver's airbag and of the front passenger's airbag.\n- **Production window:** RX-8: 2003-02-14 to 2008-02-16 for recall 3585, and 2003-02-15 to 2003-06-27 for recall 4594. Atenza, driver's side: 2002-03-01 to 2005-05-17 for 3585, 2005-05-12 to 2006-03-31 for 3580, and 2006-04-03 to 2007-11-16 for 3769. Atenza, passenger's side: 2002-03-01 to 2005-05-17 for 4594, and 2005-05-12 to 2007-11-16 for 4595. Within these dates, each code has its own. Mazda's page for recall 3585 notes that the chassis ranges include cars that are not covered, and that the production period differs from the time of purchase.\n- **Markets:** Japan.",
+          "issue": "The inflator is the part that makes the gas for an airbag. Its container may break at the moment the airbag opens (the notice for recall 3580 speaks of abnormal pressure in it), and recall 3585 warns that flying parts can then injure the people in the car. Recall 3585 names no cause, and recalls 3580 and 3769 say that it is not known. Recalls 4594 and 4595 do explain it: moisture, together with temperatures that go up and down for years, can degrade the agent that makes the gas.\n\nOne finished Takata recall does not settle the others. The driver's airbag has recalls of its own. On the passenger's side, some inflators that were fitted as the remedy of a first recall were Takata parts too, and they are recalled again: under 4594 or 4595 if they have no drying agent, under 5920 if they have one.",
+          "checks": [
+            "\"The Takata recall was done\" is not enough. For each of the two airbags, ask for the recall number, the date and the part that was fitted.",
+            "Driver's airbag: look for recall 3585 on an RX-8 built up to 2008-02-16. On an Atenza GG or GY, look for 3585 up to May 2005, 3580 from May 2005 to March 2006 and 3769 from April 2006. For 3585, the record should name the substitute part (\"代替品\"); a new inflator (\"新品\") was only a stopgap.",
+            "Passenger airbag, first replacement: look for 3142, 3376 or 3840 on an RX-8. On an Atenza, look for 3142, 3376 or 3731 up to May 2005, and for 3579 or 3586 after that.",
+            "Passenger airbag, second replacement: if the first one was done, ask the dealer whether a Takata inflator was fitted then and whether it has a drying agent; the first notices do not say. Without a drying agent, recall 4594 (RX-8 built up to June 2003, Atenza up to May 2005) or 4595 (later Atenza) applies. With one, it is recall 5920.",
+            "Look at the passenger's sun visor. If a warning says that the airbag does not work, the airbag may still be switched off. Ask for the record of the final repair.",
+            "Enter the chassis number in Mazda's recall lookup and read the result for each recall number; Mazda's call centre can tell you the status too. For a repair done since 2026-04-01, \"実施済み\" (done) with the date in the lookup replaces the pen mark on the car. For an older one, ask for the dealer record as well.",
+            "A valid vehicle inspection (shaken) does not prove these repairs. By MLIT's list, a car fails it with 3142, 3376, 3579, 3580, 3586, 3769 or 4595 open, but not with 3585, 3731, 3840, 4594 or 5920 open.",
+            "Do not rely on the pen marks that dealers leave. In Mazda's drawings, 3585 is yellow at the front suspension (right on the RX-8, left on the Atenza), and 4594 and 4595 are yellow on the upper bolt of the lower hinge of the right rear door. White at the right front suspension stands for the first passenger recalls, but on an Atenza built from May 2005 also for the driver's recalls 3580 and 3769. No drawing tells a stopgap from the final part.",
+            "A chassis number inside a range is not proof that the car is covered, and one outside it is not proof that no recall is open."
+          ]
+        },
+        "ja": {
+          "title": "マツダ RX-8 SE3P・アテンザ（GG系・GY系） — 運転席と助手席のタカタ製エアバッグのリコール（インフレータが壊れるおそれ）",
+          "path": "data/known-issues/mazda-rx8-atenza-gg-gy-takata-airbags.ja.html",
+          "scope": "- **車種:** 5件のリコールをまとめています。どれに当たるかは、エアバッグの位置と製作日で変わります。運転席側のリコール3585（2015年6月4日届出）の対象は72,949台で、RX-8のLA-/ABA-SE3P（32,784台）と、型式の前にLA-かUA-が付くアテンザのGG3P（2,972台）・GG3S（12,598台）・GGEP（3,392台）・GGES（1,574台）・GY3W（17,733台）・GYEW（1,896台）です。同じ6型式でもっと後に作られたアテンザは、3580（2015年5月22日届出、アテンザは9,975台）と3769（2016年2月19日届出、アテンザは9,016台）に載っています。この2件には、バンやトラックもあります。助手席側のリコール4594（2019年10月31日届出）の対象は23,610台で、RX-8のLA-SE3P（72台）と、アテンザのGG3P（2,165台）・GG3S（7,376台）・GGEP（2,350台）・GGES（947台）・GY3W（9,577台）・GYEW（1,123台）です。4595（2019年10月31日届出）の対象は、それより後のアテンザ9,669台です。4594と4595は、過去のリコールでタカタ製の乾燥剤なしのインフレータを付けた車だけを対象にしています。\n- **エンジン/部位:** エアバッグ装置。運転席エアバッグと助手席エアバッグのインフレータ（膨張装置）。\n- **生産時期:** RX-8は、3585が2003年2月14日〜2008年2月16日、4594が2003年2月15日〜2003年6月27日です。アテンザの運転席側は、3585が2002年3月1日〜2005年5月17日、3580が2005年5月12日〜2006年3月31日、3769が2006年4月3日〜2007年11月16日です。アテンザの助手席側は、4594が2002年3月1日〜2005年5月17日、4595が2005年5月12日〜2007年11月16日です。この範囲の中で、期間は型式ごとに少しずつ違います。車台番号の範囲に対象でない車も入っていることと、製作期間と購入の時期が違うことは、マツダの3585のページに注記があります。\n- **仕向け:** 日本。",
+          "issue": "インフレータは、エアバッグをふくらませるガスを作る部品です。エアバッグが開く瞬間に、その容器が壊れるおそれがあります（3580の届出は、容器の内圧の異常と書いています）。3585の届出は、飛び散った部品で車内の人がけがをする危険も挙げています。原因は、3585には書かれておらず、3580と3769では不明とされています。4594と4595には説明があります。湿気が多いところで何年も温度が上下すると、ガスのもとになる薬剤が傷むことがある、というものです。\n\nタカタのリコールが1件済んでいても、ほかも済んでいるとは言えません。運転席のエアバッグには、別のリコールがあります。助手席では、最初のリコールの対策として付けたインフレータの中にもタカタ製のものがあり、それがもう一度リコールになっています。乾燥剤のないものは4594か4595、あるものは5920です。",
+          "checks": [
+            "「タカタのリコールは済んでいる」だけでは足りない。運転席と助手席のそれぞれについて、届出番号・実施日・付けた部品を聞く。",
+            "運転席：RX-8は、2008年2月16日までに作られた車で3585を探す。アテンザのGG系・GY系は、2005年5月までが3585、2005年5月〜2006年3月が3580、2006年4月以降が3769。3585の記録では「代替品」に交換したことを確かめる。「新品」への交換は暫定措置だった。",
+            "助手席の1回目の交換：RX-8は3142・3376・3840を探す。アテンザは、2005年5月までが3142・3376・3731、その後が3579・3586。",
+            "助手席の2回目の交換：1回目が済んでいる車では、そのときタカタ製のインフレータを付けたか、乾燥剤入りかを販売店に聞く。1回目の届出には書かれていない。乾燥剤がなければ4594（2003年6月までのRX-8、2005年5月までのアテンザ）か4595（その後のアテンザ）、あれば5920の対象になる。",
+            "助手席のサンバイザーを見る。エアバッグが作動しないという警告があれば、まだ働かない状態かもしれない。最終的な修理の記録を求める。",
+            "マツダのリコール等情報検索に車台番号を入力し、届出番号ごとに結果を読む。実施状況はマツダコールセンターでも確認できる。2026年4月1日以降の改善は、車に付けるペンの目印に代わって、検索結果の「実施済み」と修理日で示される。それより前のものは、販売店の記録も求める。",
+            "車検が残っていることは、修理が済んだ証拠にならない。国土交通省の一覧では、未実施のとき車検に通らないのは3142・3376・3579・3580・3586・3769・4595で、3585・3731・3840・4594・5920は未実施でも止まらない。",
+            "販売店が付けるペンの目印だけで判断しない。マツダの図では、3585は前のサスペンション付近の黄色（RX-8は右側、アテンザは左側）、4594と4595は右後ろのドアの下側ヒンジで上側のボルトに塗った黄色である。右前のサスペンション付近の白は助手席の1回目の目印だが、2005年5月以降のアテンザでは、運転席の3580と3769も同じ白を使う。暫定措置と最終的な修理の区別は、どの図にもない。",
+            "車台番号が範囲内でも対象とは限らず、範囲外でも、残っているリコールがないとは言えない。"
           ]
         }
       }

@@ -2,7 +2,7 @@
 
 **English** | [日本語](./README.ja.md)
 
-A collection of **49 model-specific issue and verification entries**. Match the platform, production period, and market before using them to inform an AI conversation or a pre-purchase check.
+A collection of **50 model-specific issue and verification entries**. Match the platform, production period, and market before using them to inform an AI conversation or a pre-purchase check.
 
 Each entry is one Markdown file describing one issue on one platform (model/generation/engine). Entries are designed to be pasted into an AI session alongside a skill, or read directly by a buyer or owner.
 
@@ -79,6 +79,7 @@ Japanese-language entries are welcome — use [`TEMPLATE.ja.md`](./TEMPLATE.ja.m
 | [Honda N-BOX JF5/JF6 — brake control program, improvement measure (pedal may need more force just after starting)](./honda-nbox-jf5-jf6-vsa-brake-program.md) | Japan: JF5 / JF6; 2023-2024 (September 2023 to November 2024 builds; also cars fitted with one of 11 service parts) | Critical | [あり](./honda-nbox-jf5-jf6-vsa-brake-program.ja.md) |
 | [Nissan Serena C26 Smart Simple Hybrid (HC26/HFC26) — ECO motor recall (engine may stop)](./nissan-serena-c26-hybrid-eco-motor-bearing.md) | Japan: Serena HC26 / HFC26; 2012-2016 (June 2012 to June 2016 builds; the recall also lists the Suzuki Landy SHC26) | Critical | [あり](./nissan-serena-c26-hybrid-eco-motor-bearing.ja.md) |
 | [Mazda RX-8 SE3P and four-wheel-drive Atenza — two recalls of the pump rings on the fuel tank (fuel leak, fire risk)](./mazda-rx8-atenza-fuel-tank-pump-ring.md) | Japan: RX-8 SE3P, 2003-2012; Atenza with four-wheel drive, GG3P 2005-2007 and GH5AP / GH5AS / GH5AW 2008-2012 (recall 3916 for RX-8 builds to February 2008, recall 5013 for the later RX-8 and the Atenza) | Critical | [あり](./mazda-rx8-atenza-fuel-tank-pump-ring.ja.md) |
+| [Mazda RX-8 SE3P and Atenza GG/GY — Takata airbag recalls for driver and passenger (inflator may break)](./mazda-rx8-atenza-gg-gy-takata-airbags.md) | Japan: RX-8 SE3P, 2003-2008; Atenza GG / GY, 2002-2007 (driver's airbag: recalls 3580, 3585 and 3769; passenger airbag again: 4594 and 4595). With a table of all Takata recalls of these cars | Critical | [あり](./mazda-rx8-atenza-gg-gy-takata-airbags.ja.md) |
 
 *(This index is maintained by hand — add your entry to the table in the same PR.)*
 

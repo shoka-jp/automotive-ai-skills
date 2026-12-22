@@ -1103,3 +1103,35 @@ entries:
     files:
       en: mazda-rx8-atenza-fuel-tank-pump-ring.md
       ja: mazda-rx8-atenza-fuel-tank-pump-ring.ja.md
+  - id: mazda-rx8-atenza-gg-gy-takata-airbags
+    title: Mazda RX-8 SE3P and Atenza GG/GY — Takata airbag recalls for driver and passenger (inflator may break)
+    make: Mazda
+    platform: SE3P / GG3P / GG3S / GGEP / GGES / GY3W / GYEW
+    models: RX-8 SE3P built up to February 2008; Atenza GG/GY
+    years: 2002-2008 (code-specific subranges)
+    severity: critical
+    tags:
+    - airbag
+    - inflator
+    - recall
+    - sports-car
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '3580'
+    - '3585'
+    - '3769'
+    - '4594'
+    - '4595'
+    source_urls:
+    - https://www2.mazda.co.jp/service/recall/ra/20150604213/
+    - https://www2.mazda.co.jp/service/recall/ra/20191029001/
+    - https://www2.mazda.co.jp/service/recall/ra/20191029002/
+    - https://www2.mazda.co.jp/service/recall/ra/20150522106/
+    - https://www2.mazda.co.jp/service/recall/ra/20160219107/
+    - https://www2.mazda.co.jp/service/recall/oa/20170918004/
+    last_verified: '2026-12-23'
+    files:
+      en: mazda-rx8-atenza-gg-gy-takata-airbags.md
+      ja: mazda-rx8-atenza-gg-gy-takata-airbags.ja.md
