@@ -5535,7 +5535,7 @@
           "scope": "- **Vehicles:** Suzuki rows in recall 5843: Spacia DAA-MK53S, 5AA-MK53S, 4AA-MK53S and 4AA-MK54S; Spacia Base 5BD-MK33V; Hustler 4AA-MR52S.\n- **Engines/components:** The crank pulley bolt and the crank pulley carrying the crankshaft position plate.\n- **Production window:** MK53S rows: DAA from 2019-01-07 to 2020-01-10, then 5AA/4AA from 2022-08-22 to 2023-11-01; MK53S built between those windows is not listed. MK54S: 2023-01-12 to 2025-07-03. MK33V: 2022-08-22 to 2025-07-08. MR52S: 2022-08-22 to 2025-07-09. Use the exact chassis row.\n- **Markets:** Japan. The same MLIT notification also lists Mazda-badged Flair Wagon (MM53S, MM54S) and Flair Crossover (MS52S) rows, which this entry does not cover. Other Spacia and Hustler types (for example MK32S, MK94S and MR31S) are not in these rows.",
           "issue": "The bolt's tightening and strength settings were inadequate, so some bolts lack durability. If the bolt breaks and the crank pulley, which carries the plate used to detect the crankshaft position, becomes loose or shifts, the engine computer cannot detect the position correctly and the engine can stall.",
           "checks": [
-            "Check Suzuki's recall lookup: Suzuki marks completed vehicles as \"実施済\" (done) there.",
+            "Check Suzuki's recall lookup: Suzuki marks completed vehicles as \"実施済\" (done) there. This recall leaves no mark on the car: since 2026-04-01, Suzuki uses the lookup instead.",
             "Confirm the type and build date: recall 5843 lists no MK53S built from 2020-01-11 to 2022-08-21.",
             "Ask whether the pulley or other parts were found damaged and replaced, not only whether the bolt was changed.",
             "For a Mazda Flair Wagon or Flair Crossover, use Mazda's information, not Suzuki's."
@@ -5547,7 +5547,7 @@
           "scope": "- **車種:** 届出5843のスズキの行：スペーシア DAA-MK53S、5AA-MK53S、4AA-MK53S、4AA-MK54S、スペーシア ベース 5BD-MK33V、ハスラー 4AA-MR52S。\n- **エンジン/部位:** クランクプーリボルトと、クランクシャフト位相角度を検出するプレートが付いたクランクプーリ。\n- **生産時期:** MK53Sは、DAAが2019年1月7日〜2020年1月10日、5AA/4AAが2022年8月22日〜2023年11月1日の行で、その間に作られたMK53Sは掲載されていません。MK54Sは2023年1月12日〜2025年7月3日、MK33Vは2022年8月22日〜2025年7月8日、MR52Sは2022年8月22日〜2025年7月9日です。該当する車台番号の行で判断します。\n- **仕向け:** 日本。同じ国土交通省の届出にはマツダのフレア ワゴン（MM53S、MM54S）とフレア クロスオーバー（MS52S）の行もありますが、この項目では扱いません。その他のスペーシア・ハスラーの型式（MK32S、MK94S、MR31Sなど）はこの行に含まれていません。",
           "issue": "ボルトの締付と強度の設定が不適切で、耐久性が不足しているものがあります。ボルトが折損し、クランクシャフト位相角度を検出するプレートが付いたクランクプーリにガタやずれが生じると、位相角度を正しく検出できず、エンストに至るおそれがあります。",
           "checks": [
-            "スズキのリコール対象検索を確認する。改善が済んだ車両は「実施済」と表示される。",
+            "スズキのリコール対象検索を確認する。改善が済んだ車両は「実施済」と表示される。このリコールでは、車に目印が付かない。2026年4月1日以降、スズキは代わりに検索結果の表示を使っている。",
             "型式と製作日を確認する。2020年1月11日〜2022年8月21日に作られたMK53Sは、リコール5843に載っていない。",
             "ボルトを替えたかだけでなく、プーリ等の損傷が見つかって交換したかも確認する。",
             "マツダのフレア ワゴン／フレア クロスオーバーは、スズキではなくマツダの情報で確認する。"
@@ -5577,7 +5577,7 @@
           "scope": "- **Vehicles:** Suzuki rows in recall 5635: Spacia 4AA-MK54S (chassis MK54S-145741 to MK54S-147743) and Spacia 5AA-MK94S (chassis MK94S-235672 to MK94S-244920).\n- **Engines/components:** Electrical system: the body control module that controls the vehicle's power supply.\n- **Production window:** December 2024 builds only. MK54S: 2024-12-02 to 2024-12-18 (1,745 vehicles). MK94S: 2024-12-02 to 2024-12-27 (4,494 vehicles). The notices say a chassis range can include vehicles that are not covered, so use the chassis lookup, not the build date alone.\n- **Markets:** Japan. The same MLIT notification also lists Mazda-badged Flair Wagon rows (4AA-MM54S and 5AA-MM94S), which this entry does not cover. Other Spacia types and build dates are not in these rows.",
           "issue": "Because of an inadequate manufacturing process, the internal circuit of some body control modules, which control the vehicle's power supply, is damaged. With continued use the module may stop starting up, and in the worst case the engine cannot be started.",
           "checks": [
-            "Enter the chassis number in Suzuki's recall lookup and ask for the dealer record of the module replacement; a red sticker on the ID plate is a marker, not a complete record.",
+            "Enter the chassis number in Suzuki's recall lookup and ask for the dealer record of the module replacement. A red sticker on the ID plate is a marker, not a complete record. Repairs since 2026-04-01 get no such sticker, with some exceptions; the lookup shows them as \"実施済\" (done).",
             "Confirm the type and build date: recall 5635 lists only MK54S and MK94S built in December 2024, and a chassis number inside the range is not proof that the car is covered.",
             "An MK54S built in December 2024 is also inside the ranges of recall 5843 (crank pulley bolt); check that recall separately. Recall 5843 does not list the MK94S.",
             "If the repair is still to be done, ask how many keyless remotes come with the car; Suzuki asks owners to bring every remote because the repair re-registers them.",
@@ -5590,7 +5590,7 @@
           "scope": "- **車種:** 届出5635のスズキの行：スペーシア 4AA-MK54S（車台番号 MK54S-145741〜MK54S-147743）、スペーシア 5AA-MK94S（車台番号 MK94S-235672〜MK94S-244920）。\n- **エンジン/部位:** 電気装置。車両電源を制御するボディコントロールモジュール。\n- **生産時期:** 2024年12月製のみ。MK54Sは2024年12月2日〜12月18日（1,745台）、MK94Sは2024年12月2日〜12月27日（4,494台）です。車台番号の範囲には対象外の車両も含まれる場合があると届出に書かれているため、製作日だけでなく車台番号の個別照会で判断します。\n- **仕向け:** 日本。同じ国土交通省の届出にはマツダのフレア ワゴン（4AA-MM54S、5AA-MM94S）の行もありますが、この項目では扱いません。その他のスペーシアの型式や製作時期はこの行に含まれていません。",
           "issue": "車両電源を制御するボディコントロールモジュールにおいて、製造工程が不適切なため、内部回路が損傷しているものがあります。そのまま使い続けると、モジュールが起動しなくなり、最悪の場合、エンジンを始動できなくなるおそれがあります。",
           "checks": [
-            "スズキのリコール対象検索に車台番号を入力し、モジュール交換の販売店記録を確認する。IDプレートの赤色のシールは目印であり、記録の代わりにはならない。",
+            "スズキのリコール対象検索に車台番号を入力し、モジュール交換の販売店記録を確認する。IDプレートの赤色のシールは目印であり、記録の代わりにはならない。2026年4月1日以降の改善では、一部の例外を除いてこのシールは貼られず、検索に「実施済」と表示される。",
             "型式と製作日を確認する。リコール5635に載っているのは2024年12月製のMK54SとMK94Sだけで、車台番号が範囲内でも対象とは限らない。",
             "2024年12月製のMK54Sは、リコール5843（クランクプーリボルト）の範囲にも入っている。そちらも別に確認する。MK94Sは5843に載っていない。",
             "未実施なら、携帯リモコンが何個付くかを確認する。修理で再登録するため、スズキはすべての携帯リモコンの持参を求めている。",
@@ -5621,7 +5621,7 @@
           "scope": "- **Vehicles:** Suzuki rows in recall 5491: Spacia 4AA-MK54S (chassis MK54S-111997 to MK54S-112584; vehicles with the 360-degree view monitor only) and Spacia 5AA-MK94S (chassis MK94S-134784 to MK94S-135962).\n- **Engines/components:** Electrical system: the controller for the 360-degree view monitor (全方位モニター).\n- **Production window:** February 2024 builds only: both types 2024-02-21 to 2024-02-23. MK54S: 356 vehicles. MK94S: 633 vehicles. Suzuki's notice prints the \"360-degree view monitor only\" remark on the MK54S row and none on the MK94S row. The notices say a chassis range can include vehicles that are not covered, so use the chassis lookup, not the build date alone.\n- **Markets:** Japan. The same MLIT notification also lists Mazda-badged Flair Wagon rows (4AA-MM54S and 5AA-MM94S), which this entry does not cover. Other Spacia types and build dates are not in these rows.",
           "issue": "When the software of the 360-degree view monitor controller was changed, its software version information was not updated. As a result the vehicles do not meet the software update management requirements of UN Regulation No. 156. The notices describe this compliance problem only; they do not describe a monitor or driving fault.",
           "checks": [
-            "Enter the chassis number in Suzuki's recall lookup and ask for the dealer record of the software rewrite; a blue sticker on the ID plate is a marker, not a complete record.",
+            "Enter the chassis number in Suzuki's recall lookup and ask for the dealer record of the software rewrite. A blue sticker on the ID plate is a marker, not a complete record. Repairs since 2026-04-01 get no such sticker, with some exceptions; the lookup shows them as \"実施済\" (done).",
             "Confirm the type, build date and equipment: recall 5491 lists only MK54S and MK94S built 2024-02-21 to 2024-02-23, the MK54S only with the 360-degree view monitor, and a chassis number inside the range is not proof that the car is covered.",
             "An MK54S built in February 2024 is also inside the ranges of recall 5843 (crank pulley bolt); check that recall separately. Recall 5635 (body control module) lists December 2024 builds only.",
             "A completed rewrite is not a check of the cameras; look at each camera view on the monitor during the viewing, as on any car.",
@@ -5634,7 +5634,7 @@
           "scope": "- **車種:** 届出5491のスズキの行：スペーシア 4AA-MK54S（車台番号 MK54S-111997〜MK54S-112584、全方位モニター装着車のみ）、スペーシア 5AA-MK94S（車台番号 MK94S-134784〜MK94S-135962）。\n- **エンジン/部位:** 電気装置。全方位モニター用制御コントローラ。\n- **生産時期:** 2024年2月製のみ。両型式とも2024年2月21日〜2月23日です。MK54Sは356台、MK94Sは633台です。スズキの案内では「全方位モニター装着車のみ」の備考はMK54Sの行にあり、MK94Sの行にはありません。車台番号の範囲には対象外の車両も含まれる場合があると届出に書かれているため、製作日だけでなく車台番号の個別照会で判断します。\n- **仕向け:** 日本。同じ国土交通省の届出にはマツダのフレア ワゴン（4AA-MM54S、5AA-MM94S）の行もありますが、この項目では扱いません。その他のスペーシアの型式や製作時期はこの行に含まれていません。",
           "issue": "全方位モニター用制御コントローラのソフトウェアを変更した際に、ソフトウェアのバージョン情報が更新されていません。そのため、協定規則第156号で定めるソフトウェア更新管理の要件に適合しません。届出に書かれているのはこの基準不適合だけで、モニターや走行の不具合は書かれていません。",
           "checks": [
-            "スズキのリコール対象検索に車台番号を入力し、ソフトウェア書き換えの販売店記録を確認する。IDプレートの青色のシールは目印であり、記録の代わりにはならない。",
+            "スズキのリコール対象検索に車台番号を入力し、ソフトウェア書き換えの販売店記録を確認する。IDプレートの青色のシールは目印であり、記録の代わりにはならない。2026年4月1日以降の改善では、一部の例外を除いてこのシールは貼られず、検索に「実施済」と表示される。",
             "型式・製作日・装備を確認する。リコール5491に載っているのは2024年2月21日〜23日製のMK54SとMK94Sだけで、MK54Sは全方位モニター装着車に限られる。車台番号が範囲内でも対象とは限らない。",
             "2024年2月製のMK54Sは、リコール5843（クランクプーリボルト）の範囲にも入っている。そちらも別に確認する。リコール5635（ボディコントロールモジュール）に載っているのは、2024年12月製だけである。",
             "書き換えが済んでいても、カメラの点検をしたことにはならない。現車確認では、ほかの車と同じく各カメラの映像をモニターで確かめる。",

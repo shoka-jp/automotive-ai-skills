@@ -28,12 +28,12 @@ MLIT's notification lists 1 reported defect and no accidents at the time of fili
 
 ## Fix and cost
 
-- **Repair:** Suzuki replaces the body control module with a good part on every listed vehicle, and marks the ID plate with a red sticker. Suzuki's notice says the repair requires re-registering the keyless remotes, so owners are asked to bring every remote. This is dealer work; this entry gives no procedure.
+- **Repair:** Suzuki replaces the body control module with a good part on every listed vehicle. Suzuki's notice says the repair requires re-registering the keyless remotes, so owners are asked to bring every remote. This is dealer work; this entry gives no procedure.
 - **Typical cost:** The recall remedy is carried out free of charge by Suzuki dealers; confirm the individual vehicle's status. No verified price for unrelated electrical work is provided.
 
 ## Buyer checklist
 
-- Enter the chassis number in Suzuki's recall lookup and ask for the dealer record of the module replacement; a red sticker on the ID plate is a marker, not a complete record.
+- Enter the chassis number in Suzuki's recall lookup and ask for the dealer record of the module replacement. A red sticker on the ID plate is a marker, not a complete record. Repairs since 2026-04-01 get no such sticker, with some exceptions; the lookup shows them as "実施済" (done).
 - Confirm the type and build date: recall 5635 lists only MK54S and MK94S built in December 2024, and a chassis number inside the range is not proof that the car is covered.
 - An MK54S built in December 2024 is also inside the ranges of recall 5843 (crank pulley bolt); check that recall separately. Recall 5843 does not list the MK94S.
 - If the repair is still to be done, ask how many keyless remotes come with the car; Suzuki asks owners to bring every remote because the repair re-registers them.
@@ -47,7 +47,8 @@ Japan-market Spacia 5AA-MK94S built in December 2024: how do I confirm the recal
 
 - [Suzuki: Spacia recall 5635, 2025-04-03](https://www.suzuki.co.jp/recall/car/2025/0403a/)
 - [MLIT: recall notification table for 5635 (PDF)](https://www.mlit.go.jp/report/press/content/001881653.pdf)
+- [Suzuki: how to check whether a recall was done (lookup, stickers)](https://www.suzuki.co.jp/recall/check/)
 
-Sources checked: 2026-11-29. The Suzuki page has no correction or added note. Recheck current official status before relying on this entry. Buyer questions are this project's evidence-review workflow.
+Sources checked: 2026-11-29; how a finished repair is shown: 2026-12-23. The Suzuki page has no correction or added note. Recheck current official status before relying on this entry. Buyer questions are this project's evidence-review workflow.
 
 [Recall checks](../../skills/vehicle-recall-checker/) · [Used-car inspection](../../skills/used-car-inspector/)

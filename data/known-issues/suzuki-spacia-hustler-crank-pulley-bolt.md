@@ -33,7 +33,7 @@ MLIT's notification lists 431 reported defects and no accidents at the time of f
 
 ## Buyer checklist
 
-- Check Suzuki's recall lookup: Suzuki marks completed vehicles as "実施済" (done) there.
+- Check Suzuki's recall lookup: Suzuki marks completed vehicles as "実施済" (done) there. This recall leaves no mark on the car: since 2026-04-01, Suzuki uses the lookup instead.
 - Confirm the type and build date: recall 5843 lists no MK53S built from 2020-01-11 to 2022-08-21.
 - Ask whether the pulley or other parts were found damaged and replaced, not only whether the bolt was changed.
 - For a Mazda Flair Wagon or Flair Crossover, use Mazda's information, not Suzuki's.
@@ -46,7 +46,8 @@ Japan-market 2019 Spacia DAA-MK53S built in March 2019: how do I confirm the rec
 
 - [Suzuki: Spacia, Spacia Base and Hustler recall 5843, 2026-07-09](https://www.suzuki.co.jp/recall/car/2026/0709/)
 - [MLIT: recall notification table for 5843 (PDF)](https://www.mlit.go.jp/report/press/content/002010778.pdf)
+- [Suzuki: how to check whether a recall was done (lookup, stickers)](https://www.suzuki.co.jp/recall/check/)
 
-Sources checked: 2026-11-29. This is a recent recall; recheck current official status and parts availability. Buyer questions are this project's evidence-review workflow.
+Sources checked: 2026-11-29; how a finished repair is shown: 2026-12-23. This is a recent recall; recheck current official status and parts availability. Buyer questions are this project's evidence-review workflow.
 
 [Recall checks](../../skills/vehicle-recall-checker/) · [Used-car inspection](../../skills/used-car-inspector/)
