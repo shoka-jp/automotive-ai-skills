@@ -203,6 +203,48 @@
    "type:ZN6-031766"
   ]
  },
+ "https://toyota.jp/recall/2019/0626_3.html": {
+  "digest": "61bc92456515c683",
+  "entries": [
+   "toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter"
+  ],
+  "facts": [
+   "date:2018-02-06",
+   "date:2018-08-10",
+   "date:2018-09-07",
+   "date:2018-09-15",
+   "date:2018-09-17",
+   "date:2018-10-12",
+   "date:2018-10-18",
+   "date:2018-10-31",
+   "date:2018-11-15",
+   "date:2019-06-26",
+   "notice:4522",
+   "type:6AA-NHP170G",
+   "type:DAA-NHP10",
+   "type:DAA-NHP10H",
+   "type:DAA-NHP130",
+   "type:DAA-NHP170G",
+   "type:DAA-NKE165",
+   "type:DAA-NKE165G",
+   "type:DAA-NTP10"
+  ]
+ },
+ "https://toyota.jp/recall/2021/0729_1.html": {
+  "digest": "b4b3c242a61d1e8c",
+  "entries": [
+   "subaru-low-pressure-fuel-pump"
+  ],
+  "facts": [
+   "date:2018-04-06",
+   "date:2018-11-05",
+   "date:2021-07-29",
+   "notice:4994",
+   "type:DBA-ZN6",
+   "type:ZN6-084518",
+   "type:ZN6-091821"
+  ]
+ },
  "https://toyota.jp/recall/2023/1122_2.html": {
   "digest": "cf5778d73a625c1e",
   "entries": [
@@ -393,6 +435,68 @@
    "type:DBA-LA610S",
    "type:DBA-LA700S",
    "type:DBA-LA710S",
+   "type:HBD-LA700V",
+   "type:HBD-LA710V"
+  ]
+ },
+ "https://www.daihatsu.co.jp/info/recall/99274.htm": {
+  "digest": "58cd52901ac57131",
+  "entries": [
+   "daihatsu-tanto-la600s-rear-brake-adjuster"
+  ],
+  "facts": [
+   "count:10119",
+   "count:11121",
+   "count:1389",
+   "count:14345",
+   "count:15090",
+   "count:15893",
+   "count:2125",
+   "count:23569",
+   "count:2469",
+   "count:255",
+   "count:2979",
+   "count:30721",
+   "count:3421",
+   "count:36355",
+   "count:418",
+   "count:5064",
+   "count:6506",
+   "count:69607",
+   "count:759",
+   "count:7843",
+   "date:2016-11-02",
+   "date:2016-11-03",
+   "date:2016-11-07",
+   "date:2016-11-08",
+   "date:2016-11-25",
+   "date:2017-04-17",
+   "date:2017-05-17",
+   "date:2017-05-18",
+   "date:2017-05-19",
+   "date:2017-05-22",
+   "date:2017-05-23",
+   "date:2017-05-24",
+   "date:2017-05-29",
+   "date:2017-05-30",
+   "date:2017-06-01",
+   "date:2019-04-11",
+   "type:DBA-LA150S",
+   "type:DBA-LA160S",
+   "type:DBA-LA250S",
+   "type:DBA-LA260S",
+   "type:DBA-LA360S",
+   "type:DBA-LA600S",
+   "type:DBA-LA610S",
+   "type:DBA-LA700S",
+   "type:DBA-LA710S",
+   "type:DBA-LA800S",
+   "type:DBA-LA810S",
+   "type:DBA-M700S",
+   "type:DBA-M710S",
+   "type:DBA-M900S",
+   "type:EBD-S500P",
+   "type:EBD-S510P",
    "type:HBD-LA700V",
    "type:HBD-LA710V"
   ]
@@ -5445,6 +5549,104 @@
    "type:ZC6-010144"
   ]
  },
+ "https://www.subaru.co.jp/recall/data/19-11-28-02.html": {
+  "digest": "4ee3c2f478f6fed5",
+  "entries": [
+   "subaru-forester-ske-xv-gte-pcv-valve"
+  ],
+  "facts": [
+   "count:14433",
+   "date:2018-07-03",
+   "date:2018-08-24",
+   "date:2018-09-12",
+   "date:2018-10-16",
+   "date:2018-10-17",
+   "date:2018-10-22",
+   "date:2019-10-17",
+   "date:2019-11-28",
+   "type:5AA-GTE",
+   "type:5AA-SKE",
+   "type:5BA-SK9",
+   "type:FA-200",
+   "type:GTE-002017",
+   "type:GTE-002741",
+   "type:SK9-002033",
+   "type:SK9-012371",
+   "type:SKE-002027",
+   "type:SKE-006183"
+  ]
+ },
+ "https://www.subaru.co.jp/recall/data/21-04-15-02.html": {
+  "digest": "e8f319e411578166",
+  "entries": [
+   "subaru-forester-ske-xv-gte-rear-stabilizer-bolts"
+  ],
+  "facts": [
+   "count:96560",
+   "date:2017-04-21",
+   "date:2018-07-03",
+   "date:2018-08-24",
+   "date:2018-09-12",
+   "date:2019-05-07",
+   "date:2019-05-08",
+   "date:2019-05-27",
+   "date:2019-05-28",
+   "date:2019-05-31",
+   "date:2021-04-15",
+   "date:2021-04-16",
+   "type:5AA-GTE",
+   "type:5AA-SKE",
+   "type:5BA-SK9",
+   "type:DBA-GT3",
+   "type:DBA-GT7",
+   "type:FA-200",
+   "type:GT3-027002",
+   "type:GT3-066822",
+   "type:GT7-040001",
+   "type:GT7-200176",
+   "type:GTE-002017",
+   "type:GTE-007689",
+   "type:SK9-002033",
+   "type:SK9-021058",
+   "type:SKE-002027",
+   "type:SKE-017309"
+  ]
+ },
+ "https://www.subaru.co.jp/recall/data/21-07-29.html": {
+  "digest": "2b13c0c3943da596",
+  "entries": [
+   "subaru-low-pressure-fuel-pump"
+  ],
+  "facts": [
+   "count:11351",
+   "date:2018-04-06",
+   "date:2018-04-11",
+   "date:2018-04-20",
+   "date:2018-06-28",
+   "date:2018-10-30",
+   "date:2018-10-31",
+   "date:2018-11-05",
+   "date:2019-04-25",
+   "date:2021-07-29",
+   "date:2021-07-30",
+   "type:DBA-SJG",
+   "type:DBA-VAG",
+   "type:DBA-VM4",
+   "type:DBA-VMG",
+   "type:DBA-ZC6",
+   "type:FA-200",
+   "type:SJG-041355",
+   "type:SJG-042020",
+   "type:VAG-027180",
+   "type:VAG-030753",
+   "type:VM4-116257",
+   "type:VM4-126464",
+   "type:VMG-029539",
+   "type:VMG-032695",
+   "type:ZC6-030133",
+   "type:ZC6-032353"
+  ]
+ },
  "https://www.subaru.co.jp/recall/data/26-11-26.html": {
   "digest": "97860d18ec990a94",
   "entries": [
@@ -6309,6 +6511,39 @@
    "type:SE3P-144779"
   ]
  },
+ "https://www2.mazda.co.jp/service/recall/ra/20161122107/": {
+  "digest": "bec0a0293cb1217d",
+  "entries": [
+   "mazda-cx7-atenza-gh-takata-passenger-airbag"
+  ],
+  "facts": [
+   "date:2006-10-19",
+   "date:2007-12-12",
+   "date:2007-12-13",
+   "date:2007-12-20",
+   "date:2008-01-15",
+   "date:2008-01-16",
+   "date:2009-07-24",
+   "date:2009-12-11",
+   "date:2009-12-16",
+   "date:2009-12-17",
+   "date:2009-12-18",
+   "date:2016-11-25",
+   "date:2017-01-13",
+   "type:CBA-ER3P",
+   "type:CBA-GH5AP",
+   "type:CBA-GH5AS",
+   "type:CBA-GH5AW",
+   "type:DBA-GH5FP",
+   "type:DBA-GH5FS",
+   "type:DBA-GH5FW",
+   "type:DBA-GHEFP",
+   "type:DBA-GHEFS",
+   "type:DBA-GHEFW",
+   "type:ER3P-100034",
+   "type:ER3P-107718"
+  ]
+ },
  "https://www2.mazda.co.jp/service/recall/ra/20170217107/": {
   "digest": "28ab84b56a2b54b5",
   "entries": [
@@ -6448,6 +6683,32 @@
    "type:CBA-MJ23S",
    "type:DBA-HB25S",
    "type:DBA-MJ23S"
+  ]
+ },
+ "https://www2.mazda.co.jp/service/recall/ra/20180621002/": {
+  "digest": "3d747318f33fff69",
+  "entries": [
+   "mazda-cx7-atenza-gh-takata-passenger-airbag"
+  ],
+  "facts": [
+   "date:2006-10-19",
+   "date:2007-12-12",
+   "date:2007-12-13",
+   "date:2007-12-14",
+   "date:2008-06-02",
+   "date:2009-06-09",
+   "date:2009-07-03",
+   "date:2016-11-25",
+   "date:2018-06-28",
+   "date:2018-06-29",
+   "type:CBA-ER3P",
+   "type:DBA-GH5FP",
+   "type:DBA-GH5FS",
+   "type:DBA-GH5FW",
+   "type:DBA-GHEFP",
+   "type:DBA-GHEFW",
+   "type:ER3P-100033",
+   "type:ER3P-107026"
   ]
  },
  "https://www2.mazda.co.jp/service/recall/ra/20191029001/": {
