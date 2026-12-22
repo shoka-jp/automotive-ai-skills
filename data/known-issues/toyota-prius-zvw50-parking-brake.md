@@ -1,4 +1,4 @@
-# Toyota Prius ZVW50/ZVW51/ZVW55 — parking brake cable recall
+# Toyota Prius ZVW50/ZVW51/ZVW55 — parking brake cable recall (parking brake may stop working)
 
 **English** | [日本語](./toyota-prius-zvw50-parking-brake.ja.md)
 
@@ -34,9 +34,9 @@ The listed production scope does not establish a failure rate for an individual 
 ## Buyer checklist
 
 - Ask specifically for the recall 3905 parking-cable remedy, not just a generic "brake recall done" statement.
-- Compare the exact production date and chassis row with Toyota's lookup; a listed range can include vehicles outside the recall.
+- Enter the chassis number in Toyota's recall lookup and look for recall 3905; a listed range can include vehicles outside the recall.
 - Separate the parking-cable record from actuator, software, or other campaign records.
-- Do not treat a 2017 registration as proof of 2017 production, or missing coverage here as proof of no recalls.
+- Do not treat a 2017 registration as proof of 2017 production: recall 3905 covers cars built up to 2016-10-03. A car outside it can still have other recalls.
 
 ```text
 A Japan-market Prius ZVW51 was first registered in 2017, but its production date is unknown. The seller says a brake recall was done. What evidence would establish whether parking-cable recall 3905 applies and was completed?

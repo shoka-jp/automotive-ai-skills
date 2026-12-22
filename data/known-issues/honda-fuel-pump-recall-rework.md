@@ -35,7 +35,7 @@ MLIT's table lists 1 reported defect and no accidents at the time of filing (fou
 
 - Run Honda's chassis-number lookup even if the seller says the fuel-pump recall was done: a completed record for 5423 or an earlier fuel-pump notice does not rule out 5823.
 - Ask for the 5823 dealer record separately: lock nut and packing renewed and tightened with the specified tool.
-- Match the type and build date to the exact row; the ranges include vehicles not subject to the repair. Honda notifies owners by direct mail, so rely on the lookup and the dealer record.
+- Do not go by the type and build date alone: the ranges in recall 5823 include vehicles not subject to the repair. Honda notifies owners by direct mail, so rely on the lookup and the dealer record.
 - Ask whether anyone has noticed a smell of gasoline and how it was handled. If the car smells of fuel, have it inspected before a test drive.
 
 Example prompt for an evidence-based check:

@@ -1,4 +1,4 @@
-# Nissan e-POWER models and Leaf — vehicle control module recall (acceleration after cruise control)
+# Nissan e-POWER models and Leaf — vehicle control module recall (car may accelerate unintentionally just after cruise control ends)
 
 **English** | [日本語](./nissan-epower-vcm-cruise-control.ja.md)
 
@@ -35,7 +35,7 @@ MLIT's notification lists 0 reported defects and no accidents at the time of fil
 
 - Enter the chassis number in Nissan's recall lookup. Nissan says the listed chassis ranges also contain vehicles that are not covered, so a number inside a range is not proof either way.
 - For repairs made on or after 2026-04-01, Nissan uses "実施済" (done) in that lookup as the identification. Earlier repairs were marked on the vehicle (for example with paint), and Nissan stopped applying recall stickers on 2020-11-01. If the lookup is unclear, ask a Nissan dealer for the record.
-- Check the build date and equipment: an HE12 built before 2017-08-21 is not in this notice, and the Note rows are limited to cars with Intelligent Cruise Control (E12) or ProPilot (E13, Aura).
+- Check the build date and equipment: recall 5352 lists no HE12 built before 2017-08-21, and of the Note only cars with Intelligent Cruise Control (E12) or ProPilot (E13, Aura).
 - A program update leaves no visible part; rely on the lookup or the dealer's record.
 
 ```text

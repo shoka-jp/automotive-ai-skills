@@ -38,11 +38,11 @@ The cited pages give no number of reported defects, fires or accidents, so this 
 
 ## Buyer checklist
 
-- Enter the chassis number in Mazda's recall lookup and look for recall 4045. A repair done since 2026-04-01 is shown there as "実施済み" (done) with the repair date, also for older notices like this one.
-- For an earlier repair, Mazda's drawings show a mark: yellow paint on the head of the lower bolt of the lower hinge of the left rear door. The mark is the same for both parts. So it does not say whether the fuel pump, the arms or both were replaced. Check the side of the car: the same mark on the right rear door belongs to recall 3916.
+- Enter the chassis number in Mazda's recall lookup and look for recall 4045. A repair done since 2026-04-01 is shown there as "実施済み" (done) with the repair date, also for older notices like this one. If the recall is still open, do not put the repair off: driving on makes the damage to the fuel pipe worse.
+- For an earlier repair, Mazda's drawings show a mark: yellow paint on the head of the lower bolt of the lower hinge of the left rear door. The mark is the same for both repairs of this recall. So it does not say whether the fuel pump, the front lower arms or both were replaced. Check the side of the car: the same mark on the right rear door belongs to recall 3916.
 - Ask for the dealer record of recall 4045 and read which parts were replaced: the fuel pump and filter kit, and on a car built up to 2004-05-07 also the front lower arms.
-- "The lower arm recall was done" can mean recall 1042 or 1489. An arm whose lot number was not affected stayed on the car, so such a record does not show that part 2 of recall 4045 was done.
-- "The fuel leak recall was done" can mean recall 3916. It lists the same chassis range as part 1, but it replaces the pump ring, not the fuel pump. It can also mean recall 1489, whose other part was about the engine computer and heat damage to the fuel tank.
+- "The lower arm recall was done" can mean recall 1042 or 1489. An arm whose lot number was not affected stayed on the car, so such a record does not show that the arms were replaced under recall 4045.
+- "The fuel leak recall was done" can mean recall 3916. It lists the same chassis range as the fuel pump repair of recall 4045, but it replaces the pump ring, not the fuel pump. It can also mean recall 1489, which besides the lower arms was about the engine computer and heat damage to the fuel tank.
 - Go by the chassis number, not by the year of sale. A number inside a range is not proof that the car is covered.
 - The passenger airbag is a separate matter. Check recall 5920 as well, which has its own entry.
 
