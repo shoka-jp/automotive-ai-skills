@@ -1,4 +1,4 @@
-# Suzuki Wagon R MH23S — evaporator refrigerant leak
+# Suzuki Wagon R MH23S — air conditioner evaporator, warranty extension (refrigerant may leak, poor cooling)
 
 **English** | [日本語](./suzuki-wagon-r-mh23s-evaporator-leak.ja.md)
 
@@ -33,9 +33,9 @@ The cited manufacturer information does not establish a failure probability for 
 
 ## Buyer checklist
 
-- Enter the chassis number in Suzuki's recall lookup and look for recalls 3162 and 3765 first. Suzuki describes both repairs as free of charge.
+- First enter the chassis number in Suzuki's recall lookup and look for recalls 3162 and 3765. They concern the same air conditioner, and in both the engine may stall. Suzuki describes both repairs as free of charge.
 - Ask for leak-diagnosis and replacement records, not just a gas-refill receipt.
-- Record first registration separately from production date when checking the historical nine-year condition.
+- The warranty extension ran for nine years from first registration, so on these cars, built up to August 2012, it has normally ended. To check it, use the date of first registration, not the production date.
 - Obtain an out-of-warranty quote before treating a cooling complaint as a minor recharge job.
 
 Example prompt for an evidence-based check:

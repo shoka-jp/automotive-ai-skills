@@ -1,4 +1,4 @@
-# Honda N-BOX, N-WGN, N-VAN and N-ONE — EGR recall (engine may stall)
+# Honda N-BOX, N-WGN, N-VAN and N-ONE — EGR recall (engine may stall while driving)
 
 **English** | [日本語](./honda-n-series-egr-pipe.ja.md)
 
@@ -33,9 +33,9 @@ MLIT's table lists 111 reported defects and no accidents at the time of filing (
 
 ## Buyer checklist
 
-- Enter the chassis number in Honda's recall lookup and ask for the dealer record. For rows marked ①, a program rewrite alone is the interim step; ask whether the EGR pipe has also been replaced.
+- Enter the chassis number in Honda's recall lookup and ask for the dealer record. A program rewrite alone is only the interim step; ask whether the EGR pipe has also been replaced.
 - Confirm the type and build date; Honda says the ranges include vehicles that are not subject to the repair, so a chassis number inside a range is not proof that the car is covered.
-- N-BOX JF3/JF4 and N-WGN JH3/JH4 built in the 2017–2020 rows may also be in recall 5423 (low-pressure fuel pump). Check that recall and its record separately.
+- N-BOX JF3/JF4 and N-WGN JH3/JH4 built up to February 2020 may also be in recall 5423 (low-pressure fuel pump). Check that recall and its record separately.
 - N-BOX JF5/JF6 cars may also need improvement measure 711 (brake control program), which is not a recall. It rewrites another program, so "program rewritten" does not say which of the two was done.
 - Ask the seller whether the car has shown large vibration at idle or failure to accelerate, and how it was dealt with. A quiet test drive does not show that the remedy was done.
 

@@ -1,4 +1,4 @@
-# Suzuki Spacia MK54S / MK94S — 360-degree view monitor controller software recall
+# Suzuki Spacia MK54S / MK94S — 360-degree view monitor controller software recall (version record does not meet the regulation)
 
 **English** | [日本語](./suzuki-spacia-mk54s-mk94s-360-monitor-software.ja.md)
 
@@ -34,10 +34,10 @@ MLIT's notification lists 0 reported defects and no accidents at the time of fil
 ## Buyer checklist
 
 - Enter the chassis number in Suzuki's recall lookup and ask for the dealer record of the software rewrite; a blue sticker on the ID plate is a marker, not a complete record.
-- Confirm the type, build date and equipment: only MK54S and MK94S built 2024-02-21 to 2024-02-23 are in the listed rows, the MK54S row is limited to cars with the 360-degree view monitor, and a chassis number inside the range is not proof that the car is covered.
-- An MK54S from these rows is also inside the recall 5843 (crank pulley bolt) rows; check that recall separately. These February 2024 builds are not in the recall 5635 (body control module) rows, which list December 2024 builds only.
+- Confirm the type, build date and equipment: recall 5491 lists only MK54S and MK94S built 2024-02-21 to 2024-02-23, the MK54S only with the 360-degree view monitor, and a chassis number inside the range is not proof that the car is covered.
+- An MK54S built in February 2024 is also inside the ranges of recall 5843 (crank pulley bolt); check that recall separately. Recall 5635 (body control module) lists December 2024 builds only.
 - A completed rewrite is not a check of the cameras; look at each camera view on the monitor during the viewing, as on any car.
-- For a Mazda Flair Wagon, use Mazda's information instead of this entry.
+- For a Mazda Flair Wagon, use Mazda's information, not Suzuki's.
 
 ```text
 Japan-market Spacia 4AA-MK54S with the 360-degree view monitor, built in February 2024: how do I confirm the recall 5491 software rewrite and the recall 5843 work before buying?

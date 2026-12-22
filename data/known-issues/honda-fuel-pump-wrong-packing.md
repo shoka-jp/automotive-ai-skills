@@ -35,7 +35,7 @@ MLIT's table lists 6 reported defects and no accidents at the time of filing (fo
 
 - For an N-BOX JF4 or N-WGN JH4, run Honda's chassis-number lookup even if the seller says the fuel-pump recall was done: a completed 5423 record does not rule out 5667, and recall 5823 (a later redo of fuel-pump work) is a separate record again.
 - Ask for the 5667 dealer record separately: packing replaced with the correct part and the lock nut and other surrounding parts renewed.
-- Match the type and build date to the exact row; there is no JF3 or JH1–JH3 row, and the ranges include vehicles not subject to the repair. Honda notifies owners by direct mail, so rely on the lookup and the dealer record.
+- Do not go by the type and build date alone: recall 5667 lists no N-BOX JF3 and no N-WGN JH1–JH3, and its ranges include vehicles not subject to the repair. Honda notifies owners by direct mail, so rely on the lookup and the dealer record.
 - Ask whether anyone has noticed a smell of gasoline after refuelling and how it was handled. If the car smells of fuel, have it inspected before a test drive.
 
 Example prompt for an evidence-based check:

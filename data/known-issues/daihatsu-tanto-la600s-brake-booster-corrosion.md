@@ -1,4 +1,4 @@
-# Daihatsu Tanto LA600S/LA610S — brake booster corrosion
+# Daihatsu Tanto LA600S/LA610S — brake booster corrosion recall (brake assistance may weaken, longer stopping distance)
 
 **English** | [日本語](./daihatsu-tanto-la600s-brake-booster-corrosion.ja.md)
 
@@ -33,9 +33,9 @@ The cited manufacturer information does not establish a failure probability for 
 
 ## Buyer checklist
 
-- Ask for the full campaign completion record and the booster inspection result.
+- Ask for the dealer record of recall 4471. It should show both the new water seal and the result of the brake booster inspection; a receipt for the seal alone is not enough.
 - If brake feel is abnormal, have the workshop decide safe transport before any purchase test drive.
-- Separate cosmetic rust elsewhere on the car from this specific brake-system assessment.
+- Rust elsewhere on the car is a separate question; it does not show the condition of the brake booster.
 
 Example prompt for an evidence-based check:
 
@@ -45,7 +45,7 @@ Example prompt for an evidence-based check:
 
 ## Sources
 
-- [Daihatsu: Move/Tanto/Wake/HiJet Caddie recall, 2019-04-11 (4471)](https://www.daihatsu.co.jp/info/recall/99273.htm)
+- [Daihatsu: Move/Tanto/Wake/HiJet Caddie recall 4471, 2019-04-11](https://www.daihatsu.co.jp/info/recall/99273.htm)
 - [MLIT: English summary of recall 4471](https://www.mlit.go.jp/common/001289447.pdf)
 
 Sources checked: 2026-10-30. Recheck notices and schedules when using this entry. The buyer checklist is this project’s verification workflow, not a reproduction of a factory inspection procedure.

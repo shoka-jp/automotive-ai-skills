@@ -1,10 +1,10 @@
-# Honda Vezel RU1–RU4 — low-pressure fuel pump recall
+# Honda Vezel RU1–RU4 — low-pressure fuel pump recall (engine may stall while driving)
 
 **English** | [日本語](./honda-vezel-ru-fuel-pump.ja.md)
 
 ## Scope
 
-- **Vehicles:** VEZEL DBA-RU1/RU2 and DAA-RU3/RU4 rows in recall 5423, including the hybrid RU3/RU4.
+- **Vehicles:** VEZEL DBA-RU1/RU2 and DAA-RU3/RU4 rows in recall 5423 (filed 2023-12-08), including the hybrid RU3/RU4.
 - **Engines/components:** Low-pressure fuel pump impeller; not the hybrid transmission.
 - **Production window:** The Vezel rows lie within 2017-07-07 to 2019-09-03: RU1 to 2019-09-03, RU2 to 2019-08-08, RU3 to 2019-08-08 and RU4 to 2019-08-08. Each code has separate rows with a gap around January 2018, so the outer dates are not continuous coverage; use the exact chassis row.
 - **Markets:** Japan. Do not extend this entry to RU1–RU4 built outside the listed rows, to the later RV Vezel, or to overseas HR-V models.
@@ -33,10 +33,10 @@ Neither the campaign population nor the vehicle's mileage establishes its failur
 
 ## Buyer checklist
 
-- Request the 5423 fuel-pump identification result and, where applicable, the replacement record.
+- For recall 5423, dealers check the fuel pump's identification mark and replace only affected pumps. Ask for the result of the check and for any replacement record.
 - Distinguish "countermeasure part identified," "replacement completed," and "not checked." A chassis-range match alone proves none of these.
 - On RU3/RU4 hybrids, keep hybrid-transmission clutch and software records separate from the fuel-pump remedy.
-- Check the build date against the exact Vezel row; a 2018 build can fall in the gap between rows.
+- Recall 5423 lists the Vezel in separate chassis ranges with a gap around January 2018, so a car built then may not be covered. Have the chassis number checked in Honda's recall lookup or by a dealer.
 
 ```text
 Japan-market 2018 Vezel Hybrid RU3, built in January 2018: is it inside a recall 5423 row, and what records should I ask the seller for?
@@ -45,7 +45,7 @@ Japan-market 2018 Vezel Hybrid RU3, built in January 2018: is it inside a recall
 ## Sources
 
 - [Honda: recall 5423, corrected 2024-06-14 and updated 2025-02-05](https://www.honda.co.jp/recall/auto/info/231208_5423.html)
-- [MLIT: correction to recall 5423, 2024-06-14](https://www.mlit.go.jp/report/press/jidosha08_hh_005150.html)
+- [MLIT: correction of 2024-06-14 to recall 5423](https://www.mlit.go.jp/report/press/jidosha08_hh_005150.html)
 
 Sources checked: 2026-11-29. Recheck current official status. Buyer questions are this project's evidence-review workflow.
 

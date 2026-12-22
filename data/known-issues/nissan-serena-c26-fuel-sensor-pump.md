@@ -1,4 +1,4 @@
-# Nissan Serena C26 — three fuel system recalls (fuel leak, engine may stall in severe cold)
+# Nissan Serena C26 — fuel system recalls (fuel leak, engine may stall in severe cold)
 
 **English** | [日本語](./nissan-serena-c26-fuel-sensor-pump.ja.md)
 

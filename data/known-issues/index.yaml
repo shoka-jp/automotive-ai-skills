@@ -141,7 +141,7 @@ entries:
       en: honda-rk-stepwgn-cvt-judder.md
       ja: honda-rk-stepwgn-cvt-judder.ja.md
   - id: toyota-86-subaru-brz-valve-spring
-    title: Toyota 86 / Subaru BRZ — valve spring recall
+    title: Toyota 86 / Subaru BRZ — valve spring recall (engine may stall while driving)
     make: Toyota / Subaru
     platform: ZN6 / ZC6
     models: Toyota 86 ZN6; Subaru BRZ ZC6
@@ -157,6 +157,8 @@ entries:
     evidence_type: recall
     campaign_ids:
     - '4361'
+    filed:
+      '4361': '2018-11-01'
     source_urls:
     - https://toyota.jp/recall/2018/1101_1.html
     - https://www.subaru.co.jp/recall/data/18-11-01-01.html
@@ -165,7 +167,7 @@ entries:
       en: toyota-86-subaru-brz-valve-spring.md
       ja: toyota-86-subaru-brz-valve-spring.ja.md
   - id: honda-nbox-jf3-jf4-fuel-pump
-    title: Honda N-BOX JF3/JF4 — low-pressure fuel pump recall
+    title: Honda N-BOX JF3/JF4 — low-pressure fuel pump recall (engine may stall while driving)
     make: Honda
     platform: N-BOX JF3 / JF4
     models: N-BOX / N-BOX Custom JF3 and JF4
@@ -181,6 +183,8 @@ entries:
     evidence_type: recall
     campaign_ids:
     - '5423'
+    filed:
+      '5423': '2023-12-08'
     source_urls:
     - https://www.honda.co.jp/recall/auto/info/231208_5423.html
     - https://www.mlit.go.jp/report/press/jidosha08_hh_004984.html
@@ -189,7 +193,7 @@ entries:
       en: honda-nbox-jf3-jf4-fuel-pump.md
       ja: honda-nbox-jf3-jf4-fuel-pump.ja.md
   - id: suzuki-wagon-r-mh23s-evaporator-leak
-    title: Suzuki Wagon R MH23S — evaporator refrigerant leak
+    title: Suzuki Wagon R MH23S — air conditioner evaporator, warranty extension (refrigerant may leak, poor cooling)
     make: Suzuki
     platform: Wagon R MH23S
     models: Wagon R MH23S (listed subranges)
@@ -212,7 +216,7 @@ entries:
       en: suzuki-wagon-r-mh23s-evaporator-leak.md
       ja: suzuki-wagon-r-mh23s-evaporator-leak.ja.md
   - id: daihatsu-tanto-la600s-brake-booster-corrosion
-    title: Daihatsu Tanto LA600S/LA610S — brake booster corrosion
+    title: Daihatsu Tanto LA600S/LA610S — brake booster corrosion recall (brake assistance may weaken, longer stopping distance)
     make: Daihatsu
     platform: Tanto LA600S / LA610S
     models: Tanto DBA-LA600S and DBA-LA610S
@@ -229,6 +233,8 @@ entries:
     evidence_type: recall
     campaign_ids:
     - '4471'
+    filed:
+      '4471': '2019-04-11'
     source_urls:
     - https://www.daihatsu.co.jp/info/recall/99273.htm
     - https://www.mlit.go.jp/common/001289447.pdf
@@ -254,6 +260,8 @@ entries:
     evidence_type: recall
     campaign_ids:
     - '5268'
+    filed:
+      '5268': '2023-01-27'
     source_urls:
     - https://www.nissan.co.jp/RECALL/DATA/report5268.html
     - https://www.recall.caa.go.jp/result/detail.php?rcl=00000030366&screenkbn=03
@@ -262,7 +270,7 @@ entries:
       en: nissan-serena-c26-eco-motor-bearing.md
       ja: nissan-serena-c26-eco-motor-bearing.ja.md
   - id: mazda-cx5-ke2-injector-seal-oil-strainer
-    title: Mazda CX-5 KE2 — injector sealing and oil-strainer blockage
+    title: Mazda CX-5 KE2 diesel — injector sealing and oil strainer recall (engine may seize and stall)
     make: Mazda
     platform: CX-5 KE2FW / KE2AW diesel
     models: Diesel CX-5 LDA-KE2FW and LDA-KE2AW; item (1) subset only
@@ -280,6 +288,8 @@ entries:
     evidence_type: recall
     campaign_ids:
     - '3997'
+    filed:
+      '3997': '2017-02-23'
     source_urls:
     - https://www2.mazda.co.jp/service/recall/ra/20170217107/
     - https://www.recall.caa.go.jp/result/detail.php?rcl=00000017281&screenkbn=01
@@ -288,7 +298,7 @@ entries:
       en: mazda-cx5-ke2-injector-seal-oil-strainer.md
       ja: mazda-cx5-ke2-injector-seal-oil-strainer.ja.md
   - id: toyota-aqua-nhp10-brake-actuator
-    title: Toyota Aqua NHP10/NHP10H — brake actuator service campaign
+    title: Toyota Aqua NHP10/NHP10H — brake actuator service campaign (brake assistance may weaken)
     make: Toyota
     platform: NHP10 / NHP10H
     models: Aqua NHP10 / NHP10H
@@ -309,7 +319,7 @@ entries:
       en: toyota-aqua-nhp10-brake-actuator.md
       ja: toyota-aqua-nhp10-brake-actuator.ja.md
   - id: toyota-prius-zvw50-parking-brake
-    title: Toyota Prius ZVW50/ZVW51/ZVW55 — parking brake cable recall
+    title: Toyota Prius ZVW50/ZVW51/ZVW55 — parking brake cable recall (parking brake may stop working)
     make: Toyota
     platform: ZVW50 / ZVW51 / ZVW55
     models: Prius ZVW50 / ZVW51 / ZVW55
@@ -324,6 +334,8 @@ entries:
     evidence_type: recall
     campaign_ids:
     - '3905'
+    filed:
+      '3905': '2016-10-12'
     source_urls:
     - https://toyota.jp/recall/2016/1012.html
     - https://www.mlit.go.jp/report/press/jidosha08_hh_002409.html
@@ -332,7 +344,7 @@ entries:
       en: toyota-prius-zvw50-parking-brake.md
       ja: toyota-prius-zvw50-parking-brake.ja.md
   - id: honda-fit-gk-gp-fuel-pump
-    title: Honda Fit GK3–GK6 / GP5–GP6 — low-pressure fuel pump recall
+    title: Honda Fit GK3–GK6 / GP5–GP6 — low-pressure fuel pump recall (engine may stall while driving)
     make: Honda
     platform: GK3 / GK4 / GK5 / GK6 / GP5 / GP6
     models: Fit GK3-GK6 / GP5-GP6
@@ -347,6 +359,8 @@ entries:
     evidence_type: recall
     campaign_ids:
     - '5423'
+    filed:
+      '5423': '2023-12-08'
     source_urls:
     - https://www.honda.co.jp/recall/auto/info/231208_5423.html
     - https://www.mlit.go.jp/report/press/jidosha08_hh_005150.html
@@ -355,7 +369,7 @@ entries:
       en: honda-fit-gk-gp-fuel-pump.md
       ja: honda-fit-gk-gp-fuel-pump.ja.md
   - id: honda-freed-gb5-gb8-fuel-pump
-    title: Honda Freed / Freed+ GB5–GB8 — low-pressure fuel pump recall
+    title: Honda Freed / Freed+ GB5–GB8 — low-pressure fuel pump recall (engine may stall while driving)
     make: Honda
     platform: GB5 / GB6 / GB7 / GB8
     models: Freed / Freed+ GB5-GB8
@@ -371,6 +385,8 @@ entries:
     evidence_type: recall
     campaign_ids:
     - '5423'
+    filed:
+      '5423': '2023-12-08'
     source_urls:
     - https://www.honda.co.jp/recall/auto/info/231208_5423.html
     - https://www.mlit.go.jp/report/press/jidosha08_hh_005150.html
@@ -379,7 +395,7 @@ entries:
       en: honda-freed-gb5-gb8-fuel-pump.md
       ja: honda-freed-gb5-gb8-fuel-pump.ja.md
   - id: honda-vezel-ru-fuel-pump
-    title: Honda Vezel RU1–RU4 — low-pressure fuel pump recall
+    title: Honda Vezel RU1–RU4 — low-pressure fuel pump recall (engine may stall while driving)
     make: Honda
     platform: RU1 / RU2 / RU3 / RU4
     models: Vezel RU1-RU4
@@ -395,6 +411,8 @@ entries:
     evidence_type: recall
     campaign_ids:
     - '5423'
+    filed:
+      '5423': '2023-12-08'
     source_urls:
     - https://www.honda.co.jp/recall/auto/info/231208_5423.html
     - https://www.mlit.go.jp/report/press/jidosha08_hh_005150.html
@@ -403,7 +421,7 @@ entries:
       en: honda-vezel-ru-fuel-pump.md
       ja: honda-vezel-ru-fuel-pump.ja.md
   - id: honda-nwgn-jh-fuel-pump
-    title: Honda N-WGN JH1–JH4 — low-pressure fuel pump recall
+    title: Honda N-WGN JH1–JH4 — low-pressure fuel pump recall (engine may stall while driving)
     make: Honda
     platform: JH1 / JH2 / JH3 / JH4
     models: N-WGN / N-WGN Custom JH1-JH4
@@ -419,6 +437,8 @@ entries:
     evidence_type: recall
     campaign_ids:
     - '5423'
+    filed:
+      '5423': '2023-12-08'
     source_urls:
     - https://www.honda.co.jp/recall/auto/info/231208_5423.html
     - https://www.mlit.go.jp/report/press/jidosha08_hh_005150.html
@@ -427,7 +447,7 @@ entries:
       en: honda-nwgn-jh-fuel-pump.md
       ja: honda-nwgn-jh-fuel-pump.ja.md
   - id: honda-stepwgn-rp-fuel-pump
-    title: Honda Step WGN RP1–RP5 — low-pressure fuel pump recall
+    title: Honda Step WGN RP1–RP5 — low-pressure fuel pump recall (engine may stall while driving)
     make: Honda
     platform: RP1 / RP2 / RP3 / RP4 / RP5
     models: Step WGN RP1-RP5
@@ -443,6 +463,8 @@ entries:
     evidence_type: recall
     campaign_ids:
     - '5423'
+    filed:
+      '5423': '2023-12-08'
     source_urls:
     - https://www.honda.co.jp/recall/auto/info/231208_5423.html
     - https://www.mlit.go.jp/report/press/jidosha08_hh_005150.html
@@ -451,7 +473,7 @@ entries:
       en: honda-stepwgn-rp-fuel-pump.md
       ja: honda-stepwgn-rp-fuel-pump.ja.md
   - id: toyota-sienta-170-parking-brake-pillar-clip
-    title: Toyota Sienta 170 series — parking brake pedal bolt and front pillar clip recall
+    title: Toyota Sienta 170 series — parking brake bolt and pillar clip recall (parking brake may stop working, power sliding door may open while driving)
     make: Toyota
     platform: NSP170G / NSP172G / NCP175G / NHP170G
     models: Sienta 170 series (NSP170G, NSP172G, NCP175G, NHP170G)
@@ -469,6 +491,8 @@ entries:
     evidence_type: recall
     campaign_ids:
     - '5416'
+    filed:
+      '5416': '2023-11-22'
     source_urls:
     - https://toyota.jp/recall/2023/1122_2.html
     - https://www.mlit.go.jp/report/press/content/001709337.pdf
@@ -477,7 +501,7 @@ entries:
       en: toyota-sienta-170-parking-brake-pillar-clip.md
       ja: toyota-sienta-170-parking-brake-pillar-clip.ja.md
   - id: suzuki-spacia-hustler-crank-pulley-bolt
-    title: Suzuki Spacia / Spacia Base / Hustler — crank pulley bolt recall
+    title: Suzuki Spacia / Spacia Base / Hustler — crank pulley bolt recall (engine may stall)
     make: Suzuki
     platform: MK53S / MK54S / MK33V / MR52S
     models: Spacia MK53S / MK54S, Spacia Base MK33V, Hustler MR52S
@@ -494,6 +518,8 @@ entries:
     evidence_type: recall
     campaign_ids:
     - '5843'
+    filed:
+      '5843': '2026-07-09'
     source_urls:
     - https://www.suzuki.co.jp/recall/car/2026/0709/
     - https://www.mlit.go.jp/report/press/content/002010778.pdf
@@ -502,7 +528,7 @@ entries:
       en: suzuki-spacia-hustler-crank-pulley-bolt.md
       ja: suzuki-spacia-hustler-crank-pulley-bolt.ja.md
   - id: suzuki-spacia-mk54s-mk94s-body-control-module
-    title: Suzuki Spacia MK54S / MK94S — body control module recall
+    title: Suzuki Spacia MK54S / MK94S — body control module recall (engine may not start)
     make: Suzuki
     platform: MK54S / MK94S
     models: Spacia MK54S, Spacia MK94S
@@ -519,6 +545,8 @@ entries:
     evidence_type: recall
     campaign_ids:
     - '5635'
+    filed:
+      '5635': '2025-04-03'
     source_urls:
     - https://www.suzuki.co.jp/recall/car/2025/0403a/
     - https://www.mlit.go.jp/report/press/content/001881653.pdf
@@ -527,7 +555,7 @@ entries:
       en: suzuki-spacia-mk54s-mk94s-body-control-module.md
       ja: suzuki-spacia-mk54s-mk94s-body-control-module.ja.md
   - id: suzuki-spacia-mk54s-mk94s-360-monitor-software
-    title: Suzuki Spacia MK54S / MK94S — 360-degree view monitor controller software recall
+    title: Suzuki Spacia MK54S / MK94S — 360-degree view monitor controller software recall (version record does not meet the regulation)
     make: Suzuki
     platform: MK54S / MK94S
     models: Spacia MK54S, Spacia MK94S
@@ -544,6 +572,8 @@ entries:
     evidence_type: recall
     campaign_ids:
     - '5491'
+    filed:
+      '5491': '2024-06-13'
     source_urls:
     - https://www.suzuki.co.jp/recall/car/2024/0613/
     - https://www.mlit.go.jp/report/press/content/001748438.pdf
@@ -552,7 +582,7 @@ entries:
       en: suzuki-spacia-mk54s-mk94s-360-monitor-software.md
       ja: suzuki-spacia-mk54s-mk94s-360-monitor-software.ja.md
   - id: nissan-epower-blowby-hose
-    title: Nissan Note e-POWER E12, Serena e-POWER C27 and Kicks P15 — blow-by hose recall
+    title: Nissan Note e-POWER E12, Serena e-POWER C27 and Kicks P15 — blow-by hose recall (motor may stop while driving)
     make: Nissan
     platform: HE12 / SNE12 / HC27 / HFC27 / P15
     models: Note e-POWER E12 (HE12, SNE12), Serena e-POWER C27 (HC27, HFC27), Kicks P15
@@ -569,6 +599,8 @@ entries:
     evidence_type: recall
     campaign_ids:
     - '5350'
+    filed:
+      '5350': '2023-07-14'
     source_urls:
     - https://www.nissan.co.jp/RECALL/DATA/report5350.html
     - https://www.mlit.go.jp/report/press/content/001619790.pdf
@@ -578,7 +610,7 @@ entries:
       en: nissan-epower-blowby-hose.md
       ja: nissan-epower-blowby-hose.ja.md
   - id: nissan-serena-c27-epower-engine-harness
-    title: Nissan Serena e-POWER C27 — engine room harness recall
+    title: Nissan Serena e-POWER C27 — engine room harness recall (motor may stop while driving)
     make: Nissan
     platform: HC27 / HFC27
     models: Serena e-POWER C27 (HC27, HFC27)
@@ -596,6 +628,8 @@ entries:
     evidence_type: recall
     campaign_ids:
     - '5351'
+    filed:
+      '5351': '2023-07-14'
     source_urls:
     - https://www.nissan.co.jp/RECALL/DATA/report5351.html
     - https://www.mlit.go.jp/report/press/content/001619804.pdf
@@ -605,7 +639,7 @@ entries:
       en: nissan-serena-c27-epower-engine-harness.md
       ja: nissan-serena-c27-epower-engine-harness.ja.md
   - id: nissan-epower-vcm-cruise-control
-    title: Nissan e-POWER models and Leaf — vehicle control module recall (acceleration after cruise control)
+    title: Nissan e-POWER models and Leaf — vehicle control module recall (car may accelerate unintentionally just after cruise control ends)
     make: Nissan
     platform: HE12 / SNE12 / E13 / SNE13 / FE13 / FSNE13 / HC27 / HFC27 / ZE1 / P15
     models: Note e-POWER E12, Note E13, Note Aura, Serena e-POWER C27, Leaf ZE1, Kicks P15
@@ -623,6 +657,8 @@ entries:
     evidence_type: recall
     campaign_ids:
     - '5352'
+    filed:
+      '5352': '2023-07-14'
     source_urls:
     - https://www.nissan.co.jp/RECALL/DATA/report5352.html
     - https://www.mlit.go.jp/report/press/content/001705894.pdf
@@ -632,7 +668,7 @@ entries:
       en: nissan-epower-vcm-cruise-control.md
       ja: nissan-epower-vcm-cruise-control.ja.md
   - id: honda-n-series-egr-pipe
-    title: Honda N-BOX, N-WGN, N-VAN and N-ONE — EGR recall (engine may stall)
+    title: Honda N-BOX, N-WGN, N-VAN and N-ONE — EGR recall (engine may stall while driving)
     make: Honda
     platform: JF3 / JF4 / JF5 / JF6 / JH3 / JH4 / JJ1 / JJ2 / JG3 / JG4
     models: N-BOX JF3/JF4, N-BOX and N-BOX JOY JF5/JF6, N-WGN JH3/JH4, N-VAN JJ1/JJ2, N-ONE JG3/JG4
@@ -649,6 +685,8 @@ entries:
     evidence_type: recall
     campaign_ids:
     - '5613'
+    filed:
+      '5613': '2025-01-31'
     source_urls:
     - https://www.honda.co.jp/recall/auto/info/250131_5613.html
     - https://www.mlit.go.jp/report/press/content/001859967.pdf
@@ -672,6 +710,8 @@ entries:
     evidence_type: recall
     campaign_ids:
     - '5823'
+    filed:
+      '5823': '2026-05-28'
     source_urls:
     - https://www.honda.co.jp/recall/auto/info/260528_5823.html
     - https://www.mlit.go.jp/report/press/content/002002842.pdf
@@ -695,6 +735,8 @@ entries:
     evidence_type: recall
     campaign_ids:
     - '5667'
+    filed:
+      '5667': '2025-06-19'
     source_urls:
     - https://www.honda.co.jp/recall/auto/info/250619_5667.html
     - https://www.mlit.go.jp/report/press/content/001895222.pdf
@@ -703,7 +745,7 @@ entries:
       en: honda-fuel-pump-wrong-packing.md
       ja: honda-fuel-pump-wrong-packing.ja.md
   - id: subaru-low-pressure-fuel-pump
-    title: Subaru BRZ ZC6, Toyota 86 ZN6, XV, Impreza, Forester and others — low-pressure fuel pump recall (engine may stall)
+    title: Subaru BRZ ZC6, Toyota 86 ZN6, XV, Impreza, Forester and others — low-pressure fuel pump recall (engine may stall while driving)
     make: Subaru / Toyota
     platform: ZC6 / ZN6 / GT2 / GT3 / GT6 / GT7 / GTE / GK2 / GK3 / GK6 / GK7 / SK9 / SKE / SJ5 / SJG / VM4 / VMG / BS9 / BN9 / VAG
     models: Subaru BRZ ZC6; Toyota 86 ZN6; Subaru XV, Impreza, Forester, Levorg, Legacy and WRX
@@ -719,6 +761,8 @@ entries:
     evidence_type: recall
     campaign_ids:
     - '5434'
+    filed:
+      '5434': '2024-01-26'
     source_urls:
     - https://www.subaru.co.jp/pdf/recall/2024_0126_1r_2024-01-22-110344_2024-02-02-113531.pdf
     - https://toyota.jp/recall/2024/0126.html
@@ -745,6 +789,8 @@ entries:
     evidence_type: recall
     campaign_ids:
     - '5927'
+    filed:
+      '5927': '2026-12-10'
     source_urls:
     - https://www.honda.co.jp/recall/auto/info/261210_5927.html
     - https://www.mlit.go.jp/report/press/content/002049652.pdf
@@ -770,6 +816,8 @@ entries:
     evidence_type: recall
     campaign_ids:
     - '5912'
+    filed:
+      '5912': '2026-12-03'
     source_urls:
     - https://recall.mitsubishi-motors.co.jp/Recall/displayselect.do?orderno=15912
     - https://www.nissan.co.jp/RECALL/DATA/report5912.html
@@ -798,6 +846,8 @@ entries:
     evidence_type: recall
     campaign_ids:
     - '5910'
+    filed:
+      '5910': '2026-11-26'
     source_urls:
     - https://www.subaru.co.jp/recall/data/26-11-26.html
     - https://www.mlit.go.jp/report/press/content/002047589.pdf
@@ -823,6 +873,8 @@ entries:
     evidence_type: recall
     campaign_ids:
     - '5920'
+    filed:
+      '5920': '2026-12-10'
     source_urls:
     - https://www2.mazda.co.jp/service/recall/ra/20261208001/
     - https://www2.mazda.co.jp/service/recall/oa/20170918004/
@@ -851,6 +903,9 @@ entries:
     campaign_ids:
     - '4735'
     - '4956'
+    filed:
+      '4735': '2020-04-16'
+      '4956': '2021-05-27'
     source_urls:
     - https://recall.mitsubishi-motors.co.jp/Recall/displayselect.do?orderno=14735
     - https://www.nissan.co.jp/RECALL/DATA/report4735.html
@@ -879,6 +934,8 @@ entries:
     evidence_type: recall
     campaign_ids:
     - '4327'
+    filed:
+      '4327': '2018-09-05'
     source_urls:
     - https://toyota.jp/recall/2018/0905.html
     - https://www.toyota.co.jp/jpn/auto/recall/shikibetsu.html
@@ -905,6 +962,8 @@ entries:
     evidence_type: recall
     campaign_ids:
     - '3803'
+    filed:
+      '3803': '2016-04-14'
     source_urls:
     - https://www.nissan.co.jp/RECALL/DATA/report3803.html
     - https://www2.mazda.co.jp/service/recall/ra/20160411107/
@@ -932,6 +991,8 @@ entries:
     evidence_type: recall
     campaign_ids:
     - '3877'
+    filed:
+      '3877': '2016-09-01'
     source_urls:
     - https://www2.mazda.co.jp/service/recall/ra/20160901221/
     - https://www2.mazda.co.jp/service/recall/oa/20260227001/
@@ -958,6 +1019,8 @@ entries:
     evidence_type: recall
     campaign_ids:
     - '5379'
+    filed:
+      '5379': '2023-09-28'
     source_urls:
     - https://www.nissan.co.jp/RECALL/DATA/report5379.html
     - https://www.suzuki.co.jp/recall/car/2023/0928/
@@ -986,6 +1049,8 @@ entries:
     evidence_type: recall
     campaign_ids:
     - '4045'
+    filed:
+      '4045': '2017-06-01'
     source_urls:
     - https://www2.mazda.co.jp/service/recall/ra/20170601106/
     - https://www2.mazda.co.jp/service/recall/ra/20170531107/
@@ -1013,6 +1078,8 @@ entries:
     evidence_type: recall
     campaign_ids:
     - '3992'
+    filed:
+      '3992': '2017-02-23'
     source_urls:
     - https://www.suzuki.co.jp/recall/car/2017/0223/
     - https://www.suzuki.co.jp/recall/check/
@@ -1041,6 +1108,8 @@ entries:
     evidence_type: improvement_measure
     campaign_ids:
     - 改-711
+    filed:
+      改-711: '2025-01-31'
     source_urls:
     - https://www.honda.co.jp/recall/auto/info/250131_711.html
     - https://www.honda.co.jp/recall/auto/info/260331.html
@@ -1068,6 +1137,8 @@ entries:
     evidence_type: recall
     campaign_ids:
     - '5269'
+    filed:
+      '5269': '2023-01-27'
     source_urls:
     - https://www.nissan.co.jp/RECALL/DATA/report5269.html
     - https://www.suzuki.co.jp/recall/car/2023/0127b/
@@ -1077,7 +1148,7 @@ entries:
       en: nissan-serena-c26-hybrid-eco-motor-bearing.md
       ja: nissan-serena-c26-hybrid-eco-motor-bearing.ja.md
   - id: mazda-rx8-atenza-fuel-tank-pump-ring
-    title: Mazda RX-8 SE3P and four-wheel-drive Atenza — two recalls of the pump rings on the fuel tank (fuel leak, fire risk)
+    title: Mazda RX-8 SE3P and four-wheel-drive Atenza — recalls of the pump rings on the fuel tank (fuel leak, fire risk)
     make: Mazda
     platform: SE3P / GG3P / GH5AP / GH5AS / GH5AW
     models: RX-8 SE3P; Atenza GG3P, GH5AP, GH5AS and GH5AW with four-wheel drive
@@ -1095,6 +1166,9 @@ entries:
     campaign_ids:
     - '3916'
     - '5013'
+    filed:
+      '3916': '2016-10-27'
+      '5013': '2021-09-24'
     source_urls:
     - https://www2.mazda.co.jp/service/recall/ra/20161024107/
     - https://www2.mazda.co.jp/service/recall/ra/20210915001/
@@ -1104,7 +1178,7 @@ entries:
       en: mazda-rx8-atenza-fuel-tank-pump-ring.md
       ja: mazda-rx8-atenza-fuel-tank-pump-ring.ja.md
   - id: suzuki-wagon-r-mh23s-ac-compressor-evaporator
-    title: Suzuki Wagon R MH23S — two air conditioner recalls (compressor may seize, engine may stall)
+    title: Suzuki Wagon R MH23S — air conditioner recalls (compressor may seize, engine may stall)
     make: Suzuki
     platform: MH23S
     models: Wagon R MH23S (the recalls also list other Suzuki, Nissan and Mazda models)
@@ -1123,6 +1197,9 @@ entries:
     campaign_ids:
     - '3765'
     - '3162'
+    filed:
+      '3765': '2016-03-03'
+      '3162': '2013-06-06'
     source_urls:
     - https://www.suzuki.co.jp/about/recall/2016/0303/
     - https://www.suzuki.co.jp/about/recall/2013/0606/index.html
@@ -1152,6 +1229,8 @@ entries:
     evidence_type: recall
     campaign_ids:
     - '2673'
+    filed:
+      '2673': '2010-12-09'
     source_urls:
     - https://www.suzuki.co.jp/about/recall/2010/1209a/index.html
     - https://www.suzuki.co.jp/recall/check/
@@ -1181,6 +1260,8 @@ entries:
     evidence_type: recall
     campaign_ids:
     - '4154'
+    filed:
+      '4154': '2018-01-18'
     source_urls:
     - https://www.suzuki.co.jp/recall/car/2018/0118/
     - https://www.suzuki.co.jp/recall/check/
@@ -1191,7 +1272,7 @@ entries:
       en: suzuki-wagon-r-mh23s-rear-wheel-speed-sensor.md
       ja: suzuki-wagon-r-mh23s-rear-wheel-speed-sensor.ja.md
   - id: mazda-rx8-atenza-gg-gy-takata-airbags
-    title: Mazda RX-8 SE3P and Atenza GG/GY — Takata airbag recalls for driver and passenger (inflator may break)
+    title: Mazda RX-8 SE3P and Atenza GG/GY — Takata airbag recalls for driver or passenger (inflator may break)
     make: Mazda
     platform: SE3P / GG3P / GG3S / GGEP / GGES / GY3W / GYEW
     models: RX-8 SE3P built up to February 2008; Atenza GG/GY
@@ -1211,6 +1292,12 @@ entries:
     - '3769'
     - '4594'
     - '4595'
+    filed:
+      '3580': '2015-05-22'
+      '3585': '2015-06-04'
+      '3769': '2016-02-19'
+      '4594': '2019-10-31'
+      '4595': '2019-10-31'
     source_urls:
     - https://www2.mazda.co.jp/service/recall/ra/20150604213/
     - https://www2.mazda.co.jp/service/recall/ra/20191029001/
@@ -1244,6 +1331,12 @@ entries:
     - 改-693
     - 改-661
     - 改-662
+    filed:
+      改-683: '2023-12-08'
+      改-684: '2023-12-08'
+      改-693: '2024-06-13'
+      改-661: '2023-03-31'
+      改-662: '2023-03-31'
     source_urls:
     - https://www.honda.co.jp/recall/auto/info/231208_683.html
     - https://www.honda.co.jp/recall/auto/info/231208_684.html
@@ -1275,6 +1368,8 @@ entries:
     evidence_type: recall
     campaign_ids:
     - '4770'
+    filed:
+      '4770': '2020-07-02'
     source_urls:
     - https://www.nissan.co.jp/RECALL/DATA/report4770.html
     - https://www.suzuki.co.jp/recall/car/2020/0702b/
@@ -1284,7 +1379,7 @@ entries:
       en: nissan-serena-c26-hybrid-cvt-belt.md
       ja: nissan-serena-c26-hybrid-cvt-belt.ja.md
   - id: nissan-serena-c26-fuel-sensor-pump
-    title: Nissan Serena C26 — three fuel system recalls (fuel leak, engine may stall in severe cold)
+    title: Nissan Serena C26 — fuel system recalls (fuel leak, engine may stall in severe cold)
     make: Nissan
     platform: Serena C26 / FC26 / NC26 / FNC26 / HC26 / HFC26
     models: Serena C26 family (the recalls also list the Juke F15 / NF15, the X-Trail T32 / NT32 and the Suzuki Landy SC26 / SNC26 / SHC26)
@@ -1304,6 +1399,10 @@ entries:
     - '2897'
     - '3248'
     - '3476'
+    filed:
+      '2897': '2012-02-23'
+      '3248': '2013-10-31'
+      '3476': '2014-11-27'
     source_urls:
     - https://www.nissan.co.jp/RECALL/DATA/report2897.html
     - https://www.nissan.co.jp/RECALL/DATA/report3248.html

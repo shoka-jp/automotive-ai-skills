@@ -1,10 +1,10 @@
-# Honda N-BOX JF3/JF4 — low-pressure fuel pump recall
+# Honda N-BOX JF3/JF4 — low-pressure fuel pump recall (engine may stall while driving)
 
 **English** | [日本語](./honda-nbox-jf3-jf4-fuel-pump.ja.md)
 
 ## Scope
 
-- **Vehicles:** N-BOX and N-BOX Custom, DBA-JF3/JF4 and 6BA-JF3/JF4 rows in recall 5423.
+- **Vehicles:** N-BOX and N-BOX Custom, DBA-JF3/JF4 and 6BA-JF3/JF4 rows in recall 5423 (filed 2023-12-08).
 - **Engines/components:** Low-pressure fuel pump and its resin impeller.
 - **Production window:** Listed subranges span 2017-07-26 to 2020-02-14 for JF3 and to 2020-02-12 for JF4. They are not continuous eligibility ranges; use the complete manufacturer table.
 - **Markets:** Japan. The same notice lists other Honda models; their ranges are not interchangeable with N-BOX ranges.
@@ -33,7 +33,7 @@ The cited manufacturer information does not establish a failure probability for 
 
 ## Buyer checklist
 
-- Distinguish “not subject after identification check,” “replacement completed,” and “not yet verified.”
+- For recall 5423, dealers check the fuel pump's identification mark and replace only affected pumps. Ask which applies to this car: checked and not affected, replaced, or not yet checked.
 - Confirm the date and scope of the dealer result; earlier fuel-pump campaigns do not establish the current status.
 - Do not quote an old parts-supply announcement as a current appointment or completion promise.
 
