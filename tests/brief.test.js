@@ -1323,6 +1323,38 @@ test('Serena recalls 2897, 3248 and 3476 (fuel system) cover six C26 codes, up t
   }
   assert.ok(!has(select('DBA-NC26', 2012, 'other').references));
 });
+test('Serena recall 3595 (start button) covers five C26 codes, for 2013 builds only', () => {
+  const entry = 'nissan-serena-c26-note-e12-start-button';
+  const select = (vehicle, year, market = 'Japan') => selectReferences(data, { vehicle, year: year && String(year), market });
+  const has = rows => rows.some(x => x.id === entry);
+  // Serena rows: 2013-07-05 to 2013-11-13.
+  for (const type of ['DBA-C26', 'DBA-NC26', 'DBA-FNC26', 'DAA-HC26', 'DAA-HFC26']) {
+    for (let year = 2010; year <= 2016; year += 1) assert.equal(has(select(type, year).references), year === 2013, type + '/' + year);
+    assert.ok(has(select(type, 2014).omitted), type);
+  }
+  for (const type of ['DBA-FC26', 'DBA-FPC26', 'DBA-FNPC26']) assert.ok(!has(select(type).references), type);
+  // The recall also lists the Note E12 and NE12, but not the Note e-POWER.
+  assert.ok(!data.profiles.find(p => p.id === 'note-e12-epower').entry_ids.includes(entry));
+  assert.ok(!has(select('DAA-HFC26', 2013, 'other').references));
+  // Filing order: fuel system (2012 to 2014), start button (2015), back door stays (2016).
+  assert.deepEqual(data.profiles.find(p => p.id === 'serena').entry_ids.slice(0, 3),
+    ['nissan-serena-c26-fuel-sensor-pump', entry, 'nissan-serena-c26-back-door-gas-stay']);
+  const { en, ja } = data.entries[entry].localized;
+  assert.match(en.title, /\(engine may stop while driving\)$/);
+  assert.match(ja.title, /（走行中にエンジンが止まるおそれ）$/);
+  assert.match(en.checks[0], /^First, before any test drive, enter the chassis number .* look for recall 3595/);
+  assert.match(ja.checks[0], /^まず、試乗の前に、日産（ランディはスズキ）のリコール対象検索に車台番号を入力し、リコール3595を探す/);
+  for (const [lang, ...patterns] of [
+    ['en', /Notice IDs: 3595/, /Without proof, treat the recall as open and have it done before you drive the car/,
+      /recalls 2897, 3248, 3476 and 3803 leave the same sticker in the same place/, /If it is stiff or stays in, do not drive the car/,
+      /3248 and 3476 \(high-pressure fuel pump\), 5268 and 5269 \(ECO motor\) and 5379 \(alternator\)/],
+    ['ja', /届出番号: 3595/, /証拠がなければ未実施と考え、乗る前、引き渡しを受ける前に直してもらう/,
+      /リコール2897・3248・3476・3803でも、同じ場所に同じステッカーを貼る/, /押し込まれたまま戻らない、のどちらかなら、車を走らせず/,
+      /3248と3476（高圧燃料ポンプ）、5268と5269（ECOモーター）、5379（オルタネーター）も探す/]]) {
+    const brief = makeBrief(data, { vehicle: 'DAA-HFC26', year: '2013', market: 'Japan', task: 'buy', lang }, options);
+    for (const text of [brief.text, brief.worksheetText]) for (const pattern of patterns) assert.match(text, pattern);
+  }
+});
 test('Serena recall 4770 (CVT) covers only HC26 and HFC26 builds of 2012 and 2013', () => {
   const entry = 'nissan-serena-c26-hybrid-cvt-belt';
   const select = (vehicle, year, market = 'Japan') => selectReferences(data, { vehicle, year: year && String(year), market });

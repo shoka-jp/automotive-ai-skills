@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "library_entry_count": 58,
+  "library_entry_count": 59,
   "profiles": [
     {
       "id": "nbox",
@@ -338,6 +338,7 @@
       ],
       "entry_ids": [
         "nissan-serena-c26-fuel-sensor-pump",
+        "nissan-serena-c26-note-e12-start-button",
         "nissan-serena-c26-back-door-gas-stay",
         "nissan-serena-c26-hybrid-cvt-belt",
         "nissan-serena-c26-eco-motor-bearing",
@@ -386,6 +387,43 @@
             "years": [
               2012,
               2014
+            ]
+          }
+        ],
+        "nissan-serena-c26-note-e12-start-button": [
+          {
+            "code": "C26",
+            "years": [
+              2013,
+              2013
+            ]
+          },
+          {
+            "code": "NC26",
+            "years": [
+              2013,
+              2013
+            ]
+          },
+          {
+            "code": "FNC26",
+            "years": [
+              2013,
+              2013
+            ]
+          },
+          {
+            "code": "HC26",
+            "years": [
+              2013,
+              2013
+            ]
+          },
+          {
+            "code": "HFC26",
+            "years": [
+              2013,
+              2013
             ]
           }
         ],
@@ -3416,6 +3454,52 @@
             "車内や車の周りで燃料のにおいがしたら、エンジンをかけない。走行中なら、安全な場所に止めてエンジンを切り、全員が降りる。火気を遠ざけ、販売店かロードサービスに連絡する。煙や火が出たら、車から離れて119番に通報する。これは本プロジェクトの助言である。",
             "走行中にエンジンが止まったら、ブレーキペダルにもハンドルにも、いつもよりずっと強い力をかける。重く感じても、どちらも働く。ハザードランプを点け、惰性で行ける範囲の一番安全な場所に止め、全員が車の流れから離れて、ロードサービスを呼ぶ。ブレーキとハンドルについては国土交通省の案内、そのほかは本プロジェクトの助言である。",
             "寒くない日の試乗で異常がなくても、ポンプに問題がない証拠にはならない。厳しい寒さで起こる不具合で、何度で起こるのかは届出に書かれていない。"
+          ]
+        }
+      }
+    },
+    "nissan-serena-c26-note-e12-start-button": {
+      "id": "nissan-serena-c26-note-e12-start-button",
+      "evidence_type": "recall",
+      "campaign_ids": [
+        "3595"
+      ],
+      "source_urls": [
+        "https://www.nissan.co.jp/RECALL/DATA/report3595.html",
+        "https://www.nissan.co.jp/RECALL/DATA/figure3595.html",
+        "https://www.suzuki.co.jp/about/recall/2015/0625/index.html",
+        "https://renrakuda.mlit.go.jp/renrakuda/ris-detail-car.html?selCarTp=1&model_name=-FNC26&id=3003551"
+      ],
+      "last_verified": "2026-12-23",
+      "localized": {
+        "en": {
+          "title": "Nissan Serena C26 and Note E12 built in July to November 2013, and other models — start button recall (engine may stop while driving)",
+          "path": "data/known-issues/nissan-serena-c26-note-e12-start-button.html",
+          "scope": "- **Vehicles:** Recall 3595 (filed 2015-06-25) covers 91,274 cars. The Serena types are HFC26 (18,335 cars), HC26 (5,090), FNC26 (1,739), NC26 (702) and C26 (333), together 26,199. The Note types are E12 (40,306) and NE12 (3,296). Nissan's other models are the Juke YF15 / NF15 / F15 (7,170), March K13 / NK13 (5,068), Cube Z12 / NZ12 (4,469), Sylphy TB17 (1,757), NV350 Caravan (1,353), Leaf AZE0 (1,146) and Latio N17 (13). Suzuki's Landy SHC26 / SC26 / SNC26 (497) is in it too.\n- **Engines/components:** The start button on the dashboard and the ring that holds it. The ring is also the antenna of the immobiliser.\n- **Production window:** Serena and Note 2013-07-05 to 2013-11-13, Landy 2013-07-05 to 2013-11-07, the other models 2013-06-14 to 2014-04-10. The dates differ a little from type to type. The makers say that the chassis ranges can include cars that are not covered, and that the build dates differ from the time of purchase.\n- **Markets:** Japan. There is no row for the Serena types FC26, FPC26 and FNPC26, and none for the Note e-POWER.",
+          "issue": "The engine can stop by itself, and in the worst case this happens while the car is moving. The cause is the start button. When it is pressed, it can stay in instead of coming back out. The car reads this as an emergency stop, the way to switch the engine off in an emergency, and stops the engine.\n\nThe button gets stuck because it has too little room. The ring around it was not moulded correctly and shrinks when it gets hot. The gap to the button becomes too narrow, and the button moves with more and more friction.",
+          "checks": [
+            "First, before any test drive, enter the chassis number in Nissan's recall lookup (Suzuki's for a Landy) and look for recall 3595. Nissan's lookup shows a repair done since 2026-04-01 as \"実施済\" (done).",
+            "If recall 3595 is listed without \"実施済\", look for proof of an earlier repair: a dealer record with the number 3595, or a recall sticker with this number near the striker of the driver's door. Repairs up to 2020-10-31 left such a sticker. Without proof, treat the recall as open and have it done before you drive the car or take it over. This is this project's advice; the repair is free.",
+            "Nissan's drawing for recall 3595 also shows a silver sticker to the right of the model number plate. On a Serena C26 it proves nothing by itself, because recalls 2897, 3248, 3476 and 3803 leave the same sticker in the same place. Ask for the record or the sticker with the number.",
+            "With the car parked, start the engine and switch it off again, and watch the start button each time. It should come back out at once. If it is stiff or stays in, do not drive the car, and have a dealer check it. A button that works well does not prove that recall 3595 was done. This is this project's advice.",
+            "If the engine stops on the road, braking and steering take much more strength, but both still respond: put more force on the pedal and the wheel. Switch on the hazard lights, let the car roll to the safest place within reach, get everyone out of the traffic and call roadside assistance. What is said here about braking and steering comes from Japan's transport ministry; the rest is this project's advice.",
+            "An engine that stops can also have other causes. For a Serena C26, look in the same lookup for recalls 3248 and 3476 (high-pressure fuel pump), 5268 and 5269 (ECO motor) and 5379 (alternator). A record for one recall says nothing about the others.",
+            "Do not judge by the model year alone. The covered Serena and Note cars were built from 5 July to 13 November 2013 and may have been sold later. Fewer than half of the chassis numbers in each Serena range belong to covered cars, so a number inside a range is not proof that the car is covered."
+          ]
+        },
+        "ja": {
+          "title": "日産 セレナ C26系・ノート E12（2013年7月〜11月製作）ほか — エンジンのスタートボタンのリコール（走行中にエンジンが止まるおそれ）",
+          "path": "data/known-issues/nissan-serena-c26-note-e12-start-button.ja.html",
+          "scope": "- **車種:** リコール3595（2015年6月25日届出）の対象は91,274台です。セレナは、HFC26（18,335台）、HC26（5,090台）、FNC26（1,739台）、NC26（702台）、C26（333台）の合計26,199台です。ノートは、E12（40,306台）とNE12（3,296台）です。日産のほかの車種では、ジュークYF15/NF15/F15（7,170台）、マーチK13/NK13（5,068台）、キューブZ12/NZ12（4,469台）、シルフィTB17（1,757台）、NV350キャラバン（1,353台）、リーフAZE0（1,146台）、ラティオN17（13台）が対象です。スズキのランディSHC26/SC26/SNC26（497台）も載っています。\n- **エンジン/部位:** 運転席の前にあるスタートボタン（プッシュエンジンスタータースイッチ）と、それをはめ込む輪の形の部品。この部品は、イモビライザーのアンテナでもあります。\n- **生産時期:** セレナとノートは2013年7月5日〜11月13日、ランディは2013年7月5日〜11月7日、ほかの車種は2013年6月14日〜2014年4月10日です。型式ごとに少しずつ違います。車台番号の範囲に対象でない車が含まれる場合があること、製作期間と購入の時期が異なることを、両社は注記しています。\n- **仕向け:** 日本。セレナのFC26・FPC26・FNPC26と、ノート e-POWERの行はありません。",
+          "issue": "エンジンが勝手に止まるおそれがあります。一番悪いのは、走っている最中に止まる場合です。原因はスタートボタンです。押した後に、押し込まれたまま戻らないことがあります。すると車は、非常時にエンジンを止める操作だと受け取り、エンジンを止めます。\n\nボタンが引っかかるのは、周りにすき間が足りないためです。ボタンをはめ込む部品は、作り方が正しくなく、熱で縮みます。ボタンとのすき間が狭くなり、動きがだんだん渋くなります。",
+          "checks": [
+            "まず、試乗の前に、日産（ランディはスズキ）のリコール対象検索に車台番号を入力し、リコール3595を探す。日産の検索では、2026年4月1日以降に行った改善が「実施済」と表示される。",
+            "3595が「実施済」の表示なしで出てきたら、それより前に改善を受けた証拠を探す。3595の番号が入った販売店の作業記録か、運転席ドアの開口部にある金具の近くに貼られた、同じ番号のリコールステッカーである。このステッカーは、2020年10月31日までの改善で貼られた。証拠がなければ未実施と考え、乗る前、引き渡しを受ける前に直してもらう。これは本プロジェクトの助言である。修理は無料。",
+            "リコール3595の図には、モデルナンバープレートの右側に貼る銀色のステッカーも示されている。セレナC26系では、これだけでは証拠にならない。リコール2897・3248・3476・3803でも、同じ場所に同じステッカーを貼るからである。番号の入った記録かステッカーを確かめる。",
+            "車を止めた状態でエンジンをかけ、また切って、そのたびにスタートボタンの動きを見る。すぐに戻るのが普通である。動きが渋い、押し込まれたまま戻らない、のどちらかなら、車を走らせず、販売店で点検を受ける。普通に動いても、リコール3595が済んだ証拠にはならない。これは本プロジェクトの助言である。",
+            "走行中にエンジンが止まったら、ブレーキペダルにもハンドルにも、いつもよりずっと強い力をかける。重く感じても、どちらも働く。ハザードランプを点け、惰性で行ける範囲の一番安全な場所に止め、全員が車の流れから離れて、ロードサービスを呼ぶ。ブレーキとハンドルについては国土交通省の案内、そのほかは本プロジェクトの助言である。",
+            "エンジンが止まる原因は、ほかにもありうる。セレナC26系では、同じ検索で、リコール3248と3476（高圧燃料ポンプ）、5268と5269（ECOモーター）、5379（オルタネーター）も探す。1つのリコールの記録は、ほかのリコールが済んだ証拠にならない。",
+            "年式だけで判断しない。対象のセレナとノートは2013年7月5日〜11月13日に作られ、販売はそれより後のこともある。セレナのどの範囲でも、対象の車は番号の半分より少ない。車台番号が範囲内でも、対象とは限らない。"
           ]
         }
       }

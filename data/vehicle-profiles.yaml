@@ -227,6 +227,7 @@ profiles:
     - 2016
   entry_ids:
   - nissan-serena-c26-fuel-sensor-pump
+  - nissan-serena-c26-note-e12-start-button
   - nissan-serena-c26-back-door-gas-stay
   - nissan-serena-c26-hybrid-cvt-belt
   - nissan-serena-c26-eco-motor-bearing
@@ -260,6 +261,28 @@ profiles:
       years:
       - 2012
       - 2014
+    # 3595 rows: built 2013-07-05 to 2013-11-13. FC26, FPC26 and FNPC26 have no row.
+    nissan-serena-c26-note-e12-start-button:
+    - code: C26
+      years:
+      - 2013
+      - 2013
+    - code: NC26
+      years:
+      - 2013
+      - 2013
+    - code: FNC26
+      years:
+      - 2013
+      - 2013
+    - code: HC26
+      years:
+      - 2013
+      - 2013
+    - code: HFC26
+      years:
+      - 2013
+      - 2013
     # 3803 rows: from 2010-11-15 (HC26 and HFC26 from July 2012, FPC26 and FNPC26 from 2015-11-10); FC26 to 2012-06-30,
     # C26, FNC26 and HC26 to 2015-12-25, the others to early January 2016.
     nissan-serena-c26-back-door-gas-stay:
