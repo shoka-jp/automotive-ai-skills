@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { localDate, makeBrief, messages, RECALL_SEARCH, selectReferences, resolveProfile, shareURL, readPreset } from '../assets/js/brief-core.js';
+import { localDate, makeBrief, messages, noticeName, RECALL_SEARCH, selectReferences, resolveProfile, shareURL, readPreset } from '../assets/js/brief-core.js';
 
 const data = JSON.parse(readFileSync(new URL('../assets/data/vehicle-brief.json', import.meta.url), 'utf8'));
 const inputs = { vehicle: 'nbox', code: 'JF3', year: '2019', market: 'Japan', task: 'buy', lang: 'en' };
@@ -170,11 +170,55 @@ test('all six goals provide a human checklist with or without model references',
     }
   }
 });
-test('human checklists preserve reference exclusions, sources and review dates', () => {
+// The checklist is read on a phone or printed, so it carries only what is needed on the spot. The scope, the problem and
+// the sources, almost half of the text before, are behind the link to the full entry; the assistant still gets them all.
+test('human checklists keep the points to check, the review date and the full entry, and leave scope and sources to it', () => {
+  for (const profile of data.profiles) for (const lang of ['en', 'ja']) {
+    const { references, text, worksheetText } = makeBrief(data, { vehicle: profile.id, market: 'Japan', task: 'buy', lang }, options);
+    for (const entry of references) {
+      const { title, path, scope, issue, checks } = entry.localized[lang];
+      for (const value of [`### ${title}\n${messages[lang][entry.evidence_type]}\n`, `: ${entry.last_verified}\n`, `: https://shoka-jp.github.io/automotive-ai-skills/${path}\n`,
+        ...entry.campaign_ids, ...checks.map(check => `- ${check}\n`)]) {
+        for (const kind of [text, worksheetText]) assert.ok(kind.includes(value), `${entry.id} ${lang}: ${value}`);
+      }
+      for (const value of [scope, issue, ...entry.source_urls.map(url => `- ${url}\n`)]) {
+        assert.ok(text.includes(value) && !worksheetText.includes(value), `${entry.id} ${lang}: ${value}`);
+      }
+    }
+    assert.ok(worksheetText.includes(messages[lang].details) && !text.includes(messages[lang].details), profile.id);
+  }
+});
+test('the references start with one line for each attached entry, the most serious first', () => {
+  for (const [lang, ...lines] of [
+    ['en', '1. Recall 3765, 3162: Suzuki Wagon R MH23S — two air conditioner recalls', '2. Recall 2673: ', '3. Recall 4154: ', '4. Warranty extension: Suzuki Wagon R MH23S — evaporator'],
+    ['ja', '1. リコール 3765, 3162：スズキ ワゴンR MH23S — エアコンのリコール2件', '2. リコール 2673：', '3. リコール 4154：', '4. 保証期間延長：スズキ・ワゴンR MH23S — エバポレータ']]) {
+    const brief = makeBrief(data, { vehicle: 'wagon-r', code: 'MH23S', year: '2010', market: 'Japan', task: 'buy', lang }, options);
+    for (const text of [brief.text, brief.worksheetText]) {
+      const overview = text.split(`### ${messages[lang].overview}\n`)[1].split('\n\n')[0].split('\n');
+      assert.equal(overview.length, 4, 'attached entries only: recall 3992 of the same car has no 2010 row');
+      overview.forEach((line, i) => assert.ok(line.startsWith(lines[i]), line));
+      // It stands before the official list and the entries themselves.
+      assert.ok(text.indexOf(messages[lang].overview) < text.indexOf(`### ${messages[lang].official}`));
+    }
+    // Without a reference there is nothing to list.
+    for (const input of [{ vehicle: 'Unknown car' }, { vehicle: 'wagon-r', year: '2020' }]) {
+      const none = makeBrief(data, { market: 'Japan', task: 'buy', lang, ...input }, options);
+      assert.ok(!none.text.includes(messages[lang].overview) && !none.worksheetText.includes(messages[lang].details));
+    }
+  }
+  assert.equal(noticeName(data.entries['honda-nbox-jf5-jf6-vsa-brake-program'], 'ja'), '改善対策 改-711');
+  for (const entry of Object.values(data.entries)) {
+    for (const lang of ['en', 'ja']) assert.doesNotMatch(noticeName(entry, lang), /undefined|^$/, entry.id);
+  }
+  // Every profile lists its entries by severity already, so the sorting is tested with changed copies.
+  const ids = [...data.profiles.find(p => p.id === 'nwgn-jh').entry_ids];
+  const graded = grades => ({ ...data, entries: { ...data.entries, ...Object.fromEntries(ids.map((id, i) => [id, { ...data.entries[id], severity: grades[i] }])) } });
+  const order = (grades, year) => { const r = selectReferences(graded(grades), { vehicle: 'nwgn-jh', year, market: 'Japan' }); return [r.references, r.omitted].map(list => list.map(x => ids.indexOf(x.id))); };
+  assert.deepEqual(order(['annoyance', 'major', 'critical', 'major', 'critical']), [[2, 4, 1, 3, 0], []]);
+  assert.deepEqual(order(['annoyance', 'major', 'critical', 'major', 'critical'], '2018'), [[3], [2, 4, 1, 0]]);
+});
+test('human checklists preserve reference exclusions', () => {
   for (const lang of ['en', 'ja']) {
-    const matched = makeBrief(data, { ...inputs, lang }, options);
-    const entry = matched.references[0];
-    for (const value of [...entry.source_urls, entry.last_verified]) assert.ok(matched.worksheetText.includes(value));
     for (const change of [{ market: 'unknown' }, { market: 'other' }, { year: '2025' }, { code: 'JF1' }]) {
       const result = makeBrief(data, { ...inputs, ...change, lang }, options);
       assert.equal(result.references.length, 0);

@@ -2331,6 +2331,7 @@
   "entries": {
     "honda-nbox-jf3-jf4-fuel-pump": {
       "id": "honda-nbox-jf3-jf4-fuel-pump",
+      "severity": "critical",
       "evidence_type": "recall",
       "campaign_ids": [
         "5423"
@@ -2367,6 +2368,7 @@
     },
     "honda-n-series-egr-pipe": {
       "id": "honda-n-series-egr-pipe",
+      "severity": "critical",
       "evidence_type": "recall",
       "campaign_ids": [
         "5613"
@@ -2407,6 +2409,7 @@
     },
     "honda-fuel-pump-wrong-packing": {
       "id": "honda-fuel-pump-wrong-packing",
+      "severity": "critical",
       "evidence_type": "recall",
       "campaign_ids": [
         "5667"
@@ -2445,6 +2448,7 @@
     },
     "honda-fuel-pump-recall-rework": {
       "id": "honda-fuel-pump-recall-rework",
+      "severity": "critical",
       "evidence_type": "recall",
       "campaign_ids": [
         "5823"
@@ -2483,6 +2487,7 @@
     },
     "honda-nbox-jf5-jf6-vsa-brake-program": {
       "id": "honda-nbox-jf5-jf6-vsa-brake-program",
+      "severity": "critical",
       "evidence_type": "improvement_measure",
       "campaign_ids": [
         "改-711"
@@ -2526,6 +2531,7 @@
     },
     "honda-n-series-rear-axle-beam": {
       "id": "honda-n-series-rear-axle-beam",
+      "severity": "critical",
       "evidence_type": "recall",
       "campaign_ids": [
         "5927"
@@ -2564,6 +2570,7 @@
     },
     "suzuki-wagon-r-mh23s-ac-compressor-evaporator": {
       "id": "suzuki-wagon-r-mh23s-ac-compressor-evaporator",
+      "severity": "critical",
       "evidence_type": "recall",
       "campaign_ids": [
         "3765",
@@ -2613,6 +2620,7 @@
     },
     "suzuki-wagon-r-mh23s-4wd-drive-shaft": {
       "id": "suzuki-wagon-r-mh23s-4wd-drive-shaft",
+      "severity": "critical",
       "evidence_type": "recall",
       "campaign_ids": [
         "3992"
@@ -2659,6 +2667,7 @@
     },
     "suzuki-wagon-r-mh23s-back-door-latch": {
       "id": "suzuki-wagon-r-mh23s-back-door-latch",
+      "severity": "critical",
       "evidence_type": "recall",
       "campaign_ids": [
         "2673"
@@ -2703,6 +2712,7 @@
     },
     "suzuki-wagon-r-mh23s-rear-wheel-speed-sensor": {
       "id": "suzuki-wagon-r-mh23s-rear-wheel-speed-sensor",
+      "severity": "major",
       "evidence_type": "recall",
       "campaign_ids": [
         "4154"
@@ -2749,6 +2759,7 @@
     },
     "suzuki-wagon-r-mh23s-evaporator-leak": {
       "id": "suzuki-wagon-r-mh23s-evaporator-leak",
+      "severity": "major",
       "evidence_type": "warranty_extension",
       "campaign_ids": [],
       "source_urls": [
@@ -2784,6 +2795,7 @@
     },
     "daihatsu-tanto-la600s-brake-booster-corrosion": {
       "id": "daihatsu-tanto-la600s-brake-booster-corrosion",
+      "severity": "critical",
       "evidence_type": "recall",
       "campaign_ids": [
         "4471"
@@ -2820,6 +2832,7 @@
     },
     "nissan-serena-c26-back-door-gas-stay": {
       "id": "nissan-serena-c26-back-door-gas-stay",
+      "severity": "critical",
       "evidence_type": "recall",
       "campaign_ids": [
         "3803"
@@ -2861,6 +2874,7 @@
     },
     "nissan-serena-c26-eco-motor-bearing": {
       "id": "nissan-serena-c26-eco-motor-bearing",
+      "severity": "critical",
       "evidence_type": "recall",
       "campaign_ids": [
         "5268"
@@ -2899,6 +2913,7 @@
     },
     "nissan-serena-c26-hybrid-eco-motor-bearing": {
       "id": "nissan-serena-c26-hybrid-eco-motor-bearing",
+      "severity": "critical",
       "evidence_type": "recall",
       "campaign_ids": [
         "5269"
@@ -2942,6 +2957,7 @@
     },
     "nissan-serena-c26-alternator-pulley": {
       "id": "nissan-serena-c26-alternator-pulley",
+      "severity": "critical",
       "evidence_type": "recall",
       "campaign_ids": [
         "5379"
@@ -2985,6 +3001,7 @@
     },
     "mazda-cx5-atenza-gh-rear-gate-gas-stay": {
       "id": "mazda-cx5-atenza-gh-rear-gate-gas-stay",
+      "severity": "critical",
       "evidence_type": "recall",
       "campaign_ids": [
         "3877"
@@ -3027,6 +3044,7 @@
     },
     "mazda-cx5-ke2-injector-seal-oil-strainer": {
       "id": "mazda-cx5-ke2-injector-seal-oil-strainer",
+      "severity": "critical",
       "evidence_type": "recall",
       "campaign_ids": [
         "3997"
@@ -3063,6 +3081,7 @@
     },
     "toyota-86-subaru-brz-valve-spring": {
       "id": "toyota-86-subaru-brz-valve-spring",
+      "severity": "critical",
       "evidence_type": "recall",
       "campaign_ids": [
         "4361"
@@ -3099,6 +3118,7 @@
     },
     "subaru-low-pressure-fuel-pump": {
       "id": "subaru-low-pressure-fuel-pump",
+      "severity": "critical",
       "evidence_type": "recall",
       "campaign_ids": [
         "5434"
@@ -3139,6 +3159,7 @@
     },
     "honda-rk-stepwgn-cvt-judder": {
       "id": "honda-rk-stepwgn-cvt-judder",
+      "severity": "major",
       "evidence_type": "manufacturer_specification",
       "campaign_ids": [],
       "source_urls": [
@@ -3176,6 +3197,7 @@
     },
     "toyota-aqua-nhp10-brake-actuator": {
       "id": "toyota-aqua-nhp10-brake-actuator",
+      "severity": "critical",
       "evidence_type": "service_campaign",
       "campaign_ids": [],
       "source_urls": [
@@ -3211,6 +3233,7 @@
     },
     "toyota-prius-zvw50-parking-brake": {
       "id": "toyota-prius-zvw50-parking-brake",
+      "severity": "critical",
       "evidence_type": "recall",
       "campaign_ids": [
         "3905"
@@ -3249,6 +3272,7 @@
     },
     "toyota-prius-zvw50-engine-wiring": {
       "id": "toyota-prius-zvw50-engine-wiring",
+      "severity": "critical",
       "evidence_type": "recall",
       "campaign_ids": [
         "4327"
@@ -3291,6 +3315,7 @@
     },
     "honda-fit-gk-gp-fuel-pump": {
       "id": "honda-fit-gk-gp-fuel-pump",
+      "severity": "critical",
       "evidence_type": "recall",
       "campaign_ids": [
         "5423"
@@ -3329,6 +3354,7 @@
     },
     "honda-freed-gb5-gb8-fuel-pump": {
       "id": "honda-freed-gb5-gb8-fuel-pump",
+      "severity": "critical",
       "evidence_type": "recall",
       "campaign_ids": [
         "5423"
@@ -3367,6 +3393,7 @@
     },
     "honda-vezel-ru-fuel-pump": {
       "id": "honda-vezel-ru-fuel-pump",
+      "severity": "critical",
       "evidence_type": "recall",
       "campaign_ids": [
         "5423"
@@ -3405,6 +3432,7 @@
     },
     "honda-nwgn-jh-fuel-pump": {
       "id": "honda-nwgn-jh-fuel-pump",
+      "severity": "critical",
       "evidence_type": "recall",
       "campaign_ids": [
         "5423"
@@ -3443,6 +3471,7 @@
     },
     "honda-stepwgn-rp-fuel-pump": {
       "id": "honda-stepwgn-rp-fuel-pump",
+      "severity": "critical",
       "evidence_type": "recall",
       "campaign_ids": [
         "5423"
@@ -3481,6 +3510,7 @@
     },
     "toyota-sienta-170-parking-brake-pillar-clip": {
       "id": "toyota-sienta-170-parking-brake-pillar-clip",
+      "severity": "critical",
       "evidence_type": "recall",
       "campaign_ids": [
         "5416"
@@ -3519,6 +3549,7 @@
     },
     "suzuki-spacia-hustler-crank-pulley-bolt": {
       "id": "suzuki-spacia-hustler-crank-pulley-bolt",
+      "severity": "critical",
       "evidence_type": "recall",
       "campaign_ids": [
         "5843"
@@ -3557,6 +3588,7 @@
     },
     "suzuki-spacia-mk54s-mk94s-body-control-module": {
       "id": "suzuki-spacia-mk54s-mk94s-body-control-module",
+      "severity": "major",
       "evidence_type": "recall",
       "campaign_ids": [
         "5635"
@@ -3597,6 +3629,7 @@
     },
     "suzuki-spacia-mk54s-mk94s-360-monitor-software": {
       "id": "suzuki-spacia-mk54s-mk94s-360-monitor-software",
+      "severity": "annoyance",
       "evidence_type": "recall",
       "campaign_ids": [
         "5491"
@@ -3637,6 +3670,7 @@
     },
     "nissan-epower-blowby-hose": {
       "id": "nissan-epower-blowby-hose",
+      "severity": "critical",
       "evidence_type": "recall",
       "campaign_ids": [
         "5350"
@@ -3676,6 +3710,7 @@
     },
     "nissan-epower-vcm-cruise-control": {
       "id": "nissan-epower-vcm-cruise-control",
+      "severity": "critical",
       "evidence_type": "recall",
       "campaign_ids": [
         "5352"
@@ -3715,6 +3750,7 @@
     },
     "nissan-serena-c27-epower-engine-harness": {
       "id": "nissan-serena-c27-epower-engine-harness",
+      "severity": "critical",
       "evidence_type": "recall",
       "campaign_ids": [
         "5351"
@@ -3754,6 +3790,7 @@
     },
     "mitsubishi-ek-nissan-dayz-brake-booster-vacuum": {
       "id": "mitsubishi-ek-nissan-dayz-brake-booster-vacuum",
+      "severity": "critical",
       "evidence_type": "recall",
       "campaign_ids": [
         "4735",
@@ -3800,6 +3837,7 @@
     },
     "mitsubishi-ek-nissan-dayz-alternator-pulley": {
       "id": "mitsubishi-ek-nissan-dayz-alternator-pulley",
+      "severity": "critical",
       "evidence_type": "recall",
       "campaign_ids": [
         "5912"
@@ -3841,6 +3879,7 @@
     },
     "subaru-e-boxer-belt-tensioner": {
       "id": "subaru-e-boxer-belt-tensioner",
+      "severity": "critical",
       "evidence_type": "recall",
       "campaign_ids": [
         "5910"
@@ -3883,6 +3922,7 @@
     },
     "mazda-rx8-atenza-fuel-tank-pump-ring": {
       "id": "mazda-rx8-atenza-fuel-tank-pump-ring",
+      "severity": "critical",
       "evidence_type": "recall",
       "campaign_ids": [
         "3916",
@@ -3929,6 +3969,7 @@
     },
     "mazda-rx8-se3p-fuel-pump-ball-joint": {
       "id": "mazda-rx8-se3p-fuel-pump-ball-joint",
+      "severity": "critical",
       "evidence_type": "recall",
       "campaign_ids": [
         "4045"
@@ -3974,6 +4015,7 @@
     },
     "mazda-rx8-atenza-gg-gy-takata-airbags": {
       "id": "mazda-rx8-atenza-gg-gy-takata-airbags",
+      "severity": "critical",
       "evidence_type": "recall",
       "campaign_ids": [
         "3580",
@@ -4032,6 +4074,7 @@
     },
     "mazda-rx8-atenza-cx7-airbag-inflator": {
       "id": "mazda-rx8-atenza-cx7-airbag-inflator",
+      "severity": "critical",
       "evidence_type": "recall",
       "campaign_ids": [
         "5920"

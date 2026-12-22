@@ -63,7 +63,7 @@ def build():
             datetime.date.fromisoformat(row['last_verified'])
             assert row.get('evidence_type') in ('recall', 'improvement_measure', 'service_campaign', 'warranty_extension', 'manufacturer_specification')
             assert row.get('markets') == ['Japan']
-            item = {k: row[k] for k in ('id', 'evidence_type', 'campaign_ids', 'source_urls', 'last_verified')}
+            item = {k: row[k] for k in ('id', 'severity', 'evidence_type', 'campaign_ids', 'source_urls', 'last_verified')}
             item['localized'] = {}
             for lang, scope, issue, buyer in [('en', 'Scope', 'The issue', 'Buyer checklist'),
                                             ('ja', '対象範囲', '問題の内容', '購入検討者向けチェックリスト')]:
