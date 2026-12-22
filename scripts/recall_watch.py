@@ -7,7 +7,8 @@ Commands
            campaign numbers in data/known-issues/index.yaml.
   sources  Re-read every source URL of the reviewed entries and compare the
            facts on it (dates, counts, type codes, notice numbers) with
-           data/known-issues/source-facts.json.
+           data/known-issues/source-facts.json. Also open the makers' recall
+           lookups of _data/recall_lookups.yml.
   publish  Turn a scan/sources result into GitHub issues (needs gh and GH_TOKEN).
   dump     Print what the PDF reader sees in one or more notice PDFs (debugging
            and test fixtures).
@@ -24,6 +25,7 @@ import html
 import io
 import json
 import re
+import socket
 import subprocess
 import sys
 import time
@@ -37,6 +39,7 @@ ROOT = Path(__file__).resolve().parents[1]
 INDEX = ROOT / 'data/known-issues/index.yaml'
 PROFILES = ROOT / 'data/vehicle-profiles.yaml'
 FACTS = ROOT / 'data/known-issues/source-facts.json'
+LOOKUPS = ROOT / '_data/recall_lookups.yml'
 MLIT = 'https://www.mlit.go.jp'
 USER_AGENT = 'automotive-ai-skills recall-watch (+https://github.com/shoka-jp/automotive-ai-skills)'
 LABEL = 'recall-watch'
@@ -132,7 +135,7 @@ def fetch(url: str, *, attempts: int = 3, pause: float = 1.0) -> tuple[bytes, st
         except (urllib.error.URLError, TimeoutError, ConnectionError) as exc:
             last = exc
             time.sleep(pause * (attempt + 2))
-    raise RuntimeError(f'fetch failed: {url}: {last}')
+    raise RuntimeError(f'fetch failed: {url}: {last}') from last
 
 
 def decode_html(body: bytes, ctype: str) -> str:
@@ -766,6 +769,33 @@ def check_sources(index: list[dict], stored: dict, today: dt.date) -> dict:
             'sources': results, 'stale': stale}
 
 
+def lookup_urls(data: dict) -> dict[str, list[str]]:
+    urls = {data['association']['url']: ['all Japanese makers']}
+    for name, maker in data['makers'].items():
+        for url in {maker['url'], maker.get('url_en', maker['url'])}:
+            urls.setdefault(url, []).append(name)
+    return urls
+
+
+def check_lookups(data: dict) -> list[dict]:
+    """Open the makers' recall lookups, which the brief names as the first step. Only the page itself, never a search.
+    Not found (404, 410, no such host) or a page without a word on recalls is an error. A site that refuses scripts or
+    is down for now says nothing about the address, so it is only named in the run summary."""
+    results = []
+    for url, makers in sorted(lookup_urls(data).items()):
+        item = {'url': url, 'entries': [f"recall lookup: {', '.join(makers)}"], 'status': 'ok-listing'}
+        try:
+            body, ctype = fetch(url)
+            if not re.search('リコール|recall', decode_html(body, ctype), re.I):
+                item.update(status='error', error='the page no longer mentions recalls')
+        except Exception as exc:
+            cause = exc.__cause__ or exc
+            gone = getattr(cause, 'code', None) in (404, 410) or isinstance(getattr(cause, 'reason', None), socket.gaierror)
+            item.update(status='error' if gone else 'not-opened', error=f'{type(cause).__name__}: {cause}')
+        results.append(item)
+    return results
+
+
 def facts_file(result: dict, stored: dict | None = None) -> dict:
     """Facts to store after a check. A source that could not be read this time
     keeps its stored facts, so a temporary outage does not erase its baseline.
@@ -917,6 +947,10 @@ def sources_report(result: dict) -> str:
         # Without stored facts, later changes to these pages cannot be detected.
         lines += ['', 'No stored facts yet, so changes cannot be detected (after verifying, run `sources --write`):', '']
         lines += [f"- {s['url']} — entries: {', '.join(s['entries'])}" for s in unbaselined]
+    refused = [s for s in result['sources'] if s['status'] == 'not-opened']
+    if refused:
+        lines += ['', 'Recall lookups that a script cannot open (try them in a browser now and then):', '']
+        lines += [f"- {s['url']} — {', '.join(s['entries'])}: {s['error']}" for s in refused]
     if result['stale']:
         lines += ['', f'Entries last verified more than {STALE_DAYS} days ago:', '']
         lines += [f"- {s['id']} ({s['last_verified']})" for s in result['stale']]
@@ -1144,6 +1178,7 @@ def main(argv=None) -> int:
     elif args.cmd == 'sources':
         stored = json.loads(FACTS.read_text(encoding='utf-8')) if FACTS.exists() else {}
         result = check_sources(repo_index(), stored, today)
+        result['sources'] += check_lookups(load_yaml(LOOKUPS))
         out.mkdir(parents=True, exist_ok=True)
         (out / 'sources.json').write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding='utf-8')
         report = sources_report(result)
