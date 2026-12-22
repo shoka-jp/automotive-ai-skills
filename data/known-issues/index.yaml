@@ -1222,3 +1222,35 @@ entries:
     files:
       en: mazda-rx8-atenza-gg-gy-takata-airbags.md
       ja: mazda-rx8-atenza-gg-gy-takata-airbags.ja.md
+  - id: honda-brake-operating-simulator
+    title: Honda Fit, Freed, Vezel and Step WGN hybrids, and other models — brake operating simulator, improvement measures (pedal may need more force)
+    make: Honda
+    platform: GP5 / GP6 / GB7 / GB8 / RU3 / RU4 / RP5 and other Honda types
+    models: Fit GP5/GP6, Freed / Freed+ GB7/GB8, Vezel RU3/RU4 and Step WGN RP5 hybrids (measure 683 also lists the Fit GR3/GR4/GR6/GR8, Vezel RV5/RV6, Shuttle, Odyssey, CR-V, Insight, Grace, Jade, Accord CR7, Honda e and Clarity; measure 684 the Accord CV3)
+    years: 2018-2022 (July 2018 to March 2022, Accord CV3 to September 2022; code-specific subranges only; also cars fitted with one of 6,391 spare parts)
+    severity: critical
+    tags:
+    - brakes
+    - electric-servo-brake
+    - pressure-sensor
+    - hybrid
+    - improvement-measure
+    markets:
+    - Japan
+    evidence_type: improvement_measure
+    campaign_ids:
+    - 改-683
+    - 改-684
+    - 改-693
+    - 改-661
+    source_urls:
+    - https://www.honda.co.jp/recall/auto/info/231208_683.html
+    - https://www.honda.co.jp/recall/auto/info/231208_684.html
+    - https://www.honda.co.jp/recall/auto/info/240613_693.html
+    - https://www.honda.co.jp/recall/auto/info/230331_661.html
+    - https://www.honda.co.jp/recall/auto/info/260331.html
+    - https://www.honda.co.jp/recall/
+    last_verified: '2026-12-23'
+    files:
+      en: honda-brake-operating-simulator.md
+      ja: honda-brake-operating-simulator.ja.md

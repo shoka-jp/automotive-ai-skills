@@ -202,6 +202,35 @@ class Matching(unittest.TestCase):
         self.assertEqual(rw.header('改善対策届出番号 ７１１')['number'], '改-711')
         self.assertEqual(rw.header_from_tables([[['リコール届出番号', '７１１']]])['number'], '711')
 
+    def test_honda_683_rows_match_only_the_hybrid_codes(self):
+        # Improvement measure 683 (brake operating simulator): first and last date of each type over all 84 rows.
+        honda = lambda code, start, end: {**self.row(code, start, end), 'maker': 'ホンダ'}
+        rows = [honda('DAA-GP5', '2018-07-05', '2019-09-30'), honda('DAA-GP6', '2018-07-06', '2019-09-30'),
+                honda('DAA-GB7', '2018-07-02', '2019-09-10'), honda('6AA-GB7', '2019-09-30', '2022-02-04'),
+                honda('DAA-GB8', '2018-07-02', '2019-09-06'), honda('6AA-GB8', '2019-10-02', '2022-02-04'),
+                honda('DAA-RU3', '2018-07-02', '2020-08-18'), honda('6AA-RU3', '2020-09-02', '2021-02-15'),
+                honda('DAA-RU4', '2018-07-03', '2020-07-31'), honda('6AA-RU4', '2020-09-02', '2021-02-15'),
+                honda('6AA-RP5', '2018-07-04', '2021-12-27')]
+        hits = rw.match_profiles(rows, self.profiles)
+        self.assertEqual({(h['profile'], h['code'], h['overlap']) for h in hits},
+                         {('fit-gk-gp', 'GP5', True), ('fit-gk-gp', 'GP6', True), ('freed-gb', 'GB7', True), ('freed-gb', 'GB8', True),
+                          ('vezel-ru', 'RU3', True), ('vezel-ru', 'RU4', True), ('stepwgn-rp', 'RP5', True)})
+        # The profiles end with the last year of these rows.
+        self.assertEqual({h['code']: h['profile_years'] for h in hits},
+                         {'GP5': [[2017, 2019]], 'GP6': [[2017, 2019]], 'GB7': [[2017, 2022]], 'GB8': [[2017, 2022]],
+                          'RU3': [[2017, 2021]], 'RU4': [[2017, 2021]], 'RP5': [[2017, 2021]]})
+        # Rows of other models, of measure 684 (Accord CV3), and codes without the hybrid system in later years.
+        others = [honda('6AA-GR3', '2020-01-21', '2022-02-03'), honda('6AA-RV5', '2021-04-08', '2022-03-01'),
+                  honda('6AA-GP7', '2019-04-12', '2022-02-03'), honda('6AA-RC4', '2018-07-02', '2021-12-27'),
+                  honda('6AA-RT5', '2018-10-03', '2022-02-02'), honda('6AA-ZE4', '2018-11-20', '2022-02-03'),
+                  honda('DAA-GM4', '2018-07-04', '2020-07-31'), honda('6AA-CV3', '2019-12-18', '2022-09-15')]
+        self.assertEqual(rw.match_profiles(others, self.profiles), [])
+        self.assertFalse(rw.match_profiles([honda('6BA-GB5', '2020-01-01', '2022-02-04')], self.profiles)[0]['overlap'])
+        campaigns = rw.indexed_campaigns(rw.repo_index())
+        for number in ('661', '683', '684', '693'):
+            self.assertEqual(campaigns[f'改-{number}'], ['honda-brake-operating-simulator'])
+            self.assertNotIn(number, campaigns)
+
     def test_subaru_5434_rows_match_only_the_profiled_codes(self):
         # Recall 5434 (low-pressure fuel pump), filed by Subaru: the 86 rows are Toyota's, the others Subaru's.
         # Only the BRZ, the Forester SKE and the XV GTE are profiled; the other Subaru rows are not.

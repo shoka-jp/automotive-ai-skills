@@ -296,13 +296,14 @@ test('new compact-car variants preserve production bounds with full type prefixe
     ...['GK3', 'GK4', 'GK5', 'GK6'].map(code => ['fit-gk-gp', `DBA-${code}`, 2017, 2019]),
     ...['GP5', 'GP6'].map(code => ['fit-gk-gp', `DAA-${code}`, 2017, 2019]),
     ...['GB5', 'GB6'].map(code => ['freed-gb', `DBA-${code}`, 2017, 2019]),
-    ...['GB7', 'GB8'].map(code => ['freed-gb', `DAA-${code}`, 2017, 2019]),
+    // The hybrids run on with the prefix 6AA- to the last rows of improvement measure 683.
+    ...['DAA-GB7', 'DAA-GB8', '6AA-GB7', '6AA-GB8'].map(code => ['freed-gb', code, 2017, 2022]),
     ...['RU1', 'RU2'].map(code => ['vezel-ru', `DBA-${code}`, 2017, 2019]),
-    ...['RU3', 'RU4'].map(code => ['vezel-ru', `DAA-${code}`, 2017, 2019]),
+    ...['DAA-RU3', 'DAA-RU4', '6AA-RU3', '6AA-RU4'].map(code => ['vezel-ru', code, 2017, 2021]),
     ...['JH1', 'JH2'].map(code => ['nwgn-jh', `DBA-${code}`, 2017, 2019]),
     ...['JH3', 'JH4'].map(code => ['nwgn-jh', `6BA-${code}`, 2019, 2024]),
     ...['RP1', 'RP2', 'RP3', 'RP4'].map(code => ['stepwgn-rp', `DBA-${code}`, 2017, 2019]),
-    ['stepwgn-rp', '6AA-RP5', 2017, 2019],
+    ['stepwgn-rp', '6AA-RP5', 2017, 2021],
   ];
   for (const [vehicle, code, first, last] of cases) {
     assert.equal(resolveProfile(data, code)?.id, vehicle, code);
@@ -499,6 +500,55 @@ test('Honda improvement measure 711 (brake control program) covers 2023 and 2024
     for (const lang of ['en', 'ja']) assert.equal(typeof messages[lang][entry.evidence_type], 'string', entry.id);
   }
   assert.equal(selectReferences(data, { vehicle: '6BA-JF5', year: '2024', market: 'other' }).references.length, 0);
+});
+test('Honda improvement measures 683, 684 and 693 (brake operating simulator) cover only the hybrid codes and the years of the rows', () => {
+  const entry = 'honda-brake-operating-simulator', rework = 'honda-fuel-pump-recall-rework';
+  const select = (vehicle, year) => selectReferences(data, { vehicle, year: year && String(year), market: 'Japan' });
+  const ids = (...args) => select(...args).references.map(x => x.id);
+  // Rows: GP5/GP6 2018-07 to 2019-09, GB7/GB8 2018-07 to 2022-02, RU3/RU4 2018-07 to 2021-02, RP5 2018-07 to 2021-12.
+  for (const [pump, last, ...codes] of [['honda-fit-gk-gp-fuel-pump', 2019, 'DAA-GP5', 'DAA-GP6'],
+    ['honda-freed-gb5-gb8-fuel-pump', 2022, 'DAA-GB7', '6AA-GB7', '6AA-GB8'],
+    ['honda-vezel-ru-fuel-pump', 2021, 'DAA-RU3', '6AA-RU3', '6AA-RU4'], ['honda-stepwgn-rp-fuel-pump', 2021, '6AA-RP5']]) {
+    for (const code of codes) {
+      assert.deepEqual(ids(code, 2017), [pump, rework], code);
+      for (const year of [2018, 2019]) assert.deepEqual(ids(code, year), [pump, entry, rework], code + '/' + year);
+      // The fuel pump recalls end with 2019 builds: for later cars they are named, not attached.
+      for (let year = 2020; year <= last; year += 1) {
+        const later = select(code, year);
+        assert.deepEqual([later.references.map(x => x.id), later.omitted.map(x => x.id)], [[entry], [pump, rework]], code + '/' + year);
+      }
+      assert.equal(select(code, last + 1).status, 'outside-years', code);
+    }
+  }
+  // The versions without the hybrid system have no row, and their profile years stay as they were.
+  for (const code of ['GK3', 'GK4', 'GK5', 'GK6', 'GB5', 'GB6', 'RU1', 'RU2', 'RP1', 'RP2', 'RP3', 'RP4']) {
+    for (const year of [undefined, 2018, 2019]) assert.ok(!ids(code, year).includes(entry), code + '/' + year);
+    assert.equal(select(code, 2020).status, 'outside-years', code);
+  }
+  // Other models of the notices are named in the entry but are not profiled.
+  for (const code of ['6AA-GR3', '6AA-GR8', '6AA-RV5', '6AA-RV6', '6AA-RT5', '6AA-ZE4', 'DAA-GM5', 'ZAA-ZC7', '6AA-CV3']) {
+    assert.equal(resolveProfile(data, code), null, 'must not guess: ' + code);
+  }
+  // The lookup comes first, before any test drive, and the warning light directly after it. The first notice (661),
+  // its paint mark and the added software do not count as the repair; spare parts (693) need their own check.
+  const { en: enEntry, ja: jaEntry } = data.entries[entry].localized;
+  assert.match(enEntry.checks[0], /^Before any test drive, enter the chassis number .* improvement measure 683/);
+  assert.match(enEntry.checks[1], /^Do not test-drive a car that has a warning light on/);
+  assert.match(jaEntry.checks[0], /^試乗より先に、ホンダの検索に車台番号を入力し、改善対策683/);
+  assert.match(jaEntry.checks[1], /^警告灯が点いている車や.*試乗せず/);
+  for (const [lang, ...patterns] of [
+    ['en', /Improvement measure — not a recall/, /Notice IDs: 改-683, 改-684, 改-693, 改-661/,
+      /do not prove the repair: a record of measure 661, the words "sensor checked", and the added software/,
+      /above the fourth digit from the end stands for measure 683 or 684\. Above the second digit from the end, it only stands for the older measure 661/,
+      /check its serial number for measure 693, however old the car is/, /yellow paint above the second digit from the front/],
+    ['ja', /改善対策の届出（リコールではありませんが/, /届出番号: 改-683, 改-684, 改-693, 改-661/,
+      /改善が済んだ証拠にならない。661の記録、「センサーは点検済み」という説明、追加したソフト/,
+      /後ろから4番目の数字の上なら、683か684の目印である。後ろから2番目の数字の上なら、前の届出661だけの目印/,
+      /車の古さにかかわらず、693に当てはまるかを、販売店に部品の製造番号で調べてもらう/, /前から2番目の上の黄色いペイント/]]) {
+    const brief = makeBrief(data, { vehicle: '6AA-GB7', year: '2020', market: 'Japan', task: 'buy', lang }, options);
+    for (const text of [brief.text, brief.worksheetText]) for (const pattern of patterns) assert.match(text, pattern);
+  }
+  assert.equal(selectReferences(data, { vehicle: '6AA-GB7', year: '2020', market: 'other' }).references.length, 0);
 });
 test('recall 5912 (alternator clutch pulley) covers the eK Wagon and the Dayz as two profiles', () => {
   const entry = 'mitsubishi-ek-nissan-dayz-alternator-pulley';
