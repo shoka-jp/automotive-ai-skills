@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "library_entry_count": 42,
+  "library_entry_count": 43,
   "profiles": [
     {
       "id": "nbox",
@@ -411,8 +411,27 @@
         }
       ],
       "entry_ids": [
+        "mazda-cx5-atenza-gh-rear-gate-gas-stay",
         "mazda-cx5-ke2-injector-seal-oil-strainer"
-      ]
+      ],
+      "entry_windows": {
+        "mazda-cx5-atenza-gh-rear-gate-gas-stay": [
+          {
+            "code": "KE2FW",
+            "years": [
+              2012,
+              2015
+            ]
+          },
+          {
+            "code": "KE2AW",
+            "years": [
+              2012,
+              2015
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "86",
@@ -1809,14 +1828,14 @@
           "code": "GH5AS",
           "years": [
             2008,
-            2009
+            2012
           ]
         },
         {
           "code": "GH5AW",
           "years": [
             2008,
-            2009
+            2012
           ]
         },
         {
@@ -1830,14 +1849,14 @@
           "code": "GH5FS",
           "years": [
             2007,
-            2009
+            2012
           ]
         },
         {
           "code": "GH5FW",
           "years": [
             2007,
-            2009
+            2012
           ]
         },
         {
@@ -1858,13 +1877,125 @@
           "code": "GHEFW",
           "years": [
             2007,
-            2009
+            2012
           ]
         }
       ],
       "entry_ids": [
+        "mazda-cx5-atenza-gh-rear-gate-gas-stay",
         "mazda-rx8-atenza-cx7-airbag-inflator"
-      ]
+      ],
+      "entry_windows": {
+        "mazda-cx5-atenza-gh-rear-gate-gas-stay": [
+          {
+            "code": "GH5AS",
+            "years": [
+              2008,
+              2012
+            ]
+          },
+          {
+            "code": "GH5AW",
+            "years": [
+              2008,
+              2012
+            ]
+          },
+          {
+            "code": "GH5FS",
+            "years": [
+              2007,
+              2012
+            ]
+          },
+          {
+            "code": "GH5FW",
+            "years": [
+              2007,
+              2012
+            ]
+          },
+          {
+            "code": "GHEFS",
+            "years": [
+              2007,
+              2009
+            ]
+          },
+          {
+            "code": "GHEFW",
+            "years": [
+              2007,
+              2012
+            ]
+          }
+        ],
+        "mazda-rx8-atenza-cx7-airbag-inflator": [
+          {
+            "code": "GH5AP",
+            "years": [
+              2008,
+              2009
+            ]
+          },
+          {
+            "code": "GH5AS",
+            "years": [
+              2008,
+              2009
+            ]
+          },
+          {
+            "code": "GH5AW",
+            "years": [
+              2008,
+              2009
+            ]
+          },
+          {
+            "code": "GH5FP",
+            "years": [
+              2007,
+              2009
+            ]
+          },
+          {
+            "code": "GH5FS",
+            "years": [
+              2007,
+              2009
+            ]
+          },
+          {
+            "code": "GH5FW",
+            "years": [
+              2007,
+              2009
+            ]
+          },
+          {
+            "code": "GHEFP",
+            "years": [
+              2007,
+              2009
+            ]
+          },
+          {
+            "code": "GHEFS",
+            "years": [
+              2007,
+              2009
+            ]
+          },
+          {
+            "code": "GHEFW",
+            "years": [
+              2007,
+              2009
+            ]
+          }
+        ]
+      }
     }
   ],
   "workflows": [
@@ -2358,6 +2489,48 @@
             "通称名だけでなく型式を読み、最新の車台番号別結果を取得する。",
             "遮熱カバーの装着と対策品モーターの交換を別々に尋ねる。",
             "古い予定表に頼らず、現在の部品・予約状況を販売店に確認する。"
+          ]
+        }
+      }
+    },
+    "mazda-cx5-atenza-gh-rear-gate-gas-stay": {
+      "id": "mazda-cx5-atenza-gh-rear-gate-gas-stay",
+      "evidence_type": "recall",
+      "campaign_ids": [
+        "3877"
+      ],
+      "source_urls": [
+        "https://www2.mazda.co.jp/service/recall/ra/20160901221/",
+        "https://www2.mazda.co.jp/service/recall/oa/20260227001/"
+      ],
+      "last_verified": "2026-12-23",
+      "localized": {
+        "en": {
+          "title": "Mazda CX-5 KE2 and Atenza GH — rear gate gas stay recall (corroded stay may burst)",
+          "path": "data/known-issues/mazda-cx5-atenza-gh-rear-gate-gas-stay.html",
+          "scope": "- **Vehicles:** Recall 3877 (filed 2016-09-01) covers 394,941 vehicles of 29 types. The types with a profile in this project are the diesel CX-5 LDA-KE2FW (56,736 vehicles) and LDA-KE2AW (44,679), and the Atenza CBA-GH5AS (497), CBA-GH5AW (1,152), DBA-GH5FS (7,141), DBA-GH5FW (7,242), DBA-GHEFS (556) and DBA-GHEFW (4,813). Petrol CX-5 cars (KE5FW, KE5AW, KEEFW and KEEAW, together 29,241) are covered too, but have no profile here. The notice also lists Mazda's Axela, the later Atenza GJ, CX-3 and Premacy, and Nissan's Lafesta (38,381).\n- **Engines/components:** The gas stays that support the rear gate.\n- **Production window:** 2007-12-12 to 2015-12-26 overall. CX-5 KE2FW 2012-02-13 to 2015-12-26 and KE2AW 2012-02-17 to 2015-12-26. Atenza GH5AS 2008-01-15 to 2012-06-20; GH5AW 2008-01-15 to 2012-06-22; GH5FS 2007-12-12 to 2012-09-14; GH5FW 2007-12-13 to 2012-09-07; GHEFS 2007-12-20 to 2009-12-18; GHEFW 2007-12-12 to 2012-09-11. Mazda notes that the chassis ranges include vehicles that are not covered, and that the production period differs from the time of purchase.\n- **Markets:** Japan. The Atenza types GH5AP, GH5FP and GHEFP have no row, and no row goes beyond 2015-12-26.",
+          "issue": "The moment to watch is when someone opens the rear gate: a gas stay can burst then, and at worst people nearby are injured. A stay that gets that far has already changed. Its cylinder has swollen and the end cap has cracked, because it stayed in use while it corroded. The corrosion comes from salt and starts where the paint is not good enough, at the end cap of the outer cylinder. Mazda names areas with salt damage as the place where this can happen.",
+          "checks": [
+            "Until there is proof of the repair, ask that nobody opens the rear gate at the viewing. This is the project's advice, not Mazda's.",
+            "Enter the chassis number in Mazda's recall lookup and look for recall 3877. A repair done since 2026-04-01 is shown there as \"実施済み\" (done) with its date.",
+            "For an earlier repair, Mazda's drawing shows a mark: yellow pen on the driver's side stay. Let a dealer look for it instead of opening the gate yourself.",
+            "Ask for the dealer record of recall 3877, and check that it says the stays were replaced. On an Atenza built in 2010 or earlier, a rear gate that does not open can be the interim step.",
+            "Do not rely on where the car is sold. The notice links the corrosion to areas with salt damage, but the recall is not limited to cars used there, and the seller may not know where the car was before.",
+            "Read the type and build date, and keep other recalls apart: 3997 (CX-5 injector sealing and oil strainer) and 5920 (Atenza passenger airbag inflator) need their own records."
+          ]
+        },
+        "ja": {
+          "title": "マツダ CX-5 KE2・アテンザ GH — リアゲートのガスステーのリコール（さびて破裂するおそれ）",
+          "path": "data/known-issues/mazda-cx5-atenza-gh-rear-gate-gas-stay.ja.html",
+          "scope": "- **車種:** 届出3877（2016年9月1日）の対象は、29型式の394,941台です。このうち本プロジェクトに車種プロフィールがあるのは、ディーゼルのCX-5のLDA-KE2FW（56,736台）・LDA-KE2AW（44,679台）と、アテンザのCBA-GH5AS（497台）・CBA-GH5AW（1,152台）・DBA-GH5FS（7,141台）・DBA-GH5FW（7,242台）・DBA-GHEFS（556台）・DBA-GHEFW（4,813台）です。ガソリンのCX-5（KE5FW・KE5AW・KEEFW・KEEAW、合わせて29,241台）も対象ですが、プロフィールはありません。ほかに、マツダのアクセラ・次の世代のアテンザ（GJ）・CX-3・プレマシーと、日産のラフェスタ（38,381台）も載っています。\n- **エンジン/部位:** リアゲートを支えるガスステー。\n- **生産時期:** 全体では2007年12月12日〜2015年12月26日。CX-5は、KE2FWが2012年2月13日〜2015年12月26日、KE2AWが2012年2月17日〜2015年12月26日です。アテンザは、GH5ASが2008年1月15日〜2012年6月20日、GH5AWが2008年1月15日〜2012年6月22日、GH5FSが2007年12月12日〜2012年9月14日、GH5FWが2007年12月13日〜2012年9月7日、GHEFSが2007年12月20日〜2009年12月18日、GHEFWが2007年12月12日〜2012年9月11日です。車台番号の範囲に対象でない車が含まれること、製作期間と購入の時期が異なることを、マツダは注記しています。\n- **仕向け:** 日本。アテンザのGH5AP・GH5FP・GHEFPの行はありません。2015年12月27日以降に作られた車の行もありません。",
+          "issue": "危ないのは、リアゲートを開けるときです。その拍子にガスステーが破裂し、最悪の場合、そばの人がけがをするおそれがあります。そこまで進んだステーでは、すでに外側の筒が膨らみ、端のふたに亀裂が入っています。さびたまま使い続けたためです。さびを招くのは塩分で、始まるのは、塗装に問題のあるふたの部分です。マツダは、これが起こりうる場所として、塩害のある地域を挙げています。",
+          "checks": [
+            "改善の証拠を見るまで、現車確認ではリアゲートを開けないよう頼む。これはマツダの案内ではなく、本プロジェクトの助言である。",
+            "マツダのリコール等情報検索に車台番号を入力し、届出3877を探す。2026年4月1日以降に行った改善は、日付とともに「実施済み」と表示される。",
+            "それより前の改善には、マツダの図に目印が示されている。運転席側のステーに付ける、黄色のペンの印である。自分でゲートを開けずに、販売店に見てもらう。",
+            "販売店の作業記録で、3877としてステーを交換したことを確認する。2010年までに作られたアテンザで、リアゲートが開かないときは、暫定の処置かもしれない。",
+            "売られている場所で判断しない。届出はさびを塩害のある地域と結びつけているが、対象はその地域で使われた車に限られない。売主が以前の使用地を知らないこともある。",
+            "型式と製作日を読み、ほかのリコールと分けて確認する。3997（CX-5のインジェクタの密封とオイルストレーナ）と5920（アテンザの助手席エアバッグのインフレータ）には、それぞれの記録が必要である。"
           ]
         }
       }

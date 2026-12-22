@@ -630,11 +630,16 @@ test('Mazda recall 5920 (passenger airbag inflators fitted in earlier recalls) c
   assert.equal(cases.length, 38, 'the notice counts 38 types');
   for (const [profile, type, first, last] of cases) {
     for (const value of [type, type.split('-')[1]]) assert.equal(resolveProfile(data, value)?.id, profile, value);
+    // Six Atenza GH codes are also in the gas stay recall 3877, most of them to 2012; see the next test.
+    const stays = /GH(5A|5F|EF)[SW]$/.test(type);
     for (const year of [first, last]) {
-      assert.deepEqual(select(type, year).references.map(x => x.id), [entry], type + '/' + year);
+      assert.deepEqual(select(type, year).references.map(x => x.id).slice(stays ? 1 : 0), [entry], type + '/' + year);
       assert.equal(select(profile, year, type).status, 'candidate', type + '/' + year);
     }
-    for (const year of [first - 1, last + 1]) assert.equal(select(type, year).status, 'outside-years', type + '/' + year);
+    for (const year of [first - 1, last + 1]) {
+      assert.ok(!select(type, year).references.some(x => x.id === entry), type + '/' + year);
+      if (!stays) assert.equal(select(type, year).status, 'outside-years', type + '/' + year);
+    }
   }
   // RX-8 and CX-7 had one generation; Atenza needs a code, because the later GJ generation is not listed.
   for (const [name, profile] of [['RX-8', 'rx8-se3p'], ['RX8', 'rx8-se3p'], ['CX-7', 'cx7-er3p'], ['CX-5', 'cx5']]) {
@@ -657,6 +662,43 @@ test('Mazda recall 5920 (passenger airbag inflators fitted in earlier recalls) c
   assert.match(ja.text, /タカタ製の乾燥剤入り/);
   assert.match(ja.text, /「実施済み」/);
   assert.equal(selectReferences(data, { vehicle: 'RX-8', year: '2008', market: 'other' }).references.length, 0);
+});
+test('Mazda recall 3877 (rear gate gas stays) joins the diesel CX-5 and six Atenza GH codes with its own years', () => {
+  const stay = 'mazda-cx5-atenza-gh-rear-gate-gas-stay', injector = 'mazda-cx5-ke2-injector-seal-oil-strainer',
+    airbag = 'mazda-rx8-atenza-cx7-airbag-inflator';
+  const select = (vehicle, year, code) => selectReferences(data, { vehicle, code, year: year && String(year), market: 'Japan' });
+  // Type, profile, years of its 3877 row (0: no row), the profile's other reference and its years.
+  for (const [type, profile, first, last, other, otherFirst, otherLast] of [
+    ['LDA-KE2FW', 'cx5', 2012, 2015, injector, 2012, 2016], ['LDA-KE2AW', 'cx5', 2012, 2015, injector, 2012, 2016],
+    ['CBA-GH5AS', 'atenza-gh', 2008, 2012, airbag, 2008, 2009], ['CBA-GH5AW', 'atenza-gh', 2008, 2012, airbag, 2008, 2009],
+    ['DBA-GH5FS', 'atenza-gh', 2007, 2012, airbag, 2007, 2009], ['DBA-GH5FW', 'atenza-gh', 2007, 2012, airbag, 2007, 2009],
+    ['DBA-GHEFS', 'atenza-gh', 2007, 2009, airbag, 2007, 2009], ['DBA-GHEFW', 'atenza-gh', 2007, 2012, airbag, 2007, 2009],
+    ['CBA-GH5AP', 'atenza-gh', 0, 0, airbag, 2008, 2009], ['DBA-GH5FP', 'atenza-gh', 0, 0, airbag, 2007, 2009],
+    ['DBA-GHEFP', 'atenza-gh', 0, 0, airbag, 2007, 2009]]) {
+    assert.equal(resolveProfile(data, type)?.id, profile, type);
+    for (let year = 2006; year <= 2017; year += 1) {
+      const expected = [...(year >= first && year <= last ? [stay] : []), ...(year >= otherFirst && year <= otherLast ? [other] : [])];
+      const result = select(type, year);
+      assert.equal(result.status, expected.length ? 'candidate' : 'outside-years', type + '/' + year);
+      assert.deepEqual(result.references.map(x => x.id), expected, type + '/' + year);
+    }
+  }
+  // The petrol CX-5 and the other models of the notice have no profile.
+  for (const name of ['KE5FW', 'KE5AW', 'KEEFW', 'KEEAW', 'GJ2FW', 'GJEFW', 'BL5FW', 'DK5FW', 'CWEFW', 'Axela', 'アクセラ', 'CX-3',
+    'Premacy', 'プレマシー', 'Lafesta', 'ラフェスタ']) {
+    assert.equal(resolveProfile(data, name), null, 'must not guess: ' + name);
+  }
+  assert.equal(select('cx5', 2014, 'DBA-KEEFW').status, 'code-mismatch');
+  const en = makeBrief(data, { vehicle: 'LDA-KE2FW', year: '2014', market: 'Japan', task: 'buy' }, options);
+  for (const n of ['3877', '3997']) assert.match(en.text, new RegExp('Notice IDs: ' + n));
+  assert.match(en.text, /yellow pen on the driver's side stay/);
+  assert.match(en.text, /a rear gate that does not open can be the interim step/);
+  const ja = makeBrief(data, { vehicle: 'DBA-GH5FW', year: '2011', market: 'Japan', task: 'recall', lang: 'ja' }, options);
+  assert.match(ja.text, /届出番号: 3877/);
+  assert.doesNotMatch(ja.text, /届出番号: 5920/);
+  assert.match(ja.text, /### 添付していない資料[\s\S]*（届出番号 5920）/);
+  assert.match(ja.text, /運転席側のステーに付ける、黄色のペンの印/);
+  assert.equal(selectReferences(data, { vehicle: 'LDA-KE2AW', year: '2014', market: 'other' }).references.length, 0);
 });
 test('two-letter type prefixes of older cars are read, but only before a letter', () => {
   // Notice 5920 lists LA-SE3P and UA-GG3P. The code field used to answer that such a code does not match.

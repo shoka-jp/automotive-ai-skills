@@ -913,3 +913,29 @@ entries:
     files:
       en: nissan-serena-c26-back-door-gas-stay.md
       ja: nissan-serena-c26-back-door-gas-stay.ja.md
+  - id: mazda-cx5-atenza-gh-rear-gate-gas-stay
+    title: Mazda CX-5 KE2 and Atenza GH — rear gate gas stay recall (corroded stay may burst)
+    make: Mazda
+    platform: KE2FW / KE2AW / GH5AS / GH5AW / GH5FS / GH5FW / GHEFS / GHEFW
+    models: CX-5 KE2 diesel, Atenza GH (the recall also lists the petrol CX-5, other Mazda models and the Nissan Lafesta)
+    years: 2007-2015 (code-specific subranges)
+    severity: critical
+    tags:
+    - body
+    - rear-gate
+    - gas-stay
+    - corrosion
+    - recall
+    - suv
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '3877'
+    source_urls:
+    - https://www2.mazda.co.jp/service/recall/ra/20160901221/
+    - https://www2.mazda.co.jp/service/recall/oa/20260227001/
+    last_verified: '2026-12-23'
+    files:
+      en: mazda-cx5-atenza-gh-rear-gate-gas-stay.md
+      ja: mazda-cx5-atenza-gh-rear-gate-gas-stay.ja.md
