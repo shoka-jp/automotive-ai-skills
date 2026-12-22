@@ -6,7 +6,7 @@ const assetURL = path => {
   if (version) url.searchParams.set('v', version);
   return url.href;
 };
-const { localDate, makeBrief, messages, noticeName, noticeNumbers, otherNotices, overviewTitle, readPreset, RECALL_SEARCH, shareURL } = await import(assetURL('./brief-core.js'));
+const { localDate, makeBrief, messages, noticeKind, noticeName, noticeNumbers, otherNotices, overviewTitle, readPreset, RECALL_SEARCH, shareURL } = await import(assetURL('./brief-core.js'));
 
 const lang = document.documentElement.lang === 'ja' ? 'ja' : 'en';
 const ja = lang === 'ja';
@@ -34,7 +34,9 @@ const link = (label, href) => {
 
 function input() {
   const values = { ...Object.fromEntries(new FormData(form)), lang };
-  if (values.vehicle === 'other') values.code = values.customCode;
+  // The labels of the list name the generation, so a vehicle chosen there needs no model code.
+  values.chosen = values.vehicle !== 'other';
+  if (!values.chosen) values.code = values.customCode;
   return values;
 }
 
@@ -113,7 +115,7 @@ function referenceCards(result) {
     const article = element('article', undefined, 'reference-card');
     article.id = entry.id;
     article.tabIndex = -1; // the overview moves the keyboard and screen-reader position here
-    article.append(element('p', messages[lang][entry.evidence_type], 'reference-kind'));
+    article.append(element('p', noticeKind(entry, lang), 'reference-kind'));
     const heading = element('h3', local.title);
     heading.id = entry.id + '-title';
     article.setAttribute('aria-labelledby', heading.id);
