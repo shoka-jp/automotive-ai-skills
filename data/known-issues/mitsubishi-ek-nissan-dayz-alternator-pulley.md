@@ -33,7 +33,7 @@ MLIT's table lists 514 reported defects and no accidents at the time of filing (
 
 ## Buyer checklist
 
-- Enter the chassis number in the recall lookup of the car's own maker: Mitsubishi for the eK Wagon, Nissan for the Dayz. According to the notice, a completed car is shown there as "実施済" (done).
+- Enter the chassis number in the recall lookup of the car's own maker: Mitsubishi for the eK Wagon, Nissan for the Dayz. According to the notice, a completed car is shown there as "実施済" (done). This recall leaves no mark on the car: since 2026-04-01, both makers use the lookup instead. Mitsubishi says that a finished repair can take two weeks or more to appear.
 - Do not wait for a letter. Mitsubishi says its direct mail goes to the user's address on the inspection certificate as of 2026-11-04, so a later buyer may not get one.
 - Ask for the dealer record of recall 5912 and check that it shows the clutch pulley was replaced. Other work, such as a new battery or belt, does not show that the improved pulley was fitted.
 - Confirm the type on the inspection certificate: recall 5912 lists only 5BA-B33W, 5BA-B36W, 5BA-B43W and 5BA-B46W cars without the hybrid system, and a chassis number inside a range is not proof that the car is covered. Both makers also say that the production period differs from the time of purchase, so a car sold new in 2025 may still be in range.
@@ -51,7 +51,9 @@ Example prompt for an evidence-based check:
 - [Nissan: Dayz recall 5912 (alternator clutch pulley), 2026-12-03](https://www.nissan.co.jp/RECALL/DATA/report5912.html)
 - [MLIT: recall notification table for 5912 (PDF)](https://www.mlit.go.jp/report/press/content/002048867.pdf)
 - [MLIT: diagram of the repaired part for 5912, with the "実施済" marking (PDF)](https://www.mlit.go.jp/report/press/content/002048868.pdf)
+- [Mitsubishi Motors: how a finished repair is shown since 2026-04-01](https://www.mitsubishi-motors.co.jp/support/recall/information/index4.html) · [Mitsubishi Motors: chassis-number lookup](https://recall.mitsubishi-motors.co.jp/Recall/jspforward.do?page=/searchrecallstatus.jsp&prefix=)
+- [Nissan: recall information (free repairs, how a finished repair is shown)](https://www.nissan.co.jp/RECALL/)
 
-Sources checked: 2026-12-22. MLIT's table agrees with Mitsubishi's page on the two eK rows and with Nissan's page on the two Dayz rows (type, production period and count), and the rows add up to 220,075. They differ in presentation only: for example, MLIT's table calls the Mitsubishi model "eK", and Nissan prints the chassis numbers with one leading zero fewer. None shows a correction. Recheck current official status before relying on this entry. Buyer questions are this project's evidence-review workflow.
+Sources checked: 2026-12-22; how a finished repair is shown: 2026-12-23. MLIT's table agrees with Mitsubishi's page on the two eK rows and with Nissan's page on the two Dayz rows (type, production period and count), and the rows add up to 220,075. They differ in presentation only: for example, MLIT's table calls the Mitsubishi model "eK", and Nissan prints the chassis numbers with one leading zero fewer. None shows a correction. Recheck current official status before relying on this entry. Buyer questions are this project's evidence-review workflow.
 
 [Recall checks](../../skills/vehicle-recall-checker/) · [Used-car inspection](../../skills/used-car-inspector/)
