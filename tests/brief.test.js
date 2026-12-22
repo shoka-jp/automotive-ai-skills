@@ -457,12 +457,12 @@ test('recall 5912 (alternator clutch pulley) covers the eK Wagon and the Dayz as
   assert.match(ja.text, /充電警告灯/);
   assert.equal(selectReferences(data, { vehicle: '5BA-B43W', year: '2021', market: 'other' }).references.length, 0);
 });
-test('Subaru recall 5434 (low-pressure fuel pump) joins the 86 and BRZ profiles with its own windows', () => {
+test('Subaru recall 5434 (low-pressure fuel pump) joins the 86, BRZ, Forester SKE and XV GTE profiles with its own windows', () => {
   const ids = vehicle => selectReferences(data, { vehicle, market: 'Japan' }).references.map(x => x.id);
   const entry = 'subaru-low-pressure-fuel-pump';
   // Filing order: 4361 (valve springs), then 5434.
   for (const vehicle of ['86', 'brz']) assert.deepEqual(ids(vehicle), ['toyota-86-subaru-brz-valve-spring', entry], vehicle);
-  for (const profile of data.profiles.filter(p => !['86', 'brz'].includes(p.id))) {
+  for (const profile of data.profiles.filter(p => !['86', 'brz', 'forester-ske', 'xv-gte'].includes(p.id))) {
     assert.ok(!profile.entry_ids.includes(entry), profile.id);
   }
   // 5434 lists DBA/4BA-ZN6 built 2017-07-10 to 2019-08-09 and DBA/4BA-ZC6 to 2019-08-07; the BRZ
@@ -493,12 +493,57 @@ test('Subaru recall 5434 (low-pressure fuel pump) joins the 86 and BRZ profiles 
   assert.match(gt86.text, /インペラ/);
   assert.match(gt86.text, /86 DBA-ZN6が2017年7月10日〜2019年4月2日/);
   assert.equal(selectReferences(data, { vehicle: 'DBA-ZN6', year: '2018', market: 'other' }).references.length, 0);
-  // The XV, Impreza, Forester, Levorg, Legacy and WRX rows are in the entry but are not profiled.
+  // Of the other Subaru rows, only the Forester SKE and the XV GTE have a profile (see the 5910 test).
   // (GK2/GK3/GK6/GK7 Impreza codes are left out: GK3 is also a Honda Fit code.)
   for (const code of ['XV', 'Impreza', 'インプレッサ', 'Forester', 'フォレスター', 'Levorg', 'レヴォーグ', 'Legacy', 'WRX',
-    'DBA-GT7', 'DBA-GT3', '5AA-GTE', '5BA-SK9', '5AA-SKE', 'DBA-SJG', 'DBA-VM4', 'DBA-VMG', 'DBA-BS9', 'DBA-BN9', 'DBA-VAG']) {
+    'DBA-GT7', 'DBA-GT3', '5BA-SK9', 'DBA-SJG', 'DBA-VM4', 'DBA-VMG', 'DBA-BS9', 'DBA-BN9', 'DBA-VAG']) {
     assert.equal(resolveProfile(data, code), null, 'must not guess: ' + code);
   }
+});
+test('Subaru recall 5910 (belt tensioner of e-BOXER cars) follows the type codes, not the shared model names', () => {
+  const entry = 'subaru-e-boxer-belt-tensioner', pump = 'subaru-low-pressure-fuel-pump';
+  const select = (vehicle, year, code) => selectReferences(data, { vehicle, code, year: year && String(year), market: 'Japan' });
+  const ids = (...args) => select(...args).references.map(x => x.id);
+  for (const [code, profile, first, last] of [['SKE', 'forester-ske', 2018, 2025], ['GTE', 'xv-gte', 2018, 2023],
+    ['GUD', 'crosstrek-gu', 2023, 2026], ['GUE', 'crosstrek-gu', 2023, 2026]]) {
+    for (const value of [code, `5AA-${code}`]) assert.equal(resolveProfile(data, value)?.id, profile, value);
+    for (const year of [first, last]) assert.ok(ids(`5AA-${code}`, year).includes(entry), code + '/' + year);
+    for (const year of [first - 1, last + 1]) assert.equal(select(`5AA-${code}`, year).status, 'outside-years', code + '/' + year);
+  }
+  // 5434 also lists SKE (2018-08-24 to 2019-08-03) and XV GTE (2018-09-12 to 2019-07-31).
+  for (const code of ['5AA-SKE', '5AA-GTE']) {
+    for (const year of [2018, 2019]) assert.deepEqual(ids(code, year), [pump, entry], code + '/' + year);
+    assert.deepEqual(ids(code, 2020), [entry], code);
+    assert.deepEqual(select(code, 2020).omitted.map(x => x.id), [pump], code);
+  }
+  assert.deepEqual(ids('crosstrek-gu'), [entry]);
+  // The notice uses GUD/GUE for the Crosstrek and the Impreza, and GTE for the XV and the Impreza.
+  for (const [name, code, profile] of [['Forester', '5AA-SKE', 'forester-ske'], ['スバル フォレスター', 'SKE', 'forester-ske'],
+    ['XV', 'GTE', 'xv-gte'], ['Subaru XV', '5AA-GTE', 'xv-gte'], ['Impreza', 'GTE', 'xv-gte'], ['Subaru Impreza', 'GTE', 'xv-gte'],
+    ['インプレッサ', '5AA-GTE', 'xv-gte'], ['Crosstrek', 'GUE', 'crosstrek-gu'], ['クロストレック', '5AA-GUD', 'crosstrek-gu'],
+    ['Impreza', 'GUD', 'crosstrek-gu'], ['Subaru Impreza', '5AA-GUE', 'crosstrek-gu'], ['スバル インプレッサ', 'GUE', 'crosstrek-gu']]) {
+    assert.equal(select(name, 2023, code).profile?.id, profile, name + ' ' + code);
+  }
+  // Without a code these names also cover other generations and engines. GTE is also a VW trim name.
+  for (const name of ['Forester', 'フォレスター', 'Crosstrek', 'クロストレック', 'XV', 'Subaru XV', 'Impreza', 'インプレッサ', 'Subaru',
+    'e-BOXER', 'Golf GTE', 'ゴルフGTE', 'Passat GTE', '5BA-SK9', '4BA-SK5', 'GU2', 'GUF']) {
+    assert.equal(resolveProfile(data, name), null, 'must not guess: ' + name);
+  }
+  assert.equal(select('Golf', 2021, 'GTE').status, 'no-profile');
+  assert.equal(select('forester-ske', 2021, '5BA-SK9').status, 'code-mismatch');
+  assert.equal(select('5AA-SKE', 2021, 'GTE').status, 'conflicting-codes');
+  const en = makeBrief(data, { vehicle: '5AA-SKE', year: '2019', market: 'Japan', task: 'buy' }, options);
+  for (const n of ['5434', '5910']) assert.match(en.text, new RegExp('Notice IDs: ' + n));
+  assert.match(en.text, /Forester 5AA-SKE 2018-08-24 to 2019-08-03/);
+  // A car outside the listed ranges can still be covered through a replacement tensioner.
+  assert.match(en.text, /462 belt tensioners shipped as service parts are covered \(part number 23769AA090/);
+  assert.match(en.text, /can be covered even though it is outside the listed ranges/);
+  const ja = makeBrief(data, { vehicle: '5AA-GUE', year: '2024', market: 'Japan', task: 'recall', lang: 'ja' }, options);
+  assert.match(ja.text, /届出番号: 5910/);
+  assert.match(ja.text, /水温警告灯/);
+  assert.match(ja.text, /掲載範囲の外でも対象になりうる/);
+  assert.doesNotMatch(ja.text, /届出番号: 5434/);
+  assert.equal(selectReferences(data, { vehicle: '5AA-SKE', year: '2021', market: 'other' }).references.length, 0);
 });
 test('Sienta 170 and Suzuki kei profiles keep recall-row windows and every type prefix', () => {
   const cases = [

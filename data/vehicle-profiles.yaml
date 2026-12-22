@@ -901,3 +901,94 @@ profiles:
     - 2024
   entry_ids:
   - mitsubishi-ek-nissan-dayz-alternator-pulley
+# The names Forester, Crosstrek, XV and Impreza alone are not aliases: they also cover other generations and other
+# engines. Notice 5910 uses GUD/GUE for the Crosstrek and the Impreza, and GTE for the XV and the Impreza, so these
+# profiles follow the type codes instead of one model name each.
+- id: forester-ske
+  label:
+    en: Subaru Forester SKE (e-BOXER)
+    ja: スバル フォレスター SKE（e-BOXER）
+  aliases:
+  - Forester SKE
+  - フォレスターSKE
+  - SKE
+  market: Japan
+  variants:
+  # Recall 5910 lists 5AA-SKE built 2020-06-12 to 2025-06-02, and 1,111 built 2018-08-28 to
+  # 2020-06-10 that may have an affected replacement tensioner.
+  - code: SKE
+    years:
+    - 2018
+    - 2025
+  entry_ids:
+  - subaru-low-pressure-fuel-pump
+  - subaru-e-boxer-belt-tensioner
+  entry_windows:
+    # 5434 row: SKE 2018-08-24 to 2019-08-03.
+    subaru-low-pressure-fuel-pump:
+    - code: SKE
+      years:
+      - 2018
+      - 2019
+- id: xv-gte
+  label:
+    en: Subaru XV / Impreza GTE (e-BOXER)
+    ja: スバル XV／インプレッサ GTE（e-BOXER）
+  aliases:
+  - XV GTE
+  - Impreza GTE
+  - Subaru Impreza GTE
+  - インプレッサGTE
+  - スバル インプレッサGTE
+  # The type code 5AA-GTE needs this alias. VW also uses GTE as a trim name, but Golf GTE and Passat GTE match nothing.
+  - GTE
+  market: Japan
+  variants:
+  # Recall 5910 lists 5AA-GTE as XV built 2020-06-12 to 2022-12-17 and as Impreza built 2020-09-14 to
+  # 2023-03-08, and 540 XV built 2018-09-13 to 2020-06-12 that may have an affected replacement tensioner.
+  - code: GTE
+    years:
+    - 2018
+    - 2023
+  entry_ids:
+  - subaru-low-pressure-fuel-pump
+  - subaru-e-boxer-belt-tensioner
+  entry_windows:
+    # 5434 row: XV GTE 2018-09-12 to 2019-07-31.
+    subaru-low-pressure-fuel-pump:
+    - code: GTE
+      years:
+      - 2018
+      - 2019
+- id: crosstrek-gu
+  label:
+    en: Subaru Crosstrek / Impreza GUD/GUE (e-BOXER)
+    ja: スバル クロストレック／インプレッサ GUD/GUE（e-BOXER）
+  aliases:
+  - Crosstrek GUD
+  - Crosstrek GUE
+  - クロストレックGUD
+  - クロストレックGUE
+  - Impreza GUD
+  - Impreza GUE
+  - Subaru Impreza GUD
+  - Subaru Impreza GUE
+  - インプレッサGUD
+  - インプレッサGUE
+  - スバル インプレッサGUD
+  - スバル インプレッサGUE
+  - GUD
+  - GUE
+  market: Japan
+  variants:
+  # Recall 5910 lists 5AA-GUD built 2023-01-17 to 2026-09-07 and 5AA-GUE built 2023-01-17 to 2026-09-21.
+  - code: GUD
+    years:
+    - 2023
+    - 2026
+  - code: GUE
+    years:
+    - 2023
+    - 2026
+  entry_ids:
+  - subaru-e-boxer-belt-tensioner

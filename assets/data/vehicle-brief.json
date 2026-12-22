@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "library_entry_count": 37,
+  "library_entry_count": 38,
   "profiles": [
     {
       "id": "nbox",
@@ -1354,6 +1354,126 @@
       "entry_ids": [
         "mitsubishi-ek-nissan-dayz-alternator-pulley"
       ]
+    },
+    {
+      "id": "forester-ske",
+      "label": {
+        "en": "Subaru Forester SKE (e-BOXER)",
+        "ja": "スバル フォレスター SKE（e-BOXER）"
+      },
+      "aliases": [
+        "Forester SKE",
+        "フォレスターSKE",
+        "SKE"
+      ],
+      "market": "Japan",
+      "variants": [
+        {
+          "code": "SKE",
+          "years": [
+            2018,
+            2025
+          ]
+        }
+      ],
+      "entry_ids": [
+        "subaru-low-pressure-fuel-pump",
+        "subaru-e-boxer-belt-tensioner"
+      ],
+      "entry_windows": {
+        "subaru-low-pressure-fuel-pump": [
+          {
+            "code": "SKE",
+            "years": [
+              2018,
+              2019
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "xv-gte",
+      "label": {
+        "en": "Subaru XV / Impreza GTE (e-BOXER)",
+        "ja": "スバル XV／インプレッサ GTE（e-BOXER）"
+      },
+      "aliases": [
+        "XV GTE",
+        "Impreza GTE",
+        "Subaru Impreza GTE",
+        "インプレッサGTE",
+        "スバル インプレッサGTE",
+        "GTE"
+      ],
+      "market": "Japan",
+      "variants": [
+        {
+          "code": "GTE",
+          "years": [
+            2018,
+            2023
+          ]
+        }
+      ],
+      "entry_ids": [
+        "subaru-low-pressure-fuel-pump",
+        "subaru-e-boxer-belt-tensioner"
+      ],
+      "entry_windows": {
+        "subaru-low-pressure-fuel-pump": [
+          {
+            "code": "GTE",
+            "years": [
+              2018,
+              2019
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "crosstrek-gu",
+      "label": {
+        "en": "Subaru Crosstrek / Impreza GUD/GUE (e-BOXER)",
+        "ja": "スバル クロストレック／インプレッサ GUD/GUE（e-BOXER）"
+      },
+      "aliases": [
+        "Crosstrek GUD",
+        "Crosstrek GUE",
+        "クロストレックGUD",
+        "クロストレックGUE",
+        "Impreza GUD",
+        "Impreza GUE",
+        "Subaru Impreza GUD",
+        "Subaru Impreza GUE",
+        "インプレッサGUD",
+        "インプレッサGUE",
+        "スバル インプレッサGUD",
+        "スバル インプレッサGUE",
+        "GUD",
+        "GUE"
+      ],
+      "market": "Japan",
+      "variants": [
+        {
+          "code": "GUD",
+          "years": [
+            2023,
+            2026
+          ]
+        },
+        {
+          "code": "GUE",
+          "years": [
+            2023,
+            2026
+          ]
+        }
+      ],
+      "entry_ids": [
+        "subaru-e-boxer-belt-tensioner"
+      ]
     }
   ],
   "workflows": [
@@ -1897,11 +2017,11 @@
         "en": {
           "title": "Subaru BRZ ZC6, Toyota 86 ZN6, XV, Impreza, Forester and others — low-pressure fuel pump recall (engine may stall)",
           "path": "data/known-issues/subaru-low-pressure-fuel-pump.html",
-          "scope": "- **Vehicles:** Recall 5434, filed by Subaru, lists 229,843 vehicles (22 types, 8 models). Profiled here: Subaru BRZ DBA-ZC6 (1,930) and 4BA-ZC6 (587), and Toyota 86 DBA-ZN6 (5,449) and 4BA-ZN6 (1,675). The notice lists the 86 rows under Toyota, and Toyota publishes them (7,124) on its 86 recall page; Subaru's own notice totals its seven models (222,719). The other rows (XV, Impreza, Forester, Levorg, Legacy and WRX; GT2/GT3/GT6/GT7/GTE, GK2/GK3/GK6/GK7, SK9/SKE/SJ5/SJG, VM4/VMG, BS9/BN9, VAG) are not profiled.\n- **Engines/components:** Fuel system: the low-pressure fuel pump in the fuel tank (its resin impeller).\n- **Production window:** 2017-07-03 to 2020-01-08 overall. Profiled subranges: BRZ DBA-ZC6 2017-07-10 to 2019-04-02 and 4BA-ZC6 2019-04-03 to 2019-08-07; 86 DBA-ZN6 2017-07-10 to 2019-04-02 and 4BA-ZN6 2019-04-03 to 2019-08-09. In addition, the notice lists 343 older vehicles (built 2012-03-13 to 2017-06-28) identified as possibly fitted with an affected pump shipped as a replacement part, among them 64 BRZ DBA-ZC6 built 2012-03-13 to 2017-06-19 (there is no 86 row), and replacement pumps that cannot be traced to a vehicle, among them the BRZ/86 pump module 42021CA010 and pump 42022CA000. Toyota's 86 page lists these two parts as shipped from June or July 2017 to 2019-08-31 and says cars fitted with them get the same remedy. Subaru and Toyota note that the ranges include vehicles that are not covered.\n- **Markets:** Japan. Subaru's and Toyota's remark says the matter was filed before as recall 4994 (2021-07-29) and is filed again because further checks showed that the scope had to be extended. MLIT's 4994 table lists BRZ DBA-ZC6 (820) and 86 DBA-ZN6 (3,108) built 2018-04-06 to 2018-11-05, inside the 5434 ranges; this library does not describe 4994 separately. The valve-spring recall 4361 (2012–2013 builds) has its own entry; 5434 has no 86 row for those years.",
+          "scope": "- **Vehicles:** Recall 5434, filed by Subaru, lists 229,843 vehicles (22 types, 8 models). Profiled here: Subaru BRZ DBA-ZC6 (1,930) and 4BA-ZC6 (587), Subaru Forester 5AA-SKE (20,161), Subaru XV 5AA-GTE (8,436), and Toyota 86 DBA-ZN6 (5,449) and 4BA-ZN6 (1,675). The notice lists the 86 rows under Toyota, and Toyota publishes them (7,124) on its 86 recall page; Subaru's own notice totals its seven models (222,719). The other rows (other XV and Forester types, Impreza, Levorg, Legacy and WRX; GT2/GT3/GT6/GT7, GK2/GK3/GK6/GK7, SK9/SJ5/SJG, VM4/VMG, BS9/BN9, VAG) are not profiled.\n- **Engines/components:** Fuel system: the low-pressure fuel pump in the fuel tank (its resin impeller).\n- **Production window:** 2017-07-03 to 2020-01-08 overall. Profiled subranges: BRZ DBA-ZC6 2017-07-10 to 2019-04-02 and 4BA-ZC6 2019-04-03 to 2019-08-07; 86 DBA-ZN6 2017-07-10 to 2019-04-02 and 4BA-ZN6 2019-04-03 to 2019-08-09; Forester 5AA-SKE 2018-08-24 to 2019-08-03; XV 5AA-GTE 2018-09-12 to 2019-07-31. In addition, the notice lists 343 older vehicles (built 2012-03-13 to 2017-06-28) identified as possibly fitted with an affected pump shipped as a replacement part, among them 64 BRZ DBA-ZC6 built 2012-03-13 to 2017-06-19 (there is no 86, SKE or GTE row), and replacement pumps that cannot be traced to a vehicle, among them the BRZ/86 pump module 42021CA010 and pump 42022CA000 and several parts for the XV and the Forester. Toyota's 86 page lists the two BRZ/86 parts as shipped from June or July 2017 to 2019-08-31 and says cars fitted with them get the same remedy. Subaru and Toyota note that the ranges include vehicles that are not covered.\n- **Markets:** Japan. Subaru's and Toyota's remark says the matter was filed before as recall 4994 (2021-07-29) and is filed again because further checks showed that the scope had to be extended. MLIT's 4994 table lists BRZ DBA-ZC6 (820) and 86 DBA-ZN6 (3,108) built 2018-04-06 to 2018-11-05, inside the 5434 ranges, and has no SKE or GTE row; this library does not describe 4994 separately. The valve-spring recall 4361 (2012–2013 builds) has its own entry; 5434 has no 86 row for those years.",
           "issue": "The resin impeller of the low-pressure fuel pump was molded under improper conditions, so its resin density is low and it can swell and deform in fuel. The impeller can then touch the pump case and the pump stops working properly; in the worst case the engine stalls while driving.",
           "checks": [
-            "For a BRZ ZC6 or 86 ZN6 built July 2017 to August 2019, run the maker's chassis-number lookup (Subaru for the BRZ, Toyota for the 86) and ask for the 5434 dealer record: low-pressure fuel pump replaced with the improved part.",
-            "A car built April to November 2018 may also have a 4994 record. The 5434 notices do not say how cars repaired under 4994 are treated, so confirm with the lookup or the dealer instead of assuming either way.",
+            "For a BRZ ZC6 or 86 ZN6 built July 2017 to August 2019, or a Forester SKE or XV GTE built August 2018 to August 2019, run the maker's chassis-number lookup (Toyota for the 86, Subaru for the others) and ask for the 5434 dealer record: low-pressure fuel pump replaced with the improved part.",
+            "A BRZ or 86 built April to November 2018 may also have a 4994 record. The 5434 notices do not say how cars repaired under 4994 are treated, so confirm with the lookup or the dealer instead of assuming either way.",
             "For a BRZ built 2012 to June 2017, or any 86 or BRZ whose fuel pump was replaced between June 2017 and August 2019, ask for the invoice and have a dealer check whether an affected replacement pump was fitted. The valve-spring recall 4361 is a separate record for 2012–2013 cars.",
             "The makers notify the registered owner (by direct mail or through dealers), which may not reach a later buyer; rely on the lookup and the dealer record. Ask the seller about hard starting, a warning light, hesitation or stalling and how it was handled."
           ]
@@ -1909,11 +2029,11 @@
         "ja": {
           "title": "スバル BRZ ZC6・トヨタ 86 ZN6・XV・インプレッサ・フォレスターほか — 低圧燃料ポンプのリコール（走行中にエンストのおそれ）",
           "path": "data/known-issues/subaru-low-pressure-fuel-pump.ja.html",
-          "scope": "- **車種:** スバルが届け出た届出5434は229,843台（22型式・8車種）が対象です。この資料でプロフィールを持つのは、スバル BRZ DBA-ZC6（1,930台）・4BA-ZC6（587台）と、トヨタ 86 DBA-ZN6（5,449台）・4BA-ZN6（1,675台）です。届出では86の行の車名はトヨタで、トヨタは86のリコールページにこれらの行（7,124台）を掲載しています。スバル自身の資料の合計は自社の7車種で222,719台です。そのほかの行（XV・インプレッサ・フォレスター・レヴォーグ・レガシィ・WRX。GT2/GT3/GT6/GT7/GTE、GK2/GK3/GK6/GK7、SK9/SKE/SJ5/SJG、VM4/VMG、BS9/BN9、VAG）はプロフィールを持ちません。\n- **エンジン/部位:** 燃料装置。燃料タンク内の低圧燃料ポンプ（樹脂製のインペラ）。\n- **生産時期:** 全体は2017年7月3日〜2020年1月8日。プロフィールを持つ車種の区間は、BRZ DBA-ZC6が2017年7月10日〜2019年4月2日、4BA-ZC6が2019年4月3日〜2019年8月7日、86 DBA-ZN6が2017年7月10日〜2019年4月2日、4BA-ZN6が2019年4月3日〜2019年8月9日です。このほか届出には、対象のポンプが交換修理用部品として組み付けられた可能性があると特定できた古い車343台（製作は2012年3月13日〜2017年6月28日。うちBRZ DBA-ZC6は2012年3月13日〜2017年6月19日製作の64台で、86の行はありません）と、車両を特定できない交換修理用部品（BRZ／86用の燃料ポンプモジュール 42021CA010と低圧燃料ポンプ 42022CA000を含む）が含まれます。トヨタの86のページは、この2部品の出荷期間を2017年6月または7月〜2019年8月31日とし、組み付けられた車も同様に改善するとしています。範囲には対象にならない車両も含まれるとスバルとトヨタは書いています。\n- **仕向け:** 日本。スバルとトヨタの備考によると、本件は届出4994（2021年7月29日）で届け出たもので、検証を進めた結果、対象拡大が必要と分かったため新たに届け出たものです。国土交通省の4994の一覧表には、2018年4月6日〜2018年11月5日製作のBRZ DBA-ZC6（820台）と86 DBA-ZN6（3,108台）があり、5434の範囲の中に入ります。この資料集では4994を別資料として扱っていません。バルブスプリングのリコール4361（2012〜2013年製）は別資料です。5434には、その年の86の行はありません。",
+          "scope": "- **車種:** スバルが届け出た届出5434は229,843台（22型式・8車種）が対象です。この資料でプロフィールを持つのは、スバル BRZ DBA-ZC6（1,930台）・4BA-ZC6（587台）、スバル フォレスター 5AA-SKE（20,161台）、スバル XV 5AA-GTE（8,436台）と、トヨタ 86 DBA-ZN6（5,449台）・4BA-ZN6（1,675台）です。届出では86の行の車名はトヨタで、トヨタは86のリコールページにこれらの行（7,124台）を掲載しています。スバル自身の資料の合計は自社の7車種で222,719台です。そのほかの行（XVとフォレスターのほかの型式、インプレッサ・レヴォーグ・レガシィ・WRX。GT2/GT3/GT6/GT7、GK2/GK3/GK6/GK7、SK9/SJ5/SJG、VM4/VMG、BS9/BN9、VAG）はプロフィールを持ちません。\n- **エンジン/部位:** 燃料装置。燃料タンク内の低圧燃料ポンプ（樹脂製のインペラ）。\n- **生産時期:** 全体は2017年7月3日〜2020年1月8日。プロフィールを持つ車種の区間は、BRZ DBA-ZC6が2017年7月10日〜2019年4月2日、4BA-ZC6が2019年4月3日〜2019年8月7日、86 DBA-ZN6が2017年7月10日〜2019年4月2日、4BA-ZN6が2019年4月3日〜2019年8月9日、フォレスター 5AA-SKEが2018年8月24日〜2019年8月3日、XV 5AA-GTEが2018年9月12日〜2019年7月31日です。このほか届出には、対象のポンプが交換修理用部品として組み付けられた可能性があると特定できた古い車343台（製作は2012年3月13日〜2017年6月28日。うちBRZ DBA-ZC6は2012年3月13日〜2017年6月19日製作の64台で、86・SKE・GTEの行はありません）と、車両を特定できない交換修理用部品（BRZ／86用の燃料ポンプモジュール 42021CA010と低圧燃料ポンプ 42022CA000、XV用やフォレスター用の部品を含む）が含まれます。トヨタの86のページは、BRZ／86用の2部品の出荷期間を2017年6月または7月〜2019年8月31日とし、組み付けられた車も同様に改善するとしています。範囲には対象にならない車両も含まれるとスバルとトヨタは書いています。\n- **仕向け:** 日本。スバルとトヨタの備考によると、本件は届出4994（2021年7月29日）で届け出たもので、検証を進めた結果、対象拡大が必要と分かったため新たに届け出たものです。国土交通省の4994の一覧表には、2018年4月6日〜2018年11月5日製作のBRZ DBA-ZC6（820台）と86 DBA-ZN6（3,108台）があり、5434の範囲の中に入ります。4994にSKEとGTEの行はありません。この資料集では4994を別資料として扱っていません。バルブスプリングのリコール4361（2012〜2013年製）は別資料です。5434には、その年の86の行はありません。",
           "issue": "低圧燃料ポンプの樹脂製のインペラ（羽根車）は成形条件が不適切なため樹脂密度が低く、燃料で膨潤して変形することがあります。するとインペラがポンプケースに接触して燃料ポンプが作動不良になり、最悪の場合、走行中にエンストするおそれがあります。",
           "checks": [
-            "2017年7月〜2019年8月製のBRZ ZC6や86 ZN6では、メーカーの車台番号検索（BRZはスバル、86はトヨタ）で確認し、5434の販売店の作業記録（低圧燃料ポンプを対策品に交換したこと）を求める。",
-            "2018年4月〜11月製の車には4994の記録もあり得る。5434の資料は4994で修理した車の扱いを書いていないため、どちらとも決めつけず、対象検索か販売店で確認する。",
+            "2017年7月〜2019年8月製のBRZ ZC6や86 ZN6、2018年8月〜2019年8月製のフォレスターSKEやXV GTEでは、メーカーの車台番号検索（86はトヨタ、ほかはスバル）で確認し、5434の販売店の作業記録（低圧燃料ポンプを対策品に交換したこと）を求める。",
+            "2018年4月〜11月製のBRZや86には4994の記録もあり得る。5434の資料は4994で修理した車の扱いを書いていないため、どちらとも決めつけず、対象検索か販売店で確認する。",
             "2012年〜2017年6月製のBRZや、2017年6月〜2019年8月に燃料ポンプを交換した86・BRZでは、請求書を見せてもらい、対象の交換修理用部品が付いているかを販売店に確認してもらう。2012〜2013年製の車のバルブスプリングのリコール4361は別の記録になる。",
             "メーカーは登録上の使用者に（ダイレクトメールや販売店から）知らせるため、後の購入者には届かないことがある。対象検索と販売店の記録で確認する。始動しにくい、警告灯、加速の息つき、エンストがあったか、どう対処したかを売主に聞く。"
           ]
@@ -2530,6 +2650,48 @@
             "販売店の作業記録で、リコール5912としてクラッチ付きプーリーを交換したことを確認する。バッテリーやベルトの交換など別の作業は、対策品が付いている証拠にならない。",
             "車検証の型式を確認する。掲載されているのはハイブリッドシステム非搭載の5BA-B33W・5BA-B36W・5BA-B43W・5BA-B46Wだけで、車台番号が範囲内でも対象とは限らない。両社とも、製作期間は購入時期と異なると断っている。2025年に新車で売られた車でも範囲に入ることがある。",
             "異音や充電警告灯の点灯があったか、どう対処したかを売主に聞く。試乗で異常がなかったことは、改善済みの証拠にならない。"
+          ]
+        }
+      }
+    },
+    "subaru-e-boxer-belt-tensioner": {
+      "id": "subaru-e-boxer-belt-tensioner",
+      "evidence_type": "recall",
+      "campaign_ids": [
+        "5910"
+      ],
+      "source_urls": [
+        "https://www.subaru.co.jp/recall/data/26-11-26.html",
+        "https://www.mlit.go.jp/report/press/content/002047589.pdf"
+      ],
+      "last_verified": "2026-12-22",
+      "localized": {
+        "en": {
+          "title": "Subaru Forester, Crosstrek, Impreza and XV with e-BOXER — belt tensioner recall (engine may stop and not restart)",
+          "path": "data/known-issues/subaru-e-boxer-belt-tensioner.html",
+          "scope": "- **Vehicles:** All rows in recall 5910 are Subaru cars with the e-BOXER hybrid system: Forester 5AA-SKE (67,937 vehicles); Crosstrek 5AA-GUE (42,345) and 5AA-GUD (19,558); Impreza 5AA-GUE (8,382), 5AA-GUD (7,470) and 5AA-GTE (4,260); XV 5AA-GTE (28,055). Total 178,007 (4 types, 4 models). A second list names 1,651 older cars that may have been fitted with an affected tensioner as a replacement part: Forester 5AA-SKE (1,111) and XV 5AA-GTE (540).\n- **Engines/components:** Engine: the tensioner of the accessory belt.\n- **Production window:** 2020-06-12 to 2026-09-21 overall. Listed subranges: Forester SKE 2020-06-12 to 2025-06-02; Crosstrek GUE 2023-01-17 to 2026-09-04 and GUD 2023-01-17 to 2026-09-07; Impreza GUE 2023-04-03 to 2026-09-21, GUD 2023-04-04 to 2026-09-01 and GTE 2020-09-14 to 2023-03-08; XV GTE 2020-06-12 to 2022-12-17. Second list: Forester SKE 2018-08-28 to 2020-06-10, XV GTE 2018-09-13 to 2020-06-12. The notice says that the chassis ranges can include vehicles that are not covered.\n- **Markets:** Japan. Both lists are limited to cars with e-BOXER, and no other type code has a row. In addition, 462 belt tensioners shipped as service parts are covered (part number 23769AA090, shipped 2020-06-02 to 2026-09-23), because the cars they were fitted to could not be identified. The notice does not say which models these parts are for.",
+          "issue": "The accessory belt also turns the water pump, and the tensioner that keeps this belt tight can break. Subaru puts it down to a design that was not examined well enough: the tensioner's components lack the strength for the load that comes from the belt when the engine is started. A car kept in use with a broken tensioner can lose the belt, and the water pump then stops. The coolant temperature warning light comes on; at worst the engine stops and cannot be started again.",
+          "checks": [
+            "Enter the chassis number in Subaru's recall lookup. According to the notice, a completed car is shown there as \"実施済\" (done).",
+            "Ask for the dealer record of recall 5910 and check that it shows a replaced belt tensioner. A new belt alone does not show that the improved tensioner was fitted.",
+            "Confirm the type on the inspection certificate: 5AA-SKE, 5AA-GUE, 5AA-GUD or 5AA-GTE. A chassis number inside a range is not proof that the car is covered. Of the Forester SKE and XV GTE built before mid-June 2020, the notice lists only 1,651 identified cars; others can still be covered through a service part (next point).",
+            "If the car's belt tensioner was replaced from June 2020 on, ask the dealer whether part 23769AA090 was used. Such a car can be covered even though it is outside the listed ranges.",
+            "Forester SKE built 2018-08-24 to 2019-08-03 and XV GTE built 2018-09-12 to 2019-07-31 are also listed in recall 5434 (low-pressure fuel pump). Check that record separately.",
+            "Ask the seller whether the coolant temperature warning light has ever come on and how it was dealt with."
+          ]
+        },
+        "ja": {
+          "title": "スバル フォレスター・クロストレック・インプレッサ・XVのe-BOXER搭載車 — ベルトテンショナーのリコール（エンジンが止まり再始動できなくなるおそれ）",
+          "path": "data/known-issues/subaru-e-boxer-belt-tensioner.ja.html",
+          "scope": "- **車種:** 届出5910の行は、すべてe-BOXERを搭載したスバル車です。フォレスター 5AA-SKE（67,937台）、クロストレック 5AA-GUE（42,345台）・5AA-GUD（19,558台）、インプレッサ 5AA-GUE（8,382台）・5AA-GUD（7,470台）・5AA-GTE（4,260台）、XV 5AA-GTE（28,055台）。合計178,007台（4型式・4車種）。もう1つの表には、該当するテンショナーが交換部品として付いた可能性のある古い車1,651台が載っています（フォレスター 5AA-SKEが1,111台、XV 5AA-GTEが540台）。\n- **エンジン/部位:** 原動機。エンジンの補機ベルトの張りを保つベルトテンショナー。\n- **生産時期:** 全体では2020年6月12日〜2026年9月21日。掲載された区間は、フォレスターSKEが2020年6月12日〜2025年6月2日、クロストレックGUEが2023年1月17日〜2026年9月4日・GUDが2023年1月17日〜2026年9月7日、インプレッサGUEが2023年4月3日〜2026年9月21日・GUDが2023年4月4日〜2026年9月1日・GTEが2020年9月14日〜2023年3月8日、XV GTEが2020年6月12日〜2022年12月17日です。もう1つの表は、フォレスターSKEが2018年8月28日〜2020年6月10日、XV GTEが2018年9月13日〜2020年6月12日です。範囲に入る車台番号でも、対象でない車がありうると注記されています。\n- **仕向け:** 日本。どちらの表もe-BOXER搭載車に限られ、ほかの型式の行はありません。このほか、修理用の交換部品として出荷され、取り付け先の車両を特定できないベルトテンショナー462個（部品番号23769AA090、2020年6月2日〜2026年9月23日出荷）も対象です。どの車種用の部品かは書かれていません。",
+          "issue": "補機ベルトはウォーターポンプも回していますが、その張りを保つテンショナーが壊れるおそれがあります。スバルは設計の検討が足りなかったとしており、エンジンをかけたときにベルトから伝わる力に対して、テンショナーを構成する部品の強度が足りません。壊れた状態で乗り続けると、ベルトが外れてウォーターポンプも止まることがあります。そうなると水温警告灯がつき、最も悪いケースではエンジンが止まって、かけ直そうとしてもかからなくなるおそれがあります。",
+          "checks": [
+            "スバルのリコール対象検索に車台番号を入力する。届出の資料によると、改善が済んだ車両は検索結果に「実施済」と表示される。",
+            "販売店の作業記録で、リコール5910としてベルトテンショナーを交換したことを確認する。ベルトだけの交換は、対策品が付いている証拠にならない。",
+            "車検証の型式が5AA-SKE・5AA-GUE・5AA-GUD・5AA-GTEのどれかを確認する。車台番号が範囲内でも対象とは限らない。2020年6月中旬より前に作られたフォレスターSKEとXV GTEのうち、掲載されているのは特定された1,651台だけだが、ほかの車も交換部品によって対象になりうる（次の項目）。",
+            "2020年6月以降にベルトテンショナーを交換したことがある車は、部品番号23769AA090が使われていないか販売店に確認する。掲載範囲の外でも対象になりうる。",
+            "2018年8月24日〜2019年8月3日製のフォレスターSKEと、2018年9月12日〜2019年7月31日製のXV GTEは、リコール5434（低圧燃料ポンプ）の表にも載っている。その記録は別に確認する。",
+            "水温警告灯がついたことがあるか、どう対処したかを売主に聞く。"
           ]
         }
       }

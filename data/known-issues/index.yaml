@@ -778,3 +778,30 @@ entries:
     files:
       en: mitsubishi-ek-nissan-dayz-alternator-pulley.md
       ja: mitsubishi-ek-nissan-dayz-alternator-pulley.ja.md
+  - id: subaru-e-boxer-belt-tensioner
+    title: Subaru Forester, Crosstrek, Impreza and XV with e-BOXER — belt tensioner recall (engine may stop and not restart)
+    make: Subaru
+    platform: SKE / GUE / GUD / GTE
+    models: Forester SKE, Crosstrek GUE/GUD, Impreza GUE/GUD/GTE, XV GTE (cars with e-BOXER)
+    years: 2018-2026 (code-specific subranges; builds before mid-June 2020 only where an affected replacement part may be fitted; also cars fitted with one of 462 service parts)
+    severity: critical
+    tags:
+    - engine
+    - belt-tensioner
+    - cooling
+    - stalling
+    - hybrid
+    - recall
+    - suv
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '5910'
+    source_urls:
+    - https://www.subaru.co.jp/recall/data/26-11-26.html
+    - https://www.mlit.go.jp/report/press/content/002047589.pdf
+    last_verified: '2026-12-22'
+    files:
+      en: subaru-e-boxer-belt-tensioner.md
+      ja: subaru-e-boxer-belt-tensioner.ja.md
