@@ -33,9 +33,9 @@ The pages read for this entry give no number of lost spoilers or accidents. The 
 
 ## Buyer checklist
 
-- First look at the back of the BRZ. Recall 5376 is about a rear spoiler that sits on stays like a small wing. It concerns 141 BRZs built from October 2013 to April 2014. The spoiler was also shipped as a dry-carbon part, so a BRZ of any year can have one.
-- With or without a spoiler, enter the chassis number in Subaru's recall lookup and look for recall 5376. If it is open, the work is free. This project's advice: have it done before you drive the car on a fast road.
-- If the car has a rear spoiler on stays but the lookup shows no recall 5376, ask a Subaru dealer to check its bolts anyway. 777 dry-carbon spoilers were shipped as parts until July 2023, and Subaru does not know on which cars they are. Ask the seller for the invoice of the spoiler, because it shows the part number.
+- Enter the chassis number in Subaru's recall lookup and look for recall 5376. Then look at the back of the BRZ: if it has a rear spoiler that sits on stays like a small wing, ask a Subaru dealer to check the bolts, even if the lookup shows nothing.
+- Recall 5376 concerns 141 BRZs built from October 2013 to April 2014, but the spoiler was also shipped as a dry-carbon part, so a BRZ of any year can have one. If the recall is open, the work is free. This project's advice: have it done before you drive the car on a fast road.
+- 777 dry-carbon spoilers were shipped as parts until July 2023, and Subaru does not know on which cars they are. Ask the seller for the invoice of the spoiler, because it shows the part number.
 - For a repair under recall 5376 up to March 2026, Subaru's drawing shows yellow paint on the bracket that holds the rear spoiler. For a repair done since 2026-04-01, Subaru uses "実施済" (done) in its lookup instead of the paint; it can take two weeks or more to appear there. If you find neither, ask for the dealer record with the number 5376. A record that the bolts were only tightened does not count.
 - With the car parked, hold the rear spoiler near each of its stays and move it gently. This project's advice: if it moves or rattles, do not take a test drive.
 

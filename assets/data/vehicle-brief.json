@@ -5620,7 +5620,7 @@
           "scope": "- **Vehicles:** Recall 5667 lists 12,653 Honda vehicles (8 types, 7 models). Profiled here: N-BOX / N-BOX Custom DBA-JF4 and 6BA-JF4 (2,416) and N-WGN / N-WGN Custom 6BA-JH4 (93). The notice has no JF3, JF5, JF6 or JH1–JH3 row. The other 10,144 rows (Odyssey RC1/RC4, Jade FR4, N-VAN JJ2) are not profiled.\n- **Engines/components:** Fuel system: the packing (gasket) between a low-pressure fuel pump and the fuel tank, fitted during earlier fuel-pump recall work. Not a new pump defect.\n- **Production window:** 2017-07-08 to 2020-02-25 overall. Profiled subranges: N-BOX JF4 2017-07-28 to 2020-02-11 (DBA-JF4 to 2019-09-26, 6BA-JF4 from 2019-10-02); N-WGN JH4 2019-07-04 to 2020-02-25. Honda notes that the ranges include vehicles not subject to the repair.\n- **Markets:** Japan. Honda's remark says these vehicles were filed before as recalls 5395 (2023-10-13) and 5423 (2023-12-08), and are filed again because a wrong part was shipped as a remedy part. This library describes 5423 in separate entries; 5395 is not described.",
           "issue": "When remedy parts for the earlier low-pressure fuel-pump recalls were packed, some kits contained a packing of the wrong type. On cars where that packing was fitted during the recall work, the seal between the fuel pump and the fuel tank is insufficient, and fuel may leak when the tank is full. Only cars that already had the earlier fuel-pump recall work can be concerned.",
           "checks": [
-            "For an N-BOX JF4 or N-WGN JH4, run Honda's chassis-number lookup even if the seller says the fuel-pump recall was done: a completed 5423 record does not rule out 5667, and recall 5823 (a later redo of fuel-pump work) is a separate record again. A repair done since 2026-04-01 is shown there as \"実施済\" (done).",
+            "Enter the chassis number in Honda's recall lookup and look for recall 5667, even if the fuel-pump recall (5423) was done: its record does not rule out 5667, and recall 5823 (a later redo of fuel-pump work) is a separate record again. A repair done since 2026-04-01 is shown there as \"実施済\" (done).",
             "For a repair before April 2026, Honda's drawing shows a mark: yellow paint above the last digit of the chassis number stamped on the car. Recall 5423 uses the same paint above the fifth character from the front, letters included, which is the first or the second digit after the hyphen. So look at which digit is marked.",
             "Ask for the 5667 dealer record separately: packing replaced with the correct part and the lock nut and other surrounding parts renewed.",
             "Do not go by the type and build date alone: recall 5667 lists no N-BOX JF3 and no N-WGN JH1–JH3, and its ranges include vehicles not subject to the repair. Honda notifies owners by direct mail, so rely on the lookup and the dealer record.",
@@ -5633,7 +5633,7 @@
           "scope": "- **車種:** 届出5667はホンダの12,653台（8型式・7車種）が対象です。この資料でプロフィールを持つのは、N-BOX／N-BOX Custom DBA-JF4・6BA-JF4（2,416台）と、N-WGN／N-WGN Custom 6BA-JH4（93台）です。JF3・JF5・JF6・JH1〜JH3の行はありません。残り10,144台の行（オデッセイ RC1/RC4、ジェイド FR4、N-VAN JJ2）はプロフィールを持ちません。\n- **エンジン/部位:** 燃料装置。以前の燃料ポンプのリコール作業で取り付けた、低圧燃料ポンプと燃料タンクの間のパッキン。ポンプの新たな不具合ではありません。\n- **生産時期:** 全体は2017年7月8日〜2020年2月25日。プロフィールを持つ車種の区間は、N-BOX JF4が2017年7月28日〜2020年2月11日（DBA-JF4は2019年9月26日まで、6BA-JF4は2019年10月2日から）、N-WGN JH4が2019年7月4日〜2020年2月25日です。範囲には改修対象ではない車両も含まれるとホンダは書いています。\n- **仕向け:** 日本。ホンダの備考によると、本件は届出5395（2023年10月13日）と5423（2023年12月8日）で届け出たもので、改善措置部品に異品を出荷したことが分かったため、組み付けられた可能性がある車両について再度届け出たものです。この資料集では5423を別資料で扱います。5395は扱っていません。",
           "issue": "以前の低圧燃料ポンプのリコールで使う改善措置部品の梱包作業が不適切で、異品のパッキンを出荷したものがありました。リコール作業でそのパッキンを組み付けた車では、燃料ポンプと燃料タンクの間の気密が不十分になり、燃料が満タンのときに燃料が漏れるおそれがあります。対象になり得るのは、以前の燃料ポンプのリコール作業を受けた車だけです。",
           "checks": [
-            "N-BOX JF4やN-WGN JH4では、売主が燃料ポンプのリコールは済んでいると言っても、ホンダの車台番号検索で確認する。5423が実施済みでも5667の対象外とは言えない。のちの燃料ポンプ作業のやり直しである5823も、さらに別の記録になる。検索では、2026年4月1日以降に行った改善が「実施済」と表示される。",
+            "ホンダのリコール対象検索に車台番号を入力し、リコール5667を探す。燃料ポンプのリコール5423が済んでいても、5667の対象外とは言えない。のちの燃料ポンプ作業のやり直しである5823も、さらに別の記録になる。2026年4月1日以降に行った改善は「実施済」と表示される。",
             "2026年3月までに行った改善には、ホンダの図に目印が示されている。車に打刻された車台番号の、最後の数字の上に塗った黄色いペイントである。リコール5423も同じペイントを使うが、位置は前から5桁目（英字も数える）、つまりハイフンの後の1つ目か2つ目の数字の上である。どの数字の上かを確かめる。",
             "5667の販売店の作業記録（パッキンを正規品に交換し、ロックナットなどの周辺部品を新品にしたこと）を別に確認する。",
             "型式と製作日だけで判断しない。届出5667に、N-BOXのJF3とN-WGNのJH1〜JH3は載っていない。載っている範囲にも、改修対象ではない車両が含まれる。ホンダは使用者にダイレクトメール等で通知するため、対象検索と販売店の記録で確認する。",
@@ -5664,7 +5664,7 @@
           "scope": "- **Vehicles:** Recall 5823 lists 3,364 Honda vehicles (55 types, 23 models). Profiled here: N-BOX JF3/JF4 (1,328), Fit GK3/GK4/GK5 and GP5/GP6 (362; no GK6 row), Freed / Freed+ GB5–GB8 (335), N-WGN JH1–JH4 (343), Vezel RU1–RU4 (212) and Step WGN RP1–RP5 (192). The other 592 rows (earlier N-BOX JF1/JF2, N-VAN, Shuttle, Odyssey, N-ONE, Grace, Accord, Jade, S660, Clarity, Legend, Civic) are not profiled.\n- **Engines/components:** Fuel system: the lock nut and packing that hold a low-pressure fuel pump fitted by earlier recall work. Not a new pump defect.\n- **Production window:** 2017-05-19 to 2020-06-17 overall. Profiled subranges: N-BOX JF3 2017-07-27 to 2020-02-11, JF4 2017-08-09 to 2019-12-12; Fit 2017-07-12 to 2019-08-30; Freed 2017-07-08 to 2019-09-03; N-WGN JH1/JH2 2017-05-19 to 2019-04-24, JH3/JH4 2019-07-04 to 2020-02-10; Vezel 2017-07-07 to 2019-09-03; Step WGN 2017-07-10 to 2019-09-03. Honda notes that the ranges include vehicles not subject to the repair.\n- **Markets:** Japan. Honda's remark says the matter was filed before as recalls 4751, 5159, 5328, 5423 and 5667, and is filed again because some replacement work was improper. This library describes 5423 and 5667 in separate entries.",
           "issue": "Some low-pressure fuel pumps replaced as recall work were fitted improperly: the lock nut, a part meant to be replaced, was reused, and the parts were tightened after assembly without the specified tool. Used in this state, the seal can lose its tightness and gasoline can leak from the pump mounting. Only cars that already had earlier fuel-pump recall work are concerned.",
           "checks": [
-            "Run Honda's chassis-number lookup even if the seller says the fuel-pump recall was done: a completed record for 5423 or an earlier fuel-pump notice does not rule out 5823.",
+            "Enter the chassis number in Honda's recall lookup and look for recall 5823, even if a fuel-pump recall (5423 or an older one) was done: its record does not rule out 5823.",
             "A finished repair under recall 5823 is shown in the lookup as \"実施済\" (done). This recall leaves no mark on the car: since 2026-04-01, Honda uses the lookup instead. Yellow paint at the chassis number belongs to other recalls, such as 5423.",
             "Ask for the 5823 dealer record separately: lock nut and packing renewed and tightened with the specified tool.",
             "Do not go by the type and build date alone: the ranges in recall 5823 include vehicles not subject to the repair. Honda notifies owners by direct mail, so rely on the lookup and the dealer record.",
@@ -5677,7 +5677,7 @@
           "scope": "- **車種:** 届出5823はホンダの3,364台（55型式・23車種）が対象です。この資料でプロフィールを持つのは、N-BOX JF3/JF4（1,328台）、フィット GK3/GK4/GK5・GP5/GP6（362台。GK6の行はありません）、フリード／フリード+ GB5〜GB8（335台）、N-WGN JH1〜JH4（343台）、ヴェゼル RU1〜RU4（212台）、ステップワゴン RP1〜RP5（192台）です。残り592台の行（先代N-BOXのJF1/JF2、N-VAN、シャトル、オデッセイ、N-ONE、グレイス、アコード、ジェイド、S660、クラリティ、レジェンド、シビック）はプロフィールを持ちません。\n- **エンジン/部位:** 燃料装置。以前のリコール作業で取り付けた低圧燃料ポンプを固定するロックナットとパッキン。ポンプの新たな不具合ではありません。\n- **生産時期:** 全体は2017年5月19日〜2020年6月17日。プロフィールを持つ車種の区間は、N-BOX JF3が2017年7月27日〜2020年2月11日、JF4が2017年8月9日〜2019年12月12日、フィットが2017年7月12日〜2019年8月30日、フリードが2017年7月8日〜2019年9月3日、N-WGN JH1/JH2が2017年5月19日〜2019年4月24日、JH3/JH4が2019年7月4日〜2020年2月10日、ヴェゼルが2017年7月7日〜2019年9月3日、ステップワゴンが2017年7月10日〜2019年9月3日です。範囲には対象とならない車両も含まれる場合があるとホンダは書いています。\n- **仕向け:** 日本。ホンダの備考によると、本件は届出4751・5159・5328・5423・5667で届け出たもので、一部の車両で部品の交換作業が不適切だったため再度届け出たものです。この資料集では、5423と5667を別資料で扱います。",
           "issue": "リコール作業で交換した低圧燃料ポンプの一部で作業が不適切でした。交換部品であるロックナットを再利用し、部品の組付け後に指定工具を使わずに締め付けたものがあります。そのまま使い続けると気密保持力が下がり、ポンプの固定部からガソリンが漏れるおそれがあります。対象は、以前の燃料ポンプのリコール作業を受けた車だけです。",
           "checks": [
-            "売主が燃料ポンプのリコールは済んでいると言っても、ホンダの車台番号検索で確認する。5423や以前の燃料ポンプの届出が実施済みでも、5823の対象外とは言えない。",
+            "ホンダのリコール対象検索に車台番号を入力し、リコール5823を探す。5423や以前の燃料ポンプのリコールが済んでいても、5823の対象外とは言えない。",
             "リコール5823の改善が済んだ車は、検索で「実施済」と表示される。このリコールでは、車に目印が付かない。2026年4月1日以降、ホンダは代わりに検索結果の表示を使っている。車台番号のところに黄色いペイントがあれば、それは5423など、ほかのリコールの目印である。",
             "5823の販売店の作業記録（ロックナットとパッキンを新品に交換し、指定工具で締め付けたこと）を別に確認する。",
             "型式と製作日だけで判断しない。届出5823の範囲には、対象とならない車両も含まれる。ホンダは使用者にダイレクトメール等で通知するため、対象検索と販売店の記録で確認する。",
@@ -5709,7 +5709,7 @@
           "scope": "- **Vehicles:** Honda's improvement measure 711 (改善対策 711, filed 2025-01-31) covers 245,739 cars: N-BOX, N-BOX CUSTOM and N-BOX JOY of the types 6BA-JF5 (208,053 vehicles) and 6BA-JF6 (37,686).\n- **Engines/components:** The program in the VSA modulator, which is part of the brake system. VSA (Vehicle Stability Assist) is Honda's stability control. What suffers is the brake booster, the device that adds to the driver's force on the brake pedal.\n- **Production window:** JF5 2023-09-12 to 2024-11-20, JF6 2023-09-12 to 2024-11-18. The N-BOX JOY rows of both types begin on 2024-08-21. Honda notes that the chassis ranges include some vehicles that are not covered.\n- **Markets:** Japan. There is no row for cars built after 2024-11-20 or for the older N-BOX types JF3 and JF4. The notice also covers 11 VSA modulators shipped as service parts, because Honda could not identify the cars they were fitted to.",
           "issue": "This notice is an improvement measure (改善対策), not a recall. It is used for a fault that the safety standards do not cover but that still has to be put right for safety or for the environment. As with a recall, the maker files it with the transport ministry, contacts the owners and repairs the cars free of charge. The ministry tells owners not to skip either kind of repair.\n\nOn these cars, the brake pedal may need more force than usual just after the engine has started, while the car is moving slowly. Two settings in the program are to blame. One stops the air conditioner, and it can leave the brake booster short of vacuum. The other should then help the driver by adjusting the brake pressure, but this help may not work properly either.",
           "checks": [
-            "Do not stop at \"there are no open recalls\". This notice is an improvement measure, not a recall, and the transport ministry tells owners not to skip either kind. Whatever the build date, enter the chassis number in Honda's lookup, which covers both kinds of notice, and look for improvement measure 711 (改善対策 711). A repair done since 2026-04-01 is shown there as \"実施済\" (done).",
+            "Whatever the build date, enter the chassis number in Honda's recall lookup and look for improvement measure 711 (改善対策 711). Do not stop at \"there are no open recalls\": this notice is an improvement measure, not a recall, and the transport ministry tells owners not to skip either kind. The lookup covers both. A repair done since 2026-04-01 is shown there as \"実施済\" (done).",
             "For a repair before April 2026, Honda's drawing shows a mark: yellow paint above the last digit of the chassis number stamped on the car. Recall 5613 (EGR) lists many of the same cars and uses the same yellow paint, but above the third digit from the end. So look at which digit is marked. A car that had both repairs can have both marks.",
             "If this mark is missing and the lookup does not show \"実施済\", treat the repair as open until a dealer record proves it.",
             "Ask for the dealer record of improvement measure 711. \"Program rewritten\" alone is not enough: recall 5613 also rewrites a program, but the one in the engine control computer.",
@@ -5723,7 +5723,7 @@
           "scope": "- **車種:** ホンダの改善対策711（2025年1月31日届出）の対象は、245,739台です。車種はN-BOX・N-BOX CUSTOM・N-BOX JOY、型式は6BA-JF5（208,053台）と6BA-JF6（37,686台）です。\n- **エンジン/部位:** ブレーキ装置の一部である、VSAモジュレーターのプログラム。VSA（ビークル・スタビリティ・アシスト）は、車の動きを安定させるホンダの制御装置です。影響を受けるのは、ペダルを踏む力を補うブレーキ倍力装置です。\n- **生産時期:** JF5は2023年9月12日〜2024年11月20日、JF6は2023年9月12日〜2024年11月18日です。N-BOX JOYの行は、どちらの型式も2024年8月21日に始まります。車台番号の範囲の一部に対象でない車も含まれることを、ホンダは注記しています。\n- **仕向け:** 日本。2024年11月20日より後に作られた車と、以前の型式のN-BOX（JF3・JF4）の行はありません。このほか、交換修理用部品として出荷され、付いた車を特定できないVSAモジュレーター11個も対象です。",
           "issue": "この届出は、リコールではなく「改善対策」です。保安基準に定めのない不具合でも、安全や環境のために直す必要があるときに、メーカーが国土交通省に届け出ます。持ち主に連絡が届き、無料で修理を受けられる点は、リコールと変わりません。国土交通省は、どちらの修理も見送らないよう、車の持ち主に呼びかけています。\n\n対象の車では、エンジンをかけてすぐ、ゆっくり走っているときに、ブレーキペダルをいつもより強く踏まなければならないことがあります。原因は、プログラムの2つの設定です。1つはエアコンを止める制御で、このためにブレーキ倍力装置の負圧が足りなくなることがあります。もう1つは、負圧が足りないときにブレーキの液圧を調整して運転者を助ける制御で、これもうまく働かないことがあります。",
           "checks": [
-            "「未実施のリコールはない」という答えで終わらせない。この届出はリコールではなく改善対策で、国土交通省は、どちらの修理も見送らないよう呼びかけている。製作日にかかわらず、ホンダの検索に車台番号を入力し、改善対策711を探す。この検索は、リコールと改善対策の両方に対応している。2026年4月1日以降に行った改善は「実施済」と表示される。",
+            "製作日にかかわらず、ホンダのリコール対象検索に車台番号を入力し、改善対策711を探す。「未実施のリコールはない」という答えで終わらせない。この届出はリコールではなく改善対策で、国土交通省は、どちらの修理も見送らないよう呼びかけている。検索は、どちらにも対応している。2026年4月1日以降に行った改善は「実施済」と表示される。",
             "2026年3月までに行った改善には、ホンダの図に目印が示されている。車に打刻された車台番号の、最後の数字の上に塗った黄色いペイントである。同じ車が多く載っているリコール5613（EGR）も同じ黄色のペイントを使うが、位置は後ろから3番目の数字の上である。どの数字の上かを確かめる。両方の改善を受けた車には、両方の目印が付いていることがある。",
             "この目印がなく、検索でも「実施済」と出なければ、販売店の記録で確認できるまで、改善は済んでいないものとして扱う。",
             "販売店の作業記録で、改善対策711の作業であることを確認する。「プログラムの書き換え」だけでは足りない。リコール5613もプログラムを書き換えるが、そちらはエンジン制御コンピューターのものである。",
@@ -5755,7 +5755,7 @@
           "scope": "- **Vehicles:** All rows in recall 5927 are four-wheel-drive Honda kei cars: N-BOX / N-BOX CUSTOM 6BA-JF6 (8,117 vehicles); N-BOX JOY 6BA-JF6 (1,449); N-WGN / N-WGN CUSTOM 5BA-JH4 (1,109); N-ONE 5BA-JG4 (410). Total 11,085 (3 types, 6 models).\n- **Engines/components:** Suspension: the welds of the rear axle beam fitted to four-wheel-drive cars.\n- **Production window:** 2026-02-27 to 2026-06-12 overall. Listed subranges: N-BOX / N-BOX CUSTOM JF6 2026-02-27 to 2026-06-12, N-BOX JOY JF6 2026-02-27 to 2026-06-10, N-WGN JH4 2026-03-02 to 2026-06-09, N-ONE JG4 2026-02-27 to 2026-06-08. The notice says that the chassis ranges can include vehicles that are not covered.\n- **Markets:** Japan. There is no row for the front-wheel-drive JF5, JH3 or JG3, or for other build dates of the listed types. In addition, 13 rear axle beams shipped as service parts are covered, because the cars they were fitted to could not be identified.",
           "issue": "The fault goes back to production. The welding equipment was not managed properly, so some rear axle beams for four-wheel-drive cars have welds that are too weak. Vibration, among other things, can crack such a weld as the car is driven, until it breaks. At worst the right rear wheel then tilts, and the car may become unstable.",
           "checks": [
-            "Enter the chassis number in Honda's recall lookup. According to the notice, a completed car is shown there as \"実施済\" (done). This recall leaves no mark on the car: since 2026-04-01, Honda uses the lookup instead.",
+            "Enter the chassis number in Honda's recall lookup and look for recall 5927. Since 2026-04-01, finished repairs are shown there as \"実施済\" (done); this recall leaves no mark on the car.",
             "Ask for the dealer record and whether the beam's serial number was only checked or the beam was replaced. Both can be a completed remedy.",
             "Confirm the type and build date: recall 5927 lists only 6BA-JF6, 5BA-JH4 and 5BA-JG4 cars built from 2026-02-27 to 2026-06-12, and a chassis number inside a range is not proof that the car is covered.",
             "If any four-wheel-drive N-BOX, N-WGN or N-ONE, whatever its type code or build date, had its rear axle beam replaced from March 2026 on, for example after an accident, ask the dealer whether one of the 13 affected replacement beams was used. Such a car can be covered even though it is outside the listed ranges: for these beams the notice gives model names only, no type code or build date."
@@ -5767,7 +5767,7 @@
           "scope": "- **車種:** 届出5927の行はすべてホンダの軽自動車の四輪駆動車です。N-BOX／N-BOX CUSTOMの6BA-JF6（8,117台）、N-BOX JOYの6BA-JF6（1,449台）、N-WGN／N-WGN CUSTOMの5BA-JH4（1,109台）、N-ONEの5BA-JG4（410台）。合計11,085台（3型式・6車種）。\n- **エンジン/部位:** 緩衝装置。四輪駆動車のリヤアクスルビームの溶接部。\n- **生産時期:** 全体では2026年2月27日〜6月12日。掲載された区間は、N-BOX／N-BOX CUSTOMのJF6が2026年2月27日〜6月12日、N-BOX JOYのJF6が2026年2月27日〜6月10日、N-WGNのJH4が2026年3月2日〜6月9日、N-ONEのJG4が2026年2月27日〜6月8日です。車台番号の範囲には対象とならない車両も含まれる場合があると書かれています。\n- **仕向け:** 日本。前輪駆動のJF5・JH3・JG3の行や、同じ型式でも製作日が異なる車の行はありません。このほか、交換修理用部品として出荷され、組み付けられた車両を特定できないリヤアクスルビーム13個も対象です。",
           "issue": "原因は製造段階にあります。溶接設備の管理に不備があり、4WD車に付いているリヤアクスルビームの一部で溶接の強度が足りません。乗り続けるうちに、振動などの影響で溶接した箇所にひびが入り、折れてしまうおそれがあります。最も悪いケースでは右の後輪が傾き、車の動きが不安定になりかねません。",
           "checks": [
-            "ホンダのリコール対象検索に車台番号を入力する。届出の資料によると、改善が済んだ車両は検索結果に「実施済」と表示される。このリコールでは、車に目印が付かない。2026年4月1日以降、ホンダは代わりに検索結果の表示を使っている。",
+            "ホンダのリコール対象検索に車台番号を入力し、リコール5927を探す。2026年4月1日以降、改善が済んだ車は「実施済」と表示される。このリコールでは、車に目印が付かない。",
             "販売店の作業記録で、ビームのシリアル番号の確認だけだったのか、ビームを交換したのかを確認する。どちらも改善済みになりうる。",
             "型式と製作日を確認する。リコール5927に載っているのは2026年2月27日〜6月12日に製作された6BA-JF6・5BA-JH4・5BA-JG4だけで、車台番号が範囲内でも対象とは限らない。",
             "N-BOX・N-WGN・N-ONEの4WDで、2026年3月以降にリヤアクスルビームを交換したことがある場合（事故の修理など）は、型式や製作時期を問わず、対象の交換修理用ビーム13個のどれかが使われていないか販売店に確認する。その車は届出の範囲の外でも対象になりうる。届出がこれらのビームについて挙げているのは車種名だけで、型式や製作時期は示されていない。"
@@ -5803,8 +5803,8 @@
           "scope": "- **Vehicles:** Two recalls about the air conditioner. Recall 3765 (filed 2016-03-03) covers 1,616,125 vehicles and recall 3162 (filed 2013-06-06) covers 86,288. The Wagon R rows are DBA-MH23S (682,605 vehicles in 3765, 12,519 in 3162) and CBA-MH23S (55,376 and 2,930), together 737,981 and 15,449. The other models in 3765 are the Suzuki Palette and Alto Lapin (598,232), the Nissan Roox (173,394) and the Mazda AZ-Wagon and Flair Wagon (106,518). In 3162 they are the Suzuki Palette (68,853) and the Mazda AZ-Wagon (1,986).\n- **Engines/components:** The compressor of the air conditioner and, in recall 3162, the evaporator, the part that cools the cabin air. The repair for recall 3765 also changes the program of the engine computer.\n- **Production window:** Recall 3765: Wagon R 2008-09-02 to 2012-08-11, all models 2008-01-09 to 2015-05-18. Recall 3162: Wagon R 2008-09-02 to 2008-10-10, all models 2008-01-09 to 2008-10-10. Suzuki says that the ranges can include vehicles that are not covered, and that the production period differs from the time of purchase.\n- **Markets:** Japan. In both recalls, no Wagon R row goes beyond 2012-08-11.",
           "issue": "At worst, the engine stalls while the car is moving. In both recalls this can happen when the compressor of the air conditioner is short of oil and locks up; they differ in why the oil is short. In recall 3162 it can leak out, together with refrigerant, through a hole in the evaporator, and the air conditioner then cools less well. The hole comes from corrosion inside the part. Two things together lead to it: a flaw in the way the evaporator was made, and its use with certain compressors. In recall 3765 the affected compressors were not filled with the right amount of oil, and they can seize if the air conditioner stays in use like that. Suzuki found this second cause later, revised the repair and the list of cars, and filed again. The notices place the stall at low speed (3162) or at the moment the engine speed drops (3765).",
           "checks": [
-            "First sort out which of the two recalls can apply. Going by the production dates, an MH23S built up to 2008-10-10 can be in both, and one built after that, up to 2012-08-11, only in 3765. The year of sale does not show this; the chassis number decides.",
-            "Enter the chassis number in Suzuki's recall lookup and look for both 3765 and 3162. According to Suzuki, it gives a summary of each recall that is still open, and says so if the work is done or the car is not covered. If either is still open, leave the air conditioner off until a dealer has looked at the car; this is the project's advice.",
+            "Enter the chassis number in Suzuki's recall lookup and look for recalls 3765 and 3162. According to Suzuki, the lookup shows a summary of each open recall, and says so if the work is done or the car is not covered. If one is still open, leave the air conditioner off until a dealer has looked at the car; this is the project's advice.",
+            "Sort out which of the two recalls can apply. Going by the production dates, an MH23S built up to 2008-10-10 can be in both, and one built after that, up to 2012-08-11, only in 3765. The year of sale does not show this; the chassis number decides.",
             "According to Suzuki, a sticker on the ID plate shows that a recall was done: yellow-green for 3765, red for 3162. If there is only a red one, treat 3765 as open until the lookup or a record shows otherwise. The same plate can also carry gold (4154), blue (3992) and white (2673) stickers. Repairs since 2026-04-01 get no such sticker, with some exceptions; the lookup shows them as \"実施済\" (done). Repairs up to 2020-10-31 also left a recall sticker with the notice number, usually near the striker of the driver's door.",
             "A record for recall 3162 does not prove recall 3765. It can show a new evaporator and perhaps a new compressor, but not the added oil and the corrected engine program. The notice for 3765 names no exception for cars repaired under 3162, and work done before 2016-03-04 cannot be its remedy. The other way round, a record for 3765 says nothing about the evaporator.",
             "Ask for the dealer record with the recall number. For 3765 it should name the added oil and the rewritten program, for 3162 the evaporator. Either recall can also be complete after a check of the compressor alone, if the car has a different type of compressor. Then ask for the result of that check.",
@@ -5818,8 +5818,8 @@
           "scope": "- **車種:** エアコンについての、2件のリコールです。届出3765（2016年3月3日）は1,616,125台、届出3162（2013年6月6日）は86,288台が対象です。ワゴンRの行は、DBA-MH23S（3765で682,605台、3162で12,519台）とCBA-MH23S（55,376台と2,930台）で、合わせて737,981台と15,449台です。3765にはほかに、スズキのパレット・アルト ラパン（598,232台）、日産のルークス（173,394台）、マツダのAZ-ワゴン・フレアワゴン（106,518台）が載っています。3162のほかの車は、スズキのパレット（68,853台）とマツダのAZ-ワゴン（1,986台）です。\n- **エンジン/部位:** エアコンのコンプレッサー。3162では、車内の空気を冷やす部品であるエバポレータも対象です。3765の改善では、エンジンを制御するコンピューターのプログラムも書き換えます。\n- **生産時期:** 3765は、ワゴンRが2008年9月2日〜2012年8月11日、全体では2008年1月9日〜2015年5月18日です。3162は、ワゴンRが2008年9月2日〜2008年10月10日、全体では2008年1月9日〜2008年10月10日です。範囲に対象でない車が含まれる場合があること、製作期間と購入の時期が異なることを、スズキは注記しています。\n- **仕向け:** 日本。どちらの届出にも、2012年8月11日より後に作られたワゴンRの行はありません。",
           "issue": "どちらのリコールでも心配されているのは、油の足りないコンプレッサーが固まって回らなくなり、最悪の場合、走っている間にエンジンが止まることです。違うのは、油が足りなくなる理由です。3162では、エバポレータの穴から油が漏れることがあります。冷媒も一緒に抜けるので、エアコンの冷えが悪くなります。穴は、エバポレータの内側が腐食してできるものです。この部品の作り方の問題と、特定のコンプレッサーとの組み合わせが重なると起こります。3765では、問題のコンプレッサーに入れた油の量が、初めから適切ではありませんでした。その状態でエアコンを使い続けると、中が焼き付くことがあります。スズキは、この2つ目の原因が後から分かったため、改善の内容と対象の車を見直して、届出をやり直しました。エンジンが止まるおそれがある場面は、3162では低速で走っているとき、3765ではエンジンの回転が下がったときとされています。",
           "checks": [
-            "まず、2件のうちどちらが関係しうるかを整理する。製作日でみると、2008年10月10日までに作られたMH23Sは両方に、それより後の2012年8月11日までの車は3765だけに入る可能性がある。売られた年では分からず、決め手は車台番号である。",
-            "スズキのリコール等対象車両検索に車台番号を入力し、3765と3162の両方を探す。スズキによると、まだ済んでいないリコールは概要が表示され、改善済みか対象外なら、その旨が表示される。どちらかが済んでいなければ、販売店で見てもらうまでエアコンを切っておく（本プロジェクトの助言）。",
+            "スズキのリコール対象検索に車台番号を入力し、リコール3765と3162を探す。スズキによると、まだ済んでいないリコールは概要が表示され、改善済みか対象外なら、その旨が表示される。どちらかが済んでいなければ、販売店で見てもらうまでエアコンを切っておく（本プロジェクトの助言）。",
+            "2件のうちどちらが関係しうるかを整理する。製作日でみると、2008年10月10日までに作られたMH23Sは両方に、それより後の2012年8月11日までの車は3765だけに入る可能性がある。売られた年では分からず、決め手は車台番号である。",
             "改善済みかどうかは、IDプレートのステッカーの色で分かる（スズキの説明）。3765は黄緑色、3162は赤色である。赤色だけなら、検索か記録で確かめられるまで、3765は済んでいないものとして扱う。同じプレートには、金色（4154）・青色（3992）・白色（2673）のステッカーもありうる。2026年4月1日以降の改善では、一部の例外を除いてこのステッカーは貼られず、検索に「実施済」と表示される。2020年10月31日までの改善では、届出番号の書かれたリコールステッカーも貼られた。代表的な位置は、運転席ドアの開口部にある金具の近くである。",
             "3162の記録は、3765が済んだ証拠にならない。3162の記録から分かるのは、エバポレータの交換と、場合によってはコンプレッサーの交換までで、油の補充やプログラムの書き換えは分からない。3765の届出に、3162で改善した車を除くという記載はない。2016年3月4日より前の作業は、3765の改善ではありえない。逆に、3765の記録からエバポレータのことは分からない。",
             "販売店の作業記録で、届出番号を確認する。3765なら油の補充とプログラムの書き換え、3162ならエバポレータの交換が書かれているはずである。該当しないコンプレッサーの車では、どちらも確認だけで終わることがある。その場合は、確認の結果を見せてもらう。",
@@ -5853,9 +5853,9 @@
           "scope": "- **Vehicles:** Recall 3992 (filed 2017-02-23) covers 71,808 vehicles, all with four-wheel drive. The Wagon R rows are DBA-MH23S (22,692 vehicles) and CBA-MH23S (7,274), together 29,966. The others are the Suzuki Palette, Alto, Alto Lapin, MR Wagon, Kei and Cervo (together 25,970), the Nissan Moco and Pino (10,538) and the Mazda AZ-Wagon, Carol and Spiano (5,334). Two more cars got the part in a later repair and are listed one by one: a Wagon R CBA-MH22S and a Moco.\n- **Engines/components:** The transfer case, which passes the drive on to the rear wheels, and the right drive shaft. The faulty part is the intermediate shaft inside the transfer case.\n- **Production window:** 2008-09-19 to 2009-10-19, for the Wagon R and overall. One of the four Wagon R chassis ranges (CBA-MH23S) ends on 2009-09-30. Suzuki says that the ranges can include vehicles that are not covered, and that the production period differs from the time of purchase.\n- **Markets:** Japan. Cars with two-wheel drive are not in this recall, and no Wagon R row goes beyond 2009-10-19.",
           "issue": "At worst, a car with this fault can no longer drive, or it starts to move while it is parked. Both can happen when the right drive shaft comes out of its place. On some of these cars that shaft is not seated properly, and a strong knock, such as driving over a step, can then be enough. The reason is the design of another shaft, the intermediate shaft inside the transfer case. An unusual noise, an oil leak or weak acceleration can follow when the drive shaft has come out.",
           "checks": [
-            "First find out whether the car has four-wheel drive. The recall lists MH23S cars with four-wheel drive only, so the type code alone does not settle whether it applies.",
+            "Enter the chassis number in Suzuki's recall lookup and look for recall 3992. According to Suzuki, the lookup shows a summary of each open recall, and says so if the work is done or the car is not covered.",
+            "Find out whether the car has four-wheel drive. The recall lists MH23S cars with four-wheel drive only, so the type code alone does not settle whether it applies.",
             "Until a record proves the repair, set the parking brake firmly every time the car is parked, also at the viewing, and do not rely on the gear lever alone. According to the notice, a parked car may start to move.",
-            "Enter the chassis number in Suzuki's recall lookup and look for recall 3992. According to Suzuki, it gives a summary of each recall that is still open, and says so if the work is done or the car is not covered.",
             "According to Suzuki, a blue sticker on the ID plate shows that the recall was done; Nissan and Mazda use the same mark. The colour matters: other recalls of this car mark the same plate in gold (4154), yellow-green (3765), red (3162) and white (2673). Repairs since 2026-04-01 get no such sticker, with some exceptions; the lookup shows them as \"実施済\" (done). Repairs up to 2020-10-31 also left a recall sticker with the notice number, usually near the striker of the driver's door.",
             "Ask for the dealer record of recall 3992, and check that the intermediate shaft in the transfer case was replaced. Fresh transfer oil or a new drive shaft boot does not show that.",
             "Ask the seller whether the car has hit a kerb or a step hard, and whether a noise, an oil leak or weak acceleration followed. Oil spots under the car are a reason to ask further. A clean car and a normal test drive do not show that the repair was done.",
@@ -5869,9 +5869,9 @@
           "scope": "- **車種:** 届出3992（2017年2月23日）の対象は71,808台で、すべて四輪駆動車です。ワゴンRの行は、DBA-MH23S（22,692台）とCBA-MH23S（7,274台）で、合わせて29,966台です。ほかは、スズキのパレット・アルト・アルト ラパン・MRワゴン・Kei・セルボ（合計25,970台）、日産のモコ・ピノ（10,538台）、マツダのAZ-ワゴン・キャロル・スピアーノ（5,334台）です。このほか、後の修理で対象の部品が付いた車が2台、1台ずつ載っています。ワゴンR（CBA-MH22S）とモコです。\n- **エンジン/部位:** 後輪へ駆動力を分けるトランスファと、右側のドライブシャフト。問題の部品は、トランスファの中のインターミディエイトシャフトです。\n- **生産時期:** ワゴンRも、載っている車種の全体も、2008年9月19日〜2009年10月19日です。ワゴンRに4つある車台番号の範囲のうち、CBA-MH23Sの1つは2009年9月30日で終わります。範囲に対象でない車が含まれる場合があること、製作期間と購入の時期が異なることを、スズキは注記しています。\n- **仕向け:** 日本。二輪駆動車のリコールではありません。2009年10月19日より後に作られたワゴンRの行もありません。",
           "issue": "最悪の場合、車が走れなくなるか、止めてある車が動き出すおそれがあります。どちらも、右側のドライブシャフトが抜けたときに起こります。対象の車の中には、このシャフトがきちんとはまっていないものがあり、段差を越えたときのような強い衝撃で抜けることがあります。原因は、トランスファの中にある別のシャフト（インターミディエイトシャフト）の設計です。抜けると、異音やオイル漏れが出たり、加速が鈍ったりすることもあります。",
           "checks": [
-            "まず、四輪駆動車かどうかを確かめる。リコールの対象はMH23Sのうち四輪駆動車だけなので、型式だけでは決まらない。",
+            "スズキのリコール対象検索に車台番号を入力し、リコール3992を探す。スズキによると、まだ済んでいないリコールは概要が表示され、改善済みか対象外なら、その旨が表示される。",
+            "四輪駆動車かどうかを確かめる。リコールの対象はMH23Sのうち四輪駆動車だけなので、型式だけでは決まらない。",
             "改善の記録を確認できるまでは、現車確認のときも、駐車するたびにパーキングブレーキをしっかりかけ、シフトレバーの位置だけに頼らない。駐車中に動き出すおそれがあると、届出に書かれている。",
-            "スズキのリコール等対象車両検索に車台番号を入力し、届出3992を探す。スズキによると、まだ済んでいないリコールは概要が表示され、改善済みか対象外なら、その旨が表示される。",
             "IDプレートに青いステッカーがあれば、改善済みである（スズキの説明。日産とマツダの目印も同じ）。色まで確かめる。同じプレートに、4154は金色、3765は黄緑色、3162は赤色、2673は白色の目印を貼る。2026年4月1日以降の改善では、一部の例外を除いてこのステッカーは貼られず、検索に「実施済」と表示される。2020年10月31日までの改善では、届出番号の書かれたリコールステッカーも貼られた。代表的な位置は、運転席ドアの開口部にある金具の近くである。",
             "販売店の作業記録で、3992としてトランスファのインターミディエイトシャフトを交換したことを確認する。トランスファのオイル交換やドライブシャフトのブーツ交換は、その証拠にならない。",
             "縁石や段差に強くぶつけたことがあるか、その後に異音・オイル漏れ・加速の鈍さが出たかを売主に聞く。車の下にオイルの跡があれば、さらに尋ねる理由になる。跡がなく試乗で異常がなくても、改善済みの証拠にはならない。",
@@ -5905,8 +5905,8 @@
           "scope": "- **Vehicles:** Recall 2673 (filed 2010-12-09) covers 177,692 vehicles. The Wagon R rows are DBA-MH23S (64,447 vehicles) and CBA-MH23S (5,104), together 69,551. The others are the Suzuki Alto, Palette and Alto Lapin (together 76,456), the Nissan Roox (16,853) and the Mazda AZ-Wagon and Carol (14,832).\n- **Engines/components:** The latch that holds the back door shut.\n- **Production window:** 2010-01-08 to 2010-05-12, for the Wagon R and overall. The CBA-MH23S range ends on 2010-05-06; the DBA-MH23S has four ranges, the largest up to 2010-05-12. Suzuki says that the ranges can include vehicles that are not covered, and that the production period differs from the time of purchase.\n- **Markets:** Japan. A Wagon R built in 2010 before or after this period has no row in this recall.",
           "issue": "The worst case is a back door that opens on the road, so that things in the back fall out. On some of these cars the door may not shut firmly, because the lock inside the latch does not work. The cause is the plastic body of the latch, which was made with the wrong dimensions.",
           "checks": [
+            "Enter the chassis number in Suzuki's recall lookup and look for recall 2673. According to Suzuki, the lookup shows a summary of each open recall, and says so if the work is done or the car is not covered.",
             "Think of the production date, not the year of sale. The recall is about MH23S cars built from 2010-01-08 to 2010-05-12, and one of them can have been registered for the first time later in 2010 or in 2011. The chassis number decides, although a number inside a range is not proof that the car is covered.",
-            "Enter the chassis number in Suzuki's recall lookup and look for recall 2673. According to Suzuki, it gives a summary of each recall that is still open, and says so if the work is done or the car is not covered.",
             "According to Suzuki, a white sticker on the ID plate shows that the recall was done; Nissan and Mazda use the same mark. Other colours on that plate belong to other recalls of this car: yellow-green (3765), red (3162), blue (3992) and gold (4154). Repairs since 2026-04-01 get no such sticker, with some exceptions; the lookup shows them as \"実施済\" (done). Repairs up to 2020-10-31 also left a recall sticker with the notice number, usually near the striker of the driver's door.",
             "Ask for the dealer record of recall 2673 and whether the latch was only inspected or also replaced. Either can complete the recall, so an old latch does not show that it is still open.",
             "At the viewing, open and close the back door several times and pull at it when it is closed. If it does not catch or hold, have a dealer check it before you go on with the purchase. If it does hold, that does not show that the recall was done.",
@@ -5919,8 +5919,8 @@
           "scope": "- **車種:** 届出2673（2010年12月9日）の対象は177,692台です。ワゴンRの行は、DBA-MH23S（64,447台）とCBA-MH23S（5,104台）で、合わせて69,551台です。ほかは、スズキのアルト・パレット・アルト ラパン（合計76,456台）、日産のルークス（16,853台）、マツダのAZ-ワゴン・キャロル（14,832台）です。\n- **エンジン/部位:** バックドアを閉じた状態に保つラッチ。\n- **生産時期:** ワゴンRも、載っている車種の全体も、2010年1月8日〜2010年5月12日です。CBA-MH23Sの範囲は2010年5月6日で終わります。DBA-MH23Sの範囲は4つに分かれ、台数がいちばん多い範囲が5月12日まで続きます。範囲に対象でない車が含まれる場合があること、製作期間と購入の時期が異なることを、スズキは注記しています。\n- **仕向け:** 日本。2010年製でも、この期間の前後に作られたワゴンRの行は、この届出にありません。",
           "issue": "心配されている最悪の事態は、走っている間にバックドアが開いて、荷物が道路に落ちることです。対象の車の一部では、ドアを閉めても、しっかり固定されないことがあります。ラッチの樹脂製のボディーが誤った寸法で作られていると、中のロックが働かないためです。",
           "checks": [
+            "スズキのリコール対象検索に車台番号を入力し、リコール2673を探す。スズキによると、まだ済んでいないリコールは概要が表示され、改善済みか対象外なら、その旨が表示される。",
             "売られた年ではなく、製作日で考える。対象は、2010年1月8日〜2010年5月12日に作られたMH23Sで、初めての登録が2010年の後半や2011年の車もありうる。決め手は車台番号だが、番号が範囲内でも、対象とは限らない。",
-            "スズキのリコール等対象車両検索に車台番号を入力し、届出2673を探す。スズキによると、まだ済んでいないリコールは概要が表示され、改善済みか対象外なら、その旨が表示される。",
             "IDプレートに白いステッカーがあれば、改善済みである（スズキの説明。日産とマツダの目印も同じ）。同じプレートの別の色は、この車の別のリコールの目印である（黄緑色は3765、赤色は3162、青色は3992、金色は4154）。2026年4月1日以降の改善では、一部の例外を除いてこのステッカーは貼られず、検索に「実施済」と表示される。2020年10月31日までの改善では、届出番号の書かれたリコールステッカーも貼られた。代表的な位置は、運転席ドアの開口部にある金具の近くである。",
             "販売店に2673の作業記録を求め、ラッチの点検だけだったのか、交換もしたのかを確かめる。どちらでも改善は完了しうるので、古いラッチが付いていることは、改善が済んでいない証拠にならない。",
             "現車を見るときは、バックドアを何度か開け閉めし、閉めた状態で手で引いてみる。かからない、または固定されないなら、購入の話を進める前に販売店で点検してもらう。固定されていても、リコールが済んだ証拠にはならない。",
@@ -5953,8 +5953,8 @@
           "scope": "- **Vehicles:** Recall 4154 (filed 2018-01-18) covers 126,171 vehicles, all with four-wheel drive. The Wagon R rows are DBA-MH23S (42,375 vehicles) and CBA-MH23S (10,659), together 53,034. The others are the Suzuki Palette, Alto Lapin and Alto (together 54,076), the Nissan Roox (8,686) and the Mazda AZ-Wagon and Carol (10,375).\n- **Engines/components:** The wheel-speed sensors of the rear wheels. The anti-lock brakes (ABS), which keep the wheels from locking in hard braking, and the speedometer depend on their signal.\n- **Production window:** Wagon R 2008-09-03 to 2010-11-02, all models 2008-01-09 to 2010-11-02. One of the seven Wagon R chassis ranges (CBA-MH23S) ends on 2009-09-30. Suzuki says that the ranges can include vehicles that are not covered, and that the production period differs from the time of purchase.\n- **Markets:** Japan. Cars with two-wheel drive are not in this recall, and no Wagon R row goes beyond 2010-11-02.",
           "issue": "The ABS or the speedometer may stop working; if it is the ABS, its warning light comes on. Either can happen when a rear wheel-speed sensor sends a wrong signal. The cause is moisture. The plastic used for these sensors was not suitable and can take up water, and the electronics inside can then short out.",
           "checks": [
-            "First find out whether the car has four-wheel drive; the type code MH23S alone does not show it. The recall is about four-wheel-drive cars built from 2008-09-03 to 2010-11-02. Go by the chassis number, not by the year of sale. A number inside a range is not proof that the car is covered.",
-            "Enter the chassis number in Suzuki's recall lookup and look for recall 4154. According to Suzuki, it gives a summary of each recall that is still open, and says so if the work is done or the car is not covered.",
+            "Enter the chassis number in Suzuki's recall lookup and look for recall 4154. According to Suzuki, the lookup shows a summary of each open recall, and says so if the work is done or the car is not covered.",
+            "Find out whether the car has four-wheel drive; the type code MH23S alone does not show it. The recall is about four-wheel-drive cars built from 2008-09-03 to 2010-11-02. Go by the chassis number, not by the year of sale. A number inside a range is not proof that the car is covered.",
             "According to Suzuki, a gold sticker on the ID plate shows that the recall was done; Nissan and Mazda use the same mark. Do not mistake it for the yellow-green one of recall 3765; blue (3992), red (3162) and white (2673) stickers belong to other recalls as well. Repairs since 2026-04-01 get no such sticker, with some exceptions; the lookup shows them as \"実施済\" (done). Repairs up to 2020-10-31 also left a recall sticker with the notice number, usually near the striker of the driver's door.",
             "At the viewing, first find out whether the car has ABS. It was an optional extra on some grades when this model was launched, and the notice does not limit the recall to cars with ABS. If the car has it, the ABS light should come on briefly when the ignition is switched on, and then go out. A light that stays on needs an explanation, and so does one that never comes on. Watch the speedometer on the test drive. If all of this is normal, that does not show that the recall was done.",
             "Ask for the dealer record of recall 4154. It should show that the sensor numbers were checked and whether sensors were replaced. A cleared fault code, or one new sensor from another repair, does not show that.",
@@ -5968,8 +5968,8 @@
           "scope": "- **車種:** 届出4154（2018年1月18日）の対象は126,171台で、すべて四輪駆動車です。ワゴンRの行は、DBA-MH23S（42,375台）とCBA-MH23S（10,659台）で、合わせて53,034台です。ほかは、スズキのパレット・アルト ラパン・アルト（合計54,076台）、日産のルークス（8,686台）、マツダのAZ-ワゴン・キャロル（10,375台）です。\n- **エンジン/部位:** 後輪の車輪速センサー。急ブレーキで車輪がロックするのを防ぐABSと、速度計が、このセンサーの信号を使います。\n- **生産時期:** ワゴンRは2008年9月3日〜2010年11月2日、全体では2008年1月9日〜2010年11月2日です。ワゴンRに7つある車台番号の範囲のうち、CBA-MH23Sの1つは2009年9月30日で終わります。範囲に対象でない車が含まれる場合があること、製作期間と購入の時期が異なることを、スズキは注記しています。\n- **仕向け:** 日本。二輪駆動車のリコールではありません。2010年11月2日より後に作られたワゴンRの行もありません。",
           "issue": "ABSか速度計のどちらかが働かなくなるおそれがあります。ABSのときは、警告灯がつきます。どちらも、後輪の車輪速センサーが誤った信号を出したときに起こります。原因は水分です。センサーに使われた樹脂の材質が適切でなく、水を吸って、中の電子部品がショートすることがあります。",
           "checks": [
-            "まず、四輪駆動車かどうかを確かめる。型式のMH23Sだけでは分からない。対象は、2008年9月3日〜2010年11月2日に作られた四輪駆動車である。売られた年ではなく、車台番号で判断する。番号が範囲内でも、対象とは限らない。",
-            "スズキのリコール等対象車両検索に車台番号を入力し、届出4154を探す。スズキによると、まだ済んでいないリコールは概要が表示され、改善済みか対象外なら、その旨が表示される。",
+            "スズキのリコール対象検索に車台番号を入力し、リコール4154を探す。スズキによると、まだ済んでいないリコールは概要が表示され、改善済みか対象外なら、その旨が表示される。",
+            "四輪駆動車かどうかを確かめる。型式のMH23Sだけでは分からない。対象は、2008年9月3日〜2010年11月2日に作られた四輪駆動車である。売られた年ではなく、車台番号で判断する。番号が範囲内でも、対象とは限らない。",
             "IDプレートに金色のステッカーがあれば、改善済みである（スズキの説明。日産とマツダの目印も同じ）。リコール3765の黄緑色と見間違えないようにする。青色（3992）・赤色（3162）・白色（2673）も、別のリコールの目印である。2026年4月1日以降の改善では、一部の例外を除いてこのステッカーは貼られず、検索に「実施済」と表示される。2020年10月31日までの改善では、届出番号の書かれたリコールステッカーも貼られた。代表的な位置は、運転席ドアの開口部にある金具の近くである。",
             "現車を見るときは、まずABSが付いているかを確かめる。発売時、一部のグレードでは追加の装備だった。届出は、対象をABS付きの車に限っていない。付いていれば、電源を入れたときに警告灯がいったんついて、すぐに消えるのが普通である。ついたままの場合も、一度もつかない場合も、理由を確かめる。試乗では速度計を見る。すべて正常でも、リコールが済んだ証拠にはならない。",
             "販売店の作業記録で、4154としてセンサーの識別番号を確認したことと、交換の有無を確かめる。故障コードを消した記録や、別の修理でセンサーを1つ替えた記録は、その証拠にならない。",
@@ -5996,7 +5996,7 @@
           "scope": "- **Vehicles:** Wagon R MH23S rows in the 2015-12-18 warranty-extension notice. Palette and Alto Lapin have separate rows in that notice.\n- **Engines/components:** Air-conditioning evaporator.\n- **Production window:** Discontinuous listed MH23S ranges within 2008-09-03 to 2012-08-20; verify the actual chassis row.\n- **Markets:** Japan; this notice is a warranty extension, not a recall or an unlimited free-repair offer. The air conditioner of the same cars also has two recalls, 3162 and 3765, in which the engine may stall. They have an entry of their own.",
           "issue": "Suzuki describes corrosion-related refrigerant leakage and poor cooling. The extension ran for nine years from first registration, so for these cars, built up to August 2012, it has normally ended. Do not infer present coverage from the model name or from a previous refrigerant refill.",
           "checks": [
-            "First enter the chassis number in Suzuki's recall lookup and look for recalls 3162 and 3765. They concern the same air conditioner, and in both the engine may stall. Suzuki describes both repairs as free of charge.",
+            "Enter the chassis number in Suzuki's recall lookup and look for recalls 3765 and 3162. They concern the same air conditioner, and in both the engine may stall. Suzuki describes both repairs as free of charge.",
             "Ask for leak-diagnosis and replacement records, not just a gas-refill receipt.",
             "The warranty extension ran for nine years from first registration, so on these cars, built up to August 2012, it has normally ended. To check it, use the date of first registration, not the production date.",
             "Obtain an out-of-warranty quote before treating a cooling complaint as a minor recharge job."
@@ -6008,7 +6008,7 @@
           "scope": "- **車種:** 2015年12月18日の保証延長案内にあるワゴンR MH23S。パレットとアルトラパンは同じ案内の別の行です。\n- **エンジン/部位:** エアコンのエバポレータ。\n- **生産時期:** 2008年9月3日〜2012年8月20日の間にある複数の区間。連続範囲とみなさず、該当する車台番号の行を確認します。\n- **仕向け:** 日本。この案内は保証期間延長であり、リコールや無期限の無償修理制度ではありません。ただし、同じ車のエアコンには、エンジンが止まるおそれのあるリコールが2件（3162と3765）あります。この2件は、別の資料にまとめています。",
           "issue": "スズキは腐食に伴う冷媒漏れと冷え不良を案内しています。延長は新車登録から9年間なので、2012年8月までに作られたこれらの車では、ふつうはもう終わっています。車名や過去のガス補充だけから、現在も保証対象と判断しません。",
           "checks": [
-            "まず、スズキのリコール等対象車両検索に車台番号を入力し、同じエアコンのリコール3162と3765（どちらもエンストのおそれ）を探す。スズキは、どちらの修理も無料としている。",
+            "スズキのリコール対象検索に車台番号を入力し、リコール3765と3162を探す。どちらも同じエアコンのリコールで、エンストのおそれがある。スズキは、どちらの修理も無料としている。",
             "ガス補充の領収書だけでなく、漏れ診断と交換の記録を確認する。",
             "保証の延長は新車登録から9年間なので、2012年8月までに作られたこれらの車では、ふつうはもう終わっている。確かめるときは、製作日ではなく初度登録日から数える。",
             "冷え不良を少額の補充だけで直ると決めず、保証外の場合の見積もりを確認する。"
@@ -6370,8 +6370,8 @@
           "scope": "- **Vehicles:** Recall 3803 (filed 2016-04-14) covers 727,585 vehicles. Its Serena rows are DAA-HFC26 (174,666 vehicles), DBA-FC26 (82,962), DAA-HC26 (60,354), DBA-C26 (57,402), DBA-FNC26 (28,961), DBA-NC26 (20,885), DBA-FPC26 (2,590) and DBA-FNPC26 (372), together 428,192 (Nissan's row counts contain a small error; see Sources). Nissan's other models in the notice are the X-Trail (T32 series), NV200 Vanette, e-NV200, Wingroad and AD / AD Expert (together 276,209). Suzuki's Landy (7,923), Mazda's Familia Van (7,873) and Mitsubishi's Delica Van, Delica D:3 and Lancer Cargo (together 7,288) are in it too.\n- **Engines/components:** The gas stays that support the back door.\n- **Production window:** 2009-04-13 to 2016-03-08 overall. Serena C26 2010-11-16 to 2015-12-25; FC26 2010-11-15 to 2012-06-30; NC26 2010-11-15 to 2016-01-06; FNC26 2010-11-16 to 2015-12-25; HC26 2012-07-03 to 2015-12-25; HFC26 2012-07-04 to 2016-01-06; FPC26 2015-11-10 to 2016-01-06; FNPC26 2015-11-10 to 2016-01-08. Nissan notes that the chassis ranges include vehicles that are not covered, and that the production period differs from the time of purchase.\n- **Markets:** Japan. The later Serena C27 has no row.",
           "issue": "A gas stay is a cylinder with gas sealed inside. On these cars, rust can weaken the cylinder until the gas makes it burst. If that happens while someone opens the back door, people nearby can be hurt; a stay that flies out of the car can also become an obstacle on the road. The rust comes early because the paint at the cylinder's end cap is not good enough, and it goes further the longer the car is used with the old stay.",
           "checks": [
-            "Until there is proof of the repair, ask that nobody opens the back door at the viewing. This is the project's advice; Nissan's pages say nothing about it.",
-            "Whatever the build date, enter the chassis number in Nissan's recall lookup and look for recall 3803. Nissan later added 573 vehicles to this recall, and its list does not say which models they are. A repair done since 2026-04-01 is shown there as \"実施済\" (done).",
+            "Before anyone opens the back door, enter the chassis number in Nissan's recall lookup and look for recall 3803. A repair done since 2026-04-01 is shown there as \"実施済\" (done). Keep the door closed at the viewing until there is proof; this is the project's advice.",
+            "Look the car up whatever its build date: Nissan later added 573 vehicles to this recall, and its list does not say which models they are.",
             "For a repair before April 2026, Nissan's drawing shows a mark: a silver sticker to the right of the model number plate. It does not prove this repair. Other Serena C26 recalls, such as 3248 and 3476, use the same sticker in the same place, and the drawing does not say whether the interim step gets one too.",
             "Repairs up to 2020-10-31 also left a recall sticker with the recall number, usually near the striker of the driver's door. The number shows that it was recall 3803 and not another one, but this project could not find out whether the interim step left such a sticker too. If the car has neither of the two stickers, the silver and the numbered one, and the lookup does not show \"実施済\", treat the recall as open until a dealer record proves the repair.",
             "Ask for the dealer record of recall 3803, and check that it says the stays were replaced with improved parts. \"Inspected, no problem\" is only the interim step.",
@@ -6384,8 +6384,8 @@
           "scope": "- **車種:** 届出3803（2016年4月14日）の対象は727,585台です。セレナの行は、DAA-HFC26（174,666台）・DBA-FC26（82,962台）・DAA-HC26（60,354台）・DBA-C26（57,402台）・DBA-FNC26（28,961台）・DBA-NC26（20,885台）・DBA-FPC26（2,590台）・DBA-FNPC26（372台）で、合わせて428,192台です（日産の行の台数には小さな誤りがあります。情報源の欄を参照）。日産のほかの車種は、エクストレイル（T32系）・NV200バネット・e-NV200・ウイングロード・AD／ADエキスパート（合わせて276,209台）。スズキのランディ（7,923台）、マツダのファミリアバン（7,873台）、三菱のデリカバン・デリカD:3・ランサーカーゴ（合わせて7,288台）も載っています。\n- **エンジン/部位:** バックドアを支えるガスステー。\n- **生産時期:** 全体では2009年4月13日〜2016年3月8日。セレナは、C26が2010年11月16日〜2015年12月25日、FC26が2010年11月15日〜2012年6月30日、NC26が2010年11月15日〜2016年1月6日、FNC26が2010年11月16日〜2015年12月25日、HC26が2012年7月3日〜2015年12月25日、HFC26が2012年7月4日〜2016年1月6日、FPC26が2015年11月10日〜2016年1月6日、FNPC26が2015年11月10日〜2016年1月8日です。車台番号の範囲に対象でない車が含まれること、製作期間と購入の時期が異なることを、日産は注記しています。\n- **仕向け:** 日本。後の世代のセレナC27の行はありません。",
           "issue": "ガスステーは、ガスを封じた筒です。対象の車では、この筒がさびで弱り、中のガスの力で破裂することがあります。バックドアを開けた拍子に起これば、そばの人がけがをするおそれがあります。車の外へ飛び出したステーが、道路の障害物になるおそれもあります。さびが早く出るのは、筒の端にあるふたの塗装に問題があるためで、交換しないまま使うほど進みます。",
           "checks": [
-            "改善の証拠を見るまで、現車確認ではバックドアを開けないよう頼む。これは本プロジェクトの助言で、日産のページには書かれていない。",
-            "製作日にかかわらず、日産のリコール対象検索に車台番号を入力し、届出3803を探す。日産はこの届出に後から573台を加えていて、どの車種かは一覧に書かれていない。2026年4月1日以降に行った改善は「実施済」と表示される。",
+            "バックドアを開ける前に、日産のリコール対象検索に車台番号を入力し、リコール3803を探す。2026年4月1日以降に行った改善は「実施済」と表示される。改善の証拠を見るまで、現車確認ではバックドアを開けないよう頼む（本プロジェクトの助言）。",
+            "製作日にかかわらず検索する。日産はこの届出に後から573台を加えていて、どの車種かは一覧に書かれていない。",
             "2026年3月までに行った改善には、日産の図に目印が示されている。型式番号プレートの右側に貼る、銀色のステッカーである。ただし、3803が済んだ証拠にはならない。3248や3476など、セレナC26系のほかのリコールも同じ場所に同じ銀色のステッカーを使い、暫定の処置でも貼られるのかは書かれていない。",
             "2020年10月31日までの改善では、届出番号の書かれたリコールステッカーも貼られた。代表的な位置は、運転席ドアの開口部にある金具（ドアストライカー）の近くである。番号で3803をほかのリコールと見分けられるが、暫定の処置でも貼られたかどうかは確認できていない。銀色のステッカーも番号の書かれたステッカーもなく、検索にも「実施済」と出なければ、販売店の記録で確かめるまで、改善はまだと考える。",
             "販売店の作業記録で、3803としてステーを対策品に交換したことを確認する。「点検済み・問題なし」は暫定の処置にすぎない。",
@@ -6515,7 +6515,8 @@
           "scope": "- **Vehicles:** ECO-motor idle-stop cars in the C26/FC26/NC26/FNC26 rows of recall 5268 (filed 2023-01-27): C26 27,934 vehicles, FC26 70,181, NC26 14,193 and FNC26 28,046. Together with the Nissan X-Trail and the Suzuki Landy, the recall covers 277,462 vehicles. The C26 family name alone is not enough to establish eligibility.\n- **Engines/components:** ECO motor internal bearings and seals.\n- **Production window:** C26: 2010-09-20 to 2012-06-30; FC26: 2010-11-15 to 2012-06-30; NC26: 2010-09-20 to 2016-06-16; FNC26: 2010-10-28 to 2016-06-17. Each requires chassis confirmation.\n- **Markets:** Japan. Do not substitute these rows for HC26/HFC26, which have their own ECO motor recall (5269), for later Serenas, or for the separate X-Trail rows.",
           "issue": "Bearing-seal failure can lead to noise and ECO motor failure, potentially stopping the engine. The notice also describes a fire risk when surrounding components carry combustible contamination. A temporary heat shield and final motor replacement are different stages of the remedy.",
           "checks": [
-            "Read the model code, not only the vehicle name, and obtain the current chassis-specific result. Nissan's lookup shows a repair done since 2026-04-01 as \"実施済\" (done).",
+            "Enter the chassis number in Nissan's recall lookup and look for recall 5268. A repair done since 2026-04-01 is shown there as \"実施済\" (done).",
+            "Read the model code, not only the vehicle name: HC26 and HFC26 have their own ECO motor recall, 5269.",
             "Ask separately whether the heat shield was fitted, which is only a temporary step, and whether the revised motor was installed.",
             "Ask the seller whether an unusual noise from the engine bay, a flashing idling-stop indicator or the charge warning light has appeared, and how it was dealt with.",
             "Do not take the repair mark as proof of the new motor. For repairs before 2026-04-01, Nissan's drawing shows a white sticker to the right of the model number plate, but it does not say whether the sticker comes with the heat shield or only with the motor. Recall 5379 uses the same sticker.",
@@ -6528,7 +6529,8 @@
           "scope": "- **車種:** リコール5268（2023年1月27日届出）のC26/FC26/NC26/FNC26の行にあるECOモーター式アイドリングストップ車。C26が27,934台、FC26が70,181台、NC26が14,193台、FNC26が28,046台です。日産 エクストレイルとスズキ ランディを合わせた対象は277,462台です。「C26系」という名称だけでは個別適用は確定できません。\n- **エンジン/部位:** ECOモーター内部のベアリングとシール。\n- **生産時期:** C26は2010年9月20日〜2012年6月30日、FC26は2010年11月15日〜2012年6月30日、NC26は2010年9月20日〜2016年6月16日、FNC26は2010年10月28日〜2016年6月17日。車台番号の照合が必要です。\n- **仕向け:** 日本。HC26/HFC26（ECOモーターのリコールは別の5269）、後の世代、同じ案内のエクストレイルにこの行を流用しません。",
           "issue": "ベアリングのシール不良から異音やECOモーター故障が起き、エンストに至るおそれがあります。周辺に可燃物が付着した条件では火災の危険も案内されています。暫定的な遮熱カバー装着と、最終的なモーター交換は別の段階です。",
           "checks": [
-            "通称名だけでなく型式を読み、最新の車台番号別結果を取得する。日産の検索では、2026年4月1日以降に行った改善が「実施済」と表示される。",
+            "日産のリコール対象検索に車台番号を入力し、リコール5268を探す。2026年4月1日以降に行った改善は「実施済」と表示される。",
+            "通称名だけでなく型式を読む。HC26とHFC26のECOモーターのリコールは、別の5269である。",
             "暫定の処置である遮熱カバーの装着と、対策品モーターへの交換を、別々に尋ねる。",
             "エンジンルームの異音、アイドリングストップ表示灯の点滅、充電警告灯の点灯があったか、どう対処したかを売主に聞く。",
             "改善済みの目印を、新しいモーターの証拠にしない。2026年4月1日より前の改善について、日産の図はモデルナンバープレートの右側の白いステッカーを示しているが、遮熱カバーを付けたときに貼るのか、モーターを交換したときに貼るのかは書かれていない。リコール5379も同じステッカーを使う。",
@@ -6560,8 +6562,8 @@
           "scope": "- **Vehicles:** Recall 5269 (filed 2023-01-27) covers 250,029 cars with idling stop and the hybrid system that Nissan calls Smart Simple Hybrid. The Serena rows are DAA-HC26 (61,434 vehicles) and DAA-HFC26 (185,399), together 246,833. The other 3,196 are Suzuki Landys (DAA-SHC26), which Nissan supplied to Suzuki.\n- **Engines/components:** The bearings inside the ECO motor. The transport ministry lists this part as a generator.\n- **Production window:** Serena HC26 2012-06-15 to 2016-06-17; HFC26 2012-07-03 to 2016-06-21. Landy SHC26 2012-07-12 to 2016-06-15. Nissan says that the chassis ranges include vehicles that are not covered, and that the production period differs from the time of purchase.\n- **Markets:** Japan. The types C26, FC26, NC26 and FNC26 have no row here; their ECO motor recall is 5268.",
           "issue": "The engine may stop, because the ECO motor can fail. Before that, a broken bearing inside the motor makes a noise, and driving on with this noise can lead to the failure. The bearings can break because foreign matter gets into them: they are not sealed well enough.\n\nRecall 5268, filed on the same day, is about the same part and the same cause in other types of the Serena C26. Two differences matter when you read a record. Recall 5268 also warns of a fire, and its cars get a heat shield while they wait for the new motor. The notice for 5269 names no fire and no interim repair.",
           "checks": [
-            "Read the full type code first. DAA-HC26 and DAA-HFC26 belong to recall 5269; C26, FC26, NC26 and FNC26 with idling stop belong to recall 5268. The name \"Serena C26\" does not tell them apart.",
             "Whatever the build date, enter the chassis number in Nissan's recall lookup (Suzuki's for a Landy) and look for recall 5269. Nissan's lookup shows a repair done since 2026-04-01 as \"実施済\" (done).",
+            "Read the full type code. DAA-HC26 and DAA-HFC26 belong to recall 5269; C26, FC26, NC26 and FNC26 with idling stop belong to recall 5268. The name \"Serena C26\" does not tell them apart.",
             "For a repair before April 2026, Nissan's drawing shows a mark: a white sticker to the right of the model number plate (on the Landy, the ID plate). Recalls 5268 and 5379 use the same white sticker, but on other types. Gold (4770) and silver (3803) stickers in this place belong to other recalls. If the white sticker is missing and the lookup does not show \"実施済\", treat the repair as open until a dealer record proves it.",
             "An open recall is not always the seller's fault, because Nissan replaces the motors by build month. Its plan, last updated on 2026-08-27: built up to July 2012 in 2024; August to December 2012 in 2025; January to September 2013 in the first half of 2026; October 2013 to October 2014 in the second half of 2026; from November 2014 in the first half of 2027. The plan can change, so ask a dealer whether the part for this car is ready. If you do not know the build month, Nissan suggests the month of first registration as a rough guide.",
             "Ask for the dealer record of recall 5269, and check that it says the ECO motor was replaced. A record about a heat shield does not fit this recall.",
@@ -6574,8 +6576,8 @@
           "scope": "- **車種:** リコール5269（2023年1月27日届出）の対象は、アイドリングストップと、日産が「スマートシンプルハイブリッド」と呼ぶハイブリッドシステムの付いた250,029台です。セレナはDAA-HC26が61,434台、DAA-HFC26が185,399台で、合わせて246,833台です。残りの3,196台は、日産がスズキに供給したランディ（DAA-SHC26）です。\n- **エンジン/部位:** ECOモーターの中のベアリング。国土交通省の検索では、装置の欄が「発電機」になっています。\n- **生産時期:** セレナはHC26が2012年6月15日〜2016年6月17日、HFC26が2012年7月3日〜2016年6月21日、ランディのSHC26は2012年7月12日〜2016年6月15日です。車台番号の範囲に対象でない車も含まれること、製作期間と購入の時期が異なることを、日産は注記しています。\n- **仕向け:** 日本。C26・FC26・NC26・FNC26の行はありません。これらの型式のECOモーターのリコールは5268です。",
           "issue": "ECOモーターが故障し、エンジンが止まるおそれがあります。故障の前には、モーターの中で壊れたベアリングが音を出します。その音が出たまま乗り続けることが、故障につながります。ベアリングが壊れるのは、異物が入り込むためで、それを防ぐシールが十分ではありません。\n\n同じ日に届け出られたリコール5268は、セレナC26系のほかの型式が対象で、部品も原因も同じです。ただし、記録を読むうえで大事な違いが2つあります。5268は火災のおそれも挙げていて、新しいモーターを待つ間は遮熱カバーを付けます。5269の届出には、火災も暫定の処置も書かれていません。",
           "checks": [
-            "まず型式を最後まで読む。DAA-HC26とDAA-HFC26はリコール5269、アイドリングストップ付きのC26・FC26・NC26・FNC26はリコール5268である。「セレナC26系」という呼び名では区別できない。",
             "製作日にかかわらず、日産（ランディはスズキ）のリコール対象検索に車台番号を入力し、リコール5269を探す。日産の検索では、2026年4月1日以降に行った改善が「実施済」と表示される。",
+            "型式を最後まで読む。DAA-HC26とDAA-HFC26はリコール5269、アイドリングストップ付きのC26・FC26・NC26・FNC26はリコール5268である。「セレナC26系」という呼び名では区別できない。",
             "2026年3月までに行った改善には、日産の図に目印が示されている。モデルナンバープレート（ランディではIDプレート）の右側に貼る、白いステッカーである。リコール5268と5379も同じ白いステッカーを使うが、対象は別の型式である。同じ場所の金色（4770）や銀色（3803）のステッカーは、ほかのリコールのものである。白いステッカーがなく、検索でも「実施済」と出なければ、販売店の記録で確認できるまで、改善は済んでいないものとして扱う。",
             "未実施でも、売主のせいとは限らない。日産はモーターを製造月の順に交換しているからである。2026年8月27日付の予定では、2012年7月までの製造が2024年、2012年8月〜12月が2025年、2013年1月〜9月が2026年前半、2013年10月〜2014年10月が2026年後半、2014年11月以降が2027年前半となっている。予定は変わりうるので、その車の部品が用意できているかを販売店に確認する。製造月が分からないときは、車検証の初度登録年月がおおよその目安になると、日産は案内している。",
             "販売店の作業記録で、5269としてECOモーターを交換したことを確認する。遮熱カバーの記録は、このリコールのものではない。",
@@ -6653,8 +6655,7 @@
           "scope": "- **Vehicles:** Recall 3877 (filed 2016-09-01) covers 394,941 vehicles of 29 types. The types with a profile in this project are the diesel CX-5 LDA-KE2FW (56,736 vehicles) and LDA-KE2AW (44,679), and the Atenza CBA-GH5AS (497), CBA-GH5AW (1,152), DBA-GH5FS (7,141), DBA-GH5FW (7,242), DBA-GHEFS (556) and DBA-GHEFW (4,813). Petrol CX-5 cars (KE5FW, KE5AW, KEEFW and KEEAW, together 29,241) are covered too, but have no profile here. The notice also lists Mazda's Axela, the later Atenza GJ, CX-3 and Premacy, and Nissan's Lafesta (38,381).\n- **Engines/components:** The gas stays that support the rear gate.\n- **Production window:** 2007-12-12 to 2015-12-26 overall. CX-5 KE2FW 2012-02-13 to 2015-12-26 and KE2AW 2012-02-17 to 2015-12-26. Atenza GH5AS 2008-01-15 to 2012-06-20; GH5AW 2008-01-15 to 2012-06-22; GH5FS 2007-12-12 to 2012-09-14; GH5FW 2007-12-13 to 2012-09-07; GHEFS 2007-12-20 to 2009-12-18; GHEFW 2007-12-12 to 2012-09-11. Mazda notes that the chassis ranges include vehicles that are not covered, and that the production period differs from the time of purchase.\n- **Markets:** Japan. The Atenza types GH5AP, GH5FP and GHEFP have no row, and no row goes beyond 2015-12-26.",
           "issue": "The moment to watch is when someone opens the rear gate: a gas stay can burst then, and at worst people nearby are injured. A stay that gets that far has already changed. Its cylinder has swollen and the end cap has cracked, because it stayed in use while it corroded. The corrosion comes from salt and starts where the paint is not good enough, at the end cap of the outer cylinder. Mazda names areas with salt damage as the place where this can happen.",
           "checks": [
-            "Until there is proof of the repair, ask that nobody opens the rear gate at the viewing. This is the project's advice, not Mazda's.",
-            "Enter the chassis number in Mazda's recall lookup and look for recall 3877. A repair done since 2026-04-01 is shown there as \"実施済み\" (done) with its date.",
+            "Before anyone opens the rear gate, enter the chassis number in Mazda's recall lookup and look for recall 3877. A repair done since 2026-04-01 is shown there as \"実施済み\" (done) with its date. Keep the gate closed at the viewing until there is proof; this is the project's advice, not Mazda's.",
             "For a repair before April 2026, Mazda's drawing shows a mark: yellow pen on the driver's side stay. Let a dealer look for it instead of opening the gate yourself. Repairs up to 2020-10-31 also left a recall sticker with the recall number, usually near the striker of the driver's door; you can look for that one without opening the gate.",
             "Ask for the dealer record of recall 3877, and check that it says the stays were replaced. On an Atenza built in 2010 or earlier, a rear gate that does not open can be the interim step.",
             "Do not rely on where the car is sold. The notice links the corrosion to areas with salt damage, but the recall is not limited to cars used there, and the seller may not know where the car was before.",
@@ -6667,8 +6668,7 @@
           "scope": "- **車種:** 届出3877（2016年9月1日）の対象は、29型式の394,941台です。このうち本プロジェクトに車種プロフィールがあるのは、ディーゼルのCX-5のLDA-KE2FW（56,736台）・LDA-KE2AW（44,679台）と、アテンザのCBA-GH5AS（497台）・CBA-GH5AW（1,152台）・DBA-GH5FS（7,141台）・DBA-GH5FW（7,242台）・DBA-GHEFS（556台）・DBA-GHEFW（4,813台）です。ガソリンのCX-5（KE5FW・KE5AW・KEEFW・KEEAW、合わせて29,241台）も対象ですが、プロフィールはありません。ほかに、マツダのアクセラ・次の世代のアテンザ（GJ）・CX-3・プレマシーと、日産のラフェスタ（38,381台）も載っています。\n- **エンジン/部位:** リアゲートを支えるガスステー。\n- **生産時期:** 全体では2007年12月12日〜2015年12月26日。CX-5は、KE2FWが2012年2月13日〜2015年12月26日、KE2AWが2012年2月17日〜2015年12月26日です。アテンザは、GH5ASが2008年1月15日〜2012年6月20日、GH5AWが2008年1月15日〜2012年6月22日、GH5FSが2007年12月12日〜2012年9月14日、GH5FWが2007年12月13日〜2012年9月7日、GHEFSが2007年12月20日〜2009年12月18日、GHEFWが2007年12月12日〜2012年9月11日です。車台番号の範囲に対象でない車が含まれること、製作期間と購入の時期が異なることを、マツダは注記しています。\n- **仕向け:** 日本。アテンザのGH5AP・GH5FP・GHEFPの行はありません。2015年12月27日以降に作られた車の行もありません。",
           "issue": "危ないのは、リアゲートを開けるときです。その拍子にガスステーが破裂し、最悪の場合、そばの人がけがをするおそれがあります。そこまで進んだステーでは、すでに外側の筒が膨らみ、端のふたに亀裂が入っています。さびたまま使い続けたためです。さびを招くのは塩分で、始まるのは、塗装に問題のあるふたの部分です。マツダは、これが起こりうる場所として、塩害のある地域を挙げています。",
           "checks": [
-            "改善の証拠を見るまで、現車確認ではリアゲートを開けないよう頼む。これはマツダの案内ではなく、本プロジェクトの助言である。",
-            "マツダのリコール等情報検索に車台番号を入力し、届出3877を探す。2026年4月1日以降に行った改善は、日付とともに「実施済み」と表示される。",
+            "リアゲートを開ける前に、マツダのリコール対象検索に車台番号を入力し、リコール3877を探す。2026年4月1日以降に行った改善は、日付とともに「実施済み」と表示される。改善の証拠を見るまで、現車確認ではリアゲートを開けないよう頼む（マツダの案内ではなく、本プロジェクトの助言）。",
             "2026年3月までに行った改善には、マツダの図に目印が示されている。運転席側のステーに付ける、黄色のペンの印である。自分でゲートを開けずに、販売店に見てもらう。2020年10月31日までの改善では、届出番号の書かれたリコールステッカーも貼られた。代表的な位置は、運転席ドアの開口部にある金具（ドアストライカー）の近くである。こちらは、ゲートを開けなくても探せる。",
             "販売店の作業記録で、3877としてステーを交換したことを確認する。2010年までに作られたアテンザで、リアゲートが開かないときは、暫定の処置かもしれない。",
             "売られている場所で判断しない。届出はさびを塩害のある地域と結びつけているが、対象はその地域で使われた車に限られない。売主が以前の使用地を知らないこともある。",
@@ -6743,7 +6743,7 @@
           "scope": "- **Vehicles:** Toyota 86 DBA-ZN6 and Subaru BRZ DBA-ZC6; this entry does not cover the other Subaru models in the same notice.\n- **Engines/components:** Valve springs in the engines fitted to the listed ZN6/ZC6 vehicles.\n- **Production window:** 86: 2012-03-12 to 2013-07-02; BRZ: 2012-03-09 to 2013-07-02. These are production windows, not proof that every vehicle in the interval is affected.\n- **Markets:** Japan. Confirm a Japanese-market import with its original-market manufacturer; do not reuse these ranges as overseas campaign coverage.",
           "issue": "Recall 4361, filed on 2018-11-01, concerns springs that can fracture. Engine noise or poor running can progress to a stall. Identify applicability and repair completion separately; a model-year match is insufficient.",
           "checks": [
-            "Check the chassis number privately in the maker's recall lookup (Toyota for the 86, Subaru for the BRZ) and look for recall 4361. A repair done since 2026-04-01 is shown there as \"実施済\" (done); in Subaru's lookup, it can take two weeks or more to appear.",
+            "Enter the chassis number in the maker's recall lookup (Toyota for the 86, Subaru for the BRZ) and look for recall 4361. A repair done since 2026-04-01 is shown there as \"実施済\" (done); in Subaru's lookup, it can take two weeks or more to appear.",
             "Obtain the workshop record with the recall number (4361) and the completion date, rather than a general “recalls done” statement.",
             "For a repair before April 2026, both makers' drawings show a mark: yellow paint on the right side of the right strut tower, the upper mount of the front suspension under the hood. Yellow paint in front of the same tower is not this mark. By Toyota's drawings, it belongs to four recalls about the final inspection at the factory (4137, 4188, 4352 and 4369), and 4137 covers 86s built in the same period. Repairs up to 2020-10-31 also left a recall sticker with the recall number, usually near the striker of the driver's door.",
             "Ask the seller about engine noise, rough running or stalling, and have any of them diagnosed separately; recall completion does not certify overall engine condition."
@@ -6755,7 +6755,7 @@
           "scope": "- **車種:** トヨタ86 DBA-ZN6、スバルBRZ DBA-ZC6。同じ届出に含まれる他のスバル車はこの記事の対象外です。\n- **エンジン/部位:** 掲載されたZN6/ZC6のエンジンのバルブスプリング。\n- **生産時期:** 86は2012年3月12日〜2013年7月2日、BRZは2012年3月9日〜2013年7月2日。製作期間であり、期間内の全車が対象という意味ではありません。\n- **仕向け:** 日本。日本仕様の並行輸入車は元の市場のメーカーにも確認し、この範囲を海外向け届出の対象範囲として流用しません。",
           "issue": "2018年11月1日届出の4361では、バルブスプリングが折損し、異音・エンジン不調からエンストにつながるおそれが示されています。対象かどうかと、対策済みかどうかは別々に確認します。年式の一致だけでは確定できません。",
           "checks": [
-            "車台番号を人に公開せずに、メーカーのリコール対象検索（86はトヨタ、BRZはスバル）に自分で入力し、届出4361を探す。2026年4月1日以降に行った改善は「実施済」と表示される。スバルの検索では、表示されるまでに2週間以上かかることがある。",
+            "メーカーのリコール対象検索（86はトヨタ、BRZはスバル）に車台番号を入力し、リコール4361を探す。2026年4月1日以降に行った改善は「実施済」と表示される。スバルの検索では、表示されるまでに2週間以上かかることがある。",
             "「リコール済み」という一言ではなく、届出番号（4361）と実施日の入った工場の記録を取得する。",
             "2026年3月までに行った改善には、両社の図に目印が示されている。右ストラットタワー（ボンネットの中にある、前輪サスペンションの上側の取り付け部）の右側に塗った黄色いペイントである。同じタワーの前側にある黄色いペイントは、この目印ではない。トヨタの図によると、工場の完成検査についての4つのリコール（4137・4188・4352・4369）の目印で、4137には同じ時期に作られた86も載っている。2020年10月31日までの改善では、届出番号の書かれたリコールステッカーも貼られた。代表的な位置は、運転席ドアの開口部にある金具（ドアストライカー）の近くである。",
             "エンジンの異音・不調・エンストがあったかを売主に聞き、あれば別に診断を受ける。対策済みでもエンジン全体の状態を保証しない。"
@@ -6836,9 +6836,9 @@
           "scope": "- **Vehicles:** Recall 5376 (filed 2023-10-12 by Subaru Tecnica International, STI) covers 955 cars: BRZ DBA-ZC6 (141), Impreza CBA-GVB (302), WRX CBA-VAB (200) and WRX DBA-VAG (312). It also covers dry-carbon rear spoilers that were shipped as parts: 656 cars that may have one could be traced, 20 of them BRZs (DBA-ZC6 or 4BA-ZC6), and 777 more spoilers could not be traced to a car. No Toyota 86 is listed.\n- **Engines/components:** Body: the bolts between the rear spoiler and its brackets. Part numbers of the untraced spoilers: ST96050AS220, ST96050VV200, 96050VV310, ST96050VV420, ST96050ZR420, ST96050ZR450 and ST96050ZR530. The notice does not say which car each one is for.\n- **Production window:** The 141 BRZs were built 2013-10-17 to 2014-04-10, all 955 cars 2012-01-23 to 2017-06-14. The 20 traced BRZs were built 2013-03-25 to 2020-07-08. The untraced spoilers were shipped 2012-07-24 to 2023-07-28. Subaru notes that the chassis ranges can include cars that are not covered.\n- **Markets:** Japan.",
           "issue": "The spoiler of this recall sits like a small wing on stays above the boot lid. The bolts that hold it to the brackets on those stays have the wrong length. In use they can work loose, and at worst the spoiler comes off the car.",
           "checks": [
-            "First look at the back of the BRZ. Recall 5376 is about a rear spoiler that sits on stays like a small wing. It concerns 141 BRZs built from October 2013 to April 2014. The spoiler was also shipped as a dry-carbon part, so a BRZ of any year can have one.",
-            "With or without a spoiler, enter the chassis number in Subaru's recall lookup and look for recall 5376. If it is open, the work is free. This project's advice: have it done before you drive the car on a fast road.",
-            "If the car has a rear spoiler on stays but the lookup shows no recall 5376, ask a Subaru dealer to check its bolts anyway. 777 dry-carbon spoilers were shipped as parts until July 2023, and Subaru does not know on which cars they are. Ask the seller for the invoice of the spoiler, because it shows the part number.",
+            "Enter the chassis number in Subaru's recall lookup and look for recall 5376. Then look at the back of the BRZ: if it has a rear spoiler that sits on stays like a small wing, ask a Subaru dealer to check the bolts, even if the lookup shows nothing.",
+            "Recall 5376 concerns 141 BRZs built from October 2013 to April 2014, but the spoiler was also shipped as a dry-carbon part, so a BRZ of any year can have one. If the recall is open, the work is free. This project's advice: have it done before you drive the car on a fast road.",
+            "777 dry-carbon spoilers were shipped as parts until July 2023, and Subaru does not know on which cars they are. Ask the seller for the invoice of the spoiler, because it shows the part number.",
             "For a repair under recall 5376 up to March 2026, Subaru's drawing shows yellow paint on the bracket that holds the rear spoiler. For a repair done since 2026-04-01, Subaru uses \"実施済\" (done) in its lookup instead of the paint; it can take two weeks or more to appear there. If you find neither, ask for the dealer record with the number 5376. A record that the bolts were only tightened does not count.",
             "With the car parked, hold the rear spoiler near each of its stays and move it gently. This project's advice: if it moves or rattles, do not take a test drive."
           ]
@@ -6849,9 +6849,9 @@
           "scope": "- **車種:** リコール5376（2023年10月12日届出、届出者はスバルテクニカインターナショナル＝STI）の対象は955台です。内訳は、BRZのDBA-ZC6（141台）、インプレッサのCBA-GVB（302台）、WRXのCBA-VAB（200台）とDBA-VAG（312台）です。部品として出荷されたドライカーボン製のリヤスポイラーも対象です。付いている可能性があると特定できた車が656台（うちBRZのDBA-ZC6・4BA-ZC6が20台）、どの車に付いたか分からないものが777個あります。トヨタ 86は載っていません。\n- **エンジン/部位:** 車体。リヤスポイラーとブラケット（取り付け用の金具）をつなぐボルトです。車が分からないスポイラーの部品番号は、ST96050AS220、ST96050VV200、96050VV310、ST96050VV420、ST96050ZR420、ST96050ZR450、ST96050ZR530です。どの車用かは、届出に書かれていません。\n- **生産時期:** 141台のBRZは2013年10月17日〜2014年4月10日、955台の全体では2012年1月23日〜2017年6月14日の製作です。特定できた20台のBRZは、2013年3月25日〜2020年7月8日の製作です。車が分からないスポイラーは、2012年7月24日〜2023年7月28日に出荷されました。スバルは、車台番号の範囲に対象でない車も含まれる場合があると注記しています。\n- **仕向け:** 日本。",
           "issue": "対象のスポイラーは、トランクの上のステー（支柱）に載った、小さな翼のような形です。これをステー側の金具に留めているボルトは、長さが合っていません。そのため、使っているうちに緩み、最悪の場合はスポイラーが車から外れるおそれがあります。",
           "checks": [
-            "まず、BRZの後ろを見る。リコール5376は、小さな翼のようにステーに載ったリヤスポイラーの問題である。対象は2013年10月〜2014年4月製の141台のBRZである。同じ問題のあるドライカーボン製のスポイラーは部品としても出荷されたので、どの年に作られたBRZにも付いている可能性がある。",
-            "スポイラーの有無にかかわらず、スバルのリコール等情報対象車両検索に車台番号を入力し、リコール5376を探す。未実施なら、作業は無料である。本プロジェクトの助言：速い道路を走る前に受ける。",
-            "ステーに載ったリヤスポイラーが付いているのに、検索結果に5376が出ないときも、スバルの販売店でボルトを確認してもらう。2023年7月までに部品として出荷されたドライカーボン製の777個は、どの車に付いているかをスバルも把握していない。売主には、部品番号の分かるスポイラーの請求書を見せてもらう。",
+            "スバルのリコール対象検索に車台番号を入力し、リコール5376を探す。次に、BRZの後ろを見る。小さな翼のようにステーに載ったリヤスポイラーが付いていれば、検索に何も出なくても、スバルの販売店でボルトを確認してもらう。",
+            "リコール5376の対象は、2013年10月〜2014年4月製の141台のBRZである。ただし、同じ問題のあるドライカーボン製のスポイラーは部品としても出荷されたので、どの年に作られたBRZにも付いている可能性がある。未実施なら、作業は無料である。本プロジェクトの助言：速い道路を走る前に受ける。",
+            "2023年7月までに部品として出荷されたドライカーボン製の777個は、どの車に付いているかをスバルも把握していない。売主に、部品番号の分かるスポイラーの請求書を見せてもらう。",
             "リコール5376を2026年3月までに改善した車では、スバルの図によると、リヤスポイラーを支える金具（ブラケット）に黄色いペイントが塗られる。2026年4月1日以降の改善では、ペイントの代わりに、スバルの検索結果の「実施済」が目印になる。表示されるまでに2週間以上かかることがある。どちらも見当たらなければ、5376の番号が入った販売店の記録を求める。ボルトを締め直しただけの記録は、証拠にならない。",
             "車を止めた状態で、リヤスポイラーを、支えているステーの近くで持って軽く動かしてみる。本プロジェクトの助言：動いたり音がしたりすれば、試乗しない。"
           ]
@@ -6935,7 +6935,7 @@
           "scope": "- **Vehicles:** Japan-market Step WGN RK1/RK2 and Step WGN Spada RK5/RK6, 2009–2015 generation.\n- **Engines/components:** R20A and the actual fitted transmission; model code alone does not settle every production revision.\n- **Production window:** At the October 2009 launch, FF used a torque-converter CVT and 4WD used 5AT. Revised 4WD models released on 2012-06-08 adopted CVT. Confirm the exact build variant around changeovers.\n- **Markets:** Japan; imports still require original-market identification.",
           "issue": "Judder is a symptom, not a component diagnosis. Applying a start-clutch explanation from another Honda generation can lead to the wrong fluid or repair recommendation. Establish the transmission first, then investigate using measurements and factory procedures.",
           "checks": [
-            "Confirm build information, FF/4WD, and the actual transmission. A 4WD RK is not automatically 5AT: the revised 4WD models released on 2012-06-08 have a CVT.",
+            "Find out which transmission the car has: fluid and repair depend on it. A 4WD car has a 5-speed automatic or, since the revision of 2012-06-08, a CVT.",
             "Obtain invoices identifying the fluid and work; “Honda CVT oil changed” is not sufficiently specific.",
             "Maintenance records do not prove healthy operation. Obtain an independent assessment if vibration remains unexplained.",
             "Check any claimed campaign by number and vehicle identifier instead of accepting a generic “Honda judder fix.”"
@@ -6947,7 +6947,7 @@
           "scope": "- **車種:** 日本仕様のステップワゴンRK1/RK2、スパーダRK5/RK6（2009〜2015年の世代）。\n- **エンジン/部位:** R20Aと実際に搭載された変速機。型式だけで生産途中の全変更まで判定できるとは限りません。\n- **生産時期:** 2009年10月発売時はFFがトルクコンバーター付きCVT、4WDが5AT。2012年6月8日発売の改良4WD車にはCVTが導入されています。切り替え時期は実車の製造情報で確認します。\n- **仕向け:** 日本。並行輸入車も元の市場の仕様を照合します。",
           "issue": "ジャダーは症状であり、故障部品の特定結果ではありません。別世代のHonda車の発進クラッチに関する説明を流用すると、フルードや修理の選択を誤る可能性があります。最初に変速機を特定し、測定結果と純正手順に基づいて調べます。",
           "checks": [
-            "製造情報、FF/4WD、実際の変速機を確認する。4WDを一律に5ATと扱わない。2012年6月8日発売の改良4WD車からはCVTである。",
+            "変速機の種類を確かめる。使う油（フルード）も修理も違うからである。4WDは5速AT、2012年6月8日発売の改良車からはCVTである。",
             "使用したフルードと作業を特定できる記録を求める。「HondaのCVTオイル交換済み」だけでは不足する。",
             "整備記録を正常作動の証明としない。振動が未解決なら独立した点検を受ける。",
             "キャンペーンは番号と車両識別情報で確認し、一般的な「Hondaのジャダー対策」をそのまま受け入れない。"
@@ -6972,9 +6972,9 @@
           "scope": "- **Vehicles:** Japan-market Aqua DAA/6AA-NHP10 and DAA/6AA-NHP10H in Toyota's 2025-06-20 service campaign.\n- **Engines/components:** Electrically controlled brake actuator, booster and booster pump.\n- **Production window:** NHP10 listed subranges span 2011-11-07 to 2021-06-04; NHP10H subranges span 2017-05-10 to 2021-05-31. Use the exact row, not these outer bounds, for individual checks.\n- **Markets:** Japan. Do not apply these ranges to export-market Prius c or the later MXPK Aqua.",
           "issue": "Frequent brake operation can wear the actuator's hydraulic-control valves earlier than expected. Several warning lights may remain on; continued use can lead to a warning buzzer and reduced braking assistance. This is a service campaign, not a recall notice or automatic authorization to replace every listed vehicle's parts.",
           "checks": [
-            "Keep service campaign distinct from recall and warranty extension.",
-            "Toyota's recall lookup shows whether the campaign covers the car, but not whether the repair was done. Parts are replaced only when the warning lights stay on, so the completion-status field shows an asterisk (*). It is not proof of repair completion; request the actual inspection and repair records.",
-            "Ask whether several brake-related warning lights have ever stayed on and what was diagnosed. Driving on with them can weaken the braking assistance. No warning today is not a repair receipt.",
+            "Enter the chassis number in Toyota's recall lookup and look for the service campaign (サービスキャンペーン) that began on 2025-06-20. The lookup shows whether the car is covered, not whether it was repaired: the asterisk (*) as the status is not proof of repair completion. Ask for inspection and repair records.",
+            "Do not stop at \"there are no open recalls\": a service campaign is neither a recall nor a warranty extension.",
+            "Ask whether several brake-related warning lights have ever stayed on and what was diagnosed: parts are replaced only in that case. Driving on with these warnings can weaken the braking assistance. No warning today is not a repair receipt.",
             "Confirm the exact type designation, production date and current campaign conditions privately with Toyota. Do not post a full chassis number in a public prompt."
           ]
         },
@@ -6984,9 +6984,9 @@
           "scope": "- **車種:** 2025年6月20日開始のトヨタのサービスキャンペーンに掲載された国内仕様のDAA/6AA-NHP10、DAA/6AA-NHP10H。\n- **エンジン/部位:** 電動式ブレーキアクチュエータ、ブースタ、ブースタポンプ。\n- **生産時期:** 掲載区間の外側の範囲はNHP10が2011年11月7日〜2021年6月4日、NHP10Hが2017年5月10日〜2021年5月31日です。連続した対象範囲ではなく、個別の行で照合します。\n- **仕向け:** 日本。輸出仕様のPrius cや後継のMXPK系アクアに流用しません。",
           "issue": "ブレーキ操作の頻度によって油圧制御用バルブが想定より早く摩耗し、複数の警告灯が点灯したままになることがあります。使用を続けると警告音や制動補助の低下に至るおそれがあります。これはサービスキャンペーンであり、リコールの届出や全掲載車の無条件交換を意味しません。",
           "checks": [
-            "サービスキャンペーンとリコール・保証延長を区別する。",
-            "トヨタのリコール等情報対象車両検索では、キャンペーンの対象かどうかは分かるが、修理が済んだかどうかは分からない。警告灯がついたままになったときだけ部品を交換するので、「実施状況」の欄には「*」と出る。この「*」は修理完了の証明ではない。実際の点検・修理記録を求める。",
-            "ブレーキ関連の複数の警告灯がついたままになったことがあるかと、その診断内容を確認する。そのまま使い続けると、ブレーキの補助が弱まるおそれがある。現在消灯していることと修理実施は別。",
+            "トヨタのリコール対象検索に車台番号を入力し、2025年6月20日に始まった「サービスキャンペーン」を探す。対象かどうかは分かるが、修理が済んだかどうかは分からない。「実施状況」の欄に出る「*」は、修理完了の証明ではない。実際の点検・修理記録を求める。",
+            "「未実施のリコールはない」という答えで終わらせない。サービスキャンペーンは、リコールでも保証期間延長でもない。",
+            "ブレーキ関連の複数の警告灯がついたままになったことがあるかと、その診断内容を確認する。部品を交換するのは、ついたままになった場合だけである。そのまま使い続けると、ブレーキの補助が弱まるおそれがある。現在消灯していることと修理実施は別。",
             "正確な型式・製作日・現在の条件をトヨタへ個別確認する。公開する質問に車台番号全体を記載しない。"
           ]
         }
@@ -7104,11 +7104,11 @@
           "scope": "- **Vehicles:** Prius DAA-ZVW50, DAA-ZVW51 and DAA-ZVW55 in recall 3905.\n- **Engines/components:** Parking brake cable retention at the operating lever.\n- **Production window:** Listed chassis subranges within 2015-10-26 to 2016-10-03. These are production dates, not purchase or registration dates.\n- **Markets:** Japan. This entry does not cover ZVW30, ZVW52 PHV, or later Prius generations.",
           "issue": "Vibration can detach the inadequately retained parking brake cable from its lever, leaving the parking brake inoperative. Toyota's remedy adds a retaining clip. This is separate from hydraulic brake actuator campaigns or other Prius recalls.",
           "checks": [
-            "Ask specifically for the recall 3905 parking-cable remedy, not just a generic \"brake recall done\" statement. Do not try the parking brake on a slope; if you doubt that it holds, have a workshop check it.",
-            "Enter the chassis number in Toyota's recall lookup and look for recall 3905. A repair done since 2026-04-01 is shown there as \"実施済\" (done). A listed range can include vehicles outside the recall.",
+            "Enter the chassis number in Toyota's recall lookup and look for recall 3905. A repair done since 2026-04-01 is shown there as \"実施済\" (done). Do not try the parking brake on a slope; if you doubt that it holds, have a workshop check it.",
+            "Ask specifically for the recall 3905 parking-cable remedy, not just a generic \"brake recall done\" statement.",
             "For a repair before April 2026, Toyota's drawing shows a mark: yellow paint to the left of the chassis number stamped on the car. The position matters: yellow paint below the end of the number belongs to recall 4327 (engine-bay wiring), and above its fifth character to recall 4649 (seat belt warning). Repairs up to 2020-10-31 also left a recall sticker with the recall number, usually near the striker of the driver's door.",
             "Separate the parking-cable record from actuator, software, or other campaign records.",
-            "Do not treat a 2017 registration as proof of 2017 production: recall 3905 covers cars built up to 2016-10-03. A car outside it can still have other recalls."
+            "Do not treat a 2017 registration as proof of 2017 production: recall 3905 covers cars built up to 2016-10-03, and its listed ranges can include vehicles that are not covered. A car outside it can still have other recalls."
           ]
         },
         "ja": {
@@ -7117,11 +7117,11 @@
           "scope": "- **車種:** リコール3905に掲載されたDAA-ZVW50、DAA-ZVW51、DAA-ZVW55のプリウス。\n- **エンジン/部位:** 駐車ブレーキの作動レバーに対するケーブルの固定。\n- **生産時期:** 2015年10月26日〜2016年10月3日の間の指定車台番号範囲。購入日・初度登録日ではありません。\n- **仕向け:** 日本。この資料はZVW30、ZVW52のPHV、後継世代を対象としません。",
           "issue": "固定が不適切なケーブルが振動で作動レバーから外れ、駐車ブレーキが作動できなくなるおそれがあります。対策は固定用クリップの追加です。油圧ブレーキアクチュエータの対策や他のプリウスのリコールとは別に確認します。",
           "checks": [
-            "「ブレーキのリコール済み」だけでなく、3905の駐車ケーブル対策の記録を求める。坂道で効きを試さない。保持に不安があれば、専門家に見てもらう。",
-            "トヨタのリコール対象検索に車台番号を入力し、届出3905を探す。2026年4月1日以降に行った改善は「実施済」と表示される。届出の範囲には、対象外の車両も含まれる。",
+            "トヨタのリコール対象検索に車台番号を入力し、リコール3905を探す。2026年4月1日以降に行った改善は「実施済」と表示される。駐車ブレーキの効きを坂道で試さない。保持に不安があれば、専門家に見てもらう。",
+            "「ブレーキのリコール済み」だけでなく、3905の駐車ケーブル対策の記録を求める。",
             "2026年3月までに行った改善には、トヨタの図に目印が示されている。車に打刻された車台番号の左側に塗った黄色いペイントである。位置まで確かめる。番号の末尾の下の黄色は4327（エンジンルームの配線）、5桁目の上の黄色は4649（シートベルトの警報）の目印である。2020年10月31日までの改善では、届出番号の書かれたリコールステッカーも貼られた。代表的な位置は、運転席ドアの開口部にある金具（ドアストライカー）の近くである。",
             "ケーブルの対策記録と、アクチュエータ・ソフト更新・他の対策の記録を分ける。",
-            "2017年の初度登録から2017年製と決めない。3905の対象は、2016年10月3日までに作られた車である。対象外でも、ほかのリコールがないとは言えない。"
+            "2017年の初度登録から2017年製と決めない。3905の対象は、2016年10月3日までに作られた車である。届出の範囲には、対象外の車両も含まれる。対象外でも、ほかのリコールがないとは言えない。"
           ]
         }
       }
@@ -7407,10 +7407,11 @@
           "scope": "- **Vehicles:** Fit DBA-GK3/GK4/GK5/GK6 and DAA-GP5/GP6 rows in recall 5423 (filed 2023-12-08), including the hybrid variants.\n- **Engines/components:** Low-pressure fuel pump impeller; not the i-DCD transmission.\n- **Production window:** The Fit rows contain separate subranges within 2017-06-20 to 2019-09-10. All six codes have listed production in 2017–2019, but their exact dates and chassis ranges differ.\n- **Markets:** Japan. Do not reuse N-BOX ranges, or extend this entry to GE/GR Fit or overseas Jazz.",
           "issue": "A deformed impeller can stop fuel delivery and stall the engine. The 2024-06-14 correction requires checking the pump identification mark and replacing applicable pumps: some vehicles in the published range already have countermeasure parts. Hybrid status or a transmission repair does not determine fuel-pump status.",
           "checks": [
+            "Enter the chassis number in Honda's recall lookup and look for recall 5423. A repair done since 2026-04-01 is shown there as \"実施済\" (done).",
             "For recall 5423, dealers check the fuel pump's identification mark and replace only affected pumps. Ask for the result of the check and for any replacement record.",
             "Distinguish \"countermeasure part identified,\" \"replacement completed,\" and \"not checked.\" A chassis-range match alone proves none of these.",
             "Keep i-DCD clutch, transmission and software records separate from the fuel-pump remedy, especially on GP5/GP6 hybrids.",
-            "Recall 5423 lists the Fit in several separate chassis ranges, so have the chassis number checked in Honda's recall lookup or by a dealer. A repair done since 2026-04-01 is shown in the lookup as \"実施済\" (done). Old parts-supply announcements do not establish today's appointment or completion date.",
+            "Recall 5423 lists the Fit in several separate chassis ranges, so go by the chassis number; a dealer can check it too. Old parts-supply announcements do not establish today's appointment or completion date.",
             "For a repair before April 2026, Honda's drawing shows a mark: yellow paint above the fifth character from the front of the chassis number stamped on the car, letters included. That is the first or the second digit after the hyphen, because Honda does not say whether the hyphen counts. Other Honda recalls use the same paint above other characters, so look at which one is marked. If the lookup lists recall 5423 without \"実施済\" and this mark is missing, treat the recall as open until a dealer record proves the repair."
           ]
         },
@@ -7420,10 +7421,11 @@
           "scope": "- **車種:** リコール5423（2023年12月8日届出）のフィットDBA-GK3/GK4/GK5/GK6、DAA-GP5/GP6。ハイブリッド仕様も含みます。\n- **エンジン/部位:** 低圧燃料ポンプのインペラ。i-DCDの変速機とは別です。\n- **生産時期:** フィットの掲載区間全体は2017年6月20日〜2019年9月10日の間です。6型式とも2017〜2019年の掲載がありますが、型式ごとに正確な日付・車台番号範囲が異なります。\n- **仕向け:** 日本。N-BOXの車台番号範囲を流用せず、GE/GR系フィットや海外のJazzに拡大適用しません。",
           "issue": "インペラの変形で燃料供給が止まり、エンストに至るおそれがあります。2024年6月14日の訂正は、範囲内にも対策品装着車があるため識別マークを確認し、該当品を交換する内容です。ハイブリッドであることや変速機の修理歴だけで燃料ポンプの状態を判断しません。",
           "checks": [
+            "ホンダのリコール対象検索に車台番号を入力し、リコール5423を探す。2026年4月1日以降に行った改善は「実施済」と表示される。",
             "リコール5423では、販売店が燃料ポンプの識別マークを確認し、該当するものだけを交換する。確認の結果と、交換した場合はその記録を求める。",
             "「対策品と識別」「交換実施済み」「未点検」を区別する。車台番号範囲内というだけではどれも証明できない。",
             "特にGP5/GP6では、i-DCDのクラッチ・変速機・ソフト更新の記録と燃料ポンプの対策を混同しない。",
-            "リコール5423のフィットの範囲は、いくつもの区間に分かれ、型式によっても異なる。ホンダのリコール対象検索か販売店で、車台番号を確かめる。検索では、2026年4月1日以降に行った改善が「実施済」と表示される。古い部品供給案内から現在の予約日・完了日を決めない。",
+            "リコール5423のフィットの範囲は、いくつもの区間に分かれ、型式によっても異なるので、車台番号で判断する。販売店でも調べてもらえる。古い部品供給案内から現在の予約日・完了日を決めない。",
             "2026年3月までに行った改善には、ホンダの図に目印が示されている。車に打刻された車台番号の、前から5桁目（英字も数える）の上に塗った黄色いペイントである。ハイフンを数えるかどうかは図に書かれていないので、ハイフンの後の1つ目か2つ目の数字の上を見る。ホンダのほかのリコールも、別の桁の上に同じペイントを使うので、どの桁の上かを確かめる。検索に5423が「実施済」の表示なしで出て、この目印もなければ、販売店の記録で確認できるまで、改善は済んでいないものとして扱う。"
           ]
         }
@@ -7604,10 +7606,11 @@
           "scope": "- **Vehicles:** FREED and FREED+ DBA-GB5/GB6 and DAA-GB7/GB8 rows in recall 5423 (filed 2023-12-08), including the hybrid GB7/GB8.\n- **Engines/components:** Low-pressure fuel pump impeller; not the hybrid transmission.\n- **Production window:** The Freed rows lie within 2017-07-07 to 2019-09-05: GB5 2017-07-07 to 2019-08-09, GB6 2017-07-18 to 2019-08-28, GB7 2017-07-11 to 2019-09-05 and GB8 2017-07-25 to 2019-09-04, each split into chassis-number rows. Use the exact row, not these outer dates.\n- **Markets:** Japan. Do not extend this entry to the earlier GB3/GB4 Freed, to GB5–GB8 built outside the listed rows, or to the later Freed generation.",
           "issue": "A deformed impeller can stop fuel delivery and stall the engine. The 2024-06-14 correction requires checking the pump identification mark and replacing applicable pumps: some vehicles inside the listed rows already have countermeasure pumps. Hybrid status or other repair history does not determine fuel-pump status.",
           "checks": [
+            "Enter the chassis number in Honda's recall lookup and look for recall 5423. A repair done since 2026-04-01 is shown there as \"実施済\" (done).",
             "For recall 5423, dealers check the fuel pump's identification mark and replace only affected pumps. Ask for the result of the check and for any replacement record.",
             "Distinguish \"countermeasure part identified,\" \"replacement completed,\" and \"not checked.\" A chassis-range match alone proves none of these.",
             "On GB7/GB8 hybrids, keep hybrid-transmission and software records separate from the fuel-pump remedy.",
-            "Recall 5423 lists the Freed in several separate chassis ranges, so have the chassis number checked in Honda's recall lookup or by a dealer. A repair done since 2026-04-01 is shown in the lookup as \"実施済\" (done). Old parts-supply announcements do not establish today's appointment or completion date.",
+            "Recall 5423 lists the Freed in several separate chassis ranges, so go by the chassis number; a dealer can check it too. Old parts-supply announcements do not establish today's appointment or completion date.",
             "For a repair before April 2026, Honda's drawing shows a mark: yellow paint above the fifth character from the front of the chassis number stamped on the car, letters included. That is the first or the second digit after the hyphen, because Honda does not say whether the hyphen counts. Other Honda recalls use the same paint above other characters, so look at which one is marked. If the lookup lists recall 5423 without \"実施済\" and this mark is missing, treat the recall as open until a dealer record proves the repair."
           ]
         },
@@ -7617,10 +7620,11 @@
           "scope": "- **車種:** リコール5423（2023年12月8日届出）のFREED／FREED+ DBA-GB5/GB6、DAA-GB7/GB8。ハイブリッドのGB7/GB8も含みます。\n- **エンジン/部位:** 低圧燃料ポンプのインペラ。ハイブリッドの変速機とは別です。\n- **生産時期:** フリードの掲載区間は2017年7月7日〜2019年9月5日の間です。GB5は2017年7月7日〜2019年8月9日、GB6は2017年7月18日〜2019年8月28日、GB7は2017年7月11日〜2019年9月5日、GB8は2017年7月25日〜2019年9月4日で、それぞれ車台番号の行に分かれています。外側の日付ではなく該当する行で判断します。\n- **仕向け:** 日本。旧型のGB3/GB4、掲載された行以外のGB5〜GB8、その後の新型フリードには拡大適用しません。",
           "issue": "インペラの変形で燃料供給が止まり、エンストに至るおそれがあります。2024年6月14日の訂正は、掲載範囲内にも対策品装着車があるため識別マークを確認し、該当品を交換する内容です。ハイブリッドであることや他の修理歴だけで燃料ポンプの状態を判断しません。",
           "checks": [
+            "ホンダのリコール対象検索に車台番号を入力し、リコール5423を探す。2026年4月1日以降に行った改善は「実施済」と表示される。",
             "リコール5423では、販売店が燃料ポンプの識別マークを確認し、該当するものだけを交換する。確認の結果と、交換した場合はその記録を求める。",
             "「対策品と識別」「交換実施済み」「未点検」を区別する。車台番号範囲内というだけではどれも証明できない。",
             "GB7/GB8のハイブリッドでは、変速機やソフト更新の記録と燃料ポンプの対策を混同しない。",
-            "リコール5423のフリードの範囲は、型式ごとに、いくつにも分かれている。ホンダのリコール対象検索か販売店で、車台番号を確かめる。検索では、2026年4月1日以降に行った改善が「実施済」と表示される。古い部品供給案内から現在の予約日・完了日を決めない。",
+            "リコール5423のフリードの範囲は、型式ごとに、いくつにも分かれているので、車台番号で判断する。販売店でも調べてもらえる。古い部品供給案内から現在の予約日・完了日を決めない。",
             "2026年3月までに行った改善には、ホンダの図に目印が示されている。車に打刻された車台番号の、前から5桁目（英字も数える）の上に塗った黄色いペイントである。ハイフンを数えるかどうかは図に書かれていないので、ハイフンの後の1つ目か2つ目の数字の上を見る。ホンダのほかのリコールも、別の桁の上に同じペイントを使うので、どの桁の上かを確かめる。検索に5423が「実施済」の表示なしで出て、この目印もなければ、販売店の記録で確認できるまで、改善は済んでいないものとして扱う。"
           ]
         }
@@ -7648,10 +7652,11 @@
           "scope": "- **Vehicles:** VEZEL DBA-RU1/RU2 and DAA-RU3/RU4 rows in recall 5423 (filed 2023-12-08), including the hybrid RU3/RU4.\n- **Engines/components:** Low-pressure fuel pump impeller; not the hybrid transmission.\n- **Production window:** The Vezel rows lie within 2017-07-07 to 2019-09-03: RU1 to 2019-09-03, RU2 to 2019-08-08, RU3 to 2019-08-08 and RU4 to 2019-08-08. Each code has separate rows with a gap around January 2018, so the outer dates are not continuous coverage; use the exact chassis row.\n- **Markets:** Japan. Do not extend this entry to RU1–RU4 built outside the listed rows, to the later RV Vezel, or to overseas HR-V models.",
           "issue": "A deformed impeller can stop fuel delivery and stall the engine. The 2024-06-14 correction requires checking the pump identification mark and replacing applicable pumps: some vehicles inside the listed rows already have countermeasure pumps. Hybrid status or other repair history does not determine fuel-pump status.",
           "checks": [
+            "Enter the chassis number in Honda's recall lookup and look for recall 5423. A repair done since 2026-04-01 is shown there as \"実施済\" (done).",
             "For recall 5423, dealers check the fuel pump's identification mark and replace only affected pumps. Ask for the result of the check and for any replacement record.",
             "Distinguish \"countermeasure part identified,\" \"replacement completed,\" and \"not checked.\" A chassis-range match alone proves none of these.",
             "On RU3/RU4 hybrids, keep hybrid-transmission clutch and software records separate from the fuel-pump remedy.",
-            "Recall 5423 lists the Vezel in separate chassis ranges with a gap around January 2018, so a car built then may not be covered. Have the chassis number checked in Honda's recall lookup or by a dealer. A repair done since 2026-04-01 is shown in the lookup as \"実施済\" (done).",
+            "Recall 5423 lists the Vezel in separate chassis ranges with a gap around January 2018, so a car built then may not be covered. Go by the chassis number; a dealer can check it too.",
             "For a repair before April 2026, Honda's drawing shows a mark: yellow paint above the fifth character from the front of the chassis number stamped on the car, letters included. That is the first or the second digit after the hyphen, because Honda does not say whether the hyphen counts. Other Honda recalls use the same paint above other characters, so look at which one is marked. If the lookup lists recall 5423 without \"実施済\" and this mark is missing, treat the recall as open until a dealer record proves the repair."
           ]
         },
@@ -7661,10 +7666,11 @@
           "scope": "- **車種:** リコール5423（2023年12月8日届出）のVEZEL DBA-RU1/RU2、DAA-RU3/RU4。ハイブリッドのRU3/RU4も含みます。\n- **エンジン/部位:** 低圧燃料ポンプのインペラ。ハイブリッドの変速機とは別です。\n- **生産時期:** ヴェゼルの掲載区間は2017年7月7日〜2019年9月3日の間で、RU1は2019年9月3日まで、RU2・RU3・RU4は2019年8月8日までです。どの型式も2018年1月前後に区切りのある複数の行に分かれているため、外側の日付は連続した対象期間ではありません。該当する車台番号の行で判断します。\n- **仕向け:** 日本。掲載された行以外のRU1〜RU4、その後のRV系ヴェゼル、海外のHR-Vには拡大適用しません。",
           "issue": "インペラの変形で燃料供給が止まり、エンストに至るおそれがあります。2024年6月14日の訂正は、掲載範囲内にも対策品装着車があるため識別マークを確認し、該当品を交換する内容です。ハイブリッドであることや他の修理歴だけで燃料ポンプの状態を判断しません。",
           "checks": [
+            "ホンダのリコール対象検索に車台番号を入力し、リコール5423を探す。2026年4月1日以降に行った改善は「実施済」と表示される。",
             "リコール5423では、販売店が燃料ポンプの識別マークを確認し、該当するものだけを交換する。確認の結果と、交換した場合はその記録を求める。",
             "「対策品と識別」「交換実施済み」「未点検」を区別する。車台番号範囲内というだけではどれも証明できない。",
             "RU3/RU4のハイブリッドでは、変速機のクラッチやソフト更新の記録と燃料ポンプの対策を混同しない。",
-            "リコール5423のヴェゼルの範囲は2018年1月前後で途切れていて、その頃に作られた車は対象外のことがある。ホンダのリコール対象検索か販売店で、車台番号を確かめる。検索では、2026年4月1日以降に行った改善が「実施済」と表示される。",
+            "リコール5423のヴェゼルの範囲は2018年1月前後で途切れていて、その頃に作られた車は対象外のことがある。車台番号で判断する。販売店でも調べてもらえる。",
             "2026年3月までに行った改善には、ホンダの図に目印が示されている。車に打刻された車台番号の、前から5桁目（英字も数える）の上に塗った黄色いペイントである。ハイフンを数えるかどうかは図に書かれていないので、ハイフンの後の1つ目か2つ目の数字の上を見る。ホンダのほかのリコールも、別の桁の上に同じペイントを使うので、どの桁の上かを確かめる。検索に5423が「実施済」の表示なしで出て、この目印もなければ、販売店の記録で確認できるまで、改善は済んでいないものとして扱う。"
           ]
         }
@@ -7737,10 +7743,11 @@
           "scope": "- **Vehicles:** N-WGN and N-WGN Custom DBA-JH1/JH2 and 6BA-JH3/JH4 rows in recall 5423 (filed 2023-12-08).\n- **Engines/components:** Low-pressure fuel pump impeller.\n- **Production window:** Two short windows. JH1/JH2 rows cover only 2017-07-07 to 2017-08-21; JH3/JH4 rows cover 2019-07-04 to 2020-02-27. Most JH1/JH2 cars, built 2013–2019, are outside these rows.\n- **Markets:** Japan. Do not extend this entry to JH1/JH2 built outside July–August 2017, to JH3/JH4 built after the listed rows, or to other Honda kei cars, whose rows differ.",
           "issue": "A deformed impeller can stop fuel delivery and stall the engine. The 2024-06-14 correction requires checking the pump identification mark and replacing applicable pumps: some vehicles inside the listed rows already have countermeasure pumps.",
           "checks": [
-            "Confirm the generation and build date first: a JH1/JH2 is a candidate only if built in July–August 2017, a JH3/JH4 only if built from July 2019 to February 2020.",
+            "Enter the chassis number in Honda's recall lookup and look for recall 5423. A repair done since 2026-04-01 is shown there as \"実施済\" (done).",
+            "Confirm the generation and build date: a JH1/JH2 is a candidate only if built in July–August 2017, a JH3/JH4 only if built from July 2019 to February 2020.",
             "For recall 5423, dealers check the fuel pump's identification mark and replace only affected pumps. Ask for the result of the check and for any replacement record.",
             "Distinguish \"countermeasure part identified,\" \"replacement completed,\" and \"not checked.\" A chassis-range match alone proves none of these.",
-            "Have the chassis number checked in Honda's recall lookup or by a dealer. A repair done since 2026-04-01 is shown in the lookup as \"実施済\" (done). Old parts-supply announcements do not establish today's appointment or completion date.",
+            "A dealer can check the chassis number too. Old parts-supply announcements do not establish today's appointment or completion date.",
             "For a repair before April 2026, Honda's drawing shows a mark: yellow paint above the fifth character from the front of the chassis number stamped on the car, letters included. That is the first or the second digit after the hyphen, because Honda does not say whether the hyphen counts. Other Honda recalls use the same paint above other characters, so look at which one is marked. If the lookup lists recall 5423 without \"実施済\" and this mark is missing, treat the recall as open until a dealer record proves the repair."
           ]
         },
@@ -7750,10 +7757,11 @@
           "scope": "- **車種:** リコール5423（2023年12月8日届出）のN-WGN／N-WGN Custom DBA-JH1/JH2、6BA-JH3/JH4。\n- **エンジン/部位:** 低圧燃料ポンプのインペラ。\n- **生産時期:** 2つの短い期間です。JH1/JH2は2017年7月7日〜2017年8月21日、JH3/JH4は2019年7月4日〜2020年2月27日の行だけです。2013〜2019年に作られたJH1/JH2の大半はこの行に入りません。\n- **仕向け:** 日本。2017年7〜8月以外のJH1/JH2、掲載された行より後のJH3/JH4、行の異なる他のホンダ軽自動車には拡大適用しません。",
           "issue": "インペラの変形で燃料供給が止まり、エンストに至るおそれがあります。2024年6月14日の訂正は、掲載範囲内にも対策品装着車があるため識別マークを確認し、該当品を交換する内容です。",
           "checks": [
-            "まず世代と製作日を確認する。JH1/JH2は2017年7〜8月製、JH3/JH4は2019年7月〜2020年2月製の場合だけ候補になる。",
+            "ホンダのリコール対象検索に車台番号を入力し、リコール5423を探す。2026年4月1日以降に行った改善は「実施済」と表示される。",
+            "世代と製作日を確認する。JH1/JH2は2017年7〜8月製、JH3/JH4は2019年7月〜2020年2月製の場合だけ候補になる。",
             "リコール5423では、販売店が燃料ポンプの識別マークを確認し、該当するものだけを交換する。確認の結果と、交換した場合はその記録を求める。",
             "「対策品と識別」「交換実施済み」「未点検」を区別する。車台番号範囲内というだけではどれも証明できない。",
-            "ホンダのリコール対象検索か販売店で、車台番号を確かめる。検索では、2026年4月1日以降に行った改善が「実施済」と表示される。古い部品供給案内から現在の予約日・完了日を決めない。",
+            "車台番号は、販売店でも調べてもらえる。古い部品供給案内から現在の予約日・完了日を決めない。",
             "2026年3月までに行った改善には、ホンダの図に目印が示されている。車に打刻された車台番号の、前から5桁目（英字も数える）の上に塗った黄色いペイントである。ハイフンを数えるかどうかは図に書かれていないので、ハイフンの後の1つ目か2つ目の数字の上を見る。ホンダのほかのリコールも、別の桁の上に同じペイントを使うので、どの桁の上かを確かめる。検索に5423が「実施済」の表示なしで出て、この目印もなければ、販売店の記録で確認できるまで、改善は済んでいないものとして扱う。"
           ]
         }
@@ -7781,10 +7789,11 @@
           "scope": "- **Vehicles:** Step WGN (ステップワゴン) DBA-RP1/RP2/RP3/RP4 and 6AA-RP5 rows in recall 5423 (filed 2023-12-08), including the RP5 hybrid.\n- **Engines/components:** Low-pressure fuel pump impeller; not the transmission or the hybrid system.\n- **Production window:** The RP rows lie within 2017-07-08 to 2019-09-05; RP5 rows start on 2017-09-05 and end on 2019-08-07. Each code is split into several chassis-number rows, so use the exact row rather than the outer dates.\n- **Markets:** Japan. This is a different generation and issue from the RK Step WGN entry; do not extend it to RK models, to RP1–RP5 built outside the listed rows, or to the later RP6–RP8.",
           "issue": "A deformed impeller can stop fuel delivery and stall the engine. The 2024-06-14 correction requires checking the pump identification mark and replacing applicable pumps: some vehicles inside the listed rows already have countermeasure pumps. Hybrid status or other repair history does not determine fuel-pump status.",
           "checks": [
-            "Confirm the model code first: this recall is about the RP Step WGN, not the older RK.",
+            "Enter the chassis number in Honda's recall lookup and look for recall 5423. A repair done since 2026-04-01 is shown there as \"実施済\" (done).",
+            "Confirm the model code: this recall is about the RP Step WGN, not the older RK.",
             "For recall 5423, dealers check the fuel pump's identification mark and replace only affected pumps. Ask for the result of the check and for any replacement record.",
             "Distinguish \"countermeasure part identified,\" \"replacement completed,\" and \"not checked.\" A chassis-range match alone proves none of these.",
-            "Recall 5423 lists the Step WGN in several separate chassis ranges, so have the chassis number checked in Honda's recall lookup or by a dealer. A repair done since 2026-04-01 is shown in the lookup as \"実施済\" (done). Old parts-supply announcements do not establish today's appointment or completion date.",
+            "Recall 5423 lists the Step WGN in several separate chassis ranges, so go by the chassis number; a dealer can check it too. Old parts-supply announcements do not establish today's appointment or completion date.",
             "For a repair before April 2026, Honda's drawing shows a mark: yellow paint above the fifth character from the front of the chassis number stamped on the car, letters included. That is the first or the second digit after the hyphen, because Honda does not say whether the hyphen counts. Other Honda recalls use the same paint above other characters, so look at which one is marked. If the lookup lists recall 5423 without \"実施済\" and this mark is missing, treat the recall as open until a dealer record proves the repair."
           ]
         },
@@ -7794,10 +7803,11 @@
           "scope": "- **車種:** リコール5423（2023年12月8日届出）のステップワゴン DBA-RP1/RP2/RP3/RP4、6AA-RP5。ハイブリッドのRP5も含みます。\n- **エンジン/部位:** 低圧燃料ポンプのインペラ。変速機やハイブリッドシステムとは別です。\n- **生産時期:** RP系の掲載区間は2017年7月8日〜2019年9月5日の間で、RP5は2017年9月5日〜2019年8月7日です。各型式は複数の車台番号の行に分かれているため、外側の日付ではなく該当する行で判断します。\n- **仕向け:** 日本。RK系ステップワゴンの項目とは世代も内容も異なります。RK系、掲載された行以外のRP1〜RP5、その後のRP6〜RP8には拡大適用しません。",
           "issue": "インペラの変形で燃料供給が止まり、エンストに至るおそれがあります。2024年6月14日の訂正は、掲載範囲内にも対策品装着車があるため識別マークを確認し、該当品を交換する内容です。ハイブリッドであることや他の修理歴だけで燃料ポンプの状態を判断しません。",
           "checks": [
-            "まず型式を確認する。このリコールの対象はRP系で、前の世代のRK系ではない。",
+            "ホンダのリコール対象検索に車台番号を入力し、リコール5423を探す。2026年4月1日以降に行った改善は「実施済」と表示される。",
+            "型式を確認する。このリコールの対象はRP系で、前の世代のRK系ではない。",
             "リコール5423では、販売店が燃料ポンプの識別マークを確認し、該当するものだけを交換する。確認の結果と、交換した場合はその記録を求める。",
             "「対策品と識別」「交換実施済み」「未点検」を区別する。車台番号範囲内というだけではどれも証明できない。",
-            "リコール5423のステップワゴンの範囲は、型式ごとに、いくつにも分かれている。ホンダのリコール対象検索か販売店で、車台番号を確かめる。検索では、2026年4月1日以降に行った改善が「実施済」と表示される。古い部品供給案内から現在の予約日・完了日を決めない。",
+            "リコール5423のステップワゴンの範囲は、型式ごとに、いくつにも分かれているので、車台番号で判断する。販売店でも調べてもらえる。古い部品供給案内から現在の予約日・完了日を決めない。",
             "2026年3月までに行った改善には、ホンダの図に目印が示されている。車に打刻された車台番号の、前から5桁目（英字も数える）の上に塗った黄色いペイントである。ハイフンを数えるかどうかは図に書かれていないので、ハイフンの後の1つ目か2つ目の数字の上を見る。ホンダのほかのリコールも、別の桁の上に同じペイントを使うので、どの桁の上かを確かめる。検索に5423が「実施済」の表示なしで出て、この目印もなければ、販売店の記録で確認できるまで、改善は済んでいないものとして扱う。"
           ]
         }
@@ -8111,7 +8121,7 @@
           "scope": "- **Vehicles:** Suzuki rows in recall 5843: Spacia DAA-MK53S, 5AA-MK53S, 4AA-MK53S and 4AA-MK54S; Spacia Base 5BD-MK33V; Hustler 4AA-MR52S.\n- **Engines/components:** The crank pulley bolt and the crank pulley carrying the crankshaft position plate.\n- **Production window:** MK53S rows: DAA from 2019-01-07 to 2020-01-10, then 5AA/4AA from 2022-08-22 to 2023-11-01; MK53S built between those windows is not listed. MK54S: 2023-01-12 to 2025-07-03. MK33V: 2022-08-22 to 2025-07-08. MR52S: 2022-08-22 to 2025-07-09. Use the exact chassis row.\n- **Markets:** Japan. The same MLIT notification also lists Mazda-badged Flair Wagon (MM53S, MM54S) and Flair Crossover (MS52S) rows, which this entry does not cover. Other Spacia and Hustler types (for example MK32S, MK94S and MR31S) are not in these rows.",
           "issue": "The bolt's tightening and strength settings were inadequate, so some bolts lack durability. If the bolt breaks and the crank pulley, which carries the plate used to detect the crankshaft position, becomes loose or shifts, the engine computer cannot detect the position correctly and the engine can stall.",
           "checks": [
-            "Check Suzuki's recall lookup: Suzuki marks completed vehicles as \"実施済\" (done) there. This recall leaves no mark on the car: since 2026-04-01, Suzuki uses the lookup instead.",
+            "Enter the chassis number in Suzuki's recall lookup and look for recall 5843. Since 2026-04-01, finished repairs are shown there as \"実施済\" (done); this recall leaves no mark on the car.",
             "Confirm the type and build date: recall 5843 lists no MK53S built from 2020-01-11 to 2022-08-21.",
             "Ask whether the pulley or other parts were found damaged and replaced, not only whether the bolt was changed.",
             "For a Mazda Flair Wagon or Flair Crossover, use Mazda's information, not Suzuki's."
@@ -8123,7 +8133,7 @@
           "scope": "- **車種:** 届出5843のスズキの行：スペーシア DAA-MK53S、5AA-MK53S、4AA-MK53S、4AA-MK54S、スペーシア ベース 5BD-MK33V、ハスラー 4AA-MR52S。\n- **エンジン/部位:** クランクプーリボルトと、クランクシャフト位相角度を検出するプレートが付いたクランクプーリ。\n- **生産時期:** MK53Sは、DAAが2019年1月7日〜2020年1月10日、5AA/4AAが2022年8月22日〜2023年11月1日の行で、その間に作られたMK53Sは掲載されていません。MK54Sは2023年1月12日〜2025年7月3日、MK33Vは2022年8月22日〜2025年7月8日、MR52Sは2022年8月22日〜2025年7月9日です。該当する車台番号の行で判断します。\n- **仕向け:** 日本。同じ国土交通省の届出にはマツダのフレア ワゴン（MM53S、MM54S）とフレア クロスオーバー（MS52S）の行もありますが、この項目では扱いません。その他のスペーシア・ハスラーの型式（MK32S、MK94S、MR31Sなど）はこの行に含まれていません。",
           "issue": "ボルトの締付と強度の設定が不適切で、耐久性が不足しているものがあります。ボルトが折損し、クランクシャフト位相角度を検出するプレートが付いたクランクプーリにガタやずれが生じると、位相角度を正しく検出できず、エンストに至るおそれがあります。",
           "checks": [
-            "スズキのリコール対象検索を確認する。改善が済んだ車両は「実施済」と表示される。このリコールでは、車に目印が付かない。2026年4月1日以降、スズキは代わりに検索結果の表示を使っている。",
+            "スズキのリコール対象検索に車台番号を入力し、リコール5843を探す。2026年4月1日以降、改善が済んだ車は「実施済」と表示される。このリコールでは、車に目印が付かない。",
             "型式と製作日を確認する。2020年1月11日〜2022年8月21日に作られたMK53Sは、リコール5843に載っていない。",
             "ボルトを替えたかだけでなく、プーリ等の損傷が見つかって交換したかも確認する。",
             "マツダのフレア ワゴン／フレア クロスオーバーは、スズキではなくマツダの情報で確認する。"
@@ -8153,7 +8163,8 @@
           "scope": "- **Vehicles:** Suzuki rows in recall 5635: Spacia 4AA-MK54S (chassis MK54S-145741 to MK54S-147743) and Spacia 5AA-MK94S (chassis MK94S-235672 to MK94S-244920).\n- **Engines/components:** Electrical system: the body control module that controls the vehicle's power supply.\n- **Production window:** December 2024 builds only. MK54S: 2024-12-02 to 2024-12-18 (1,745 vehicles). MK94S: 2024-12-02 to 2024-12-27 (4,494 vehicles). The notices say a chassis range can include vehicles that are not covered, so use the chassis lookup, not the build date alone.\n- **Markets:** Japan. The same MLIT notification also lists Mazda-badged Flair Wagon rows (4AA-MM54S and 5AA-MM94S), which this entry does not cover. Other Spacia types and build dates are not in these rows.",
           "issue": "Because of an inadequate manufacturing process, the internal circuit of some body control modules, which control the vehicle's power supply, is damaged. With continued use the module may stop starting up, and in the worst case the engine cannot be started.",
           "checks": [
-            "Enter the chassis number in Suzuki's recall lookup and ask for the dealer record of the module replacement. A red sticker on the ID plate is a marker, not a complete record. Repairs since 2026-04-01 get no such sticker, with some exceptions; the lookup shows them as \"実施済\" (done).",
+            "Enter the chassis number in Suzuki's recall lookup and look for recall 5635. A repair done since 2026-04-01 is shown there as \"実施済\" (done).",
+            "Ask for the dealer record of the module replacement. A red sticker on the ID plate is a marker, not a complete record. Repairs since 2026-04-01 get no such sticker, with some exceptions.",
             "Confirm the type and build date: recall 5635 lists only MK54S and MK94S built in December 2024, and a chassis number inside the range is not proof that the car is covered.",
             "An MK54S built in December 2024 is also inside the ranges of recall 5843 (crank pulley bolt); check that recall separately. Recall 5843 does not list the MK94S.",
             "If the repair is still to be done, ask how many keyless remotes come with the car; Suzuki asks owners to bring every remote because the repair re-registers them.",
@@ -8166,7 +8177,8 @@
           "scope": "- **車種:** 届出5635のスズキの行：スペーシア 4AA-MK54S（車台番号 MK54S-145741〜MK54S-147743）、スペーシア 5AA-MK94S（車台番号 MK94S-235672〜MK94S-244920）。\n- **エンジン/部位:** 電気装置。車両電源を制御するボディコントロールモジュール。\n- **生産時期:** 2024年12月製のみ。MK54Sは2024年12月2日〜12月18日（1,745台）、MK94Sは2024年12月2日〜12月27日（4,494台）です。車台番号の範囲には対象外の車両も含まれる場合があると届出に書かれているため、製作日だけでなく車台番号の個別照会で判断します。\n- **仕向け:** 日本。同じ国土交通省の届出にはマツダのフレア ワゴン（4AA-MM54S、5AA-MM94S）の行もありますが、この項目では扱いません。その他のスペーシアの型式や製作時期はこの行に含まれていません。",
           "issue": "車両電源を制御するボディコントロールモジュールにおいて、製造工程が不適切なため、内部回路が損傷しているものがあります。そのまま使い続けると、モジュールが起動しなくなり、最悪の場合、エンジンを始動できなくなるおそれがあります。",
           "checks": [
-            "スズキのリコール対象検索に車台番号を入力し、モジュール交換の販売店記録を確認する。IDプレートの赤色のシールは目印であり、記録の代わりにはならない。2026年4月1日以降の改善では、一部の例外を除いてこのシールは貼られず、検索に「実施済」と表示される。",
+            "スズキのリコール対象検索に車台番号を入力し、リコール5635を探す。2026年4月1日以降に行った改善は「実施済」と表示される。",
+            "モジュール交換の販売店記録を確認する。IDプレートの赤色のシールは目印であり、記録の代わりにはならない。2026年4月1日以降の改善では、一部の例外を除いてこのシールは貼られない。",
             "型式と製作日を確認する。リコール5635に載っているのは2024年12月製のMK54SとMK94Sだけで、車台番号が範囲内でも対象とは限らない。",
             "2024年12月製のMK54Sは、リコール5843（クランクプーリボルト）の範囲にも入っている。そちらも別に確認する。MK94Sは5843に載っていない。",
             "未実施なら、携帯リモコンが何個付くかを確認する。修理で再登録するため、スズキはすべての携帯リモコンの持参を求めている。",
@@ -8197,7 +8209,8 @@
           "scope": "- **Vehicles:** Suzuki rows in recall 5491: Spacia 4AA-MK54S (chassis MK54S-111997 to MK54S-112584; vehicles with the 360-degree view monitor only) and Spacia 5AA-MK94S (chassis MK94S-134784 to MK94S-135962).\n- **Engines/components:** Electrical system: the controller for the 360-degree view monitor (全方位モニター).\n- **Production window:** February 2024 builds only: both types 2024-02-21 to 2024-02-23. MK54S: 356 vehicles. MK94S: 633 vehicles. Suzuki's notice prints the \"360-degree view monitor only\" remark on the MK54S row and none on the MK94S row. The notices say a chassis range can include vehicles that are not covered, so use the chassis lookup, not the build date alone.\n- **Markets:** Japan. The same MLIT notification also lists Mazda-badged Flair Wagon rows (4AA-MM54S and 5AA-MM94S), which this entry does not cover. Other Spacia types and build dates are not in these rows.",
           "issue": "When the software of the 360-degree view monitor controller was changed, its software version information was not updated. As a result the vehicles do not meet the software update management requirements of UN Regulation No. 156. The notices describe this compliance problem only; they do not describe a monitor or driving fault.",
           "checks": [
-            "Enter the chassis number in Suzuki's recall lookup and ask for the dealer record of the software rewrite. A blue sticker on the ID plate is a marker, not a complete record. Repairs since 2026-04-01 get no such sticker, with some exceptions; the lookup shows them as \"実施済\" (done).",
+            "Enter the chassis number in Suzuki's recall lookup and look for recall 5491. A repair done since 2026-04-01 is shown there as \"実施済\" (done).",
+            "Ask for the dealer record of the software rewrite. A blue sticker on the ID plate is a marker, not a complete record. Repairs since 2026-04-01 get no such sticker, with some exceptions.",
             "Confirm the type, build date and equipment: recall 5491 lists only MK54S and MK94S built 2024-02-21 to 2024-02-23, the MK54S only with the 360-degree view monitor, and a chassis number inside the range is not proof that the car is covered.",
             "An MK54S built in February 2024 is also inside the ranges of recall 5843 (crank pulley bolt); check that recall separately. Recall 5635 (body control module) lists December 2024 builds only.",
             "A completed rewrite is not a check of the cameras; look at each camera view on the monitor during the viewing, as on any car.",
@@ -8210,7 +8223,8 @@
           "scope": "- **車種:** 届出5491のスズキの行：スペーシア 4AA-MK54S（車台番号 MK54S-111997〜MK54S-112584、全方位モニター装着車のみ）、スペーシア 5AA-MK94S（車台番号 MK94S-134784〜MK94S-135962）。\n- **エンジン/部位:** 電気装置。全方位モニター用制御コントローラ。\n- **生産時期:** 2024年2月製のみ。両型式とも2024年2月21日〜2月23日です。MK54Sは356台、MK94Sは633台です。スズキの案内では「全方位モニター装着車のみ」の備考はMK54Sの行にあり、MK94Sの行にはありません。車台番号の範囲には対象外の車両も含まれる場合があると届出に書かれているため、製作日だけでなく車台番号の個別照会で判断します。\n- **仕向け:** 日本。同じ国土交通省の届出にはマツダのフレア ワゴン（4AA-MM54S、5AA-MM94S）の行もありますが、この項目では扱いません。その他のスペーシアの型式や製作時期はこの行に含まれていません。",
           "issue": "全方位モニター用制御コントローラのソフトウェアを変更した際に、ソフトウェアのバージョン情報が更新されていません。そのため、協定規則第156号で定めるソフトウェア更新管理の要件に適合しません。届出に書かれているのはこの基準不適合だけで、モニターや走行の不具合は書かれていません。",
           "checks": [
-            "スズキのリコール対象検索に車台番号を入力し、ソフトウェア書き換えの販売店記録を確認する。IDプレートの青色のシールは目印であり、記録の代わりにはならない。2026年4月1日以降の改善では、一部の例外を除いてこのシールは貼られず、検索に「実施済」と表示される。",
+            "スズキのリコール対象検索に車台番号を入力し、リコール5491を探す。2026年4月1日以降に行った改善は「実施済」と表示される。",
+            "ソフトウェア書き換えの販売店記録を確認する。IDプレートの青色のシールは目印であり、記録の代わりにはならない。2026年4月1日以降の改善では、一部の例外を除いてこのシールは貼られない。",
             "型式・製作日・装備を確認する。リコール5491に載っているのは2024年2月21日〜23日製のMK54SとMK94Sだけで、MK54Sは全方位モニター装着車に限られる。車台番号が範囲内でも対象とは限らない。",
             "2024年2月製のMK54Sは、リコール5843（クランクプーリボルト）の範囲にも入っている。そちらも別に確認する。リコール5635（ボディコントロールモジュール）に載っているのは、2024年12月製だけである。",
             "書き換えが済んでいても、カメラの点検をしたことにはならない。現車確認では、ほかの車と同じく各カメラの映像をモニターで確かめる。",
@@ -8242,10 +8256,11 @@
           "scope": "- **Vehicles:** Nissan rows in recall 5350: Note e-POWER DAA-HE12 and DAA-SNE12, Serena e-POWER DAA-HC27 / 6AA-HC27 and DAA-HFC27 / 6AA-HFC27, and Kicks 6AA-P15.\n- **Engines/components:** The blow-by hose that carries blow-by gas from the generating engine to the intake pipe, and the protector that shields its surface.\n- **Production window:** HE12 from 2016-08-25 to 2020-10-06; SNE12 from 2018-06-11 to 2020-10-05; HC27 from 2018-01-30 to 2020-12-09; HFC27 from 2017-12-27 to 2021-04-13; P15 from 2020-05-18 to 2022-03-23. Use the exact chassis row.\n- **Markets:** Japan. Only e-POWER rows are listed; Note and Serena types without e-POWER are not covered. The later Note E13 and Note Aura are not in this notice.",
           "issue": "The hose was not evaluated enough during development, and the protector that keeps its surface from deteriorating is too short. In use, the part of the hose the protector does not cover can crack. In the worst case the engine does not start and the motor stops while driving, so the vehicle cannot be driven.",
           "checks": [
-            "Enter the chassis number in Nissan's recall lookup and look for recall 5350. A repair done since 2026-04-01 is shown there as \"実施済\" (done). Nissan says the listed chassis ranges also contain vehicles that are not covered, so a number inside a range is not proof either way.",
+            "Enter the chassis number in Nissan's recall lookup and look for recall 5350. A repair done since 2026-04-01 is shown there as \"実施済\" (done).",
             "For a repair before April 2026, Nissan's drawing shows a mark: a yellow sticker to the right of the model number plate. Recalls 5350, 5351 and 5352, filed on the same day, all use it, so it does not show which of them was done. Ask a Nissan dealer for the record of each number.",
             "Nissan sent some owners this notice together with recalls 5351 and 5352; check each number separately, because one completed recall does not prove the others.",
-            "Confirm the type on the inspection certificate: a Note or Serena without e-POWER is not covered by this recall."
+            "Confirm the type on the inspection certificate: a Note or Serena without e-POWER is not covered by this recall.",
+            "Nissan says the chassis ranges of recall 5350 also contain vehicles that are not covered, so a number inside a range is not proof either way."
           ]
         },
         "ja": {
@@ -8254,10 +8269,11 @@
           "scope": "- **車種:** 届出5350の日産の行：ノート e-POWER DAA-HE12、DAA-SNE12、セレナ e-POWER DAA-HC27／6AA-HC27、DAA-HFC27／6AA-HFC27、キックス 6AA-P15。\n- **エンジン/部位:** 発電用エンジンのブローバイガスを吸気管に導くブローバイホースと、その表面を保護するプロテクタ。\n- **生産時期:** HE12は2016年8月25日〜2020年10月6日、SNE12は2018年6月11日〜2020年10月5日、HC27は2018年1月30日〜2020年12月9日、HFC27は2017年12月27日〜2021年4月13日、P15は2020年5月18日〜2022年3月23日です。該当する車台番号の行で判断します。\n- **仕向け:** 日本。掲載されているのはe-POWER車の行だけで、e-POWERでないノート・セレナは対象外です。後継のノート E13とノート オーラはこの届出に含まれていません。",
           "issue": "開発時の評価が不十分で、ホース表面の劣化を防ぐプロテクタの寸法が不足しています。使用過程でプロテクタに覆われていない部分のホース表面に亀裂が生じ、最悪の場合、エンジンが始動せず、走行中にモーターが停止して走行できなくなるおそれがあります。",
           "checks": [
-            "日産のリコール対象車両検索に車台番号を入力し、届出5350を探す。2026年4月1日以降に行った改善は「実施済」と表示される。日産は、掲載した車台番号の範囲に対象外の車両も含まれると説明しているため、範囲内であることだけでは判断しない。",
+            "日産のリコール対象検索に車台番号を入力し、リコール5350を探す。2026年4月1日以降に行った改善は「実施済」と表示される。",
             "2026年3月までに行った改善には、日産の図に目印が示されている。モデルナンバープレートの右側に貼る、黄色いシールである。同じ日に届け出られた5350・5351・5352が、どれもこのシールを使うので、見ただけでは、どのリコールが済んだのか分からない。届出番号ごとの記録を、日産の販売会社に確認する。",
             "日産はこの届出を5351・5352とあわせて案内している場合がある。1件の実施で他の届出は証明できないため、届出番号ごとに確認する。",
-            "車検証の型式を確認する。e-POWERでないノート・セレナは、このリコールの対象外。"
+            "車検証の型式を確認する。e-POWERでないノート・セレナは、このリコールの対象外。",
+            "日産は、リコール5350の車台番号の範囲に対象外の車両も含まれると説明しているため、範囲内であることだけでは判断しない。"
           ]
         }
       }
@@ -8285,10 +8301,11 @@
           "scope": "- **Vehicles:** Nissan rows in recall 5352: Note e-POWER DAA-HE12 and DAA-SNE12 with Intelligent Cruise Control; Note 6AA-E13 and 6AA-SNE13 and Note Aura 6AA-FE13 and 6AA-FSNE13 with ProPilot; Serena e-POWER DAA-HC27 / 6AA-HC27 and DAA-HFC27 / 6AA-HFC27; Leaf ZAA-ZE1; and Kicks 6AA-P15.\n- **Engines/components:** The motor output control program in the vehicle control module (VCM).\n- **Production window:** HE12 from 2017-08-21 to 2020-10-05; SNE12 from 2018-06-11 to 2020-10-05; E13 from 2020-11-12 to 2022-08-31; SNE13 from 2021-02-26 to 2022-08-22; FE13 from 2021-05-14 to 2022-08-22; FSNE13 from 2021-05-17 to 2022-08-08; HC27 from 2018-01-30 to 2022-08-24; HFC27 from 2017-12-27 to 2022-08-23; ZE1 from 2017-08-23 to 2023-03-06; P15 from 2020-05-18 to 2022-03-23. Use the exact chassis row and equipment.\n- **Markets:** Japan. This project's vehicle profiles currently attach this entry to Note e-POWER E12, Serena e-POWER C27 and Kicks P15. The Note E13, Note Aura and Leaf rows are listed here for reference, but those models have other notices that are not reviewed in this project.",
           "issue": "The motor output control program was not evaluated enough during development and has a flaw. If the driver makes a specific operation immediately after ending cruise control (Intelligent Cruise Control and ProPilot included), the vehicle may accelerate unintentionally.",
           "checks": [
-            "Enter the chassis number in Nissan's recall lookup and look for recall 5352. A repair done since 2026-04-01 is shown there as \"実施済\" (done). Nissan says the listed chassis ranges also contain vehicles that are not covered, so a number inside a range is not proof either way.",
+            "Enter the chassis number in Nissan's recall lookup and look for recall 5352. A repair done since 2026-04-01 is shown there as \"実施済\" (done).",
             "For a repair before April 2026, Nissan's drawing shows a mark: a yellow sticker to the right of the model number plate. Recalls 5350, 5351 and 5352, filed on the same day, all use it, so it does not show which of them was done. Ask a Nissan dealer for the record of each number.",
             "Check the build date and equipment: recall 5352 lists no HE12 built before 2017-08-21, and of the Note only cars with Intelligent Cruise Control (E12) or ProPilot (E13, Aura).",
-            "The car may accelerate unintentionally if the driver makes a certain operation right after ending cruise control. Do not try to reproduce this. Until the update is confirmed, ask a Nissan dealer about using cruise control. The update leaves no visible part, so rely on the lookup or the dealer's record."
+            "The car may accelerate unintentionally if the driver makes a certain operation right after ending cruise control. Do not try to reproduce this. Until the update is confirmed, ask a Nissan dealer about using cruise control. The update leaves no visible part, so rely on the lookup or the dealer's record.",
+            "Nissan says the chassis ranges of recall 5352 also contain vehicles that are not covered, so a number inside a range is not proof either way."
           ]
         },
         "ja": {
@@ -8297,10 +8314,11 @@
           "scope": "- **車種:** 届出5352の日産の行：インテリジェントクルーズコントロール付きのノート e-POWER DAA-HE12、DAA-SNE12、プロパイロット付きのノート 6AA-E13、6AA-SNE13、ノート オーラ 6AA-FE13、6AA-FSNE13、セレナ e-POWER DAA-HC27／6AA-HC27、DAA-HFC27／6AA-HFC27、リーフ ZAA-ZE1、キックス 6AA-P15。\n- **エンジン/部位:** ビークルコントロールモジュール（VCM）のモーター出力制御プログラム。\n- **生産時期:** HE12は2017年8月21日〜2020年10月5日、SNE12は2018年6月11日〜2020年10月5日、E13は2020年11月12日〜2022年8月31日、SNE13は2021年2月26日〜2022年8月22日、FE13は2021年5月14日〜2022年8月22日、FSNE13は2021年5月17日〜2022年8月8日、HC27は2018年1月30日〜2022年8月24日、HFC27は2017年12月27日〜2022年8月23日、ZE1は2017年8月23日〜2023年3月6日、P15は2020年5月18日〜2022年3月23日です。該当する車台番号の行と装備で判断します。\n- **仕向け:** 日本。本プロジェクトの車種プロフィールでは、現在ノート e-POWER（E12）、セレナ e-POWER（C27）、キックス（P15）にこの項目を付けています。ノート E13、ノート オーラ、リーフの行も参考として記載していますが、これらの車種には本プロジェクトで確認していない別の届出があります。",
           "issue": "開発時にモーター出力制御プログラムの評価が不十分で、プログラムに不備があります。クルーズコントロール（インテリジェントクルーズコントロール、プロパイロットを含む）による走行を終了した直後に特定の操作をすると、意図しない加速をするおそれがあります。",
           "checks": [
-            "日産のリコール対象車両検索に車台番号を入力し、届出5352を探す。2026年4月1日以降に行った改善は「実施済」と表示される。日産は、掲載した車台番号の範囲に対象外の車両も含まれると説明しているため、範囲内であることだけでは判断しない。",
+            "日産のリコール対象検索に車台番号を入力し、リコール5352を探す。2026年4月1日以降に行った改善は「実施済」と表示される。",
             "2026年3月までに行った改善には、日産の図に目印が示されている。モデルナンバープレートの右側に貼る、黄色いシールである。同じ日に届け出られた5350・5351・5352が、どれもこのシールを使うので、見ただけでは、どのリコールが済んだのか分からない。届出番号ごとの記録を、日産の販売会社に確認する。",
             "製作日と装備を確認する。2017年8月21日より前に作られたHE12はリコール5352に入らず、ノートで対象になるのは、インテリジェントクルーズコントロール付き（E12）かプロパイロット付き（E13、オーラ）だけである。",
-            "クルーズコントロールを終えた直後に特定の操作をすると、意図せず加速するおそれがある。再現しようとしない。修正が済んだと確認できるまでは、クルーズコントロールを使ってよいかを日産の販売会社に聞く。修正しても見える部品は残らないので、検索結果か販売会社の記録で確認する。"
+            "クルーズコントロールを終えた直後に特定の操作をすると、意図せず加速するおそれがある。再現しようとしない。修正が済んだと確認できるまでは、クルーズコントロールを使ってよいかを日産の販売会社に聞く。修正しても見える部品は残らないので、検索結果か販売会社の記録で確認する。",
+            "日産は、リコール5352の車台番号の範囲に対象外の車両も含まれると説明しているため、範囲内であることだけでは判断しない。"
           ]
         }
       }
@@ -8373,10 +8391,11 @@
           "scope": "- **Vehicles:** Serena e-POWER rows in recall 5351: DAA-HC27 / 6AA-HC27 and DAA-HFC27 / 6AA-HFC27.\n- **Engines/components:** The engine room harness where it passes the bolt that fixes the engine control unit, and the harness protector.\n- **Production window:** HC27 from 2018-01-30 to 2021-08-23; HFC27 from 2017-12-27 to 2021-08-25. Use the exact chassis row.\n- **Markets:** Japan. Only e-POWER rows are listed; Serena types without e-POWER and other Serena generations are not covered.",
           "issue": "Verification during development was insufficient and the harness routing is flawed. If the tip of the bolt fixing the engine control unit sits at the slit of the harness protector, it can get inside the protector and touch the wiring directly. With continued use the insulation can be damaged and the bolt can touch the core wire and short-circuit; in the worst case the motor stops while driving and the vehicle cannot be driven.",
           "checks": [
-            "Enter the chassis number in Nissan's recall lookup and look for recall 5351. A repair done since 2026-04-01 is shown there as \"実施済\" (done). Nissan says the listed chassis ranges also contain vehicles that are not covered, so a number inside a range is not proof either way.",
+            "Enter the chassis number in Nissan's recall lookup and look for recall 5351. A repair done since 2026-04-01 is shown there as \"実施済\" (done).",
             "For a repair before April 2026, Nissan's drawing shows a mark: a yellow sticker to the right of the model number plate. Recalls 5350, 5351 and 5352, filed on the same day, all use it, so it does not show which of them was done. Ask a Nissan dealer for the record of each number.",
             "The repair puts a resin cap on a bolt tip that can damage the wiring harness. Ask whether such damage was found and repaired, not only whether the cap was fitted.",
-            "Serena e-POWER C27 is also listed in recalls 5350 and 5352; check each number separately."
+            "Serena e-POWER C27 is also listed in recalls 5350 and 5352; check each number separately.",
+            "Nissan says the chassis ranges of recall 5351 also contain vehicles that are not covered, so a number inside a range is not proof either way."
           ]
         },
         "ja": {
@@ -8385,10 +8404,11 @@
           "scope": "- **車種:** 届出5351のセレナ e-POWERの行：DAA-HC27／6AA-HC27、DAA-HFC27／6AA-HFC27。\n- **エンジン/部位:** エンジン制御用コントロールユニットの固定ボルト付近を通るエンジンルームハーネスと、ハーネス保護材。\n- **生産時期:** HC27は2018年1月30日〜2021年8月23日、HFC27は2017年12月27日〜2021年8月25日です。該当する車台番号の行で判断します。\n- **仕向け:** 日本。掲載されているのはe-POWER車の行だけで、e-POWERでないセレナや他の世代のセレナは対象外です。",
           "issue": "開発時の検証不足でハーネスの配策に不備があります。エンジン制御用コントロールユニットの固定ボルトの先端がハーネス保護材のスリット部に位置すると、保護材の内側に入り込み、電線に直接接触しているものがあります。使用を続けると被覆が損傷し、ボルトの先端が芯線に接触して短絡し、最悪の場合、走行中にモーターが停止して走行できなくなるおそれがあります。",
           "checks": [
-            "日産のリコール対象車両検索に車台番号を入力し、届出5351を探す。2026年4月1日以降に行った改善は「実施済」と表示される。日産は、掲載した車台番号の範囲に対象外の車両も含まれると説明しているため、範囲内であることだけでは判断しない。",
+            "日産のリコール対象検索に車台番号を入力し、リコール5351を探す。2026年4月1日以降に行った改善は「実施済」と表示される。",
             "2026年3月までに行った改善には、日産の図に目印が示されている。モデルナンバープレートの右側に貼る、黄色いシールである。同じ日に届け出られた5350・5351・5352が、どれもこのシールを使うので、見ただけでは、どのリコールが済んだのか分からない。届出番号ごとの記録を、日産の販売会社に確認する。",
             "修理では、ハーネスを傷つけるおそれのあるボルトの先端に樹脂キャップを付ける。キャップを付けたかだけでなく、ハーネスの損傷が見つかって修理したかも確認する。",
-            "セレナ e-POWER（C27）は届出5350と5352にも掲載されている。届出番号ごとに確認する。"
+            "セレナ e-POWER（C27）は届出5350と5352にも掲載されている。届出番号ごとに確認する。",
+            "日産は、リコール5351の車台番号の範囲に対象外の車両も含まれると説明しているため、範囲内であることだけでは判断しない。"
           ]
         }
       }
@@ -8420,8 +8440,8 @@
           "scope": "- **Vehicles:** Two recalls about the program of the engine computer. Recall 4956 (filed 2021-05-27) covers 302,097 vehicles and recall 4735 (filed 2020-04-16) covers 140,682. Each lists the same 20 types from Mitsubishi and Nissan. Four of them have a profile in this project: the Mitsubishi eK Wagon 5BA-B33W (14,403 vehicles in 4956, 10,111 in 4735) and 5BA-B36W (3,524 and 2,388), and the Nissan Dayz 5BA-B43W (56,023 and 34,261) and 5BA-B46W (9,703 and 6,030). The other 16 types are Mitsubishi's eK X, eK Space and eK X Space, and Nissan's other Dayz types and the Roox.\n- **Engines/components:** The control program of the engine computer (engine ECU); in recall 4735, the part of it that controls the alternator. What suffers is the vacuum supply of the brake booster, the device that adds to the driver's force on the brake pedal.\n- **Production window:** Recall 4956: 2019-03-13 to 2021-03-19 overall; B33W, B43W and B46W 2019-03-13 to 2020-12-22, B36W 2019-03-14 to 2020-12-22. Recall 4735: 2019-03-13 to 2020-03-28 overall; B33W, B43W and B46W 2019-03-13 to 2020-03-27, B36W 2019-03-14 to 2020-03-27. The makers' pages note that the production period differs from the time of purchase and that a chassis range can include vehicles that are not covered.\n- **Markets:** Japan. Neither notice has a row for a B33W, B36W, B43W or B46W built after 2020-12-22.",
           "issue": "A brake booster needs vacuum from the engine to take work off the driver's foot. Both notices trace a shortage of it to the program in the engine computer. In the worst case, stopping takes both more leg force and more distance than usual. The two differ in when this can happen. With recall 4735, the moments to think of are driving off with a cold engine and going down a long slope. If the battery is low on charge then, engine vacuum can drop, because the program does not control the alternator properly. Recall 4956 is about timing: the vacuum can reach the booster too late for strong braking. That takes several conditions at once, and the notice does not say which.",
           "checks": [
+            "Whatever the build date, enter the chassis number in the maker's recall lookup (Mitsubishi for the eK Wagon, Nissan for the Dayz) and look for recalls 4735 and 4956. A repair done since 2026-04-01 is shown there as \"実施済\" (done). Mitsubishi says that a finished repair can take two weeks or more to appear.",
             "Treat recalls 4735 and 4956 as two repairs. For the types B33W, B36W, B43W and B46W, the ranges of 4956 include those of 4735, so such a car built up to 2020-03-27 can need both. Neither notice mentions the other or says whether the later program contains the earlier correction. Proof for 4735 is not proof for 4956.",
-            "Whatever the build date, enter the chassis number in the recall lookup of the car's own maker, Mitsubishi for the eK Wagon and Nissan for the Dayz, and look for both numbers. A repair done since 2026-04-01 is shown there as \"実施済\" (done). Mitsubishi says that a finished repair can take two weeks or more to appear.",
             "If recall 4735 is still open, brake assistance can weaken when you drive off with a cold engine or go down a long slope. Until the repair, follow the makers' interim advice: with the air conditioner and electrical equipment off, let the engine warm up before driving.",
             "The new program cannot be seen on the car, but the makers' drawings show a mark for a finished repair: white or yellow paint on the head of the pin in a door's lower hinge. On the eK Wagon this is the driver's door for 4735 and the passenger's door for 4956. On the Dayz it is the driver's door for both, so the paint does not show which recall was done.",
             "Repairs up to 2020-10-31 also left a recall sticker with the recall number, usually near the striker of the driver's door. It can show that 4735 was done, also on a Dayz; recall 4956 is too new for it.",
@@ -8435,8 +8455,8 @@
           "scope": "- **車種:** エンジンを制御するコンピューター（エンジンECU）のプログラムについての、2件のリコールです。届出4956（2021年5月27日）は302,097台、届出4735（2020年4月16日）は140,682台が対象で、どちらにも三菱と日産の同じ20型式が載っています。このうち本プロジェクトに車種プロフィールがあるのは4型式です。三菱 eKワゴンの5BA-B33W（4956で14,403台、4735で10,111台）と5BA-B36W（3,524台と2,388台）、日産 デイズの5BA-B43W（56,023台と34,261台）と5BA-B46W（9,703台と6,030台）。残りの16型式は、三菱のeKクロス・eKスペース・eKクロス スペースと、日産のデイズのほかの型式・ルークスです。\n- **エンジン/部位:** エンジンECUの制御プログラム。4735では、そのうち発電機（オルタネーター）を制御する部分です。影響を受けるのは、ペダルを踏む力を補うブレーキブースターに送られる負圧です。\n- **生産時期:** 4956は、全体では2019年3月13日〜2021年3月19日。B33W・B43W・B46Wは2019年3月13日〜2020年12月22日、B36Wは2019年3月14日〜2020年12月22日です。4735は、全体では2019年3月13日〜2020年3月28日。B33W・B43W・B46Wは2019年3月13日〜2020年3月27日、B36Wは2019年3月14日〜2020年3月27日です。メーカーのページには、製作期間が購入の時期と異なること、車台番号の範囲に対象でない車が含まれる場合があることが注記されています。\n- **仕向け:** 日本。2020年12月23日以降に作られたB33W・B36W・B43W・B46Wの行は、どちらの届出にもありません。",
           "issue": "ブレーキブースターは、エンジンが生む負圧を使って、足の力を補う装置です。どちらの届出も、この負圧が足りなくなる原因は、エンジンECUのプログラムにあるとしています。行き着く先は同じで、最悪の場合は、いつもより強く踏む必要があり、止まるまでの距離も延びます。違うのは、起こる場面です。4735で気をつけたいのは、エンジンが冷えたまま走り出すときと、長い坂を下るときです。バッテリーの充電が少ないと、そこでエンジンの負圧が下がることがあります。発電機の制御が適切でなかったためです。4956は、タイミングの問題です。強いブレーキが必要な場面で、負圧がブースターに届くのが間に合わないことがあります。それには複数の条件がそろう必要がありますが、どんな条件かは書かれていません。",
           "checks": [
+            "製作日にかかわらず、メーカーのリコール対象検索（eKワゴンは三菱自動車、デイズは日産）に車台番号を入力し、リコール4735と4956を探す。2026年4月1日以降に行った改善は「実施済」と表示される。三菱自動車は、作業の後、検索結果に反映されるまで2週間以上かかる場合があるとしている。",
             "リコール4735と4956は、別々の改善として確認する。B33W・B36W・B43W・B46Wでは、4956の範囲が4735の範囲を含むため、2020年3月27日までに作られた車は、両方が必要なことがある。どちらの届出も、もう一方には触れていない。後のプログラムに前の対策が入っているかどうかも書かれていない。4735の記録は、4956が済んだ証拠にならない。",
-            "製作日にかかわらず、メーカーのリコール対象検索（eKワゴンは三菱自動車、デイズは日産）に車台番号を入力し、両方の届出番号を探す。2026年4月1日以降に行った改善は「実施済」と表示される。三菱自動車は、作業の後、検索結果に反映されるまで2週間以上かかる場合があるとしている。",
             "リコール4735が残っている車は、エンジンが冷えたまま走り出すときと、長い坂を下るときに、ブレーキの補助が弱まることがある。改善を受けるまでは、メーカーの案内のとおり、エアコンや電装品を切って暖機してから走り出す。",
             "書き換えたプログラムは車を見ても分からないが、メーカーの図には改善済みの目印がある。ドアの下側のヒンジのピンの頭に付ける、白か黄色のペイントである。eKワゴンでは、4735が運転席側、4956が助手席側。デイズではどちらも運転席側なので、ペイントを見ても、どちらのリコールが済んだのかは分からない。",
             "2020年10月31日までの改善では、届出番号の書かれたリコールステッカーも貼られた。代表的な位置は、運転席ドアの開口部にある金具（ドアストライカー）の近くである。デイズでも、これがあれば4735が済んだと分かる。4956は、それより後のリコールなので、このステッカーはない。",
@@ -8469,7 +8489,7 @@
           "scope": "- **Vehicles:** All four rows in recall 5912 are kei cars without the hybrid system: Mitsubishi eK Wagon 5BA-B33W (42,965 vehicles) and 5BA-B36W (10,914); Nissan Dayz 5BA-B43W (140,115) and 5BA-B46W (26,081). Total 220,075 (4 types, 2 models). Mitsubishi Motors filed the notice for both makers; Nissan lists the Dayz on its own page under the same number.\n- **Engines/components:** Electrical system: the alternator's clutch pulley (a pulley with a built-in clutch).\n- **Production window:** 2019-03-13 to 2024-10-28 overall. Listed rows: B33W, B43W and B46W 2019-03-13 to 2024-10-28; B36W 2019-03-14 to 2024-10-25. The notice says that the chassis ranges can include vehicles that are not covered.\n- **Markets:** Japan. There is no row for cars with the hybrid system (Nissan calls it Smart Simple Hybrid), for any other type code, or for service parts.",
           "issue": "Mitsubishi Motors traces the fault to the alternator's clutch pulley: its durability was not examined well enough, so the clutch inside it can wear out and break with use. The notice names two signs, an unusual noise and the charge warning light. Keeping the car in use despite them can end with the alternator no longer generating properly and the engine stopping. Other road users can be affected too, because the pulley may come off and get in their way.",
           "checks": [
-            "Enter the chassis number in the recall lookup of the car's own maker: Mitsubishi for the eK Wagon, Nissan for the Dayz. According to the notice, a completed car is shown there as \"実施済\" (done). This recall leaves no mark on the car: since 2026-04-01, both makers use the lookup instead. Mitsubishi says that a finished repair can take two weeks or more to appear.",
+            "Enter the chassis number in the maker's recall lookup (Mitsubishi for the eK Wagon, Nissan for the Dayz) and look for recall 5912. Since 2026-04-01, finished repairs are shown there as \"実施済\" (done); this recall leaves no mark on the car. Mitsubishi says that a finished repair can take two weeks or more to appear.",
             "Do not wait for a letter. Mitsubishi says its direct mail goes to the user's address on the inspection certificate as of 2026-11-04, so a later buyer may not get one.",
             "Ask for the dealer record of recall 5912 and check that it shows the clutch pulley was replaced. Other work, such as a new battery or belt, does not show that the improved pulley was fitted.",
             "Confirm the type on the inspection certificate: recall 5912 lists only 5BA-B33W, 5BA-B36W, 5BA-B43W and 5BA-B46W cars without the hybrid system, and a chassis number inside a range is not proof that the car is covered. Both makers also say that the production period differs from the time of purchase, so a car sold new in 2025 may still be in range.",
@@ -8482,7 +8502,7 @@
           "scope": "- **車種:** 届出5912の4行は、すべてハイブリッドシステムを搭載していない軽自動車です。三菱 eKワゴンの5BA-B33W（42,965台）と5BA-B36W（10,914台）、日産 デイズ（DAYZ）の5BA-B43W（140,115台）と5BA-B46W（26,081台）。合計220,075台（4型式・2車種）。三菱自動車が2社分をまとめて届け出ており、日産も同じ届出番号でデイズを自社のページに掲載しています。\n- **エンジン/部位:** 電気装置。オルタネーター（発電機）のクラッチ付きプーリー。\n- **生産時期:** 全体では2019年3月13日〜2024年10月28日。掲載された区間は、B33W・B43W・B46Wが2019年3月13日〜2024年10月28日、B36Wが2019年3月14日〜2024年10月25日です。車台番号の範囲には対象とならない車両も含まれる場合があると書かれています。\n- **仕向け:** 日本。ハイブリッドシステムの搭載車（日産の呼び方ではスマートシンプルハイブリッドの搭載車）や、ほかの型式の行はありません。交換修理用部品の行もありません。",
           "issue": "三菱自動車は、オルタネーターのクラッチ付きプーリーについて、耐久性の検討が足りなかったとしています。このため、使ううちに内部のクラッチがすり減って壊れるおそれがあります。届出が挙げる兆候は、異音と充電警告灯の点灯です。兆候が出たまま乗り続けると、正常に発電できなくなってエンジンが止まるおそれがあります。プーリーが外れて落ち、周囲の交通を妨げるおそれもあります。",
           "checks": [
-            "メーカーのリコール対象検索（eKワゴンは三菱自動車、デイズは日産）に車台番号を入力する。届出の資料によると、改善が済んだ車両は検索結果に「実施済」と表示される。このリコールでは、車に目印が付かない。2026年4月1日以降、どちらのメーカーも、代わりに検索結果の表示を使っている。三菱自動車は、作業の後、検索結果に反映されるまで2週間以上かかる場合があるとしている。",
+            "メーカーのリコール対象検索（eKワゴンは三菱自動車、デイズは日産）に車台番号を入力し、リコール5912を探す。2026年4月1日以降、改善が済んだ車は「実施済」と表示される。このリコールでは、車に目印が付かない。三菱自動車は、作業の後、検索結果に反映されるまで2週間以上かかる場合があるとしている。",
             "案内の郵便を待たずに自分で調べる。三菱自動車は、2026年11月4日時点の車検証の使用者住所にダイレクトメールを送るとしているため、その後に買った人には届かないことがある。",
             "販売店の作業記録で、リコール5912としてクラッチ付きプーリーを交換したことを確認する。バッテリーやベルトの交換など別の作業は、対策品が付いている証拠にならない。",
             "車検証の型式を確認する。リコール5912に載っているのはハイブリッドシステム非搭載の5BA-B33W・5BA-B36W・5BA-B43W・5BA-B46Wだけで、車台番号が範囲内でも対象とは限らない。両社とも、製作期間は購入時期と異なると断っている。2025年に新車で売られた車でも範囲に入ることがある。",
@@ -8513,7 +8533,7 @@
           "scope": "- **Vehicles:** All rows in recall 5910 are Subaru cars with the e-BOXER hybrid system: Forester 5AA-SKE (67,937 vehicles); Crosstrek 5AA-GUE (42,345) and 5AA-GUD (19,558); Impreza 5AA-GUE (8,382), 5AA-GUD (7,470) and 5AA-GTE (4,260); XV 5AA-GTE (28,055). Total 178,007 (4 types, 4 models). A second list names 1,651 older cars that may have been fitted with an affected tensioner as a replacement part: Forester 5AA-SKE (1,111) and XV 5AA-GTE (540).\n- **Engines/components:** Engine: the tensioner of the accessory belt.\n- **Production window:** 2020-06-12 to 2026-09-21 overall. Listed subranges: Forester SKE 2020-06-12 to 2025-06-02; Crosstrek GUE 2023-01-17 to 2026-09-04 and GUD 2023-01-17 to 2026-09-07; Impreza GUE 2023-04-03 to 2026-09-21, GUD 2023-04-04 to 2026-09-01 and GTE 2020-09-14 to 2023-03-08; XV GTE 2020-06-12 to 2022-12-17. Second list: Forester SKE 2018-08-28 to 2020-06-10, XV GTE 2018-09-13 to 2020-06-12. The notice says that the chassis ranges can include vehicles that are not covered.\n- **Markets:** Japan. Both lists are limited to cars with e-BOXER, and no other type code has a row. In addition, 462 belt tensioners shipped as service parts are covered (part number 23769AA090, shipped 2020-06-02 to 2026-09-23), because the cars they were fitted to could not be identified. The notice does not say which models these parts are for.",
           "issue": "The worst outcome is an engine that stops and will not start again. It begins at the tensioner that keeps the accessory belt tight. Subaru says that its design was not examined well enough: its components are too weak for the pull of the belt when the engine is started, so it can break. The same belt turns the water pump. If the car is driven on and the belt comes off, the pump stops, and that is when the coolant temperature warning light comes on.",
           "checks": [
-            "Enter the chassis number in Subaru's recall lookup. According to the notice, a completed car is shown there as \"実施済\" (done). This recall leaves no mark on the car: since 2026-04-01, Subaru uses the lookup instead. A finished repair can take two weeks or more to appear there.",
+            "Enter the chassis number in Subaru's recall lookup and look for recall 5910. Since 2026-04-01, finished repairs are shown there as \"実施済\" (done); this recall leaves no mark on the car. A finished repair can take two weeks or more to appear.",
             "Ask for the dealer record of recall 5910 and check that it shows a replaced belt tensioner. A new belt alone does not show that the improved tensioner was fitted.",
             "Confirm the type on the inspection certificate: 5AA-SKE, 5AA-GUE, 5AA-GUD or 5AA-GTE. A chassis number inside a range is not proof that the car is covered. Of the Forester SKE and XV GTE built before mid-June 2020, the notice lists only 1,651 identified cars; others can still be covered if an affected tensioner was fitted later as a replacement part.",
             "If the car's belt tensioner was replaced from June 2020 on, ask the dealer whether part 23769AA090 was used. Such a car can be covered even though it is outside the listed ranges.",
@@ -8527,7 +8547,7 @@
           "scope": "- **車種:** 届出5910の行は、すべてe-BOXERを搭載したスバル車です。フォレスター 5AA-SKE（67,937台）、クロストレック 5AA-GUE（42,345台）・5AA-GUD（19,558台）、インプレッサ 5AA-GUE（8,382台）・5AA-GUD（7,470台）・5AA-GTE（4,260台）、XV 5AA-GTE（28,055台）。合計178,007台（4型式・4車種）。もう1つの表には、該当するテンショナーが交換部品として付いた可能性のある古い車1,651台が載っています（フォレスター 5AA-SKEが1,111台、XV 5AA-GTEが540台）。\n- **エンジン/部位:** 原動機。エンジンの補機ベルトの張りを保つベルトテンショナー。\n- **生産時期:** 全体では2020年6月12日〜2026年9月21日。掲載された区間は、フォレスターSKEが2020年6月12日〜2025年6月2日、クロストレックGUEが2023年1月17日〜2026年9月4日・GUDが2023年1月17日〜2026年9月7日、インプレッサGUEが2023年4月3日〜2026年9月21日・GUDが2023年4月4日〜2026年9月1日・GTEが2020年9月14日〜2023年3月8日、XV GTEが2020年6月12日〜2022年12月17日です。もう1つの表は、フォレスターSKEが2018年8月28日〜2020年6月10日、XV GTEが2018年9月13日〜2020年6月12日です。範囲に入る車台番号でも、対象でない車がありうると注記されています。\n- **仕向け:** 日本。どちらの表もe-BOXER搭載車に限られ、ほかの型式の行はありません。このほか、修理用の交換部品として出荷され、取り付け先の車両を特定できないベルトテンショナー462個（部品番号23769AA090、2020年6月2日〜2026年9月23日出荷）も対象です。どの車種用の部品かは書かれていません。",
           "issue": "最も悪いケースでは、エンジンが止まり、かけ直そうとしてもかからなくなるおそれがあります。発端は、補機ベルトの張りを保つテンショナーです。スバルは設計の検討が足りなかったとしており、エンジンをかけたときにベルトから伝わる力に対して部品の強度が足りず、壊れることがあります。同じベルトがウォーターポンプも回しています。壊れたまま乗り続けてベルトが外れると、ポンプが止まり、水温警告灯がつきます。",
           "checks": [
-            "スバルのリコール対象検索に車台番号を入力する。届出の資料によると、改善が済んだ車両は検索結果に「実施済」と表示される。このリコールでは、車に目印が付かない。2026年4月1日以降、スバルは代わりに検索結果の表示を使っている。表示されるまでに2週間以上かかることがある。",
+            "スバルのリコール対象検索に車台番号を入力し、リコール5910を探す。2026年4月1日以降、改善が済んだ車は「実施済」と表示される。このリコールでは、車に目印が付かない。「実施済」と表示されるまでに2週間以上かかることがある。",
             "販売店の作業記録で、リコール5910としてベルトテンショナーを交換したことを確認する。ベルトだけの交換は、対策品が付いている証拠にならない。",
             "車検証の型式が5AA-SKE・5AA-GUE・5AA-GUD・5AA-GTEのどれかを確認する。車台番号が範囲内でも対象とは限らない。2020年6月中旬より前に作られたフォレスターSKEとXV GTEのうち、届出に載っているのは特定された1,651台だけだが、ほかの車も、対象の交換部品が後から付けられていれば対象になりうる。",
             "2020年6月以降にベルトテンショナーを交換したことがある車は、部品番号23769AA090が使われていないか販売店に確認する。届出の範囲の外でも対象になりうる。",
@@ -8822,8 +8842,8 @@
           "scope": "- **Vehicles:** Recall 5920 covers cars whose passenger airbag inflator was replaced in an earlier recall with a Takata inflator that contains a drying agent. The earlier notices are 3142, 3376, 3579, 3586, 3731, 3840, 3938 and 4291, filed 2013-04-11 to 2018-06-28. Rows: RX-8 LA-/ABA-/CBA-SE3P (32,921 vehicles); CX-7 CBA-ER3P (4,139); Atenza (28,347) with the codes below, printed with one of the prefixes LA-, UA-, CBA- or DBA- (GG and GY) or CBA- or DBA- (GH): GG3P (997), GG3S (3,694), GGEP (884), GGES (562), GY3W (4,527) and GYEW (777), and GH5AP (174), GH5AS (303), GH5AW (728), GH5FP (2,008), GH5FS (4,352), GH5FW (5,179), GHEFP (2,666), GHEFS (489) and GHEFW (1,007). Total 65,407 (38 types, 3 models).\n- **Engines/components:** Airbag system: the inflator of the front passenger's airbag.\n- **Production window:** 2002-03-05 to 2012-06-22 overall. RX-8 SE3P 2003-02-17 to 2012-06-22; CX-7 ER3P 2006-10-19 to 2009-07-24; Atenza GG3P 2002-03-05 to 2007-11-07, GG3S 2002-04-15 to 2007-11-15, GGEP 2002-03-22 to 2007-11-16, GGES 2002-04-16 to 2007-11-15, GY3W 2002-05-18 to 2007-11-13, GYEW 2002-05-28 to 2007-11-13, GH5AP 2008-01-15 to 2009-12-11, GH5AS and GH5AW 2008-01-15 to 2009-12-16, GH5FP and GHEFS 2007-12-20 to 2009-12-18, GH5FS 2007-12-12 to 2009-12-18, GH5FW and GHEFP 2007-12-13 to 2009-12-18, GHEFW 2007-12-19 to 2009-12-17. The GG and GY codes have two or three chassis ranges each. The notice says that the ranges can include vehicles that are not covered.\n- **Markets:** Japan. No other type code has a row. The type and build date alone do not show whether a car is covered, because the scope depends on the inflator that was fitted in the earlier recall.",
           "issue": "This recall is about a part that was itself fitted as a recall remedy. The danger comes at the moment the airbag opens: the container of such an inflator may break. The cause lies in the agent that produces the gas. Moisture is not kept away from it well enough, and it can degrade as temperature and humidity keep going up and down. Mazda files again now because a related company has predicted a product life for these inflators, and they are getting close to it.",
           "checks": [
-            "\"The Takata recall was done\" is not an answer here: if that earlier work fitted a Takata inflator with a drying agent, that part is the one being recalled now. Ask for a record that names recall 5920. The recall started on 2026-12-11, so an older record belongs to an earlier notice.",
-            "Enter the chassis number in Mazda's recall lookup. According to the notice, a completed car is shown there as \"実施済み\" (done). Make sure that the result is for 5920 and not only for an earlier notice. This recall leaves no mark on the car: since 2026-04-01, Mazda uses the lookup instead. A pen mark or a recall sticker belongs to an earlier recall.",
+            "Enter the chassis number in Mazda's recall lookup and look for recall 5920. A finished repair is shown as \"実施済み\" (done). \"The Takata recall was done\" is not an answer here: if that earlier work fitted a Takata inflator with a drying agent, that part is the one being recalled now.",
+            "Make sure that \"実施済み\" (done) in the lookup stands for 5920 and not only for an earlier notice, and ask for a record that names recall 5920. The recall started on 2026-12-11, so an older record belongs to an earlier notice. This recall leaves no mark on the car: since 2026-04-01, Mazda uses the lookup instead. A pen mark or a recall sticker belongs to an earlier recall.",
             "If recall 5920 is open, the repair is free. This project's advice: call a Mazda dealer at once, and leave the front passenger seat empty until you have an answer.",
             "If there is no record of the earlier replacement, ask a Mazda dealer whether an earlier airbag recall is still open for the car. The notice does not describe cars that never had that work.",
             "Check the type and build date, but do not rely on them alone: a chassis number inside a range is not proof that the car is covered, and Mazda says that the production period differs from the time of purchase.",
@@ -8837,8 +8857,8 @@
           "scope": "- **車種:** 届出5920の対象は、過去のリコールで助手席エアバッグのインフレータを、タカタ製の乾燥剤入りのものに取り替えた車です。過去の届出は3142・3376・3579・3586・3731・3840・3938・4291の8件で、2013年4月11日〜2018年6月28日に出されました。掲載された行は、RX-8のLA-/ABA-/CBA-SE3P（32,921台）、CX-7のCBA-ER3P（4,139台）、アテンザ（28,347台）です。アテンザの型式は、GG系とGY系の前にLA-・UA-・CBA-・DBA-のどれか、GH系の前にCBA-・DBA-のどちらかが付きます。内訳は、GG3P（997台）・GG3S（3,694台）・GGEP（884台）・GGES（562台）・GY3W（4,527台）・GYEW（777台）と、GH5AP（174台）・GH5AS（303台）・GH5AW（728台）・GH5FP（2,008台）・GH5FS（4,352台）・GH5FW（5,179台）・GHEFP（2,666台）・GHEFS（489台）・GHEFW（1,007台）です。合計65,407台（38型式・3車種）。\n- **エンジン/部位:** エアバッグ装置。助手席エアバッグのインフレータ（膨張装置）。\n- **生産時期:** 全体では2002年3月5日〜2012年6月22日。RX-8 SE3Pは2003年2月17日〜2012年6月22日、CX-7 ER3Pは2006年10月19日〜2009年7月24日です。アテンザは、GG3Pが2002年3月5日〜2007年11月7日、GG3Sが2002年4月15日〜2007年11月15日、GGEPが2002年3月22日〜2007年11月16日、GGESが2002年4月16日〜2007年11月15日、GY3Wが2002年5月18日〜2007年11月13日、GYEWが2002年5月28日〜2007年11月13日、GH5APが2008年1月15日〜2009年12月11日、GH5ASとGH5AWが2008年1月15日〜2009年12月16日、GH5FPとGHEFSが2007年12月20日〜2009年12月18日、GH5FSが2007年12月12日〜2009年12月18日、GH5FWとGHEFPが2007年12月13日〜2009年12月18日、GHEFWが2007年12月19日〜2009年12月17日です。GGとGYの型式は、車台番号の範囲が2つか3つに分かれています。範囲に入る車台番号でも、対象でない車がありうると注記されています。\n- **仕向け:** 日本。ほかの型式の行はありません。対象かどうかは過去のリコールで付けたインフレータで決まるため、型式と製作日だけでは分かりません。",
           "issue": "過去のリコールで対策として付けた部品が、今度はリコールの対象になりました。危ないのはエアバッグが開く瞬間で、インフレータの容器が壊れるおそれがあります。原因は、中でガスを出す薬剤の劣化です。湿気への備えが足りないため、気温や湿度の上がり下がりを重ねるうちに進むことがあります。もう一度届け出た理由として、マツダは、関係会社が見込んだ寿命が近づいていることを挙げています。",
           "checks": [
-            "「タカタのリコールは済んでいる」は、ここでは答えにならない。そのときタカタ製の乾燥剤入りインフレータが付けられていれば、それが今回のリコールの対象になる。届出番号5920と書かれた記録を求める。開始日は2026年12月11日なので、それより前の記録は過去の届出のもの。",
-            "マツダのリコール等情報検索に車台番号を入力する。届出の資料によると、改善が済んだ車両は「実施済み」と表示される。それが過去の届出だけでなく、5920の結果かどうかを確かめる。このリコールでは、車に目印が付かない。2026年4月1日以降、マツダは代わりに検索結果の表示を使っている。ペンの目印やリコールステッカーがあれば、それは以前のリコールのものである。",
+            "マツダのリコール対象検索に車台番号を入力し、リコール5920を探す。改善が済んだ車は「実施済み」と表示される。「タカタのリコールは済んでいる」は、ここでは答えにならない。そのときタカタ製の乾燥剤入りインフレータが付けられていれば、それが今回のリコールの対象になる。",
+            "検索の「実施済み」が、過去の届出だけでなく5920のものかどうかを確かめ、届出番号5920と書かれた記録を求める。開始日は2026年12月11日なので、それより前の記録は過去の届出のもの。このリコールでは、車に目印が付かない。2026年4月1日以降、マツダは代わりに検索結果の表示を使っている。ペンの目印やリコールステッカーがあれば、それは以前のリコールのものである。",
             "5920が未実施なら、修理は無料である。本プロジェクトの助言：すぐにマツダの販売店へ電話し、答えが出るまで助手席に人を乗せない。",
             "過去の交換の記録がない車は、以前のエアバッグのリコールが残っていないかを販売店に確認する。その作業を受けていない車の扱いは、届出に書かれていない。",
             "型式と製作日は確認するが、それだけで判断しない。車台番号が範囲内でも対象とは限らず、マツダは製作期間が購入の時期と異なるとも注記している。",

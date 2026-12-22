@@ -63,7 +63,7 @@ test('a warning that matters before a purchase or a test drive stands in a point
     ['subaru-e-boxer-belt-tensioner', /after the belt has come off and the water pump has stopped, so do not drive on with it/, /ベルトが外れてウォーターポンプが止まった後なので、ついたまま走り続けない/],
     ['honda-nbox-jf5-jf6-vsa-brake-program', /the transport ministry tells owners not to skip either kind/, /国土交通省は、どちらの修理も見送らないよう呼びかけている/],
     ['mazda-rx8-atenza-gg-gy-takata-airbags', /starts with CBA- does not rule recall 3585 out/, /型式がCBA-で始まる車も、3585の対象外と決めず/],
-    ['suzuki-wagon-r-mh23s-evaporator-leak', /recalls 3162 and 3765\. They concern the same air conditioner, and in both the engine may stall/, /同じエアコンのリコール3162と3765（どちらもエンストのおそれ）/],
+    ['suzuki-wagon-r-mh23s-evaporator-leak', /recalls 3765 and 3162\. They concern the same air conditioner, and in both the engine may stall/, /リコール3765と3162を探す。どちらも同じエアコンのリコールで、エンストのおそれがある/],
   ]) {
     const { localized } = data.entries[id];
     assert.ok(localized.en.checks.some(check => en.test(check)), id);
@@ -1449,7 +1449,7 @@ test('recall 5376 (rear spoiler bolts) stays with the BRZ of every year, because
   for (const year of [2012, 2013, 2018]) assert.ok(!attached('DBA-ZN6', year), String(year));
   for (const name of ['CBA-GVB', 'CBA-VAB', 'DBA-VAG', '3BA-VAG', 'WRX', 'Impreza']) assert.equal(resolveProfile(data, name), null, 'must not guess: ' + name);
   const brief = (year, lang) => makeBrief(data, { vehicle: 'BRZ', year, market: 'Japan', task: 'buy', lang }, options).text;
-  for (const text of [/Notice IDs: 5376 \(filed 2023-10-12\)/, /First look at the back of the BRZ/, /a BRZ of any year can have one/, /777 dry-carbon spoilers were shipped as parts/,
+  for (const text of [/Notice IDs: 5376 \(filed 2023-10-12\)/, /look at the back of the BRZ/, /a BRZ of any year can have one/, /777 dry-carbon spoilers were shipped as parts/,
     /yellow paint on the bracket that holds the rear spoiler/]) assert.match(brief('2017', 'en'), text);
   for (const text of [/届出番号: 5376（2023年10月12日届出）/, /どの年に作られたBRZにも付いている可能性がある/, /ボルトを締め直しただけの記録は、証拠にならない/]) assert.match(brief('2014', 'ja'), text);
 });
@@ -2259,11 +2259,11 @@ test('Suzuki recall 3992 (Wagon R MH23S with four-wheel drive) covers 2008 and 2
   // The type code does not show the drivetrain, so the brief has to say it.
   const en = makeBrief(data, { vehicle: 'DBA-MH23S', year: '2009', market: 'Japan', task: 'buy' }, options);
   assert.match(en.text, /Notice IDs: 3992/);
-  assert.match(en.text, /First find out whether the car has four-wheel drive/);
+  assert.match(en.text, /Find out whether the car has four-wheel drive/);
   assert.match(en.text, /a blue sticker on the ID plate/);
   const ja = makeBrief(data, { vehicle: 'CBA-MH23S', year: '2008', market: 'Japan', task: 'recall', lang: 'ja' }, options);
   assert.match(ja.text, /届出番号: 3992/);
-  assert.match(ja.text, /まず、四輪駆動車かどうかを確かめる/);
+  assert.match(ja.text, /四輪駆動車かどうかを確かめる/);
   const late = makeBrief(data, { vehicle: 'DBA-MH23S', year: '2011', market: 'Japan', task: 'buy' }, options);
   assert.doesNotMatch(late.text, /Notice IDs: 3992/);
   assert.match(late.text, /### Not attached[\s\S]*\(notice 3992\)/);
@@ -2332,7 +2332,7 @@ test('Suzuki recall 4154 (Wagon R MH23S rear wheel-speed sensor) asks for four-w
   const en = makeBrief(data, { vehicle: 'DBA-MH23S', year: '2010', market: 'Japan', task: 'buy' }, options);
   assert.match(en.text, /Notice IDs: 4154/);
   const own = en.text.split('### ').find(part => part.includes('Notice IDs: 4154'));
-  assert.match(own, /First find out whether the car has four-wheel drive/);
+  assert.match(own, /Find out whether the car has four-wheel drive/);
   assert.match(own, /a gold sticker on the ID plate/);
   assert.match(own, /the notice does not limit the recall to cars with ABS/);
   assert.match(own, /A cleared fault code, or one new sensor from another repair, does not show that/);

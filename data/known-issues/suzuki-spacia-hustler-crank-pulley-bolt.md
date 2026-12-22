@@ -33,7 +33,7 @@ MLIT's notification lists 431 reported defects and no accidents at the time of f
 
 ## Buyer checklist
 
-- Check Suzuki's recall lookup: Suzuki marks completed vehicles as "実施済" (done) there. This recall leaves no mark on the car: since 2026-04-01, Suzuki uses the lookup instead.
+- Enter the chassis number in Suzuki's recall lookup and look for recall 5843. Since 2026-04-01, finished repairs are shown there as "実施済" (done); this recall leaves no mark on the car.
 - Confirm the type and build date: recall 5843 lists no MK53S built from 2020-01-11 to 2022-08-21.
 - Ask whether the pulley or other parts were found damaged and replaced, not only whether the bolt was changed.
 - For a Mazda Flair Wagon or Flair Crossover, use Mazda's information, not Suzuki's.
