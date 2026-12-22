@@ -176,15 +176,15 @@ profiles:
   - LA610S
   market: Japan
   variants:
-  # Outer years of recalls 4471 (to 2016-10-04) and 4470 (to May 2017), both filed on 2019-04-11.
+  # From the first rows of recalls 3697 and 4471 (September 2013) to the last ones of recall 4818 (May 2018).
   - code: LA600S
     years:
     - 2013
-    - 2017
+    - 2018
   - code: LA610S
     years:
     - 2013
-    - 2017
+    - 2018
   entry_ids:
   - daihatsu-tanto-la600s-brake-booster-corrosion
   - daihatsu-tanto-la600s-shift-cable
@@ -210,15 +210,14 @@ profiles:
     - {code: LA600S, years: [2014, 2014]}
     - {code: LA610S, years: [2014, 2014]}
     # 4470 rows: LA600S 2016-11-02 to 2017-05-18, LA610S 2016-11-08 to 2017-05-30.
+    # 4818 rows: LA600S 2017-10-10 to 2018-05-07, LA610S 2017-10-11 to 2018-05-16.
     daihatsu-tanto-la600s-rear-brake-adjuster:
-    - code: LA600S
-      years:
-      - 2016
-      - 2017
-    - code: LA610S
-      years:
-      - 2016
-      - 2017
+      '4470':
+      - {code: LA600S, years: [2016, 2017]}
+      - {code: LA610S, years: [2016, 2017]}
+      '4818':
+      - {code: LA600S, years: [2017, 2018]}
+      - {code: LA610S, years: [2017, 2018]}
 - id: serena
   label:
     en: Nissan Serena C26 family

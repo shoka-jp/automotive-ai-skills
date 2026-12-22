@@ -1402,11 +1402,11 @@ entries:
       en: subaru-forester-ske-xv-gte-rear-stabilizer-bolts.md
       ja: subaru-forester-ske-xv-gte-rear-stabilizer-bolts.ja.md
   - id: daihatsu-tanto-la600s-rear-brake-adjuster
-    title: Daihatsu Tanto LA600S/LA610S — rear drum brake adjuster recall (automatic adjustment may stop working)
+    title: Daihatsu Tanto LA600S/LA610S — rear drum brake adjuster recalls (automatic adjustment may stop working)
     make: Daihatsu
     platform: LA600S / LA610S
     models: Tanto
-    years: 2016-2017 (code-specific subranges)
+    years: 2016-2018 (November 2016 to May 2017 and October 2017 to May 2018 builds)
     severity: major
     tags:
     - brakes
@@ -1418,10 +1418,13 @@ entries:
     evidence_type: recall
     campaign_ids:
     - '4470'
+    - '4818'
     filed:
       '4470': '2019-04-11'
+      '4818': '2020-10-15'
     source_urls:
     - https://www.daihatsu.co.jp/info/recall/99274.htm
+    - https://www.daihatsu.co.jp/info/recall/99292.htm
     last_verified: '2026-12-23'
     files:
       en: daihatsu-tanto-la600s-rear-brake-adjuster.md

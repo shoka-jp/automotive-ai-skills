@@ -35,10 +35,10 @@ The cited manufacturer information does not establish a failure probability for 
 
 - Enter the chassis number in Daihatsu's recall lookup and look for recall 4471. A repair done since 2026-04-01 is shown there as "実施済" (done).
 - Ask for the dealer record of recall 4471. It should show both the new water seal and the result of the brake booster inspection; a receipt for the seal alone is not enough.
-- For a repair before April 2026, Daihatsu's page names a mark: yellow paint above the end of the chassis number that is stamped at the front below the driver's seat. Paint below the end belongs to recall 4470. Repairs up to 2020-10-31 also left a recall sticker with the recall number, usually near the striker of the driver's door.
+- For a repair before April 2026, Daihatsu's page names a mark: yellow paint above the end of the chassis number that is stamped at the front below the driver's seat. Paint below the end belongs to recall 4470 or 4818. Repairs up to 2020-10-31 also left a recall sticker with the recall number, usually near the striker of the driver's door.
 - If brake feel is abnormal, have the workshop decide safe transport before any purchase test drive.
 - Rust elsewhere on the car is a separate question; it does not show the condition of the brake booster.
-- This recall lists Tantos built up to 2016-10-04. Those built from November 2016 to May 2017 can be in recall 4470 instead, which was filed on the same day and is about the automatic adjuster of the rear drum brakes. Ask for the recall number, not only for "the brake recall".
+- Recall 4471 lists Tantos built up to 2016-10-04. Later ones can be in recall 4470 (built November 2016 to May 2017) or recall 4818 (built October 2017 to May 2018) instead; both are about the automatic adjuster of the rear drum brakes. Ask for the recall number, not only for "the brake recall".
 
 Example prompt for an evidence-based check:
 
@@ -56,6 +56,6 @@ Example prompt for an evidence-based check:
 
 Sources checked: 2026-10-30; how a finished repair is shown: 2026-12-23. Recheck notices and schedules when using this entry. The buyer checklist is this project’s verification workflow, not a reproduction of a factory inspection procedure.
 
-Related entries: [recall 3697, shift cable of the Tanto built up to April 2014](./daihatsu-tanto-la600s-shift-cable.md) · [recall 3469, airbag computer of the Tanto built January to May 2014](./daihatsu-tanto-la600s-airbag-computer.md) · [recall 4470, automatic adjuster of the rear drum brakes on later builds](./daihatsu-tanto-la600s-rear-brake-adjuster.md)
+Related entries: [recall 3697, shift cable of the Tanto built up to April 2014](./daihatsu-tanto-la600s-shift-cable.md) · [recall 3469, airbag computer of the Tanto built January to May 2014](./daihatsu-tanto-la600s-airbag-computer.md) · [recalls 4470 and 4818, automatic adjuster of the rear drum brakes on later builds](./daihatsu-tanto-la600s-rear-brake-adjuster.md)
 
 [Vehicle Recall Checker](../../skills/vehicle-recall-checker/) · [Used Car Inspector](../../skills/used-car-inspector/)
