@@ -752,6 +752,18 @@ def sources_report(result: dict) -> str:
     return '\n'.join(lines) + '\n'
 
 
+def facts_to_store(result: dict) -> str:
+    """The facts `sources --write` would store for new and changed sources.
+    Printed in the run log and summary only, so that a maintainer who cannot run
+    the command can still store them in a pull request; issues stay short."""
+    rows = facts_file({'sources': [s for s in result['sources'] if s['status'] in ('new', 'changed')]})
+    if not rows:
+        return ''
+    return (f'\nFacts to store in `{FACTS.relative_to(ROOT).as_posix()}` after verifying '
+            '(what `sources --write` would write):\n\n```json\n'
+            + json.dumps(rows, ensure_ascii=False, indent=1, sort_keys=True) + '\n```\n')
+
+
 # ---------------------------------------------------------------- GitHub issues
 
 MARKER = '<!-- recall-watch:{} -->'
@@ -896,7 +908,7 @@ def main(argv=None) -> int:
         (out / 'sources.json').write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding='utf-8')
         report = sources_report(result)
         (out / 'sources.md').write_text(report, encoding='utf-8')
-        print(report)
+        print(report + ('' if args.write else facts_to_store(result)))
         if args.write:
             FACTS.write_text(json.dumps(facts_file(result, stored), ensure_ascii=False, indent=1, sort_keys=True) + '\n', encoding='utf-8')
             kept = [s['url'] for s in result['sources'] if s['status'] == 'error' and s['url'] in stored]
