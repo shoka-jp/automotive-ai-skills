@@ -35,7 +35,7 @@ The cited pages give no number of reported defects or accidents, so this entry c
 
 ## Buyer checklist
 
-- First, enter the chassis number in Honda's recall lookup and look for recall 3999. It lists Freed and Freed+ cars built from 30 September to 5 November 2016, whose front seat belts may not tighten in a crash. A repair done since 2026-04-01 is shown there as "実施済" (done).
+- Enter the chassis number in Honda's recall lookup and look for recall 3999. It lists Freed and Freed+ cars built from 30 September to 5 November 2016, whose front seat belts may not tighten in a crash. A repair done since 2026-04-01 is shown there as "実施済" (done).
 - If recall 3999 is listed without "実施済", look for proof of an earlier repair: a dealer record with the number 3999, or a sticker "No.3999" near the striker of the driver's door. Only repairs up to 2020-10-31 left such a sticker. Honda's free recall line (0120-280524) can also tell you whether a recall was done. Without proof, treat the recall as open and have it done before you take the car over. This is this project's advice; the repair is free.
 - For a repair up to March 2026, Honda's drawing for recall 3999 shows a mark: the bolt at the lower anchor of a replaced front belt has a head with green paint. Look on both sides. Only one green bolt can be right, because the recall replaces both front belts or just one. For a repair done since 2026-04-01, "実施済" (done) in Honda's lookup takes the place of the paint.
 - A front belt that rolls up and locks normally does not prove that recall 3999 was done. The part in question works only in a crash.

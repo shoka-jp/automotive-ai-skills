@@ -36,7 +36,7 @@ The cited pages give no number of reported defects or accidents, so this entry c
 
 ## Buyer checklist
 
-- First, before any test drive, enter the chassis number in Nissan's recall lookup (Suzuki's for a Landy) and look for recall 3595. Nissan's lookup shows a repair done since 2026-04-01 as "実施済" (done).
+- Before any test drive, enter the chassis number in Nissan's recall lookup (Suzuki's for a Landy) and look for recall 3595. Nissan's lookup shows a repair done since 2026-04-01 as "実施済" (done).
 - If recall 3595 is listed without "実施済", look for proof of an earlier repair: a dealer record with the number 3595, or a recall sticker with this number near the striker of the driver's door. Repairs up to 2020-10-31 left such a sticker. Without proof, treat the recall as open and have it done before you drive the car or take it over. This is this project's advice; the repair is free.
 - For a repair up to March 2026, Nissan's drawing for recall 3595 also shows a silver sticker to the right of the model number plate. On a Serena C26 it proves nothing by itself, because recalls 2897, 3248, 3476, 3803 and 4164 leave the same sticker in the same place. Ask for the record or the sticker with the number. For a repair done since 2026-04-01, "実施済" (done) in Nissan's lookup takes the place of the silver sticker.
 - With the car parked, start the engine and switch it off again, and watch the start button each time. It should come back out at once. If it is stiff or stays in, do not drive the car, and have a dealer check it. A button that works well does not prove that recall 3595 was done. This is this project's advice.

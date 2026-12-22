@@ -34,7 +34,7 @@ The cited page gives no number of reported defects or accidents, so this entry c
 
 ## Buyer checklist
 
-- First, before any test drive, enter the chassis number in Honda's recall lookup and look for recall 4853. It lists 445 N-WGN JH3 and JH4 built from July 2019 to October 2020, whose steering can stop working because a joint may not sit where it belongs. A repair done since 2026-04-01 is shown there as "実施済" (done).
+- Before any test drive, enter the chassis number in Honda's recall lookup and look for recall 4853. It lists 445 N-WGN JH3 and JH4 built from July 2019 to October 2020, whose steering can stop working because a joint may not sit where it belongs. A repair done since 2026-04-01 is shown there as "実施済" (done).
 - If recall 4853 is listed without "実施済", ask for the dealer record with the number 4853. Honda's free recall line (0120-280524) can also tell you whether a recall was done. Without proof, treat the recall as open: do not drive the car, and ask a Honda dealer how it should get to the workshop. The check and the repair are free. This is this project's advice; Honda's page names no limit for driving.
 - Do not go by the chassis number alone. The ranges of recall 4853 hold more than 73,000 numbers for only 445 cars, so a number inside a range says little. The lookup or a Honda dealer can tell.
 - For a repair up to March 2026, Honda's drawing for recall 4853 shows the place of the mark: the upper bolt of the lower hinge of the driver's door, marked with yellow paint. For a repair done since 2026-04-01, "実施済" (done) in Honda's lookup takes the place of the paint. There is no recall sticker with the number, because such stickers were only used until October 2020.
