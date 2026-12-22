@@ -21,7 +21,7 @@ test('every reviewed vehicle has an exact source-backed candidate and both langu
 });
 test('N-BOX spelling and full-width aliases resolve without fuzzy generation matches', () => {
   for (const value of ['N-BOX', 'Ｎ－ＢＯＸ', 'JF3', 'DBA-JF3', '6BA-JF4', 'エヌボックス']) assert.equal(resolveProfile(data, value)?.id, 'nbox', value);
-  for (const value of ['JF1', 'JF30', 'C27', 'HC26', 'GR86', 'KF2P', 'MH34S', 'Honda', '']) assert.equal(resolveProfile(data, value), null, value);
+  for (const value of ['JF1', 'JF30', 'C27', 'CC25', 'GR86', 'KF2P', 'MH34S', 'Honda', '']) assert.equal(resolveProfile(data, value), null, value);
 });
 test('production-year outer boundaries are only candidates, never eligibility', () => {
   for (const year of ['2017', '2023', '']) {
@@ -37,7 +37,41 @@ test('a later FC26 is not confused with a later NC26', () => {
   assert.equal(selectReferences(data, { ...common, vehicle: 'FC26' }).status, 'outside-years');
   assert.equal(selectReferences(data, { ...common, vehicle: 'ＤＢＡ－ＦＣ ２６' }).status, 'outside-years');
   assert.equal(selectReferences(data, { ...common, vehicle: 'NC26' }).status, 'candidate');
-  assert.equal(selectReferences(data, { ...common, vehicle: 'serena', code: 'HC26' }).status, 'code-mismatch');
+  assert.equal(selectReferences(data, { ...common, vehicle: 'serena', code: 'GC27' }).status, 'code-mismatch');
+});
+test('Serena recall 3803 (back door gas stays) lists eight C26 codes, and the ECO motor recall 5268 keeps its own four', () => {
+  const stay = 'nissan-serena-c26-back-door-gas-stay', motor = 'nissan-serena-c26-eco-motor-bearing';
+  const select = (vehicle, year, code) => selectReferences(data, { vehicle, code, year: year && String(year), market: 'Japan' });
+  // Type, years of its 3803 row, years of its 5268 row (none for the last four).
+  for (const [type, first, last, motorFirst, motorLast] of [
+    ['DBA-C26', 2010, 2015, 2010, 2012], ['DBA-FC26', 2010, 2012, 2010, 2012], ['DBA-NC26', 2010, 2016, 2010, 2016],
+    ['DBA-FNC26', 2010, 2015, 2010, 2016], ['DAA-HC26', 2012, 2015], ['DAA-HFC26', 2012, 2016], ['DBA-FPC26', 2015, 2016],
+    ['DBA-FNPC26', 2015, 2016]]) {
+    assert.equal(resolveProfile(data, type)?.id, 'serena', type);
+    for (let year = 2009; year <= 2017; year += 1) {
+      const expected = [...(year >= first && year <= last ? [stay] : []), ...(year >= motorFirst && year <= motorLast ? [motor] : [])];
+      const result = select(type, year);
+      assert.equal(result.status, expected.length ? 'candidate' : 'outside-years', type + '/' + year);
+      assert.deepEqual(result.references.map(x => x.id), expected, type + '/' + year);
+    }
+  }
+  assert.deepEqual(select('serena').references.map(x => x.id), [stay, motor]);
+  // Other models of the notice, and the Serena generations before and after, have no row in this profile.
+  for (const name of ['T32', 'NT32', 'HT32', 'HNT32', 'X-Trail', 'エクストレイル', 'M20', 'VM20', 'NV200', 'Y12', 'VY12', 'ME0', 'Landy', 'ランディ',
+    'C25', 'NC25', 'C27', 'GFC27', 'C28']) {
+    assert.equal(resolveProfile(data, name), null, 'must not guess: ' + name);
+  }
+  const en = makeBrief(data, { vehicle: 'DAA-HFC26', year: '2013', market: 'Japan', task: 'buy' }, options);
+  assert.match(en.text, /Notice IDs: 3803/);
+  assert.doesNotMatch(en.text, /Notice IDs: 5268/);
+  assert.match(en.text, /### Not attached[\s\S]*\(notice 5268\)/);
+  // The interim inspection is not the remedy, and the sticker does not prove it.
+  assert.match(en.text, /"Inspected, no problem" is only the interim step/);
+  assert.match(en.text, /A sticker, or a missing one, does not settle the question/);
+  const ja = makeBrief(data, { vehicle: 'DBA-FC26', year: '2011', market: 'Japan', task: 'recall', lang: 'ja' }, options);
+  for (const n of ['3803', '5268']) assert.match(ja.text, new RegExp('届出番号: ' + n));
+  assert.match(ja.text, /「点検済み・問題なし」は暫定の処置にすぎない/);
+  assert.equal(selectReferences(data, { vehicle: 'DAA-HC26', year: '2013', market: 'other' }).references.length, 0);
 });
 test('conflicting exact codes cannot select another variant’s reference', () => {
   for (const lang of ['en', 'ja']) {
@@ -826,7 +860,7 @@ test('a family name with an exact model code reaches the profile that lists the 
   for (const [vehicle, code] of [['Spacia', 'MK32S'], ['Prius', 'ZVW30'], ['Note', 'E13'], ['Corolla', 'MK54S'], ['Honda', 'MK54S'], ['other', 'JF5']]) {
     assert.equal(pick(vehicle, code).status, 'no-profile', `${vehicle} ${code}`);
   }
-  for (const [vehicle, code] of [['Serena', 'HC26'], ['86', 'ZC6'], ['Spacia Base', 'MK54S'], ['N-BOX JF5', 'JF3'], ['stepwgn-rp', 'RK1']]) {
+  for (const [vehicle, code] of [['Serena', 'GC27'], ['86', 'ZC6'], ['Spacia Base', 'MK54S'], ['N-BOX JF5', 'JF3'], ['stepwgn-rp', 'RK1']]) {
     assert.equal(pick(vehicle, code).status, 'code-mismatch', `${vehicle} ${code}`);
   }
   // A code typed as the vehicle still conflicts with a different code.

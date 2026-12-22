@@ -886,3 +886,30 @@ entries:
     files:
       en: toyota-prius-zvw50-engine-wiring.md
       ja: toyota-prius-zvw50-engine-wiring.ja.md
+  - id: nissan-serena-c26-back-door-gas-stay
+    title: Nissan Serena C26 — back door gas stay recall (corroded stay may burst)
+    make: Nissan
+    platform: Serena C26 / FC26 / NC26 / FNC26 / HC26 / HFC26 / FPC26 / FNPC26
+    models: Serena C26, FC26, NC26, FNC26, HC26, HFC26, FPC26, FNPC26 (the recall also lists other Nissan, Suzuki, Mazda and Mitsubishi models)
+    years: 2010-2016 (code-specific subranges)
+    severity: critical
+    tags:
+    - body
+    - back-door
+    - gas-stay
+    - corrosion
+    - recall
+    - minivan
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '3803'
+    source_urls:
+    - https://www.nissan.co.jp/RECALL/DATA/report3803.html
+    - https://www2.mazda.co.jp/service/recall/ra/20160411107/
+    - https://www.nissan.co.jp/RECALL/
+    last_verified: '2026-12-23'
+    files:
+      en: nissan-serena-c26-back-door-gas-stay.md
+      ja: nissan-serena-c26-back-door-gas-stay.ja.md

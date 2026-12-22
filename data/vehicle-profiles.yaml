@@ -152,12 +152,17 @@ profiles:
   - FC26
   - NC26
   - FNC26
+  - HC26
+  - HFC26
+  - FPC26
+  - FNPC26
   market: Japan
   variants:
+  # Outer years of recalls 3803 (all eight codes) and 5268 (C26, FC26, NC26 and FNC26 only).
   - code: C26
     years:
     - 2010
-    - 2012
+    - 2015
   - code: FC26
     years:
     - 2010
@@ -170,8 +175,79 @@ profiles:
     years:
     - 2010
     - 2016
+  - code: HC26
+    years:
+    - 2012
+    - 2015
+  - code: HFC26
+    years:
+    - 2012
+    - 2016
+  - code: FPC26
+    years:
+    - 2015
+    - 2016
+  - code: FNPC26
+    years:
+    - 2015
+    - 2016
   entry_ids:
+  - nissan-serena-c26-back-door-gas-stay
   - nissan-serena-c26-eco-motor-bearing
+  entry_windows:
+    # 3803 rows: from 2010-11-15 (HC26 and HFC26 from July 2012, FPC26 and FNPC26 from 2015-11-10); FC26 to 2012-06-30,
+    # C26, FNC26 and HC26 to 2015-12-25, the others to early January 2016.
+    nissan-serena-c26-back-door-gas-stay:
+    - code: C26
+      years:
+      - 2010
+      - 2015
+    - code: FC26
+      years:
+      - 2010
+      - 2012
+    - code: NC26
+      years:
+      - 2010
+      - 2016
+    - code: FNC26
+      years:
+      - 2010
+      - 2015
+    - code: HC26
+      years:
+      - 2012
+      - 2015
+    - code: HFC26
+      years:
+      - 2012
+      - 2016
+    - code: FPC26
+      years:
+      - 2015
+      - 2016
+    - code: FNPC26
+      years:
+      - 2015
+      - 2016
+    # 5268 rows: C26 and FC26 to 2012-06-30, NC26 to 2016-06-16, FNC26 to 2016-06-17.
+    nissan-serena-c26-eco-motor-bearing:
+    - code: C26
+      years:
+      - 2010
+      - 2012
+    - code: FC26
+      years:
+      - 2010
+      - 2012
+    - code: NC26
+      years:
+      - 2010
+      - 2016
+    - code: FNC26
+      years:
+      - 2010
+      - 2016
 - id: cx5
   label:
     en: Mazda CX-5 KE2 diesel

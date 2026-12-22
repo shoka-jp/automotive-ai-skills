@@ -143,6 +143,22 @@ class Matching(unittest.TestCase):
         self.assertEqual(rw.match_profiles(others, self.profiles), [])
         self.assertEqual(rw.indexed_campaigns(rw.repo_index())['4327'], ['toyota-prius-zvw50-engine-wiring'])
 
+    def test_nissan_3803_rows_match_the_serena_c26_profile_only(self):
+        # Recall 3803 (gas stays of the back door), all eight Serena rows; the other models are not profiled.
+        nissan = lambda code, start, end: {**self.row(code, start, end), 'maker': '日産'}
+        rows = [nissan('DAA-HFC26', '2012-07-04', '2016-01-06'), nissan('DAA-HC26', '2012-07-03', '2015-12-25'),
+                nissan('DBA-FC26', '2010-11-15', '2012-06-30'), nissan('DBA-FNC26', '2010-11-16', '2015-12-25'),
+                nissan('DBA-C26', '2010-11-16', '2015-12-25'), nissan('DBA-NC26', '2010-11-15', '2016-01-06'),
+                nissan('DBA-FPC26', '2015-11-10', '2016-01-06'), nissan('DBA-FNPC26', '2015-11-10', '2016-01-08')]
+        hits = rw.match_profiles(rows, self.profiles)
+        self.assertEqual({(h['profile'], h['code'], h['overlap']) for h in hits}, {('serena', r['code'], True) for r in rows})
+        self.assertEqual(len(hits), 8)
+        others = [nissan('DBA-NT32', '2013-11-22', '2015-12-25'), nissan('DBF-VM20', '2009-04-13', '2015-11-23'),
+                  nissan('DBF-VY12', '2012-05-08', '2015-11-11'), nissan('ZAA-ME0', '2014-10-20', '2016-03-08'),
+                  {**self.row('DAA-HC26', '2012-07-03', '2015-12-25'), 'maker': 'スズキ'}]
+        self.assertEqual(rw.match_profiles(others, self.profiles), [])
+        self.assertEqual(rw.indexed_campaigns(rw.repo_index())['3803'], ['nissan-serena-c26-back-door-gas-stay'])
+
     def test_honda_5823_rows_match_the_six_fuel_pump_profiles(self):
         # Recall 5823 (redo of earlier fuel-pump recall work): the JH2 rows (2018-02 to 2019-04) now fall
         # inside the N-WGN profile; Shuttle, Odyssey and Civic rows are not profiled.

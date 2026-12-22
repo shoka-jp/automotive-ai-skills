@@ -2,7 +2,7 @@
 
 **English** | [日本語](./README.ja.md)
 
-A collection of **41 model-specific issue and verification entries**. Match the platform, production period, and market before using them to inform an AI conversation or a pre-purchase check.
+A collection of **42 model-specific issue and verification entries**. Match the platform, production period, and market before using them to inform an AI conversation or a pre-purchase check.
 
 Each entry is one Markdown file describing one issue on one platform (model/generation/engine). Entries are designed to be pasted into an AI session alongside a skill, or read directly by a buyer or owner.
 
@@ -71,6 +71,7 @@ Japanese-language entries are welcome — use [`TEMPLATE.ja.md`](./TEMPLATE.ja.m
 | [Mazda RX-8, Atenza and CX-7 — repeat recall of the replaced passenger airbag inflator (container may break)](./mazda-rx8-atenza-cx7-airbag-inflator.md) | Japan: SE3P / ER3P / GG3P / GG3S / GGEP / GGES / GY3W / GYEW / GH5AP / GH5AS / GH5AW / GH5FP / GH5FS / GH5FW / GHEFP / GHEFS / GHEFW; 2002-2012 (code-specific subranges only; cars fitted with a Takata inflator with drying agent in an earlier recall) | Critical | [あり](./mazda-rx8-atenza-cx7-airbag-inflator.ja.md) |
 | [Mitsubishi eK Wagon and Nissan Dayz — two engine-computer recalls (brake assistance may be weak or late)](./mitsubishi-ek-nissan-dayz-brake-booster-vacuum.md) | Japan: B33W / B36W / B43W / B46W; 2019-2020 (code-specific subranges only; recalls 4735 and 4956, which also list 16 other eK, Dayz and Roox types) | Critical | [あり](./mitsubishi-ek-nissan-dayz-brake-booster-vacuum.ja.md) |
 | [Toyota Prius ZVW50/ZVW51/ZVW55 — engine-bay wiring recall (short circuit, fire risk)](./toyota-prius-zvw50-engine-wiring.md) | Japan: ZVW50 / ZVW51 / ZVW55; 2015-2018 (code-specific subranges only; the recall also lists the Prius PHV ZVW52 and the C-HR ZYX10) | Critical | [あり](./toyota-prius-zvw50-engine-wiring.ja.md) |
+| [Nissan Serena C26 — back door gas stay recall (corroded stay may burst)](./nissan-serena-c26-back-door-gas-stay.md) | Japan: Serena C26 / FC26 / NC26 / FNC26 / HC26 / HFC26 / FPC26 / FNPC26; 2010-2016 (code-specific subranges only; the recall also lists other Nissan, Suzuki, Mazda and Mitsubishi models) | Critical | [あり](./nissan-serena-c26-back-door-gas-stay.ja.md) |
 
 *(This index is maintained by hand — add your entry to the table in the same PR.)*
 
