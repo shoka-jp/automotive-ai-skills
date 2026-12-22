@@ -161,7 +161,7 @@ null
 ]
 ],
 "expected": {
-"number": "720",
+"number": "改-720",
 "defects": 37,
 "total": 36766,
 "count_check": "ok",

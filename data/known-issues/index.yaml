@@ -157,6 +157,8 @@ entries:
     evidence_type: recall
     campaign_ids:
     - '4361'
+    filed:
+      '4361': '2018-11-01'
     source_urls:
     - https://toyota.jp/recall/2018/1101_1.html
     - https://www.subaru.co.jp/recall/data/18-11-01-01.html
@@ -181,6 +183,8 @@ entries:
     evidence_type: recall
     campaign_ids:
     - '5423'
+    filed:
+      '5423': '2023-12-08'
     source_urls:
     - https://www.honda.co.jp/recall/auto/info/231208_5423.html
     - https://www.mlit.go.jp/report/press/jidosha08_hh_004984.html
@@ -229,6 +233,8 @@ entries:
     evidence_type: recall
     campaign_ids:
     - '4471'
+    filed:
+      '4471': '2019-04-11'
     source_urls:
     - https://www.daihatsu.co.jp/info/recall/99273.htm
     - https://www.mlit.go.jp/common/001289447.pdf
@@ -254,6 +260,8 @@ entries:
     evidence_type: recall
     campaign_ids:
     - '5268'
+    filed:
+      '5268': '2023-01-27'
     source_urls:
     - https://www.nissan.co.jp/RECALL/DATA/report5268.html
     - https://www.recall.caa.go.jp/result/detail.php?rcl=00000030366&screenkbn=03
@@ -280,6 +288,8 @@ entries:
     evidence_type: recall
     campaign_ids:
     - '3997'
+    filed:
+      '3997': '2017-02-23'
     source_urls:
     - https://www2.mazda.co.jp/service/recall/ra/20170217107/
     - https://www.recall.caa.go.jp/result/detail.php?rcl=00000017281&screenkbn=01
@@ -324,6 +334,8 @@ entries:
     evidence_type: recall
     campaign_ids:
     - '3905'
+    filed:
+      '3905': '2016-10-12'
     source_urls:
     - https://toyota.jp/recall/2016/1012.html
     - https://www.mlit.go.jp/report/press/jidosha08_hh_002409.html
@@ -347,6 +359,8 @@ entries:
     evidence_type: recall
     campaign_ids:
     - '5423'
+    filed:
+      '5423': '2023-12-08'
     source_urls:
     - https://www.honda.co.jp/recall/auto/info/231208_5423.html
     - https://www.mlit.go.jp/report/press/jidosha08_hh_005150.html
@@ -371,6 +385,8 @@ entries:
     evidence_type: recall
     campaign_ids:
     - '5423'
+    filed:
+      '5423': '2023-12-08'
     source_urls:
     - https://www.honda.co.jp/recall/auto/info/231208_5423.html
     - https://www.mlit.go.jp/report/press/jidosha08_hh_005150.html
@@ -395,6 +411,8 @@ entries:
     evidence_type: recall
     campaign_ids:
     - '5423'
+    filed:
+      '5423': '2023-12-08'
     source_urls:
     - https://www.honda.co.jp/recall/auto/info/231208_5423.html
     - https://www.mlit.go.jp/report/press/jidosha08_hh_005150.html
@@ -419,6 +437,8 @@ entries:
     evidence_type: recall
     campaign_ids:
     - '5423'
+    filed:
+      '5423': '2023-12-08'
     source_urls:
     - https://www.honda.co.jp/recall/auto/info/231208_5423.html
     - https://www.mlit.go.jp/report/press/jidosha08_hh_005150.html
@@ -443,6 +463,8 @@ entries:
     evidence_type: recall
     campaign_ids:
     - '5423'
+    filed:
+      '5423': '2023-12-08'
     source_urls:
     - https://www.honda.co.jp/recall/auto/info/231208_5423.html
     - https://www.mlit.go.jp/report/press/jidosha08_hh_005150.html
@@ -469,6 +491,8 @@ entries:
     evidence_type: recall
     campaign_ids:
     - '5416'
+    filed:
+      '5416': '2023-11-22'
     source_urls:
     - https://toyota.jp/recall/2023/1122_2.html
     - https://www.mlit.go.jp/report/press/content/001709337.pdf
@@ -494,6 +518,8 @@ entries:
     evidence_type: recall
     campaign_ids:
     - '5843'
+    filed:
+      '5843': '2026-07-09'
     source_urls:
     - https://www.suzuki.co.jp/recall/car/2026/0709/
     - https://www.mlit.go.jp/report/press/content/002010778.pdf
@@ -519,6 +545,8 @@ entries:
     evidence_type: recall
     campaign_ids:
     - '5635'
+    filed:
+      '5635': '2025-04-03'
     source_urls:
     - https://www.suzuki.co.jp/recall/car/2025/0403a/
     - https://www.mlit.go.jp/report/press/content/001881653.pdf
@@ -544,6 +572,8 @@ entries:
     evidence_type: recall
     campaign_ids:
     - '5491'
+    filed:
+      '5491': '2024-06-13'
     source_urls:
     - https://www.suzuki.co.jp/recall/car/2024/0613/
     - https://www.mlit.go.jp/report/press/content/001748438.pdf
@@ -569,6 +599,8 @@ entries:
     evidence_type: recall
     campaign_ids:
     - '5350'
+    filed:
+      '5350': '2023-07-14'
     source_urls:
     - https://www.nissan.co.jp/RECALL/DATA/report5350.html
     - https://www.mlit.go.jp/report/press/content/001619790.pdf
@@ -596,6 +628,8 @@ entries:
     evidence_type: recall
     campaign_ids:
     - '5351'
+    filed:
+      '5351': '2023-07-14'
     source_urls:
     - https://www.nissan.co.jp/RECALL/DATA/report5351.html
     - https://www.mlit.go.jp/report/press/content/001619804.pdf
@@ -623,6 +657,8 @@ entries:
     evidence_type: recall
     campaign_ids:
     - '5352'
+    filed:
+      '5352': '2023-07-14'
     source_urls:
     - https://www.nissan.co.jp/RECALL/DATA/report5352.html
     - https://www.mlit.go.jp/report/press/content/001705894.pdf
@@ -649,6 +685,8 @@ entries:
     evidence_type: recall
     campaign_ids:
     - '5613'
+    filed:
+      '5613': '2025-01-31'
     source_urls:
     - https://www.honda.co.jp/recall/auto/info/250131_5613.html
     - https://www.mlit.go.jp/report/press/content/001859967.pdf
@@ -672,6 +710,8 @@ entries:
     evidence_type: recall
     campaign_ids:
     - '5823'
+    filed:
+      '5823': '2026-05-28'
     source_urls:
     - https://www.honda.co.jp/recall/auto/info/260528_5823.html
     - https://www.mlit.go.jp/report/press/content/002002842.pdf
@@ -695,6 +735,8 @@ entries:
     evidence_type: recall
     campaign_ids:
     - '5667'
+    filed:
+      '5667': '2025-06-19'
     source_urls:
     - https://www.honda.co.jp/recall/auto/info/250619_5667.html
     - https://www.mlit.go.jp/report/press/content/001895222.pdf
@@ -720,6 +762,8 @@ entries:
     campaign_ids:
     - '4994'
     - '5434'
+    filed:
+      '5434': '2024-01-26'
     source_urls:
     - https://www.subaru.co.jp/pdf/recall/2024_0126_1r_2024-01-22-110344_2024-02-02-113531.pdf
     - https://toyota.jp/recall/2024/0126.html
@@ -748,6 +792,8 @@ entries:
     evidence_type: recall
     campaign_ids:
     - '5927'
+    filed:
+      '5927': '2026-12-10'
     source_urls:
     - https://www.honda.co.jp/recall/auto/info/261210_5927.html
     - https://www.mlit.go.jp/report/press/content/002049652.pdf
@@ -773,6 +819,8 @@ entries:
     evidence_type: recall
     campaign_ids:
     - '5912'
+    filed:
+      '5912': '2026-12-03'
     source_urls:
     - https://recall.mitsubishi-motors.co.jp/Recall/displayselect.do?orderno=15912
     - https://www.nissan.co.jp/RECALL/DATA/report5912.html
@@ -801,6 +849,8 @@ entries:
     evidence_type: recall
     campaign_ids:
     - '5910'
+    filed:
+      '5910': '2026-11-26'
     source_urls:
     - https://www.subaru.co.jp/recall/data/26-11-26.html
     - https://www.mlit.go.jp/report/press/content/002047589.pdf
@@ -826,6 +876,8 @@ entries:
     evidence_type: recall
     campaign_ids:
     - '5920'
+    filed:
+      '5920': '2026-12-10'
     source_urls:
     - https://www2.mazda.co.jp/service/recall/ra/20261208001/
     - https://www2.mazda.co.jp/service/recall/oa/20170918004/
@@ -854,6 +906,9 @@ entries:
     campaign_ids:
     - '4735'
     - '4956'
+    filed:
+      '4735': '2020-04-16'
+      '4956': '2021-05-27'
     source_urls:
     - https://recall.mitsubishi-motors.co.jp/Recall/displayselect.do?orderno=14735
     - https://www.nissan.co.jp/RECALL/DATA/report4735.html
@@ -882,6 +937,8 @@ entries:
     evidence_type: recall
     campaign_ids:
     - '4327'
+    filed:
+      '4327': '2018-09-05'
     source_urls:
     - https://toyota.jp/recall/2018/0905.html
     - https://www.toyota.co.jp/jpn/auto/recall/shikibetsu.html
@@ -908,6 +965,8 @@ entries:
     evidence_type: recall
     campaign_ids:
     - '3803'
+    filed:
+      '3803': '2016-04-14'
     source_urls:
     - https://www.nissan.co.jp/RECALL/DATA/report3803.html
     - https://www2.mazda.co.jp/service/recall/ra/20160411107/
@@ -935,6 +994,8 @@ entries:
     evidence_type: recall
     campaign_ids:
     - '3877'
+    filed:
+      '3877': '2016-09-01'
     source_urls:
     - https://www2.mazda.co.jp/service/recall/ra/20160901221/
     - https://www2.mazda.co.jp/service/recall/oa/20260227001/
@@ -961,6 +1022,8 @@ entries:
     evidence_type: recall
     campaign_ids:
     - '5379'
+    filed:
+      '5379': '2023-09-28'
     source_urls:
     - https://www.nissan.co.jp/RECALL/DATA/report5379.html
     - https://www.suzuki.co.jp/recall/car/2023/0928/
@@ -989,6 +1052,8 @@ entries:
     evidence_type: recall
     campaign_ids:
     - '4045'
+    filed:
+      '4045': '2017-06-01'
     source_urls:
     - https://www2.mazda.co.jp/service/recall/ra/20170601106/
     - https://www2.mazda.co.jp/service/recall/ra/20170531107/
@@ -1016,6 +1081,8 @@ entries:
     evidence_type: recall
     campaign_ids:
     - '3992'
+    filed:
+      '3992': '2017-02-23'
     source_urls:
     - https://www.suzuki.co.jp/recall/car/2017/0223/
     - https://www.suzuki.co.jp/recall/check/
@@ -1044,6 +1111,8 @@ entries:
     evidence_type: improvement_measure
     campaign_ids:
     - 改-711
+    filed:
+      改-711: '2025-01-31'
     source_urls:
     - https://www.honda.co.jp/recall/auto/info/250131_711.html
     - https://www.honda.co.jp/recall/auto/info/260331.html
@@ -1071,6 +1140,8 @@ entries:
     evidence_type: recall
     campaign_ids:
     - '5269'
+    filed:
+      '5269': '2023-01-27'
     source_urls:
     - https://www.nissan.co.jp/RECALL/DATA/report5269.html
     - https://www.suzuki.co.jp/recall/car/2023/0127b/
@@ -1098,6 +1169,9 @@ entries:
     campaign_ids:
     - '3916'
     - '5013'
+    filed:
+      '3916': '2016-10-27'
+      '5013': '2021-09-24'
     source_urls:
     - https://www2.mazda.co.jp/service/recall/ra/20161024107/
     - https://www2.mazda.co.jp/service/recall/ra/20210915001/
@@ -1126,6 +1200,9 @@ entries:
     campaign_ids:
     - '3765'
     - '3162'
+    filed:
+      '3765': '2016-03-03'
+      '3162': '2013-06-06'
     source_urls:
     - https://www.suzuki.co.jp/about/recall/2016/0303/
     - https://www.suzuki.co.jp/about/recall/2013/0606/index.html
@@ -1155,6 +1232,8 @@ entries:
     evidence_type: recall
     campaign_ids:
     - '2673'
+    filed:
+      '2673': '2010-12-09'
     source_urls:
     - https://www.suzuki.co.jp/about/recall/2010/1209a/index.html
     - https://www.suzuki.co.jp/recall/check/
@@ -1184,6 +1263,8 @@ entries:
     evidence_type: recall
     campaign_ids:
     - '4154'
+    filed:
+      '4154': '2018-01-18'
     source_urls:
     - https://www.suzuki.co.jp/recall/car/2018/0118/
     - https://www.suzuki.co.jp/recall/check/
@@ -1214,6 +1295,12 @@ entries:
     - '3769'
     - '4594'
     - '4595'
+    filed:
+      '3580': '2015-05-22'
+      '3585': '2015-06-04'
+      '3769': '2016-02-19'
+      '4594': '2019-10-31'
+      '4595': '2019-10-31'
     source_urls:
     - https://www2.mazda.co.jp/service/recall/ra/20150604213/
     - https://www2.mazda.co.jp/service/recall/ra/20191029001/

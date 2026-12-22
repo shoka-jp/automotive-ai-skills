@@ -66,6 +66,26 @@ try {
     // The 2019 JF3 sample attaches the fuel-pump (5423), EGR (5613) and fuel-pump rework (5823) recalls.
     // Wrong-packing recall 5667 lists JF4 rows only, so it is named in the text but gets no card.
     assert.equal(await page.locator('.reference-card').count(), 3);
+    // The overview above names each of them with its filing date, the newest first, and a tap leads to its card.
+    const lines = page.locator('#overview li a');
+    assert.deepEqual(await lines.locator('strong').allTextContents(), lang === 'ja'
+      ? ['リコール 5823（2026年5月28日届出）', 'リコール 5613（2025年1月31日届出）', 'リコール 5423（2023年12月8日届出）']
+      : ['Recall 5823 (filed 2026-05-28)', 'Recall 5613 (filed 2025-01-31)', 'Recall 5423 (filed 2023-12-08)']);
+    assert.equal(await page.locator('#overview h3').textContent(), lang === 'ja' ? '確認したいリコールなど（新しい順）' : 'Recalls and other notices to ask about (newest first)');
+    await page.setViewportSize({ width: 390, height: 844 });
+    await lines.last().click();
+    const card = page.locator('.reference-card').last();
+    assert.equal(await card.evaluate(node => document.activeElement === node), true, 'The keyboard position moves to the card');
+    await page.waitForFunction(() => {
+      const rect = [...document.querySelectorAll('.reference-card')].at(-1).getBoundingClientRect();
+      return rect.top >= 0 && rect.top < window.innerHeight / 2;
+    }, null, { timeout: 5000 });
+    assert.match(await card.locator('.small').textContent(), lang === 'ja' ? /^届出番号：5423（2023年12月8日届出） · / : /^Notice IDs: 5423 \(filed 2023-12-08\) · /);
+    assert.equal(await page.getByRole('article', { name: await card.locator('h3').textContent() }).count(), 1, 'A screen reader names the card');
+    await page.goBack();
+    assert.equal(await lines.last().evaluate(node => document.activeElement === node), true, 'Back returns the keyboard position to the line');
+    assert.equal(await page.locator('#result').isVisible(), true, 'The brief stays open');
+    await page.setViewportSize({ width: 1365, height: 1000 });
     assert.ok((await page.locator('#output').inputValue()).includes('5823'));
     assert.ok((await page.locator('#output').inputValue()).includes(lang === 'ja' ? '（届出番号 5667）' : '(notice 5667)'));
     assert.match(await page.locator('#reference-count').textContent(), lang === 'ja' ? /別の型式・年の1件/ : /1 for other codes\/years/);
@@ -145,6 +165,7 @@ try {
     await page.selectOption('#market', 'other');
     await page.click('#generate');
     assert.equal(await page.locator('.reference-card').count(), 0);
+    assert.equal(await page.locator('#overview').textContent(), '');
     assert.ok(!(await page.locator('#output').inputValue()).includes('5423'));
     assert.equal(await page.locator('#references a').count(), 0, 'Japanese recall lists do not fit a car from another market');
     await page.selectOption('#vehicle', 'other');
@@ -198,6 +219,17 @@ try {
     await page.click('#generate');
     assert.equal(await page.locator('.reference-card').count(), 1);
     assert.ok((await page.locator('#output').inputValue()).includes('5843'));
+    // Of an entry with several notices the page shows only those that can apply to the car, and names the others as such.
+    await page.selectOption('#vehicle', 'rx8-se3p');
+    await page.fill('#year', '2005');
+    await page.click('#generate');
+    assert.deepEqual(await page.locator('#overview li strong').allTextContents(), lang === 'ja'
+      ? ['リコール 5920（2026年12月10日届出）', 'リコール 4045（2017年6月1日届出）', 'リコール 3916（2016年10月27日届出）', 'リコール 3585（2015年6月4日届出）']
+      : ['Recall 5920 (filed 2026-12-10)', 'Recall 4045 (filed 2017-06-01)', 'Recall 3916 (filed 2016-10-27)', 'Recall 3585 (filed 2015-06-04)']);
+    const small = await page.locator('.reference-card').last().locator('.small').allTextContents();
+    assert.match(small[0], /3585/);
+    assert.doesNotMatch(small[0], /3580|3769|4594|4595/);
+    assert.equal(small[1], (lang === 'ja' ? 'この資料のほかの届出（別の車や製造時期が対象）：' : 'Other notices in this entry, for other cars or build dates: ') + '3580, 3769, 4594, 4595');
     // A profile with several notices shows one card per notice.
     await page.selectOption('#vehicle', 'serena-c27-epower');
     await page.selectOption('#code', 'HFC27');
@@ -250,6 +282,7 @@ try {
     assert.equal(await page.locator('#output').inputValue(), '');
     assert.equal(await page.locator('#checklist-output').inputValue(), '');
     assert.equal(await page.locator('#print-output').textContent(), '');
+    assert.equal(await page.locator('#overview').textContent(), '');
     assert.equal(await page.locator('#result').isVisible(), false);
   }
   // The prepared date is the visitor's local date: 01:30 on 29 November in Tokyo is still 28 November in UTC.

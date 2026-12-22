@@ -4,7 +4,7 @@
 
 ## Scope
 
-- **Vehicles:** <models and generations affected>
+- **Vehicles:** <models and generations affected; a recall or similar notice with its number and filing date, like “recall 3765 (filed 2016-03-03)”>
 - **Engines/components:** <engine codes, transmission codes, part families>
 - **Production window:** <years or VIN/production ranges, as precisely as known>
 - **Markets:** <regions where this applies, if known to differ>

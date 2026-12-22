@@ -46,7 +46,7 @@ Example prompt for an evidence-based check:
 
 ## Sources
 
-- [Daihatsu: Move/Tanto/Wake/HiJet Caddie recall, 2019-04-11 (4471)](https://www.daihatsu.co.jp/info/recall/99273.htm)
+- [Daihatsu: Move/Tanto/Wake/HiJet Caddie recall 4471, 2019-04-11](https://www.daihatsu.co.jp/info/recall/99273.htm)
 - [MLIT: English summary of recall 4471](https://www.mlit.go.jp/common/001289447.pdf)
 
 Sources checked: 2026-10-30. Recheck notices and schedules when using this entry. The buyer checklist is this project’s verification workflow, not a reproduction of a factory inspection procedure.

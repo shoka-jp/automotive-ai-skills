@@ -198,7 +198,9 @@ class Matching(unittest.TestCase):
         campaigns = rw.indexed_campaigns(rw.repo_index())
         self.assertEqual(campaigns['改-711'], ['honda-nbox-jf5-jf6-vsa-brake-program'])
         self.assertNotIn('711', campaigns)
-        self.assertEqual(rw.header_from_tables([[['改善対策届出番号', '改-711']]])['number'], '改-711')
+        self.assertEqual(rw.header_from_tables([[['改善対策届出番号', '７１１']]])['number'], '改-711')  # as in the PDF
+        self.assertEqual(rw.header('改善対策届出番号 ７１１')['number'], '改-711')
+        self.assertEqual(rw.header_from_tables([[['リコール届出番号', '７１１']]])['number'], '711')
 
     def test_subaru_5434_rows_match_only_the_profiled_codes(self):
         # Recall 5434 (low-pressure fuel pump), filed by Subaru: the 86 rows are Toyota's, the others Subaru's.
@@ -782,7 +784,7 @@ class FakeSite:
             number = int(name[-11:-5])
             notice = self.pages[number]
             link = '' if notice['pdf'] is False else f'<a href="/report/press/content/{number}.pdf">リコール届出一覧表</a>'
-            page = f"<title>{notice['title']}</title><div id=\"contents\">{notice['date']:%Y年%m月%d日} {link}</div>"
+            page = f"<title>{notice['title']}</title><div id=\"contents\"><h2>{notice['title']}</h2>{notice['date']:%Y年%m月%d日} {link}</div>"
         else:
             return name[:-4].encode(), 'application/pdf'
         return page.encode(), 'text/html; charset=utf-8'
@@ -794,13 +796,13 @@ class FakeSite:
         return pdf
 
 
-def pdf(number, *rows, total=None, text='', blank_pages=0):
+def pdf(number, *rows, total=None, text='', blank_pages=0, kind='リコール'):
     """A notice table; a row is maker, type, production year and count."""
     cars = [['車名', '型式', '通称名', '車台番号の範囲\n及び製作期間', '台数', '備考']]
     cars += [[maker, code, '', f'{rw.code_of(code)}-1000001 ～ {rw.code_of(code)}-1009999\n{year}年2月2日 ～ {year}年6月12日', str(count), '']
              for maker, code, year, count in rows]
     total = sum(count for *_, count in rows) if total is None else total
-    tables = [[['リコール届出番号', str(number)]], cars + [['', f'（計{len(rows)}型式）', '', '', f'（計{total}台）', '']]] if rows else []
+    tables = [[[f'{kind}届出番号', str(number)]], cars + [['', f'（計{len(rows)}型式）', '', '', f'（計{total}台）', '']]] if rows else []
     lines = [' '.join(cell or '' for cell in row) for table in tables for row in table]
     return {'text': '\n'.join(lines + [text]), 'tables': tables, 'blank_pages': blank_pages}
 
@@ -886,6 +888,30 @@ class NothingForgotten(unittest.TestCase):
         digest = self.week('2026-12-28')
         self.assertEqual(list(digest), [self.DECIDE])
         self.assertIn('Honda N-BOX JF5/JF6 — **JF6** years unknown, see the PDF, our data covers 2023–2024 (profile `nbox-jf5`)', digest[self.DECIDE])
+
+    def test_an_improvement_measure_is_known_by_its_own_number(self):
+        # Honda's improvement measure 711 (改善対策): its PDF states only the digits, as recalls do, but the two
+        # have separate numberings, and the index has 改-711. Titles as on the ministry's pages.
+        cars = [('ホンダ', '6BA-JF6', 2026, 100)]
+        self.site.add(5361, '2026-12-17', '改善対策の届出について（ホンダ　N-BOX　他）', pdf('７１１', *cars, kind='改善対策'))
+        [(heading, text)] = self.week('2026-12-21').items()
+        self.assertEqual(heading, self.DECIDE)
+        self.assertIn('**改-711** · 2026-12-17 · 改善対策の届出について(ホンダ N-BOX 他) · improvement measure · ', text)
+        # The decision stays open for a recall with the same digits, and ends with an entry about the measure.
+        self.index = [{'id': 'a-recall', 'campaign_ids': ['711']}]
+        self.assertIn('**改-711** · 2026-12-17 · still open: ', self.next_digest(6000, '2026-12-28'))
+        self.index = [{'id': 'the-measure', 'campaign_ids': ['改-711']}]
+        self.assertIsNone(self.next_digest(6001, '2027-01-04'))
+        # Later notices: the entry covers the measure and its correction, but not the recall.
+        self.github, self.site = FakeGitHub(), FakeSite()
+        self.site.add(7001, '2027-01-14', '改善対策の届出について（ホンダ　N-BOX　他）', pdf('７１１', *cars, kind='改善対策'))
+        self.site.add(7002, '2027-01-14', 'リコールの届出について（ホンダ　N-BOX　他）', pdf('７１１', *cars))
+        self.site.add(7003, '2027-01-14', '改善対策届出番号７１１に係る訂正報告について', pdf('', *cars, kind='改善対策'))
+        digest = self.week('2027-01-18')
+        self.assertIn('- [ ] **711** · ', digest[self.DECIDE])
+        self.assertIn('- **改-711** · ', digest['Already covered by an entry, nothing to decide'])
+        [issue] = self.github.own_issues()
+        self.assertTrue(issue['title'].endswith('— correction to the-measure'), issue['title'])
 
     def test_the_monthly_list_of_small_recalls_is_searched(self):
         entry = '5921 会社名 ホンダ 型式 ZAA-RM7 INSIGHT 12台'

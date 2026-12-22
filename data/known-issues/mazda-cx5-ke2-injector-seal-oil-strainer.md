@@ -4,7 +4,7 @@
 
 ## Scope
 
-- **Vehicles:** Diesel CX-5 LDA-KE2FW/KE2AW, specifically item (1) of recall 3997. Do not assume all vehicles listed for its five issues need this particular repair.
+- **Vehicles:** Diesel CX-5 LDA-KE2FW/KE2AW, specifically item (1) of recall 3997 (filed 2017-02-23). Do not assume all vehicles listed for its five issues need this particular repair.
 - **Engines/components:** Injector mounting/sealing, engine-oil contamination, and oil strainer.
 - **Production window:** The CX-5 campaign envelope is KE2FW 2012-02-13 to 2016-11-16 and KE2AW 2012-02-17 to 2016-11-16. The item (1) subset requires separate manufacturer confirmation.
 - **Markets:** Japan. This entry does not extend the claim to gasoline CX-5s, KF-generation vehicles, or overseas campaigns.
