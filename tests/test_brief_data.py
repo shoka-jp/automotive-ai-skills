@@ -69,6 +69,18 @@ class Windows(unittest.TestCase):
         with self.assertRaisesRegex(AssertionError, 'no reference applies to BB2 2012'):
             builder.check_entry_windows(alone, INDEX)
 
+    def test_a_window_starts_and_ends_in_a_production_year_and_may_span_a_gap(self):
+        def check(first, last):
+            gap = {'id': 'gap', 'variants': [rows('AA1', 2012, 2013), rows('AA1', 2017, 2019), rows('BB2', 2014, 2016)],
+                   'entry_ids': ['one', 'none'], 'entry_windows': {'one': [rows('AA1', first, last)]}}
+            builder.check_entry_windows(gap, INDEX)
+        for first, last in ((2012, 2013), (2012, 2019), (2013, 2017)):
+            check(first, last)
+        # The years of another code do not count.
+        for first, last in ((2012, 2014), (2012, 2016), (2014, 2019), (2011, 2013), (2017, 2020)):
+            with self.assertRaisesRegex(AssertionError, 'outside the profile variants'):
+                check(first, last)
+
     def test_the_bundle_adds_the_windows_of_each_notice_and_keeps_the_plain_list(self):
         source = profile(one=[rows('AA1', 2010, 2012)],
                          two={9002: [rows('AA1', 2010, 2013), rows('BB2', 2012, 2012)], '9003': [rows('AA1', 2012, 2012), rows('BB2', 2012, 2015)]})

@@ -617,6 +617,15 @@
               2013
             ]
           }
+        ],
+        "subaru-low-pressure-fuel-pump": [
+          {
+            "code": "ZN6",
+            "years": [
+              2012,
+              2019
+            ]
+          }
         ]
       }
     },
