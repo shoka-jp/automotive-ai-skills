@@ -3,8 +3,9 @@ export const SITE = 'https://shoka-jp.github.io/automotive-ai-skills/';
 export const REPO = 'https://github.com/shoka-jp/automotive-ai-skills';
 
 // Japanese emissions/type prefixes printed before the chassis code (DBA-, 5BA-, 6AA-, 5BD-, ...).
-// Explicit three-character forms only, so names such as HR-V or CX-5 are never stripped.
-const TYPE_PREFIX = /^(?:DBA|CBA|ABA|DAA|LDA|HBD|EBD|[3-6](?:BA|AA|DA|BD))[-‐‑–—－]/i;
+// Explicit forms only, so names such as HR-V or CX-5 are never stripped. The two-letter prefixes of
+// older cars (LA-SE3P, UA-GG3P) count only before a letter: LA-600S still means the Daihatsu LA600S.
+const TYPE_PREFIX = /^(?:DBA|CBA|ABA|DAA|LDA|HBD|EBD|[3-6](?:BA|AA|DA|BD)|[LU]A(?=[-‐‑–—－][A-Z]))[-‐‑–—－]/i;
 
 export function normalize(value) {
   return String(value ?? '').normalize('NFKC').toLowerCase().replace(/[\s_‐‑–—-]+/g, '');

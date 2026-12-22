@@ -166,6 +166,27 @@ class Matching(unittest.TestCase):
         self.assertEqual(rw.match_profiles(others, self.profiles), [])
         self.assertEqual(rw.indexed_campaigns(rw.repo_index())['5434'], ['subaru-low-pressure-fuel-pump'])
 
+    def test_mazda_5920_rows_match_the_profile_of_their_code(self):
+        # Recall 5920: first and last production date of each code over all 26 rows of the notice.
+        built = {'SE3P': ('2003-02-17', '2012-06-22'), 'ER3P': ('2006-10-19', '2009-07-24'),
+                 'GG3P': ('2002-03-05', '2007-11-07'), 'GG3S': ('2002-04-15', '2007-11-15'), 'GGEP': ('2002-03-22', '2007-11-16'),
+                 'GGES': ('2002-04-16', '2007-11-15'), 'GY3W': ('2002-05-18', '2007-11-13'), 'GYEW': ('2002-05-28', '2007-11-13'),
+                 'GH5AP': ('2008-01-15', '2009-12-11'), 'GH5AS': ('2008-01-15', '2009-12-16'), 'GH5AW': ('2008-01-15', '2009-12-16'),
+                 'GH5FP': ('2007-12-20', '2009-12-18'), 'GH5FS': ('2007-12-12', '2009-12-18'), 'GH5FW': ('2007-12-13', '2009-12-18'),
+                 'GHEFP': ('2007-12-13', '2009-12-18'), 'GHEFS': ('2007-12-20', '2009-12-18'), 'GHEFW': ('2007-12-19', '2009-12-17')}
+        mazda = lambda code, start, end: {**self.row(code, start, end), 'maker': 'マツダ'}
+        hits = rw.match_profiles([mazda(f'DBA-{code}', *period) for code, period in built.items()], self.profiles)
+        generation = lambda code: {'SE3P': 'rx8-se3p', 'ER3P': 'cx7-er3p'}.get(code, 'atenza-gh' if code.startswith('GH') else 'atenza-gg-gy')
+        self.assertEqual({(h['profile'], h['code'], h['overlap']) for h in hits}, {(generation(code), code, True) for code in built})
+        # The profile years are exactly the years of the rows.
+        self.assertEqual({h['code']: h['profile_years'] for h in hits},
+                         {code: [[int(start[:4]), int(end[:4])]] for code, (start, end) in built.items()})
+        # Two-letter prefixes of older cars, and codes of another generation or maker.
+        self.assertEqual([h['code'] for h in rw.match_profiles([mazda('LA-SE3P', '2003-02-17', '2012-06-22')], self.profiles)], ['SE3P'])
+        self.assertEqual(rw.match_profiles([mazda('LDA-GJ2FP', '2012-11-01', '2014-01-01')], self.profiles), [])
+        self.assertEqual(rw.match_profiles([{**self.row('DBA-SE3P', '2008-01-01', '2008-12-31'), 'maker': 'スバル'}], self.profiles), [])
+        self.assertEqual(rw.indexed_campaigns(rw.repo_index())['5920'], ['mazda-rx8-atenza-cx7-airbag-inflator'])
+
     def test_same_code_from_another_maker_is_not_a_match(self):
         subaru_gk3 = {**self.row('5AA-GK3', '2018-01-01', '2020-01-01'), 'maker': 'スバル'}
         self.assertEqual(rw.match_profiles([subaru_gk3], self.profiles), [])

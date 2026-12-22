@@ -545,6 +545,60 @@ test('Subaru recall 5910 (belt tensioner of e-BOXER cars) follows the type codes
   assert.doesNotMatch(ja.text, /届出番号: 5434/);
   assert.equal(selectReferences(data, { vehicle: '5AA-SKE', year: '2021', market: 'other' }).references.length, 0);
 });
+test('Mazda recall 5920 (passenger airbag inflators fitted in earlier recalls) covers every listed type', () => {
+  const entry = 'mazda-rx8-atenza-cx7-airbag-inflator';
+  const select = (vehicle, year, code) => selectReferences(data, { vehicle, code, year: year && String(year), market: 'Japan' });
+  const types = (codes, prefixes) => codes.flatMap(code => prefixes.map(p => `${p}-${code}`));
+  const cases = [
+    ...types(['SE3P'], ['LA', 'ABA', 'CBA']).map(t => ['rx8-se3p', t, 2003, 2012]), ['cx7-er3p', 'CBA-ER3P', 2006, 2009],
+    ...types(['GG3P', 'GG3S', 'GGEP', 'GGES', 'GY3W', 'GYEW'], ['LA', 'UA', 'DBA']).map(t => ['atenza-gg-gy', t, 2002, 2007]),
+    ...types(['GGEP', 'GGES', 'GY3W', 'GYEW'], ['CBA']).map(t => ['atenza-gg-gy', t, 2002, 2007]),
+    ...types(['GH5AP', 'GH5AS', 'GH5AW'], ['CBA', 'DBA']).map(t => ['atenza-gh', t, 2008, 2009]),
+    ...types(['GH5FP', 'GH5FS', 'GH5FW', 'GHEFP', 'GHEFS', 'GHEFW'], ['DBA']).map(t => ['atenza-gh', t, 2007, 2009]),
+  ];
+  assert.equal(cases.length, 38, 'the notice counts 38 types');
+  for (const [profile, type, first, last] of cases) {
+    for (const value of [type, type.split('-')[1]]) assert.equal(resolveProfile(data, value)?.id, profile, value);
+    for (const year of [first, last]) {
+      assert.deepEqual(select(type, year).references.map(x => x.id), [entry], type + '/' + year);
+      assert.equal(select(profile, year, type).status, 'candidate', type + '/' + year);
+    }
+    for (const year of [first - 1, last + 1]) assert.equal(select(type, year).status, 'outside-years', type + '/' + year);
+  }
+  // RX-8 and CX-7 had one generation; Atenza needs a code, because the later GJ generation is not listed.
+  for (const [name, profile] of [['RX-8', 'rx8-se3p'], ['RX8', 'rx8-se3p'], ['CX-7', 'cx7-er3p'], ['CX-5', 'cx5']]) {
+    assert.equal(resolveProfile(data, name)?.id, profile, name);
+  }
+  for (const name of ['Atenza', 'アテンザ', 'Mazda', 'Mazda6', 'RX-7', 'FD3S', 'GJ2FP', 'DBA-GJ5FP', 'GH3', 'GH8']) {
+    assert.equal(resolveProfile(data, name), null, 'must not guess: ' + name);
+  }
+  assert.equal(select('アテンザ', 2008, 'DBA-GH5FS').profile.id, 'atenza-gh');
+  assert.equal(select('Mazda Atenza', 2004, 'UA-GY3W').profile.id, 'atenza-gg-gy');
+  assert.equal(select('Atenza', 2013, 'GJ2FP').status, 'no-profile');
+  assert.equal(select('atenza-gh', 2008, 'DBA-GY3W').status, 'code-mismatch');
+  const en = makeBrief(data, { vehicle: 'RX-8', year: '2008', market: 'Japan', task: 'buy' }, options);
+  assert.match(en.text, /Notice IDs: 5920/);
+  // The earlier Takata work is what this recall is about, so a buyer must not take it as the answer.
+  assert.match(en.text, /covers cars whose passenger airbag inflator was replaced in an earlier recall/);
+  assert.match(en.text, /"The Takata recall was done" is not an answer here/);
+  const ja = makeBrief(data, { vehicle: 'UA-GG3S', year: '2004', market: 'Japan', task: 'recall', lang: 'ja' }, options);
+  assert.match(ja.text, /届出番号: 5920/);
+  assert.match(ja.text, /タカタ製の乾燥剤入り/);
+  assert.match(ja.text, /「実施済み」/);
+  assert.equal(selectReferences(data, { vehicle: 'RX-8', year: '2008', market: 'other' }).references.length, 0);
+});
+test('two-letter type prefixes of older cars are read, but only before a letter', () => {
+  // Notice 5920 lists LA-SE3P and UA-GG3P. The code field used to answer that such a code does not match.
+  for (const value of ['LA-SE3P', 'la-se3p', 'ＬＡ－ＳＥ３Ｐ']) {
+    assert.equal(resolveProfile(data, value)?.id, 'rx8-se3p', value);
+    assert.equal(selectReferences(data, { vehicle: 'rx8-se3p', code: value, year: '2004', market: 'Japan' }).status, 'candidate', value);
+  }
+  assert.equal(selectReferences(data, { vehicle: 'UA-GG3P', code: 'LA-GG3S', market: 'Japan' }).status, 'conflicting-codes');
+  // The Daihatsu LA600S written with a hyphen keeps its meaning.
+  for (const value of ['LA600S', 'LA-600S', 'DBA-LA600S']) assert.equal(resolveProfile(data, value)?.id, 'tanto', value);
+  assert.equal(selectReferences(data, { vehicle: 'tanto', code: 'LA-610S', year: '2015', market: 'Japan' }).status, 'candidate');
+  for (const value of ['LA', 'LA-', 'UA-', 'LA-Festa']) assert.equal(resolveProfile(data, value), null, value);
+});
 test('Sienta 170 and Suzuki kei profiles keep recall-row windows and every type prefix', () => {
   const cases = [
     ...['NSP170G', 'NSP172G', 'NCP175G'].flatMap(code => ['DBA', '5BA', '3BA'].map(p => ['sienta-170', `${p}-${code}`, 2015, 2021])),

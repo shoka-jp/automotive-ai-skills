@@ -805,3 +805,28 @@ entries:
     files:
       en: subaru-e-boxer-belt-tensioner.md
       ja: subaru-e-boxer-belt-tensioner.ja.md
+  - id: mazda-rx8-atenza-cx7-airbag-inflator
+    title: Mazda RX-8, Atenza and CX-7 — repeat recall of the replaced passenger airbag inflator (container may break)
+    make: Mazda
+    platform: SE3P / ER3P / GG3P / GG3S / GGEP / GGES / GY3W / GYEW / GH5AP / GH5AS / GH5AW / GH5FP / GH5FS / GH5FW / GHEFP / GHEFS / GHEFW
+    models: RX-8 SE3P, CX-7 ER3P, Atenza GG/GY and GH (cars whose passenger airbag inflator was replaced in an earlier recall)
+    years: 2002-2012 (code-specific subranges; only cars fitted with a Takata inflator with drying agent in an earlier recall)
+    severity: critical
+    tags:
+    - airbag
+    - inflator
+    - recall
+    - sports-car
+    - suv
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - '5920'
+    source_urls:
+    - https://www2.mazda.co.jp/service/recall/ra/20261208001/
+    - https://www.mlit.go.jp/report/press/content/002049773.pdf
+    last_verified: '2026-12-22'
+    files:
+      en: mazda-rx8-atenza-cx7-airbag-inflator.md
+      ja: mazda-rx8-atenza-cx7-airbag-inflator.ja.md
