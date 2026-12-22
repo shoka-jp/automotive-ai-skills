@@ -996,6 +996,17 @@ test('the 80 series has an entry for each of the seven notices that the ministry
   assert.deepEqual(ids({ vehicle: 'ZWR80G', year: '2018' }), ['5404+4830', '4567']);
   assert.deepEqual(ids({ vehicle: 'ZWR80G', year: '2021' }), ['4966']);
 });
+test('the entries for the 80 series, the Sienta, the hybrids and the BRZ say that repairs since April 2026 leave no paint', () => {
+  // Since 2026-04-01 the word 実施済 in the maker's lookup is the mark, for older recalls too. Without it, a missing mark looks like an open recall.
+  for (const [id, maker, ja] of [['toyota-voxy-noah-esquire-80-fuel-pump', 'Toyota', 'トヨタ'], ['toyota-voxy-noah-esquire-80-hybrid-pump-front-seats', 'Toyota', 'トヨタ'],
+    ['toyota-voxy-noah-sienta-prius-airbag-sensors', 'Toyota', 'トヨタ'], ['toyota-aqua-voxy-sienta-hybrid-power-module', 'Toyota', 'トヨタ'], ['toyota-voxy-noah-esquire-80-rear-seat-belts', 'Toyota', 'トヨタ'],
+    ['toyota-sienta-nhp170g-cowl-louver-water', 'Toyota', 'トヨタ'], ['subaru-brz-zc6-rear-spoiler-bolts', 'Subaru', 'スバル']]) {
+    const { localized } = data.entries[id];
+    for (const check of localized.en.checks.filter(check => /yellow paint/.test(check))) assert.ok(check.includes(`For a repair done since 2026-04-01, ${maker} uses "実施済" (done) in its lookup instead of the paint`), id);
+    for (const check of localized.ja.checks.filter(check => /黄色いペイント/.test(check))) assert.ok(check.includes(`2026年4月1日以降の改善では、ペイントの代わりに、${ja}の検索結果の「実施済」が目印になる`), id);
+    assert.ok(localized.en.checks.some(check => /since 2026-04-01/.test(check)) && localized.ja.checks.some(check => /2026年4月1日以降の改善/.test(check)), id);
+  }
+});
 test('two-letter type prefixes of older cars are read, but only before a letter', () => {
   // Notice 5920 lists LA-SE3P and UA-GG3P. The code field used to answer that such a code does not match.
   for (const value of ['LA-SE3P', 'la-se3p', 'ＬＡ－ＳＥ３Ｐ']) {

@@ -36,7 +36,7 @@ The pages read for this entry give no number of lost spoilers or accidents. The 
 - First look at the back of the BRZ. Recall 5376 is about a rear spoiler that sits on stays like a small wing. It concerns 141 BRZs built from October 2013 to April 2014. The spoiler was also shipped as a dry-carbon part, so a BRZ of any year can have one.
 - With or without a spoiler, enter the chassis number in Subaru's recall lookup and look for recall 5376. If it is open, the work is free. This project's advice: have it done before you drive the car on a fast road.
 - If the car has such a spoiler and the lookup shows nothing, ask a Subaru dealer to check the bolts anyway. 777 spoilers were shipped as parts until July 2023, and Subaru does not know on which cars they are. Ask the seller for the invoice of the spoiler, because it shows the part number.
-- For a finished car, Subaru's drawing shows yellow paint on the bracket that holds the spoiler. If you see none, ask for the dealer record with the number 5376. Bolts that were only tightened do not count.
+- For a repair up to March 2026, Subaru's drawing shows yellow paint on the bracket that holds the spoiler. For a repair done since 2026-04-01, Subaru uses "実施済" (done) in its lookup instead of the paint; it can take two weeks or more to appear there. If you find neither, ask for the dealer record with the number 5376. A record that the bolts were only tightened does not count.
 - With the car parked, hold the spoiler near each stay and move it gently. This project's advice: if it moves or rattles, do not take a test drive.
 
 Example prompt for an evidence-based check:
@@ -49,9 +49,10 @@ Example prompt for an evidence-based check:
 
 - [Subaru: Impreza, BRZ and WRX, recall 5376 (rear spoiler), 2023-10-12](https://www.subaru.co.jp/recall/data/23-10-12.html) and its [drawing with the mark](https://www.subaru.co.jp/recall/attachment?imagepath=img/recall/2023_1012_1rz_2023-10-10-155553.jpg)
 - [Subaru: recall information and chassis-number lookup](https://www.subaru.co.jp/recall/)
+- [Subaru: how a finished repair is shown since 2026-04-01 (PDF)](https://www.subaru.co.jp/recall/pdf/abolished_recall2.pdf)
 - MLIT recall search: [5376](https://renrakuda.mlit.go.jp/renrakuda/ris-detail-car.html?selCarTp=1&model_name=DBA-ZC6&id=3009491)
 
-Sources checked: 2026-12-23. Subaru and MLIT agree on the filing date, the text, the total, the overall production period and all four chassis ranges of the 955 cars, and Subaru's rows add up to all three totals. MLIT's page gives no build dates or counts per row and was not searched for the parts, so those rest on Subaru's page. The drawing shows a WRX S4 tS, not a BRZ; that the spoiler sits on stays is taken from it and from the text. Neither page names a grade. Recheck current official status before relying on this entry. Buyer questions are this project's evidence-review workflow.
+Sources checked: 2026-12-23. Subaru and MLIT agree on the filing date, the text, the total, the overall production period and all four chassis ranges of the 955 cars, and Subaru's rows add up to all three totals. MLIT's page gives no build dates or counts per row and was not searched for the parts, so those rest on Subaru's page. The drawing shows a WRX S4 tS, not a BRZ; that the spoiler sits on stays is taken from it and from the text. Neither page names a grade. Subaru's PDF about the end of the paint marks was read for this project on 2026-12-23, but not again for this entry. Recheck current official status before relying on this entry. Buyer questions are this project's evidence-review workflow.
 
 Related entries: [recalls 5434 and 4994, low-pressure fuel pump of the BRZ and 86](./subaru-low-pressure-fuel-pump.md) · [recall 4361, valve springs of the 2012 and 2013 86 and BRZ](./toyota-86-subaru-brz-valve-spring.md)
 

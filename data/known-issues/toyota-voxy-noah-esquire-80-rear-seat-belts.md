@@ -39,7 +39,7 @@ The pages read for this entry give no number of defects or accidents. The totals
 - Until recall 4625 is done, leave the rear seats empty, and do not fasten a child seat with a rear belt. This is this project's advice; Toyota's notice does not say how to use the car until then.
 - Ask for the dealer record. It should name recall 4625 and say what the check of the serial numbers showed and which belts were replaced. If no belt had to be replaced, the recall is complete as well.
 - With the car parked, pull the belt of every rear seat out with a quick jerk, also at the very back. Each one should lock. This project's advice: if one does not, do not use that seat, and have a Toyota dealer check it. A belt that locks does not show that the recall was done.
-- For finished cars, Toyota's drawing shows yellow paint below the end of the chassis number that is stamped on the car. Paint below the first digit after the hyphen belongs to the fuel pump recalls 4683, 4830 and 5404. Repairs up to 2020-10-31 also left a recall sticker with the recall number, usually near the striker of the driver's door. Trust the lookup and the record more than a mark.
+- For finished cars, Toyota's drawing shows yellow paint below the end of the chassis number that is stamped on the car. Paint below the first digit after the hyphen belongs to the fuel pump recalls 4683, 4830 and 5404. For a repair done since 2026-04-01, Toyota uses "実施済" (done) in its lookup instead of the paint. Repairs up to 2020-10-31 also left a recall sticker with the recall number, usually near the striker of the driver's door. Trust the lookup and the record more than a mark.
 - A chassis number inside a range is not proof that the car is covered.
 
 Example prompt for an evidence-based check:
@@ -52,10 +52,11 @@ Japan-market Toyota Voxy DBA-ZRR80W, first registered in October 2019: how do I 
 
 - [Toyota: Alphard, Vellfire and other models, recall 4625 (rear seat belts), 2019-12-11](https://toyota.jp/recall/2019/1211_2.html) and its [drawing with the mark](https://toyota.jp/recall/2019/drawing/1211_2.html)
 - [Toyota: chassis-number lookup](https://www.toyota.co.jp/recall-search/dc/search)
+- [Toyota: how a finished repair is shown since 2026-04-01](https://www.toyota.co.jp/jpn/auto/recall/shikibetsu.html)
 - [MLIT: recall stickers with the recall number, used until 2020-10-31](https://renrakuda.mlit.go.jp/renrakuda/recall-labelinfo.html)
 - MLIT recall search: [4625](https://renrakuda.mlit.go.jp/renrakuda/ris-detail-car.html?selCarTp=1&model_name=ZRR80&id=3004647)
 
-Sources checked: 2026-12-23. Toyota and MLIT agree on the filing date, the text and, for the 80 series, the types and chassis ranges. MLIT's total is 7,790 and Toyota's rows add up to 7,748; the difference fits the Altis and the Liesse II, which Toyota's page does not list. MLIT's page gives no build dates or counts per row, so those rest on Toyota's page. The notice does not say which rear seats are meant. Toyota's drawing shows two rear belts in a van that looks like the Alphard. MLIT's page about the recall stickers was read for this project on 2026-12-23, but not again for this entry. Recheck current official status before relying on this entry. Buyer questions are this project's evidence-review workflow.
+Sources checked: 2026-12-23. Toyota and MLIT agree on the filing date, the text and, for the 80 series, the types and chassis ranges. MLIT's total is 7,790 and Toyota's rows add up to 7,748; the difference fits the Altis and the Liesse II, which Toyota's page does not list. MLIT's page gives no build dates or counts per row, so those rest on Toyota's page. The notice does not say which rear seats are meant. Toyota's drawing shows two rear belts in a van that looks like the Alphard. According to MLIT's page about them, the numbered recall stickers have not been used since 2020-11-01. Recheck current official status before relying on this entry. Buyer questions are this project's evidence-review workflow.
 
 Related entries: [recalls 5404, 4830 and 4683, low-pressure fuel pump of the 80 series](./toyota-voxy-noah-esquire-80-fuel-pump.md)
 
