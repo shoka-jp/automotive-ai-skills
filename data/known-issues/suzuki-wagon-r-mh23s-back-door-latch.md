@@ -11,12 +11,12 @@
 
 ## The issue
 
-On some of these cars the back door does not stay shut reliably. The latch has a plastic body, and when that was made with the wrong dimensions, the lock inside does not work. In the worst case the door opens while the car is moving, and things carried in the back can fall out.
+The worst case is a back door that opens on the road, so that things in the back fall out. On some of these cars the door may not shut firmly, because the lock inside the latch does not work. The cause is the plastic body of the latch, which was made with the wrong dimensions.
 
 ## Symptoms an owner can detect
 
 - The notice describes a door that does not close securely and names no other sign, such as a warning light. A back door that catches only when slammed, or that moves when you pull at it after closing, is a reason to have the latch checked. Other faults, such as accident damage, can cause the same. A door that closes normally is no proof that its latch is sound.
-- The cited pages tell owners only to contact a dealer early. This project's advice: pull at the back door each time you have closed it. If it does not hold, do not drive like that; call a dealer. Do not let luggage lean against the door.
+- The cited pages tell owners only to contact a dealer early. This project's advice: pull at the back door each time you have closed it. If it does not hold, do not drive like that; call a dealer. Do not let luggage lean against the door. If it opens while you are driving, stop in a safe place with the hazard lights on, and do not walk onto the road to pick things up.
 
 ## Severity
 
@@ -29,13 +29,13 @@ The cited pages give no number of reported defects or accidents, so this entry c
 ## Fix and cost
 
 - **Repair:** Every covered car gets an inspection of the latch. A new complete latch follows only if the plastic body turns out to have the wrong dimensions, so a car can have had the recall done and still have its first latch. The recall started on 2010-12-10. This is dealer work; this entry gives no procedure.
-- **Typical cost:** Suzuki describes the repair as free of charge at Suzuki dealers and asks owners to contact a dealer early. Owners hear about the recall by direct mail or from a dealer. Confirm the individual vehicle's status with a dealer. No price for other door repairs is given here.
+- **Typical cost:** Suzuki describes the repair as free of charge at Suzuki dealers and asks owners to contact a dealer early. Owners hear about the recall by direct mail or from a dealer. Confirm the individual vehicle's status with a dealer. For the Nissan and Mazda models, ask a dealer of that maker and use its recall lookup. No price for other door repairs is given here.
 
 ## Buyer checklist
 
 - Think of the production date, not the year of sale. The recall is about MH23S cars built from 2010-01-08 to 2010-05-12, and one of them can have been registered for the first time later in 2010 or in 2011. The chassis number decides, although a number inside a range is not proof that the car is covered.
-- Enter the chassis number in Suzuki's recall lookup and look for recall 2673. According to Suzuki, the lookup gives a summary of each recall that is still open. A repair done since 2026-04-01 is shown there as "実施済" (done), also for older notices like this one; Suzuki notes that there are exceptions. For the Nissan and Mazda models, use the lookup of that maker.
-- For an earlier repair, the drawings of all three makers show the same mark: a white sticker on the ID plate. Suzuki says that a car with this sticker has been repaired. Other colours on that plate belong to other recalls of this car: yellow-green (3765), red (3162), blue (3992) and gold (4154). Cars repaired up to 2020-10-31 also got a recall sticker that shows the notice number, usually near the striker of the driver's door; cars repaired later did not.
+- Enter the chassis number in Suzuki's recall lookup and look for recall 2673. According to Suzuki, it gives a summary of each recall that is still open, and says so if the work is done or the car is not covered.
+- According to Suzuki, a white sticker on the ID plate shows that the recall was done; Nissan and Mazda use the same mark. Other colours on that plate belong to other recalls of this car: yellow-green (3765), red (3162), blue (3992) and gold (4154). Repairs since 2026-04-01 get no such sticker, with some exceptions; the lookup shows them as "実施済" (done). Repairs up to 2020-10-31 also left a recall sticker with the notice number, usually near the striker of the driver's door.
 - Ask for the dealer record of recall 2673 and whether the latch was only inspected or also replaced. Either can complete the recall, so an old latch does not show that it is still open.
 - At the viewing, open and close the back door several times and pull at it when it is closed. If it does not catch or hold, have a dealer check it before you go on with the purchase. If it does hold, that does not show that the recall was done.
 - Ask whether the back door or the rear of the car was ever repaired. A newer latch without a record does not show that it was fitted in this recall.

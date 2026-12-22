@@ -7,11 +7,11 @@
 - **Vehicles:** Wagon R MH23S rows in the 2015-12-18 warranty-extension notice. Palette and Alto Lapin have separate rows in that notice.
 - **Engines/components:** Air-conditioning evaporator.
 - **Production window:** Discontinuous listed MH23S ranges within 2008-09-03 to 2012-08-20; verify the actual chassis row.
-- **Markets:** Japan; this notice is a warranty extension, not a recall or an unlimited free-repair offer. The air conditioner of the same cars also has two recalls, in which the engine may stall: 3162 (filed 2013-06-06, evaporator, Wagon R MH23S built 2008-09-02 to 2008-10-10) and 3765 (filed 2016-03-03, compressor, built 2008-09-02 to 2012-08-11). They have an entry of their own.
+- **Markets:** Japan; this notice is a warranty extension, not a recall or an unlimited free-repair offer. The air conditioner of the same cars also has two recalls, 3162 and 3765, in which the engine may stall. They have an entry of their own.
 
 ## The issue
 
-Suzuki describes corrosion-related refrigerant leakage and poor cooling. The historical extension was nine years from first registration. Do not infer present coverage from the model name or from a previous refrigerant refill.
+Suzuki describes corrosion-related refrigerant leakage and poor cooling. The extension ran for nine years from first registration, so for these cars, built up to August 2012, it has normally ended. Do not infer present coverage from the model name or from a previous refrigerant refill.
 
 ## Symptoms an owner can detect
 

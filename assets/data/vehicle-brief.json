@@ -191,10 +191,10 @@
       ],
       "entry_ids": [
         "suzuki-wagon-r-mh23s-ac-compressor-evaporator",
-        "suzuki-wagon-r-mh23s-evaporator-leak",
         "suzuki-wagon-r-mh23s-4wd-drive-shaft",
         "suzuki-wagon-r-mh23s-back-door-latch",
-        "suzuki-wagon-r-mh23s-rear-wheel-speed-sensor"
+        "suzuki-wagon-r-mh23s-rear-wheel-speed-sensor",
+        "suzuki-wagon-r-mh23s-evaporator-leak"
       ],
       "entry_windows": {
         "suzuki-wagon-r-mh23s-4wd-drive-shaft": [
@@ -2571,14 +2571,14 @@
         "en": {
           "title": "Suzuki Wagon R MH23S — two air conditioner recalls (compressor may seize, engine may stall)",
           "path": "data/known-issues/suzuki-wagon-r-mh23s-ac-compressor-evaporator.html",
-          "scope": "- **Vehicles:** Two recalls about the air conditioner. Recall 3765 (filed 2016-03-03) covers 1,616,125 vehicles and recall 3162 (filed 2013-06-06) covers 86,288. The Wagon R rows are DBA-MH23S (682,605 vehicles in 3765, 12,519 in 3162) and CBA-MH23S (55,376 and 2,930), together 737,981 and 15,449. The other models in 3765 are the Suzuki Palette and Alto Lapin (598,232), the Nissan Roox (173,394) and the Mazda AZ-Wagon and Flair Wagon (106,518). In 3162 they are the Suzuki Palette (68,853) and the Mazda AZ-Wagon (1,986).\n- **Engines/components:** The compressor of the air conditioner and, in recall 3162, the evaporator, the part that cools the cabin air. The repair for recall 3765 also changes the program of the engine computer.\n- **Production window:** Recall 3765: Wagon R 2008-09-02 to 2012-08-11, all models 2008-01-09 to 2015-05-18. Recall 3162: Wagon R 2008-09-02 to 2008-10-10, all models 2008-01-09 to 2008-10-10. Every Wagon R range of 3162 lies inside a range of 3765, so a car built up to 2008-10-10 can be in both. Suzuki says that the ranges can include vehicles that are not covered, and that the production period differs from the time of purchase.\n- **Markets:** Japan. In both recalls, no Wagon R row goes beyond 2012-08-11.",
-          "issue": "In both recalls, a compressor that is short of oil can lock up, and at worst the engine then stalls while the car is moving. They differ in why the oil is short. In recall 3162 it leaks away: because of the way it was made, the evaporator can corrode from the inside when it works with certain compressors, until it has a hole. Refrigerant escapes too, so the air conditioner cools less well. In recall 3765 the affected compressors were not filled with the right amount of oil, and they can seize if the air conditioner stays in use like that. Suzuki found this second cause later, revised the repair and the list of cars, and filed again. The notices place the stall at low speed (3162) or at the moment the engine speed drops (3765).",
+          "scope": "- **Vehicles:** Two recalls about the air conditioner. Recall 3765 (filed 2016-03-03) covers 1,616,125 vehicles and recall 3162 (filed 2013-06-06) covers 86,288. The Wagon R rows are DBA-MH23S (682,605 vehicles in 3765, 12,519 in 3162) and CBA-MH23S (55,376 and 2,930), together 737,981 and 15,449. The other models in 3765 are the Suzuki Palette and Alto Lapin (598,232), the Nissan Roox (173,394) and the Mazda AZ-Wagon and Flair Wagon (106,518). In 3162 they are the Suzuki Palette (68,853) and the Mazda AZ-Wagon (1,986).\n- **Engines/components:** The compressor of the air conditioner and, in recall 3162, the evaporator, the part that cools the cabin air. The repair for recall 3765 also changes the program of the engine computer.\n- **Production window:** Recall 3765: Wagon R 2008-09-02 to 2012-08-11, all models 2008-01-09 to 2015-05-18. Recall 3162: Wagon R 2008-09-02 to 2008-10-10, all models 2008-01-09 to 2008-10-10. Suzuki says that the ranges can include vehicles that are not covered, and that the production period differs from the time of purchase.\n- **Markets:** Japan. In both recalls, no Wagon R row goes beyond 2012-08-11.",
+          "issue": "At worst, the engine stalls while the car is moving. In both recalls this can happen when the compressor of the air conditioner is short of oil and locks up; they differ in why the oil is short. In recall 3162 it can leak out, together with refrigerant, through a hole in the evaporator, and the air conditioner then cools less well. The hole comes from corrosion inside the part. Two things together lead to it: a flaw in the way the evaporator was made, and its use with certain compressors. In recall 3765 the affected compressors were not filled with the right amount of oil, and they can seize if the air conditioner stays in use like that. Suzuki found this second cause later, revised the repair and the list of cars, and filed again. The notices place the stall at low speed (3162) or at the moment the engine speed drops (3765).",
           "checks": [
-            "First sort out which recalls can apply. Going by the production dates, an MH23S built up to 2008-10-10 can be in both, and one built after that, up to 2012-08-11, only in 3765. The year of sale does not show this; the chassis number decides.",
-            "Enter the chassis number in Suzuki's recall lookup and look for both 3765 and 3162. According to Suzuki, the lookup gives a summary of each recall that is still open. A repair done since 2026-04-01 is shown there as \"実施済\" (done), also for older notices like these; Suzuki notes that there are exceptions. For the Nissan and Mazda models, use the lookup of that maker.",
-            "For an earlier repair, each recall has its own sticker on the ID plate: yellow-green for 3765, red for 3162. Suzuki says that a car with the sticker named in the notice has been repaired. If there is only a red one, treat 3765 as open until the lookup or a record shows otherwise. The same plate can also carry gold (4154), blue (3992) and white (2673) stickers. Cars repaired up to 2020-10-31 also got a recall sticker that shows the notice number, usually near the striker of the driver's door; cars repaired later did not.",
+            "First sort out which of the two recalls can apply. Going by the production dates, an MH23S built up to 2008-10-10 can be in both, and one built after that, up to 2012-08-11, only in 3765. The year of sale does not show this; the chassis number decides.",
+            "Enter the chassis number in Suzuki's recall lookup and look for both 3765 and 3162. According to Suzuki, it gives a summary of each recall that is still open, and says so if the work is done or the car is not covered.",
+            "According to Suzuki, a sticker on the ID plate shows that a recall was done: yellow-green for 3765, red for 3162. If there is only a red one, treat 3765 as open until the lookup or a record shows otherwise. The same plate can also carry gold (4154), blue (3992) and white (2673) stickers. Repairs since 2026-04-01 get no such sticker, with some exceptions; the lookup shows them as \"実施済\" (done). Repairs up to 2020-10-31 also left a recall sticker with the notice number, usually near the striker of the driver's door.",
             "A record for recall 3162 does not prove recall 3765. It can show a new evaporator and perhaps a new compressor, but not the added oil and the corrected engine program. The notice for 3765 names no exception for cars repaired under 3162, and work done before 2016-03-04 cannot be its remedy. The other way round, a record for 3765 says nothing about the evaporator.",
-            "Ask for the dealer record with the recall number. For 3765 it should name the added oil and the rewritten program, for 3162 the evaporator. If you are told that the car has a different compressor, have a dealer confirm the result of that check.",
+            "Ask for the dealer record with the recall number. For 3765 it should name the added oil and the rewritten program, for 3162 the evaporator. Either recall can also be complete after the check alone, if the car has a different compressor. Then ask for the result of that check.",
             "A refrigerant refill or a new evaporator alone proves neither recall. On 2015-12-18 Suzuki also extended the warranty on the evaporator, for leaks from corrosion in heat and humidity. That is a separate measure.",
             "Ask the seller whether the cooling was ever weak, how often refrigerant was refilled and whether the engine ever stalled. The answers do not replace the record."
           ]
@@ -2586,51 +2586,16 @@
         "ja": {
           "title": "スズキ ワゴンR MH23S — エアコンのリコール2件（コンプレッサーの焼き付き・エンストのおそれ）",
           "path": "data/known-issues/suzuki-wagon-r-mh23s-ac-compressor-evaporator.ja.html",
-          "scope": "- **車種:** エアコンについての、2件のリコールです。届出3765（2016年3月3日）は1,616,125台、届出3162（2013年6月6日）は86,288台が対象です。ワゴンRの行は、DBA-MH23S（3765で682,605台、3162で12,519台）とCBA-MH23S（55,376台と2,930台）で、合わせて737,981台と15,449台です。3765にはほかに、スズキのパレット・アルト ラパン（598,232台）、日産のルークス（173,394台）、マツダのAZ-ワゴン・フレアワゴン（106,518台）が載っています。3162のほかの車は、スズキのパレット（68,853台）とマツダのAZ-ワゴン（1,986台）です。\n- **エンジン/部位:** エアコンのコンプレッサー。3162では、車内の空気を冷やす部品であるエバポレータも対象です。3765の改善では、エンジンを制御するコンピューターのプログラムも書き換えます。\n- **生産時期:** 3765は、ワゴンRが2008年9月2日〜2012年8月11日、全体では2008年1月9日〜2015年5月18日です。3162は、ワゴンRが2008年9月2日〜2008年10月10日、全体では2008年1月9日〜2008年10月10日です。3162のワゴンRの範囲は、どれも3765の範囲に含まれるため、2008年10月10日までに作られた車は両方に入ることがあります。範囲に対象でない車が含まれる場合があること、製作期間と購入の時期が異なることを、スズキは注記しています。\n- **仕向け:** 日本。どちらの届出にも、2012年8月11日より後に作られたワゴンRの行はありません。",
-          "issue": "どちらのリコールでも心配されているのは、油の足りないコンプレッサーが固まって回らなくなり、最悪の場合、走っている間にエンジンが止まることです。違うのは、油が足りなくなる理由です。3162では、油が漏れて減ります。エバポレータの作り方に問題があり、特定のコンプレッサーと組み合わさると、内側から腐食して穴があくことがあるためです。冷媒も一緒に抜けるので、エアコンの冷えが悪くなります。3765では、問題のコンプレッサーに入れた油の量が、初めから適切ではありませんでした。その状態でエアコンを使い続けると、中が焼き付くことがあります。スズキは、この2つ目の原因が後から分かったため、改善の内容と対象の車を見直して、届出をやり直しました。エンジンが止まるおそれがある場面は、3162では低速で走っているとき、3765ではエンジンの回転が下がったときとされています。",
+          "scope": "- **車種:** エアコンについての、2件のリコールです。届出3765（2016年3月3日）は1,616,125台、届出3162（2013年6月6日）は86,288台が対象です。ワゴンRの行は、DBA-MH23S（3765で682,605台、3162で12,519台）とCBA-MH23S（55,376台と2,930台）で、合わせて737,981台と15,449台です。3765にはほかに、スズキのパレット・アルト ラパン（598,232台）、日産のルークス（173,394台）、マツダのAZ-ワゴン・フレアワゴン（106,518台）が載っています。3162のほかの車は、スズキのパレット（68,853台）とマツダのAZ-ワゴン（1,986台）です。\n- **エンジン/部位:** エアコンのコンプレッサー。3162では、車内の空気を冷やす部品であるエバポレータも対象です。3765の改善では、エンジンを制御するコンピューターのプログラムも書き換えます。\n- **生産時期:** 3765は、ワゴンRが2008年9月2日〜2012年8月11日、全体では2008年1月9日〜2015年5月18日です。3162は、ワゴンRが2008年9月2日〜2008年10月10日、全体では2008年1月9日〜2008年10月10日です。範囲に対象でない車が含まれる場合があること、製作期間と購入の時期が異なることを、スズキは注記しています。\n- **仕向け:** 日本。どちらの届出にも、2012年8月11日より後に作られたワゴンRの行はありません。",
+          "issue": "どちらのリコールでも心配されているのは、油の足りないコンプレッサーが固まって回らなくなり、最悪の場合、走っている間にエンジンが止まることです。違うのは、油が足りなくなる理由です。3162では、エバポレータの穴から油が漏れることがあります。冷媒も一緒に抜けるので、エアコンの冷えが悪くなります。穴は、エバポレータの内側が腐食してできるものです。この部品の作り方の問題と、特定のコンプレッサーとの組み合わせが重なると起こります。3765では、問題のコンプレッサーに入れた油の量が、初めから適切ではありませんでした。その状態でエアコンを使い続けると、中が焼き付くことがあります。スズキは、この2つ目の原因が後から分かったため、改善の内容と対象の車を見直して、届出をやり直しました。エンジンが止まるおそれがある場面は、3162では低速で走っているとき、3765ではエンジンの回転が下がったときとされています。",
           "checks": [
-            "まず、どのリコールが関係しうるかを整理する。製作日でみると、2008年10月10日までに作られたMH23Sは両方に、それより後の2012年8月11日までの車は3765だけに入る可能性がある。売られた年では分からず、決め手は車台番号である。",
-            "スズキのリコール等対象車両検索に車台番号を入力し、3765と3162の両方を探す。スズキによると、まだ済んでいないリコールは、その概要が表示される。2026年4月1日以降に行った改善は、この2件のような以前の届出でも「実施済」と表示される（一部に例外がある）。日産とマツダの車種は、そのメーカーの検索を使う。",
-            "それより前の改善は、IDプレートのステッカーで見分ける。3765は黄緑色、3162は赤色である。スズキは、届出に示したステッカーがあれば改善済みだと説明している。赤色だけなら、検索か記録で確かめられるまで、3765は済んでいないものとして扱う。同じプレートには、金色（4154）・青色（3992）・白色（2673）のステッカーもありうる。2020年10月31日までに改善した車には、届出番号が書かれたリコールステッカーも貼られていた。代表的な位置は、運転席ドアの開口部にある金具の近くである。その後に改善した車にはない。",
+            "まず、2件のうちどちらが関係しうるかを整理する。製作日でみると、2008年10月10日までに作られたMH23Sは両方に、それより後の2012年8月11日までの車は3765だけに入る可能性がある。売られた年では分からず、決め手は車台番号である。",
+            "スズキのリコール等対象車両検索に車台番号を入力し、3765と3162の両方を探す。スズキによると、まだ済んでいないリコールは概要が表示され、改善済みか対象外なら、その旨が表示される。",
+            "改善済みかどうかは、IDプレートのステッカーの色で分かる（スズキの説明）。3765は黄緑色、3162は赤色である。赤色だけなら、検索か記録で確かめられるまで、3765は済んでいないものとして扱う。同じプレートには、金色（4154）・青色（3992）・白色（2673）のステッカーもありうる。2026年4月1日以降の改善では、一部の例外を除いてこのステッカーは貼られず、検索に「実施済」と表示される。2020年10月31日までの改善では、届出番号の書かれたリコールステッカーも貼られた。代表的な位置は、運転席ドアの開口部にある金具の近くである。",
             "3162の記録は、3765が済んだ証拠にならない。3162の記録から分かるのは、エバポレータの交換と、場合によってはコンプレッサーの交換までで、油の補充やプログラムの書き換えは分からない。3765の届出に、3162で改善した車を除くという記載はない。2016年3月4日より前の作業は、3765の改善ではありえない。逆に、3765の記録からエバポレータのことは分からない。",
-            "販売店の作業記録で、届出番号を確認する。3765なら油の補充とプログラムの書き換え、3162ならエバポレータの交換が書かれているはずである。該当しないコンプレッサーだと言われたら、その確認結果を販売店に確かめる。",
+            "販売店の作業記録で、届出番号を確認する。3765なら油の補充とプログラムの書き換え、3162ならエバポレータの交換が書かれているはずである。該当しないコンプレッサーの車では、どちらも確認だけで終わることがある。その場合は、確認の結果を見せてもらう。",
             "冷媒（ガス）の補充やエバポレータの交換だけでは、どちらのリコールの証拠にもならない。スズキは2015年12月18日に、高温多湿の環境での腐食による冷媒漏れについて、エバポレータの保証期間も延長している。これはリコールとは別の対応である。",
             "冷えが悪くなったことがあるか、ガスを何度補充したか、エンジンが止まったことがあるかを売主に聞く。答えは、記録の代わりにはならない。"
-          ]
-        }
-      }
-    },
-    "suzuki-wagon-r-mh23s-evaporator-leak": {
-      "id": "suzuki-wagon-r-mh23s-evaporator-leak",
-      "evidence_type": "warranty_extension",
-      "campaign_ids": [],
-      "source_urls": [
-        "https://www.suzuki.co.jp/about/recall/2015/1218b/index.html"
-      ],
-      "last_verified": "2026-10-30",
-      "localized": {
-        "en": {
-          "title": "Suzuki Wagon R MH23S — evaporator refrigerant leak",
-          "path": "data/known-issues/suzuki-wagon-r-mh23s-evaporator-leak.html",
-          "scope": "- **Vehicles:** Wagon R MH23S rows in the 2015-12-18 warranty-extension notice. Palette and Alto Lapin have separate rows in that notice.\n- **Engines/components:** Air-conditioning evaporator.\n- **Production window:** Discontinuous listed MH23S ranges within 2008-09-03 to 2012-08-20; verify the actual chassis row.\n- **Markets:** Japan; this notice is a warranty extension, not a recall or an unlimited free-repair offer. The air conditioner of the same cars also has two recalls, in which the engine may stall: 3162 (filed 2013-06-06, evaporator, Wagon R MH23S built 2008-09-02 to 2008-10-10) and 3765 (filed 2016-03-03, compressor, built 2008-09-02 to 2012-08-11). They have an entry of their own.",
-          "issue": "Suzuki describes corrosion-related refrigerant leakage and poor cooling. The historical extension was nine years from first registration. Do not infer present coverage from the model name or from a previous refrigerant refill.",
-          "checks": [
-            "Enter the chassis number in Suzuki's recall lookup and look for recalls 3162 and 3765 first. Suzuki describes both repairs as free of charge.",
-            "Ask for leak-diagnosis and replacement records, not just a gas-refill receipt.",
-            "Record first registration separately from production date when checking the historical nine-year condition.",
-            "Obtain an out-of-warranty quote before treating a cooling complaint as a minor recharge job."
-          ]
-        },
-        "ja": {
-          "title": "スズキ・ワゴンR MH23S — エバポレータの冷媒漏れ",
-          "path": "data/known-issues/suzuki-wagon-r-mh23s-evaporator-leak.ja.html",
-          "scope": "- **車種:** 2015年12月18日の保証延長案内にあるワゴンR MH23S。パレットとアルトラパンは同じ案内の別の行です。\n- **エンジン/部位:** エアコンのエバポレータ。\n- **生産時期:** 2008年9月3日〜2012年8月20日の間にある複数の区間。連続範囲とみなさず、該当する車台番号の行を確認します。\n- **仕向け:** 日本。この案内は保証期間延長であり、リコールや無期限の無償修理制度ではありません。ただし、同じ車のエアコンには、エンジンが止まるおそれのあるリコールが2件あります。3162（2013年6月6日、エバポレータ。2008年9月2日〜2008年10月10日製のワゴンR MH23S）と、3765（2016年3月3日、コンプレッサー。2008年9月2日〜2012年8月11日製）です。この2件は、別の資料にまとめています。",
-          "issue": "スズキは腐食に伴う冷媒漏れと冷え不良を案内しています。当時の延長条件は新車登録から9年間です。車名や過去のガス補充だけから、現在も保証対象と判断しません。",
-          "checks": [
-            "まず、スズキのリコール等対象車両検索に車台番号を入力し、リコール3162と3765を探す。スズキは、どちらの修理も無料としている。",
-            "ガス補充の領収書だけでなく、漏れ診断と交換の記録を確認する。",
-            "9年間の条件を確認する際は、製作日と初度登録日を分けて記録する。",
-            "冷え不良を少額の補充だけで直ると決めず、保証外の場合の見積もりを確認する。"
           ]
         }
       }
@@ -2656,8 +2621,8 @@
           "issue": "At worst, a car with this fault can no longer drive, or it starts to move while it is parked. Both can happen when the right drive shaft comes out of its place. On some of these cars that shaft is not seated properly, and a strong knock, such as driving over a step, can then be enough. The reason is the design of another shaft, the intermediate shaft inside the transfer case. An unusual noise, an oil leak or weak acceleration can follow when the drive shaft has come out.",
           "checks": [
             "First find out whether the car has four-wheel drive. The recall lists MH23S cars with four-wheel drive only, so the type code alone does not settle whether it applies.",
-            "Enter the chassis number in Suzuki's recall lookup and look for recall 3992. According to Suzuki, the lookup gives a summary of each recall that is still open. A repair done since 2026-04-01 is shown there as \"実施済\" (done), also for older notices like this one; Suzuki notes that there are exceptions. For the Nissan and Mazda models, use the lookup of that maker.",
-            "For an earlier repair, the drawings of all three makers show the same mark: a blue sticker on the ID plate. Suzuki says that a car with this sticker has been repaired. The colour matters: other recalls of this car mark the same plate in gold (4154), yellow-green (3765), red (3162) and white (2673). Cars repaired up to 2020-10-31 also got a recall sticker that shows the notice number, usually near the striker of the driver's door; cars repaired later did not.",
+            "Enter the chassis number in Suzuki's recall lookup and look for recall 3992. According to Suzuki, it gives a summary of each recall that is still open, and says so if the work is done or the car is not covered.",
+            "According to Suzuki, a blue sticker on the ID plate shows that the recall was done; Nissan and Mazda use the same mark. The colour matters: other recalls of this car mark the same plate in gold (4154), yellow-green (3765), red (3162) and white (2673). Repairs since 2026-04-01 get no such sticker, with some exceptions; the lookup shows them as \"実施済\" (done). Repairs up to 2020-10-31 also left a recall sticker with the notice number, usually near the striker of the driver's door.",
             "Ask for the dealer record of recall 3992, and check that the intermediate shaft in the transfer case was replaced. Fresh transfer oil or a new drive shaft boot does not show that.",
             "Ask the seller whether the car has hit a kerb or a step hard, and whether a noise, an oil leak or weak acceleration followed. Oil spots under the car are a reason to ask further. A clean car and a normal test drive do not show that the repair was done.",
             "Go by the chassis number, not by the year of sale. A car first registered in 2010 can still be in range, and a number inside a range is not proof that the car is covered.",
@@ -2671,8 +2636,8 @@
           "issue": "最悪の場合、車が走れなくなるか、止めてある車が動き出すおそれがあります。どちらも、右側のドライブシャフトが抜けたときに起こります。対象の車の中には、このシャフトがきちんとはまっていないものがあり、段差を越えたときのような強い衝撃で抜けることがあります。原因は、トランスファの中にある別のシャフト（インターミディエイトシャフト）の設計です。抜けると、異音やオイル漏れが出たり、加速が鈍ったりすることもあります。",
           "checks": [
             "まず、四輪駆動車かどうかを確かめる。リコールの対象はMH23Sのうち四輪駆動車だけなので、型式だけでは決まらない。",
-            "スズキのリコール等対象車両検索に車台番号を入力し、届出3992を探す。スズキによると、まだ済んでいないリコールは、その概要が表示される。2026年4月1日以降に行った改善は、3992のような以前の届出でも「実施済」と表示される（一部に例外がある）。日産とマツダの車種は、そのメーカーの検索を使う。",
-            "それより前の改善には、3社の図に同じ目印が示されている。IDプレートに貼る、青いステッカーである。スズキは、このステッカーがあれば改善済みだと説明している。色まで確かめる。同じプレートに、4154は金色、3765は黄緑色、3162は赤色、2673は白色の目印を貼る。2020年10月31日までに改善した車には、届出番号が書かれたリコールステッカーも貼られていた。代表的な位置は、運転席ドアの開口部にある金具の近くである。その後に改善した車にはない。",
+            "スズキのリコール等対象車両検索に車台番号を入力し、届出3992を探す。スズキによると、まだ済んでいないリコールは概要が表示され、改善済みか対象外なら、その旨が表示される。",
+            "IDプレートに青いステッカーがあれば、改善済みである（スズキの説明。日産とマツダの目印も同じ）。色まで確かめる。同じプレートに、4154は金色、3765は黄緑色、3162は赤色、2673は白色の目印を貼る。2026年4月1日以降の改善では、一部の例外を除いてこのステッカーは貼られず、検索に「実施済」と表示される。2020年10月31日までの改善では、届出番号の書かれたリコールステッカーも貼られた。代表的な位置は、運転席ドアの開口部にある金具の近くである。",
             "販売店の作業記録で、3992としてトランスファのインターミディエイトシャフトを交換したことを確認する。トランスファのオイル交換やドライブシャフトのブーツ交換は、その証拠にならない。",
             "縁石や段差に強くぶつけたことがあるか、その後に異音・オイル漏れ・加速の鈍さが出たかを売主に聞く。車の下にオイルの跡があれば、さらに尋ねる理由になる。跡がなく試乗で異常がなくても、改善済みの証拠にはならない。",
             "売られた年ではなく、車台番号で判断する。2010年に初めて登録された車でも、範囲に入ることがある。番号が範囲内でも、対象とは限らない。",
@@ -2699,11 +2664,11 @@
           "title": "Suzuki Wagon R MH23S built January to May 2010 — back door latch recall (door may open while driving)",
           "path": "data/known-issues/suzuki-wagon-r-mh23s-back-door-latch.html",
           "scope": "- **Vehicles:** Recall 2673 (filed 2010-12-09) covers 177,692 vehicles. The Wagon R rows are DBA-MH23S (64,447 vehicles) and CBA-MH23S (5,104), together 69,551. The others are the Suzuki Alto, Palette and Alto Lapin (together 76,456), the Nissan Roox (16,853) and the Mazda AZ-Wagon and Carol (14,832).\n- **Engines/components:** The latch that holds the back door shut.\n- **Production window:** 2010-01-08 to 2010-05-12, for the Wagon R and overall. The CBA-MH23S range ends on 2010-05-06; the DBA-MH23S has four ranges, the largest up to 2010-05-12. Suzuki says that the ranges can include vehicles that are not covered, and that the production period differs from the time of purchase.\n- **Markets:** Japan. A Wagon R built in 2010 before or after this period has no row in this recall.",
-          "issue": "On some of these cars the back door does not stay shut reliably. The latch has a plastic body, and when that was made with the wrong dimensions, the lock inside does not work. In the worst case the door opens while the car is moving, and things carried in the back can fall out.",
+          "issue": "The worst case is a back door that opens on the road, so that things in the back fall out. On some of these cars the door may not shut firmly, because the lock inside the latch does not work. The cause is the plastic body of the latch, which was made with the wrong dimensions.",
           "checks": [
             "Think of the production date, not the year of sale. The recall is about MH23S cars built from 2010-01-08 to 2010-05-12, and one of them can have been registered for the first time later in 2010 or in 2011. The chassis number decides, although a number inside a range is not proof that the car is covered.",
-            "Enter the chassis number in Suzuki's recall lookup and look for recall 2673. According to Suzuki, the lookup gives a summary of each recall that is still open. A repair done since 2026-04-01 is shown there as \"実施済\" (done), also for older notices like this one; Suzuki notes that there are exceptions. For the Nissan and Mazda models, use the lookup of that maker.",
-            "For an earlier repair, the drawings of all three makers show the same mark: a white sticker on the ID plate. Suzuki says that a car with this sticker has been repaired. Other colours on that plate belong to other recalls of this car: yellow-green (3765), red (3162), blue (3992) and gold (4154). Cars repaired up to 2020-10-31 also got a recall sticker that shows the notice number, usually near the striker of the driver's door; cars repaired later did not.",
+            "Enter the chassis number in Suzuki's recall lookup and look for recall 2673. According to Suzuki, it gives a summary of each recall that is still open, and says so if the work is done or the car is not covered.",
+            "According to Suzuki, a white sticker on the ID plate shows that the recall was done; Nissan and Mazda use the same mark. Other colours on that plate belong to other recalls of this car: yellow-green (3765), red (3162), blue (3992) and gold (4154). Repairs since 2026-04-01 get no such sticker, with some exceptions; the lookup shows them as \"実施済\" (done). Repairs up to 2020-10-31 also left a recall sticker with the notice number, usually near the striker of the driver's door.",
             "Ask for the dealer record of recall 2673 and whether the latch was only inspected or also replaced. Either can complete the recall, so an old latch does not show that it is still open.",
             "At the viewing, open and close the back door several times and pull at it when it is closed. If it does not catch or hold, have a dealer check it before you go on with the purchase. If it does hold, that does not show that the recall was done.",
             "Ask whether the back door or the rear of the car was ever repaired. A newer latch without a record does not show that it was fitted in this recall."
@@ -2713,11 +2678,11 @@
           "title": "スズキ ワゴンR MH23S（2010年1月〜5月製） — バックドアラッチのリコール（走行中にドアが開くおそれ）",
           "path": "data/known-issues/suzuki-wagon-r-mh23s-back-door-latch.ja.html",
           "scope": "- **車種:** 届出2673（2010年12月9日）の対象は177,692台です。ワゴンRの行は、DBA-MH23S（64,447台）とCBA-MH23S（5,104台）で、合わせて69,551台です。ほかは、スズキのアルト・パレット・アルト ラパン（合計76,456台）、日産のルークス（16,853台）、マツダのAZ-ワゴン・キャロル（14,832台）です。\n- **エンジン/部位:** バックドアを閉じた状態に保つラッチ。\n- **生産時期:** ワゴンRも、載っている車種の全体も、2010年1月8日〜2010年5月12日です。CBA-MH23Sの範囲は2010年5月6日で終わります。DBA-MH23Sの範囲は4つに分かれ、台数がいちばん多い範囲が5月12日まで続きます。範囲に対象でない車が含まれる場合があること、製作期間と購入の時期が異なることを、スズキは注記しています。\n- **仕向け:** 日本。2010年製でも、この期間の前後に作られたワゴンRの行は、この届出にありません。",
-          "issue": "対象の車の一部では、バックドアを閉めても、しっかり固定されないことがあります。ラッチには樹脂製のボディーがあり、これが誤った寸法で作られていると、中のロックが働かないためです。最悪の場合、走っている間にドアが開き、積んでいた物が落ちるおそれがあります。",
+          "issue": "心配されている最悪の事態は、走っている間にバックドアが開いて、荷物が道路に落ちることです。対象の車の一部では、ドアを閉めても、しっかり固定されないことがあります。ラッチの樹脂製のボディーが誤った寸法で作られていると、中のロックが働かないためです。",
           "checks": [
             "売られた年ではなく、製作日で考える。対象は、2010年1月8日〜2010年5月12日に作られたMH23Sで、初めての登録が2010年の後半や2011年の車もありうる。決め手は車台番号だが、番号が範囲内でも、対象とは限らない。",
-            "スズキのリコール等対象車両検索に車台番号を入力し、届出2673を探す。スズキによると、まだ済んでいないリコールは、その概要が表示される。2026年4月1日以降に行った改善は、2673のような以前の届出でも「実施済」と表示される（一部に例外がある）。日産とマツダの車種は、そのメーカーの検索を使う。",
-            "それより前の改善には、3社の図に同じ目印が示されている。IDプレートに貼る、白いステッカーである。スズキは、このステッカーがあれば改善済みだと説明している。同じプレートの別の色は、この車の別のリコールの目印である（黄緑色は3765、赤色は3162、青色は3992、金色は4154）。2020年10月31日までに改善した車には、届出番号が書かれたリコールステッカーも貼られていた。代表的な位置は、運転席ドアの開口部にある金具の近くである。その後に改善した車にはない。",
+            "スズキのリコール等対象車両検索に車台番号を入力し、届出2673を探す。スズキによると、まだ済んでいないリコールは概要が表示され、改善済みか対象外なら、その旨が表示される。",
+            "IDプレートに白いステッカーがあれば、改善済みである（スズキの説明。日産とマツダの目印も同じ）。同じプレートの別の色は、この車の別のリコールの目印である（黄緑色は3765、赤色は3162、青色は3992、金色は4154）。2026年4月1日以降の改善では、一部の例外を除いてこのステッカーは貼られず、検索に「実施済」と表示される。2020年10月31日までの改善では、届出番号の書かれたリコールステッカーも貼られた。代表的な位置は、運転席ドアの開口部にある金具の近くである。",
             "販売店に2673の作業記録を求め、ラッチの点検だけだったのか、交換もしたのかを確かめる。どちらでも改善は完了しうるので、古いラッチが付いていることは、改善が済んでいない証拠にならない。",
             "現車を見るときは、バックドアを何度か開け閉めし、閉めた状態で手で引いてみる。かからない、または固定されないなら、購入の話を進める前に販売店で点検してもらう。固定されていても、リコールが済んだ証拠にはならない。",
             "バックドアや車の後部を修理したことがあるかを売主に聞く。ラッチが新しくても、記録がなければ、このリコールで交換したものかどうかは分からない。"
@@ -2743,12 +2708,12 @@
           "title": "Suzuki Wagon R MH23S with four-wheel drive — rear wheel-speed sensor recall (ABS or speedometer may stop working)",
           "path": "data/known-issues/suzuki-wagon-r-mh23s-rear-wheel-speed-sensor.html",
           "scope": "- **Vehicles:** Recall 4154 (filed 2018-01-18) covers 126,171 vehicles, all with four-wheel drive. The Wagon R rows are DBA-MH23S (42,375 vehicles) and CBA-MH23S (10,659), together 53,034. The others are the Suzuki Palette, Alto Lapin and Alto (together 54,076), the Nissan Roox (8,686) and the Mazda AZ-Wagon and Carol (10,375).\n- **Engines/components:** The wheel-speed sensors of the rear wheels. The anti-lock brakes (ABS), which keep the wheels from locking in hard braking, and the speedometer depend on their signal.\n- **Production window:** Wagon R 2008-09-03 to 2010-11-02, all models 2008-01-09 to 2010-11-02. One of the seven Wagon R chassis ranges (CBA-MH23S) ends on 2009-09-30. Suzuki says that the ranges can include vehicles that are not covered, and that the production period differs from the time of purchase.\n- **Markets:** Japan. Cars with two-wheel drive are not in this recall, and no Wagon R row goes beyond 2010-11-02.",
-          "issue": "A rear wheel-speed sensor that sends a wrong signal can have one of two effects: the ABS warning light comes on and the ABS stops working, or the speedometer does. The cause is moisture. The plastic used for these sensors was not suitable and can take up water, and the electronics inside can then short out.",
+          "issue": "The ABS or the speedometer may stop working; if it is the ABS, its warning light comes on. Either can happen when a rear wheel-speed sensor sends a wrong signal. The cause is moisture. The plastic used for these sensors was not suitable and can take up water, and the electronics inside can then short out.",
           "checks": [
             "First find out whether the car has four-wheel drive; the type code MH23S alone does not show it. The recall is about four-wheel-drive cars built from 2008-09-03 to 2010-11-02. Go by the chassis number, not by the year of sale. A number inside a range is not proof that the car is covered.",
-            "Enter the chassis number in Suzuki's recall lookup and look for recall 4154. According to Suzuki, the lookup gives a summary of each recall that is still open. A repair done since 2026-04-01 is shown there as \"実施済\" (done), also for older notices like this one; Suzuki notes that there are exceptions. For the Nissan and Mazda models, use the lookup of that maker.",
-            "For an earlier repair, the drawings of all three makers show the same mark: a gold sticker on the ID plate. Suzuki says that a car with this sticker has been repaired. Do not mistake it for the yellow-green one of recall 3765; blue (3992), red (3162) and white (2673) stickers belong to other recalls as well. Cars repaired up to 2020-10-31 also got a recall sticker that shows the notice number, usually near the striker of the driver's door; cars repaired later did not.",
-            "At the viewing, switch the ignition on and watch the ABS light: it should come on briefly and then go out. A light that stays on needs an explanation, and so does one that never comes on. Watch the speedometer on the test drive. If all of this is normal, that does not show that the recall was done.",
+            "Enter the chassis number in Suzuki's recall lookup and look for recall 4154. According to Suzuki, it gives a summary of each recall that is still open, and says so if the work is done or the car is not covered.",
+            "According to Suzuki, a gold sticker on the ID plate shows that the recall was done; Nissan and Mazda use the same mark. Do not mistake it for the yellow-green one of recall 3765; blue (3992), red (3162) and white (2673) stickers belong to other recalls as well. Repairs since 2026-04-01 get no such sticker, with some exceptions; the lookup shows them as \"実施済\" (done). Repairs up to 2020-10-31 also left a recall sticker with the notice number, usually near the striker of the driver's door.",
+            "At the viewing, first find out whether the car has ABS. It was an optional extra on some grades when this model was launched, and the notice does not limit the recall to cars with ABS. If the car has it, the ABS light should come on briefly when the ignition is switched on, and then go out. A light that stays on needs an explanation, and so does one that never comes on. Watch the speedometer on the test drive. If all of this is normal, that does not show that the recall was done.",
             "Ask for the dealer record of recall 4154. It should show that the sensor numbers were checked and whether sensors were replaced. A cleared fault code, or one new sensor from another repair, does not show that.",
             "If the speedometer ever stopped, ask for how long and compare the mileage with the service records. The pages do not say whether the odometer kept counting.",
             "Recall 3992 (drive shaft) also concerns four-wheel-drive cars of this type, built up to 2009-10-19. A record for one says nothing about the other."
@@ -2758,15 +2723,50 @@
           "title": "スズキ ワゴンR MH23S（四輪駆動車） — 後輪の車輪速センサーのリコール（ABSや速度計が働かなくなるおそれ）",
           "path": "data/known-issues/suzuki-wagon-r-mh23s-rear-wheel-speed-sensor.ja.html",
           "scope": "- **車種:** 届出4154（2018年1月18日）の対象は126,171台で、すべて四輪駆動車です。ワゴンRの行は、DBA-MH23S（42,375台）とCBA-MH23S（10,659台）で、合わせて53,034台です。ほかは、スズキのパレット・アルト ラパン・アルト（合計54,076台）、日産のルークス（8,686台）、マツダのAZ-ワゴン・キャロル（10,375台）です。\n- **エンジン/部位:** 後輪の車輪速センサー。急ブレーキで車輪がロックするのを防ぐABSと、速度計が、このセンサーの信号を使います。\n- **生産時期:** ワゴンRは2008年9月3日〜2010年11月2日、全体では2008年1月9日〜2010年11月2日です。ワゴンRに7つある車台番号の範囲のうち、CBA-MH23Sの1つは2009年9月30日で終わります。範囲に対象でない車が含まれる場合があること、製作期間と購入の時期が異なることを、スズキは注記しています。\n- **仕向け:** 日本。二輪駆動車のリコールではありません。2010年11月2日より後に作られたワゴンRの行もありません。",
-          "issue": "後輪の車輪速センサーが誤った信号を出すと、次のどちらかが起こるおそれがあります。ABSの警告灯がついてABSが働かなくなるか、速度計が動かなくなるかです。原因は水分です。センサーに使われた樹脂の材質が適切でなく、水を吸って、中の電子部品がショートすることがあります。",
+          "issue": "ABSか速度計のどちらかが働かなくなるおそれがあります。ABSのときは、警告灯がつきます。どちらも、後輪の車輪速センサーが誤った信号を出したときに起こります。原因は水分です。センサーに使われた樹脂の材質が適切でなく、水を吸って、中の電子部品がショートすることがあります。",
           "checks": [
             "まず、四輪駆動車かどうかを確かめる。型式のMH23Sだけでは分からない。対象は、2008年9月3日〜2010年11月2日に作られた四輪駆動車である。売られた年ではなく、車台番号で判断する。番号が範囲内でも、対象とは限らない。",
-            "スズキのリコール等対象車両検索に車台番号を入力し、届出4154を探す。スズキによると、まだ済んでいないリコールは、その概要が表示される。2026年4月1日以降に行った改善は、4154のような以前の届出でも「実施済」と表示される（一部に例外がある）。日産とマツダの車種は、そのメーカーの検索を使う。",
-            "それより前の改善には、3社の図に同じ目印が示されている。IDプレートに貼る、金色のステッカーである。スズキは、このステッカーがあれば改善済みだと説明している。リコール3765の黄緑色と見間違えないようにする。青色（3992）・赤色（3162）・白色（2673）も、別のリコールの目印である。2020年10月31日までに改善した車には、届出番号が書かれたリコールステッカーも貼られていた。代表的な位置は、運転席ドアの開口部にある金具の近くである。その後に改善した車にはない。",
-            "現車を見るときは、電源を入れてABSの警告灯を見る。いったんついて、すぐに消えるのが普通である。ついたままの場合も、一度もつかない場合も、理由を確かめる。試乗では速度計を見る。すべて正常でも、リコールが済んだ証拠にはならない。",
+            "スズキのリコール等対象車両検索に車台番号を入力し、届出4154を探す。スズキによると、まだ済んでいないリコールは概要が表示され、改善済みか対象外なら、その旨が表示される。",
+            "IDプレートに金色のステッカーがあれば、改善済みである（スズキの説明。日産とマツダの目印も同じ）。リコール3765の黄緑色と見間違えないようにする。青色（3992）・赤色（3162）・白色（2673）も、別のリコールの目印である。2026年4月1日以降の改善では、一部の例外を除いてこのステッカーは貼られず、検索に「実施済」と表示される。2020年10月31日までの改善では、届出番号の書かれたリコールステッカーも貼られた。代表的な位置は、運転席ドアの開口部にある金具の近くである。",
+            "現車を見るときは、まずABSが付いているかを確かめる。発売時、一部のグレードでは追加の装備だった。届出は、対象をABS付きの車に限っていない。付いていれば、電源を入れたときに警告灯がいったんついて、すぐに消えるのが普通である。ついたままの場合も、一度もつかない場合も、理由を確かめる。試乗では速度計を見る。すべて正常でも、リコールが済んだ証拠にはならない。",
             "販売店の作業記録で、4154としてセンサーの識別番号を確認したことと、交換の有無を確かめる。故障コードを消した記録や、別の修理でセンサーを1つ替えた記録は、その証拠にならない。",
             "速度計が動かなくなったことがあれば、その期間を聞き、走行距離を整備記録と照らし合わせる。その間も距離計が進んでいたかどうかは、資料に書かれていない。",
             "リコール3992（ドライブシャフト）も、この型式の四輪駆動車（2009年10月19日製まで）が対象である。一方の記録は、もう一方が済んだ証拠にならない。"
+          ]
+        }
+      }
+    },
+    "suzuki-wagon-r-mh23s-evaporator-leak": {
+      "id": "suzuki-wagon-r-mh23s-evaporator-leak",
+      "evidence_type": "warranty_extension",
+      "campaign_ids": [],
+      "source_urls": [
+        "https://www.suzuki.co.jp/about/recall/2015/1218b/index.html"
+      ],
+      "last_verified": "2026-10-30",
+      "localized": {
+        "en": {
+          "title": "Suzuki Wagon R MH23S — evaporator refrigerant leak",
+          "path": "data/known-issues/suzuki-wagon-r-mh23s-evaporator-leak.html",
+          "scope": "- **Vehicles:** Wagon R MH23S rows in the 2015-12-18 warranty-extension notice. Palette and Alto Lapin have separate rows in that notice.\n- **Engines/components:** Air-conditioning evaporator.\n- **Production window:** Discontinuous listed MH23S ranges within 2008-09-03 to 2012-08-20; verify the actual chassis row.\n- **Markets:** Japan; this notice is a warranty extension, not a recall or an unlimited free-repair offer. The air conditioner of the same cars also has two recalls, 3162 and 3765, in which the engine may stall. They have an entry of their own.",
+          "issue": "Suzuki describes corrosion-related refrigerant leakage and poor cooling. The extension ran for nine years from first registration, so for these cars, built up to August 2012, it has normally ended. Do not infer present coverage from the model name or from a previous refrigerant refill.",
+          "checks": [
+            "Enter the chassis number in Suzuki's recall lookup and look for recalls 3162 and 3765 first. Suzuki describes both repairs as free of charge.",
+            "Ask for leak-diagnosis and replacement records, not just a gas-refill receipt.",
+            "Record first registration separately from production date when checking the historical nine-year condition.",
+            "Obtain an out-of-warranty quote before treating a cooling complaint as a minor recharge job."
+          ]
+        },
+        "ja": {
+          "title": "スズキ・ワゴンR MH23S — エバポレータの冷媒漏れ",
+          "path": "data/known-issues/suzuki-wagon-r-mh23s-evaporator-leak.ja.html",
+          "scope": "- **車種:** 2015年12月18日の保証延長案内にあるワゴンR MH23S。パレットとアルトラパンは同じ案内の別の行です。\n- **エンジン/部位:** エアコンのエバポレータ。\n- **生産時期:** 2008年9月3日〜2012年8月20日の間にある複数の区間。連続範囲とみなさず、該当する車台番号の行を確認します。\n- **仕向け:** 日本。この案内は保証期間延長であり、リコールや無期限の無償修理制度ではありません。ただし、同じ車のエアコンには、エンジンが止まるおそれのあるリコールが2件（3162と3765）あります。この2件は、別の資料にまとめています。",
+          "issue": "スズキは腐食に伴う冷媒漏れと冷え不良を案内しています。延長は新車登録から9年間なので、2012年8月までに作られたこれらの車では、ふつうはもう終わっています。車名や過去のガス補充だけから、現在も保証対象と判断しません。",
+          "checks": [
+            "まず、スズキのリコール等対象車両検索に車台番号を入力し、リコール3162と3765を探す。スズキは、どちらの修理も無料としている。",
+            "ガス補充の領収書だけでなく、漏れ診断と交換の記録を確認する。",
+            "9年間の条件を確認する際は、製作日と初度登録日を分けて記録する。",
+            "冷え不良を少額の補充だけで直ると決めず、保証外の場合の見積もりを確認する。"
           ]
         }
       }

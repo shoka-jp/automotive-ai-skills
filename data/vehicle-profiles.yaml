@@ -130,10 +130,10 @@ profiles:
     - 2012
   entry_ids:
   - suzuki-wagon-r-mh23s-ac-compressor-evaporator
-  - suzuki-wagon-r-mh23s-evaporator-leak
   - suzuki-wagon-r-mh23s-4wd-drive-shaft
   - suzuki-wagon-r-mh23s-back-door-latch
   - suzuki-wagon-r-mh23s-rear-wheel-speed-sensor
+  - suzuki-wagon-r-mh23s-evaporator-leak
   entry_windows:
     # 3992 rows (four-wheel drive only): 2008-09-19 to 2009-10-19.
     suzuki-wagon-r-mh23s-4wd-drive-shaft:

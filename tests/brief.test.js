@@ -1236,12 +1236,12 @@ test('Suzuki recall 3992 (Wagon R MH23S with four-wheel drive) covers 2008 and 2
   assert.doesNotMatch(late.text, /Notice IDs: 3992/);
   assert.match(late.text, /### Not attached[\s\S]*\(notice 3992\)/);
 });
-test('each Wagon R MH23S entry applies to its own build years, the recalls of the air conditioner first', () => {
+test('each Wagon R MH23S entry applies to its own build years, recalls first and the warranty extension last', () => {
   const ac = 'suzuki-wagon-r-mh23s-ac-compressor-evaporator', evaporator = 'suzuki-wagon-r-mh23s-evaporator-leak';
   const shaft = 'suzuki-wagon-r-mh23s-4wd-drive-shaft', latch = 'suzuki-wagon-r-mh23s-back-door-latch';
   const sensor = 'suzuki-wagon-r-mh23s-rear-wheel-speed-sensor';
   const expected = {
-    2008: [ac, evaporator, shaft, sensor], 2009: [ac, evaporator, shaft, sensor], 2010: [ac, evaporator, latch, sensor],
+    2008: [ac, shaft, sensor, evaporator], 2009: [ac, shaft, sensor, evaporator], 2010: [ac, latch, sensor, evaporator],
     2011: [ac, evaporator], 2012: [ac, evaporator],
   };
   for (const vehicle of ['CBA-MH23S', 'DBA-MH23S', 'Wagon R', 'ワゴンR']) {
@@ -1264,6 +1264,7 @@ test('Suzuki recalls 3765 and 3162 (Wagon R MH23S air conditioner) stay two sepa
   assert.match(en.text, /Notice IDs: 3765, 3162/);
   assert.match(en.text, /A record for recall 3162 does not prove recall 3765/);
   assert.match(en.text, /yellow-green for 3765, red for 3162/);
+  assert.match(en.text, /says so if the work is done or the car is not covered/);
   assert.match(en.text, /A refrigerant refill or a new evaporator alone proves neither recall/);
   const ja = makeBrief(data, { vehicle: 'CBA-MH23S', year: '2008', market: 'Japan', task: 'recall', lang: 'ja' }, options);
   assert.match(ja.text, /届出番号: 3765, 3162/);
@@ -1296,6 +1297,7 @@ test('Suzuki recall 4154 (Wagon R MH23S rear wheel-speed sensor) asks for four-w
   const own = en.text.split('### ').find(part => part.includes('Notice IDs: 4154'));
   assert.match(own, /First find out whether the car has four-wheel drive/);
   assert.match(own, /a gold sticker on the ID plate/);
+  assert.match(own, /the notice does not limit the recall to cars with ABS/);
   assert.match(own, /A cleared fault code, or one new sensor from another repair, does not show that/);
   assert.match(own, /Recall 3992 \(drive shaft\)[^\n]*A record for one says nothing about the other/);
   const ja = makeBrief(data, { vehicle: 'CBA-MH23S', year: '2008', market: 'Japan', task: 'recall', lang: 'ja' }, options);
