@@ -145,13 +145,13 @@ def check_site(root):
 
     # Multiple reachable URLs may deliberately share a directory canonical.
     # Count one description per canonical page, not compatibility aliases.
-    skill_snippets = [p.meta.get('description') for path, p in pages.items()
-                      if path.startswith('skills/') and path != 'skills/index.html'
-                      and not path.endswith('/README.html')
-                      and 'noindex' not in p.meta.get('robots', '')]
-    for description, count in Counter(skill_snippets).items():
+    snippets = [p.meta.get('description') for path, p in pages.items()
+                if path.startswith(('skills/', 'examples/', 'data/known-issues/'))
+                and not path.endswith('/README.html')
+                and 'noindex' not in p.meta.get('robots', '')]
+    for description, count in Counter(snippets).items():
         if count > 1:
-            fail('skills', f'{count} pages share one description: {description}')
+            fail('search results', f'{count} pages share one description: {description}')
     for required in ('docs/try-obd2-mcp.html', 'docs/try-obd2-mcp.ja.html',
                      'docs/try-obd2-mcp.es.html'):
         if required not in pages:
@@ -172,7 +172,7 @@ def check_site(root):
                 fail('sitemap.xml', f'noncanonical or noindex page listed: {url}')
     except (OSError, ElementTree.ParseError) as exc:
         fail('sitemap.xml', str(exc))
-    print(f'Checked {len(pages)} HTML pages and {len(skill_snippets)} skill descriptions.')
+    print(f'Checked {len(pages)} HTML pages and {len(snippets)} descriptions.')
     return errors
 
 
