@@ -4,14 +4,14 @@
 
 ## Scope
 
-- **Vehicles:** Recall 5920 covers cars whose passenger airbag inflator was replaced in an earlier recall with a Takata inflator that contains a drying agent. The earlier notices are 3142, 3376, 3579, 3586, 3731, 3840, 3938 and 4291, filed 2013-04-11 to 2018-06-28. Rows: RX-8 LA-/ABA-/CBA-SE3P (32,921 vehicles); CX-7 CBA-ER3P (4,139); Atenza (28,347) with the codes GG3P (997), GG3S (3,694), GGEP (884), GGES (562), GY3W (4,527) and GYEW (777), and GH5AP (174), GH5AS (303), GH5AW (728), GH5FP (2,008), GH5FS (4,352), GH5FW (5,179), GHEFP (2,666), GHEFS (489) and GHEFW (1,007). Total 65,407 (38 types, 3 models).
+- **Vehicles:** Recall 5920 covers cars whose passenger airbag inflator was replaced in an earlier recall with a Takata inflator that contains a drying agent. The earlier notices are 3142, 3376, 3579, 3586, 3731, 3840, 3938 and 4291, filed 2013-04-11 to 2018-06-28. Rows: RX-8 LA-/ABA-/CBA-SE3P (32,921 vehicles); CX-7 CBA-ER3P (4,139); Atenza (28,347) with the codes below, printed with one of the prefixes LA-, UA-, CBA- or DBA- (GG and GY) or CBA- or DBA- (GH): GG3P (997), GG3S (3,694), GGEP (884), GGES (562), GY3W (4,527) and GYEW (777), and GH5AP (174), GH5AS (303), GH5AW (728), GH5FP (2,008), GH5FS (4,352), GH5FW (5,179), GHEFP (2,666), GHEFS (489) and GHEFW (1,007). Total 65,407 (38 types, 3 models).
 - **Engines/components:** Airbag system: the inflator of the front passenger's airbag.
 - **Production window:** 2002-03-05 to 2012-06-22 overall. RX-8 SE3P 2003-02-17 to 2012-06-22; CX-7 ER3P 2006-10-19 to 2009-07-24; Atenza GG3P 2002-03-05 to 2007-11-07, GG3S 2002-04-15 to 2007-11-15, GGEP 2002-03-22 to 2007-11-16, GGES 2002-04-16 to 2007-11-15, GY3W 2002-05-18 to 2007-11-13, GYEW 2002-05-28 to 2007-11-13, GH5AP 2008-01-15 to 2009-12-11, GH5AS and GH5AW 2008-01-15 to 2009-12-16, GH5FP and GHEFS 2007-12-20 to 2009-12-18, GH5FS 2007-12-12 to 2009-12-18, GH5FW and GHEFP 2007-12-13 to 2009-12-18, GHEFW 2007-12-19 to 2009-12-17. The GG and GY codes have two or three chassis ranges each. The notice says that the ranges can include vehicles that are not covered.
 - **Markets:** Japan. No other type code has a row. The type and build date alone do not show whether a car is covered, because the scope depends on the inflator that was fitted in the earlier recall.
 
 ## The issue
 
-This recall is about a part that was itself fitted as a recall remedy. The replacement inflator does not protect its gas-generating agent well enough against moisture, so repeated changes in temperature and humidity can degrade the agent. The inflator's container may then break when the airbag deploys. Mazda gives the reason for filing again: these inflators are nearing the product life that a related company predicted for them.
+This recall is about a part that was itself fitted as a recall remedy. The danger comes at the moment the airbag opens: the container of such an inflator may break. The cause lies in the agent that produces the gas. Moisture is not kept away from it well enough, and it can degrade as temperature and humidity keep going up and down. Mazda files again now because a related company has predicted a product life for these inflators, and they are getting close to it.
 
 ## Symptoms an owner can detect
 
@@ -37,6 +37,7 @@ MLIT's table lists no reported defects and no accidents at the time of filing, a
 - Enter the chassis number in Mazda's recall lookup. According to the notice, a completed car is shown there as "実施済み" (done). Make sure that the result is for 5920 and not only for an earlier notice.
 - If there is no record of the earlier replacement, ask a Mazda dealer whether an earlier airbag recall is still open for the car. The cited pages do not describe cars that never had that work.
 - Check the type and build date, but do not rely on them alone: a chassis number inside a range is not proof that the car is covered, and Mazda says that the production period differs from the time of purchase.
+- An earlier Takata airbag recall that was never done is a separate problem. Mazda's page on those recalls says that some cars with an open one, the RX-8 and the Atenza among them, cannot renew their vehicle inspection (shaken), and that the lookup result can show this. That page does not mention recall 5920.
 - This notice is about the passenger airbag only. Check other recalls separately.
 
 Example prompt for an evidence-based check:
@@ -49,6 +50,7 @@ Example prompt for an evidence-based check:
 
 - [Mazda: Atenza, RX-8 and CX-7 recall 5920 (passenger airbag inflator), 2026-12-10](https://www2.mazda.co.jp/service/recall/ra/20261208001/)
 - [Mazda: recall information and chassis-number lookup](https://www2.mazda.co.jp/service/recall/)
+- [Mazda: page on the earlier Takata airbag recalls, with the inspection rule](https://www2.mazda.co.jp/service/recall/oa/20170918004/)
 - [MLIT: recall notification table for 5920 (PDF)](https://www.mlit.go.jp/report/press/content/002049773.pdf)
 - [MLIT: diagram of the repaired part for 5920, with the "実施済み" marking (PDF)](https://www.mlit.go.jp/report/press/content/002049774.pdf)
 

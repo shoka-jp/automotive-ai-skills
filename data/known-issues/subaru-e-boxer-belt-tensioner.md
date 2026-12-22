@@ -11,7 +11,7 @@
 
 ## The issue
 
-The accessory belt also turns the water pump, and the tensioner that keeps this belt tight can break. Subaru puts it down to a design that was not examined well enough: the tensioner's components lack the strength for the load that comes from the belt when the engine is started. A car kept in use with a broken tensioner can lose the belt, and the water pump then stops. The coolant temperature warning light comes on; at worst the engine stops and cannot be started again.
+The worst outcome is an engine that stops and will not start again. It begins at the tensioner that keeps the accessory belt tight. Subaru says that its design was not examined well enough: its components are too weak for the pull of the belt when the engine is started, so it can break. The same belt turns the water pump. If the car is driven on and the belt comes off, the pump stops, and that is when the coolant temperature warning light comes on.
 
 ## Symptoms an owner can detect
 

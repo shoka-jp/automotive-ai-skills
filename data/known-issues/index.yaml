@@ -825,6 +825,7 @@ entries:
     - '5920'
     source_urls:
     - https://www2.mazda.co.jp/service/recall/ra/20261208001/
+    - https://www2.mazda.co.jp/service/recall/oa/20170918004/
     - https://www.mlit.go.jp/report/press/content/002049773.pdf
     last_verified: '2026-12-22'
     files:
