@@ -1190,12 +1190,13 @@ profiles:
   - SE3P
   market: Japan
   variants:
-  # Recall 5920 lists LA-/ABA-/CBA-SE3P built 2003-02-17 to 2012-06-22; recall 4045 starts on 2003-02-14.
+  # Outer years of recalls 3916 and 5013 together (LA-, ABA- and CBA-SE3P, 2003-02-14 to 2012-06-23) and of recall 5920.
   - code: SE3P
     years:
     - 2003
     - 2012
   entry_ids:
+  - mazda-rx8-atenza-fuel-tank-pump-ring
   - mazda-rx8-se3p-fuel-pump-ball-joint
   - mazda-rx8-atenza-cx7-airbag-inflator
   entry_windows:
@@ -1238,7 +1239,7 @@ profiles:
   - GYEW
   market: Japan
   variants:
-  # Recall 5920 lists these codes with LA-/UA-, CBA- and DBA- prefixes, built 2002-03-05 to 2007-11-16.
+  # Recall 5920 lists these codes with LA-/UA-, CBA- and DBA- prefixes, built 2002-03-05 to 2007-11-16. Recall 5013 lies inside.
   - code: GG3P
     years:
     - 2002
@@ -1264,7 +1265,15 @@ profiles:
     - 2002
     - 2007
   entry_ids:
+  - mazda-rx8-atenza-fuel-tank-pump-ring
   - mazda-rx8-atenza-cx7-airbag-inflator
+  entry_windows:
+    # 5013 row: DBA-GG3P with four-wheel drive, 2005-02-10 to 2007-11-09. No other GG or GY code.
+    mazda-rx8-atenza-fuel-tank-pump-ring:
+    - code: GG3P
+      years:
+      - 2005
+      - 2007
 - id: atenza-gh
   label:
     en: Mazda Atenza GH
@@ -1283,11 +1292,12 @@ profiles:
   - GHEFW
   market: Japan
   variants:
-  # Outer years of recalls 3877 (S and W codes, to 2012 except GHEFS) and 5920 (all nine codes, to December 2009).
+  # Outer years of recalls 3877 (S and W codes, to 2012 except GHEFS), 5013 (GH5AP, GH5AS and GH5AW, to 2012)
+  # and 5920 (all nine codes, to December 2009).
   - code: GH5AP
     years:
     - 2008
-    - 2009
+    - 2012
   - code: GH5AS
     years:
     - 2008
@@ -1322,6 +1332,7 @@ profiles:
     - 2012
   entry_ids:
   - mazda-cx5-atenza-gh-rear-gate-gas-stay
+  - mazda-rx8-atenza-fuel-tank-pump-ring
   - mazda-rx8-atenza-cx7-airbag-inflator
   entry_windows:
     # 3877 rows: GH5AS and GH5AW 2008-01-15 to June 2012; GH5FS, GH5FW and GHEFW December 2007 to September 2012;
@@ -1350,6 +1361,20 @@ profiles:
     - code: GHEFW
       years:
       - 2007
+      - 2012
+    # 5013 rows (four-wheel drive): GH5AP and GH5AS 2008-01-15 to 2012-06-20, GH5AW to 2012-06-22.
+    mazda-rx8-atenza-fuel-tank-pump-ring:
+    - code: GH5AP
+      years:
+      - 2008
+      - 2012
+    - code: GH5AS
+      years:
+      - 2008
+      - 2012
+    - code: GH5AW
+      years:
+      - 2008
       - 2012
     # 5920 rows: GH5AP, GH5AS and GH5AW from 2008-01-15, the other codes from December 2007, all to December 2009.
     mazda-rx8-atenza-cx7-airbag-inflator:

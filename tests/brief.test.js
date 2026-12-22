@@ -699,8 +699,10 @@ test('Mazda recall 3877 (rear gate gas stays) joins the diesel CX-5 and six Aten
     for (let year = 2006; year <= 2017; year += 1) {
       const expected = [...(year >= first && year <= last ? [stay] : []), ...(year >= otherFirst && year <= otherLast ? [other] : [])];
       const result = select(type, year);
-      assert.equal(result.status, expected.length ? 'candidate' : 'outside-years', type + '/' + year);
-      assert.deepEqual(result.references.map(x => x.id), expected, type + '/' + year);
+      // Recall 5013 (fuel tank pump rings) covers the three four-wheel-drive codes as well.
+      const pumpRing = /GH5A[PSW]$/.test(type) && year >= 2008 && year <= 2012;
+      assert.equal(result.status, expected.length || pumpRing ? 'candidate' : 'outside-years', type + '/' + year);
+      assert.deepEqual(result.references.map(x => x.id).filter(id => [stay, other].includes(id)), expected, type + '/' + year);
     }
   }
   // The petrol CX-5 and the other models of the notice have no profile.
@@ -1138,13 +1140,46 @@ test('Serena recalls 5268 (cars with idling stop) and 5379 (cars without it) kee
   assert.doesNotMatch(ja.text, /届出番号: 5268/);
   assert.match(ja.text, /ステッカーだけでは、どちらのリコールか分からない/);
 });
+test('Mazda recalls 3916 and 5013 (fuel tank pump rings) cover all RX-8 years and only the four-wheel-drive Atenza codes', () => {
+  const entry = 'mazda-rx8-atenza-fuel-tank-pump-ring', pump = 'mazda-rx8-se3p-fuel-pump-ball-joint';
+  const select = (vehicle, year, market = 'Japan') => selectReferences(data, { vehicle, year: String(year), market });
+  const attached = (...input) => select(...input).references.some(x => x.id === entry);
+  // RX-8: 3916 from 2003-02-14 to 2008-02-16, 5013 from 2008-01-08 to 2012-06-23.
+  // Atenza (5013 only): GG3P 2005-02-10 to 2007-11-09, GH5AP, GH5AS and GH5AW 2008-01-15 to 2012-06-22.
+  for (const [type, profile, first, last] of [
+    ['LA-SE3P', 'rx8-se3p', 2003, 2012], ['ABA-SE3P', 'rx8-se3p', 2003, 2012], ['CBA-SE3P', 'rx8-se3p', 2003, 2012],
+    ['DBA-GG3P', 'atenza-gg-gy', 2005, 2007], ['CBA-GH5AP', 'atenza-gh', 2008, 2012], ['DBA-GH5AP', 'atenza-gh', 2008, 2012],
+    ['CBA-GH5AS', 'atenza-gh', 2008, 2012], ['DBA-GH5AS', 'atenza-gh', 2008, 2012], ['CBA-GH5AW', 'atenza-gh', 2008, 2012],
+    ['DBA-GH5AW', 'atenza-gh', 2008, 2012]]) {
+    assert.equal(resolveProfile(data, type)?.id, profile, type);
+    for (let year = 2001; year <= 2014; year += 1) assert.equal(attached(type, year), year >= first && year <= last, type + '/' + year);
+  }
+  // No other Atenza code has a row, and the CX-7 is not in these notices.
+  for (const [type, year] of [['DBA-GG3S', 2006], ['CBA-GGES', 2006], ['DBA-GY3W', 2006], ['CBA-GYEW', 2006], ['DBA-GH5FP', 2008],
+    ['DBA-GH5FS', 2010], ['DBA-GH5FW', 2010], ['DBA-GHEFP', 2008], ['DBA-GHEFS', 2008], ['DBA-GHEFW', 2010], ['CBA-ER3P', 2008]]) {
+    assert.equal(select(type, year).status, 'candidate', type);
+    assert.ok(!attached(type, year), type);
+  }
+  assert.ok(!attached('ABA-SE3P', 2010, 'other'));
+  // An early RX-8 can need the pump rings (3916) and the fuel pump (4045); a later one has only 5013.
+  const early = makeBrief(data, { vehicle: 'LA-SE3P', year: '2004', market: 'Japan', task: 'buy' }, options);
+  for (const n of ['3916, 5013', '4045']) assert.match(early.text, new RegExp('Notice IDs: ' + n));
+  assert.ok(select('ABA-SE3P', 2010).omitted.some(x => x.id === pump));
+  for (const text of [/The right rear door stands for recall 3916\./, /but for recall 4045 on an earlier RX-8\./,
+    /"Inspected, no cracks" is not enough/, /Neither notice names new pump rings\./]) assert.match(early.text, text);
+  const ja = makeBrief(data, { vehicle: 'DBA-GH5AP', year: '2011', market: 'Japan', task: 'recall', lang: 'ja' }, options);
+  for (const text of [/届出番号: 3916, 5013/, /右後ろのドアにあれば、3916の目印である/, /「点検済み・ひびなし」では足りない/]) assert.match(ja.text, text);
+  assert.doesNotMatch(ja.text, /届出番号: 4045/);
+});
 test('Mazda recall 4045 (RX-8 fuel pump pipe and lower arm ball joints) covers 2003 to 2008 builds only', () => {
   const entry = 'mazda-rx8-se3p-fuel-pump-ball-joint', airbag = 'mazda-rx8-atenza-cx7-airbag-inflator';
   const select = (vehicle, year, market = 'Japan') => selectReferences(data, { vehicle, year: String(year), market });
   for (const vehicle of ['LA-SE3P', 'ABA-SE3P', 'SE3P', 'RX-8']) {
     for (let year = 2002; year <= 2013; year += 1) {
       const expected = [...(year >= 2003 && year <= 2008 ? [entry] : []), ...(year >= 2003 && year <= 2012 ? [airbag] : [])];
-      assert.deepEqual(select(vehicle, year).references.map(x => x.id), expected, vehicle + '/' + year);
+      // Only these two are compared, so that other recalls of the same cars can join the profile.
+      const ids = select(vehicle, year).references.map(x => x.id).filter(id => [entry, airbag].includes(id));
+      assert.deepEqual(ids, expected, vehicle + '/' + year);
     }
   }
   // The other Mazdas of the airbag recall do not get it, and the older RX-7 has no profile.

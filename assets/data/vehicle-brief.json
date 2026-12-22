@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "library_entry_count": 48,
+  "library_entry_count": 49,
   "profiles": [
     {
       "id": "nbox",
@@ -1793,6 +1793,7 @@
         }
       ],
       "entry_ids": [
+        "mazda-rx8-atenza-fuel-tank-pump-ring",
         "mazda-rx8-se3p-fuel-pump-ball-joint",
         "mazda-rx8-atenza-cx7-airbag-inflator"
       ],
@@ -1896,8 +1897,20 @@
         }
       ],
       "entry_ids": [
+        "mazda-rx8-atenza-fuel-tank-pump-ring",
         "mazda-rx8-atenza-cx7-airbag-inflator"
-      ]
+      ],
+      "entry_windows": {
+        "mazda-rx8-atenza-fuel-tank-pump-ring": [
+          {
+            "code": "GG3P",
+            "years": [
+              2005,
+              2007
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "atenza-gh",
@@ -1924,7 +1937,7 @@
           "code": "GH5AP",
           "years": [
             2008,
-            2009
+            2012
           ]
         },
         {
@@ -1986,6 +1999,7 @@
       ],
       "entry_ids": [
         "mazda-cx5-atenza-gh-rear-gate-gas-stay",
+        "mazda-rx8-atenza-fuel-tank-pump-ring",
         "mazda-rx8-atenza-cx7-airbag-inflator"
       ],
       "entry_windows": {
@@ -2029,6 +2043,29 @@
             "code": "GHEFW",
             "years": [
               2007,
+              2012
+            ]
+          }
+        ],
+        "mazda-rx8-atenza-fuel-tank-pump-ring": [
+          {
+            "code": "GH5AP",
+            "years": [
+              2008,
+              2012
+            ]
+          },
+          {
+            "code": "GH5AS",
+            "years": [
+              2008,
+              2012
+            ]
+          },
+          {
+            "code": "GH5AW",
+            "years": [
+              2008,
               2012
             ]
           }
@@ -3669,6 +3706,52 @@
             "2020年6月以降にベルトテンショナーを交換したことがある車は、部品番号23769AA090が使われていないか販売店に確認する。掲載範囲の外でも対象になりうる。",
             "2018年8月24日〜2019年8月3日製のフォレスターSKEと、2018年9月12日〜2019年7月31日製のXV GTEは、リコール5434（低圧燃料ポンプ）の表にも載っている。その記録は別に確認する。",
             "水温警告灯がついたことがあるか、どう対処したかを売主に聞く。"
+          ]
+        }
+      }
+    },
+    "mazda-rx8-atenza-fuel-tank-pump-ring": {
+      "id": "mazda-rx8-atenza-fuel-tank-pump-ring",
+      "evidence_type": "recall",
+      "campaign_ids": [
+        "3916",
+        "5013"
+      ],
+      "source_urls": [
+        "https://www2.mazda.co.jp/service/recall/ra/20161024107/",
+        "https://www2.mazda.co.jp/service/recall/ra/20210915001/",
+        "https://www2.mazda.co.jp/service/recall/oa/20260227001/"
+      ],
+      "last_verified": "2026-12-23",
+      "localized": {
+        "en": {
+          "title": "Mazda RX-8 SE3P and four-wheel-drive Atenza — two recalls of the pump rings on the fuel tank (fuel leak, fire risk)",
+          "path": "data/known-issues/mazda-rx8-atenza-fuel-tank-pump-ring.html",
+          "scope": "- **Vehicles:** Two recalls concern the same part, and the chassis number decides which one applies. Recall 3916 (filed 2016-10-27) covers 30,753 RX-8s of the types LA-SE3P and ABA-SE3P, chassis numbers SE3P-100065 to 144779. Recall 5013 (filed 2021-09-24) covers 12,491 cars: RX-8s with chassis numbers from SE3P-300012, ABA-SE3P (8,193 vehicles) and CBA-SE3P (230), and Atenzas with four-wheel drive. The Atenza rows are DBA-GG3P (1,782) and, each with the prefixes CBA- and DBA-, GH5AP (362), GH5AS (551) and GH5AW (1,373).\n- **Engines/components:** The pump rings: plastic rings that are tightened onto the top of the fuel tank. Mazda's drawings show two of them.\n- **Production window:** Recall 3916: 2003-02-14 to 2008-02-16. Recall 5013: RX-8 2008-01-08 to 2012-06-23 (CBA-SE3P only to 2009-05-29); Atenza GG3P 2005-02-10 to 2007-11-09, GH5AP and GH5AS 2008-01-15 to 2012-06-20, GH5AW 2008-01-15 to 2012-06-22. An RX-8 built in January or February 2008 can belong to either recall. Mazda notes that the chassis ranges include vehicles that are not covered, and that the production period differs from the time of purchase.\n- **Markets:** Japan. The Atenza rows are for four-wheel-drive cars only, and no other Atenza type is listed.",
+          "issue": "Fuel can leak at the top of the tank, and at worst the car catches fire. This can happen when a pump ring has cracked. Mazda names two causes. One is heat: on the RX-8, the rings are not protected well enough from the engine and the exhaust, and they can age. The other is tightening: a ring may be weaker than it should be, because the setting was not suitable. This second cause concerns every car of recall 5013, and for the Atenza it is the only one named.\n\nRecall 5013 exists because recall 3916 did not reach every car: Mazda says that it had chosen the range wrongly.\n\nA third recall concerns the same place on the RX-8. In recall 4045 (filed 2017-06-01), the leak comes from a plastic pipe of the fuel pump, and the pump is replaced, not the rings. It lists the same chassis numbers as recall 3916, so an RX-8 built up to February 2008 can need both repairs. RX-8s with chassis numbers from SE3P-300012 and the Atenza are not listed in recall 4045.",
+          "checks": [
+            "Whatever the build date, enter the chassis number in Mazda's recall lookup. On an RX-8, look for recalls 3916, 5013 and 4045 (fuel pump); on an Atenza, look for 5013. A repair done since 2026-04-01 is shown there as \"実施済み\" (done) with the repair date, also for older notices like these.",
+            "For an earlier repair, Mazda's drawings show a mark: yellow paint on the head of the lower bolt of the lower hinge of a rear door. Check the side of the car. The right rear door stands for recall 3916. The left rear door stands for recall 5013 on an Atenza and on an RX-8 with a chassis number from SE3P-300012, but for recall 4045 on an earlier RX-8.",
+            "If the mark is missing and the lookup does not show \"実施済み\", treat the repair as open until a dealer record proves it.",
+            "Ask for the dealer record. It should name recall 3916 or 5013 and say that the pump rings were replaced; on an RX-8 it should also name the heat pads. \"Inspected, no cracks\" is not enough: under recall 3916, the plan was to begin with inspections, because the parts needed time.",
+            "If the seller says \"the fuel leak recall was done\", ask for the number. On an RX-8 built up to February 2008 it can be recall 4045 (fuel pump). On one built up to June 2005 it can also be recall 1489 (filed 2005-07-21): a fault in the engine computer could overheat the fuel tank, and dealers fitted heat pads then too. Neither notice names new pump rings.",
+            "For an Atenza, do not rely on what the seller says about four-wheel drive; the chassis number decides. A number inside a range is not proof that the car is covered.",
+            "The passenger airbag is a separate matter. Check recall 5920 as well, which has its own entry."
+          ]
+        },
+        "ja": {
+          "title": "マツダ RX-8 SE3P・アテンザ（四輪駆動車） — 燃料タンクのポンプリングのリコール2件（燃料漏れ・火災のおそれ）",
+          "path": "data/known-issues/mazda-rx8-atenza-fuel-tank-pump-ring.ja.html",
+          "scope": "- **車種:** 同じ部品のリコールが2件あり、どちらの対象になるかは車台番号で決まります。リコール3916（2016年10月27日届出）の対象は、RX-8のLA-SE3PとABA-SE3P、30,753台です（車台番号SE3P-100065〜144779）。リコール5013（2021年9月24日届出）の対象は12,491台で、車台番号がSE3P-300012以降のRX-8（ABA-SE3Pが8,193台、CBA-SE3Pが230台）と、四輪駆動のアテンザです。アテンザの行は、DBA-GG3P（1,782台）と、CBA-とDBA-のGH5AP（362台）・GH5AS（551台）・GH5AW（1,373台）です。\n- **エンジン/部位:** ポンプリング。燃料タンクの上面に締め付けて固定する、樹脂製のリングです。マツダの図には2つ描かれています。\n- **生産時期:** 3916は2003年2月14日〜2008年2月16日です。5013は、RX-8が2008年1月8日〜2012年6月23日（CBA-SE3Pは2009年5月29日まで）、アテンザのGG3Pが2005年2月10日〜2007年11月9日、GH5APとGH5ASが2008年1月15日〜2012年6月20日、GH5AWが2008年1月15日〜2012年6月22日です。2008年の1月か2月に作られたRX-8は、どちらの対象にもなりえます。車台番号の範囲に対象でない車が含まれること、製作期間と購入の時期が異なることを、マツダは注記しています。\n- **仕向け:** 日本。アテンザの行は四輪駆動車だけで、ほかの型式のアテンザは載っていません。",
+          "issue": "燃料がタンクの上から漏れ、最悪の場合は車が燃えるおそれがあります。漏れるのは、ポンプリングにひびが入ったときです。マツダは原因を2つ挙げています。1つは熱です。RX-8では、エンジンや排気管の熱からリングを守る対策が足りず、リングが傷むことがあります。もう1つは締め付けです。強さの設定が合っていなかったため、リングが本来より弱くなっていることがあります。こちらは5013のどの車にも関係し、アテンザについて挙げられているのはこれだけです。\n\n5013があるのは、3916だけでは対象の車をすべて拾えていなかったためです。マツダは、範囲の決め方を誤ったと説明しています。\n\nRX-8の同じ場所には、もう1件、リコール4045（2017年6月1日届出）があります。漏れるのは燃料ポンプの樹脂製パイプからで、交換するのもリングではなく燃料ポンプです。車台番号の範囲は3916と同じなので、2008年2月までに作られたRX-8では、両方の改善が必要なことがあります。車台番号がSE3P-300012以降のRX-8と、アテンザは、4045には載っていません。",
+          "checks": [
+            "製作日にかかわらず、マツダのリコール等情報検索に車台番号を入力する。RX-8では3916・5013と4045（燃料ポンプ）、アテンザでは5013を探す。2026年4月1日以降に行った改善は、これらのような以前の届出でも、「実施済み」と修理日で表示される。",
+            "それより前の改善には、マツダの図に目印が示されている。後ろのドアの下側のヒンジで、下側のボルトの頭に塗った黄色いペイントである。左右を確かめる。右後ろのドアにあれば、3916の目印である。左後ろのドアにあれば、アテンザと、車台番号がSE3P-300012以降のRX-8では5013、それより前のRX-8では4045の目印である。",
+            "目印がなく、検索でも「実施済み」と出なければ、販売店の記録で確認できるまで、改善は済んでいないものとして扱う。",
+            "販売店の作業記録で、届出番号が3916か5013であることと、ポンプリングを交換したことを確認する。RX-8では、遮熱パッドも書かれているかを見る。「点検済み・ひびなし」では足りない。3916は、部品の用意に時間がかかるため、点検から始める計画だったからである。",
+            "売主が「燃料漏れのリコールは済んでいる」と言うときは、届出番号を聞く。2008年2月までに作られたRX-8では、4045（燃料ポンプ）かもしれない。2005年6月までに作られたRX-8では、1489（2005年7月21日届出）の可能性もある。こちらは、エンジン制御コンピューターの不具合で燃料タンクが熱で傷むおそれのあるもので、このときも熱を防ぐパッドを付けている。4045と1489のどちらの届出にも、ポンプリングの交換は書かれていない。",
+            "アテンザが四輪駆動かどうかは、売主の説明だけで決めず、車台番号で確かめる。番号が範囲内でも、対象とは限らない。",
+            "助手席エアバッグは別の問題。資料を分けているリコール5920も確認する。"
           ]
         }
       }

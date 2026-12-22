@@ -64,6 +64,6 @@ Example prompt for an evidence-based check:
 
 Sources checked: 2026-12-23. Mazda's pages and MLIT's pages agree on the types, production periods and chassis ranges of both parts; MLIT only splits the range of part 1 in two. One number differs: for part 2, MLIT's page shows 29,902 vehicles and Mazda's page 12,984. MLIT shows 29,902 for both parts, but the chassis range of part 2 holds only 20,512 numbers. So 29,902 is the total of the notice, and this entry uses Mazda's number for part 2. No page mentions a correction or service parts. Recheck current official status before relying on this entry. Buyer questions are this project's evidence-review workflow.
 
-Related entry: [recall 5920, passenger airbag inflator of the RX-8](./mazda-rx8-atenza-cx7-airbag-inflator.md)
+Related entries: [recalls 3916 and 5013, pump rings on the fuel tank](./mazda-rx8-atenza-fuel-tank-pump-ring.md) · [recall 5920, passenger airbag inflator of the RX-8](./mazda-rx8-atenza-cx7-airbag-inflator.md)
 
 [Recall checks](../../skills/vehicle-recall-checker/) · [Used-car inspection](../../skills/used-car-inspector/)

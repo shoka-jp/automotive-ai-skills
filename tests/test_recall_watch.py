@@ -234,9 +234,9 @@ class Matching(unittest.TestCase):
         hits = rw.match_profiles([mazda(f'DBA-{code}', *period) for code, period in built.items()], self.profiles)
         generation = lambda code: {'SE3P': 'rx8-se3p', 'ER3P': 'cx7-er3p'}.get(code, 'atenza-gh' if code.startswith('GH') else 'atenza-gg-gy')
         self.assertEqual({(h['profile'], h['code'], h['overlap']) for h in hits}, {(generation(code), code, True) for code in built})
-        # The profile years are exactly the years of the rows. Only five Atenza GH codes run to 2012,
-        # because recall 3877 (gas stays of the rear gate) lists them that far.
-        to_2012 = {'GH5AS', 'GH5AW', 'GH5FS', 'GH5FW', 'GHEFW'}
+        # The profile years are exactly the years of the rows. Only six Atenza GH codes run to 2012, because
+        # recalls 3877 (gas stays of the rear gate) and 5013 (pump rings of the fuel tank) list them that far.
+        to_2012 = {'GH5AP', 'GH5AS', 'GH5AW', 'GH5FS', 'GH5FW', 'GHEFW'}
         self.assertEqual({h['code']: h['profile_years'] for h in hits},
                          {code: [[int(start[:4]), 2012 if code in to_2012 else int(end[:4])]] for code, (start, end) in built.items()})
         # Two-letter prefixes of older cars, and codes of another generation or maker.
@@ -287,6 +287,27 @@ class Matching(unittest.TestCase):
                  (('DBA-SC26', '2010-12-10', '2016-06-15'), ('DBA-SNC26', '2010-12-10', '2016-05-17'))]
         self.assertEqual(rw.match_profiles(landy, self.profiles), [])
         self.assertEqual(rw.indexed_campaigns(rw.repo_index())['5379'], ['nissan-serena-c26-alternator-pulley'])
+
+    def test_mazda_3916_and_5013_rows_match_the_rx8_and_the_atenza(self):
+        # Pump rings of the fuel tank: recall 3916 has one RX-8 row, recall 5013 two more and seven of the four-wheel-drive Atenza.
+        mazda = lambda code, start, end: {**self.row(code, start, end), 'maker': 'マツダ'}
+        rows_3916 = [mazda('LA-SE3P', '2003-02-14', '2008-02-16'), mazda('ABA-SE3P', '2003-02-14', '2008-02-16')]
+        rows_5013 = [mazda('ABA-SE3P', '2008-01-08', '2012-06-23'), mazda('CBA-SE3P', '2008-01-08', '2009-05-29'),
+                     mazda('DBA-GG3P', '2005-02-10', '2007-11-09'),
+                     mazda('CBA-GH5AP', '2008-01-15', '2009-12-11'), mazda('DBA-GH5AP', '2010-01-06', '2012-06-20'),
+                     mazda('CBA-GH5AS', '2008-01-15', '2009-12-16'), mazda('DBA-GH5AS', '2010-01-06', '2012-06-20'),
+                     mazda('CBA-GH5AW', '2008-01-15', '2009-12-16'), mazda('DBA-GH5AW', '2009-11-04', '2012-06-22')]
+        found = lambda rows: [(h['profile'], h['code'], h['overlap']) for h in rw.match_profiles(rows, self.profiles)]
+        self.assertEqual(found(rows_3916), [('rx8-se3p', 'SE3P', True)])
+        self.assertEqual(found(rows_5013), [('atenza-gg-gy', 'GG3P', True), ('atenza-gh', 'GH5AP', True), ('atenza-gh', 'GH5AS', True),
+                                            ('atenza-gh', 'GH5AW', True), ('rx8-se3p', 'SE3P', True)])
+        # Each row lies inside the profile years of its code, so the brief can offer the entry for every build year.
+        for hit in rw.match_profiles(rows_3916 + rows_5013, self.profiles):
+            (first, last), = hit['profile_years']
+            self.assertTrue(all(first <= start and end <= last for start, end in hit['notice_years']), hit)
+        campaigns = rw.indexed_campaigns(rw.repo_index())
+        for number in ('3916', '5013'):
+            self.assertEqual(campaigns[number], ['mazda-rx8-atenza-fuel-tank-pump-ring'])
 
     def test_mazda_4045_rows_match_the_rx8_profile(self):
         # Recall 4045: part 1 (fuel pump) and part 2 (front lower arms) list the same two types with their own dates.
