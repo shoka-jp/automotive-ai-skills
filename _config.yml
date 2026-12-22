@@ -625,7 +625,7 @@ defaults:
   - scope:
       path: data/known-issues/nissan-serena-c26-eco-motor-bearing.md
     values:
-      title: Nissan Serena C26 — ECO motor bearing recall
+      title: Nissan Serena C26/FC26/NC26/FNC26 — ECO motor bearing recall (engine may stop, fire risk)
       description: 'Japan-market Serena ECO motor bearing: production scope, official sources, remedy records, and
         questions to verify before purchase.'
       lang: en
@@ -633,7 +633,7 @@ defaults:
   - scope:
       path: data/known-issues/nissan-serena-c26-eco-motor-bearing.ja.md
     values:
-      title: 日産セレナC26系 — ECOモーターのベアリング
+      title: 日産 セレナ C26/FC26/NC26/FNC26 — ECOモーターのベアリングのリコール（エンジン停止・火災のおそれ）
       description: セレナ ECOモータ軸受の日本仕様向け確認資料。型式・製作期間、公式出典、対策履歴、購入前の質問を整理。
       lang: ja
       locale: ja_JP

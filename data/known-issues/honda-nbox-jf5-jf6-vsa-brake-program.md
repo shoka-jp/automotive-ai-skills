@@ -11,7 +11,7 @@
 
 ## The issue
 
-This notice is an improvement measure (改善対策), not a recall. It is used for a fault that the safety standards do not cover but that still has to be put right for safety or for the environment. As with a recall, the maker files it with the transport ministry, contacts the owners and repairs the cars free of charge.
+This notice is an improvement measure (改善対策), not a recall. It is used for a fault that the safety standards do not cover but that still has to be put right for safety or for the environment. As with a recall, the maker files it with the transport ministry, contacts the owners and repairs the cars free of charge. The ministry tells owners not to skip either kind of repair.
 
 On these cars, the brake pedal may need more force than usual just after the engine has started, while the car is moving slowly. Two settings in the program are to blame. One stops the air conditioner, and it can leave the brake booster short of vacuum. The other should then help the driver by adjusting the brake pressure, but this help may not work properly either.
 
@@ -40,7 +40,7 @@ The cited pages give no number of reported defects or accidents, so this entry c
 - For an earlier repair, Honda's drawing shows a mark: yellow paint above the last digit of the chassis number stamped on the car. Recall 5613 (EGR) lists many of the same cars and uses the same yellow paint, but above the third digit from the end. So look at which digit is marked. A car that had both repairs can have both marks.
 - If this mark is missing and the lookup does not show "実施済", treat the repair as open until a dealer record proves it.
 - Ask for the dealer record of improvement measure 711. "Program rewritten" alone is not enough: recall 5613 also rewrites a program, but the one in the engine control computer.
-- If any N-BOX, whatever its type code or build date, got another VSA modulator since late December 2023, for example after an accident, ask the dealer whether it was one of the 11 listed service parts (shipped 2023-12-24 to 2024-12-22). Such a car needs the same repair, even if its chassis number is outside the ranges.
+- If the car got another VSA modulator since late December 2023, for example after an accident, ask the dealer whether it was one of the 11 listed service parts (shipped 2023-12-24 to 2024-12-22). An N-BOX with one of them needs the same repair, even if its type code, build date or chassis number is in none of the rows.
 - A chassis number inside a range is not proof that the car is covered.
 
 Example prompt for an evidence-based check:

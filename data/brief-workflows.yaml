@@ -53,12 +53,12 @@ workflows:
     en:
     - What is the vehicle's original market, exact variant and production date? Which official manufacturer lookup covers it?
     - Has the owner checked this vehicle directly with the manufacturer using the VIN or chassis number privately? Record the source and check date, not the full identifier here.
-    - Is the notice a recall, service campaign or warranty extension? Does the record describe an interim measure or the final remedy?
+    - Is the notice a recall, an improvement measure (改善対策 in Japan), a service campaign or a warranty extension? Does the record describe an interim step or the final remedy?
     - What vehicle-specific official result or repair record supports completion? Keep missing, conflicting or unavailable results marked as unverified.
     ja:
     - 元の仕向け・正確な仕様・製作日は何ですか？どのメーカー公式照会先がこの車両を扱いますか？
     - 所有者がVIN・車台番号を公式照会先へ直接入力して確認しましたか？ここには番号全文を記入せず、照会先と確認日を記録してください。
-    - 届出はリコール・サービスキャンペーン・保証延長のどれですか？記録は暫定措置と最終対策のどちらを示しますか？
+    - 届出はリコール・改善対策・サービスキャンペーン・保証延長のどれですか？記録は暫定措置と最終対策のどちらを示しますか？
     - この車両の対策完了を裏付ける公式照会結果や作業記録はありますか？欠落・矛盾・照会不可は未確認として残してください。
 - id: maintenance
   skill: vehicle-maintenance-planner

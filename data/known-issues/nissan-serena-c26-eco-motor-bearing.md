@@ -29,7 +29,7 @@ The cited manufacturer information does not establish a failure probability for 
 ## Fix and cost
 
 - **Repair:** Confirm both interim and final actions with Nissan. The announced final remedy is a revised ECO motor; parts scheduling can change. Do not turn a temporary heat-shield installation into an “all work completed” statement.
-- **Typical cost:** Nissan's general recall page describes recall repairs as free of charge. Japan: confirm individual eligibility and the current remedy terms with the dealer first. No verified general retail price is supplied. Do not promise that all associated repairs are free; obtain an itemized quote for work outside the remedy.
+- **Typical cost:** Nissan's general recall page describes recall repairs as free of charge. Confirm individual eligibility and the current remedy terms with the dealer first. No verified general retail price is supplied. Do not promise that all associated repairs are free; obtain an itemized quote for work outside the remedy.
 
 ## Buyer checklist
 

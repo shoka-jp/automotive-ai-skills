@@ -2206,13 +2206,13 @@
         "en": [
           "What is the vehicle's original market, exact variant and production date? Which official manufacturer lookup covers it?",
           "Has the owner checked this vehicle directly with the manufacturer using the VIN or chassis number privately? Record the source and check date, not the full identifier here.",
-          "Is the notice a recall, service campaign or warranty extension? Does the record describe an interim measure or the final remedy?",
+          "Is the notice a recall, an improvement measure (改善対策 in Japan), a service campaign or a warranty extension? Does the record describe an interim step or the final remedy?",
           "What vehicle-specific official result or repair record supports completion? Keep missing, conflicting or unavailable results marked as unverified."
         ],
         "ja": [
           "元の仕向け・正確な仕様・製作日は何ですか？どのメーカー公式照会先がこの車両を扱いますか？",
           "所有者がVIN・車台番号を公式照会先へ直接入力して確認しましたか？ここには番号全文を記入せず、照会先と確認日を記録してください。",
-          "届出はリコール・サービスキャンペーン・保証延長のどれですか？記録は暫定措置と最終対策のどちらを示しますか？",
+          "届出はリコール・改善対策・サービスキャンペーン・保証延長のどれですか？記録は暫定措置と最終対策のどちらを示しますか？",
           "この車両の対策完了を裏付ける公式照会結果や作業記録はありますか？欠落・矛盾・照会不可は未確認として残してください。"
         ]
       }
@@ -2466,13 +2466,13 @@
           "title": "Honda N-BOX JF5/JF6 — brake control program, improvement measure (pedal may need more force just after starting)",
           "path": "data/known-issues/honda-nbox-jf5-jf6-vsa-brake-program.html",
           "scope": "- **Vehicles:** Honda's improvement measure 711 (改善対策 711, filed 2025-01-31) covers 245,739 cars: N-BOX, N-BOX CUSTOM and N-BOX JOY of the types 6BA-JF5 (208,053 vehicles) and 6BA-JF6 (37,686).\n- **Engines/components:** The program in the VSA modulator, which is part of the brake system. VSA (Vehicle Stability Assist) is Honda's stability control. What suffers is the brake booster, the device that adds to the driver's force on the brake pedal.\n- **Production window:** JF5 2023-09-12 to 2024-11-20, JF6 2023-09-12 to 2024-11-18. The N-BOX JOY rows of both types begin on 2024-08-21. Honda notes that the chassis ranges include some vehicles that are not covered.\n- **Markets:** Japan. There is no row for cars built after 2024-11-20 or for the older N-BOX types JF3 and JF4. The notice also covers 11 VSA modulators shipped as service parts, because Honda could not identify the cars they were fitted to.",
-          "issue": "This notice is an improvement measure (改善対策), not a recall. It is used for a fault that the safety standards do not cover but that still has to be put right for safety or for the environment. As with a recall, the maker files it with the transport ministry, contacts the owners and repairs the cars free of charge.\n\nOn these cars, the brake pedal may need more force than usual just after the engine has started, while the car is moving slowly. Two settings in the program are to blame. One stops the air conditioner, and it can leave the brake booster short of vacuum. The other should then help the driver by adjusting the brake pressure, but this help may not work properly either.",
+          "issue": "This notice is an improvement measure (改善対策), not a recall. It is used for a fault that the safety standards do not cover but that still has to be put right for safety or for the environment. As with a recall, the maker files it with the transport ministry, contacts the owners and repairs the cars free of charge. The ministry tells owners not to skip either kind of repair.\n\nOn these cars, the brake pedal may need more force than usual just after the engine has started, while the car is moving slowly. Two settings in the program are to blame. One stops the air conditioner, and it can leave the brake booster short of vacuum. The other should then help the driver by adjusting the brake pressure, but this help may not work properly either.",
           "checks": [
             "Do not stop at \"there are no open recalls\", because this notice is not a recall. Whatever the build date, enter the chassis number in Honda's lookup, which covers both kinds of notice, and look for improvement measure 711 (改善対策 711). A repair done since 2026-04-01 is shown there as \"実施済\" (done).",
             "For an earlier repair, Honda's drawing shows a mark: yellow paint above the last digit of the chassis number stamped on the car. Recall 5613 (EGR) lists many of the same cars and uses the same yellow paint, but above the third digit from the end. So look at which digit is marked. A car that had both repairs can have both marks.",
             "If this mark is missing and the lookup does not show \"実施済\", treat the repair as open until a dealer record proves it.",
             "Ask for the dealer record of improvement measure 711. \"Program rewritten\" alone is not enough: recall 5613 also rewrites a program, but the one in the engine control computer.",
-            "If any N-BOX, whatever its type code or build date, got another VSA modulator since late December 2023, for example after an accident, ask the dealer whether it was one of the 11 listed service parts (shipped 2023-12-24 to 2024-12-22). Such a car needs the same repair, even if its chassis number is outside the ranges.",
+            "If the car got another VSA modulator since late December 2023, for example after an accident, ask the dealer whether it was one of the 11 listed service parts (shipped 2023-12-24 to 2024-12-22). An N-BOX with one of them needs the same repair, even if its type code, build date or chassis number is in none of the rows.",
             "A chassis number inside a range is not proof that the car is covered."
           ]
         },
@@ -2480,13 +2480,13 @@
           "title": "ホンダ N-BOX JF5/JF6 — ブレーキ制御プログラムの改善対策（始動直後にペダルが重くなるおそれ）",
           "path": "data/known-issues/honda-nbox-jf5-jf6-vsa-brake-program.ja.html",
           "scope": "- **車種:** ホンダの改善対策711（2025年1月31日届出）の対象は、245,739台です。車種はN-BOX・N-BOX CUSTOM・N-BOX JOY、型式は6BA-JF5（208,053台）と6BA-JF6（37,686台）です。\n- **エンジン/部位:** ブレーキ装置の一部である、VSAモジュレーターのプログラム。VSA（ビークル・スタビリティ・アシスト）は、車の動きを安定させるホンダの制御装置です。影響を受けるのは、ペダルを踏む力を補うブレーキ倍力装置です。\n- **生産時期:** JF5は2023年9月12日〜2024年11月20日、JF6は2023年9月12日〜2024年11月18日です。N-BOX JOYの行は、どちらの型式も2024年8月21日に始まります。車台番号の範囲の一部に対象でない車も含まれることを、ホンダは注記しています。\n- **仕向け:** 日本。2024年11月20日より後に作られた車と、以前の型式のN-BOX（JF3・JF4）の行はありません。このほか、交換修理用部品として出荷され、付いた車を特定できないVSAモジュレーター11個も対象です。",
-          "issue": "この届出は、リコールではなく「改善対策」です。保安基準に定めのない不具合でも、安全や環境のために直す必要があるときに、メーカーが国土交通省に届け出ます。持ち主に連絡が届き、無料で修理を受けられる点は、リコールと変わりません。\n\n対象の車では、エンジンをかけてすぐ、ゆっくり走っているときに、ブレーキペダルをいつもより強く踏まなければならないことがあります。原因は、プログラムの2つの設定です。1つはエアコンを止める制御で、このためにブレーキ倍力装置の負圧が足りなくなることがあります。もう1つは、負圧が足りないときにブレーキの液圧を調整して運転者を助ける制御で、これもうまく働かないことがあります。",
+          "issue": "この届出は、リコールではなく「改善対策」です。保安基準に定めのない不具合でも、安全や環境のために直す必要があるときに、メーカーが国土交通省に届け出ます。持ち主に連絡が届き、無料で修理を受けられる点は、リコールと変わりません。国土交通省は、どちらの修理も見送らないよう、車の持ち主に呼びかけています。\n\n対象の車では、エンジンをかけてすぐ、ゆっくり走っているときに、ブレーキペダルをいつもより強く踏まなければならないことがあります。原因は、プログラムの2つの設定です。1つはエアコンを止める制御で、このためにブレーキ倍力装置の負圧が足りなくなることがあります。もう1つは、負圧が足りないときにブレーキの液圧を調整して運転者を助ける制御で、これもうまく働かないことがあります。",
           "checks": [
             "「未実施のリコールはない」という答えで終わらせない。この届出はリコールではないからである。製作日にかかわらず、ホンダの検索に車台番号を入力し、改善対策711を探す。この検索は、リコールと改善対策の両方に対応している。2026年4月1日以降に行った改善は「実施済」と表示される。",
             "それより前の改善には、ホンダの図に目印が示されている。車に打刻された車台番号の、最後の数字の上に塗った黄色いペイントである。同じ車が多く載っているリコール5613（EGR）も同じ黄色のペイントを使うが、位置は後ろから3番目の数字の上である。どの数字の上かを確かめる。両方の改善を受けた車には、両方の目印が付いていることがある。",
             "この目印がなく、検索でも「実施済」と出なければ、販売店の記録で確認できるまで、改善は済んでいないものとして扱う。",
             "販売店の作業記録で、改善対策711の作業であることを確認する。「プログラムの書き換え」だけでは足りない。リコール5613もプログラムを書き換えるが、そちらはエンジン制御コンピューターのものである。",
-            "型式や製作日にかかわらず、2023年12月下旬以降に、事故の修理などでVSAモジュレーターを交換したN-BOXでは、対象の交換修理用部品11個（2023年12月24日〜2024年12月22日出荷）のどれかが使われたかを販売店に確認する。該当すれば、車台番号が範囲の外でも、同じ改善が必要になる。",
+            "2023年12月下旬以降に、事故の修理などでVSAモジュレーターを交換した車では、対象の交換修理用部品11個（2023年12月24日〜2024年12月22日出荷）のどれかが使われたかを販売店に確認する。該当すれば、型式・製作日・車台番号がどの行にも当てはまらないN-BOXでも、同じ改善が必要になる。",
             "車台番号が範囲内でも、対象とは限らない。"
           ]
         }
@@ -3731,7 +3731,7 @@
           "issue": "Fuel can leak at the top of the tank, and at worst the car catches fire. This can happen when a pump ring has cracked. Mazda names two causes. One is heat: on the RX-8, the rings are not protected well enough from the engine and the exhaust, and they can age. The other is tightening: a ring may be weaker than it should be, because the setting was not suitable. This second cause concerns every car of recall 5013, and for the Atenza it is the only one named.\n\nRecall 5013 exists because recall 3916 did not reach every car: Mazda says that it had chosen the range wrongly.\n\nA third recall concerns the same place on the RX-8. In recall 4045 (filed 2017-06-01), the leak comes from a plastic pipe of the fuel pump, and the pump is replaced, not the rings. It lists the same chassis numbers as recall 3916, so an RX-8 built up to February 2008 can need both repairs. RX-8s with chassis numbers from SE3P-300012 and the Atenza are not listed in recall 4045.",
           "checks": [
             "Whatever the build date, enter the chassis number in Mazda's recall lookup. On an RX-8, look for recalls 3916, 5013 and 4045 (fuel pump); on an Atenza, look for 5013. A repair done since 2026-04-01 is shown there as \"実施済み\" (done) with the repair date, also for older notices like these.",
-            "For an earlier repair, Mazda's drawings show a mark: yellow paint on the head of the lower bolt of the lower hinge of a rear door. Check the side of the car. The right rear door stands for recall 3916. The left rear door stands for recall 5013 on an Atenza and on an RX-8 with a chassis number from SE3P-300012, but for recall 4045 on an earlier RX-8.",
+            "For an earlier repair, Mazda's drawings show a mark: yellow paint on the head of the lower bolt of the lower hinge of a rear door. Check the side of the car. The right rear door stands for recall 3916. The left rear door stands for recall 5013 on an Atenza and on an RX-8 with a chassis number from SE3P-300012, but for recall 4045 on an earlier RX-8. On an Atenza built in 2008 or 2009, the paint on the left can also come from the passenger airbag recall 3938, so it does not prove recall 5013.",
             "If the mark is missing and the lookup does not show \"実施済み\", treat the repair as open until a dealer record proves it.",
             "Ask for the dealer record. It should name recall 3916 or 5013 and say that the pump rings were replaced; on an RX-8 it should also name the heat pads. \"Inspected, no cracks\" is not enough: under recall 3916, the plan was to begin with inspections, because the parts needed time.",
             "If the seller says \"the fuel leak recall was done\", ask for the number. On an RX-8 built up to February 2008 it can be recall 4045 (fuel pump). On one built up to June 2005 it can also be recall 1489 (filed 2005-07-21): a fault in the engine computer could overheat the fuel tank, and dealers fitted heat pads then too. Neither notice names new pump rings.",
@@ -3746,7 +3746,7 @@
           "issue": "燃料がタンクの上から漏れ、最悪の場合は車が燃えるおそれがあります。漏れるのは、ポンプリングにひびが入ったときです。マツダは原因を2つ挙げています。1つは熱です。RX-8では、エンジンや排気管の熱からリングを守る対策が足りず、リングが傷むことがあります。もう1つは締め付けです。強さの設定が合っていなかったため、リングが本来より弱くなっていることがあります。こちらは5013のどの車にも関係し、アテンザについて挙げられているのはこれだけです。\n\n5013があるのは、3916だけでは対象の車をすべて拾えていなかったためです。マツダは、範囲の決め方を誤ったと説明しています。\n\nRX-8の同じ場所には、もう1件、リコール4045（2017年6月1日届出）があります。漏れるのは燃料ポンプの樹脂製パイプからで、交換するのもリングではなく燃料ポンプです。車台番号の範囲は3916と同じなので、2008年2月までに作られたRX-8では、両方の改善が必要なことがあります。車台番号がSE3P-300012以降のRX-8と、アテンザは、4045には載っていません。",
           "checks": [
             "製作日にかかわらず、マツダのリコール等情報検索に車台番号を入力する。RX-8では3916・5013と4045（燃料ポンプ）、アテンザでは5013を探す。2026年4月1日以降に行った改善は、これらのような以前の届出でも、「実施済み」と修理日で表示される。",
-            "それより前の改善には、マツダの図に目印が示されている。後ろのドアの下側のヒンジで、下側のボルトの頭に塗った黄色いペイントである。左右を確かめる。右後ろのドアにあれば、3916の目印である。左後ろのドアにあれば、アテンザと、車台番号がSE3P-300012以降のRX-8では5013、それより前のRX-8では4045の目印である。",
+            "それより前の改善には、マツダの図に目印が示されている。後ろのドアの下側のヒンジで、下側のボルトの頭に塗った黄色いペイントである。左右を確かめる。右後ろのドアにあれば、3916の目印である。左後ろのドアにあれば、アテンザと、車台番号がSE3P-300012以降のRX-8では5013、それより前のRX-8では4045の目印である。ただし、2008年か2009年に作られたアテンザでは、助手席エアバッグのリコール3938もここに同じ目印を付けるので、5013が済んだ証拠にはならない。",
             "目印がなく、検索でも「実施済み」と出なければ、販売店の記録で確認できるまで、改善は済んでいないものとして扱う。",
             "販売店の作業記録で、届出番号が3916か5013であることと、ポンプリングを交換したことを確認する。RX-8では、遮熱パッドも書かれているかを見る。「点検済み・ひびなし」では足りない。3916は、部品の用意に時間がかかるため、点検から始める計画だったからである。",
             "売主が「燃料漏れのリコールは済んでいる」と言うときは、届出番号を聞く。2008年2月までに作られたRX-8では、4045（燃料ポンプ）かもしれない。2005年6月までに作られたRX-8では、1489（2005年7月21日届出）の可能性もある。こちらは、エンジン制御コンピューターの不具合で燃料タンクが熱で傷むおそれのあるもので、このときも熱を防ぐパッドを付けている。4045と1489のどちらの届出にも、ポンプリングの交換は書かれていない。",

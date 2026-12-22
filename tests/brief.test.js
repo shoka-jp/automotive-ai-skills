@@ -487,6 +487,10 @@ test('Honda improvement measure 711 (brake control program) covers 2023 and 2024
     const brief = makeBrief(data, { vehicle: '6BA-JF5', year: '2024', market: 'Japan', task: 'buy', lang }, options);
     for (const text of [brief.text, brief.worksheetText]) for (const pattern of patterns) assert.match(text, pattern);
   }
+  // The recall questions name this kind of notice too.
+  const { checks } = data.workflows.find(x => x.id === 'recall');
+  assert.match(checks.en.join(' '), /an improvement measure/);
+  assert.match(checks.ja.join(' '), /改善対策/);
   // Every notice type in use has a label in both languages.
   for (const entry of Object.values(data.entries)) {
     for (const lang of ['en', 'ja']) assert.equal(typeof messages[lang][entry.evidence_type], 'string', entry.id);
@@ -1166,9 +1170,10 @@ test('Mazda recalls 3916 and 5013 (fuel tank pump rings) cover all RX-8 years an
   for (const n of ['3916, 5013', '4045']) assert.match(early.text, new RegExp('Notice IDs: ' + n));
   assert.ok(select('ABA-SE3P', 2010).omitted.some(x => x.id === pump));
   for (const text of [/The right rear door stands for recall 3916\./, /but for recall 4045 on an earlier RX-8\./,
+    /On an Atenza built in 2008 or 2009, the paint on the left can also come from the passenger airbag recall 3938/,
     /"Inspected, no cracks" is not enough/, /Neither notice names new pump rings\./]) assert.match(early.text, text);
   const ja = makeBrief(data, { vehicle: 'DBA-GH5AP', year: '2011', market: 'Japan', task: 'recall', lang: 'ja' }, options);
-  for (const text of [/届出番号: 3916, 5013/, /右後ろのドアにあれば、3916の目印である/, /「点検済み・ひびなし」では足りない/]) assert.match(ja.text, text);
+  for (const text of [/届出番号: 3916, 5013/, /右後ろのドアにあれば、3916の目印である/, /助手席エアバッグのリコール3938もここに同じ目印を付ける/, /「点検済み・ひびなし」では足りない/]) assert.match(ja.text, text);
   assert.doesNotMatch(ja.text, /届出番号: 4045/);
 });
 test('Mazda recall 4045 (RX-8 fuel pump pipe and lower arm ball joints) covers 2003 to 2008 builds only', () => {
