@@ -11,15 +11,15 @@
 
 ## The issue
 
-Very heavy rain can damage the engine of these cars. The water comes in at the cowl louver, the panel at the foot of the windshield, and finds its way past the mountings of the fuel injectors into a combustion chamber. There it can bend a connecting rod, the part that links the piston to the crankshaft. An abnormal noise is the sign of it. At worst the engine breaks, and the car can no longer be driven.
+Very heavy rain can damage the engine of these cars. Recall 5131 speaks of large amounts of rainwater or the like, so other water may do the same. The water comes in at the cowl louver, the panel at the foot of the windshield, and finds its way past the mountings of the fuel injectors into a combustion chamber. There it can bend a connecting rod, the part that links the piston to the crankshaft. An abnormal noise is the sign of it. At worst the engine breaks, and the car can no longer be driven.
 
-Toyota filed this twice, because it found a second cause. Recall 4521 names the waterproofing of the louver as the cause. Recall 5131 names the cover of a service hole in the louver, which does not seal well enough and gets worse with age. It adds other parts and also covers cars built up to March 2022. Its chassis range takes in the whole range of 4521, and it does not leave out cars that were repaired before. By this project's calculation, at least 131,000 of the 137,016 cars of recall 4521 are in recall 5131 again.
+Toyota filed this twice, because it found a second cause. Recall 4521 names the waterproofing of the louver as the cause. Recall 5131 names the cover of a service hole in the louver, which does not seal well enough and gets worse with age. It adds other parts and also covers cars built up to March 2022. Its chassis range takes in the whole range of 4521, and it does not say that cars repaired before are left out. By this project's calculation, at least 131,000 of the 137,016 cars of recall 4521 are in recall 5131 again.
 
 ## Symptoms an owner can detect
 
 - The notices name one sign: an abnormal noise from the engine. Such a noise can have many other causes, but on one of these cars a new noise after heavy rain is a reason to stop.
 - The cited pages do not tell owners what to do. This project's advice: stop in a safe place, switch the car off and leave it off, because a hybrid that is switched on starts its engine by itself. Then call a Toyota dealer or roadside assistance.
-- Wet carpets or water marks inside the cabin point to something else, for example to recall 5416 (front pillar clips).
+- Wet carpets or water marks inside the cabin point to something else: recall 5416 (front pillar clips), or Toyota's service campaign that started on 2024-05-30 (waterproof sheets in the sliding doors; Sientas built 2015-05-12 to 2022-07-07).
 
 ## Severity
 
@@ -36,7 +36,7 @@ The pages read for this entry give no number of damaged engines or accidents. Th
 
 ## Buyer checklist
 
-- First, enter the chassis number in Toyota's recall lookup and look for recall 5131, even if the seller says that the recall about the water was done. It covers Sienta Hybrids built from May 2015 to March 2022. For a car built up to 3 September 2018, look for recall 4521 as well. If one of them is open, the work is free. This project's advice: have it done before you take the car over, and keep the car out of very heavy rain until then.
+- First, enter the chassis number in Toyota's recall lookup and look for recall 5131, even if the seller says that the recall about the water was done. It covers Sienta Hybrids built from May 2015 to March 2022. For a car built up to 3 September 2018, look for recall 4521 as well. If one of them is open, the work is free. This project's advice: have it done before you take the car over. Until then, keep the car out of very heavy rain and do not pour large amounts of water over the hood and the windshield.
 - Ask for the dealer record of recall 5131, which adds a drain guide and a rubber seal on the hood. For a car built up to 3 September 2018, ask for the record of recall 4521 as well, which adds a waterproof cover on the engine and seals at the cowl. A record for 4521 does not stand in for 5131, because Toyota found another cause in between.
 - Recalls 5131 and 4521 include an inspection of the engine's combustion chambers. Ask what it found, and whether the engine was replaced. If it was, note the date and the mileage: the engine is then newer than the car.
 - Listen to the petrol engine on the test drive. In a hybrid it starts and stops by itself, so wait until it runs. This project's advice: if it makes an abnormal noise, have it inspected before you buy, even if recalls 5131 and 4521 are recorded as done.
@@ -55,6 +55,7 @@ Example prompt for an evidence-based check:
 - [Toyota: Sienta Hybrid, recall 5131 (cowl louver, second notice), 2022-04-13](https://toyota.jp/recall/2022/0413_2.html) and its [drawing with the mark](https://toyota.jp/recall/2022/drawing/0413_2.html)
 - [Toyota: Sienta Hybrid, recall 4521 (cowl louver), 2019-06-26](https://toyota.jp/recall/2019/0626_2.html) and its [drawing with the mark](https://toyota.jp/recall/2019/drawing/0626_2.html)
 - Marks of other recalls, in Toyota's drawings: 5416 ([parking brake](https://toyota.jp/recall/2023/drawing/1122_2_1.html), [pillar clips](https://toyota.jp/recall/2023/drawing/1122_2_2.html)), [4522](https://toyota.jp/recall/2019/drawing/0626_3.html), [4185](https://toyota.jp/recall/2018/drawing/0131.html), [4264](https://toyota.jp/recall/2018/drawing/0523_1.html) and [4966](https://toyota.jp/recall/2021/drawing/0601.html)
+- [Toyota: Sienta, service campaign started 2024-05-30 (water in the cabin, sliding doors)](https://toyota.jp/recall/campaign/240530.html)
 - [Toyota: chassis-number lookup](https://www.toyota.co.jp/recall-search/dc/search)
 - [Toyota: how a finished repair is shown since 2026-04-01](https://www.toyota.co.jp/jpn/auto/recall/shikibetsu.html)
 - [MLIT: recall stickers with the recall number, used until 2020-10-31](https://renrakuda.mlit.go.jp/renrakuda/recall-labelinfo.html)
@@ -62,6 +63,6 @@ Example prompt for an evidence-based check:
 
 Sources checked: 2026-12-23. Toyota and MLIT agree on every point of both recalls: filing date, text, types, chassis range, build dates and total. The notice for 5131 says that a new cause was found and that the scope is wider; it does not mention cars that were already repaired. The number of cars that are in both recalls is this project's calculation from the two chassis ranges and totals. According to MLIT's page about them, the numbered recall stickers have not been used since 2020-11-01. Recheck current official status before relying on this entry. Buyer questions are this project's evidence-review workflow.
 
-Related entries: [recall 4522, DC-DC converter of the Sienta Hybrid built in 2018](./toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter.md) · [recall 5416, parking brake and water entry of the Sienta](./toyota-sienta-170-parking-brake-pillar-clip.md) · [recalls 4185 and 4264, airbag sensors of cars built in 2015](./toyota-voxy-noah-sienta-prius-airbag-sensors.md) · [recall 4966, power conversion module of hybrids built 2020 to 2021](./toyota-aqua-voxy-sienta-hybrid-power-module.md)
+Related entries: [brake actuator service campaign of the Sienta Hybrid and other hybrids](./toyota-aqua-nhp10-brake-actuator.md) · [recall 4522, DC-DC converter of the Sienta Hybrid built in 2018](./toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter.md) · [recall 5416, parking brake and water entry of the Sienta](./toyota-sienta-170-parking-brake-pillar-clip.md) · [recalls 4185 and 4264, airbag sensors of cars built in 2015](./toyota-voxy-noah-sienta-prius-airbag-sensors.md) · [recall 4966, power conversion module of hybrids built 2020 to 2021](./toyota-aqua-voxy-sienta-hybrid-power-module.md)
 
 [Recall checks](../../skills/vehicle-recall-checker/) · [Used-car inspection](../../skills/used-car-inspector/)
