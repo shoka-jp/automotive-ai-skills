@@ -34,8 +34,8 @@ The cited pages give no number of reported defects or accidents for either recal
 
 ## Buyer checklist
 
+- Whatever the build date, enter the chassis number in the maker's recall lookup (Mitsubishi for the eK Wagon, Nissan for the Dayz) and look for recalls 4735 and 4956. A repair done since 2026-04-01 is shown there as "実施済" (done). Mitsubishi says that a finished repair can take two weeks or more to appear.
 - Treat recalls 4735 and 4956 as two repairs. For the types B33W, B36W, B43W and B46W, the ranges of 4956 include those of 4735, so such a car built up to 2020-03-27 can need both. Neither notice mentions the other or says whether the later program contains the earlier correction. Proof for 4735 is not proof for 4956.
-- Whatever the build date, enter the chassis number in the recall lookup of the car's own maker, Mitsubishi for the eK Wagon and Nissan for the Dayz, and look for both numbers. A repair done since 2026-04-01 is shown there as "実施済" (done). Mitsubishi says that a finished repair can take two weeks or more to appear.
 - If recall 4735 is still open, brake assistance can weaken when you drive off with a cold engine or go down a long slope. Until the repair, follow the makers' interim advice: with the air conditioner and electrical equipment off, let the engine warm up before driving.
 - The new program cannot be seen on the car, but the makers' drawings show a mark for a finished repair: white or yellow paint on the head of the pin in a door's lower hinge. On the eK Wagon this is the driver's door for 4735 and the passenger's door for 4956. On the Dayz it is the driver's door for both, so the paint does not show which recall was done.
 - Repairs up to 2020-10-31 also left a recall sticker with the recall number, usually near the striker of the driver's door. It can show that 4735 was done, also on a Dayz; recall 4956 is too new for it.

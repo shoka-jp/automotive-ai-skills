@@ -35,7 +35,7 @@ The pages read for this entry give no number of faulty sensors or accidents. The
 
 ## Buyer checklist
 
-- First, enter the chassis number in Toyota's recall lookup and look for recall 4185, and on a Sienta for recall 4264 as well. If one is open, the work is free. This project's advice: have it done before you take the car over.
+- Enter the chassis number in Toyota's recall lookup and look for recall 4185, and on a Sienta for recall 4264 as well. The repair is free. This project's advice: have an open recall done before you take the car over.
 - The airbag sensor recalls 4185 and 4264 concern only cars built in 2015: Voxy, Noah and Esquire from late May to early November, Sienta from mid-June to late October, Prius from late October to late December. Go by the build date; such a car can have been registered in 2016. A chassis number inside a range is not proof that the car is covered.
 - Voxy, Noah and Esquire: recall 4185 lists only cars with side airbags and curtain shield airbags. The car's equipment list shows whether it has them, but the lookup decides.
 - Sienta: "recall 4185 does not list this car" is not enough for a build date in mid-September 2015. Recall 4264 covers cars of those days without side and curtain airbags, which 4185 had left out.

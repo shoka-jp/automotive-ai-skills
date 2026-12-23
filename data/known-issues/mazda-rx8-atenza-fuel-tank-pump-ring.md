@@ -37,14 +37,14 @@ The cited pages give no number of reported defects, fires or accidents, so this 
 
 ## Buyer checklist
 
-- Whatever the build date, enter the chassis number in Mazda's recall lookup. On an RX-8, look for recalls 3916, 5013 and 4045 (fuel pump); on an Atenza, look for 5013. A repair done since 2026-04-01 is shown there as "実施済み" (done) with the repair date, also for older notices like these.
+- Whatever the build date, enter the chassis number in Mazda's recall lookup. On an RX-8, look for recalls 3916 and 5013; on an Atenza, look for 5013. A repair done since 2026-04-01 is shown there as "実施済み" (done) with the repair date, also for older notices like these.
 - For a repair before April 2026, Mazda's drawings show a mark: yellow paint on the head of the lower bolt of the lower hinge of a rear door. Check the side of the car. The right rear door stands for recall 3916. The left rear door stands for recall 5013 on an Atenza and on an RX-8 with a chassis number from SE3P-300012, but for recall 4045 on an earlier RX-8. On an Atenza built in 2008 or 2009, the paint on the left can also come from the passenger airbag recall 3938, so it does not prove recall 5013.
 - Repairs up to 2020-10-31 also left a recall sticker with the recall number, usually near the striker of the driver's door. On an RX-8, the number shows whether it was recall 3916 or 4045; recall 5013 is too new for such a sticker. This project could not find out whether a car that was only inspected got one too, so ask for the record as well.
 - If the car has neither a paint mark nor a recall sticker and the lookup does not show "実施済み", treat the recall as open until a dealer record proves the repair. If you smell fuel in or near the car, leave the engine off and have a dealer check it before any test drive.
 - Ask for the dealer record. It should name recall 3916 or 5013 and say that the pump rings were replaced; on an RX-8 it should also name the heat pads. "Inspected, no cracks" is not enough: under recall 3916, the plan was to begin with inspections, because the parts needed time.
 - If the seller says "the fuel leak recall was done", ask for the number. On an RX-8 built up to February 2008 it can be recall 4045 (fuel pump). On one built up to June 2005 it can also be recall 1489 (filed 2005-07-21): a fault in the engine computer could overheat the fuel tank, and dealers fitted heat pads then too. Neither notice names new pump rings.
 - For an Atenza, do not rely on what the seller says about four-wheel drive; the chassis number decides. A number inside a range is not proof that the car is covered.
-- The passenger airbag is a separate matter. Check recall 5920 as well, which has its own entry.
+- The passenger airbag is a separate matter, and so is the fuel pump of the RX-8. Check recalls 5920 and 4045 as well, which have entries of their own.
 
 Example prompt for an evidence-based check:
 

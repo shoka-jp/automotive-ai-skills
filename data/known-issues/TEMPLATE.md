@@ -35,6 +35,7 @@
 
 ## Buyer checklist
 
+- <the first step: what to do first, and what the answer means. For a recall in Japan, begin like the other entries, “Enter the chassis number in <Maker>'s recall lookup and look for recall <number>.”, and not with “First,”. The page of a car shows only this point of each entry, without the sentences that are the same for every recall (the lookup, what "実施済" (done) means, “The repair is free.”). So what is special about this recall, such as build dates or an interim step that can be shown as done, needs sentences of its own that make sense without them. `npm test` checks this for reviewed entries>
 - <what to check/ask before purchasing an affected vehicle; each point must make sense without the sections above, because readers also get the points on their own>
 - <recall or improvement measure in Japan: how to tell a finished repair. The maker's lookup, which shows repairs since 2026-04-01 as "実施済" (done); the mark that the maker put on the car before, with its place (桁 counts letters too) and the marks of other recalls next to it; and for a recall filed before November 2020 the recall sticker with the number. `npm test` checks this for reviewed entries>
 

@@ -21,6 +21,42 @@ KINDS = {
 # The ministry's search finds every code that contains the text; the hyphen in front stands for the prefix
 # (assets/js/brief-core.js makes the same links, and tests/car-pages.test.js compares them).
 OFFICIAL = 'https://renrakuda.mlit.go.jp/renrakuda/ris-search-result-car.html?selCarTp=1&model_name=-'
+# The box at the top of a page says for every notice: look the car up and look for this number, what 「実施済」 means, that the repair is
+# free, ask for the record (_includes/recall-lookup.html, _data/car_texts.yml). A card does not repeat these sentences of an entry. Each
+# pattern is one whole sentence, and "#" stands for a number or date that the card itself shows. So a sentence with another number or date,
+# or with a word of its own, stays on the card; if it repeats the box all the same, tests/car-pages.test.js tells its author.
+SENTENCE = {'en': re.compile(r'(?<=[.!?]) (?=["“]?[A-Z])'), 'ja': re.compile(r'(?<=。)(?![」）])')}
+DATE = re.compile(r'[A-Z][a-z]+ \d{4}|\d{4}年\d+月')
+# The names and codes of cars: "Step WGN RP1 to RP5", 「ヴェゼルRU3/RU4」. "a diesel" or 「ディーゼル」 is a condition, not a name.
+CAR = {'en': r'[A-Z][\w-]*(?: (?:to |and |or )?[A-Z][\w-]*)*', 'ja': r'(?!ディーゼル|ハイブリッド|ガソリン|ターボ)(?:[ァ-ヶー]+(?:[A-Z][A-Z\d/〜-]*)?|[A-Z][A-Z\d/〜-]*)'}
+LOOK_FOR = {
+    'en': rf"(?:[Ll]ook for|(?:On|For) an? (?:{CAR['en']}|hybrid built up to #), look for)"
+          rf"(?:[ ,;]|#|recalls?|improvement measures?|\(改善対策 #\)|\({CAR['en']}\)|and|or|also|as well|for|look for|on an? {CAR['en']})+",
+    'ja': rf"(?:#までに作られたハイブリッド車では、)?(?:[・、と（）]|#|リコール|改善対策|{CAR['ja']}(?:では|なら)|も?を?探し)+も?を?探す",
+}
+IN_THE_BOX = {
+    'en': (rf"(?:(?:Before|Whatever) [^,.\d]+, e|E)nter the chassis number in (?:[A-Z]\w+|the maker)'s recall lookup(?: \([^)]+\))?"
+           rf"(?: and (?:{LOOK_FOR['en']}|read the result for every recall number that appears, above all #(?:(?:, | and )#)*))?",
+           LOOK_FOR['en'], r"[A-Z]\w+'s call centre \(0[\d-]+\) can tell you the status too", r'The lookup covers both',
+           r'(?:A repair done since 2026-04-01 is|Since 2026-04-01, finished repairs are|A finished repair is) shown (?:there )?as "実施済み?" \(done\)'
+           r'(?: with (?:its|the repair) date)?(?:, also for older notices like (?:this one|these))?'
+           r"(?:; this recall leaves no mark on the car|; in [A-Z]\w+'s lookup, it can take two weeks or more to appear)?",
+           r"""[A-Z]\w+'s lookup shows a repair done since 2026-04-01 as "実施済み?" \(done\)""",
+           r'(?:[A-Z]\w+ says that a|A) finished repair can take two weeks or more to appear',
+           r'According to Suzuki, the lookup shows a summary of each open recall, and says so if the work is done or the car is not covered',
+           r'The repair is free', r'Suzuki describes both repairs as free of charge', r'If the recall is done, ask for the record',
+           r'If the lookup does not name it although type and build date fit, ask a dealer whether the car is covered'),
+    'ja': (rf"(?:[^、。\d]+、)?[^、。（）\d]+(?:（[^）]+）)?のリコール対象検索(?:（[^）]+）)?に車台番号を入力(?:する|し、(?:{LOOK_FOR['ja']}|出てきた届出番号ごとに結果を読む))",
+           LOOK_FOR['ja'], r'とくに見るのは、#(?:・#)*である', r'実施状況は[ァ-ヶー]+（0[\d-]+）でも確認できる', r'検索は、(?:どちらにも|リコールと改善対策の両方に)対応している',
+           r'(?:[ァ-ヶー一-龠]+の検索では、)?(?:2026年4月1日以降(?:に行った改善[はが]|、改善が済んだ車は)|改善が済んだ車は)'
+           r'(?:、(?:#|これら)のような以前の届出でも)?(?:、(?:日付|修理日)とともに)?「実施済み?」と表示される',
+           r'このリコールでは、車に目印が付かない', r'(?:[ァ-ヶー一-龠]+の検索では、|「実施済み?」と)表示されるまでに2週間以上かかることがある',
+           r'[ァ-ヶー一-龠]+は、作業の後、検索結果に反映されるまで2週間以上かかる場合があるとしている',
+           r'スズキによると、まだ済んでいないリコールは概要が表示され、改善済みか対象外なら、その旨が表示される',
+           r'修理は無料である', r'スズキは、どちらの修理も無料としている', r'実施済みなら記録を求める',
+           r'型式と製作日が合うのに検索結果に出ないときは、対象かどうかを販売店に確認する'),
+}
+IN_THE_BOX = {lang: re.compile(f"(?:{'|'.join(sentences)})[.。]") for lang, sentences in IN_THE_BOX.items()}
 
 
 def by_years(rows, versions=None, split=False):
@@ -90,6 +126,21 @@ def split_title(title, where):
     return cars, event[0].upper() + event[1:]
 
 
+def for_card(entry, lang, cars):
+    """The first point of the checklist as a card shows it: without the sentences that the box at the top of the page says anyway.
+    Often nothing is left. Like the box, the card says 修理 and not 改善, except in 改善対策 and in quotations."""
+    shown = [number.removeprefix('改-') for number in entry['campaign_ids']] + DATE.findall(cars)
+
+    def said(sentence):
+        for text in shown:
+            sentence = re.sub(rf'(?<!\d){text}(?!\d)', '#', sentence)
+        return IN_THE_BOX[lang].fullmatch(sentence)
+    rest = [sentence for sentence in SENTENCE[lang].split(entry['localized'][lang]['checks'][0]) if not said(sentence)]
+    if lang == 'en':
+        return ' '.join(rest)
+    return re.sub('「[^」]*」|改善(?!対策)', lambda found: '修理' if found[0] == '改善' else found[0], ''.join(rest))
+
+
 def car_data(bundle):
     profiles, entries, former = bundle['profiles'], bundle['entries'], bundle.get('former_ids') or {}
     names = {p['id']: model_names(p) for p in profiles}
@@ -123,7 +174,8 @@ def car_data(bundle):
         used[key] = {'kind': entry['evidence_type'], 'on': [p['id'] for p in profiles if key in p['entry_ids']]}
         for lang in ('en', 'ja'):
             text, (about, event) = entry['localized'][lang], split_title(entry['localized'][lang]['title'], f'{key}/{lang}')
-            used[key][lang] = {'cars': about, 'event': event, 'check': text['checks'][0], 'url': '/' + text['path']}
+            check = for_card(entry, lang, about)
+            used[key][lang] = {'cars': about, 'event': event, **({'check': check} if check else {}), 'url': '/' + text['path']}
     for group in makers.values():
         group['cars'].sort(key=lambda key: cars[key]['label']['en'])
     for old, new in former.items():

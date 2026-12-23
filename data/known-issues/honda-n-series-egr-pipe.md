@@ -33,8 +33,7 @@ MLIT's table lists 111 reported defects and no accidents at the time of filing (
 
 ## Buyer checklist
 
-- Enter the chassis number in Honda's recall lookup and look for recall 5613. A repair done since 2026-04-01 is shown there as "実施済" (done).
-- Ask for the dealer record. A program rewrite alone is only the interim step; ask whether the EGR pipe has also been replaced.
+- Enter the chassis number in Honda's recall lookup and look for recall 5613. A repair done since 2026-04-01 is shown there as "実施済" (done). Check the dealer record even if the lookup says "実施済" (done): a program rewrite alone is only the interim step, and the EGR pipe has to be replaced too.
 - For a repair before April 2026, Honda's drawing shows a mark: yellow paint above the third digit from the end of the chassis number stamped on the car. Improvement measure 711 uses the same paint above the last digit. Honda's pages do not say whether a car that only got the new program is marked too, or shown as "実施済" (done) in the lookup. So ask for the dealer record even if you see the mark or "実施済".
 - Confirm the type and build date; Honda says the ranges include vehicles that are not subject to the repair, so a chassis number inside a range is not proof that the car is covered.
 - N-BOX JF3/JF4 and N-WGN JH3/JH4 built up to February 2020 may also be in recall 5423 (low-pressure fuel pump). Check that recall and its record separately.
