@@ -10,6 +10,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const root = resolve(process.argv[2] || '_site');
 // The page must show one card for each reference that the selection gives; which ones these are is tested in brief.test.js.
 const data = JSON.parse(await readFile(resolve(root, 'assets/data/vehicle-brief.json'), 'utf8'));
+const { makers, texts } = data.recall_lookups;
 const cardsFor = (vehicle, code, year) => {
   const { length } = selectReferences(data, { vehicle, code, year, market: 'Japan', chosen: true }).references;
   assert.ok(length > 0, `${vehicle} ${code} ${year}: the example needs a reference`);
@@ -56,10 +57,11 @@ try {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.click('[data-demo=nbox]');
     assert.equal(await page.evaluate(() => document.activeElement.id), 'result-title');
-    // site.css uses smooth scrolling, so focus can move before scrolling finishes.
+    // site.css uses smooth scrolling, so focus can move before scrolling finishes. The first phone screen of the brief must show
+    // the first step too, the link to the maker's lookup.
     await page.waitForFunction(() => {
-      const rect = document.querySelector('#result-title').getBoundingClientRect();
-      return rect.top >= 0 && rect.bottom <= window.innerHeight;
+      const [title, link] = ['#result-title', '#lookup a'].map(name => document.querySelector(name).getBoundingClientRect());
+      return title.top >= 0 && link.top > title.bottom && link.bottom <= window.innerHeight;
     }, null, { timeout: 5000 });
     await page.setViewportSize({ width: 1365, height: 1000 });
     assert.deepEqual(errors, [], 'The sample should render without a browser exception');
@@ -73,9 +75,10 @@ try {
     // The first step stands above everything else: Honda's own lookup, in a new tab so that the brief stays, and its phone number.
     const lookup = page.locator('#lookup a');
     assert.deepEqual(await lookup.evaluateAll(links => links.map(a => [a.textContent, a.getAttribute('href'), a.target])), [
-      [lang === 'ja' ? 'ホンダのリコール対象検索 →' : 'Honda recall lookup for cars sold in Japan (in Japanese) →', 'https://recallsearch4.honda.co.jp/sqs/r001/R00101.do?fn=link.disp', '_blank'],
-      ['0120-280524', 'tel:0120280524', '']]);
-    assert.match(await page.locator('#lookup').textContent(), lang === 'ja' ? /「実施済」なら修理は終わっています.*AIのチャットには書かないで/ : /実施済 means that the repair is done.*never in an AI chat/);
+      [lang === 'ja' ? 'ホンダのリコール対象検索 →' : 'Honda recall lookup for cars sold in Japan (in Japanese) →', makers.Honda.url, '_blank'],
+      [makers.Honda.phone, 'tel:' + makers.Honda.phone.replaceAll('-', ''), '']]);
+    const step = await page.locator('#lookup').textContent();
+    for (const words of [texts[lang].title, texts[lang].nothing, texts[lang].private]) assert.ok(step.includes(words), words);
     assert.equal(await page.getByRole('region', { name: await page.locator('#lookup h3').textContent() }).count(), 1, 'A screen reader names the box');
     assert.deepEqual(await page.locator('#lookup, #overview, #workflow-checks, #references').evaluateAll(nodes => nodes.map(node => node.id)), ['lookup', 'overview', 'workflow-checks', 'references']);
     assert.ok((await page.locator('#output').inputValue()).includes('5613'));
@@ -207,7 +210,7 @@ try {
       `_blank https://shoka-jp.github.io/automotive-ai-skills/docs/recall-lookups${lang === 'ja' ? '.ja' : ''}.html`]);
     await page.fill('#vehicleName', lang === 'ja' ? '2020年式 トヨタ カローラ' : '2020 Toyota Corolla');
     await page.click('#generate');
-    assert.deepEqual(await lookups(), ['_blank https://www.toyota.co.jp/recall-search/dc/search', ' tel:08007007700']);
+    assert.deepEqual(await lookups(), ['_blank ' + makers.Toyota.url, ' tel:' + makers.Toyota.phone.replaceAll('-', '')]);
     await page.fill('#vehicleName', 'Custom car');
     // A missing model profile must still give visible, goal-specific questions.
     const questionSets = new Set();

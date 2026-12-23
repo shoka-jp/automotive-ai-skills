@@ -49,6 +49,17 @@ class Data(unittest.TestCase):
                 self.data['makers']['Honda'][field] = url
                 self.refuses(text)
 
+    def test_a_spelling_is_a_list_of_words(self):
+        for field in ('also', 'not'):  # as one text, every letter would be a spelling
+            self.data = lookups.load()
+            self.data['makers']['Mitsubishi Fuso'][field] = 'Fuso'
+            self.refuses(f'Mitsubishi Fuso: {field} must be a list of words')
+
+    def test_the_association_is_checked_too(self):
+        self.data['association'] = {'url': 'http://www.jaspa.or.jp/', 'checked': '2026-2-3'}
+        self.refuses('association: http://www.jaspa.or.jp/ is not an https address')
+        self.refuses('association: checked must be a day')
+
     def test_wrong_values_are_named(self):
         tomorrow = datetime.date.today() + datetime.timedelta(days=2)
         for change, text in [({'recalls': 1997}, 'Honda: recalls must be a month'), ({'campaigns': '2017-13'}, 'Honda: campaigns must be a month'),
@@ -78,24 +89,34 @@ class Tables(unittest.TestCase):
     def setUp(self):
         self.data = lookups.load()
 
-    def row(self, lang, name):
-        return next(line for line in lookups.table(self.data, lang).splitlines() if line.startswith(f'| [{name}'))
+    def row(self, lang, name, **values):
+        """The row of a maker with these values, whatever its page says today."""
+        maker = self.data['makers'][name]
+        maker.pop('suspended', None)
+        maker.update(values)
+        label = maker['ja'] if lang == 'ja' else name
+        return next(line for line in lookups.table(self.data, lang).splitlines() if line.startswith(f'| [{label}'))
 
     def test_a_row_tells_what_the_maker_says(self):
-        self.assertEqual(self.row('en', 'Honda'), '| [Honda](https://recallsearch4.honda.co.jp/sqs/r001/R00101.do?fn=link.disp) | 0120-280524 | 1997 | 2017 | 実施済 |')
-        self.assertEqual(self.row('ja', 'マツダ'), '| [マツダ](https://www2.mazda.co.jp/service/recall/vsearch) | 0120-386-073 | 1999年〜 | 2003年〜 | 実施済み・約2週間 |')
-        self.assertEqual(self.row('es', 'Suzuki'), '| [Suzuki](https://recall-search.suzuki.co.jp/) | 0120-402-253 | 1981 | 1981 | 実施済 (2 semanas o más) |')
+        values = {'url': 'https://maker.example/search', 'phone': '0120-000-000', 'recalls': '1997-08', 'campaigns': '2017-05', 'done': '実施済', 'delay': None}
+        self.assertEqual(self.row('en', 'Honda', **values), '| [Honda](https://maker.example/search) | 0120-000-000 | 1997 | 2017 | 実施済 |')
+        self.assertEqual(self.row('ja', 'Mazda', **{**values, 'done': '実施済み', 'delay': 'about_two_weeks'}),
+                         '| [マツダ](https://maker.example/search) | 0120-000-000 | 1997年〜 | 2017年〜 | 実施済み・約2週間 |')
+        self.assertEqual(self.row('es', 'Suzuki', **{**values, 'delay': 'over_two_weeks'}), '| [Suzuki](https://maker.example/search) | 0120-000-000 | 1997 | 2017 | 実施済 (2 semanas o más) |')
 
     def test_the_english_lookup_is_for_readers_of_english_and_spanish(self):
-        self.assertIn('[Nissan (in English)](https://www.nissan.co.jp/RECALL/search_en.html)', self.row('en', 'Nissan'))
-        self.assertIn('[Nissan (en inglés)](https://www.nissan.co.jp/RECALL/search_en.html)', self.row('es', 'Nissan'))
-        self.assertIn('[日産](https://www.nissan.co.jp/RECALL/search.html)', self.row('ja', '日産'))
+        values = {'url': 'https://maker.example/ja', 'url_en': 'https://maker.example/en'}
+        self.assertIn('[Nissan (in English)](https://maker.example/en)', self.row('en', 'Nissan', **values))
+        self.assertIn('[Nissan (en inglés)](https://maker.example/en)', self.row('es', 'Nissan', **values))
+        self.assertIn('[日産](https://maker.example/ja)', self.row('ja', 'Nissan', **values))
 
     def test_a_lookup_that_lists_only_open_repairs_or_is_out_of_service(self):
-        self.assertTrue(self.row('en', 'BMW').endswith('| 0120-954-018 | – | – | nothing |'))
-        self.assertTrue(self.row('ja', 'メルセデス').endswith('| – | – | – | 出ない・約2週間 |'))
-        self.assertTrue(self.row('en', 'Volkswagen').endswith('| 0120-993-199 | – | – | out of service since 2026-10-21 |'))
-        self.assertTrue(self.row('ja', 'フォルクスワーゲン').endswith('| 0120-993-199 | – | – | 2026年10月21日から停止中 |'))
+        values = {'recalls': None, 'campaigns': None, 'done': None, 'delay': None, 'phone': '0120-000-000'}
+        self.assertTrue(self.row('en', 'BMW', **values).endswith('| 0120-000-000 | – | – | nothing |'))
+        self.assertTrue(self.row('ja', 'Mercedes-Benz', **{**values, 'delay': 'about_two_weeks', 'phone': None}).endswith('| – | – | – | 出ない・約2週間 |'))
+        closed = {**values, 'suspended': '2026-10-21'}
+        self.assertTrue(self.row('en', 'Volkswagen', **closed).endswith('| 0120-000-000 | – | – | out of service since 2026-10-21 |'))
+        self.assertTrue(self.row('ja', 'Volkswagen', **closed).endswith('| 0120-000-000 | – | – | 2026年10月21日から停止中 |'))
 
     def test_the_day_of_reading_stands_below(self):
         for maker in self.data['makers'].values():

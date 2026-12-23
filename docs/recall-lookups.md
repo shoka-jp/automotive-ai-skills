@@ -42,7 +42,7 @@ If you cannot use the page, call the number (free of charge in Japan) with the r
 
 ## How to read the answer
 
-- **実施済 (done):** the repair is finished. For repairs done since 2026-04-01, the makers that show this word use it in place of a mark on the car. Suzuki names some exceptions. A repair of the last weeks may not be shown yet: ask for the workshop's record.
+- **実施済 (done):** the maker has the repair of this notice on record as done. Look at each notice on its own: an older one that is done does not finish a later one for the same fault. For repairs done since 2026-04-01, the makers that show this word use it in place of a mark on the car. Suzuki names some exceptions. A repair of the last weeks may not be shown yet: ask for the workshop's record.
 - **未実施 (not done):** the repair is still open. Dealers of the brand do it free of charge. Ask the seller to have it done before you take the car.
 - **Nothing found:** check the number again, because a typing error can give the same answer. The lookup also leaves out notices from before the year in the table, and sometimes a notice of the same day. So this is no proof that there is no recall. Where the table says “nothing”, a car that is not covered and a car that is already repaired get the same answer.
 - **Older repairs:** a recall repaired up to 2020-10-31 also left a sticker with the recall number, usually near the striker of the driver's door. The sticker was for recalls, not for improvement measures or service campaigns. Until March 2026 the makers also marked the car, for example with paint beside the chassis number; the drawing of each notice shows where.
