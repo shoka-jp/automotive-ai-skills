@@ -16,7 +16,7 @@ _data/cars.json from the reviewed entries and profiles; the words are in _data/c
 <p class="car-crumbs"><a href="{{ t.index_url | relative_url }}">{{ t.index }}</a> › {{ car.maker[lang] | escape }}</p>
 <h1>{{ page.title | escape | replace: '/', '/<wbr>' }}</h1>
 <p>{% if car.filed %}{{ t.lead }}{% else %}{{ t.lead_none }}{% endif %}</p>
-<div class="car-box car-lookup">
+<section class="car-box car-lookup" aria-label="{{ site.data.recall_lookups.texts[lang].title | escape }}">
 {% include recall-lookup.html maker=car.maker.en lang=lang %}
 <p><strong>{{ t.ask }}</strong></p>
 <ul>
@@ -29,8 +29,8 @@ _data/cars.json from the reviewed entries and profiles; the words are in _data/c
 </ul>
 <p>{{ t.proof }}</p>
 <p><a class="btn btn-primary" href="{{ t.builder | relative_url }}?vehicle={{ page.car }}&amp;task=buy&amp;market=Japan">{{ t.brief }}&nbsp;→</a></p>
-</div>
-<div class="car-box car-official">
+</section>
+<section class="car-box car-official" aria-label="{{ t.official | escape }}">
   <p><strong>{{ t.official }}</strong></p>
   <ul>
     {%- for row in car.codes %}
@@ -39,7 +39,7 @@ _data/cars.json from the reviewed entries and profiles; the words are in _data/c
   </ul>
   <p>{{ t.years_text }}</p>
   <p>{{ t.official_text }}</p>
-</div>
+</section>
 
 <h2>{% if car.filed %}{{ t.notices }}{% else %}{{ t.notices_none }}{% endif %}</h2>
 {%- if car.filed and car.items.size > 1 %}

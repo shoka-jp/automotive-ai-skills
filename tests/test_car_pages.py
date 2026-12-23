@@ -297,7 +297,12 @@ class BuiltSite(unittest.TestCase):
         base = 'https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief'
         page = validate_site.Page(''.join(f'<a href="{url}">x</a>' for url in (
             f'{base}.ja.html?vehicle=nbox&amp;task=buy', f'{base}.html?vehicle=nbox&amp;task=buy&amp;market=Japan', f'{base}.html', '../tools/vehicle-brief.html?vehicle=86')))
-        self.assertEqual(validate_site.links_without_market(page), [f'{base}.ja.html?vehicle=nbox&task=buy', '../tools/vehicle-brief.html?vehicle=86'])
+        wrong = [f'{base}.ja.html?vehicle=nbox&task=buy', '../tools/vehicle-brief.html?vehicle=86']
+        self.assertEqual(validate_site.links_without_market(page), wrong)
+        with tempfile.TemporaryDirectory() as folder:
+            (Path(folder) / 'index.html').write_text(page.source, encoding='utf-8')
+            found = [error for error in validate_site.check_site(Path(folder)) if 'without market=Japan' in error]
+        self.assertEqual([error.split(': ')[0] for error in found], ['index.html', 'index.html'], 'the check of the site uses it for every page')
 
     def test_a_car_must_be_linked_from_the_lists_and_from_its_entries(self):
         for path in ('index.html', 'cars/index.html', 'cars/README.ja.html', 'data/known-issues/plain.ja.html'):

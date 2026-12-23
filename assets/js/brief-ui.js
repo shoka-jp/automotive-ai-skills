@@ -251,7 +251,7 @@ $('share').addEventListener('click', async () => {
   $('share-value').hidden = false;
   try { await navigator.clipboard.writeText(url); }
   catch { $('share-value').focus(); $('share-value').select(); }
-  status.textContent = t('Preset link ready. Your year, model code, history and concern are not included.', '車種・目的だけの共有リンクです。製造年・型式・履歴・相談内容は含みません。');
+  status.textContent = t('Preset link ready. Your year, model code, history and concern are not included.', '車種・目的・仕向けだけの共有リンクです。製造年・型式・履歴・相談内容は含みません。');
 });
 $('print').addEventListener('click', () => window.print());
 $('clear-inputs').addEventListener('click', () => {

@@ -449,8 +449,11 @@ try {
       const expected = [title, ...pages.map(x => x.label), ...(phone ? [`${phone.label}${lang === 'ja' ? '：' : ': '}${phone.number}`] : []), ...notes];
       assert.deepEqual((await text(page.locator('.car-lookup > p'))).slice(0, expected.length), expected, link);
       assert.equal(await page.locator('.car-lookup a').first().getAttribute('href'), pages[0].url, link);
+      assert.equal(await page.getByRole('region', { name: title }).count(), 1, 'a screen reader names the box');
       assert.deepEqual(await page.locator('.car-lookup, .car-notices').evaluateAll(nodes => nodes.map(node => node.className.split(' ').pop())), ['car-lookup', 'car-notices'], 'the lookup comes first');
     }
+    await page.goto(base + 'data/known-issues/honda-idcd-dct-judder' + suffix);
+    assert.equal(await page.locator('h1').evaluate(node => getComputedStyle(node).textTransform), 'none', 'also on the entries');
     // The button gives a checklist with every notice of the page, without another choice, and the brief leads back to the page.
     for (const vehicle of ['fit-gk-gp', 'wagon-r']) {
       await page.goto(`${base}cars/${vehicle}${suffix}`);
