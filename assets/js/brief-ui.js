@@ -345,7 +345,7 @@ function generate({ instantly = false } = {}) {
     const omitted = t('[Omitted for sharing]', '【共有用に省略】');
     checklistWithoutNotes = makeBrief(data, { ...values, context: omitted, concern: omitted }, { today }).worksheetText;
     current = brief;
-    $('output').value = current.text;
+    $('output').value = current.question; // a message for a free AI app; the saved file has everything
     updateChecklist();
     $('workflow-checks').replaceChildren(...current.workflow.checks[lang].map(check => element('li', check)));
     $('workflow-link').href = `../skills/${current.workflow.skill}/${ja ? 'README.ja.html' : ''}`;
@@ -402,7 +402,7 @@ $('copy-checklist').addEventListener('click', async () => {
 $('copy').addEventListener('click', async () => {
   if (!current) return;
   try {
-    await navigator.clipboard.writeText(current.text);
+    await navigator.clipboard.writeText(current.question);
     say(t('Copied. Open ChatGPT, Claude or another AI, paste it and send. First check that it contains no names or chassis numbers.',
       'コピーしました。ChatGPTやClaudeなどを開き、貼り付けて送信してください。先に、名前や車台番号が入っていないか確かめてください。'));
   } catch { selectText('prompt-details', 'output'); }

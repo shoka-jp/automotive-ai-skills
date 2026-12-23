@@ -4,7 +4,7 @@ import { readFile, mkdir } from 'node:fs/promises';
 import { resolve, extname } from 'node:path';
 import { createRequire } from 'node:module';
 import assert from 'node:assert/strict';
-import { coverage, makeBrief, messages, selectReferences } from '../assets/js/brief-core.js';
+import { coverage, LONGEST, makeBrief, messages, selectReferences } from '../assets/js/brief-core.js';
 const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const root = resolve(process.argv[2] || '_site');
@@ -115,7 +115,7 @@ try {
     assert.equal(await page.locator('#result').isVisible(), true, 'The brief stays open');
     await page.setViewportSize({ width: 1365, height: 1000 });
     assert.ok((await page.locator('#output').inputValue()).includes('5823'));
-    assert.ok((await page.locator('#output').inputValue()).includes(lang === 'ja' ? '（届出番号 5667）' : '(notice 5667)'));
+    assert.match(await page.locator('#output').inputValue(), lang === 'ja' ? /^- リコール 5667（/m : /^- Recall 5667 \(/m);
     assert.match(await page.locator('#reference-count').textContent(), lang === 'ja' ? /別の型式・年の1件/ : /1 for other codes or years/);
     assert.equal(await page.locator('#workflow-checks li').count(), 4);
     await page.click('#copy-checklist');
@@ -138,14 +138,19 @@ try {
       assert.equal(await box.isVisible(), false, 'Print should not duplicate the checklist');
     }
     await page.emulateMedia({ media: 'screen' });
+    // The question to paste is short enough for a free AI app; the file has the full references.
     await page.click('#copy');
-    assert.ok((await page.evaluate(() => navigator.clipboard.readText())).includes('5423'));
+    const pasted = await page.evaluate(() => navigator.clipboard.readText());
+    assert.equal(pasted, await page.locator('#output').inputValue());
+    assert.ok(pasted.includes('5423') && pasted.length <= LONGEST[lang], String(pasted.length));
     const download = page.waitForEvent('download');
     await page.click('#download');
     const file = await download;
     assert.match(file.suggestedFilename(), /vehicle-brief-nbox-/);
     const aiFile = await readFile(await file.path(), 'utf8');
-    assert.ok(aiFile.includes('5423'));
+    for (const { localized } of selectReferences(data, { vehicle: 'nbox', code: 'JF3', year: '2019', market: 'Japan', chosen: true }).references) {
+      for (const words of [localized[lang].scope, localized[lang].issue, ...localized[lang].checks]) assert.ok(aiFile.includes(words), words);
+    }
     assert.ok(aiFile.includes(lang === 'ja' ? '## AIへの依頼' : '## Instructions for the assistant'));
     await page.fill('#context', 'PRIVATE CUSTOMER NOTE');
     await page.fill('#concern', '<img src=x onerror="window.injected=true">');

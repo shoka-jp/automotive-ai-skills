@@ -26,7 +26,7 @@ Para obtener la salida en japonés, añade `--lang ja`. Los datos del vehículo 
 
 | Opción | Comportamiento |
 |---|---|
-| `--format prompt` | Valor por defecto. Genera el prompt para IA de siempre. |
+| `--format prompt` | Valor por defecto. Genera la pregunta para la IA con las referencias completas, igual que el archivo que guarda la página. La pregunta que copia la página es más corta, para que quepa en un mensaje de una aplicación de IA gratuita. |
 | `--format checklist` | Genera una lista de comprobación pensada para que la lea una persona. |
 | `--omit-notes` | Sustituye el campo de motor, kilometraje e historial y la consulta por `[Omitted for sharing]` en el formato de salida elegido. No lleva valor. |
 | `--code MK54S` | Indica el código de modelo exacto. Con un nombre de familia como `--vehicle Spacia` o `--vehicle N-BOX`, selecciona el único perfil que incluye ese código. Opcional. |

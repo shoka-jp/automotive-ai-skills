@@ -254,6 +254,8 @@ export const messages = {
     'official-code': 'Notices for model code', 'official-search': 'Search with the full model code from the registration (with DBA- or similar)',
     'car-page': 'All checked notices for this car, with codes and build years',
     'official-ai': 'A fetched copy of the official recall list shows 0 件 (0 results) even when there are notices. Never take it for “no recalls”; ask the user to open the list.',
+    'short-ai': 'This is a short form. The full entries stand behind the links; open them before you go into details. If you cannot open links, say that you have not read them.',
+    covered: 'Cars of this model', 'more-points': 'NUMBER more points in the full entry',
     'no-vin-ai': 'Never ask for the VIN or chassis number. Ask the user to enter it on the lookup page of the maker or the authority and to tell you only the result.',
     listed: 'This car may be in the list of reviewed cars: NAMES. If it is yours, choose it there to get its recalls.',
     'listed-name': '“NAME” (built YEARS)', 'listed-page': 'Recalls of NAME',
@@ -281,6 +283,8 @@ export const messages = {
     'official-code': '型式ごとの届出一覧', 'official-search': '車検証の型式で検索（「DBA-」なども含めて入力）',
     'car-page': 'この車のリコールなどの一覧（型式・製造年つき）',
     'official-ai': '公式のリコール一覧は、ページを取得しただけでは、届出があっても「0 件」に見えます。それを「リコールなし」と扱わず、利用者に一覧を開いて確認してもらってください。',
+    'short-ai': 'これは短い形です。詳しい内容は、それぞれの「全文」のリンク先にあります。細かい点に答える前に開いてください。開けない場合は、全文を読んでいないと伝えてください。',
+    covered: 'この車種での対象', 'more-points': 'ほかのNUMBER点は全文にあります',
     'no-vin-ai': 'VINや車台番号を尋ねないでください。メーカーや公的機関の検索ページで調べてもらい、結果だけを教えてもらってください。',
     listed: 'この車は、確認済みの車の一覧にあるかもしれません：NAMES。その車なら、一覧から選ぶとリコールなどが載ります。',
     'listed-name': '「NAME」（YEARS年製）', 'listed-page': 'NAMEのリコールなど',
@@ -335,9 +339,45 @@ const NOTICE_KINDS = {
 
 /** 「2019年製、ハイブリッド車以外」, "built 2020–2021, hybrids": empty when the reader has entered the code and the year. */
 export function coverage({ cars: { years, codes, version } }, lang) {
-  const ja = lang === 'ja', span = ([first, last]) => first === last ? first : first + (ja ? '〜' : '–') + last;
-  return [...(years ? [ja ? years.map(span).join('・') + '年製' : 'built ' + years.map(span).join(', ')] : []),
+  const ja = lang === 'ja';
+  return [...(years ? [builtIn(years, lang)] : []),
     ...(codes ? [version ? messages[lang][version] : codes.length > 4 ? messages[lang]['some-codes'] : codes.join(ja ? '・' : ', ')] : [])].join(ja ? '、' : ', ');
+}
+const builtIn = (spans, lang) => {
+  const years = spans.map(([first, last]) => first === last ? first : first + (lang === 'ja' ? '〜' : '–') + last);
+  return lang === 'ja' ? years.join('・') + '年製' : 'built ' + years.join(', ');
+};
+
+/** Which codes and build years of this car an entry covers, for an AI that does not get its scope: 「GP5・GP6（2013〜2014年製）」. Notices for
+ * different cars of the profile stand with their numbers: 「3391・3312：GP5・GP6（…）、3254：GP5（…）」. */
+function codesAndYears(profile, entry, code, lang) {
+  const ja = lang === 'ja', and = ja ? '・' : ', ', own = profile.notice_windows?.[entry.id], groups = new Map();
+  for (const id of own ? entry.notices.map(notice => notice.id) : ['']) {
+    const codes = new Map(), built = new Map();
+    for (const row of (own?.[id] ?? profile.entry_windows?.[entry.id] ?? profile.variants).filter(row => !code || row.code === code)) codes.set(row.code, [...(codes.get(row.code) ?? []), row.years]);
+    for (const [name, spans] of codes) built.set(builtIn(spans, lang), [...(built.get(builtIn(spans, lang)) ?? []), name]);
+    const cars = [...built].map(([years, names]) => ja ? `${names.join(and)}（${years}）` : `${names.join(and)} (${years})`).join(ja ? '、' : '; ');
+    groups.set(cars, [...(groups.get(cars) ?? []), id]);
+  }
+  return [...groups].map(([cars, ids]) => groups.size > 1 ? ids.join(and) + (ja ? '：' : ': ') + cars : cars).join(ja ? '、' : '; ');
+}
+
+// Free AI apps can cut or refuse a long message. So the question that the page copies keeps to so many characters, unless the reader's own notes
+// are long or a car has very many notices. The saved file and the CLI have everything.
+export const LONGEST = { en: 12000, ja: 8000 };
+
+/** What fits into so many characters. The first point to check of each reference is always there. Then come the second ones of all, the third ones
+ * and so on, after them what happens, and last the scope; the first one that does not fit ends it. */
+function whatFits(references, lang, room) {
+  const local = references.map(entry => entry.localized[lang]), kept = local.map(() => ({ points: 1 })), rest = [];
+  for (let n = 1; local.some(({ checks }) => checks[n]); n++) local.forEach(({ checks }, i) => { if (checks[n]) rest.push([i, checks[n], { points: n + 1 }]); });
+  for (const part of ['issue', 'scope']) local.forEach((own, i) => rest.push([i, own[part], { [part]: own[part] }]));
+  for (const [i, text, more] of rest) {
+    room -= text.length + 3; // with the hyphen or the empty line
+    if (room < 0) return { kept, all: false };
+    Object.assign(kept[i], more);
+  }
+  return { kept, all: true };
 }
 
 /** What can happen, without the cars: the title of an entry names the cars, then " — ", then the event (scripts/build_car_pages.py). */
@@ -429,43 +469,56 @@ export function makeBrief(data, input, options = {}) {
   const overview = result.references.length ? ['', `### ${overviewTitle(result.references, lang)}`,
     ...result.references.map((entry, i) => `${i + 1}. ${noticeName(entry, lang)}${ja ? '：' : ': '}${entry.localized[lang].title}`)] : [];
   // On the spot a reader needs the points to check and the maker's pages; the assistant also gets the scope and the problem.
+  const checkedOn = entry => `${ja ? '出典確認日' : 'Sources checked'}: ${entry.last_verified}`;
+  const old = entry => Date.parse(today) - Date.parse(entry.last_verified) > 180 * 86400000
+    ? [ja ? '確認日から180日を超えています。最新の公式情報を再確認してください。' : 'More than 180 days since source review. Recheck the current official notice.'] : [];
+  const others = entry => otherNotices(entry).length ? [`${messages[lang]['other-notices']}: ${otherNotices(entry).join(', ')}`] : [];
+  const links = entry => [`${ja ? '全文' : 'Full entry'}: ${SITE}${entry.localized[lang].path}`, ...entry.source_urls.map(url => `- ${url}`)];
   const reference = (entry, full) => {
     const local = entry.localized[lang];
-    const ageDays = (Date.parse(today) - Date.parse(entry.last_verified)) / 86400000;
-    const others = otherNotices(entry);
-    return ['', `### ${local.title}`, noticeKind(entry, lang),
-      `${ja ? '出典確認日' : 'Sources checked'}: ${entry.last_verified}`,
-      ...(entry.notices.length ? [`${ja ? '届出番号' : 'Notice IDs'}: ${noticeNumbers(entry, lang)}`] : []),
-      ...(others.length ? [`${messages[lang]['other-notices']}: ${others.join(', ')}`] : []),
-      ...(ageDays > 180 ? [ja ? '確認日から180日を超えています。最新の公式情報を再確認してください。' : 'More than 180 days since source review. Recheck the current official notice.'] : []),
-      ...(full ? ['', local.scope, '', local.issue] : []), '', ...local.checks.map(c => `- ${c}`),
-      '', `${ja ? '全文' : 'Full entry'}: ${SITE}${local.path}`, ...entry.source_urls.map(url => `- ${url}`)];
+    return ['', `### ${local.title}`, noticeKind(entry, lang), checkedOn(entry),
+      ...(entry.notices.length ? [`${ja ? '届出番号' : 'Notice IDs'}: ${noticeNumbers(entry, lang)}`] : []), ...others(entry), ...old(entry),
+      ...(full ? ['', local.scope, '', local.issue] : []), '', ...local.checks.map(c => `- ${c}`), '', ...links(entry)];
   };
   const omitted = result.omitted ?? [];
   const numbers = entry => entry.notices.map(notice => notice.id).join(', ');
+  const titleAndLink = entry => `- ${entry.localized[lang].title}` + (entry.notices.length ? (ja ? `（届出番号 ${numbers(entry)}）` : ` (notice ${numbers(entry)})`) : '') +
+    ` — ${SITE}${entry.localized[lang].path}`;
   // Named, not hidden: an uncertain code or year can put the car in these rows.
-  const notAttached = omitted.length ? ['', ja ? '### 添付していない資料' : '### Not attached',
+  const notAttached = line => omitted.length ? ['', ja ? '### 添付していない資料' : '### Not attached',
     ja ? `次の資料は、この車種のうち入力とは別の型式・製造年だけが対象です。${year ? '入力した年の前の年に製造された車だったとしても、対象に入りません。' : ''}型式や年が不確かな場合は、こちらも確認してください。`
       : `These references cover only other codes or production years of this vehicle, not the ones entered${year ? ', even if the car was built one year earlier' : ''}. If the code or the year is uncertain, check them as well.`,
-    ...omitted.map(entry => `- ${entry.localized[lang].title}` +
-      (entry.notices.length ? (ja ? `（届出番号 ${numbers(entry)}）` : ` (notice ${numbers(entry)})`) : '') +
-      ` — ${SITE}${entry.localized[lang].path}`)] : [];
+    ...omitted.map(line)] : [];
   // The checklist has what fits the code and the year entered. The page of the car has all of it.
   const page = result.profile && input.market !== 'other' ? { label: messages[lang]['car-page'], path: pageOf(result.profile, lang) } : null;
-  const references = full => ['', ja ? '## 車種別資料の選択結果' : '## Reference selection', ...(hint ? [hint, ...listed.map(p => `- ${messages[lang]['listed-page'].replace('NAME', listedName(p, lang))}: ${SITE}${pageOf(p, lang)}`), ''] : []),
-    ...notes.slice(hint ? 1 : 0), ...(page ? [`${page.label}: ${SITE}${page.path}`] : []),
-    ...overview, ...(overview.length && !full ? ['', messages[lang].details] : []),
-    ...(official ? ['', `### ${messages[lang].official}`, messages[lang]['official-note'],
-      ...official.map(l => `- ${messages[lang]['official-code']} ${l.code}: ${l.url}`), `- ${messages[lang]['official-search']}: ${RECALL_SEARCH}`] : []),
-    ...result.references.flatMap(entry => reference(entry, full)), ...notAttached];
+  const selection = ['', ja ? '## 車種別資料の選択結果' : '## Reference selection', ...(hint ? [hint, ...listed.map(p => `- ${messages[lang]['listed-page'].replace('NAME', listedName(p, lang))}: ${SITE}${pageOf(p, lang)}`), ''] : []),
+    ...notes.slice(hint ? 1 : 0), ...(page ? [`${page.label}: ${SITE}${page.path}`] : [])];
+  const ministry = official ? ['', `### ${messages[lang].official}`, messages[lang]['official-note'],
+    ...official.map(l => `- ${messages[lang]['official-code']} ${l.code}: ${l.url}`), `- ${messages[lang]['official-search']}: ${RECALL_SEARCH}`] : [];
+  const references = full => [...selection, ...overview, ...(overview.length && !full ? ['', messages[lang].details] : []), ...ministry,
+    ...result.references.flatMap(entry => reference(entry, full)), ...notAttached(titleAndLink)];
   const about = ['', ja ? '## この文について' : '## About this text',
     ja ? 'これは、確認済みの資料と入力から組み立てた質問文です。AI診断、公式の検索、実車点検はしていません。個人情報を除いてから、選んだAIへ渡してください。' : 'This question was put together from reviewed references and your input. It is not an AI diagnosis, an official recall lookup or an inspection. Remove personal information before you paste it into an AI.',
     `Automotive AI Skills · ${REPO}`];
-  const lines = [`# ${ja ? '車のチェックリストとAIへの質問文' : 'Vehicle checklist and question for an AI'}`, ...context, ...checklist, ...instructions, ...references(true), ...about];
+  const title = `# ${ja ? '車のチェックリストとAIへの質問文' : 'Vehicle checklist and question for an AI'}`;
+  const lines = [title, ...context, ...checklist, ...instructions, ...references(true), ...about];
+  // The question to paste has all numbers, dates, links and rules too, but one heading for each reference, the codes and years of this car
+  // instead of the scope, and of the rest as much as fits.
+  const short = ({ points, issue, scope }, entry, i) => {
+    const { title, checks } = entry.localized[lang], covered = codesAndYears(result.profile, entry, selectedCode(result.profile, input), lang);
+    return ['', `#### ${i + 1}. ${noticeName(entry, lang)}${colon}${title}`, ...(entry.evidence_type === 'recall' ? [] : [noticeKind(entry, lang)]),
+      `${messages[lang].covered}: ${covered}`, checkedOn(entry), ...others(entry), ...old(entry), ...checks.slice(0, points).map(check => `- ${check}`),
+      ...(points < checks.length ? [`- ${messages[lang]['more-points'].replace('NUMBER', checks.length - points)}`] : []),
+      ...(issue ? ['', issue] : []), ...(scope ? ['', scope] : []), ...(issue ? [''] : []), ...links(entry)];
+  };
+  const question = ({ kept, all }) => [title, ...context, ...checklist, ...instructions, ...selection, ...ministry,
+    ...(kept.length ? ['', `### ${overviewTitle(result.references, lang)}`, ...(all ? [] : [messages[lang]['short-ai']]), ...result.references.flatMap((entry, i) => short(kept[i], entry, i))] : []),
+    ...notAttached(entry => `- ${noticeName(entry, lang)}${colon}${whatHappens(entry.localized[lang].title)} — ${codesAndYears(result.profile, entry, '', lang)}`), ...about].join('\n') + '\n';
+  const room = LONGEST[lang] - question(whatFits(result.references, lang, 0)).length;
   const worksheet = [`# ${ja ? '車両確認チェックリスト' : 'Vehicle checklist'}`, ...context, ...checklist, ...references(false),
     '', ja ? 'このチェックリストは、入力と確認済みの資料を整理したものです。AI診断・公式の検索・実車点検はしていません。人に渡す前に個人情報を除いてください。' : 'This checklist organizes your input and existing references. It does not run an AI diagnosis, official eligibility lookup, or vehicle inspection. Remove personal information before sharing.',
     `Automotive AI Skills · ${REPO}`];
-  return { ...result, workflow, lang, listed, hint, notes, lookup, official, page, text: lines.join('\n') + '\n', worksheetText: worksheet.join('\n') + '\n' };
+  return { ...result, workflow, lang, listed, hint, notes, lookup, official, page, text: lines.join('\n') + '\n', question: question(whatFits(result.references, lang, room)), worksheetText: worksheet.join('\n') + '\n' };
 }
 
 /** Share only reviewed preset identifiers, never free text or vehicle history. */

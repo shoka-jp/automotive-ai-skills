@@ -18,7 +18,7 @@ For Japanese output, add `--lang ja`. These are sample vehicle details; replace 
 
 | Option | Behavior |
 |---|---|
-| `--format prompt` | Default. Generate the existing AI prompt. |
+| `--format prompt` | Default. Generate the question for an AI with the full references, as the page saves it in a file. The question that the page copies is shorter, so that the message fits into a free AI app. |
 | `--format checklist` | Generate a human-readable checklist. |
 | `--omit-notes` | Replace the engine/mileage/history field and concern with `[Omitted for sharing]` in the selected output format. Takes no value. |
 | `--code MK54S` | Supply the exact model code. With a family name such as `--vehicle Spacia` or `--vehicle N-BOX`, it selects the one profile that lists that code. Optional. |
