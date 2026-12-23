@@ -629,12 +629,24 @@ try {
         '修理は無料です。', 'リコールなどの作業記録を見せてください', '検索にも記録にもなければ、販売店に聞いてください'],
       delays: { over_two_weeks: '出るまで2週間以上かかることがあります。', about_two_weeks: '出るまで約2週間かかることがあります。' } },
   };
+  // Both lists are Markdown, so that GitHub shows them (car_list in scripts/build_car_pages.py), with the whole address of each page. They
+  // look like the one of the landing page (_includes/cars.html): the same cars in the same boxes, next to each other if there is room.
+  const list = async () => [await text(page.locator('.car-note, .car-list > .res-block')), await page.locator('.car-list a').evaluateAll(cars => cars.map(a => a.href))];
+  const columns = () => page.locator('.car-list > .res-block').evaluateAll(boxes => new Set(boxes.map(box => box.getBoundingClientRect().x)).size);
+  await page.goto(base);
+  const [landing, pages] = await list();
+  assert.ok(pages.length >= 34);
   for (const [lang, index, suffix] of [['en', 'cars/index.html', '.html'], ['ja', 'cars/README.ja.html', '.ja.html']]) {
+    await page.setViewportSize({ width: 1365, height: 844 });
     await page.goto(base + index);
+    assert.ok(await columns() > 1, `${index} has columns on a desktop`);
+    await page.setViewportSize({ width: 390, height: 844 });
+    assert.equal(await columns(), 1, index);
     assert.ok(await fits(), index);
     assert.ok(await contrast(page.locator('.car-list h3')) >= 4.5, 'the names of the makers are easy to read');
-    const links = await page.locator('.car-list a').evaluateAll(list => list.map(a => a.href));
-    assert.ok(links.length >= 34 && links.every(link => link.endsWith(suffix)), index);
+    const [shown, addresses] = await list(), links = addresses.map(link => link.replace('https://shoka-jp.github.io/automotive-ai-skills/', base));
+    if (lang === 'en') assert.deepEqual(shown, landing);
+    assert.deepEqual(links, pages.map(link => link.replace(/\.html$/, suffix)), index);
     for (const link of links) {
       await page.goto(link);
       assert.equal(await page.locator('html').getAttribute('lang'), lang);

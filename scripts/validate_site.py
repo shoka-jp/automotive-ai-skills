@@ -126,8 +126,8 @@ def car_problems(pages, data):
             for code in (code for row in car['codes'] for code in row['codes']):
                 need(path, f'no link to the official list for {code}', data['official'] + code in page.hrefs)
             need(path, 'no link to the builder with this car', f'{BASE}tools/vehicle-brief{suffix}.html?vehicle={key}&task=buy&market=Japan' in page.hrefs)
-            for source in (*lists, *entries.values()):
-                need(source, f'no link to {path}', source in pages and BASE + path in pages[source].hrefs)
+            for source in (*lists, *entries.values()):  # the lists in cars/ have the whole address, because GitHub shows them too
+                need(source, f'no link to {path}', source in pages and not {BASE + path, ORIGIN + BASE + path}.isdisjoint(pages[source].hrefs))
     return problems
 
 
