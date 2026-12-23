@@ -403,7 +403,7 @@ defaults:
   - scope:
       path: README.ja.md
     values:
-      title: 中古車のチェックリストとChatGPT・Claudeへの質問を作る（無料）
+      title: 中古車のチェックリストと自動車AIスキル集（無料）
       description: 車種を選ぶだけで、中古車を買う前のチェックリストと、ChatGPTやClaudeに貼り付ける質問文ができます。無料・会員登録なし。故障診断、整備計画、EV、バイクなど20のAIスキルも日本語で読めます。
       lang: ja
       locale: ja_JP
