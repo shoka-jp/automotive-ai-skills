@@ -287,7 +287,7 @@ test('the RX-8 never gets the Atenza notices, and its own only in their years', 
   // The newest first: 5920 (2026), 4045 (2017), 3916 (2016), 3585 (2015). Other recalls of the RX-8 can join them.
   const known = ['5920', '4045', '3916', '3585'];
   const brief = makeBrief(data, { vehicle: 'ABA-SE3P', year: '2005', market: 'Japan', lang: 'ja' }, options);
-  const overview = brief.worksheetText.split('### 確認したいリコールなど（新しい順）\n')[1].split('\n\n')[0].split('\n');
+  const overview = brief.worksheetText.split(/### 確認したいリコールなど（.*?順）\n/)[1].split('\n\n')[0].split('\n');
   assert.deepEqual(overview.map(line => line.match(/\d{4}(?=（)/)?.[0]).filter(id => known.includes(id)), known);
 });
 test('the Atenza gets the Takata notices of its build year and the pump ring recall 5013 only', () => {
