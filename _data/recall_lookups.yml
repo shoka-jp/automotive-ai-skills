@@ -14,12 +14,14 @@
 #   url         the page with the form; url_en: the same lookup in English, if the maker has all of it in English
 #   recalls     recalls and improvement measures filed since this month can be found; null: the maker does not say
 #   campaigns   service campaigns announced since this month can be found; null: the maker does not say
-#   done        what the lookup shows for a finished repair; null: it lists only what is still open
+#   done        what the lookup shows for a finished repair; null: it lists only what is still open; done_en: what the one in url_en shows
 #   done_since  repairs since this day are marked by this word in the lookup and no longer by a mark on the car
 #   delay       how long a finished repair can take to appear: over_two_weeks (two weeks or more), about_two_weeks; null: the maker does not say
 #   phone       the number that the maker names for questions, for people who cannot use the page
 #   suspended   the lookup is out of service since this day; the brief then tells to ask by phone or at a dealer
 
+# The words of the brief. The pages of the cars take link, link_en, open_only and suspended from here too; their other words are
+# the steps in _data/car_texts.yml.
 texts:
   en:
     title: "First: look up the open recalls of this car with its chassis number"
@@ -99,6 +101,7 @@ makers:
     recalls: 2001-03
     campaigns: 2003-01
     done: 実施済
+    done_en: Completed
     done_since: "2026-04-01"
     delay: over_two_weeks
     phone: 0120-941-232

@@ -90,6 +90,17 @@ class CarData(unittest.TestCase):
         # Where the numbers stand without their groups, as in the search snippet, the newest comes first.
         self.assertIn('recalls 9003, 9002 and 9001,', cars.description(cars.car_data(same), 'one-a', 'en'))
 
+    def test_the_box_names_each_number_once_and_the_newest_first(self):
+        found = {key: (car['numbers'], car['differ']) for key, car in self.data['cars'].items()}
+        # Acme One has no row in 9003, and a reference without a number has nothing to look for.
+        self.assertEqual(found, {'one-a': (['9002', '改-94', '9001'], True), '86': (['改-94'], False), 'twin': (['9003', '改-94'], True), 'two': ([], False)})
+        same = bundle()
+        same['profiles'][2]['entry_windows']['several'] = same['profiles'][2]['notice_windows']['several']['9003'] = [rows('CC1', 2010, 2020)]
+        self.assertEqual(cars.car_data(same)['cars']['twin']['differ'], False, 'both are for every car of the profile')
+        # The order in which the codes stand makes no difference.
+        a, b = ({'rows': [{'codes': codes, 'years': [[2010, 2012]]}], 'notices': [{'id': number, 'filed': '2020-01-01'}]} for number, codes in (('1', ['A', 'B']), ('2', ['B', 'A'])))
+        self.assertEqual(cars.numbers([{'entry': 'x', 'groups': [a]}, {'entry': 'y', 'groups': [b]}]), {'numbers': ['1', '2'], 'differ': False})
+
     def test_a_word_stands_beside_a_code_where_it_tells_the_cars_apart(self):
         versions = {'A': None, 'B': None, 'H': 'hybrid', 'I': 'hybrid'}
         same = [rows(code, 2015, 2021) for code in 'ABHI']
@@ -313,6 +324,12 @@ class Pages(unittest.TestCase):
     def test_the_names_of_the_kinds_are_those_on_the_page(self):
         texts = yaml.safe_load((ROOT / '_data/car_texts.yml').read_text(encoding='utf-8'))
         self.assertEqual(sorted(texts['en']), sorted(texts['ja']), 'both languages have the same texts')
+        # Only a reader of the English page needs the Japanese sentences for the seller and the meaning of 未実施; "this number" is English grammar.
+        shown = {'number_say', 'not_done', 'open_say', 'records_say', 'look_number'}
+        self.assertEqual(set(texts['en']['steps']) - set(texts['ja']['steps']), shown)
+        self.assertEqual(set(texts['ja']['steps']) - set(texts['en']['steps']), set())
+        for key in ('number', 'records'):
+            self.assertIn(f"「{texts['en']['steps'][key + '_say'].rstrip('。')}」と頼みます", texts['ja']['steps'][key + '_text'], 'both pages ask the seller with the same words')
         # Every word that a profile puts beside a code exists in both languages.
         profiles = yaml.safe_load((ROOT / 'data/vehicle-profiles.yaml').read_text(encoding='utf-8'))['profiles']
         used = {variant['version'] for profile in profiles for variant in profile['variants'] if 'version' in variant}
@@ -370,6 +387,29 @@ class BuiltSite(unittest.TestCase):
             (Path(folder) / 'index.html').write_text(page.source, encoding='utf-8')
             found = [error for error in validate_site.check_site(Path(folder)) if 'without market=Japan' in error]
         self.assertEqual([error.split(': ')[0] for error in found], ['index.html', 'index.html'], 'the check of the site uses it for every page')
+
+    def test_only_example_questions_stand_in_a_box_of_plain_text(self):
+        box = '<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{}</code></pre></div></div>'
+        line, first, second = '<p class="ask-ai">Example question for an AI:</p>', box.format('Is it safe?'), box.format('What &lt;now&gt;?')
+        good = f'<h2>Prompts</h2>\n{line}\n{first}\n\n{second}\n<h2>More</h2><div class="language-bash highlighter-rouge"></div>'
+        for path in ('skills/x/README.html', 'data/known-issues/x.ja.html'):
+            self.assertEqual(validate_site.question_problems(path, good), [])
+            self.assertEqual(validate_site.question_problems(path, '<h2>No box, no line</h2>'), [])
+            for wrong, message in (
+                    (good + box.format('pip install x'), '1 of 3 text boxes'),  # a command further down
+                    (good.replace('</p>\n', '</p>\n<p>or</p>\n', 1), '2 of 2 text boxes'),  # something between the line and the boxes
+                    (good.replace(line, ''), '2 of 2 text boxes'), (good.replace(line, f'<p>Example prompt:</p>\n{line}'), 'another line'),
+                    (good.replace(line, f'<p>AIに渡す例：</p>\n{line}'), 'another line')):
+                found = validate_site.question_problems(path, wrong)
+                self.assertEqual(len(found), 1, found)
+                self.assertRegex(found[0], f'^{path}: .*{message}')
+        self.assertEqual(validate_site.question_problems('docs/getting-started.html', first), [], 'other pages have templates too')
+        with tempfile.TemporaryDirectory() as folder:
+            (Path(folder) / 'skills').mkdir()
+            for name in ('index.html', 'skills/x.html'):
+                (Path(folder) / name).write_text(first, encoding='utf-8')
+            found = [error for error in validate_site.check_site(Path(folder)) if 'text boxes' in error]
+        self.assertEqual([error.split(': ')[0] for error in found], ['skills/x.html'], 'the check of the site uses it')
 
     def test_a_car_must_be_linked_from_the_lists_and_from_its_entries(self):
         for path in ('index.html', 'cars/index.html', 'cars/README.ja.html', 'data/known-issues/plain.ja.html'):

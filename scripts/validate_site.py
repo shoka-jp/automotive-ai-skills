@@ -6,6 +6,7 @@ Uses only the standard library; does not depend on external network responses.
 """
 
 import json
+import re
 import sys
 from collections import Counter
 from html.parser import HTMLParser
@@ -83,6 +84,23 @@ def links_without_market(page):
     """A link that opens the vehicle brief with a car has to name the market too: without it the checklist is empty."""
     queries = [(href, parse_qs(urlsplit(href).query)) for href in page.hrefs if 'tools/vehicle-brief' in href]
     return [href for href, query in queries if 'vehicle' in query and 'market' not in query]
+
+
+def question_problems(path, source):
+    """On the entries and the skills, all boxes of plain text are example questions for an AI, right below the one line that
+    _layouts/default.html puts there. A command or a template with the same tag would get this line too."""
+    if not path.startswith(('data/known-issues/', 'skills/')):
+        return []
+    box, problems = '<div class="language-text highlighter-rouge">', []
+    before, line, after = source.partition('<p class="ask-ai">')
+    below = re.match(rf'[^<]*</p>\s*((?:{re.escape(box)}.*?</pre></div></div>\s*)*)', after, re.S)
+    boxes, called = source.count(box), below.group(1).count(box) if line and below else 0
+    if boxes != called:
+        problems.append(f'{path}: {boxes - called} of {boxes} text boxes do not stand right below the line "Example question for an AI"; '
+                        'give a box that is no question another tag than text')
+    if line and re.search(r'[:：]\s*</p>\s*$', before):
+        problems.append(f'{path}: another line introduces the example question too; _layouts/default.html already does')
+    return problems
 
 
 def car_problems(pages, data):
@@ -164,6 +182,7 @@ def check_site(root):
                 fragment = unquote(urlsplit(url).fragment)
                 if fragment and fragment not in pages[target].ids:
                     fail(path, f'missing anchor: {href}')
+        errors.extend(question_problems(path, page.source))
         for href in links_without_market(page):
             fail(path, f'link opens the vehicle brief with a car, but without market=Japan: {href}')
         for href, lang in page.menu:

@@ -60,12 +60,30 @@ test('a card does not repeat what the box at the top of the page says for every 
   for (const { id, lang, check = '' } of cards) assert.doesNotMatch(check, box[lang],
     `${id}/${lang}: give the lookup, what 実施済 means and that the repair is free a sentence each, in the words of the other entries (IN_THE_BOX in scripts/build_car_pages.py). What is special about this notice follows in sentences of its own`);
   for (const [id, { en, ja }] of Object.entries(pages.entries)) assert.equal('check' in en, 'check' in ja, `${id}: only one language has a sentence that is not in the box`);
-  // The box has to say it, or nobody does: the lookup with the chassis number, the meaning of "done", the free repair, the records.
-  const [, ...texts] = read('_data/car_texts.yml').split(/^(?:en|ja):$/m), top = lang => Object.values(data.recall_lookups.texts[lang]).join(' ') + texts[['en', 'ja'].indexOf(lang)];
-  for (const words of ['recalls of this car with its chassis number', 'has this one repair on record as done', 'The repair is free of charge', 'records of the recall work', 'is missing, check with the lookup or a dealer']) assert.ok(top('en').includes(words), words);
-  for (const words of ['車台番号でこの車の未実施のリコールを調べる', '修理が済んだというメーカーの記録', '修理は無料です', '作業記録を見せてください', 'なければ、']) assert.ok(top('ja').includes(words), words);
+  // The box has to say it, or nobody does: look for the number in the lookup, what "done" means and when it is missing, the free repair, the
+  // records, a dealer for the rest. tests/brief-browser.mjs finds the same on every built page, with the word and the delay of its maker.
+  const [, ...texts] = read('_data/car_texts.yml').split(/^(?:en|ja):$/m), steps = texts.map(text => text.match(/^  steps:\n((?: {4}.*\n)+)/m)[1]);
+  for (const [i, sentences] of [['look for these numbers:', 'look for the numbers of the notices below', 'DONE means this repair is done', 'A repair before SINCE may not show DONE; then the record counts',
+    'The repair is free', 'リコールなどの作業記録を見せてください', 'If nothing shows that a repair is done, call the nearest MAKER dealer', 'some cars are not affected'],
+  ['この番号を探します：', '下のリコールなどの番号を探します', '「DONE」は、その修理が済んだという意味です', 'SINCEより前の修理は「DONE」と出ないことがあり、そのときは記録が頼りです',
+    '修理は無料です', 'リコールなどの作業記録を見せてください', '済んだと確かめられない番号があれば、MAKERの販売店に電話する', '対象外の車もあります']].entries()) {
+    for (const sentence of sentences) assert.ok(steps[i].includes(sentence), `the steps in _data/car_texts.yml no longer say “${sentence}”, and the cards leave it out (IN_THE_BOX in scripts/build_car_pages.py)`);
+  }
   // Both kinds exist: cards with a line and cards without one.
   for (const without of [true, false]) assert.ok(cards.filter(({ check }) => !check === without).length >= 40, String(without));
+});
+test('the box names the numbers of its page, the newest first', () => {
+  for (const { id } of data.profiles) {
+    const { numbers, differ, items } = pages.cars[id], filed = new Map(selectReferences(data, { vehicle: id, ...Japan }).references.flatMap(x => x.notices).map(x => [x.id, x.filed]));
+    assert.deepEqual([...numbers].sort(), [...filed.keys()].sort(), `${id}: the numbers of the brief`);
+    const dates = numbers.map(number => filed.get(number));
+    assert.deepEqual(dates, [...dates].sort().reverse(), id);
+    if (items.flatMap(x => x.groups).filter(x => x.notices.length).length < 2) assert.equal(differ, false, id);
+  }
+  assert.deepEqual([pages.cars.nbox.numbers, pages.cars.nbox.differ], [['5823', '5667', '5613', '5423'], true]);
+  assert.deepEqual([pages.cars['kicks-p15'].numbers.sort(), pages.cars['kicks-p15'].differ], [['5350', '5352'], false], 'both for the same codes and years');
+  // Both forms of the sentence exist: up to six numbers, and more.
+  for (const many of [false, true]) assert.ok(Object.values(pages.cars).filter(({ numbers }) => numbers.length > 6 === many).length >= 5, String(many));
 });
 test('a card keeps every other sentence of the first point, and loses no date, code or number', () => {
   const inTheBox = { en: /chassis number|\blook for\b|\blookup\b|実施済|finished repair|\bfree\b|ask for the record|call centre/i, ja: /車台番号|探す|とくに見るのは|検索|実施済|概要が表示され|目印が付かない|無料|コールセンター/ };

@@ -21,10 +21,12 @@ KINDS = {
 # The ministry's search finds every code that contains the text; the hyphen in front stands for the prefix
 # (assets/js/brief-core.js makes the same links, and tests/car-pages.test.js compares them).
 OFFICIAL = 'https://renrakuda.mlit.go.jp/renrakuda/ris-search-result-car.html?selCarTp=1&model_name=-'
-# The box at the top of a page says for every notice: look the car up and look for this number, what 「実施済」 means, that the repair is
-# free, ask for the record (_includes/recall-lookup.html, _data/car_texts.yml). A card does not repeat these sentences of an entry. Each
-# pattern is one whole sentence, and "#" stands for a number or date that the card itself shows. So a sentence with another number or date,
-# or with a word of its own, stays on the card; if it repeats the box all the same, tests/car-pages.test.js tells its author.
+# The box at the top of a page says for every notice: look for its number in the maker's lookup, what 「実施済」 means and when it can be
+# missing, that the repair is free, ask for the record, and call a dealer if nothing shows that it is done (the steps in _data/car_texts.yml,
+# _includes/recall-lookup.html). A card does not repeat these sentences of an entry. So nobody says them any more if the box stops:
+# tests/car-pages.test.js looks for them in the steps, tests/brief-browser.mjs on every built page. Each pattern here is one whole sentence,
+# and "#" stands for a number or date that the card itself shows. So a sentence with another number or date, or with a word of its own, stays
+# on the card; if it repeats the box all the same, tests/car-pages.test.js tells its author.
 SENTENCE = {'en': re.compile(r'(?<=[.!?]) (?=["“]?[A-Z])'), 'ja': re.compile(r'(?<=。)(?![」）])')}
 DATE = re.compile(r'[A-Z][a-z]+ \d{4}|\d{4}年\d+月')
 # The names and codes of cars: "Step WGN RP1 to RP5", 「ヴェゼルRU3/RU4」. "a diesel" or 「ディーゼル」 is a condition, not a name.
@@ -102,6 +104,15 @@ def notices(item):
     return sorted((notice for group in item['groups'] for notice in group['notices']), key=lambda notice: notice['filed'], reverse=True)
 
 
+def numbers(items):
+    """The numbers that the box at the top of the page tells the reader to look for, the newest first, and whether they are for
+    different codes or build years of this car."""
+    found = sorted((notice for item in items for notice in notices(item)), key=lambda notice: notice['filed'], reverse=True)
+    cars = {frozenset((code, *years) for row in group['rows'] for code in row['codes'] for years in row['years'])
+            for item in items for group in item['groups'] if group['notices']}
+    return {'numbers': list(dict.fromkeys(notice['id'] for notice in found)), 'differ': len(cars) > 1}
+
+
 def model_names(profile):
     """The maker and the names of the model without its codes: "Subaru XV / Impreza GTE" gives XV and Impreza."""
     maker, *words = profile['label']['en'].split()
@@ -163,7 +174,7 @@ def car_data(bundle):
         cars[key] = {
             'label': label, 'maker': maker, 'codes': by_years(profile['variants'], versions, split=True),
             'built': ends(year for variant in profile['variants'] for year in variant['years']),
-            'filed': any(notices(item) for item in items), 'unnumbered': not all(notices(item) for item in items),
+            'filed': any(notices(item) for item in items), 'unnumbered': not all(notices(item) for item in items), **numbers(items),
             # The buyer asks for the records of so many pieces of work.
             'work': sum(entries[item['entry']]['evidence_type'] != 'manufacturer_specification' for item in items),
             'items': items, 'related': family + same_car,

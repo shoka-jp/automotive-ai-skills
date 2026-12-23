@@ -5453,6 +5453,7 @@
         "recalls": "2001-03",
         "campaigns": "2003-01",
         "done": "実施済",
+        "done_en": "Completed",
         "done_since": "2026-04-01",
         "delay": "over_two_weeks",
         "phone": "0120-941-232",

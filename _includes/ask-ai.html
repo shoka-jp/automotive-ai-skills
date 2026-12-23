@@ -1,0 +1,13 @@
+{%- comment -%} The line above the example questions of a recall page (one box) or a skill page (several, one below the other).
+_layouts/default.html puts it above the first box. {%- endcomment -%}
+<p class="ask-ai">
+{%- if pagelang == 'ja' -%}
+{%- if page.path contains 'skills/' -%}AIに聞くときの例（自分の車や状況に合わせて直してください）：{%- else -%}AIに聞くときの例（自分の車に直して使ってください）：{%- endif -%}
+{%- elsif pagelang == 'es' -%}
+Preguntas de ejemplo para una IA (adáptalas a tu vehículo):
+{%- elsif page.path contains 'skills/' -%}
+Example questions for an AI (change them to fit your vehicle):
+{%- else -%}
+Example question for an AI (change it to fit your car):
+{%- endif -%}
+</p>
