@@ -7949,8 +7949,8 @@
           "scope": "- **Vehicles:** Two recalls for the same damage: 5131 (filed 2022-04-13) and its forerunner 4521 (filed 2019-06-26). Both list only the Sienta Hybrid. Recall 5131 covers 259,991 cars of the types DAA-NHP170G and 6AA-NHP170G, chassis numbers NHP170-7000016 to NHP170-7265654. Recall 4521 covers 137,016 cars of the type DAA-NHP170G, NHP170-7000016 to NHP170-7138943. No petrol Sienta (NSP170G, NSP172G, NCP175G) is listed.\n- **Engines/components:** Engine: water that gets past the cowl louver, the panel at the foot of the windshield, into the combustion chambers.\n- **Production window:** 5131: 2015-05-07 to 2022-03-12. 4521: 2015-05-07 to 2018-09-03. Toyota notes that the chassis ranges include cars that are not covered, and that the production period differs from the time of purchase.\n- **Markets:** Japan.",
           "issue": "Very heavy rain can damage the engine of these cars. Recall 5131 speaks of large amounts of rainwater or the like, so other water may do the same. The water comes in at the cowl louver, the panel at the foot of the windshield, and finds its way past the mountings of the fuel injectors into a combustion chamber. There it can bend a connecting rod, the part that links the piston to the crankshaft. An abnormal noise is the sign of it. At worst the engine breaks, and the car can no longer be driven.\n\nToyota filed this twice, because it found a second cause. Recall 4521 names the waterproofing of the louver as the cause. Recall 5131 names the cover of a service hole in the louver, which does not seal well enough and gets worse with age. It adds other parts and also covers cars built up to March 2022. Its chassis range takes in the whole range of 4521, and it does not say that cars repaired before are left out. By this project's calculation, at least 131,000 of the 137,016 cars of recall 4521 are in recall 5131 again.",
           "checks": [
-            "Enter the chassis number in Toyota's recall lookup and look for recalls 5131 and 4521. \"The recall about the water was done\" is not enough, because there are two: 5131 covers Sienta Hybrids built from May 2015 to March 2022, 4521 those built up to 3 September 2018. The repair is free.",
-            "This project's advice: if recall 5131 or 4521 is open, have it done before you take the car over. Until then, keep the car out of very heavy rain and do not pour large amounts of water over the hood and the windshield.",
+            "Enter the chassis number in Toyota's recall lookup and look for recalls 5131 and 4521. \"The recall about the water was done\" is not enough, because there are two. The repair is free. This project's advice: while 5131 or 4521 is open, keep the car out of very heavy rain and do not pour large amounts of water over the hood and the windshield.",
+            "Recall 5131 covers Sienta Hybrids built from May 2015 to March 2022, recall 4521 those built up to 3 September 2018. This project's advice: if one of them is open, have it done before you take the car over.",
             "Ask for the dealer record of recall 5131, which adds a drain guide and a rubber seal on the hood. For a car built up to 3 September 2018, ask for the record of recall 4521 as well, which adds a waterproof cover on the engine and seals at the cowl. A record for 4521 does not stand in for 5131, because Toyota found another cause in between.",
             "Recalls 5131 and 4521 include an inspection of the engine's combustion chambers. Ask what it found, and whether the engine was replaced. If it was, note the date and the mileage: the engine is then newer than the car.",
             "Listen to the petrol engine on the test drive. In a hybrid it starts and stops by itself, so wait until it runs. This project's advice: if it makes an abnormal noise, have it inspected before you buy, even if recalls 5131 and 4521 are recorded as done.",
@@ -7958,7 +7958,7 @@
             "\"The recall was done\" is not an answer for a Sienta Hybrid, because it can have several. Ask for the numbers.",
             "Go by the build date and not by the year of purchase or first registration. A chassis number inside a range is not proof that the car is covered."
           ],
-          "advice": "\"The recall about the water was done\" is not enough, because there are two: 5131 covers Sienta Hybrids built from May 2015 to March 2022, 4521 those built up to 3 September 2018."
+          "advice": "\"The recall about the water was done\" is not enough, because there are two. This project's advice: while 5131 or 4521 is open, keep the car out of very heavy rain and do not pour large amounts of water over the hood and the windshield."
         },
         "ja": {
           "title": "トヨタ シエンタ ハイブリッド NHP170G — カウルルーバーのリコール（激しい雨で水が入り、エンジンが壊れるおそれ）",
@@ -7966,8 +7966,8 @@
           "scope": "- **車種:** 同じ故障についての2件のリコールです。5131（2022年4月13日届出）と、その前に出された4521（2019年6月26日届出）で、どちらもシエンタ ハイブリッドだけが対象です。5131は、DAA-NHP170Gと6AA-NHP170Gの259,991台で、車台番号はNHP170-7000016〜NHP170-7265654です。4521は、DAA-NHP170Gの137,016台で、NHP170-7000016〜NHP170-7138943です。ガソリン車のシエンタ（NSP170G・NSP172G・NCP175G）は載っていません。\n- **エンジン/部位:** エンジン。フロントガラスの下のパネル（カウルルーバー）を抜けて、燃焼室まで入る水の問題です。\n- **生産時期:** 5131は2015年5月7日〜2022年3月12日、4521は2015年5月7日〜2018年9月3日です。トヨタは、車台番号の範囲に対象でない車も含まれることと、製作期間が購入の時期と違うことを注記しています。\n- **仕向け:** 日本。",
           "issue": "とても激しい雨が、エンジンの故障につながるおそれがあります。5131の届出は、大量の雨水「など」としていて、雨に限っていません。フロントガラスの下のパネル（カウルルーバー）を抜けた水が、燃料噴射装置（インジェクター）の取り付け部分を伝って、燃焼室に入ることがあるためです。すると、ピストンとクランクシャフトをつなぐコンロッドが曲がることがあります。その兆候はエンジンの異音です。最悪の場合はエンジンが壊れ、走れなくなります。\n\nトヨタは、後から2つ目の原因が見つかったため、2回に分けて届け出ました。4521で原因とされたのは、カウルルーバーの水を防ぐつくりです。5131は、カウルルーバーにある整備用の穴（サービスホール）のカバーについての届出です。このカバーは水を防ぐ力が足りず、年数がたつほど弱くなります。5131では取り付ける部品が変わり、対象も2022年3月製まで広がりました。車台番号の範囲には4521の範囲がすべて入っていて、前に修理した車を除くとは書かれていません。このプロジェクトの計算では、4521の137,016台のうち、少なくとも131,000台が5131にも入っています。",
           "checks": [
-            "トヨタのリコール対象検索に車台番号を入力し、リコール5131と4521を探す。「水のリコールは済んでいる」だけでは足りない。2件あるからである。5131の対象は2015年5月〜2022年3月、4521は2018年9月3日までに作られたシエンタ ハイブリッドである。修理は無料である。",
-            "本プロジェクトの助言：リコール5131か4521が未実施なら、引き渡しの前に修理を受けてもらう。それまでは、激しい雨の中で走らせたり止めておいたりせず、ボンネットやフロントガラスに大量の水をかけない。",
+            "トヨタのリコール対象検索に車台番号を入力し、リコール5131と4521を探す。「水のリコールは済んでいる」だけでは足りない。2件あるからである。修理は無料である。本プロジェクトの助言：5131か4521が未実施なら、激しい雨の中で走らせたり止めておいたりせず、ボンネットやフロントガラスに大量の水をかけない。",
+            "リコール5131の対象は2015年5月〜2022年3月、4521は2018年9月3日までに作られたシエンタ ハイブリッドである。本プロジェクトの助言：どちらかが未実施なら、引き渡しの前に修理を受けてもらう。",
             "リコール5131（排水ガイドとボンネットのゴムのシールを足す）の、販売店の記録を求める。2018年9月3日までに作られた車では、4521（エンジンの防水カバーとカウルルーバーのシール材を付ける）の記録も求める。後から別の原因が見つかったので、4521の記録は5131の代わりにならない。",
             "リコール5131と4521では、エンジンの燃焼室も点検する。何が分かったか、エンジンを交換したかを聞く。交換していれば、日付と走行距離を控える。エンジンは車より新しいことになる。",
             "試乗では、エンジンの音を聞く。ハイブリッド車のエンジンは自動でかかったり止まったりするので、かかるまで待つ。本プロジェクトの助言：異音がすれば、5131と4521が実施済みでも、買う前に点検を受ける。",
@@ -7975,7 +7975,7 @@
             "シエンタ ハイブリッドには複数のリコールがありうるので、「リコールは済んでいる」だけでは答えにならない。届出番号を聞く。",
             "購入した年や初度登録年ではなく、製作日で判断する。車台番号が範囲内でも、対象とは限らない。"
           ],
-          "advice": "「水のリコールは済んでいる」だけでは足りない。2件あるからである。5131の対象は2015年5月〜2022年3月、4521は2018年9月3日までに作られたシエンタ ハイブリッドである。"
+          "advice": "「水のリコールは済んでいる」だけでは足りない。2件あるからである。本プロジェクトの助言：5131か4521が未実施なら、激しい雨の中で走らせたり止めておいたりせず、ボンネットやフロントガラスに大量の水をかけない。"
         }
       }
     },

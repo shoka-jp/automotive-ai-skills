@@ -36,8 +36,8 @@ The pages read for this entry give no number of damaged engines or accidents. Th
 
 ## Buyer checklist
 
-- Enter the chassis number in Toyota's recall lookup and look for recalls 5131 and 4521. "The recall about the water was done" is not enough, because there are two: 5131 covers Sienta Hybrids built from May 2015 to March 2022, 4521 those built up to 3 September 2018. The repair is free.
-- This project's advice: if recall 5131 or 4521 is open, have it done before you take the car over. Until then, keep the car out of very heavy rain and do not pour large amounts of water over the hood and the windshield.
+- Enter the chassis number in Toyota's recall lookup and look for recalls 5131 and 4521. "The recall about the water was done" is not enough, because there are two. The repair is free. This project's advice: while 5131 or 4521 is open, keep the car out of very heavy rain and do not pour large amounts of water over the hood and the windshield.
+- Recall 5131 covers Sienta Hybrids built from May 2015 to March 2022, recall 4521 those built up to 3 September 2018. This project's advice: if one of them is open, have it done before you take the car over.
 - Ask for the dealer record of recall 5131, which adds a drain guide and a rubber seal on the hood. For a car built up to 3 September 2018, ask for the record of recall 4521 as well, which adds a waterproof cover on the engine and seals at the cowl. A record for 4521 does not stand in for 5131, because Toyota found another cause in between.
 - Recalls 5131 and 4521 include an inspection of the engine's combustion chambers. Ask what it found, and whether the engine was replaced. If it was, note the date and the mileage: the engine is then newer than the car.
 - Listen to the petrol engine on the test drive. In a hybrid it starts and stops by itself, so wait until it runs. This project's advice: if it makes an abnormal noise, have it inspected before you buy, even if recalls 5131 and 4521 are recorded as done.
