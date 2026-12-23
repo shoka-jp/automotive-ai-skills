@@ -1,12 +1,10 @@
 /* A small, dependency-free workspace using the project's service-manual palette. The colours of both themes are in site.css.
    No text is smaller than 13px, and no field smaller than 16px: an iPhone zooms into smaller fields. */
-[hidden] { display: none !important; }
+/* A folded card has hidden="until-found": the browser leaves it out, but its search still finds the text. */
+[hidden]:not([hidden="until-found"]) { display: none !important; }
 .brief-shell { max-width: 1180px; margin: auto; padding: 0 24px 48px; }
-.brief-nav { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 22px 0; border-bottom: 1px solid var(--rule); }
-.brief-nav nav { display: flex; gap: 22px; align-items: center; }
-.brief-nav a { text-decoration: none; color: var(--ink); font-size: 14px; }
-.brief-nav .wordmark { font-size: 14px; letter-spacing: .02em; white-space: normal; }
-.brief-nav .star-link { border: 1px solid var(--rule-strong); padding: 8px 12px; border-radius: 6px; }
+/* The menu of the site (_includes/site-header.html) is as wide as this page. */
+.shell-header .bar, .docbar .bar { max-width: 1180px; padding-left: 24px; padding-right: 24px; }
 .brief-hero { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 32px; padding: 32px 0 26px; }
 .brief-hero h1 { margin: 0 0 16px; font-size: clamp(28px, 4vw, 42px); line-height: 1.2; letter-spacing: -.035em; }
 .brief-hero .lead { max-width: 650px; color: var(--ink-soft); font-size: 16px; margin: 0; }
@@ -14,8 +12,8 @@
 .brief-spec strong { display: block; font-size: 27px; color: var(--ink); }
 .trust-row { display: flex; gap: 18px; flex-wrap: wrap; margin: 18px 0 0; font-size: 13px; color: var(--ink-soft); }
 .trust-row span::before { content: '✓'; color: var(--blue); font-weight: 700; margin-right: 6px; }
-.sample-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 16px 18px; background: var(--paper-raised); border: 1px solid var(--rule); border-radius: 8px; margin: 0 0 24px; }
-.sample-bar > span { font-size: 13px; color: var(--grease); margin-right: 4px; }
+.sample-bar { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 26px 0 0; }
+.sample-bar > span { flex-basis: 100%; font-size: 13px; color: var(--grease); }
 .sample-bar button { font: inherit; font-size: 13px; border: 1px solid var(--rule); border-radius: 20px; padding: 7px 13px; background: var(--paper); color: var(--ink); cursor: pointer; }
 .sample-bar button:hover { border-color: var(--blue); background: var(--card-hover); }
 .brief-grid { display: grid; grid-template-columns: minmax(280px, 360px) minmax(0, 1fr); gap: 24px; align-items: start; }
@@ -65,9 +63,12 @@
 .result-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
 .selection-note { margin: 12px 0; padding: 12px 14px; border-left: 3px solid var(--orange); background: var(--caution-b); font-size: 13px; line-height: 1.7; color: var(--ink-soft); }
 .selection-note p { margin: 0; }.selection-note p + p { margin-top: 6px; }
-.reference-card { margin-top: 20px; padding: 20px 0; border-top: 1px solid var(--rule); }
 .reference-kind { color: var(--blue); font-size: 13px; font-weight: 650; margin: 0 0 8px; }
-.reference-card h3 { font-size: 17px; line-height: 1.5; margin: 0 0 8px; }
+#more-sources > p { margin: 20px 0 0; font-size: 14px; } #more-sources > p:last-child { margin-bottom: 12px; }
+/* Below its line in the overview, and as wide as the box. */
+.reference-card { margin: 8px 0 8px -20px; padding: 14px; border: 1px solid var(--rule); border-left: 3px solid var(--blue); border-radius: 6px; background: var(--paper-raised); }
+/* The line above has the title already; it is only for screen readers here. */
+.reference-card h4 { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); } .reference-card .check-list { list-style: disc; } .reference-card .text-button { margin-top: 6px; }
 .muted { color: var(--grease); }.small { font-size: 13px; }
 .check-list { padding: 0 0 0 20px; font-size: 14px; color: var(--ink-soft); }
 .check-list li { padding: 4px 0; }.check-list li::marker { color: var(--blue); }
@@ -83,10 +84,14 @@ details { font-size: 14px; } summary { cursor: pointer; color: var(--blue); font
 .workflow-checklist > a { display: block; padding: 4px 0; font-size: 14px; }
 .official-lists > p > a { display: inline-block; padding: 4px 6px; font-size: 14px; }
 .recall-lookup > a { display: block; padding: 6px 0; font-size: 15px; font-weight: 650; line-height: 1.5; }
-#overview a { display: block; color: var(--ink-soft); text-decoration: none; }
-#overview strong { color: var(--blue); text-decoration: underline; }
-#overview small { display: block; color: var(--grease); font-size: 13px; line-height: 1.5; }
-#overview p a { font-size: 14px; color: var(--blue); text-decoration: underline; }
+.recall-lookup summary { padding: 0; line-height: 1.6; } .recall-lookup details p { margin: 8px 0 0; font-size: 13px; color: var(--ink-soft); }
+#overview ol > li > a { display: block; scroll-margin: 16px; color: var(--ink); text-decoration: none; }
+#overview ol > li > a strong { color: var(--blue); text-decoration: underline; }
+#overview ol > li > a small { display: block; color: var(--grease); font-size: 13px; line-height: 1.5; }
+#overview ol > li > p { margin: 5px 0 0; padding-left: 9px; border-left: 2px solid var(--orange); font-size: 13px; line-height: 1.6; }
+/* The same triangle as on the other parts of the page that open. */
+#overview [aria-expanded]::before { content: ''; display: inline-block; margin-right: 4px; border: 4.5px solid transparent; border-left: 8px solid var(--blue); border-right: 0; }
+#overview [aria-expanded=true]::before { transform: rotate(90deg); }
 #share-value { margin: 8px 0; }
 /* The message for screen readers is always there. What everybody has to see stands at the lower edge of the screen (.shown), and
    a tap goes through it to what is below. */
@@ -106,14 +111,14 @@ details { font-size: 14px; } summary { cursor: pointer; color: var(--blue); font
 @media (max-width: 760px) {
   .brief-shell { padding: 0 16px 28px; }.brief-grid { grid-template-columns: 1fr; }
   .brief-hero { grid-template-columns: 1fr; gap: 18px; padding: 22px 0 20px; }.brief-spec { display: none; }
-  .brief-nav { gap: 10px; flex-wrap: wrap; }.brief-nav nav { gap: 16px; }
+  .shell-header .bar, .docbar .bar { padding-left: 16px; padding-right: 16px; }
   .empty-state { min-height: 260px; }.form-body, .output-body { padding: 18px; }
   .trust-row { gap: 8px 14px; }.result-actions .brief-button { flex: 1 1 auto; }
 }
 @media print {
   :root { --paper: #fff; --ink: #000; } body { background: white; color: black; }
-  .brief-nav, .brief-hero, .sample-bar, #brief-form, .panel-heading, .result-actions, .result-keep,
-  #prompt-details, #checklist-details, .workflow-checklist, .after-use, .brief-footer, #status, #empty, #references,
+  .shell-header, .docbar, .brief-hero, #brief-form, .panel-heading, .result-actions, .result-keep,
+  #prompt-details, #checklist-details, .workflow-checklist, .after-use, .brief-footer, #status, #empty, #more-sources,
   .selection-note, .result-topline, .result-scope, #result-title { display: none !important; }
   .brief-shell, .brief-grid, .brief-panel, .output-body { display: block; padding: 0; margin: 0; border: 0; }
   #print-output { display: block; white-space: pre-wrap; overflow-wrap: anywhere; font: 10pt/1.5 sans-serif; color: #000; background: #fff; }

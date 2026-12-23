@@ -109,6 +109,10 @@ test('what stays on a card makes sense without the sentence before it', () => {
   // Like the box, the card says 修理. 改善 stays only in 改善対策 and in quotations.
   for (const { id, lang, check = '' } of cards) if (lang === 'ja') assert.doesNotMatch(check.replace(/「[^」]*」/g, ''), /改善(?!対策)/, id);
 });
+test('a card is short, because the checklist shows it below the line of each folded notice', () => {
+  for (const { id, lang, check = '' } of cards) if (lang === 'ja') assert.ok(check.length <= 120,
+    `${id}: ${check.length} characters. Leave the one thing that a buyer must know or do in the first point, in about 90 characters (180 in English), and move the rest to the second point`);
+});
 test('reviewed cards: what is special about a notice stays, what the box says does not', () => {
   const check = (id, lang = 'en') => pages.entries[id][lang].check;
   for (const id of ['honda-fit-gk-gp-fuel-pump', 'nissan-epower-blowby-hose', 'mitsubishi-ek-nissan-dayz-alternator-pulley', 'suzuki-spacia-hustler-crank-pulley-bolt']) for (const lang of ['en', 'ja']) assert.equal(check(id, lang), undefined, id);
@@ -116,7 +120,7 @@ test('reviewed cards: what is special about a notice stays, what the box says do
     ['honda-fuel-pump-recall-rework', /^A record of the fuel-pump recall 5423, .* does not rule out 5823\.$/, /^5423や.*5823の対象外とは言えない。$/],
     ['honda-n-series-egr-pipe', /^Check the dealer record even if the lookup says "実施済" \(done\): a program rewrite alone is only the interim step/, /^「実施済」と出ても、販売店の作業記録を確かめる。プログラムの書き換えだけなら暫定の処置/],
     ['toyota-voxy-noah-esquire-80-rear-seat-belts', /^The recall concerns petrol cars built from 21 August to 9 September 2019, /, /^対象は2019年8月21日〜9月9日に作られたガソリン車で、/],
-    ['toyota-sienta-nhp170g-cowl-louver-water', /^"The recall about the water was done" is not enough, .* 5131 covers Sienta Hybrids built from May 2015 to March 2022, 4521 those built up to 3 September 2018\./, /^「水のリコールは済んでいる」だけでは足りない。.*5131の対象は2015年5月〜2022年3月、4521は2018年9月3日までに/],
+    ['toyota-sienta-nhp170g-cowl-louver-water', /^"The recall about the water was done" is not enough, .* keep the car out of very heavy rain/, /^「水のリコールは済んでいる」だけでは足りない。.*激しい雨の中で走らせたり止めておいたりせず/],
     ['mazda-rx8-atenza-gg-gy-takata-airbags', /call a Mazda dealer before the car is driven any further, and leave the front passenger seat empty/, /それ以上走らせる前にマツダの販売店へ電話し、答えが出るまで助手席に人を乗せない/],
     ['nissan-serena-c26-power-distributor', /^A finished recall 4164 is not enough: /, /^リコール4164が済んでいるだけでは足りない。日産は、4164の修理では不十分だったとして/],
     ['subaru-low-pressure-fuel-pump', /^On a BRZ or 86 built April to November 2018, look for recall 4994 too\. If the car starts badly/, /^2018年4月〜11月製のBRZと86では、4994も探す。始動しにくい/],

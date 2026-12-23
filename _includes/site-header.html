@@ -1,0 +1,32 @@
+{%- comment -%} Wordmark, menu and language links of the site, in the language of the page (_data/menu.yml): for _layouts/default.html and for the
+pages that have no layout. lang: en, ja or es. langs: the addresses of this page by language, for the bar below the menu; path: the
+address that the bar names on a wide screen. Without both there is no bar. {%- endcomment -%}
+{%- assign shell = site.data.menu[include.lang] -%}
+{%- assign langs = include.langs -%}
+<header class="shell-header">
+    <div class="bar">
+      <a class="wordmark" href="{{ shell.home | relative_url }}"><span class="tick">▮</span> Automotive AI Skills</a>
+      <nav class="shell-nav" aria-label="{{ shell.label }}">
+        {%- for link in shell.menu %}
+        <a href="{{ link.url | relative_url }}"{% if link.hreflang %} hreflang="{{ link.hreflang }}"{% endif %}>{{ link.text }}</a>
+        {%- endfor %}
+        <a href="https://github.com/shoka-jp/automotive-ai-skills">GitHub</a>
+        {% include theme-toggle.html %}
+      </nav>
+    </div>
+  </header>
+{%- if langs or include.path %}
+  <div class="docbar">
+    <div class="bar">
+      {%- if include.path %}
+      <span class="doc-tag">{{ shell.tag }}</span>
+      <span class="doc-path">{{ include.path }}</span>
+      {%- endif %}
+      <span class="doc-langs">
+        {%- if langs.en %}<a{% if include.lang == 'en' %} class="on" aria-current="page"{% endif %} href="{{ langs.en | relative_url }}" hreflang="en" lang="en">English</a>{% endif -%}
+        {%- if langs.ja %}<a{% if include.lang == 'ja' %} class="on" aria-current="page"{% endif %} href="{{ langs.ja | relative_url }}" hreflang="ja" lang="ja">日本語</a>{% endif -%}
+        {%- if langs.es %}<a{% if include.lang == 'es' %} class="on" aria-current="page"{% endif %} href="{{ langs.es | relative_url }}" hreflang="es" lang="es">Español</a>{% endif -%}
+      </span>
+    </div>
+  </div>
+{%- endif -%}

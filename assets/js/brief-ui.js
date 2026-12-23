@@ -6,7 +6,7 @@ const assetURL = path => {
   if (version) url.searchParams.set('v', version);
   return url.href;
 };
-const { detailsFor, listedName, localDate, makeBrief, messages, noticeKind, noticeName, noticeNumbers, otherNotices, overviewTitle, readPreset, RECALL_SEARCH, shareURL } = await import(assetURL('./brief-core.js'));
+const { coverage, detailsFor, listedName, localDate, makeBrief, messages, noticeKind, noticeName, noticeNumbers, otherNotices, overviewTitle, readPreset, RECALL_SEARCH, shareURL, whatHappens } = await import(assetURL('./brief-core.js'));
 
 const lang = document.documentElement.lang === 'ja' ? 'ja' : 'en';
 const ja = lang === 'ja';
@@ -35,6 +35,14 @@ const link = (label, href) => {
   return node;
 };
 
+// A button that looks like a link: it stands in a sentence or in the corner of a card.
+const button = (label, act) => {
+  const node = element('button', label, 'text-button');
+  node.type = 'button';
+  node.addEventListener('click', act);
+  return node;
+};
+
 // One message at a time, at the lower edge of the screen. The element is always in the page, so that screen readers read what changes in
 // it; what the page shows anyway is only for them (shown: false). A message goes after a while, or with the next input in the form.
 let timer, untilInput;
@@ -53,12 +61,13 @@ function hush() {
 // A button or field at the lower edge stays free: the message then stands above it.
 function place() {
   const { left, right, height } = status.getBoundingClientRect();
-  // What stands in a closed <details> has a size as well, but nobody sees it.
-  const boxes = [...document.querySelectorAll('button, input, select, textarea, summary')].filter(node => node.matches('summary') || !node.closest('details:not([open])'))
+  // What stands in a closed <details> or in a folded card has a size as well, but nobody sees it.
+  const boxes = [...document.querySelectorAll('button, input, select, textarea, summary')]
+    .filter(node => !node.closest('[hidden]') && (node.matches('summary') || !node.closest('details:not([open])')))
     .map(node => node.getBoundingClientRect()).filter(box => box.height && box.left < right && box.right > left);
   const free = edge => !boxes.some(box => box.top < innerHeight - edge && box.bottom > innerHeight - edge - height);
   let edge = 8;
-  while (edge < innerHeight / 2 && !free(edge)) edge += 4;
+  while (edge < innerHeight - height && !free(edge)) edge += 4;
   status.style.bottom = `${free(edge) ? edge : 8}px`;
 }
 
@@ -116,12 +125,6 @@ function goTo(id) {
 
 // One line under the title: what this checklist covers, and the way back to the form.
 function scope(result, values) {
-  const button = (label, act) => {
-    const node = element('button', label, 'text-button');
-    node.type = 'button';
-    node.addEventListener('click', act);
-    return node;
-  };
   const show = (text, ...buttons) => $('result-scope').replaceChildren(...(text ? [element('span', text), ' '] : []), ...buttons);
   $('result-scope').classList.toggle('made-up', sample);
   $('result-scope').classList.toggle('choices', Boolean(result.hint));
@@ -165,7 +168,7 @@ function choose(car, values) {
 function lookup(result) {
   $('lookup').replaceChildren();
   if (!result.lookup) return;
-  const { title, links, phone, notes } = result.lookup;
+  const { title, links, phone, notes: [answer, privacy], suspended } = result.lookup;
   const box = element('section', undefined, 'workflow-checklist recall-lookup');
   const heading = element('h3', title);
   heading.id = 'lookup-title';
@@ -179,34 +182,42 @@ function lookup(result) {
     line.append(call);
     box.append(line);
   }
-  box.append(...notes.map(note => element('p', note)));
+  if (suspended) box.append(element('p', answer));
+  box.append(element('p', privacy));
+  if (!suspended) {
+    // Needed when the answer is there. What nobody may overlook stands in the line that opens it.
+    const reading = element('details');
+    reading.append(element('summary', t('How to read the answer (nothing found is no proof that there is no recall)', '結果の読み方（何も出なくても、リコールがない証明にはなりません）')), element('p', answer));
+    box.append(reading);
+  }
   $('lookup').append(box);
 }
 
-// One line for each attached entry; it leads to the card further down. The page of the car has the other ones too. What can happen comes
-// first, then the cars; a title that names exactly this car needs its name no second time: the heading above has it.
+// One line for each attached entry, with what one needs to decide: number, date, what can happen and to which cars. Below it stands what
+// nobody should have to look for, such as “do not open the back door”. The line opens everything else in place.
 function overview(result) {
-  const car = result.profile?.label[lang];
   $('overview').replaceChildren();
   if (!result.references.length) return;
-  const box = element('nav', undefined, 'workflow-checklist');
-  const title = element('h3', overviewTitle(result.references, lang));
-  title.id = 'overview-title';
-  box.setAttribute('aria-labelledby', title.id);
+  const box = element('section', undefined, 'workflow-checklist');
+  const heading = element('h3', overviewTitle(result.references, lang));
+  heading.id = 'overview-title';
+  box.setAttribute('aria-labelledby', heading.id);
   const list = element('ol', undefined, 'check-list');
   for (const entry of result.references) {
-    const jump = element('a');
-    jump.href = '#' + entry.id;
-    const [cars, event] = entry.localized[lang].title.split(' — ');
-    jump.append(element('strong', noticeName(entry, lang)), ' ' + event);
-    if (cars !== car) jump.append(element('small', cars));
-    const item = element('li');
-    item.append(jump);
+    const { title, advice } = entry.localized[lang], cars = coverage(entry, lang), line = element('a'), rest = element('div', undefined, 'fold'), item = element('li');
+    line.href = '#' + entry.id;
+    line.append(element('strong', noticeName(entry, lang)), ' ' + whatHappens(title), ...(cars ? [element('small', t('Cars: ', '対象：') + cars)] : []));
+    line.addEventListener('click', event => toggle(entry.id, event));
+    rest.append(referenceCard(entry));
+    rest.addEventListener('beforematch', () => fold(entry.id, false));
+    item.append(line, ...(advice ? [element('p', advice)] : []), rest);
     list.append(item);
   }
-  box.append(title, list);
-  if (result.page) box.append(pageLink(result.page));
+  // A service campaign has no number, and some cars have only that.
+  const look = result.references.some(entry => entry.notices.length) ? t("Look for each number in the lookup's answer and in the repair records. ", '検索の結果と作業記録で、下の番号を探します。') : '';
+  box.append(heading, element('p', look + t('Press a line to see everything there is to check.', '行を押すと、確かめることがすべて出ます。')), list);
   $('overview').append(box);
+  for (const { id } of result.references) fold(id, true);
 }
 
 function pageLink(page) {
@@ -215,14 +226,91 @@ function pageLink(page) {
   return line;
 }
 
-// "Back" from a card returns to the overview; so does the keyboard position, to the line that led there.
-addEventListener('hashchange', event => {
-  const card = new URL(event.oldURL).hash;
-  if (card && !location.hash) [...$('overview').querySelectorAll('a')].find(line => line.hash === card)?.focus({ preventScroll: true });
-});
+// A folded card is not on the screen, but a search in the page finds its text and opens it, where the browser can do that.
+const lineOf = id => [...$('overview').querySelectorAll('ol > li > a')].find(line => line.hash === '#' + id);
+const foldOf = id => lineOf(id)?.parentNode.querySelector('.fold');
+const isClosed = id => foldOf(id)?.hasAttribute('hidden');
+function fold(id, closed) {
+  if (closed) foldOf(id).setAttribute('hidden', 'until-found'); else foldOf(id).removeAttribute('hidden');
+  lineOf(id).setAttribute('aria-expanded', String(!closed));
+}
+function toLine(id) {
+  const line = lineOf(id), show = () => line.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+  line.focus({ preventScroll: true });
+  // A smooth scroll that is still on its way stops in the next frame, and on the way back a browser first goes to where the page stood.
+  scrollBy({ top: 0, behavior: 'instant' });
+  show();
+  requestAnimationFrame(show);
+}
 
-function referenceCards(result) {
-  $('references').replaceChildren();
+// The address has the card that was opened last, as one step in the history, however many somebody opens. So “Back” closes a card instead of
+// leaving the checklist, and whoever comes back from another page, or follows a link to a card, finds it open.
+function toggle(id, event) {
+  if (event.ctrlKey || event.metaKey || event.shiftKey) return; // another tab or window
+  event.preventDefault();
+  if (!isClosed(id)) { closeCard(id); return; }
+  fold(id, false);
+  // `list`: the list without a card is one step back. The browser keeps this also when the page is loaded again and for “Forward”.
+  if (location.hash) history.replaceState(history.state, '', '#' + id); else history.pushState({ list: true }, '', '#' + id);
+  // At the lower edge of the screen nobody would see that something has opened.
+  if (foldOf(id).getBoundingClientRect().top > innerHeight - 120) lineOf(id).scrollIntoView({ block: 'center' });
+}
+function closeCard(id) {
+  fold(id, true);
+  toLine(id);
+  if (location.hash !== '#' + id) return;
+  if (history.state?.list) history.back(); else history.replaceState(null, '', location.pathname + location.search);
+}
+addEventListener('hashchange', event => {
+  const left = new URL(event.oldURL).hash.slice(1), id = location.hash.slice(1);
+  if (id && isClosed(id)) showCard(id);
+  if (id || !lineOf(left)) return;
+  fold(left, true);
+  toLine(left);
+});
+function showCard(id) {
+  const line = lineOf(id);
+  if (!line) return;
+  fold(id, false);
+  line.focus({ preventScroll: true });
+  line.scrollIntoView({ behavior: 'instant' });
+}
+
+function referenceCard(entry) {
+  const local = entry.localized[lang];
+  const article = element('article', undefined, 'reference-card');
+  article.id = entry.id;
+  article.append(element('p', noticeKind(entry, lang), 'reference-kind'));
+  const heading = element('h4', local.title);
+  heading.id = entry.id + '-title';
+  article.setAttribute('aria-labelledby', heading.id);
+  article.append(heading);
+  const ids = entry.notices.length ? t('Notice IDs: ', '届出番号：') + noticeNumbers(entry, lang) + ' · ' : '';
+  article.append(element('p', ids + t('Sources checked: ', '出典確認日：') + entry.last_verified, 'muted small'));
+  const others = otherNotices(entry);
+  if (others.length) article.append(element('p', messages[lang]['other-notices'] + t(': ', '：') + others.join(', '), 'muted small'));
+  const list = element('ul', undefined, 'check-list');
+  for (const check of local.checks) list.append(element('li', check));
+  article.append(list);
+  const details = element('details');
+  details.append(element('summary', t('Scope and official sources', '対象範囲と公式出典')));
+  details.append(element('p', local.scope.replace(/\*\*/g, ''), 'scope-text'));
+  details.append(element('p', local.issue));
+  const sources = element('ul', undefined, 'source-list');
+  for (const url of entry.source_urls) {
+    const item = element('li');
+    item.append(link(new URL(url).hostname, url));
+    sources.append(item);
+  }
+  details.append(sources);
+  details.append(link(t('Read the full reference →', '資料の全文を読む →'), '../' + local.path));
+  article.append(details, button(t('Close ↑', '閉じる ↑'), () => closeCard(entry.id)));
+  return article;
+}
+
+// Below the questions: the ministry's list and the page of the car.
+function moreSources(result) {
+  $('more-sources').replaceChildren();
   if (result.official) {
     const box = element('section', undefined, 'workflow-checklist official-lists');
     box.append(element('h3', messages[lang].official), element('p', messages[lang]['official-note']));
@@ -232,40 +320,9 @@ function referenceCards(result) {
       box.append(codes);
     }
     box.append(link(messages[lang]['official-search'] + ' →', RECALL_SEARCH));
-    $('references').append(box);
+    $('more-sources').append(box);
   }
-  for (const entry of result.references) {
-    const local = entry.localized[lang];
-    const article = element('article', undefined, 'reference-card');
-    article.id = entry.id;
-    article.tabIndex = -1; // the overview moves the keyboard and screen-reader position here
-    article.append(element('p', noticeKind(entry, lang), 'reference-kind'));
-    const heading = element('h3', local.title);
-    heading.id = entry.id + '-title';
-    article.setAttribute('aria-labelledby', heading.id);
-    article.append(heading);
-    const ids = entry.notices.length ? t('Notice IDs: ', '届出番号：') + noticeNumbers(entry, lang) + ' · ' : '';
-    article.append(element('p', ids + t('Sources checked: ', '出典確認日：') + entry.last_verified, 'muted small'));
-    const others = otherNotices(entry);
-    if (others.length) article.append(element('p', messages[lang]['other-notices'] + t(': ', '：') + others.join(', '), 'muted small'));
-    const list = element('ul', undefined, 'check-list');
-    for (const check of local.checks) list.append(element('li', check));
-    article.append(list);
-    const details = element('details');
-    details.append(element('summary', t('Scope and official sources', '対象範囲と公式出典')));
-    details.append(element('p', local.scope.replace(/\*\*/g, ''), 'scope-text'));
-    details.append(element('p', local.issue));
-    const sources = element('ul', undefined, 'source-list');
-    for (const url of entry.source_urls) {
-      const item = element('li');
-      item.append(link(new URL(url).hostname, url));
-      sources.append(item);
-    }
-    details.append(sources);
-    details.append(link(t('Read the full reference →', '資料の全文を読む →'), '../' + local.path));
-    article.append(details);
-    $('references').append(article);
-  }
+  if (result.page && result.references.length) $('more-sources').append(pageLink(result.page));
 }
 
 function generate({ instantly = false } = {}) {
@@ -277,7 +334,7 @@ function generate({ instantly = false } = {}) {
     const omitted = t('[Omitted for sharing]', '【共有用に省略】');
     checklistWithoutNotes = makeBrief(data, { ...values, context: omitted, concern: omitted }, { today }).worksheetText;
     current = brief;
-    $('output').value = current.text;
+    $('output').value = current.question; // a message for a free AI app; the saved file has everything
     updateChecklist();
     $('workflow-checks').replaceChildren(...current.workflow.checks[lang].map(check => element('li', check)));
     $('workflow-link').href = `../skills/${current.workflow.skill}/${ja ? 'README.ja.html' : ''}`;
@@ -292,7 +349,7 @@ function generate({ instantly = false } = {}) {
     scope(current, values);
     lookup(current);
     overview(current);
-    referenceCards(current);
+    moreSources(current);
     $('result').hidden = false;
     $('empty').hidden = true;
     $('share-value').hidden = true;
@@ -340,7 +397,7 @@ $('copy-checklist').addEventListener('click', async () => {
 $('copy').addEventListener('click', async () => {
   if (!current) return;
   try {
-    await navigator.clipboard.writeText(current.text);
+    await navigator.clipboard.writeText(current.question);
     say(t('Copied. Open ChatGPT, Claude or another AI, paste it and send. First check that it contains no names or chassis numbers.',
       'コピーしました。ChatGPTやClaudeなどを開き、貼り付けて送信してください。先に、名前や車台番号が入っていないか確かめてください。'));
   } catch { selectText('prompt-details', 'output'); }
@@ -378,16 +435,24 @@ $('share').addEventListener('click', async () => {
 $('print').addEventListener('click', () => window.print());
 // The other language starts with the same car, goal, country, code and year: a seller can then read the checklist in Japanese. The code and
 // the year stand behind the # only until the other page has read them. What was written stays on this page; so does a sample.
-for (const other of document.querySelectorAll('a[hreflang][href*="vehicle-brief"]')) other.addEventListener('click', () => {
+for (const other of document.querySelectorAll('a[hreflang][href*="vehicle-brief"]')) other.addEventListener('click', event => {
+  if (other.hasAttribute('aria-current')) { event.preventDefault(); return; } // this page: a tap beside the other language would only lose the checklist
   const values = data && !sample ? input() : null;
   other.search = values ? new URL(shareURL(data, values)).search : '';
   other.hash = values?.chosen && values.vehicle ? new URLSearchParams({ code: values.code, year: values.year }).toString() : '';
+});
+// The menu names this page with the words of the button below the form, which is out of sight at first. There it would load the page again and
+// lose everything, so it does what the button does. Without the data the page needs to be loaded again.
+for (const own of document.querySelectorAll('.shell-nav a')) if (own.pathname === location.pathname) own.addEventListener('click', event => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || $('generate').disabled) return;
+  event.preventDefault();
+  generate();
 });
 function clear() {
   form.reset(); variants(); current = null; checklistWithoutNotes = undefined; sample = marketStated = false;
   $('omit-notes').checked = false;
   $('result').hidden = true; $('empty').hidden = false; $('empty-text').textContent = firstStep;
-  $('output').value = ''; $('print-output').textContent = ''; $('lookup').replaceChildren(); $('overview').replaceChildren(); $('references').replaceChildren();
+  $('output').value = ''; $('print-output').textContent = ''; $('lookup').replaceChildren(); $('overview').replaceChildren(); $('more-sources').replaceChildren();
   $('checklist-output').value = ''; $('workflow-checks').replaceChildren();
   $('share-value').value = ''; $('share-value').hidden = true; $('result-scope').replaceChildren();
 }
@@ -450,8 +515,8 @@ try {
   if (preset.vehicle && preset.market === 'Japan') {
     $('samples').hidden = true;
     generate({ instantly: true });
-    // Somebody comes back to a card from another page.
-    [...$('references').children].find(node => node.id && '#' + node.id === location.hash)?.scrollIntoView({ behavior: 'instant' });
+    // Somebody comes to a card from another page.
+    showCard(location.hash.slice(1));
   }
 } catch {
   say(t('The references could not be loaded. Check your connection and reload the page.', '資料を読み込めませんでした。通信を確かめて、ページを再読み込みしてください。'), { seconds: 0, input: false });

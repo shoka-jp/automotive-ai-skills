@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
-import { detailsFor, makeBrief, makerOf, messages, selectReferences } from '../assets/js/brief-core.js';
+import { coverage, detailsFor, makeBrief, makerOf, messages, selectReferences, whatHappens } from '../assets/js/brief-core.js';
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 const data = JSON.parse(read('assets/data/vehicle-brief.json'));
@@ -127,7 +127,7 @@ test('the page and the copied texts call the thing a checklist, and nothing else
     }
   }
   // Without the front matter keys, comments and addresses, which stay.
-  const visible = html => html.replace(/https?:\S+|\{\{.*?\}\}|(?:href|src|id|for|class|aria-labelledby|aria-describedby)="[^"]*"/g, '');
+  const visible = html => html.replace(/https?:\S+|\{\{.*?\}\}|^langs:.*$|(?:href|src|id|for|class|aria-labelledby|aria-describedby)="[^"]*"/gm, '');
   const old = { en: /\bbrief\b|\bbuilder\b|\bpreset\b|vehicle profile/i, ja: /確認メモ|チェックメーカー|車種プロフィール|照会先|仕向け/ };
   const script = read('assets/js/brief-ui.js').match(/\bt\((?:'[^']*'|`[^`]*`), (?:'[^']*'|`[^`]*`)\)/g).join('\n');
   for (const lang of ['en', 'ja']) for (const [where, text] of Object.entries({ page: visible(pages[lang]), script, copied: texts[lang].replace(/https?:\S+/g, '') })) {
@@ -144,4 +144,52 @@ test('届出 is explained where it stands first', () => {
     const { text } = makeBrief(data, { vehicle, market: 'Japan', task: 'buy', lang: 'ja' }, { today: '2026-12-23' });
     assert.match(text.slice(0, text.indexOf('届出') + 2), /メーカーが国に出した届出$/, vehicle);
   }
+});
+
+test('a folded line says what can happen and for which cars, as far as the reader has not said it', () => {
+  const lines = (input, lang) => Object.fromEntries(selectReferences(data, { market: 'Japan', chosen: true, ...input }).references.map(x => [x.id, coverage(x, lang)]));
+  const voxy = { vehicle: 'voxy-noah-esquire-80' };
+  const [belts, module, pump] = ['toyota-voxy-noah-esquire-80-rear-seat-belts', 'toyota-aqua-voxy-sienta-hybrid-power-module', 'toyota-voxy-noah-esquire-80-fuel-pump'];
+  assert.deepEqual([belts, module].map(id => lines(voxy, 'ja')[id]), ['2019年製、ハイブリッド車以外', '2021年製、ハイブリッド車']);
+  assert.deepEqual([belts, module].map(id => lines(voxy, 'en')[id]), ['built 2019, not the hybrids', 'built 2021, hybrids']);
+  // Of many codes the few others are named.
+  assert.deepEqual(['en', 'ja'].map(lang => lines({ vehicle: 'serena' }, lang)['nissan-serena-c26-note-e12-start-button']), ['built 2013, not FC26, FPC26, FNPC26', '2013年製、FC26・FPC26・FNPC26以外']);
+  assert.match(lines(voxy, 'ja')[pump], /^20\d\d〜20\d\d年製$/, 'nothing about the codes when it is for all of them');
+  // What the reader has entered is not repeated.
+  assert.deepEqual(Object.values(lines({ ...voxy, code: 'ZWR80G', year: '2021' }, 'ja')).filter(Boolean), []);
+  assert.equal(lines({ ...voxy, code: 'ZRR80G' }, 'ja')[belts], '2019年製');
+  assert.equal(lines({ ...voxy, year: '2019' }, 'ja')[belts], 'ハイブリッド車以外');
+  // With a year the line has the codes of that year, in the year after the last one too: nobody with a C26 of 2014 has to read its code there.
+  const motor = year => lines({ vehicle: 'serena', year }, 'ja')['nissan-serena-c26-eco-motor-bearing'];
+  assert.deepEqual([motor(''), motor('2013'), motor('2014')], ['2010〜2016年製、C26・FC26・NC26・FNC26', 'ハイブリッド車以外', 'NC26・FNC26']);
+  for (const profile of data.profiles) for (let year = 1990; year < 2030; year++) {
+    const covers = rows => new Set(rows.filter(({ years: [first, last] }) => year >= first && year <= last + 1).map(row => row.code)), built = covers(profile.variants);
+    for (const { id, cars } of selectReferences(data, { vehicle: profile.id, year: String(year), market: 'Japan', chosen: true }).references) {
+      const counts = covers(profile.entry_windows?.[id] ?? profile.variants);
+      assert.deepEqual(cars.codes ?? [...built], [...built].filter(code => counts.has(code)), `${profile.id} ${year} ${id}`);
+    }
+  }
+  // Some codes only, and years with a gap between them.
+  const some = Object.values(lines({ vehicle: 'fit-gk-gp' }, 'ja')).filter(Boolean);
+  assert.ok(some.some(text => /GP5|GK\d|ハイブリッド/.test(text)), some.join(' | '));
+  for (const text of data.profiles.flatMap(p => ['en', 'ja'].flatMap(lang => Object.values(lines({ vehicle: p.id }, lang))))) assert.doesNotMatch(text, /undefined|NaN|null|、$|, $|^、|^, /);
+  for (const { localized } of Object.values(data.entries)) for (const lang of ['en', 'ja']) {
+    const { title } = localized[lang], event = whatHappens(title);
+    assert.ok(title.toLowerCase().endsWith(' — ' + event.toLowerCase()) && !/^[a-z]/.test(event), title);
+  }
+});
+
+test('the line of a folded card has the same advice, years and codes as the page of the car', () => {
+  const { cars, entries } = JSON.parse(read('_data/cars.json'));
+  for (const [id, { localized }] of Object.entries(data.entries)) for (const lang of ['en', 'ja']) assert.equal(localized[lang].advice, entries[id][lang].check, `${id} ${lang}`);
+  let compared = 0;
+  for (const profile of data.profiles) for (const { id, cars: found } of selectReferences(data, { vehicle: profile.id, market: 'Japan', chosen: true }).references) {
+    const rows = cars[profile.id].items.find(item => item.entry === id).groups.flatMap(group => group.rows);
+    const years = new Set(rows.flatMap(row => row.years.flatMap(([first, last]) => Array.from({ length: last - first + 1 }, (_, i) => first + i))));
+    assert.deepEqual(found.years.flatMap(([first, last]) => Array.from({ length: last - first + 1 }, (_, i) => first + i)), [...years].sort(), `${profile.id} ${id}`);
+    const all = new Set(profile.variants.map(v => v.code)), some = new Set(rows.flatMap(row => row.codes));
+    assert.deepEqual(found.codes, some.size < all.size ? [...all].filter(code => some.has(code)) : null, `${profile.id} ${id}`);
+    compared++;
+  }
+  assert.ok(compared > 100, String(compared));
 });

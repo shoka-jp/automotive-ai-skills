@@ -4,6 +4,7 @@ title: 'Make a used-car checklist: recalls and what to ask (free)'
 description: Choose a car and get a checklist with its recalls and what to ask the seller or the workshop, plus a question to paste into ChatGPT, Claude or another AI. Free, no account. For cars sold in Japan, with general questions for any other car.
 lang: en
 locale: en_US
+langs: {en: /tools/vehicle-brief.html, ja: /tools/vehicle-brief.ja.html}
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -21,14 +22,8 @@ locale: en_US
   {% include theme-init.html %}
 </head>
 <body>
+{% include site-header.html lang='en' langs=page.langs %}
 <div class="brief-shell">
-  <header class="brief-nav">
-    <a class="wordmark" href="{{ '/' | relative_url }}"><span class="tick">▮</span> Automotive AI Skills</a>
-    <nav aria-label="English and Japanese">
-      <a href="vehicle-brief.ja.html" hreflang="ja">日本語</a>
-      <a class="star-link" target="_blank" rel="noopener noreferrer" href="https://github.com/shoka-jp/automotive-ai-skills">☆ Star on GitHub</a>
-    </nav>
-  </header>
   <main>
     <section class="brief-hero" aria-labelledby="brief-title">
       <div>
@@ -38,11 +33,6 @@ locale: en_US
       </div>
       <div class="brief-spec"><strong>06</strong>sets of questions<br>for any vehicle</div>
     </section>
-    <div id="samples" class="sample-bar"><span>See a sample (made up)</span>
-      <button type="button" data-demo="nbox" disabled>Buying an N-BOX</button>
-      <button type="button" data-demo="serena" disabled>Serena recall records</button>
-      <button type="button" data-demo="cx5" disabled>CX-5 repair records</button>
-    </div>
     <div class="brief-grid">
       <form id="brief-form" class="brief-panel" autocomplete="off">
         <div class="panel-heading"><span class="step">01</span><h2>Your car &amp; goal</h2></div>
@@ -69,6 +59,11 @@ locale: en_US
           <div class="empty-symbol" aria-hidden="true"><i></i><i></i><i></i></div>
           <h3>Your checklist appears here</h3><p id="empty-text">Choose a car and a goal, then “Make my checklist”. It is made from reviewed references; it does not run an AI diagnosis.</p>
           <div class="empty-steps"><span>01 Choose</span><span>02 Check sources</span><span>03 Copy &amp; use</span></div>
+          <div id="samples" class="sample-bar"><span>See a sample (made up)</span>
+            <button type="button" data-demo="nbox" disabled>Buying an N-BOX</button>
+            <button type="button" data-demo="serena" disabled>Serena recall records</button>
+            <button type="button" data-demo="cx5" disabled>CX-5 repair records</button>
+          </div>
         </div>
         <div id="result" class="output-body" hidden>
           <h2 id="result-title" tabindex="-1"></h2>
@@ -86,7 +81,7 @@ locale: en_US
             </div>
             <div class="result-actions">
               <button id="download-checklist" class="brief-button" type="button">Save the checklist (text)</button>
-              <button id="download" class="brief-button" type="button">Save the question for an AI</button>
+              <button id="download" class="brief-button" type="button">Save the question with all details</button>
               <button id="share" class="brief-button" type="button">Copy a link (car and goal only)</button>
               <button id="print" class="brief-button" type="button">Print</button>
             </div>
@@ -96,14 +91,14 @@ locale: en_US
           <div id="selection-status" class="selection-note"></div>
           <section class="workflow-checklist" aria-labelledby="workflow-title">
             <h3 id="workflow-title">Questions for this visit</h3>
-            <p>Take these to a viewing or workshop, with no AI needed. They are questions to discuss, not inspection findings or a safety assessment.</p>
+            <p>Questions to discuss, not inspection findings or a safety assessment.</p>
             <ol id="workflow-checks" class="check-list"></ol>
             <a hreflang="ja" href="vehicle-brief.ja.html">Show the seller this checklist in Japanese →</a>
             <a id="workflow-link">Read the full workflow →</a>
           </section>
-          <div id="references"></div>
+          <div id="more-sources"></div>
           <details id="checklist-details"><summary>The checklist that is copied or printed</summary><label for="checklist-output" class="small">Checklist</label><textarea id="checklist-output" readonly spellcheck="false"></textarea></details>
-          <details id="prompt-details"><summary>The question for an AI</summary><label for="output" class="small">Question for an AI</label><textarea id="output" readonly spellcheck="false"></textarea></details>
+          <details id="prompt-details"><summary>The question for an AI, as it is copied</summary><label for="output" class="small">Question for an AI</label><textarea id="output" readonly spellcheck="false"></textarea></details>
           <pre id="print-output"></pre>
           <div class="after-use"><p>Useful for your next viewing or workshop visit?</p>
             <a target="_blank" rel="noopener noreferrer" href="https://github.com/shoka-jp/automotive-ai-skills">☆ Star on GitHub</a>

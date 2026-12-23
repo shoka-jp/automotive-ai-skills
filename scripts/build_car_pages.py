@@ -146,7 +146,8 @@ def split_title(title, where):
 
 def for_card(entry, lang, cars):
     """The first point of the checklist as a card shows it: without the sentences that the box at the top of the page says anyway.
-    Often nothing is left. Like the box, the card says 修理 and not 改善, except in 改善対策 and in quotations."""
+    Often nothing is left. Like the box, the card says 修理 and not 改善, except in 改善対策 and in quotations. The checklist tool
+    shows the same text below the line of a folded reference (`advice` in the bundle)."""
     shown = [number.removeprefix('改-') for number in entry['campaign_ids']] + DATE.findall(cars)
 
     def said(sentence):

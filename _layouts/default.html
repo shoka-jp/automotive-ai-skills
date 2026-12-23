@@ -35,29 +35,7 @@
 {%- comment -%} Menu, wordmark and footer in the language of the page: _data/menu.yml {%- endcomment -%}
 {%- assign shell = site.data.menu[pagelang] %}
 <body>
-  <header class="shell-header">
-    <div class="bar">
-      <a class="wordmark" href="{{ shell.home | relative_url }}"><span class="tick">▮</span> Automotive AI Skills</a>
-      <nav class="shell-nav" aria-label="{{ shell.label }}">
-        {%- for link in shell.menu %}
-        <a href="{{ link.url | relative_url }}"{% if link.hreflang %} hreflang="{{ link.hreflang }}"{% endif %}>{{ link.text }}</a>
-        {%- endfor %}
-        <a href="https://github.com/shoka-jp/automotive-ai-skills">GitHub</a>
-        {% include theme-toggle.html %}
-      </nav>
-    </div>
-  </header>
-  <div class="docbar">
-    <div class="bar">
-      <span class="doc-tag">{{ shell.tag }}</span>
-      <span class="doc-path">{{ page.url }}</span>
-      <span class="doc-langs">
-        {%- if langs.en %}<a{% if pagelang == 'en' %} class="on" aria-current="page"{% endif %} href="{{ langs.en | relative_url }}" hreflang="en" lang="en">English</a>{% endif -%}
-        {%- if langs.ja %}<a{% if pagelang == 'ja' %} class="on" aria-current="page"{% endif %} href="{{ langs.ja | relative_url }}" hreflang="ja" lang="ja">日本語</a>{% endif -%}
-        {%- if langs.es %}<a{% if pagelang == 'es' %} class="on" aria-current="page"{% endif %} href="{{ langs.es | relative_url }}" hreflang="es" lang="es">Español</a>{% endif -%}
-      </span>
-    </div>
-  </div>
+  {% include site-header.html lang=pagelang langs=langs path=page.url %}
   {%- comment -%} An entry links to the pages of its cars, below its heading (_data/cars.json). {%- endcomment -%}
   {%- assign entry_cars = nil -%}
   {%- if langkey contains 'data/known-issues/' -%}
