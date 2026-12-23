@@ -57,10 +57,11 @@ try {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.click('[data-demo=nbox]');
     assert.equal(await page.evaluate(() => document.activeElement.id), 'result-title');
-    // site.css uses smooth scrolling, so focus can move before scrolling finishes.
+    // site.css uses smooth scrolling, so focus can move before scrolling finishes. The first phone screen of the brief must show
+    // the first step too, the link to the maker's lookup.
     await page.waitForFunction(() => {
-      const rect = document.querySelector('#result-title').getBoundingClientRect();
-      return rect.top >= 0 && rect.bottom <= window.innerHeight;
+      const [title, link] = ['#result-title', '#lookup a'].map(name => document.querySelector(name).getBoundingClientRect());
+      return title.top >= 0 && link.top > title.bottom && link.bottom <= window.innerHeight;
     }, null, { timeout: 5000 });
     await page.setViewportSize({ width: 1365, height: 1000 });
     assert.deepEqual(errors, [], 'The sample should render without a browser exception');
