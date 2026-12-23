@@ -23,6 +23,8 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / '_data/page_languages.json'
 LANGUAGES = {'.ja': 'ja', '.es': 'es'}
+# The Japanese index of the documentation has a folder of its own. The menus (_data/menu.yml) lead to it like to the other two.
+SAME_PAGE = {'docs/ja/README': 'docs/README'}
 
 
 def published(name: str, exclude: list[str]) -> bool:
@@ -51,6 +53,9 @@ def page_languages(names: list[str]) -> dict[str, dict[str, str]]:
         folder = '/' if path.parent == PurePosixPath('.') else f'/{path.parent}/'
         url = folder if path.name == 'README.md' else f'{folder}{stem.name}.html'
         pages.setdefault(key.as_posix(), {})[lang] = url
+    for key, other in SAME_PAGE.items():
+        if key in pages and other in pages:
+            pages[key] = pages[other] = {**pages[other], **pages[key]}
     return pages
 
 

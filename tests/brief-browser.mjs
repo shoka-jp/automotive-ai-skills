@@ -775,11 +775,23 @@ try {
       assert.ok(await contrast(link) >= 4.5, `${path}: ${await link.textContent()}`);
     }
     assert.equal(await page.locator('.doc-langs a[aria-current=page]').count(), 1, path);
+    // One switch between the languages: the bar has their names, and the line for GitHub under the title is gone.
+    assert.deepEqual(await page.locator('.doc-langs a').evaluateAll(list => list.map(a => `${a.lang} ${a.hreflang} ${a.textContent}`)),
+      ['en en English', 'ja ja 日本語', ...(path.startsWith('skills/') ? ['es es Español'] : [])], path);
+    assert.equal(await page.locator('main td', { hasText: /^\s*(?:English|日本語|Español)\s*$/ }).count(), 0, path);
     assert.equal(await page.locator('.doc-path').isVisible(), false, path);
   }
   // A folder tree would fall apart if it wrapped; it scrolls inside its box.
   await page.goto(base + 'docs/skill-authoring-guide.html');
   assert.equal(await page.locator('main.wrap-text').count(), 0);
+  // The drawing of the four steps: every text ends inside its box, with the fonts of this machine and some room for wider ones.
+  for (const suffix of ['', '.ja']) {
+    await page.goto(`${base}assets/vehicle-brief-overview${suffix}.svg`);
+    const tight = await page.evaluate(() => { const texts = [...document.querySelectorAll('text')];
+      return [texts.length, texts.filter(text => { const { x, width } = text.getBBox(), button = text.matches('.label') && text.previousElementSibling.getBBox();
+        return button ? x < button.x + 5 || x + width > button.x + button.width - 5 : x + width * 1.08 > 322; }).map(text => text.textContent)]; });
+    assert.deepEqual(tight, [10, []], suffix);
+  }
   // The lookups of the makers: a small phone shows the whole table, and no phone number breaks.
   await page.setViewportSize({ width: 360, height: 640 });
   for (const suffix of ['', '.ja', '.es']) {

@@ -1,6 +1,6 @@
 # Vehicle Maintenance Planner
 
-**English** | [日本語](./README.ja.md)
+**English** | [日本語](./README.ja.md) | [Español](./README.es.md)
 
 An AI skill that builds and manages preventive maintenance schedules tailored to your specific vehicle, mileage, climate, and driving pattern.
 
