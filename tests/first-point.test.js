@@ -1,5 +1,6 @@
-// The page of a car shows only the first point of each entry. So this point says what to do first and what to look for, and the
-// cards of one car begin with the same words.
+// The first point of an entry says what to do first and what to look for, in the same words for every car: the checklist begins with
+// it. The page of a car shows only this point, and leaves out the sentences that the box at its top says for every notice, so what is
+// special about a notice has sentences of its own (tests/car-pages.test.js checks the cards).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -47,8 +48,9 @@ test('the first point says what to look for: every number of the entry, or the d
     const { en, ja } = first(entry);
     assert.deepEqual(listed(en), listed(ja), `${id}: the same numbers in both languages`);
     if (entry.evidence_type === 'service_campaign') {
-      const [, date, year, month, day] = en.match(/look for the service campaign \(サービスキャンペーン\) that began on ((\d+)-0?(\d+)-0?(\d+))\./) ?? [];
-      assert.ok(year && ja.includes(`${year}年${month}月${day}日に始まった「サービスキャンペーン」を探す`), `${id}: name the campaign by its first day, "look for the service campaign (サービスキャンペーン) that began on 2025-06-20." and 「2025年6月20日に始まった「サービスキャンペーン」を探す」`);
+      // A sentence of its own: a campaign has no number that the page of a car could show, so its card needs this sentence.
+      const [, date, year, month, day] = en.match(/\. Look for the service campaign \(サービスキャンペーン\) that began on ((\d+)-0?(\d+)-0?(\d+))\./) ?? [];
+      assert.ok(year && ja.includes(`。${year}年${month}月${day}日に始まった「サービスキャンペーン」を探す。`), `${id}: name the campaign by its first day, in a sentence of its own: "Look for the service campaign (サービスキャンペーン) that began on 2025-06-20." and 「2025年6月20日に始まった「サービスキャンペーン」を探す。」`);
       assert.ok(entry.localized.en.scope.includes(date), `${id}: the scope has no campaign of ${date}`);
     }
     // Who asks for recalls only misses an improvement measure.
@@ -63,7 +65,7 @@ test('the first point does not take "done" for the end where a car may have had 
   // A new program, a heat shield, added software, a cable tie: no maker says how its lookup shows a car with only this step.
   for (const id of ['honda-n-series-egr-pipe', 'nissan-serena-c26-eco-motor-bearing', 'honda-brake-operating-simulator', 'honda-stepwgn-nbox-plus-tailgate-stay']) {
     const { en, ja } = first(data.entries[id]);
-    assert.match(en, /"実施済" \(done\)\. .*\beven then\b/, id);
-    assert.match(ja, /「実施済」と表示される。.*それでも/, id);
+    assert.match(en, /"実施済" \(done\)\. .*\beven if the lookup says "実施済" \(done\):/, id);
+    assert.match(ja, /「実施済」と表示される。.*「実施済」と出ても、/, id);
   }
 });

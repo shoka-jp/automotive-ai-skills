@@ -33,7 +33,7 @@ The cited manufacturer information does not establish a failure probability for 
 
 ## Buyer checklist
 
-- Enter the chassis number in Suzuki's recall lookup and look for recalls 3765 and 3162. They concern the same air conditioner, and in both the engine may stall. Suzuki describes both repairs as free of charge. This warranty extension itself is not a recall: it ran for nine years from first registration, so on these cars, built up to August 2012, it has normally ended.
+- Enter the chassis number in Suzuki's recall lookup. Look for recalls 3765 and 3162: they concern the same air conditioner, and in both the engine may stall. Suzuki describes both repairs as free of charge. This warranty extension itself is not a recall: it ran for nine years from first registration, so on these cars, built up to August 2012, it has normally ended.
 - Ask for leak-diagnosis and replacement records, not just a gas-refill receipt.
 - To check whether the warranty extension has ended, use the date of first registration, not the production date.
 - Obtain an out-of-warranty quote before treating a cooling complaint as a minor recharge job.

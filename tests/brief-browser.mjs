@@ -10,6 +10,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const root = resolve(process.argv[2] || '_site');
 // The page must show one card for each reference that the selection gives; which ones these are is tested in brief.test.js.
 const data = JSON.parse(await readFile(resolve(root, 'assets/data/vehicle-brief.json'), 'utf8'));
+const carPages = JSON.parse(await readFile(new URL('../_data/cars.json', import.meta.url), 'utf8'));
 const { makers, texts } = data.recall_lookups;
 const cardsFor = (vehicle, code, year) => {
   const { length } = selectReferences(data, { vehicle, code, year, market: 'Japan', chosen: true }).references;
@@ -454,6 +455,10 @@ try {
       assert.equal(await page.locator('.car-lookup a').first().getAttribute('href'), pages[0].url, link);
       assert.equal(await page.getByRole('region', { name: title }).count(), 1, 'a screen reader names the box');
       assert.deepEqual(await page.locator('.car-lookup, .car-notices').evaluateAll(nodes => nodes.map(node => node.className.split(' ').pop())), ['car-lookup', 'car-notices'], 'the lookup comes first');
+      // A card has the line "What to check" only if its notice needs more than the box at the top, and always the link to the entry.
+      const [first, full] = lang === 'ja' ? ['確かめること：', '資料の全文 →'] : ['What to check: ', 'Full reference →'];
+      const rest = carPages.cars[vehicle].items.map(({ entry }) => carPages.entries[entry][lang].check);
+      assert.deepEqual(await text(page.locator('.car-notices > li > p:last-child')), rest.map(check => (check ? `${first}${check} ${full}` : full)), link);
     }
     await page.goto(base + 'data/known-issues/honda-idcd-dct-judder' + suffix);
     assert.equal(await page.locator('h1').evaluate(node => getComputedStyle(node).textTransform), 'none', 'also on the entries');

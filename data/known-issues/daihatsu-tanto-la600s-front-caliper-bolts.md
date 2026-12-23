@@ -33,7 +33,7 @@ The cited pages give no number of reported defects or accidents, so this entry c
 
 ## Buyer checklist
 
-- Before any test drive, enter the chassis number in Daihatsu's recall lookup and look for recall 3530. It lists Tantos built from 20 October 2014 to 24 February 2015, whose front brakes can lose braking force because the caliper bolts were not tight. If it is open, the work is free. This project's advice: have it done before you drive the car or take it over.
+- Before any test drive, enter the chassis number in Daihatsu's recall lookup and look for recall 3530. The recall lists Tantos built from 20 October 2014 to 24 February 2015, whose front brakes can lose braking force because the caliper bolts were not tight. The repair is free. This project's advice: have an open recall done before you drive the car or take it over.
 - If the front brakes make a noise when you brake, do not drive on, and have the car checked by a dealer. Loose bolts are one possible cause, worn brake pads another. A brake that makes no noise does not prove that recall 3530 was done. This is this project's advice.
 - Ask for the dealer record with the number 3530. New front brake pads, or a vehicle inspection that the car has passed, are not this recall.
 - The marks depend on the date of the repair. Up to October 2020, a finished car got two: a sticker with the number 3530 in the driver's door opening, near the door striker, and yellow paint in the engine bay, near the left end (the vehicle's left) of the name plate. Repairs from November 2020 on left only the paint. For a repair done since 2026-04-01, Daihatsu uses "実施済" (done) in its lookup instead.

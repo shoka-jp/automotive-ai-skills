@@ -33,7 +33,7 @@ The pages read for this entry give no number of lost spoilers or accidents. The 
 
 ## Buyer checklist
 
-- Enter the chassis number in Subaru's recall lookup and look for recall 5376. Then look at the back of the BRZ: if it has a rear spoiler that sits on stays like a small wing but the lookup does not show recall 5376, ask a Subaru dealer to check the bolts anyway.
+- Enter the chassis number in Subaru's recall lookup and look for recall 5376. Also look at the back of the BRZ: if it has a rear spoiler that sits on stays like a small wing but the lookup does not show recall 5376, ask a Subaru dealer to check the bolts anyway.
 - Recall 5376 concerns 141 BRZs built from October 2013 to April 2014, but the spoiler was also shipped as a dry-carbon part, so a BRZ of any year can have one. If the recall is open, the work is free. This project's advice: have it done before you drive the car on a fast road.
 - 777 dry-carbon spoilers were shipped as parts until July 2023, and Subaru does not know on which cars they are. Ask the seller for the invoice of the spoiler, because it shows the part number.
 - For a repair under recall 5376 up to March 2026, Subaru's drawing shows yellow paint on the bracket that holds the rear spoiler. For a repair done since 2026-04-01, Subaru uses "実施済" (done) in its lookup instead of the paint; it can take two weeks or more to appear there. If you find neither, ask for the dealer record with the number 5376. A record that the bolts were only tightened does not count.

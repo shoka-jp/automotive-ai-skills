@@ -33,7 +33,7 @@ MLIT's table lists 1 reported defect and no accidents at the time of filing (fou
 
 ## Buyer checklist
 
-- Enter the chassis number in Honda's recall lookup and look for recall 5823, even if a fuel-pump recall (5423 or an older one) was done: its record does not rule out 5823.
+- Enter the chassis number in Honda's recall lookup and look for recall 5823. A record of the fuel-pump recall 5423, or of an older one, does not rule out 5823.
 - A finished repair under recall 5823 is shown in the lookup as "実施済" (done). This recall leaves no mark on the car: since 2026-04-01, Honda uses the lookup instead. Yellow paint at the chassis number belongs to other recalls, such as 5423.
 - Ask for the 5823 dealer record separately: lock nut and packing renewed and tightened with the specified tool.
 - Do not go by the type and build date alone: the ranges in recall 5823 include vehicles not subject to the repair. Honda notifies owners by direct mail, so rely on the lookup and the dealer record.

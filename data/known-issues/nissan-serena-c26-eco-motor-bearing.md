@@ -33,7 +33,7 @@ The cited manufacturer information does not establish a failure probability for 
 
 ## Buyer checklist
 
-- Enter the chassis number in Nissan's recall lookup and look for recall 5268. A repair done since 2026-04-01 is shown there as "実施済" (done). Ask even then what was fitted: the improved motor is the repair, a heat shield is only a temporary step.
+- Enter the chassis number in Nissan's recall lookup and look for recall 5268. A repair done since 2026-04-01 is shown there as "実施済" (done). Ask what was fitted even if the lookup says "実施済" (done): the improved motor is the repair, a heat shield is only a temporary step.
 - Read the model code, not only the vehicle name: HC26 and HFC26 have their own ECO motor recall, 5269.
 - Ask the seller whether an unusual noise from the engine bay, a flashing idling-stop indicator or the charge warning light has appeared, and how it was dealt with.
 - Do not take the repair mark as proof of the new motor. For repairs before 2026-04-01, Nissan's drawing shows a white sticker to the right of the model number plate, but it does not say whether the sticker comes with the heat shield or only with the motor. Recall 5379 uses the same sticker.

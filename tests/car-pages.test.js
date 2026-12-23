@@ -48,6 +48,64 @@ test('the official links and the names of the kinds are the same', () => {
     assert.ok(texts.includes(`\n    ${kind}: ${noticeName({ evidence_type: kind, notices: [] }, lang)}\n`), `${lang} ${kind}`);
   }
 });
+// Each card shows the first point of the checklist without the sentences that the box at the top of the page says for every notice
+// (IN_THE_BOX in scripts/build_car_pages.py; tests/test_car_pages.py has examples). Here: its sentences and those of the whole point.
+const split = { en: text => text.split(/(?<=[.!?]) (?=["“]?[A-Z])/), ja: text => text.split(/(?<=。)(?![」）])/) };
+const cards = Object.entries(pages.entries).flatMap(([id, entry]) => ['en', 'ja'].map(lang => {
+  const parts = text => split[lang](text).filter(Boolean).map(sentence => sentence.replaceAll('改善', '修理'));
+  return { id, lang, cars: entry[lang].cars, check: entry[lang].check, kept: parts(entry[lang].check ?? ''), all: parts(data.entries[id].localized[lang].checks[0]), full: data.entries[id].localized[lang].checks[0] };
+}));
+test('a card does not repeat what the box at the top of the page says for every notice', () => {
+  const box = { en: /chassis number|recall lookup|2026-04-01|\btwo weeks\b|\bfree\b|call centre/i, ja: /車台番号|リコール対象検索|2026年4月1日|2週間|無料|コールセンター/ };
+  for (const { id, lang, check = '' } of cards) assert.doesNotMatch(check, box[lang],
+    `${id}/${lang}: give the lookup, what 実施済 means and that the repair is free a sentence each, in the words of the other entries (IN_THE_BOX in scripts/build_car_pages.py). What is special about this notice follows in sentences of its own`);
+  for (const [id, { en, ja }] of Object.entries(pages.entries)) assert.equal('check' in en, 'check' in ja, `${id}: only one language has a sentence that is not in the box`);
+  // The box has to say it, or nobody does: the lookup with the chassis number, the meaning of "done", the free repair, the records.
+  const [, ...texts] = read('_data/car_texts.yml').split(/^(?:en|ja):$/m), top = lang => Object.values(data.recall_lookups.texts[lang]).join(' ') + texts[['en', 'ja'].indexOf(lang)];
+  for (const words of ['recalls of this car with its chassis number', 'has this one repair on record as done', 'The repair is free of charge', 'records of the recall work', 'is missing, check with the lookup or a dealer']) assert.ok(top('en').includes(words), words);
+  for (const words of ['車台番号でこの車の未実施のリコールを調べる', '修理が済んだというメーカーの記録', '修理は無料です', '作業記録を見せてください', 'なければ、']) assert.ok(top('ja').includes(words), words);
+  // Both kinds exist: cards with a line and cards without one.
+  for (const without of [true, false]) assert.ok(cards.filter(({ check }) => !check === without).length >= 40, String(without));
+});
+test('a card keeps every other sentence of the first point, and loses no date, code or number', () => {
+  const inTheBox = { en: /chassis number|\blook for\b|\blookup\b|実施済|finished repair|\bfree\b|ask for the record|call centre/i, ja: /車台番号|探す|とくに見るのは|検索|実施済|概要が表示され|目印が付かない|無料|コールセンター/ };
+  const words = /\d{4}-\d\d-\d\d|\d{4}年(?:\d+月(?:\d+日)?)?|(?:\d+ )?(?:January|February|March|April|May|June|July|August|September|October|November|December) \d{4}|[A-Z]+-?\d+[A-Z]*|\d[\d-]+/g;
+  const paged = new Set(data.profiles.flatMap(profile => profile.variants.map(({ code }) => code)));
+  const phones = Object.values(data.recall_lookups.makers).map(({ phone }) => phone);
+  for (const { id, lang, cars, check, kept, all, full } of cards) {
+    assert.deepEqual(kept, all.filter(sentence => kept.includes(sentence)), `${id}/${lang}: the same sentences in the same order`);
+    for (const sentence of all) if (!kept.includes(sentence)) assert.match(sentence, inTheBox[lang], `${id}/${lang}: the box does not say this`);
+    // The card itself shows the numbers of the entry, the codes of each car with their years, and the cars with the months in which they were built.
+    const codes = Object.values(pages.cars).flatMap(car => car.items).filter(item => item.entry === id).flatMap(item => item.groups).flatMap(group => group.rows).flatMap(row => row.codes);
+    const shown = [check, cars, ...codes, ...data.entries[id].campaign_ids, ...phones, '2026-04-01', '2026年4月1日'].join(' ');
+    for (const [word] of full.matchAll(words)) assert.ok(shown.includes(word) || (/^[A-Z]/.test(word) && !paged.has(word)), `${id}/${lang}: the page says nothing about ${word}`);
+  }
+});
+test('what stays on a card makes sense without the sentence before it', () => {
+  const loose = { en: /^(?:It|They|These|Those|That|There|Then|Both)\b|\bif (?:it|one|one of them) is (?:still )?(?:open|done)\b|\beven then\b|(?<!\bis open, )\bhave it done\b/i, ja: /^(?:どれか|どちら|これら|それ|その|この\d+件|次に|まだ)/ };
+  for (const { id, lang, kept, all } of cards) all.forEach((sentence, i) => {
+    if (kept.includes(sentence) && !kept.includes(all[i - 1])) assert.doesNotMatch(sentence, loose[lang], `${id}/${lang}: the card leaves out the sentence before this one, so name what it is about`);
+  });
+  // Not every reader of an English card knows the word from the box.
+  for (const { id, lang, check = '' } of cards) if (lang === 'en') assert.doesNotMatch(check, /"実施済み?"(?! \(done\))/, id);
+  // Like the box, the card says 修理. 改善 stays only in 改善対策 and in quotations.
+  for (const { id, lang, check = '' } of cards) if (lang === 'ja') assert.doesNotMatch(check.replace(/「[^」]*」/g, ''), /改善(?!対策)/, id);
+});
+test('reviewed cards: what is special about a notice stays, what the box says does not', () => {
+  const check = (id, lang = 'en') => pages.entries[id][lang].check;
+  for (const id of ['honda-fit-gk-gp-fuel-pump', 'nissan-epower-blowby-hose', 'mitsubishi-ek-nissan-dayz-alternator-pulley', 'suzuki-spacia-hustler-crank-pulley-bolt', 'honda-idcd-dct-judder']) for (const lang of ['en', 'ja']) assert.equal(check(id, lang), undefined, id);
+  for (const [id, en, ja] of [
+    ['honda-fuel-pump-recall-rework', /^A record of the fuel-pump recall 5423, .* does not rule out 5823\.$/, /^5423や.*5823の対象外とは言えない。$/],
+    ['honda-n-series-egr-pipe', /^Check the dealer record even if the lookup says "実施済" \(done\): a program rewrite alone is only the interim step/, /^「実施済」と出ても、販売店の作業記録を確かめる。プログラムの書き換えだけなら暫定の処置/],
+    ['toyota-voxy-noah-esquire-80-rear-seat-belts', /^The recall concerns petrol cars built from 21 August to 9 September 2019, /, /^対象は2019年8月21日〜9月9日に作られたガソリン車で、/],
+    ['toyota-sienta-nhp170g-cowl-louver-water', /^"The recall about the water was done" is not enough, .* 5131 covers Sienta Hybrids built from May 2015 to March 2022, 4521 those built up to 3 September 2018\./, /^「水のリコールは済んでいる」だけでは足りない。.*5131の対象は2015年5月〜2022年3月、4521は2018年9月3日までに/],
+    ['mazda-rx8-atenza-gg-gy-takata-airbags', /call a Mazda dealer before the car is driven any further, and leave the front passenger seat empty/, /それ以上走らせる前にマツダの販売店へ電話し、答えが出るまで助手席に人を乗せない/],
+    ['nissan-serena-c26-power-distributor', /^A finished recall 4164 is not enough: /, /^リコール4164が済んでいるだけでは足りない。日産は、4164の修理では不十分だったとして/],
+    ['subaru-low-pressure-fuel-pump', /^On a BRZ or 86 built April to November 2018, look for recall 4994 too\. If the car starts badly/, /^2018年4月〜11月製のBRZと86では、4994も探す。始動しにくい/],
+    // A campaign has no number, so the card names the day on which it began.
+    ['toyota-aqua-nhp10-brake-actuator', /^Look for the service campaign \(サービスキャンペーン\) that began on 2025-06-20\. /, /^2025年6月20日に始まった「サービスキャンペーン」を探す。/],
+  ]) { assert.match(check(id), en); assert.match(check(id, 'ja'), ja); }
+});
 test('a reviewed car: the Wagon R', () => {
   const { items, related, codes } = pages.cars['wagon-r'];
   assert.deepEqual(codes, [{ codes: ['MH23S'], years: [[2008, 2012]] }]);

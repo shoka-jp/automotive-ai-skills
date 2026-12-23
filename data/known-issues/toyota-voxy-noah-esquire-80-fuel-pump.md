@@ -36,7 +36,7 @@ The pages read for this entry give no number of defects or accidents. The totals
 
 ## Buyer checklist
 
-- Enter the chassis number in Toyota's recall lookup and look for recalls 5404, 4830 and 4683. If one of them is open, the work is free. This project's advice: have it done before you rely on the car, even if it runs well.
+- Enter the chassis number in Toyota's recall lookup and look for recalls 5404, 4830 and 4683. The repair is free. This project's advice: have an open recall done before you rely on the car, even if it runs well.
 - The build date shows which of the fuel pump recalls to expect. Petrol cars: 4683 for September to early December 2014, 5404 for July 2017 to May 2019, and 4830 as well for June to December 2018. Hybrids: 4830 for late June to December 2018, and 5404 from then to May 2019. If the lookup names none of them although type and build date fit, ask a dealer.
 - In the transport ministry's recall list, the fuel pump recalls 5404 and 4830 name the Noah (ノア), but neither the Voxy nor the Esquire. Both recalls cover these two as well, so do not skip them because of the name.
 - Ask for the dealer record. It should name the recall number and say that the low-pressure fuel pump was replaced with the improved part. A record for 4830 does not show whether 5404 still applies to a petrol car, so check both numbers.

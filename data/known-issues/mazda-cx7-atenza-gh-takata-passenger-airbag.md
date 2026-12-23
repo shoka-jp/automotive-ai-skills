@@ -36,7 +36,7 @@ The pages read for this entry give no number of failures or injuries for these t
 
 ## Buyer checklist
 
-- Before any test drive, enter the chassis number in Mazda's recall lookup and read the result for each of the recalls 3938, 4291 and 5920. Mazda's call centre (0120-386-073) can tell you the status too. If a recall is open, the repair is free, and MLIT and Mazda ask for it to be done at once. This project's advice: call a Mazda dealer before the car is driven any further, and leave the front passenger seat empty until you have an answer.
+- Before any test drive, enter the chassis number in Mazda's recall lookup and look for recalls 3938 and 4291. Look for recall 5920 too, the repeat recall of replaced inflators. Mazda's call centre (0120-386-073) can tell you the status too. The repair is free. The transport ministry and Mazda ask for an open airbag recall to be done at once. This project's advice: call a Mazda dealer before the car is driven any further, and leave the front passenger seat empty until you have an answer.
 - "The Takata recall was done" is not enough. Ask for the recall number, the date and the part that was fitted. For 3938 or 4291, the record should name the improved part ("対策品") of the passenger airbag. If the airbag was only switched off, the recall is still open.
 - If 3938 or 4291 is done, ask about recall 5920 next. It started on 2026-12-11, so an older record cannot be about it. It applies if the inflator fitted in the first recall was a Takata part with a drying agent; ask the dealer, because the first notices do not say which part that was.
 - Look at the passenger's sun visor. If a warning says that the airbag does not work, the airbag may still be switched off. Ask for the record of the final repair.

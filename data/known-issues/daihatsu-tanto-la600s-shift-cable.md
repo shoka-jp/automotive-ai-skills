@@ -36,7 +36,7 @@ The cited pages give no number of reported defects or accidents, so this entry c
 
 ## Buyer checklist
 
-- Enter the chassis number in Daihatsu's recall lookup and look for recall 3697, which lists Tantos built from 26 September 2013 to 14 April 2014: the gearbox can be in another position than the shift lever shows, and the car can start to move. If the recall is open, the work is free. This project's advice: as long as there is no proof that it was done, do not rely on P, and put the parking brake on every time before you leave the car.
+- Enter the chassis number in Daihatsu's recall lookup and look for recall 3697. The recall lists Tantos built from 26 September 2013 to 14 April 2014: the gearbox can be in another position than the shift lever shows, and the car can start to move. The repair is free. This project's advice: as long as there is no proof that the recall was done, do not rely on P, and put the parking brake on every time before you leave the car.
 - If the car does not do what the shift lever says, for example creeps in N or P or does not move off in D, keep your foot on the brake pedal, put the parking brake on and switch the engine off. Do not drive on, and have a dealer check the car. This is this project's advice.
 - A gearbox that follows the lever at the viewing does not prove that recall 3697 was done, because the cable can slip out later.
 - Ask for the dealer record with the number 3697. The dealer checks how the cable sits and corrects it if necessary; no new part is needed, so there may be nothing to see on the bill.

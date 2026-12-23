@@ -33,7 +33,7 @@ The cited pages give no number of reported defects or accidents, so this entry c
 
 ## Buyer checklist
 
-- Before anyone opens the rear gate, enter the chassis number in Mazda's recall lookup and look for recall 3877. A repair done since 2026-04-01 is shown there as "実施済み" (done) with its date. Keep the gate closed at the viewing until there is proof; this is the project's advice, not Mazda's.
+- Before anyone opens the rear gate, enter the chassis number in Mazda's recall lookup and look for recall 3877. A repair done since 2026-04-01 is shown there as "実施済み" (done) with its date. Keep the rear gate closed at the viewing until there is proof of the repair; this is the project's advice, not Mazda's.
 - For a repair before April 2026, Mazda's drawing shows a mark: yellow pen on the driver's side stay. Let a dealer look for it instead of opening the gate yourself. Repairs up to 2020-10-31 also left a recall sticker with the recall number, usually near the striker of the driver's door; you can look for that one without opening the gate.
 - Ask for the dealer record of recall 3877, and check that it says the stays were replaced. On an Atenza built in 2010 or earlier, a rear gate that does not open can be the interim step.
 - Do not rely on where the car is sold. The notice links the corrosion to areas with salt damage, but the recall is not limited to cars used there, and the seller may not know where the car was before.

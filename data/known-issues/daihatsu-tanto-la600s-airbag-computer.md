@@ -33,7 +33,7 @@ The cited pages give no number of reported defects or accidents, so this entry c
 
 ## Buyer checklist
 
-- Before any test drive, enter the chassis number in Daihatsu's recall lookup and look for recall 3469. It lists Tantos built from 9 January to 27 May 2014, in which an airbag can open without a crash. If it is open, the work is free. This project's advice: have it done before you drive the car or take it over.
+- Before any test drive, enter the chassis number in Daihatsu's recall lookup and look for recall 3469. The recall lists Tantos built from 9 January to 27 May 2014, in which an airbag can open without a crash. The repair is free. This project's advice: have an open recall done before you drive the car or take it over.
 - Ask for the dealer record with the number 3469, and whether the airbag computer was only checked or also replaced. Both complete the recall.
 - Watch the airbag warning light when the ignition is switched on: it should come on and go out again. If it stays on or never comes on at all, have a dealer check the car before you drive it. A light that works normally does not prove that recall 3469 was done. This is this project's advice.
 - The marks depend on the date of the repair. Up to October 2020, a finished car got two: a sticker with the number 3469 in the driver's door opening, near the door striker, and yellow paint in the engine bay, near the mounting nut of the right front strut. Repairs from November 2020 on left only the paint. For a repair done since 2026-04-01, Daihatsu uses "実施済" (done) in its lookup instead.

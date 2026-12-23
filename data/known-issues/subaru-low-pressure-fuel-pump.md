@@ -35,7 +35,7 @@ MLIT's table for recall 5434 lists 125 reported defects and no accidents at the 
 
 ## Buyer checklist
 
-- Enter the chassis number in the maker's recall lookup (Toyota for the 86, Subaru for the others) and look for recall 5434. On a BRZ or 86 built April to November 2018, look for recall 4994 too. If one is open, the work is free. If the car starts badly, does not accelerate or shakes, follow Subaru: use it as little as possible and call a dealer.
+- Enter the chassis number in the maker's recall lookup (Toyota for the 86, Subaru for the others) and look for recall 5434. On a BRZ or 86 built April to November 2018, look for recall 4994 too. The repair is free. If the car starts badly, does not accelerate or shakes, follow Subaru: use it as little as possible and call a dealer.
 - Recall 5434 covers the BRZ ZC6 and 86 ZN6 built July 2017 to August 2019, and the Forester SKE and XV GTE built August 2018 to August 2019. This project's advice: have an open recall done before you rely on the car, even if it runs well.
 - Ask for the dealer record. It should name the recall number and say that the low-pressure fuel pump was replaced with the improved part.
 - A record for 4994 shows that the pump was replaced, but not whether recall 5434 still applies to the car. The notices do not say how such cars are treated, so read the lookup for both numbers or ask a dealer instead of assuming either way.

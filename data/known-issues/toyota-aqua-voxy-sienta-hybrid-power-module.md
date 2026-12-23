@@ -33,7 +33,7 @@ The pages read for this entry give no number of defects or accidents. The 24,162
 
 ## Buyer checklist
 
-- Enter the chassis number in Toyota's recall lookup and look for recall 4966. If it is open, the work is free. This project's advice: have it done before you rely on the car.
+- Enter the chassis number in Toyota's recall lookup and look for recall 4966. The repair is free. This project's advice: have an open recall done before you rely on the car.
 - Recall 4966 concerns only a few months of production: the Aqua from December 2020 to mid-April 2021, the Sienta Hybrid from late January to mid-April 2021, and the Voxy, Noah and Esquire hybrids from February to early April 2021. Go by the build date and not by the first registration. A chassis number inside a range is not proof that the car is covered.
 - Aqua: recall 4966 lists only the L grade, but the lookup decides.
 - Ask for the dealer record. It should name recall 4966 and say whether the power conversion module was only checked or also replaced. Both complete the recall.
