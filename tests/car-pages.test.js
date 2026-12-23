@@ -98,7 +98,7 @@ test('what stays on a card makes sense without the sentence before it', () => {
 });
 test('reviewed cards: what is special about a notice stays, what the box says does not', () => {
   const check = (id, lang = 'en') => pages.entries[id][lang].check;
-  for (const id of ['honda-fit-gk-gp-fuel-pump', 'nissan-epower-blowby-hose', 'mitsubishi-ek-nissan-dayz-alternator-pulley', 'suzuki-spacia-hustler-crank-pulley-bolt', 'honda-idcd-dct-judder']) for (const lang of ['en', 'ja']) assert.equal(check(id, lang), undefined, id);
+  for (const id of ['honda-fit-gk-gp-fuel-pump', 'nissan-epower-blowby-hose', 'mitsubishi-ek-nissan-dayz-alternator-pulley', 'suzuki-spacia-hustler-crank-pulley-bolt']) for (const lang of ['en', 'ja']) assert.equal(check(id, lang), undefined, id);
   for (const [id, en, ja] of [
     ['honda-fuel-pump-recall-rework', /^A record of the fuel-pump recall 5423, .* does not rule out 5823\.$/, /^5423や.*5823の対象外とは言えない。$/],
     ['honda-n-series-egr-pipe', /^Check the dealer record even if the lookup says "実施済" \(done\): a program rewrite alone is only the interim step/, /^「実施済」と出ても、販売店の作業記録を確かめる。プログラムの書き換えだけなら暫定の処置/],
@@ -107,9 +107,26 @@ test('reviewed cards: what is special about a notice stays, what the box says do
     ['mazda-rx8-atenza-gg-gy-takata-airbags', /call a Mazda dealer before the car is driven any further, and leave the front passenger seat empty/, /それ以上走らせる前にマツダの販売店へ電話し、答えが出るまで助手席に人を乗せない/],
     ['nissan-serena-c26-power-distributor', /^A finished recall 4164 is not enough: /, /^リコール4164が済んでいるだけでは足りない。日産は、4164の修理では不十分だったとして/],
     ['subaru-low-pressure-fuel-pump', /^On a BRZ or 86 built April to November 2018, look for recall 4994 too\. If the car starts badly/, /^2018年4月〜11月製のBRZと86では、4994も探す。始動しにくい/],
+    // What a buyer must know before driving or parking the car stays, although the lookup sentence before it goes.
+    ['honda-idcd-dct-judder', /take a test drive only after you know that every recall that applies is done\.$/, /試乗は、当てはまるリコールがすべて済んだと分かってからにする。$/],
+    ...['honda-stepwgn-freed-brake-master-cylinder', 'nissan-serena-c26-note-e12-start-button', 'nissan-serena-c26-fuel-sensor-pump', 'nissan-serena-c26-power-distributor', 'nissan-serena-c26-hybrid-cvt-belt']
+      .map(id => [id, /is open, have it done before you drive the car or take it over\.$/, /未実施なら、乗る前、引き渡しを受ける前に修理を受けてもらう。$/]),
+    ['suzuki-wagon-r-mh23s-4wd-drive-shaft', /set the parking brake firmly every time the car is parked/, /駐車するたびにパーキングブレーキをしっかりかけ/],
+    ['mazda-rx8-atenza-cx7-airbag-inflator', /leave the front passenger seat empty until you have an answer\.$/, /答えが出るまで助手席に人を乗せない。$/],
+    ['mitsubishi-ek-nissan-dayz-brake-booster-vacuum', /^Proof for 4735 is not proof for 4956/, /^4735の記録は、4956が済んだ証拠にならない/],
     // A campaign has no number, so the card names the day on which it began.
     ['toyota-aqua-nhp10-brake-actuator', /^Look for the service campaign \(サービスキャンペーン\) that began on 2025-06-20\. /, /^2025年6月20日に始まった「サービスキャンペーン」を探す。/],
   ]) { assert.match(check(id), en); assert.match(check(id, 'ja'), ja); }
+});
+test('a card with a number that the first point leaves out says which one counts', () => {
+  let seen = 0;
+  for (const [car, { items }] of Object.entries(pages.cars)) for (const { entry, groups } of items) for (const lang of ['en', 'ja']) {
+    const numbers = groups.flatMap(({ notices }) => notices.map(({ id }) => id.replace('改-', '')));
+    if (numbers.every(number => data.entries[entry].localized[lang].checks[0].includes(number))) continue;
+    assert.ok(numbers.some(number => pages.entries[entry][lang].check?.includes(number)), `${car}: ${entry}/${lang} shows ${numbers} and does not say which one to ask for`);
+    seen += 1;
+  }
+  assert.ok(seen > 0, 'the brake measures 661 and 693 beside 683 are such a case');
 });
 test('a reviewed car: the Wagon R', () => {
   const { items, related, codes } = pages.cars['wagon-r'];

@@ -36,8 +36,8 @@ The cited pages give no number of reported defects or accidents, so this entry c
 
 ## Buyer checklist
 
-- Before any test drive, enter the chassis number in Honda's recall lookup and look for recall 4274. A repair done since 2026-04-01 is shown there as "実施済" (done).
-- If recall 4274 is listed without "実施済", look for proof of an earlier repair: a dealer record with the number 4274, or a sticker "No.4274" near the striker of the driver's door. Only repairs up to 2020-10-31 left such a sticker. Without proof, treat the recall as open and have the master cylinder replaced before you drive the car or take it over. This is this project's advice; the repair is free.
+- Before any test drive, enter the chassis number in Honda's recall lookup and look for recall 4274. A repair done since 2026-04-01 is shown there as "実施済" (done). This project's advice: if the recall is open, have it done before you drive the car or take it over.
+- If recall 4274 is listed without "実施済", look for proof of a repair before April 2026: a dealer record with the number 4274, or a sticker "No.4274" near the striker of the driver's door. Only repairs up to 2020-10-31 left such a sticker. Without proof, treat the recall as open. The repair (a new master cylinder) is free.
 - Expect recall 4274 on almost every Step WGN RP1 to RP4 built from April 2015 to early August 2017, and on almost every Freed or Freed+ GB5 and GB6 built from August 2016 to mid-February 2018. If you find no trace of it on such a car, ask a Honda dealer or Honda's free recall line (0120-280524) before you drive.
 - For repairs up to March 2026, Honda points to the mark in its drawing: yellow paint on the head of the upper bolt of the lower hinge of the driver's door. Paint carries no number and other work can use the same bolt, so ask for the dealer's record as well.
 - New brake pads, new brake fluid or a passed vehicle inspection do not prove recall 4274. Ask for a record that says that the brake master cylinder was replaced under this number.
