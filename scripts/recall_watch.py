@@ -46,6 +46,7 @@ LABEL = 'recall-watch'
 DIGEST_TITLE = '[recall-watch] New MLIT notices (weekly digest)'
 SOURCES_TITLE = '[recall-watch] Reviewed sources changed'
 STALE_DAYS = 365
+CLOSED_DAYS = 30  # a recall lookup that is out of service is looked at more often: the brief tells people to call instead
 
 # ---------------------------------------------------------------- text helpers
 
@@ -796,6 +797,16 @@ def check_lookups(data: dict) -> list[dict]:
     return results
 
 
+def old_lookups(data: dict, today: dt.date) -> list[dict]:
+    """Lookups that nobody has read for long. A script cannot see that one works again, or that its first year changed."""
+    old = []
+    for name, maker in data['makers'].items():
+        closed = maker.get('suspended')
+        if (today - dt.date.fromisoformat(maker['checked'])).days > (CLOSED_DAYS if closed else STALE_DAYS):
+            old.append({'id': f'recall lookup: {name}' + (f', out of service since {closed}' if closed else ''), 'last_verified': maker['checked']})
+    return old
+
+
 def facts_file(result: dict, stored: dict | None = None) -> dict:
     """Facts to store after a check. A source that could not be read this time
     keeps its stored facts, so a temporary outage does not erase its baseline.
@@ -952,7 +963,7 @@ def sources_report(result: dict) -> str:
         lines += ['', 'Recall lookups that a script cannot open (try them in a browser now and then):', '']
         lines += [f"- {s['url']} — {', '.join(s['entries'])}: {s['error']}" for s in refused]
     if result['stale']:
-        lines += ['', f'Entries last verified more than {STALE_DAYS} days ago:', '']
+        lines += ['', f'Last verified more than {STALE_DAYS} days ago (a recall lookup that is out of service: {CLOSED_DAYS} days):', '']
         lines += [f"- {s['id']} ({s['last_verified']})" for s in result['stale']]
     return '\n'.join(lines) + '\n'
 
@@ -1178,7 +1189,9 @@ def main(argv=None) -> int:
     elif args.cmd == 'sources':
         stored = json.loads(FACTS.read_text(encoding='utf-8')) if FACTS.exists() else {}
         result = check_sources(repo_index(), stored, today)
-        result['sources'] += check_lookups(load_yaml(LOOKUPS))
+        lookups = load_yaml(LOOKUPS)
+        result['sources'] += check_lookups(lookups)
+        result['stale'] += old_lookups(lookups, today)
         out.mkdir(parents=True, exist_ok=True)
         (out / 'sources.json').write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding='utf-8')
         report = sources_report(result)

@@ -196,7 +196,11 @@ function generate() {
     status.textContent = t('Checklist ready. Use it at your visit or print it. An AI prompt is also available.', '確認メモを作成しました。そのまま相談や印刷に使えます。AIへの質問文もコピーできます。');
     // On narrow screens the result sits below the long form. Move both the
     // viewport and keyboard/screen-reader focus to the newly created result.
-    $('result-title').focus();
+    // Focus alone would leave a title at the lower edge where it is, with the first step below it out of sight.
+    const title = $('result-title');
+    title.focus({ preventScroll: true });
+    const { top } = title.getBoundingClientRect();
+    if (top < 0 || top > innerHeight / 3) title.scrollIntoView({ block: 'start' });
   } catch (error) {
     status.textContent = error.message;
   }

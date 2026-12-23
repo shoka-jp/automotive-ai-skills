@@ -23,7 +23,7 @@ PAGES = {'en': ROOT / 'docs/recall-lookups.md', 'ja': ROOT / 'docs/recall-lookup
 START, END = '<!-- table of _data/recall_lookups.yml: start -->', '<!-- table: end -->'
 
 REQUIRED = {'ja', 'url', 'recalls', 'campaigns', 'done', 'delay', 'phone', 'sources', 'checked'}
-OPTIONAL = {'also', 'url_en', 'done_since', 'suspended'}
+OPTIONAL = {'also', 'not', 'url_en', 'done_since', 'suspended'}
 DELAYS = {None, 'over_two_weeks', 'about_two_weeks'}
 MONTH = re.compile(r'\d{4}-(0[1-9]|1[0-2])')
 PHONE = re.compile(r'0120-\d{6}|0120-\d{3}-\d{3}|0800-\d{3}-\d{4}')  # numbers that are free of charge in Japan
@@ -87,6 +87,10 @@ def problems(data: dict, profiles: list[dict]) -> list[str]:
             continue
         if unknown := set(maker) - REQUIRED - OPTIONAL:
             found.append(f"{name}: unknown field {', '.join(sorted(unknown))}")
+        # A single text instead of a list would become one spelling for each letter.
+        for field in ('also', 'not'):
+            if not (isinstance(maker.get(field, []), list) and all(isinstance(words, str) and words.strip() for words in maker.get(field, []))):
+                found.append(f'{name}: {field} must be a list of words')
         for url in [maker['url'], *([maker['url_en']] if 'url_en' in maker else []), *maker['sources']]:
             address(name, url)
         for field in ('recalls', 'campaigns'):
