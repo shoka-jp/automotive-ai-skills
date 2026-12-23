@@ -56,4 +56,4 @@ If you cannot use the page, call the number (free of charge in Japan) with the r
 - **Other importers:** the transport ministry keeps a [list of the makers' recall pages](https://renrakuda.mlit.go.jp/renrakuda/recall-labelinfo.html), among them Alpina, Bentley, Ford, GM, Porsche and Rolls-Royce. Audi, Volvo, Peugeot, Citroën, Fiat, Jeep and Renault are not in it: ask a dealer or the importer.
 - **Imported privately:** these lookups are for cars that the maker or its importer sold in Japan. Use the lookup of the country for which the car was built.
 
-To see which recalls exist for a model, use the [Vehicle Brief Builder](../tools/vehicle-brief.html) or the [ministry's search](https://renrakuda.mlit.go.jp/renrakuda/recall-search.html). The [Vehicle Recall Checker](../skills/vehicle-recall-checker/) helps to record what was checked.
+To see which recalls exist for a model, [make a checklist](../tools/vehicle-brief.html) or use the [ministry's search](https://renrakuda.mlit.go.jp/renrakuda/recall-search.html). The [Vehicle Recall Checker](../skills/vehicle-recall-checker/) helps to record what was checked.
