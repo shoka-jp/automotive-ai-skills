@@ -34,7 +34,7 @@ The cited pages give no number of reported defects or accidents, so this entry c
 
 ## Buyer checklist
 
-- Before anyone opens the back door, enter the chassis number in Nissan's recall lookup and look for recall 3803. A repair done since 2026-04-01 is shown there as "実施済" (done). Keep the door closed at the viewing until there is proof; this is the project's advice.
+- Before anyone opens the back door, enter the chassis number in Nissan's recall lookup and look for recall 3803. A repair done since 2026-04-01 is shown there as "実施済" (done). This project's advice: keep the door closed at the viewing until a record shows that the stays were replaced.
 - Look the car up whatever its build date: Nissan later added 573 vehicles to this recall, and its list does not say which models they are.
 - For a repair before April 2026, Nissan's drawing shows a mark: a silver sticker to the right of the model number plate. It does not prove this repair. Other Serena C26 recalls, such as 3248 and 3476, use the same sticker in the same place, and the drawing does not say whether the interim step gets one too.
 - Repairs up to 2020-10-31 also left a recall sticker with the recall number, usually near the striker of the driver's door. The number shows that it was recall 3803 and not another one, but this project could not find out whether the interim step left such a sticker too. If the car has neither of the two stickers, the silver and the numbered one, and the lookup does not show "実施済", treat the recall as open until a dealer record proves the repair.
