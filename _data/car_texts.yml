@@ -1,6 +1,8 @@
 # The words of the car pages (_layouts/car.html), the lists of cars (_includes/cars.html) and the line with the
 # car pages on the entries (_layouts/default.html), by page language. The data comes from _data/cars.json.
 # The names of the kinds are those of the brief; tests/car-pages.test.js compares them.
+# steps: the box at the top of the page of a car. What the answers of a lookup mean stands on docs/recall-lookups*.md only.
+# On the English pages the sentences for the seller (*_say) are in Japanese, to be shown on the phone. MAKER is replaced.
 en:
   index: Recalls by car
   index_url: /cars/
@@ -30,14 +32,25 @@ en:
     manufacturer_specification: Not a recall and no proof of a common fault.
   lead: Recalls and similar notices, checked with official sources. The list is not complete.
   lead_none: We have not checked a recall for this car yet. That does not mean that there is none.
-  ask: Ask the seller
-  ask_number: “What is the chassis number?”
-  ask_work: “Can I see the records of the recall work?”
-  proof: Pick the notices below that fit the code and build year of this car, and look for their numbers in the record. If a number is missing, check with the lookup or a dealer of the maker. The car may not be affected. “All recalls are done” is not proof.
-  open_recall: If an open recall appears, call a dealer of the maker. The repair is free of charge.
+  steps:
+    title: Check this car for recalls
+    number: Get the chassis number.
+    number_text: "On the registration certificate (<span lang=\"ja\">車検証</span>) it stands beside <span lang=\"ja\">車台番号</span>. To ask a seller for it, show this:"
+    number_say: 車台番号を教えてください。
+    lookup: Enter it in the maker's lookup.
+    phone: "By phone:"
+    lookup_text: Enter the number only on that page, never in an AI chat. Nothing found is no proof that there is no recall.
+    answer: How to read the answer
+    answer_url: /docs/recall-lookups.html#how-to-read-the-answer
+    open: If a recall is still open, call the nearest MAKER dealer.
+    open_text: The repair is free of charge. If you are buying the car, ask the seller to have it done first.
+    records: Look for the notice numbers in the repair records.
+    records_text: "To ask a seller for the records of the recall work, show this:"
+    records_say: リコールなどの作業記録を見せてください。
+    records_check: Take the notices below that fit the model code (<span lang="ja">型式</span>) and build year of this car, and look for their numbers. If one is missing, check with the lookup or a dealer, because the car may not be affected. “All recalls are done” is not enough.
   brief: Make a checklist for this car
   official: List of Japan's transport ministry
-  official_text: "Choose the model code on the registration certificate. The list is in Japanese and shows 0 件 (0 results) until its rows appear. Other cars are mixed in: check the model name, also on the next pages. A notice can stand there under the name of a sister model only. Recent notices can be missing."
+  official_text: "Choose the model code (<span lang=\"ja\">型式</span>) on the registration certificate (<span lang=\"ja\">車検証</span>). The list is in Japanese and shows 0 件 (0 results) until its rows appear. Other cars are mixed in: check the model name, also on the next pages. A notice can stand there under the name of a sister model only. Recent notices can be missing."
   years_text: The years are build years, counted widely. Cars with other codes or years can have recalls too. A car can be registered in the year after it was built, so also look at the year before its registration.
   notices: Recalls and notices
   notices_none: What we have checked
@@ -80,11 +93,19 @@ ja:
     manufacturer_specification: リコールではなく、多発故障の認定でもありません。
   lead: 公式の資料で内容を確かめた、この車のリコールなどです。すべてではありません。
   lead_none: この車のリコールは、まだ確認していません。リコールがないという意味ではありません。
-  ask: 売主に聞くこと
-  ask_number: 「車台番号を教えてください」
-  ask_work: 「リコールなどの作業記録を見せてください」
-  proof: 下の届出のうち、この車の型式と製造年に合うものを選び、その番号が記録にあるか確かめます。番号がなければ、上の検索かメーカーの販売店で確かめてください（対象外の車もあります）。「全部済んでいます」だけでは足りません。
-  open_recall: 未実施のリコールが出たら、メーカーの販売店に電話してください。修理は無料です。
+  steps:
+    title: この車のリコールを調べる
+    number: 車台番号を用意する。
+    number_text: 車検証に書かれています。買う前なら、売主に「車台番号を教えてください」と頼みます。
+    lookup: メーカーの検索に入力する。
+    phone: 電話で調べる場合：
+    lookup_text: 番号を入力するのはこのページだけにし、AIのチャットには書かないでください。何も出なくても、リコールがない証明にはなりません。
+    answer: 結果の読み方
+    answer_url: /docs/recall-lookups.ja.html#結果の読み方
+    open: 済んでいないリコールが出たら、MAKERの販売店に電話する。
+    open_text: 修理は無料です。買う前なら、引き渡しの前に済ませるよう売主に頼みます。
+    records: 作業記録で届出の番号を確かめる。
+    records_text: 買う前なら、売主に「リコールなどの作業記録を見せてください」と頼みます。下の届出のうち、型式と製造年が合うものの番号を探します。番号がなければ、2の検索か販売店で確かめます（対象外の車もあります）。「全部済んでいます」だけでは足りません。
   brief: この車のチェックリストを作る
   official: 国土交通省の公式の一覧
   official_text: 車検証の型式を選んでください（表が出るまでは「0 件」と出ます）。別の車も混ざるので、通称名（車名）を確かめてください。兄弟車の名前だけで載ることもあります。次のページも見てください。最近の届出は載っていないことがあります。

@@ -1,26 +1,20 @@
-{%- comment -%} The recall lookup of one maker: link, phone and what the answer means, as paragraphs without a frame. Use:
-{% include recall-lookup.html maker="Honda" lang="ja" %}. The maker is the English name, the language en or ja. The words and
-addresses are in _data/recall_lookups.yml; recallLookup() in assets/js/brief-core.js puts the same ones into the brief. {%- endcomment -%}
+{%- comment -%} The recall lookup of one maker, for the second step on the page of a car (_layouts/car.html): button, phone and what to
+mind. Use: {% include recall-lookup.html maker="Honda" lang="ja" steps=t.steps %}. The maker is the English name, the language en or ja.
+The addresses are in _data/recall_lookups.yml; recallLookup() in assets/js/brief-core.js puts the same link and phone into the brief. {%- endcomment -%}
 {%- assign lookup_maker = site.data.recall_lookups.makers[include.maker] -%}
 {%- assign lookup_words = site.data.recall_lookups.texts[include.lang] -%}
-{%- if include.lang == 'ja' -%}{%- assign lookup_name = lookup_maker.ja -%}{%- assign lookup_day = '%Y年%-m月%-d日' -%}{%- assign lookup_colon = '：' -%}{%- assign lookup_gap = '' -%}
-{%- else -%}{%- assign lookup_name = include.maker -%}{%- assign lookup_day = '%Y-%m-%d' -%}{%- assign lookup_colon = ': ' -%}{%- assign lookup_gap = ' ' -%}{%- endif -%}
+{%- if include.lang == 'ja' -%}{%- assign lookup_name = lookup_maker.ja -%}{%- assign lookup_day = '%Y年%-m月%-d日' -%}{%- assign lookup_gap = '' -%}
+{%- else -%}{%- assign lookup_name = include.maker -%}{%- assign lookup_day = '%Y-%m-%d' -%}{%- assign lookup_gap = ' ' -%}{%- endif -%}
 {%- assign lookup_url = lookup_maker.url -%}{%- assign lookup_label = lookup_words.link -%}
 {%- if include.lang == 'en' and lookup_maker.url_en -%}{%- assign lookup_url = lookup_maker.url_en -%}{%- assign lookup_label = lookup_words.link_en -%}{%- endif -%}
-{%- if lookup_maker -%}
-<p><strong>{{ lookup_words.title }}</strong></p>
-<p><a href="{{ lookup_url | escape }}">{{ lookup_label | replace: 'MAKER', lookup_name }}</a></p>
-{% if lookup_maker.phone %}<p>{{ lookup_words.phone }}{{ lookup_colon }}<a href="tel:{{ lookup_maker.phone | remove: '-' }}">{{ lookup_maker.phone }}</a></p>
-{% endif %}<p>
 {%- if lookup_maker.suspended -%}
 {%- assign lookup_since = lookup_maker.suspended | date: lookup_day -%}{%- assign lookup_read = lookup_maker.checked | date: lookup_day -%}
-{{ lookup_words.suspended | replace: 'DATE', lookup_since | replace: 'CHECKED', lookup_read }}
-{%- elsif lookup_maker.done -%}
-{%- assign lookup_year = lookup_maker.campaigns | slice: 0, 4 -%}
-{{ lookup_words.kinds | replace: 'YEAR', lookup_year }}{{ lookup_gap }}{{ lookup_words.done | replace: 'DONE', lookup_maker.done }}{{ lookup_gap }}{{ lookup_words.nothing }}
-{%- else -%}
-{{ lookup_words.open_only }}{{ lookup_gap }}{{ lookup_words.nothing }}
-{%- endif -%}
-</p>
-<p>{{ lookup_words.private }}</p>
-{%- endif -%}
+<p>{{ lookup_words.suspended | replace: 'DATE', lookup_since | replace: 'CHECKED', lookup_read }}</p>
+{% endif -%}
+<p><a class="car-button" href="{{ lookup_url | escape }}">{{ lookup_label | replace: 'MAKER', lookup_name }}</a></p>
+{%- if lookup_maker.phone %}
+<p>{{ include.steps.phone }}{{ lookup_gap }}<a href="tel:{{ lookup_maker.phone | remove: '-' }}">{{ lookup_maker.phone }}</a></p>
+{%- endif %}
+{%- unless lookup_maker.suspended %}
+<p>{% unless lookup_maker.done %}{{ lookup_words.open_only }}{{ lookup_gap }}{% endunless %}{{ include.steps.lookup_text }}{{ lookup_gap }}<a class="car-word" href="{{ include.steps.answer_url | relative_url }}">{{ include.steps.answer }}&nbsp;→</a></p>
+{%- endunless -%}

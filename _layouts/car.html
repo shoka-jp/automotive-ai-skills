@@ -16,17 +16,25 @@ _data/cars.json from the reviewed entries and profiles; the words are in _data/c
 <p class="car-crumbs"><a href="{{ t.index_url | relative_url }}">{{ t.index }}</a> › {{ car.maker[lang] | escape }}</p>
 <h1>{{ page.title | escape | replace: '/', '/<wbr>' }}</h1>
 <p>{% if car.filed %}{{ t.lead }}{% else %}{{ t.lead_none }}{% endif %}</p>
-<section class="car-box car-lookup" aria-label="{{ site.data.recall_lookups.texts[lang].title | escape }}">
-{% include recall-lookup.html maker=car.maker.en lang=lang %}
-<p>{{ t.open_recall }}</p>
-<p><strong>{{ t.ask }}</strong></p>
-<ul>
-  <li>{{ t.ask_number }}</li>
-  {%- if car.work > 0 %}
-  <li>{{ t.ask_work }}</li>
-  {%- endif %}
-</ul>
-<p>{{ t.proof }}</p>
+{%- assign steps = t.steps -%}{%- assign gap = ' ' -%}{%- if lang == 'ja' -%}{%- assign gap = '' -%}{%- endif %}
+<section class="car-box car-lookup" aria-label="{{ steps.title | escape }}">
+<p><strong>{{ steps.title }}</strong></p>
+<ol class="car-steps">
+<li><p><strong>{{ steps.number }}</strong>{{ gap }}{{ steps.number_text }}</p>
+{%- if steps.number_say %}
+<p class="car-say" lang="ja">{{ steps.number_say }}</p>
+{%- endif %}</li>
+<li><p><strong>{{ steps.lookup }}</strong></p>
+{% include recall-lookup.html maker=car.maker.en lang=lang steps=steps %}</li>
+<li><p><strong>{{ steps.open | replace: 'MAKER', car.maker[lang] }}</strong>{{ gap }}{{ steps.open_text }}</p></li>
+{%- if car.work > 0 %}
+<li><p><strong>{{ steps.records }}</strong>{{ gap }}{{ steps.records_text }}</p>
+{%- if steps.records_say %}
+<p class="car-say" lang="ja">{{ steps.records_say }}</p>
+<p>{{ steps.records_check }}</p>
+{%- endif %}</li>
+{%- endif %}
+</ol>
 <p><a class="btn btn-primary" href="{{ t.builder | relative_url }}?vehicle={{ page.car }}&amp;task=buy&amp;market=Japan">{{ t.brief }}&nbsp;→</a></p>
 </section>
 <section class="car-box car-official" aria-label="{{ t.official | escape }}">

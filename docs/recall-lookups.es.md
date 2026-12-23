@@ -14,23 +14,23 @@ Un aviso de llamada a revisión dice a qué coches puede afectar. Si a un coche 
 
 <!-- table of _data/recall_lookups.yml: start -->
 
-| Consulta | Teléfono | Llamadas desde | Campañas desde | Tras la reparación |
-| --- | --- | --- | --- | --- |
-| [Toyota](https://www.toyota.co.jp/recall-search/dc/search) | 0800-700-7700 | 1999 | 2002 | 実施済 |
-| [Lexus](https://www.toyota.co.jp/recall-search/dc/search) | 0800-500-5577 | 1999 | 2002 | 実施済 |
-| [Honda](https://recallsearch4.honda.co.jp/sqs/r001/R00101.do?fn=link.disp) | 0120-280524 | 1997 | 2017 | 実施済 |
-| [Nissan (en inglés)](https://www.nissan.co.jp/RECALL/search_en.html) | 0120-941-232 | 2001 | 2003 | 実施済 (2 semanas o más) |
-| [Mazda](https://www2.mazda.co.jp/service/recall/vsearch) | 0120-386-073 | 1999 | 2003 | 実施済み (unas 2 semanas) |
-| [Subaru](https://recall.subaru.co.jp/lqsb/) | 0120-052215 | 1993 | 2003 | 実施済 (2 semanas o más) |
-| [Suzuki](https://recall-search.suzuki.co.jp/) | 0120-402-253 | 1981 | 1981 | 実施済 (2 semanas o más) |
-| [Daihatsu](https://www.daihatsu.co.jp/info/recall/search/recall_search.php) | 0800-500-0182 | 1999 | 2004 | 実施済 (2 semanas o más) |
-| [Mitsubishi](https://recall.mitsubishi-motors.co.jp/Recall/jspforward.do?page=/searchrecallstatus.jsp&prefix=) | 0120-324-860 | 2000 | 2000 | 実施済 (2 semanas o más) |
-| [Isuzu](https://www.isuzu.co.jp/recall/input) | 0120-119-113 | 1998 | 2003 | 実施済 (2 semanas o más) |
-| [Mitsubishi Fuso](https://www.mitsubishi-fuso.com/ja/news-recall/recall-search/) | 0120-930-397 | 2000 | 2003 | 実施済 |
-| [Hino](https://www.hino.co.jp/recall/index.html) | 0120-106-558 | 2002 | 2002 | 実施済 (2 semanas o más) |
-| [BMW (en inglés)](https://rscjp-bmw.bmwgroup.com/recallsearchbmwweb/pages/recall_search.jsf) | 0120-954-018 | – | – | nada |
-| [Mercedes-Benz](https://www.mercedes-benz.jp/myservice/recall/search/index.html) | – | – | – | nada (unas 2 semanas) |
-| [Volkswagen](https://www.volkswagen.co.jp/ja/volkswagen/recall.html) | 0120-993-199 | – | – | fuera de servicio desde 2026-10-21 |
+| Consulta y teléfono | Llamadas / campañas desde | Tras la reparación |
+| --- | --- | --- |
+| [Toyota](https://www.toyota.co.jp/recall-search/dc/search)<br>[0800-700-7700](tel:08007007700) | 1999 / 2002 | 実施済 |
+| [Lexus](https://www.toyota.co.jp/recall-search/dc/search)<br>[0800-500-5577](tel:08005005577) | 1999 / 2002 | 実施済 |
+| [Honda](https://recallsearch4.honda.co.jp/sqs/r001/R00101.do?fn=link.disp)<br>[0120-280524](tel:0120280524) | 1997 / 2017 | 実施済 |
+| [Nissan (en inglés)](https://www.nissan.co.jp/RECALL/search_en.html)<br>[0120-941-232](tel:0120941232) | 2001 / 2003 | 実施済 (2 semanas o más) |
+| [Mazda](https://www2.mazda.co.jp/service/recall/vsearch)<br>[0120-386-073](tel:0120386073) | 1999 / 2003 | 実施済み (unas 2 semanas) |
+| [Subaru](https://recall.subaru.co.jp/lqsb/)<br>[0120-052215](tel:0120052215) | 1993 / 2003 | 実施済 (2 semanas o más) |
+| [Suzuki](https://recall-search.suzuki.co.jp/)<br>[0120-402-253](tel:0120402253) | 1981 / 1981 | 実施済 (2 semanas o más) |
+| [Daihatsu](https://www.daihatsu.co.jp/info/recall/search/recall_search.php)<br>[0800-500-0182](tel:08005000182) | 1999 / 2004 | 実施済 (2 semanas o más) |
+| [Mitsubishi](https://recall.mitsubishi-motors.co.jp/Recall/jspforward.do?page=/searchrecallstatus.jsp&prefix=)<br>[0120-324-860](tel:0120324860) | 2000 / 2000 | 実施済 (2 semanas o más) |
+| [Isuzu](https://www.isuzu.co.jp/recall/input)<br>[0120-119-113](tel:0120119113) | 1998 / 2003 | 実施済 (2 semanas o más) |
+| [Mitsubishi Fuso](https://www.mitsubishi-fuso.com/ja/news-recall/recall-search/)<br>[0120-930-397](tel:0120930397) | 2000 / 2003 | 実施済 |
+| [Hino](https://www.hino.co.jp/recall/index.html)<br>[0120-106-558](tel:0120106558) | 2002 / 2002 | 実施済 (2 semanas o más) |
+| [BMW (en inglés)](https://rscjp-bmw.bmwgroup.com/recallsearchbmwweb/pages/recall_search.jsf)<br>[0120-954-018](tel:0120954018) | – | nada |
+| [Mercedes-Benz](https://www.mercedes-benz.jp/myservice/recall/search/index.html) | – | nada (unas 2 semanas) |
+| [Volkswagen](https://www.volkswagen.co.jp/ja/volkswagen/recall.html)<br>[0120-993-199](tel:0120993199) | – | fuera de servicio desde 2026-10-21 |
 
 Leído en las páginas de los fabricantes: 2026-12-23.
 
@@ -50,6 +50,7 @@ Si no puedes usar la página, llama por teléfono (gratis en Japón) con el cert
 ## Si el fabricante no está en la tabla
 
 - **UD Trucks, motos o varios fabricantes japoneses en una página:** la [consulta de la asociación de talleres](https://www.jaspa.or.jp/portals/recallsearch/index.html) (日本自動車整備振興会連合会). Elige el fabricante e introduce el número de chasis.
+- **Autobuses de FUSO BUS:** tienen una [consulta propia](https://www.fusobus.com/recall.html). Introduce allí el número de chasis; abarca los mismos años que la de Mitsubishi Fuso.
 - **smart:** usa la consulta de Mercedes-Benz de la tabla.
 - **Coches que faltan incluso en la consulta de su propia marca:** Honda nombra el Cherokee y los Crossroad, Horizon y Jazz que otros fabricaron para ella; Subaru, el Bighorn, el Leone Van y el Traviq. Pregunta por teléfono.
 - **MINI:** su [página de llamadas a revisión](https://www.mini.jp/ja_JP/home/service/recall/index.html) lleva a la consulta; teléfono 0120-971-313.

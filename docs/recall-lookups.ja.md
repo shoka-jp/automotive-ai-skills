@@ -14,29 +14,29 @@ description: 車台番号を入力して、その車に未実施のリコール�
 
 <!-- table of _data/recall_lookups.yml: start -->
 
-| 検索ページ | 電話 | リコール・改善対策 | サービスキャンペーン | 修理が終わると |
-| --- | --- | --- | --- | --- |
-| [トヨタ](https://www.toyota.co.jp/recall-search/dc/search) | 0800-700-7700 | 1999年〜 | 2002年〜 | 実施済 |
-| [レクサス](https://www.toyota.co.jp/recall-search/dc/search) | 0800-500-5577 | 1999年〜 | 2002年〜 | 実施済 |
-| [ホンダ](https://recallsearch4.honda.co.jp/sqs/r001/R00101.do?fn=link.disp) | 0120-280524 | 1997年〜 | 2017年〜 | 実施済 |
-| [日産](https://www.nissan.co.jp/RECALL/search.html) | 0120-941-232 | 2001年〜 | 2003年〜 | 実施済・2週間〜 |
-| [マツダ](https://www2.mazda.co.jp/service/recall/vsearch) | 0120-386-073 | 1999年〜 | 2003年〜 | 実施済み・約2週間 |
-| [スバル](https://recall.subaru.co.jp/lqsb/) | 0120-052215 | 1993年〜 | 2003年〜 | 実施済・2週間〜 |
-| [スズキ](https://recall-search.suzuki.co.jp/) | 0120-402-253 | 1981年〜 | 1981年〜 | 実施済・2週間〜 |
-| [ダイハツ](https://www.daihatsu.co.jp/info/recall/search/recall_search.php) | 0800-500-0182 | 1999年〜 | 2004年〜 | 実施済・2週間〜 |
-| [三菱](https://recall.mitsubishi-motors.co.jp/Recall/jspforward.do?page=/searchrecallstatus.jsp&prefix=) | 0120-324-860 | 2000年〜 | 2000年〜 | 実施済・2週間〜 |
-| [いすゞ](https://www.isuzu.co.jp/recall/input) | 0120-119-113 | 1998年〜 | 2003年〜 | 実施済・2週間〜 |
-| [三菱ふそう](https://www.mitsubishi-fuso.com/ja/news-recall/recall-search/) | 0120-930-397 | 2000年〜 | 2003年〜 | 実施済 |
-| [日野](https://www.hino.co.jp/recall/index.html) | 0120-106-558 | 2002年〜 | 2002年〜 | 実施済・2週間〜 |
-| [BMW](https://rscjp-bmw.bmwgroup.com/recallsearchbmwweb/pages/recall_search.jsf) | 0120-954-018 | – | – | 出ない |
-| [メルセデス・ベンツ](https://www.mercedes-benz.jp/myservice/recall/search/index.html) | – | – | – | 出ない・約2週間 |
-| [フォルクスワーゲン](https://www.volkswagen.co.jp/ja/volkswagen/recall.html) | 0120-993-199 | – | – | 2026年10月21日から停止中 |
+| 検索ページと電話 | リコールなど／サービスキャンペーン | 修理が終わると |
+| --- | --- | --- |
+| [トヨタ](https://www.toyota.co.jp/recall-search/dc/search)<br>[0800-700-7700](tel:08007007700) | 1999年〜／2002年〜 | 実施済 |
+| [レクサス](https://www.toyota.co.jp/recall-search/dc/search)<br>[0800-500-5577](tel:08005005577) | 1999年〜／2002年〜 | 実施済 |
+| [ホンダ](https://recallsearch4.honda.co.jp/sqs/r001/R00101.do?fn=link.disp)<br>[0120-280524](tel:0120280524) | 1997年〜／2017年〜 | 実施済 |
+| [日産](https://www.nissan.co.jp/RECALL/search.html)<br>[0120-941-232](tel:0120941232) | 2001年〜／2003年〜 | 実施済・2週間〜 |
+| [マツダ](https://www2.mazda.co.jp/service/recall/vsearch)<br>[0120-386-073](tel:0120386073) | 1999年〜／2003年〜 | 実施済み・約2週間 |
+| [スバル](https://recall.subaru.co.jp/lqsb/)<br>[0120-052215](tel:0120052215) | 1993年〜／2003年〜 | 実施済・2週間〜 |
+| [スズキ](https://recall-search.suzuki.co.jp/)<br>[0120-402-253](tel:0120402253) | 1981年〜／1981年〜 | 実施済・2週間〜 |
+| [ダイハツ](https://www.daihatsu.co.jp/info/recall/search/recall_search.php)<br>[0800-500-0182](tel:08005000182) | 1999年〜／2004年〜 | 実施済・2週間〜 |
+| [三菱](https://recall.mitsubishi-motors.co.jp/Recall/jspforward.do?page=/searchrecallstatus.jsp&prefix=)<br>[0120-324-860](tel:0120324860) | 2000年〜／2000年〜 | 実施済・2週間〜 |
+| [いすゞ](https://www.isuzu.co.jp/recall/input)<br>[0120-119-113](tel:0120119113) | 1998年〜／2003年〜 | 実施済・2週間〜 |
+| [三菱ふそう](https://www.mitsubishi-fuso.com/ja/news-recall/recall-search/)<br>[0120-930-397](tel:0120930397) | 2000年〜／2003年〜 | 実施済 |
+| [日野](https://www.hino.co.jp/recall/index.html)<br>[0120-106-558](tel:0120106558) | 2002年〜／2002年〜 | 実施済・2週間〜 |
+| [BMW](https://rscjp-bmw.bmwgroup.com/recallsearchbmwweb/pages/recall_search.jsf)<br>[0120-954-018](tel:0120954018) | – | 出ない |
+| [メルセデス・ベンツ](https://www.mercedes-benz.jp/myservice/recall/search/index.html) | – | 出ない・約2週間 |
+| [フォルクスワーゲン](https://www.volkswagen.co.jp/ja/volkswagen/recall.html)<br>[0120-993-199](tel:0120993199) | – | 2026年10月21日から停止中 |
 
 メーカーのページを確認した日：2026年12月23日
 
 <!-- table: end -->
 
-年は、いつ以降の届出を検索できるかを示します。右端は、修理が終わると何が表示されるかと、反映までにかかりうる期間です。「–」はメーカーの説明がないものです。
+年は、いつ以降の届出を検索できるかを示します。「リコールなど」は、リコールと改善対策です。右端は、修理が終わると何が表示されるかと、反映までにかかりうる期間です。「–」はメーカーの説明がないものです。
 
 ページを使えないときは、車検証を手元に置いて電話で確かめてください（通話料は無料です）。スバルの検索は午前4時から6時まで使えません。メルセデス・ベンツの検索も、午前2時から3時は使えないことがあります。
 
@@ -50,6 +50,7 @@ description: 車台番号を入力して、その車に未実施のリコール�
 ## 表にメーカーがないとき
 
 - **UDトラックス、二輪車、国産車をまとめて調べる：** 日本自動車整備振興会連合会（整備工場の団体）の[検索ページ](https://www.jaspa.or.jp/portals/recallsearch/index.html)で、メーカーを選んで車台番号を入力します。
+- **FUSO BUSのバス：** [FUSO BUSの検索ページ](https://www.fusobus.com/recall.html)に車台番号を入力します。調べられる期間は、三菱ふそうと同じです。
 - **スマート：** 表のメルセデス・ベンツの検索を使います。
 - **車名のメーカーの検索にも出ない車：** ホンダはチェロキーと、他社製のクロスロード・ホライゾン・JAZZを、スバルはビッグホーン・レオーネバン・トラヴィックを挙げています。電話で確かめてください。
 - **MINI：** [リコール情報のページ](https://www.mini.jp/ja_JP/home/service/recall/index.html)から検索に進めます。電話は0120-971-313です。

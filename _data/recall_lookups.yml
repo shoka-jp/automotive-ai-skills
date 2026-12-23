@@ -20,6 +20,8 @@
 #   phone       the number that the maker names for questions, for people who cannot use the page
 #   suspended   the lookup is out of service since this day; the brief then tells to ask by phone or at a dealer
 
+# The words of the brief. The pages of the cars take link, link_en, open_only and suspended from here too; their other words are
+# the steps in _data/car_texts.yml.
 texts:
   en:
     title: "First: look up the open recalls of this car with its chassis number"

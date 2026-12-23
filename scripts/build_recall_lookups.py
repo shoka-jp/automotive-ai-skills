@@ -32,19 +32,19 @@ PLACEHOLDERS = {'link': {'MAKER'}, 'link_en': {'MAKER'}, 'kinds': {'YEAR'}, 'don
 
 WORDS = {
     'en': {
-        'head': ['Lookup', 'Phone', 'Recalls since', 'Campaigns since', 'Once repaired'],
+        'head': ['Lookup and phone', 'Recalls / campaigns since', 'Once repaired'], 'both': '{0} / {1}',
         'link_en': '{maker} (in English)', 'since': '{0}', 'gone': 'nothing',
         'over_two_weeks': '{0} (2+ weeks)', 'about_two_weeks': '{0} (about 2 weeks)',
         'suspended': 'out of service since {0}', 'read': "Read on the makers' pages: {0}.", 'to': ' to ',
     },
     'ja': {
-        'head': ['検索ページ', '電話', 'リコール・改善対策', 'サービスキャンペーン', '修理が終わると'],
+        'head': ['検索ページと電話', 'リコールなど／サービスキャンペーン', '修理が終わると'], 'both': '{0}／{1}',
         'link_en': '{maker}（英語）', 'since': '{0}年〜', 'gone': '出ない',
         'over_two_weeks': '{0}・2週間〜', 'about_two_weeks': '{0}・約2週間',
         'suspended': '{0}から停止中', 'read': 'メーカーのページを確認した日：{0}', 'to': '〜',
     },
     'es': {
-        'head': ['Consulta', 'Teléfono', 'Llamadas desde', 'Campañas desde', 'Tras la reparación'],
+        'head': ['Consulta y teléfono', 'Llamadas / campañas desde', 'Tras la reparación'], 'both': '{0} / {1}',
         'link_en': '{maker} (en inglés)', 'since': '{0}', 'gone': 'nada',
         'over_two_weeks': '{0} (2 semanas o más)', 'about_two_weeks': '{0} (unas 2 semanas)',
         'suspended': 'fuera de servicio desde {0}', 'read': 'Leído en las páginas de los fabricantes: {0}.', 'to': ' a ',
@@ -158,7 +158,10 @@ def table(data: dict, lang: str) -> str:
             repaired = words[maker['delay']].format(repaired)
         if maker.get('suspended'):
             repaired = words['suspended'].format(day(maker['suspended']))
-        rows.append([f'[{label}]({url})', maker['phone'] or '–', since(maker['recalls']), since(maker['campaigns']), repaired])
+        # The number stands below the name and the two years in one column, so that a phone shows the whole table.
+        phone = f"<br>[{maker['phone']}](tel:{maker['phone'].replace('-', '')})" if maker['phone'] else ''
+        years = words['both'].format(since(maker['recalls']), since(maker['campaigns'])) if maker['recalls'] or maker['campaigns'] else '–'
+        rows.append([f'[{label}]({url}){phone}', years, repaired])
     days = sorted({maker['checked'] for maker in data['makers'].values()})
     read = day(days[0]) + (words['to'] + day(days[-1]) if len(days) > 1 else '')
     return '\n'.join('| ' + ' | '.join(row) + ' |' for row in rows) + '\n\n' + words['read'].format(read)
