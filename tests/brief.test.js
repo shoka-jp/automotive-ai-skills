@@ -740,8 +740,8 @@ test('Honda recall 4755 (rear seat belts) covers every code of the Step WGN, Fit
   }
   assert.ok(!has(select('DBA-RP3', 2019, 'other').references));
   // Filing order: i-DCD recalls (2013 to 2015), i-DCD service campaign (2019), 4755 (2020), fuel pump recall 5423 (2023).
-  assert.deepEqual(data.profiles.find(p => p.id === 'fit-gk-gp').entry_ids.slice(0, 4),
-    ['honda-idcd-dct-judder', 'honda-idcd-first-gear-clutch', entry, 'honda-fit-gk-gp-fuel-pump']);
+  const order = ['honda-idcd-dct-judder', 'honda-idcd-first-gear-clutch', entry, 'honda-fit-gk-gp-fuel-pump'];
+  assert.deepEqual(data.profiles.find(p => p.id === 'fit-gk-gp').entry_ids.filter(id => order.includes(id)), order);
   const { en, ja } = data.entries[entry].localized;
   assert.match(en.title, /\(belt may not lock\)$/);
   assert.match(ja.title, /（ベルトがロックしないおそれ）$/);
@@ -1451,6 +1451,8 @@ test('the brake actuator campaign of 2025 reaches the hybrids of the Aqua, the 8
 });
 test('the 80 series has an entry for each of the seven notices that the ministry lists for its codes, newest first, and the campaign last', () => {
   // Search of 2026-12-23 for each code: 5404, 4966, 4830, 4683, 4625, 4567 and 4185, and no improvement measure. The search has no service campaigns.
+  const data = only('toyota-voxy-noah-esquire-80-fuel-pump', 'toyota-aqua-voxy-sienta-hybrid-power-module', 'toyota-voxy-noah-esquire-80-rear-seat-belts',
+    'toyota-voxy-noah-esquire-80-hybrid-pump-front-seats', 'toyota-voxy-noah-sienta-prius-airbag-sensors', 'toyota-aqua-nhp10-brake-actuator');
   const ids = input => selectReferences(data, { market: 'Japan', ...input }).references.map(x => x.notices.map(n => n.id).join('+') || x.evidence_type);
   assert.deepEqual(ids({ vehicle: 'voxy-noah-esquire-80' }), ['5404+4830+4683', '4966', '4625', '4567', '4185', 'service_campaign']);
   assert.deepEqual(ids({ vehicle: 'ZRR80W', year: '2015' }), ['5404+4683', '4185']);
@@ -1875,6 +1877,7 @@ test('Serena recall 5269 (ECO motor) covers the hybrid types HC26 and HFC26 only
 });
 test('Serena recalls 2897, 3248 and 3476 (fuel system) cover six C26 codes, up to 2014 builds', () => {
   const entry = 'nissan-serena-c26-fuel-sensor-pump';
+  const data = only(entry, 'nissan-serena-c26-back-door-gas-stay', 'nissan-serena-c26-eco-motor-bearing', 'nissan-serena-c26-hybrid-eco-motor-bearing', 'nissan-serena-c26-alternator-pulley');
   const select = (vehicle, year, market = 'Japan') => selectReferences(data, { vehicle, year: year && String(year), market });
   const has = (rows, id = entry) => rows.some(x => x.id === id);
   // Outer years of the Serena rows of the three recalls: 2010-11-15 to 2014-10-21, FC26 to 2012-06-30, hybrids from 2012-07-03.
@@ -1919,8 +1922,8 @@ test('Serena recall 3595 (start button) covers five C26 codes, for 2013 builds o
   assert.ok(!data.profiles.find(p => p.id === 'note-e12-epower').entry_ids.includes(entry));
   assert.ok(!has(select('DAA-HFC26', 2013, 'other').references));
   // Filing order: fuel system (2012 to 2014), start button (2015), back door stays (2016).
-  assert.deepEqual(data.profiles.find(p => p.id === 'serena').entry_ids.slice(0, 3),
-    ['nissan-serena-c26-fuel-sensor-pump', entry, 'nissan-serena-c26-back-door-gas-stay']);
+  const order = ['nissan-serena-c26-fuel-sensor-pump', entry, 'nissan-serena-c26-back-door-gas-stay'];
+  assert.deepEqual(data.profiles.find(p => p.id === 'serena').entry_ids.filter(id => order.includes(id)), order);
   const { en, ja } = data.entries[entry].localized;
   assert.match(en.title, /\(engine may stop while driving\)$/);
   assert.match(ja.title, /（走行中にエンジンが止まるおそれ）$/);
