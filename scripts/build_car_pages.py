@@ -11,8 +11,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DATA = '_data/cars.json'
 LIST = {'en': ('/cars/', 'Recalls by car'), 'ja': ('/cars/README.ja.html', '車種別のリコール')}
-# The usual order in Japan, with the Japanese names. Other makers follow by name.
-MAKERS = {'Toyota': 'トヨタ', 'Nissan': '日産', 'Honda': 'ホンダ', 'Mazda': 'マツダ', 'Subaru': 'スバル', 'Suzuki': 'スズキ', 'Mitsubishi': '三菱', 'Daihatsu': 'ダイハツ'}
+# The usual order in Japan. Other makers follow by name.
+MAKERS = ('Toyota', 'Nissan', 'Honda', 'Mazda', 'Subaru', 'Suzuki', 'Mitsubishi', 'Daihatsu')
 KINDS = {
     'recall': ('recall', 'リコール'), 'improvement_measure': ('improvement measure', '改善対策'),
     'service_campaign': ('service campaign', 'サービスキャンペーン'), 'warranty_extension': ('warranty extension', '保証期間延長'),
@@ -119,7 +119,7 @@ def same_model(one, other):
 
 
 def maker_order(name):
-    return (list(MAKERS).index(name) if name in MAKERS else len(MAKERS), name)
+    return (MAKERS.index(name) if name in MAKERS else len(MAKERS), name)
 
 
 def split_title(title, where):

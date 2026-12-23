@@ -5,6 +5,7 @@ npm test runs this file too (tests/brief-notices.test.js), because CI has no oth
 import contextlib
 import copy
 import datetime
+import functools
 import io
 import json
 import sys
@@ -54,6 +55,15 @@ class Windows(unittest.TestCase):
         more = {**INDEX, 'two': {'campaign_ids': ['9002', '9003', '9005']}}
         with self.assertRaisesRegex(AssertionError, '9002, 9003, 9005'):
             builder.check_entry_windows(profile(two={'9002': [rows('AA1', 2010, 2012)], '9003': []}), more)
+
+    def test_a_car_has_each_notice_once(self):
+        # Two branches can bring the same recall under two names.
+        index = {**INDEX, 'again': {'campaign_ids': ['9003']}}
+        car = {**profile(two={9002: [rows('AA1', 2010, 2012)], 9003: [rows('BB2', 2012, 2015)]}), 'entry_ids': ['one', 'two', 'again']}
+        with self.assertRaisesRegex(AssertionError, 'made-up: two and again both have notice 9003'):
+            builder.check_numbers(car, index)
+        car['entry_windows']['two'][9003] = []  # there it is about another car
+        builder.check_numbers(car, index)
 
     def test_a_reference_needs_at_least_one_row_for_the_car(self):
         self.refuses('at least one window', two={'9002': [], '9003': []})
@@ -208,21 +218,24 @@ class FilingDates(unittest.TestCase):
 class Mistakes(unittest.TestCase):
     """CI asks contributors to run the builder, so a mistake in the data is one sentence that names the place."""
     key = 'honda-fit-gk-gp-fuel-pump'
+    read = staticmethod(functools.cache(builder.read_yaml))  # reading the files takes most of the time of a build
 
     def changed(self, name, change):
-        read = builder.read_yaml
-
         def changed(path):
-            data = read(path)
+            data = copy.deepcopy(self.read(path))
             if path.name == name:
-                rows, wanted = (data['entries'], self.key) if name == 'index.yaml' else (data['profiles'], 'fit-gk-gp')
-                change(next(row for row in rows if row['id'] == wanted))
+                table, wanted = {'index.yaml': ('entries', self.key), 'vehicle-profiles.yaml': ('profiles', 'fit-gk-gp'), 'brief-workflows.yaml': ('workflows', 'buy')}[name]
+                change(next(row for row in data[table] if row['id'] == wanted))
             return data
         return mock.patch.object(builder, 'read_yaml', changed)
 
     def test_each_mistake_is_named(self):
-        entry, profile = 'index.yaml', 'vehicle-profiles.yaml'
+        entry, profile, workflow = 'index.yaml', 'vehicle-profiles.yaml', 'brief-workflows.yaml'
         for name, change, message in (
+                (workflow, lambda row: row.update(skill='no-such-skill'), 'buy: skills/no-such-skill/README.md does not exist'),
+                (workflow, lambda row: row['checks']['ja'].pop(), 'buy: needs as many questions in Japanese as in English'),
+                (entry, lambda row: row['source_urls'].append('https://example.com/x'), self.key + r'\.md: missing source https://example\.com/x'),
+                (entry, lambda row: row.update(make='Honda / Toyota'), self.key + r'\.md: the heading does not name Toyota'),
                 (entry, lambda row: row.update(evidence_type='rumour'), self.key + ': evidence_type is one of recall, improvement_measure, .*'),
                 (entry, lambda row: row.pop('markets'), self.key + ': markets is '),
                 (entry, lambda row: row['source_urls'].append('http://example.com'), self.key + ': .*https://.*http://example.com'),
@@ -231,7 +244,9 @@ class Mistakes(unittest.TestCase):
                 (entry, lambda row: row['campaign_ids'].append('5423'), self.key + ': campaign_ids has a number twice'),
                 # The tables on GitHub go by this field, and a typo would open a table for a maker that does not exist.
                 (entry, lambda row: row.update(make='Hondaa'), self.key + ': make names the makers of its cars, but Honda .fit-gk-gp. is not in Hondaa'),
+                (entry, lambda row: row.update(make='Honda / Hondaa'), self.key + ': make names Hondaa, but _data/recall_lookups.yml has no such maker'),
                 (profile, lambda row: row['entry_ids'].append('honda-typo'), 'fit-gk-gp: entry_ids names honda-typo, .*index.yaml'),
+                (profile, lambda row: row['entry_ids'].append('honda-freed-gb5-gb8-fuel-pump'), f'fit-gk-gp: {self.key} and honda-freed-gb5-gb8-fuel-pump both have notice 5423'),
                 (profile, lambda row: row.update(market='Mars'), 'fit-gk-gp: market is Japan'),
                 (profile, lambda row: row['variants'][0].update(years=[2019, 2013]), 'fit-gk-gp: years of GK3 .*first and the last build year, not .2019, 2013.')):
             with self.subTest(message), self.changed(name, change), self.assertRaisesRegex(AssertionError, '^' + message):
@@ -243,6 +258,16 @@ class Mistakes(unittest.TestCase):
             builder.build()
         with self.assertRaisesRegex(AssertionError, '^one.md: the section "## Scope" is missing'):
             builder.section('# Title\n\n## The issue\nText\n', 'Scope', 'one.md')
+        with self.assertRaisesRegex(AssertionError, r'^one\.md: the heading has a \|'):
+            builder.check_heading('Honda Fit | Jazz — recall (stops)', ['Honda'], 'one.md')
+
+    def test_a_reviewed_entry_needs_a_car(self):
+        # The list on GitHub would call it reviewed, but its sources, date and numbers are checked only through the profile of a car.
+        self.key = 'bmw-n20-timing-chain'
+        for kind in ('recall', 'recal'):
+            with self.subTest(kind), self.changed('index.yaml', lambda row: row.update(evidence_type=kind)), \
+                    self.assertRaisesRegex(AssertionError, '^bmw-n20-timing-chain: has evidence_type, but no car in data/vehicle-profiles.yaml has it under entry_ids'):
+                builder.build()
 
     def test_a_slip_in_a_field_is_named_too(self):
         entry, profile = 'index.yaml', 'vehicle-profiles.yaml'
@@ -282,10 +307,8 @@ class Mistakes(unittest.TestCase):
     def test_nothing_stands_twice(self):
         # This is what a careless merge of two branches leaves behind.
         def twice(name, table):
-            read = builder.read_yaml
-
             def doubled(path):
-                data = read(path)
+                data = self.read(path)
                 return {**data, table: data[table] + data[table][-1:]} if path.name == name else data
             return mock.patch.object(builder, 'read_yaml', doubled)
         for patch, message in (
