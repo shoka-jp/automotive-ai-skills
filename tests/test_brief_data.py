@@ -232,6 +232,11 @@ class Mistakes(unittest.TestCase):
                 (profile, lambda row: row['variants'][0].update(years=[2019]), 'fit-gk-gp: .*GK3.*first and the last build year')):
             with self.subTest(message), self.changed(name, change), self.assertRaisesRegex(AssertionError, '^' + message):
                 builder.build()
+        # A profile needs the recall lookup of its maker, because the brief and the page of the car start with it.
+        lookups = builder.build_recall_lookups.load()
+        del lookups['makers']['Honda']
+        with mock.patch.object(builder.build_recall_lookups, 'load', lambda: lookups), self.assertRaisesRegex(AssertionError, '^_data/recall_lookups.yml: no lookup for .*fit-gk-gp'):
+            builder.build()
         with self.assertRaisesRegex(AssertionError, '^one.md: the section "## Scope" is missing'):
             builder.section('# Title\n\n## The issue\nText\n', 'Scope', 'one.md')
 

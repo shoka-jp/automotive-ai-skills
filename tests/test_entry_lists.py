@@ -301,20 +301,22 @@ class RepositoryCheck(unittest.TestCase):
     def test_a_file_that_cannot_be_read_is_one_problem_and_the_other_checks_go_on(self):
         ran = []
 
-        def stop():
-            raise ValueError('index.yaml: line 9')
+        def run(name):
+            ran.append(name)
+            if name in ('check_known_issues_index', 'check_generated_files'):
+                raise ValueError('index.yaml: line 9')
         checks = [name for name in dir(validate_repo) if name.startswith('check_')]
         self.assertGreater(len(checks), 6)
         out = io.StringIO()
         with contextlib.ExitStack() as stack:
             for name in checks:
-                stack.enter_context(mock.patch.object(validate_repo, name, stop if name in ('check_known_issues_index', 'check_generated_files') else lambda name=name: ran.append(name)))
+                stack.enter_context(mock.patch.object(validate_repo, name, lambda name=name: run(name)))
             stack.enter_context(mock.patch.object(validate_repo, 'ERRORS', []))
             stack.enter_context(contextlib.redirect_stdout(out))
             self.assertEqual(validate_repo.main(), 1)
         self.assertIn('FAIL: 1 problem(s) found', out.getvalue(), 'the same sentence stands there once')
         self.assertIn('  - index.yaml: line 9', out.getvalue())
-        self.assertEqual(len(ran), len(checks) - 2, 'every other check ran')
+        self.assertEqual(sorted(ran), checks, 'every check runs once')
 
 
 if __name__ == '__main__':
