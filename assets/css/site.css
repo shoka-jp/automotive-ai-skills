@@ -160,8 +160,8 @@ a:hover { color: var(--blue-deep); }
   white-space: nowrap;
 }
 .docbar .doc-path { overflow-wrap: anywhere; }
-/* Links of two letters, but as large as a finger. */
-.docbar .doc-langs { margin: -0.45rem -0.7rem -0.45rem auto; display: flex; }
+/* The only language switch of a page: names that everybody can read, as large as a finger. */
+.docbar .doc-langs { margin: -0.45rem -0.7rem -0.45rem auto; display: flex; font-family: var(--body); font-size: 0.85rem; letter-spacing: 0; }
 .docbar .doc-langs a {
   min-width: 2.75rem;
   padding: 0.65rem 0.7rem;
@@ -531,6 +531,10 @@ a:hover { color: var(--blue-deep); }
 
 
 /* Text-based demo remains accessible, selectable and crawlable. */
+/* The drawing of the four steps stands beside its text, and above it on a phone. */
+.beside-drawing { display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: 0 2.2rem; align-items: start; margin-top: 1.5rem; }
+.beside-drawing img { display: block; width: 100%; height: auto; }
+@media (max-width: 820px) { .beside-drawing { grid-template-columns: minmax(0, 440px); } }
 .demo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 1.5rem 0; }
 .demo-reading { display: grid; gap: .35rem; padding: 1.4rem; border: 1px solid var(--rule); background: var(--paper-raised); }
 .demo-reading .k { font-family: var(--mono); font-size: .8rem; color: var(--ink-soft); }

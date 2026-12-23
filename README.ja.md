@@ -23,7 +23,7 @@
 
 例：[N-BOXのチェックリストを作る](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.ja.html?vehicle=nbox&task=buy&market=Japan) · [N-BOXのリコールと購入前の確認点](https://shoka-jp.github.io/automotive-ai-skills/cars/nbox.ja.html)
 
-[![車種と目的を選び、公式出典を確認して、チェックリストをコピーする流れ](./assets/vehicle-brief-overview.svg)](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.ja.html)
+[![チェックリストを作る4つの手順：車を選ぶ、リコールを見る、聞くことが分かる、持って行くかAIに聞く](./assets/vehicle-brief-overview.ja.svg)](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.ja.html)
 
 **診断機は不要です。** 入力内容は自動で送信・保存されません。保存を選ぶと端末にファイルが作成されます。共有リンクに含めるのは、車種・目的と、日本向けの車という指定だけです。チェックリストのページ自体は、AIでの診断も、公式サイトでのリコールの照会も行いません。
 
