@@ -19,7 +19,6 @@ let current;
 let checklistWithoutNotes;
 let sample = false; // the form holds a made-up example
 let marketStated = false; // by the reader or by the link; until then the market follows the car
-let folded = false; // each card opens below its line in the overview
 let pressed = false; // the address got its card when somebody pressed a line, so that the list is one step back
 const t = (en, jp) => ja ? jp : en;
 const element = (tag, text, className) => {
@@ -196,33 +195,28 @@ function lookup(result) {
 }
 
 // One line for each attached entry, with what one needs to decide: number, date, what can happen and to which cars. Below it stands what
-// nobody should have to look for, such as “do not open the back door”. The line opens everything else in place; when there are only one or
-// two entries, that is open anyway, below the questions, and the line leads there.
+// nobody should have to look for, such as “do not open the back door”. The line opens everything else in place.
 function overview(result) {
   $('overview').replaceChildren();
   if (!result.references.length) return;
-  const box = element(folded ? 'section' : 'nav', undefined, 'workflow-checklist');
+  const box = element('section', undefined, 'workflow-checklist');
   const heading = element('h3', overviewTitle(result.references, lang));
   heading.id = 'overview-title';
   box.setAttribute('aria-labelledby', heading.id);
   const list = element('ol', undefined, 'check-list');
   for (const entry of result.references) {
-    const { title, advice } = entry.localized[lang], cars = coverage(entry, lang), line = element('a'), item = element('li');
+    const { title, advice } = entry.localized[lang], cars = coverage(entry, lang), line = element('a'), rest = element('div', undefined, 'fold'), item = element('li');
     line.href = '#' + entry.id;
     line.append(element('strong', noticeName(entry, lang)), ' ' + whatHappens(title), ...(cars ? [element('small', t('Cars: ', '対象：') + cars)] : []));
-    item.append(line, ...(advice ? [element('p', advice)] : []));
-    if (folded) {
-      const rest = element('div', undefined, 'fold');
-      rest.append(referenceCard(entry));
-      rest.addEventListener('beforematch', () => fold(entry.id, false));
-      line.addEventListener('click', event => toggle(entry.id, event));
-      item.append(rest);
-    }
+    line.addEventListener('click', event => toggle(entry.id, event));
+    rest.append(referenceCard(entry));
+    rest.addEventListener('beforematch', () => fold(entry.id, false));
+    item.append(line, ...(advice ? [element('p', advice)] : []), rest);
     list.append(item);
   }
   box.append(heading, element('p', t('Press a line to see everything there is to check.', '押すと、確かめることがすべて出ます。')), list);
   $('overview').append(box);
-  if (folded) for (const { id } of result.references) fold(id, true);
+  for (const { id } of result.references) fold(id, true);
 }
 
 function pageLink(page) {
@@ -271,24 +265,23 @@ addEventListener('hashchange', event => {
   if (id && isClosed(id)) showCard(id);
   if (id || !lineOf(left)) return;
   pressed = false;
-  if (folded) fold(left, true);
+  fold(left, true);
   toLine(left);
 });
 function showCard(id) {
-  const line = lineOf(id), goal = folded ? line : $(id);
+  const line = lineOf(id);
   if (!line) return;
-  if (folded) fold(id, false);
-  goal.focus({ preventScroll: true });
-  goal.scrollIntoView({ behavior: 'instant' });
+  fold(id, false);
+  line.focus({ preventScroll: true });
+  line.scrollIntoView({ behavior: 'instant' });
 }
 
 function referenceCard(entry) {
   const local = entry.localized[lang];
   const article = element('article', undefined, 'reference-card');
   article.id = entry.id;
-  article.tabIndex = -1; // below the questions, its line moves the keyboard and screen-reader position here
   article.append(element('p', noticeKind(entry, lang), 'reference-kind'));
-  const heading = element(folded ? 'h4' : 'h3', local.title);
+  const heading = element('h4', local.title);
   heading.id = entry.id + '-title';
   article.setAttribute('aria-labelledby', heading.id);
   article.append(heading);
@@ -311,13 +304,13 @@ function referenceCard(entry) {
   }
   details.append(sources);
   details.append(link(t('Read the full reference →', '資料の全文を読む →'), '../' + local.path));
-  article.append(details, ...(folded ? [button(t('Close ↑', '閉じる ↑'), () => closeCard(entry.id))] : []));
+  article.append(details, button(t('Close ↑', '閉じる ↑'), () => closeCard(entry.id)));
   return article;
 }
 
-// Below the questions: the ministry's list, the cards of one or two references, and the page of the car.
-function references(result) {
-  $('references').replaceChildren();
+// Below the questions: the ministry's list and the page of the car.
+function moreSources(result) {
+  $('more-sources').replaceChildren();
   if (result.official) {
     const box = element('section', undefined, 'workflow-checklist official-lists');
     box.append(element('h3', messages[lang].official), element('p', messages[lang]['official-note']));
@@ -327,10 +320,9 @@ function references(result) {
       box.append(codes);
     }
     box.append(link(messages[lang]['official-search'] + ' →', RECALL_SEARCH));
-    $('references').append(box);
+    $('more-sources').append(box);
   }
-  if (!folded) $('references').append(...result.references.map(referenceCard));
-  if (result.page && result.references.length) $('references').append(pageLink(result.page));
+  if (result.page && result.references.length) $('more-sources').append(pageLink(result.page));
 }
 
 function generate({ instantly = false } = {}) {
@@ -354,11 +346,10 @@ function generate({ instantly = false } = {}) {
     const count = current.references.length, omittedCount = current.omitted?.length ?? 0;
     $('reference-count').textContent = count ? t(`${count} notice${count > 1 ? 's' : ''}`, `リコールなど ${count}件`) +
       (omittedCount ? t(`, and ${omittedCount} for other codes or years`, `（ほかに、別の型式・年の${omittedCount}件）`) : '') : '';
-    folded = count > 2;
     scope(current, values);
     lookup(current);
     overview(current);
-    references(current);
+    moreSources(current);
     $('result').hidden = false;
     $('empty').hidden = true;
     $('share-value').hidden = true;
@@ -454,7 +445,7 @@ function clear() {
   form.reset(); variants(); current = null; checklistWithoutNotes = undefined; sample = marketStated = false;
   $('omit-notes').checked = false;
   $('result').hidden = true; $('empty').hidden = false; $('empty-text').textContent = firstStep;
-  $('output').value = ''; $('print-output').textContent = ''; $('lookup').replaceChildren(); $('overview').replaceChildren(); $('references').replaceChildren();
+  $('output').value = ''; $('print-output').textContent = ''; $('lookup').replaceChildren(); $('overview').replaceChildren(); $('more-sources').replaceChildren();
   $('checklist-output').value = ''; $('workflow-checks').replaceChildren();
   $('share-value').value = ''; $('share-value').hidden = true; $('result-scope').replaceChildren();
 }

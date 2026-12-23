@@ -63,13 +63,11 @@
 .result-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
 .selection-note { margin: 12px 0; padding: 12px 14px; border-left: 3px solid var(--orange); background: var(--caution-b); font-size: 13px; line-height: 1.7; color: var(--ink-soft); }
 .selection-note p { margin: 0; }.selection-note p + p { margin-top: 6px; }
-.reference-card { margin-top: 20px; padding: 20px 0; border-top: 1px solid var(--rule); }
 .reference-kind { color: var(--blue); font-size: 13px; font-weight: 650; margin: 0 0 8px; }
-#references > p { margin: 20px 0 0; font-size: 14px; } #references > p:last-child { margin-bottom: 12px; }
-.reference-card h3 { font-size: 17px; line-height: 1.5; margin: 0 0 8px; }
-/* In the overview: below its line, and as wide as the box. */
-.fold .reference-card { margin: 8px 0 8px -20px; padding: 14px; border: 1px solid var(--rule); border-left: 3px solid var(--blue); border-radius: 6px; background: var(--paper-raised); }
-.fold h4 { font-size: 15px; line-height: 1.5; margin: 0 0 8px; } .fold .check-list { list-style: disc; } .fold .text-button { margin-top: 6px; }
+#more-sources > p { margin: 20px 0 0; font-size: 14px; } #more-sources > p:last-child { margin-bottom: 12px; }
+/* Below its line in the overview, and as wide as the box. */
+.reference-card { margin: 8px 0 8px -20px; padding: 14px; border: 1px solid var(--rule); border-left: 3px solid var(--blue); border-radius: 6px; background: var(--paper-raised); }
+.reference-card h4 { font-size: 15px; line-height: 1.5; margin: 0 0 8px; } .reference-card .check-list { list-style: disc; } .reference-card .text-button { margin-top: 6px; }
 .muted { color: var(--grease); }.small { font-size: 13px; }
 .check-list { padding: 0 0 0 20px; font-size: 14px; color: var(--ink-soft); }
 .check-list li { padding: 4px 0; }.check-list li::marker { color: var(--blue); }
@@ -119,7 +117,7 @@ details { font-size: 14px; } summary { cursor: pointer; color: var(--blue); font
 @media print {
   :root { --paper: #fff; --ink: #000; } body { background: white; color: black; }
   .shell-header, .docbar, .brief-hero, #brief-form, .panel-heading, .result-actions, .result-keep,
-  #prompt-details, #checklist-details, .workflow-checklist, .after-use, .brief-footer, #status, #empty, #references,
+  #prompt-details, #checklist-details, .workflow-checklist, .after-use, .brief-footer, #status, #empty, #more-sources,
   .selection-note, .result-topline, .result-scope, #result-title { display: none !important; }
   .brief-shell, .brief-grid, .brief-panel, .output-body { display: block; padding: 0; margin: 0; border: 0; }
   #print-output { display: block; white-space: pre-wrap; overflow-wrap: anywhere; font: 10pt/1.5 sans-serif; color: #000; background: #fff; }
