@@ -159,6 +159,16 @@ test('a folded line says what can happen and for which cars, as far as the reade
   assert.deepEqual(Object.values(lines({ ...voxy, code: 'ZWR80G', year: '2021' }, 'ja')).filter(Boolean), []);
   assert.equal(lines({ ...voxy, code: 'ZRR80G' }, 'ja')[belts], '2019年製');
   assert.equal(lines({ ...voxy, year: '2019' }, 'ja')[belts], 'ハイブリッド車以外');
+  // With a year the line has the codes of that year, in the year after the last one too: nobody with a C26 of 2014 has to read its code there.
+  const motor = year => lines({ vehicle: 'serena', year }, 'ja')['nissan-serena-c26-eco-motor-bearing'];
+  assert.deepEqual([motor(''), motor('2013'), motor('2014')], ['2010〜2016年製、C26・FC26・NC26・FNC26', 'ハイブリッド車以外', 'NC26・FNC26']);
+  for (const profile of data.profiles) for (let year = 1990; year < 2030; year++) {
+    const covers = rows => new Set(rows.filter(({ years: [first, last] }) => year >= first && year <= last + 1).map(row => row.code)), built = covers(profile.variants);
+    for (const { id, cars } of selectReferences(data, { vehicle: profile.id, year: String(year), market: 'Japan', chosen: true }).references) {
+      const counts = covers(profile.entry_windows?.[id] ?? profile.variants);
+      assert.deepEqual(cars.codes ?? [...built], [...built].filter(code => counts.has(code)), `${profile.id} ${year} ${id}`);
+    }
+  }
   // Some codes only, and years with a gap between them.
   const some = Object.values(lines({ vehicle: 'fit-gk-gp' }, 'ja')).filter(Boolean);
   assert.ok(some.some(text => /GP5|GK\d|ハイブリッド/.test(text)), some.join(' | '));

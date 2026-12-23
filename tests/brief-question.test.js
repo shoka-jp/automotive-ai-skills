@@ -36,7 +36,10 @@ for (const lang of ['en', 'ja']) test(`${lang}: for every car, code and year the
         for (const line of [`${i + 1}. ${noticeName(entry, lang)}`, title, entry.last_verified, `\n- ${checks[0]}\n`, site + path, ...entry.source_urls, ...otherNotices(entry),
           ...(entry.evidence_type === 'recall' ? [] : [messages[lang][entry.evidence_type]])]) assert.ok((i + 1 + '. ' + found[i].block.slice(String(i + 1).length + 2)).includes(line), `${name}: ${line}`);
       });
-      for (const entry of omitted) assert.ok(question.includes(`\n- ${noticeName(entry, lang)}${lang === 'ja' ? '：' : ': '}${whatHappens(entry.localized[lang].title)} — `), `${name}: ${entry.id}`);
+      for (const entry of omitted) {
+        const start = `\n- ${noticeName(entry, lang)}${lang === 'ja' ? '：' : ': '}${whatHappens(entry.localized[lang].title)} — `, cars = question.split(start)[1]?.split('\n')[0];
+        assert.ok(cars && /\d{4}/.test(cars) && variants.some(({ code }) => cars.includes(code)), `${name}: ${entry.id} for ${cars}`);
+      }
       // Nothing is left out without need, and the points of all references come before any description.
       const cut = found.filter(({ left }) => left), next = Math.min(...cut.map(({ points }) => points)), local = references.map(entry => entry.localized[lang]);
       const missing = cut.length ? local[found.findIndex(({ points, left }) => left && points === next)].checks[next]
@@ -65,6 +68,18 @@ test('the codes and years stand for the scope, as on the page of the car', () =>
   }
   // Only the code that the reader has entered.
   assert.match(brief({ vehicle: 'fit-gk-gp', code: 'GP5', year: '2014', lang: 'ja' }).question, /\nこの車種での対象: 3457・3391・3312：GP5（2013〜2014年製）、3278・3254：GP5（2013年製）\n/);
+});
+
+test('the short form asks for a new check after 180 days, and the quality pages name its limits', () => {
+  for (const lang of ['en', 'ja']) {
+    const { question, references } = makeBrief(data, { vehicle: 'fit-gk-gp', market: 'Japan', chosen: true, lang }, { today: '2027-12-23' });
+    for (const block of question.split('\n#### ').slice(1)) assert.match(block, lang === 'ja' ? /\n確認日から180日を超えています。/ : /\nMore than 180 days since source review\./);
+    assert.ok(references.length > 1);
+  }
+  for (const [page, mark] of [['quality.md', ','], ['quality.ja.md', ','], ['quality.es.md', '.']]) {
+    const text = readFileSync(new URL('../docs/' + page, import.meta.url), 'utf8');
+    for (const limit of Object.values(LONGEST)) assert.ok(text.includes(String(limit).replace(/(?=\d{3}$)/, mark)), `docs/${page}: ${limit}`);
+  }
 });
 
 test('the own words of the reader stay, and the references make room for them', () => {

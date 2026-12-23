@@ -120,14 +120,16 @@ function applying(profile, entry, code, year) {
 }
 
 // For which cars of the profile a reference counts, as far as the reader has not said it: the build years, and the codes if it is not for all.
+// With a year these are the codes of that year (as in matching()): recall 5268 covers four codes of the Serena, but two of them only to 2012.
 function carsOf(profile, entry, code, year) {
-  const rows = (profile.entry_windows?.[entry.id] ?? profile.variants).filter(row => !code || row.code === code), years = [];
+  const then = ({ years: [first, last] }) => !year || (year >= first && year <= last + 1), variants = profile.variants.filter(then);
+  const rows = (profile.entry_windows?.[entry.id] ?? profile.variants).filter(row => (!code || row.code === code) && then(row)), years = [];
   for (const [first, last] of rows.map(row => row.years).sort((a, b) => a[0] - b[0])) {
     const before = years[years.length - 1];
     if (before && first <= before[1] + 1) before[1] = Math.max(before[1], last); else years.push([first, last]);
   }
-  const all = [...new Set(profile.variants.map(v => v.code))], some = all.filter(own => rows.some(row => row.code === own));
-  const hybrids = all.filter(own => profile.variants.some(v => v.code === own && v.version === 'hybrid')), same = codes => codes.length === some.length && codes.every(own => some.includes(own));
+  const all = [...new Set(variants.map(v => v.code))], some = all.filter(own => rows.some(row => row.code === own));
+  const hybrids = all.filter(own => variants.some(v => v.code === own && v.version === 'hybrid')), same = codes => codes.length === some.length && codes.every(own => some.includes(own));
   const partly = !code && some.length < all.length;
   return { years: year ? null : years, codes: partly ? some : null, others: partly ? all.filter(own => !some.includes(own)) : null, version: !partly ? null : same(hybrids) ? 'hybrids' : same(all.filter(own => !hybrids.includes(own))) ? 'not-hybrids' : null };
 }
