@@ -138,16 +138,18 @@ function scope(result, values) {
     return;
   }
   const code = !values.code && new Set(result.profile?.variants.map(v => v.code)).size > 1, year = !values.year;
+  const given = [values.code, values.year && t(values.year, `${values.year}年`)].filter(Boolean).join(t(', ', '・'));
+  const narrowed = given && result.status === 'candidate' ? t(`Narrowed down to ${given}. `, `${given}に絞り込みました。`) : '';
   if (result.status === 'candidate' && (code || year)) {
     const [all, enter] = code && year ? [t('all model codes and build years', 'すべての型式・製造年'), t('Enter the code and year of your car', '型式と製造年を入れて絞り込む')]
       : code ? [t('all model codes', 'すべての型式'), t('Enter the code of your car', '型式を入れて絞り込む')]
         : [t('all build years', 'すべての製造年'), t('Enter the year of your car', '製造年を入れて絞り込む')];
-    show(t(`This has the recalls for ${all}.`, `${all}のリコールなどを載せています。`), button(enter + ' →', () => goTo(code ? 'code' : 'year')));
+    show(narrowed + t(`This lists the recalls for ${all}.`, `${all}のリコールなどを載せています。`), button(enter + ' →', () => goTo(code ? 'code' : 'year')));
     return;
   }
   // To the field that decides in this case.
   const field = { 'no-profile': 'vehicleName', 'unknown-market': 'market', 'other-market': 'market', 'outside-years': 'year' }[result.status] ?? (result.profile.variants.length > 1 ? 'code' : 'year');
-  show('', button(t('Change the inputs →', '入力を直す →'), () => goTo(field)));
+  show(narrowed.trim(), button(t('Change the inputs →', '入力を直す →'), () => goTo(field)));
 }
 
 // A car that was typed and is in the list: with the code and the year that the reader has typed already.
@@ -183,10 +185,10 @@ function lookup(result) {
   $('lookup').append(box);
 }
 
-// One line for each attached entry; it leads to the card further down. The page of the car has the other ones too. A title that names
-// exactly this car needs its name no second time: the heading above has it.
+// One line for each attached entry; it leads to the card further down. The page of the car has the other ones too. What can happen comes
+// first, then the cars; a title that names exactly this car needs its name no second time: the heading above has it.
 function overview(result) {
-  const car = result.profile?.label[lang], short = title => [' — ', 'の'].reduce((text, next) => text.startsWith(car + next) ? text.slice((car + next).length) : text, title);
+  const car = result.profile?.label[lang];
   $('overview').replaceChildren();
   if (!result.references.length) return;
   const box = element('nav', undefined, 'workflow-checklist');
@@ -197,7 +199,9 @@ function overview(result) {
   for (const entry of result.references) {
     const jump = element('a');
     jump.href = '#' + entry.id;
-    jump.append(element('strong', noticeName(entry, lang)), ' ' + short(entry.localized[lang].title));
+    const [cars, event] = entry.localized[lang].title.split(' — ');
+    jump.append(element('strong', noticeName(entry, lang)), ' ' + event);
+    if (cars !== car) jump.append(element('small', cars));
     const item = element('li');
     item.append(jump);
     list.append(item);
@@ -285,7 +289,7 @@ function generate({ instantly = false } = {}) {
     $('selection-status').replaceChildren(...current.notes.filter(note => note !== current.hint).map(note => element('p', note)),
       ...(current.page && !current.references.length ? [pageLink(current.page)] : []));
     const count = current.references.length, omittedCount = current.omitted?.length ?? 0;
-    $('reference-count').textContent = count ? t(`${count} reviewed reference${count > 1 ? 's' : ''}`, `確認済み資料 ${count}件`) +
+    $('reference-count').textContent = count ? t(`${count} notice${count > 1 ? 's' : ''}`, `リコールなど ${count}件`) +
       (omittedCount ? t(`, and ${omittedCount} for other codes or years`, `（ほかに、別の型式・年の${omittedCount}件）`) : '') : '';
     scope(current, values);
     lookup(current);
@@ -324,7 +328,7 @@ $('copy-checklist').addEventListener('click', async () => {
   if (!current) return;
   try {
     await navigator.clipboard.writeText(selectedChecklist());
-    say(t('Checklist copied. Paste it into a note or a message. Before you send it, check that it holds no name or chassis number.',
+    say(t('Checklist copied. Paste it into a note or a message. Before you send it, check that it contains no names or chassis numbers.',
       'チェックリストをコピーしました。メモやメールに貼り付けて使えます。人に送る前に、名前や車台番号が入っていないか確かめてください。'));
   } catch { selectText('checklist-details', 'checklist-output'); }
 });
@@ -332,7 +336,7 @@ $('copy').addEventListener('click', async () => {
   if (!current) return;
   try {
     await navigator.clipboard.writeText(current.text);
-    say(t('Copied. Open ChatGPT, Claude or another AI, paste it and send. First check that it holds no name or chassis number.',
+    say(t('Copied. Open ChatGPT, Claude or another AI, paste it and send. First check that it contains no names or chassis numbers.',
       'コピーしました。ChatGPTやClaudeなどを開き、貼り付けて送信してください。先に、名前や車台番号が入っていないか確かめてください。'));
   } catch { selectText('prompt-details', 'output'); }
 });
@@ -346,18 +350,18 @@ function downloadText(content, name, type) {
 $('download-checklist').addEventListener('click', () => {
   if (!current) return;
   downloadText(selectedChecklist(), `vehicle-checklist-${current.profile?.id ?? 'custom'}-${lang}.txt`, 'text/plain;charset=utf-8');
-  say(t('The checklist is being saved. Before you pass it on, check that it holds no name or chassis number.', 'チェックリストを保存しています。人に渡す前に、名前や車台番号が入っていないか確かめてください。'));
+  say(t('The checklist is being saved. Before you pass it on, check that it contains no names or chassis numbers.', 'チェックリストを保存しています。人に渡す前に、名前や車台番号が入っていないか確かめてください。'));
 });
 $('download').addEventListener('click', () => {
   if (!current) return;
   downloadText(current.text, `vehicle-brief-${current.profile?.id ?? 'custom'}-${lang}.md`, 'text/markdown;charset=utf-8');
-  say(t('The question is being saved. Before you give it to an AI, check that it holds no name or chassis number.', 'AIへの質問文を保存しています。AIに渡す前に、名前や車台番号が入っていないか確かめてください。'));
+  say(t('The question is being saved. Before you give it to an AI, check that it contains no names or chassis numbers.', 'AIへの質問文を保存しています。AIに渡す前に、名前や車台番号が入っていないか確かめてください。'));
 });
 $('share').addEventListener('click', async () => {
   const url = shareURL(data, input());
   $('share-value').value = url;
   $('share-value').hidden = false;
-  const holds = t('It holds only the car, the goal and where it was sold, not the year, the model code or what you wrote.', '入っているのは車種・目的・売られた国だけです。製造年・型式や、書いた内容は入っていません。');
+  const holds = t('It contains only the car, the goal and where it was sold, not the year, the model code or what you wrote.', '入っているのは車種・目的・売られた国だけです。製造年・型式や、書いた内容は入っていません。');
   try {
     await navigator.clipboard.writeText(url);
     say(t('Link copied. ', 'リンクをコピーしました。') + holds);
@@ -367,6 +371,13 @@ $('share').addEventListener('click', async () => {
   }
 });
 $('print').addEventListener('click', () => window.print());
+// The other language starts with the same car, goal, code and year: a seller can then read the checklist in Japanese. The code and the year
+// stand behind the # only until the other page has read them. What was written stays on this page.
+for (const other of document.querySelectorAll('a[hreflang][href*="vehicle-brief"]')) other.addEventListener('click', () => {
+  const values = data && !sample ? input() : {}, listed = values.chosen && values.vehicle;
+  other.search = listed ? new URL(shareURL(data, values)).search : '';
+  other.hash = listed ? new URLSearchParams({ code: values.code, year: values.year }).toString() : '';
+});
 function clear() {
   form.reset(); variants(); current = null; checklistWithoutNotes = undefined; sample = marketAssumed = false;
   $('omit-notes').checked = false;
@@ -417,6 +428,13 @@ try {
   $('market').value = preset.market;
   variants();
   assumeMarket();
+  const handed = new URLSearchParams(window.location.hash.slice(1));
+  if (handed.has('code')) {
+    $('code').value = handed.get('code');
+    if ($('code').selectedIndex < 0) $('code').selectedIndex = 0;
+    if (/^\d{4}$/.test(handed.get('year'))) $('year').value = handed.get('year');
+    history.replaceState(null, '', window.location.pathname + window.location.search);
+  }
   $('generate').disabled = false;
   for (const button of document.querySelectorAll('[data-demo]')) button.disabled = false;
   hush();

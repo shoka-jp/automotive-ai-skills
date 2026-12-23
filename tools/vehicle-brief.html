@@ -24,7 +24,7 @@ locale: en_US
 <div class="brief-shell">
   <header class="brief-nav">
     <a class="wordmark" href="{{ '/' | relative_url }}"><span class="tick">▮</span> Automotive AI Skills</a>
-    <nav aria-label="English + Japanese">
+    <nav aria-label="English and Japanese">
       <a href="vehicle-brief.ja.html" hreflang="ja">日本語</a>
       <a class="star-link" target="_blank" rel="noopener noreferrer" href="https://github.com/shoka-jp/automotive-ai-skills">☆ Star on GitHub</a>
     </nav>
@@ -34,7 +34,7 @@ locale: en_US
       <div>
         <h1 id="brief-title">Make a checklist</h1>
         <p class="lead">Choose a car and a goal. You get its recalls and what to ask the seller or the workshop, and a question to paste into ChatGPT, Claude or another AI. It works for cars that are not in the list, too.</p>
-        <div class="trust-row"><span>Free, no account</span><span>Inputs stay in this page</span><span>English + Japanese</span></div>
+        <div class="trust-row"><span>Free, no account</span><span>Your input stays on this page</span><span>English and Japanese</span></div>
       </div>
       <div class="brief-spec"><strong>06</strong>sets of questions<br>for any vehicle</div>
     </section>
@@ -54,10 +54,10 @@ locale: en_US
           <div class="field-pair">
             <div class="field" id="profile-code"><label for="code">Model code <span class="optional">optional</span></label><select id="code" name="code" aria-describedby="code-hint"></select><small id="code-hint">On the registration (型式)</small></div>
             <div class="field" id="custom-code" hidden><label for="customCode">Model code <span class="optional">optional</span></label><input id="customCode" name="customCode" maxlength="24" autocapitalize="characters" spellcheck="false" placeholder="e.g. ZVW30" aria-describedby="custom-code-hint"><small id="custom-code-hint">On the registration (型式)</small></div>
-            <div class="field"><label for="year">Year built <span class="optional">optional</span></label><input id="year" name="year" type="number" inputmode="numeric" min="1900" max="2100" step="1" placeholder="2019" aria-describedby="year-hint"><small id="year-hint">If unknown, the year of first registration. The year before is also considered.</small></div>
+            <div class="field"><label for="year">Year built <span class="optional">optional</span></label><input id="year" name="year" type="number" inputmode="numeric" min="1900" max="2100" step="1" placeholder="2019" aria-describedby="year-hint"><small id="year-hint">If unknown, enter the year of first registration. The year before is checked too.</small></div>
           </div>
           <div class="field"><label for="context">Engine, mileage &amp; history <span class="optional">optional</span></label><textarea id="context" name="context" maxlength="1000" rows="2" placeholder="Only details you know; leave unknowns blank."></textarea></div>
-          <div class="field"><label for="concern">What needs checking? <span class="optional">optional</span></label><textarea id="concern" name="concern" maxlength="2000" rows="3" placeholder="e.g. The seller says all recalls are done, but I have no completion record."></textarea></div>
+          <div class="field"><label for="concern">What needs checking? <span class="optional">optional</span></label><textarea id="concern" name="concern" maxlength="2000" rows="3" placeholder="e.g. The seller says that all recalls are done, but has no record of the work."></textarea></div>
           <button id="generate" class="brief-button primary full" type="submit" disabled>Make my checklist →</button>
           <button id="clear-inputs" class="reset-button" type="button">Clear inputs</button>
           <p class="privacy-note">Do not enter VIN/chassis numbers, names or contact details. This page does not automatically send or save form input. Choosing Save creates a file on your device. Pasting into an AI is your choice.</p>
@@ -98,6 +98,7 @@ locale: en_US
             <h3 id="workflow-title">Questions for this visit</h3>
             <p>Take these to a viewing or workshop, with no AI needed. They are questions to discuss, not inspection findings or a safety assessment.</p>
             <ol id="workflow-checks" class="check-list"></ol>
+            <a hreflang="ja" href="vehicle-brief.ja.html">Show the seller this checklist in Japanese →</a>
             <a id="workflow-link">Read the full workflow →</a>
           </section>
           <div id="references"></div>

@@ -80,11 +80,12 @@ details { font-size: 14px; } summary { cursor: pointer; color: var(--blue); font
 .workflow-checklist > p { margin: 0 0 12px; font-size: 13px; color: var(--ink-soft); }
 .workflow-checklist .check-list { font-size: 14px; line-height: 1.7; }
 .workflow-checklist li { padding: 6px 0; }
-.workflow-checklist > a { font-size: 14px; }
+.workflow-checklist > a { display: block; padding: 4px 0; font-size: 14px; }
 .official-lists > p > a { display: inline-block; padding: 4px 6px; font-size: 14px; }
 .recall-lookup > a { display: block; padding: 6px 0; font-size: 15px; font-weight: 650; line-height: 1.5; }
 #overview a { display: block; color: var(--ink-soft); text-decoration: none; }
 #overview strong { color: var(--blue); text-decoration: underline; }
+#overview small { display: block; color: var(--grease); font-size: 13px; line-height: 1.5; }
 #overview p a { font-size: 14px; color: var(--blue); text-decoration: underline; }
 #share-value { margin: 8px 0; }
 /* The message for screen readers is always there. What everybody has to see stands at the lower edge of the screen (.shown), and

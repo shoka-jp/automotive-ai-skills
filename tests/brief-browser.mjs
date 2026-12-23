@@ -273,7 +273,7 @@ try {
     assert.doesNotMatch(small[0], /3580|3769|4594|4595/);
     assert.equal(small[1], (lang === 'ja' ? 'この資料のほかの届出（別の車や製造時期が対象）：' : 'Other notices in this entry, for other cars or build dates: ') + '3580, 3769, 4594, 4595');
     // Whoever does not know the production year may enter the year of first registration.
-    assert.match(await page.locator('#year-hint').textContent(), lang === 'ja' ? /不明なら初度登録年でも可/ : /If unknown, the year of first registration/);
+    assert.match(await page.locator('#year-hint').textContent(), lang === 'ja' ? /不明なら初度登録年でも可/ : /If unknown, enter the year of first registration/);
     // In the year after its last build year a notice stays, and its line and its card say up to when its cars were built.
     await page.fill('#year', '2009');
     await page.click('#generate');
@@ -450,7 +450,20 @@ try {
       await visit.fill('#year', '2016');
       await make.tap();
       assert.equal(await visit.locator('.reference-card').count(), cardsFor('voxy-noah-esquire-80', 'ZWR80G', '2016'));
-      assert.equal(await narrow.textContent(), ja ? '入力を直す →' : 'Change the inputs →');
+      assert.equal(await visit.locator('#result-scope').textContent(), ja ? 'ZWR80G・2016年に絞り込みました。 入力を直す →' : 'Narrowed down to ZWR80G, 2016. Change the inputs →');
+      // The other language opens the same checklist, for a seller who reads Japanese. The address keeps neither the code nor the year.
+      for (const other of await visit.locator('a[hreflang]').all()) {
+        const here = visit.url();
+        await other.evaluate(node => node.click());
+        await visit.waitForFunction(from => location.href !== from && !document.getElementById('result')?.hidden && !location.hash, here);
+        assert.equal(await visit.locator('html').getAttribute('lang'), ja ? 'en' : 'ja');
+        assert.deepEqual([await visit.inputValue('#vehicle'), await visit.inputValue('#code'), await visit.inputValue('#year')], ['voxy-noah-esquire-80', 'ZWR80G', '2016']);
+        assert.equal(await visit.locator('.reference-card').count(), cardsFor('voxy-noah-esquire-80', 'ZWR80G', '2016'));
+        assert.ok(!/ZWR80G|2016/.test(visit.url()), 'the address');
+        await open('?vehicle=voxy-noah-esquire-80&task=buy&market=Japan');
+        await visit.selectOption('#code', 'ZWR80G');
+        await visit.fill('#year', '2016');
+      }
       // Back from a card returns to its line, also in a checklist that the link has opened.
       await open('?vehicle=nbox&task=buy&market=Japan');
       const line = visit.locator('#overview li a').nth(1);
