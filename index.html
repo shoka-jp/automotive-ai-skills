@@ -38,18 +38,7 @@ description: >-
   {% include theme-init.html %}
 </head>
 <body>
-  <header class="shell-header">
-    <div class="bar">
-      <a class="wordmark" href="{{ '/' | relative_url }}"><span class="tick">▮</span> Automotive AI Skills</a>
-      <nav class="shell-nav" aria-label="{{ site.data.menu.en.label }}">
-        {%- for link in site.data.menu.en.menu %}
-        <a href="{{ link.url | relative_url }}">{{ link.text }}</a>
-        {%- endfor %}
-        <a href="https://github.com/shoka-jp/automotive-ai-skills">GitHub</a>
-        {% include theme-toggle.html %}
-      </nav>
-    </div>
-  </header>
+  {% include site-header.html lang='en' %}
 
   <div class="landing">
     <section class="hero">

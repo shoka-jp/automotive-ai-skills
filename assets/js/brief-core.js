@@ -89,7 +89,7 @@ export function selectReferences(data, input) {
   for (const id of profile.entry_ids) {
     const entry = data.entries[id], found = applying(profile, entry, code, year);
     // A reference that is left out is named with all the notices that have a row for this vehicle.
-    if (found) references.push({ ...entry, ...found });
+    if (found) references.push({ ...entry, ...found, cars: carsOf(profile, entry, code, year) });
     else omitted.push({ ...entry, ...applying(profile, entry) });
   }
   return { status: 'candidate', profile, references: references.sort(seriousAndNewFirst), omitted: omitted.sort(seriousAndNewFirst) };
@@ -117,6 +117,19 @@ function applying(profile, entry, code, year) {
     return match ? [{ id, filed: entry.filed[id], ...match }] : [];
   });
   return notices.length ? { notices: notices.sort((a, b) => newestFirst(a.filed, b.filed)) } : null;
+}
+
+// For which cars of the profile a reference counts, as far as the reader has not said it: the build years, and the codes if it is not for all.
+function carsOf(profile, entry, code, year) {
+  const rows = (profile.entry_windows?.[entry.id] ?? profile.variants).filter(row => !code || row.code === code), years = [];
+  for (const [first, last] of rows.map(row => row.years).sort((a, b) => a[0] - b[0])) {
+    const before = years.at(-1);
+    if (before && first <= before[1] + 1) before[1] = Math.max(before[1], last); else years.push([first, last]);
+  }
+  const all = [...new Set(profile.variants.map(v => v.code))], some = all.filter(own => rows.some(row => row.code === own));
+  const hybrids = all.filter(own => profile.variants.some(v => v.code === own && v.version === 'hybrid')), same = codes => codes.length === some.length && codes.every(own => some.includes(own));
+  const partly = !code && some.length < all.length;
+  return { years: year ? null : years, codes: partly ? some : null, version: !partly ? null : same(hybrids) ? 'hybrids' : same(all.filter(own => !hybrids.includes(own))) ? 'not-hybrids' : null };
 }
 
 // ISO dates compare as text. A reference without a notice number has no date and comes last within its severity;
@@ -208,7 +221,7 @@ function recallLookup(data, { profile }, input, lang) {
   const answer = maker?.suspended ? [t.suspended.replace('DATE', day(maker.suspended)).replace('CHECKED', day(maker.checked))]
     : [...(maker?.done ? [t.kinds.replace('YEAR', maker.campaigns.slice(0, 4))] : []),
       maker && !maker.done ? t.open_only : t.done.replace('DONE', maker?.done ?? '実施済'), ...(maker ? [] : [t.some_open_only]), t.nothing];
-  return { title: t.title, links, phone: maker?.phone ? { label: t.phone, number: maker.phone } : null, notes: [answer.join(ja ? '' : ' '), t.private] };
+  return { title: t.title, links, phone: maker?.phone ? { label: t.phone, number: maker.phone } : null, notes: [answer.join(ja ? '' : ' '), t.private], suspended: Boolean(maker?.suspended) };
 }
 
 // The transport ministry's own list of notices for each model code, whether or not this project covers the car.
@@ -234,6 +247,7 @@ export const messages = {
     'built-up-to': 'for cars built in YEAR or earlier', 'other-notices': 'Other notices in this entry, for other cars or build dates',
     'year-before': 'If YEAR is the year of registration, the car may have been built in BEFORE. That is why notices for cars built in BEFORE or earlier are listed. Ask when the car was built, or have the chassis number checked.',
     'enter-code': 'If you know the model code, enter it: the checklist can then also have notices for cars built in YEAR or earlier.',
+    hybrids: 'hybrids', 'not-hybrids': 'not the hybrids', 'some-codes': 'some model codes',
     details: 'The full entry linked below each one tells which cars and build dates it covers and describes the problem.',
     official: 'Official recall list (Japanese)',
     'official-note': 'The transport ministry lists recalls and improvement measures for cars sold in Japan. Wait until rows appear or the page says 該当するリコール届出情報はありません (nothing found); before that it shows 0 件 (0 results). Check the model name in each row, because other vehicles with a similar code appear too. In the notice number, リ stands for a recall and 改 for an improvement measure. The first page shows ten rows, and recent notices may still be missing. Nothing found does not mean that there is no recall.',
@@ -260,6 +274,7 @@ export const messages = {
     'built-up-to': 'YEAR年までに製造された車が対象', 'other-notices': 'この資料のほかの届出（別の車や製造時期が対象）',
     'year-before': 'YEAR年が初度登録年なら、BEFORE年に製造された車かもしれません。そのため、BEFORE年までに製造された車が対象のものも載せています。いつ製造された車かを尋ねるか、車台番号で対象かどうかを確認してもらってください。',
     'enter-code': '型式が分かれば入力してください。YEAR年までに製造された車が対象の届出も載せられる場合があります。',
+    hybrids: 'ハイブリッド車', 'not-hybrids': 'ハイブリッド車以外', 'some-codes': '一部の型式',
     details: '対象の車と製造期間、問題の詳しい内容は、それぞれの「全文」のリンク先にあります。',
     official: '公式のリコール一覧',
     'official-note': '日本で販売された車のリコールと改善対策は、国土交通省の一覧で確認できます。表が出るか「該当するリコール届出情報はありません」と出るまで待ってください（それまでは「0 件」と表示されます）。似た型式の別の車も載るので、通称名（車名）を確かめてください。届出番号の「リ」はリコール、「改」は改善対策です。1ページ目は10件までで、最近の届出はまだ載っていないことがあります。見つからなくても、リコールがないとは言えません。',
@@ -317,6 +332,19 @@ const NOTICE_KINDS = {
   en: { recall: 'Recall', improvement_measure: 'Improvement measure', service_campaign: 'Service campaign', warranty_extension: 'Warranty extension', manufacturer_specification: 'Manufacturer information' },
   ja: { recall: 'リコール', improvement_measure: '改善対策', service_campaign: 'サービスキャンペーン', warranty_extension: '保証期間延長', manufacturer_specification: 'メーカー資料' },
 };
+
+/** 「2019年製、ハイブリッド車以外」, "built 2020–2021, hybrids": empty when the reader has entered the code and the year. */
+export function coverage({ cars: { years, codes, version } }, lang) {
+  const ja = lang === 'ja', span = ([first, last]) => first === last ? first : first + (ja ? '〜' : '–') + last;
+  return [...(years ? [ja ? years.map(span).join('・') + '年製' : 'built ' + years.map(span).join(', ')] : []),
+    ...(codes ? [version ? messages[lang][version] : codes.length > 4 ? messages[lang]['some-codes'] : codes.join(ja ? '・' : ', ')] : [])].join(ja ? '、' : ', ');
+}
+
+/** What can happen, without the cars: the title of an entry names the cars, then " — ", then the event (scripts/build_car_pages.py). */
+export function whatHappens(title) {
+  const event = title.slice(title.indexOf(' — ') + 3);
+  return event[0].toUpperCase() + event.slice(1);
+}
 
 /** The heading of the overview names the order that is true for this car. Most cars have only equally serious entries. */
 export function overviewTitle(references, lang) {

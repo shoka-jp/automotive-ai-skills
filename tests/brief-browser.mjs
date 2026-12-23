@@ -4,7 +4,7 @@ import { readFile, mkdir } from 'node:fs/promises';
 import { resolve, extname } from 'node:path';
 import { createRequire } from 'node:module';
 import assert from 'node:assert/strict';
-import { makeBrief, messages, selectReferences } from '../assets/js/brief-core.js';
+import { coverage, makeBrief, messages, selectReferences } from '../assets/js/brief-core.js';
 const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const root = resolve(process.argv[2] || '_site');
@@ -56,6 +56,10 @@ try {
     loadedVersions.clear();
     await page.goto(base + `tools/vehicle-brief${lang === 'ja' ? '.ja' : ''}.html`);
     await page.locator('[data-demo=nbox]').waitFor({ state: 'visible' });
+    // The menu of the site and the links to the other languages, as on the other pages.
+    assert.equal(await page.locator('.shell-nav').getByRole('link', { name: lang === 'ja' ? '車種別のリコール' : 'Recalls by car', exact: true }).count(), 1);
+    assert.deepEqual(await page.locator('.doc-langs a').evaluateAll(links => links.map(a => [a.hreflang, a.getAttribute('aria-current'), a.href.split('/').pop()])),
+      [['en', lang === 'en' ? 'page' : null, 'vehicle-brief.html'], ['ja', lang === 'ja' ? 'page' : null, 'vehicle-brief.ja.html']]);
     await page.waitForFunction(() => !document.querySelector('[data-demo=nbox]').disabled);
     await page.setViewportSize({ width: 390, height: 844 });
     await page.click('[data-demo=nbox]');
@@ -82,6 +86,10 @@ try {
       [makers.Honda.phone, 'tel:' + makers.Honda.phone.replaceAll('-', ''), '']]);
     const step = await page.locator('#lookup').textContent();
     for (const words of [texts[lang].title, texts[lang].nothing, texts[lang].private]) assert.ok(step.includes(words), words);
+    // What an answer means opens from one line. The line itself says that nothing found is no proof.
+    assert.deepEqual(await page.locator('#lookup details').evaluateAll(nodes => nodes.map(node => [node.open, node.querySelector('summary').textContent])),
+      [[false, lang === 'ja' ? '結果の読み方（何も出なくても、リコールがない証明にはなりません）' : 'How to read the answer (nothing found is no proof that there is no recall)']]);
+    assert.ok(await page.locator('#lookup').getByText(texts[lang].private).isVisible(), 'where to enter the number');
     assert.equal(await page.getByRole('region', { name: await page.locator('#lookup h3').textContent() }).count(), 1, 'A screen reader names the box');
     assert.deepEqual(await page.locator('#lookup, #overview, #workflow-checks, #references').evaluateAll(nodes => nodes.map(node => node.id)), ['lookup', 'overview', 'workflow-checks', 'references']);
     assert.ok((await page.locator('#output').inputValue()).includes('5613'));
@@ -167,7 +175,7 @@ try {
     await page.emulateMedia({ media: 'print' });
     assert.equal(await page.locator('#print-output').textContent(), sharedChecklist);
     // Only the text of the checklist is printed, even with the box for saving open.
-    assert.deepEqual(await page.locator('main *').evaluateAll(nodes => nodes.filter(node => !node.children.length && node.textContent.trim() && node.checkVisibility()).map(node => node.id)), ['print-output']);
+    assert.deepEqual(await page.locator('body *').evaluateAll(nodes => nodes.filter(node => !node.children.length && node.textContent.trim() && node.checkVisibility()).map(node => node.id)), ['print-output']);
     await page.emulateMedia({ media: 'screen' });
     await page.click('#copy');
     assert.equal(await page.evaluate(() => navigator.clipboard.readText()), fullPrompt);
@@ -236,11 +244,15 @@ try {
       assert.ok(!(await page.locator('#workflow-link').getAttribute('href')).includes('undefined'));
     }
     assert.equal(questionSets.size, 6);
+    // The samples stand where the checklist comes, as long as there is none.
+    assert.equal(await page.locator('#samples').isVisible(), false);
+    await page.click('#clear-inputs');
     await page.click('[data-demo=serena]');
     assert.ok((await page.locator('#output').inputValue()).includes('5268'));
     await page.fill('#year', '2014');
     await page.click('#generate');
     assert.equal(await page.locator('.reference-card').count(), 0);
+    await page.click('#clear-inputs');
     await page.click('[data-demo=cx5]');
     assert.ok((await page.locator('#output').inputValue()).includes('3997'));
     // A code with two production windows is offered once. In the year after the first window, the car may have been built the year before.
@@ -381,6 +393,7 @@ try {
       await open('');
       assert.equal(await message.getAttribute('role'), 'status');
       await quiet('nothing to say when the page is ready');
+      assert.ok(await inView(visit.locator('#vehicle')), 'the first field is on the first screen');
       assert.equal(await visit.locator('#market').inputValue(), 'unknown');
       await visit.selectOption('#vehicle', 'prius-50');
       assert.equal(await visit.locator('#market').inputValue(), 'Japan');
@@ -481,18 +494,35 @@ try {
       assert.deepEqual(await visit.locator(parts.map(id => '#' + id).join()).evaluateAll(nodes => nodes.map(node => node.id)), parts);
       // 6. The theme of the site, and nothing too small to read: an iPhone zooms into a field below 16px.
       assert.equal(await visit.locator('html').getAttribute('data-theme'), 'dark');
-      await visit.locator('details').evaluateAll(nodes => nodes.forEach(node => { node.open = true; }));
+      for (const theme of ['light', 'dark']) {
+        await visit.locator('.theme-toggle').tap();
+        assert.equal(await visit.locator('html').getAttribute('data-theme'), theme, 'the button of the menu');
+      }
+      const readable = async () => {
+        await visit.locator('details').evaluateAll(nodes => nodes.forEach(node => { node.open = true; }));
+        // The menu has the size that it has on every page.
+        const sizes = await visit.evaluate(() => [...document.querySelectorAll('.brief-shell *')].filter(node => node.checkVisibility() && ([...node.childNodes].some(child => child.nodeType === 3 && child.textContent.trim()) || node.matches('input, select, textarea')))
+          .map(node => [node.matches('input:not([type=checkbox]), select, textarea') ? 'field' : 'text', parseFloat(getComputedStyle(node).fontSize), node.id || node.className || node.textContent.trim().slice(0, 30)]));
+        assert.ok(sizes.length > 60);
+        assert.deepEqual(sizes.filter(([kind, size]) => size < (kind === 'field' ? 16 : 13)), []);
+      };
+      await readable();
+      await visit.locator('.fold-note button').tap();
+      await readable();
       await visit.selectOption('#vehicle', 'other');
       await make.tap();
       await visit.locator('#empty').evaluate(node => { node.hidden = false; });
-      const sizes = await visit.evaluate(() => [...document.querySelectorAll('body *')].filter(node => node.checkVisibility() && ([...node.childNodes].some(child => child.nodeType === 3 && child.textContent.trim()) || node.matches('input, select, textarea')))
-        .map(node => [node.matches('input:not([type=checkbox]), select, textarea') ? 'field' : 'text', parseFloat(getComputedStyle(node).fontSize), node.id || node.className || node.textContent.trim().slice(0, 30)]));
-      assert.ok(sizes.length > 60);
-      assert.deepEqual(sizes.filter(([kind, size]) => size < (kind === 'field' ? 16 : 13)), []);
+      await readable();
       await visit.emulateMedia({ media: 'print' });
       assert.deepEqual(await visit.locator('#print-output').evaluate(node => [getComputedStyle(node).color, getComputedStyle(node).backgroundColor]), ['rgb(0, 0, 0)', 'rgb(255, 255, 255)'], 'the dark theme is not for paper');
       await visit.emulateMedia({ media: 'screen' });
 
+      // A lookup that is out of service says so without another tap.
+      await visit.route('**/vehicle-brief.json*', route => route.fulfill({ json: { ...data, recall_lookups: { ...data.recall_lookups, makers: { ...makers, Honda: { ...makers.Honda, suspended: '2026-12-20' } } } } }));
+      await open('?vehicle=nbox&task=buy&market=Japan');
+      assert.ok(await visit.locator('#lookup').getByText(ja ? 'この検索は2026年12月20日から止まっています' : 'This lookup has been out of service since 2026-12-20').isVisible());
+      assert.equal(await visit.locator('#lookup details').count(), 0);
+      await visit.unroute('**/vehicle-brief.json*');
       // 2. When the data cannot be loaded, the page says so where everybody sees it, and it stays there.
       await visit.route('**/vehicle-brief.json*', route => route.abort());
       await visit.goto(base + `tools/vehicle-brief${ja ? '.ja' : ''}.html`);
@@ -500,6 +530,126 @@ try {
       await says(ja ? /^資料を読み込めませんでした。/ : /^The references could not be loaded\./, 'not loaded');
       await visit.clock.fastForward(60000);
       await says(ja ? /^資料を読み込めませんでした。/ : /^The references could not be loaded\./, 'still not loaded');
+      assert.deepEqual(errors, []);
+    } finally {
+      await phone.close();
+    }
+  }
+  // More than two references are folded on the screen. The list says number, date and what can happen; each line opens its card with the rest.
+  for (const lang of ['en', 'ja']) {
+    const phone = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    try {
+      const own = await phone.newPage(), ja = lang === 'ja', car = 'voxy-noah-esquire-80';
+      own.on('pageerror', e => errors.push(e.message));
+      // Once like a browser that does not know hidden="until-found": there it hides an element like any other value.
+      if (ja) await own.addInitScript(() => {
+        const { setAttribute } = Element.prototype;
+        Element.prototype.setAttribute = function (name, value) { return setAttribute.call(this, name, value === 'until-found' ? '' : value); };
+      });
+      const lines = own.locator('#overview li a'), cards = own.locator('.reference-card'), close = own.locator('.reference-card:visible').getByRole('button', { name: ja ? '閉じる' : 'Close' });
+      const open = async (vehicle, card = '') => {
+        await own.goto('about:blank');
+        await own.goto(`${base}tools/vehicle-brief${ja ? '.ja' : ''}.html?vehicle=${vehicle}&task=buy&market=Japan${card && '#' + card}`);
+        await own.locator('#result').waitFor({ state: 'visible' });
+      };
+      // The cards on the screen, the lines that say so to a screen reader, and the page address agree.
+      const shows = async (name, ...which) => {
+        assert.deepEqual(await cards.evaluateAll(list => list.flatMap((card, i) => card.checkVisibility() ? [i] : [])), which, name);
+        assert.deepEqual(await lines.evaluateAll(list => list.flatMap((line, i) => line.getAttribute('aria-expanded') === 'true' ? [i] : [])), which, `${name}: aria-expanded`);
+      };
+      const atCard = which => own.waitForFunction(i => {
+        const card = document.querySelectorAll('.reference-card')[i], { top } = card.getBoundingClientRect();
+        return document.activeElement === card && location.hash === '#' + card.id && top >= -1 && top < 60;
+      }, which, { timeout: 5000 });
+      const atLine = async which => {
+        await returned(own, which);
+        await own.waitForFunction(i => {
+          const { top, bottom } = document.querySelectorAll('#overview li a')[i].getBoundingClientRect();
+          return !location.hash && top >= 0 && bottom <= innerHeight;
+        }, which, { timeout: 5000 });
+      };
+      await open(car);
+      const { references } = selectReferences(data, { vehicle: car, market: 'Japan', chosen: true }), all = references.map((_, i) => i);
+      assert.ok(all.length > 4);
+      await shows('at first');
+      assert.deepEqual(await lines.evaluateAll(list => list.map(line => line.getAttribute('aria-expanded'))), all.map(() => 'false'));
+      // Closed: what a buyer needs to decide. The copied, saved and printed texts have everything.
+      const [page1, full, ai] = [await own.locator('#result').innerText(), await own.locator('#checklist-output').inputValue(), await own.locator('#output').inputValue()];
+      for (const entry of references) {
+        const { title, checks } = entry.localized[lang];
+        for (const words of [title.split(' — ')[1].slice(1), coverage(entry, lang), ...entry.notices.map(notice => notice.id)]) assert.ok(page1.includes(words), words);
+        for (const check of checks) assert.ok(!page1.includes(check) && full.includes(check) && ai.includes(check), check);
+      }
+      if (!ja) assert.deepEqual(await own.locator('.fold').evaluateAll(list => list.map(box => [box.hidden, getComputedStyle(box).display])), all.map(() => ['until-found', 'block']), 'the search of the browser finds the text');
+      // A line opens its card, and "Back" closes it and returns to the line.
+      await lines.nth(1).tap();
+      await atCard(1);
+      await shows('a line opens its card', 1);
+      await own.goBack();
+      await atLine(1);
+      await shows('closed by "Back"');
+      await own.goForward();
+      await atCard(1);
+      await shows('and forward again', 1);
+      await own.goBack();
+      await atLine(1);
+      // In a new tab the card is open there, and nothing changes here.
+      const [tab] = await Promise.all([phone.waitForEvent('page'), lines.nth(2).click({ modifiers: ['ControlOrMeta'] })]);
+      await shows('another tab');
+      assert.ok(tab.url().endsWith('#' + references[2].id), tab.url());
+      await tab.close();
+      // The same with the keyboard, and with the button of the card.
+      await lines.nth(2).focus();
+      await own.keyboard.press('Enter');
+      await atCard(2);
+      await own.keyboard.press('Tab');
+      assert.ok(await close.first().evaluate(button => document.activeElement === button), 'the next stop is the button that closes the card');
+      await own.keyboard.press('Enter');
+      await atLine(2);
+      await shows('closed by its button');
+      // However many cards somebody opens, one is open, and the list is one step back.
+      const steps = await own.evaluate(() => history.length);
+      for (const which of [0, 4, 3]) {
+        await lines.nth(which).tap();
+        await atCard(which);
+        await shows('one after the other', which);
+      }
+      assert.equal(await own.evaluate(() => history.length), steps);
+      assert.equal(await close.count(), 2);
+      await close.last().tap();
+      await atLine(3);
+      await shows('closed at its end');
+      // The search of the browser opens a card and tells the page.
+      await own.locator('.fold').nth(4).evaluate(box => box.dispatchEvent(new Event('beforematch')));
+      await shows('found', 4);
+      await close.first().tap();
+      await atLine(4);
+      // Somebody comes to a card from another page.
+      await open(car, references[3].id);
+      await atCard(3);
+      await shows('from outside', 3);
+      await close.first().tap();
+      await atLine(3);
+      await shows('closed again');
+      assert.match(own.url(), /market=Japan$/, 'without the card, so that it stays closed when the page is loaded again');
+      // All at once: they stay open.
+      await own.locator('.fold-note button').tap();
+      assert.ok(await cards.first().evaluate(card => document.activeElement === card));
+      assert.equal(await own.locator('.fold-note').count(), 0);
+      await lines.nth(1).tap();
+      await atCard(1);
+      await own.goBack();
+      await atLine(1);
+      await shows('all open', ...all);
+      // One or two references are open, and there is nothing to close.
+      const few = data.profiles.map(({ id }) => id).filter(id => selectReferences(data, { vehicle: id, market: 'Japan', chosen: true }).references.length === 2);
+      await open(few[0]);
+      assert.deepEqual(await cards.evaluateAll(list => list.map(card => card.checkVisibility())), [true, true], few[0]);
+      assert.deepEqual([await close.count(), await own.locator('.fold-note').count(), await own.locator('[aria-expanded]').count()], [0, 0, 0]);
+      await lines.nth(1).tap();
+      await atCard(1);
+      await own.goBack();
+      await atLine(1);
       assert.deepEqual(errors, []);
     } finally {
       await phone.close();
@@ -684,7 +834,7 @@ try {
       await page.click('#generate');
       const attached = await page.locator('.reference-card').evaluateAll(list => list.map(card => card.id));
       assert.deepEqual(attached.sort(), cards.sort(), `${vehicle}: the checklist has all ${cards.length} cards of the page`);
-      const back = page.locator('#overview p a');
+      const back = page.locator('#references > p a');
       assert.match(await back.evaluate(node => getComputedStyle(node).textDecorationLine), /underline/, 'it looks like a link');
       await back.click();
       await page.waitForURL(`${base}cars/${vehicle}${suffix}`);

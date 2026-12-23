@@ -6,7 +6,7 @@ const assetURL = path => {
   if (version) url.searchParams.set('v', version);
   return url.href;
 };
-const { detailsFor, listedName, localDate, makeBrief, messages, noticeKind, noticeName, noticeNumbers, otherNotices, overviewTitle, readPreset, RECALL_SEARCH, shareURL } = await import(assetURL('./brief-core.js'));
+const { coverage, detailsFor, listedName, localDate, makeBrief, messages, noticeKind, noticeName, noticeNumbers, otherNotices, overviewTitle, readPreset, RECALL_SEARCH, shareURL, whatHappens } = await import(assetURL('./brief-core.js'));
 
 const lang = document.documentElement.lang === 'ja' ? 'ja' : 'en';
 const ja = lang === 'ja';
@@ -19,6 +19,8 @@ let current;
 let checklistWithoutNotes;
 let sample = false; // the form holds a made-up example
 let marketAssumed = false; // set by the choice of a listed car, not by the reader
+let folded = false; // the cards of the references open from the overview
+let pressed = false; // the address of a card came from its line, so that the list is one step back
 const t = (en, jp) => ja ? jp : en;
 const element = (tag, text, className) => {
   const node = document.createElement(tag);
@@ -165,7 +167,7 @@ function choose(car, values) {
 function lookup(result) {
   $('lookup').replaceChildren();
   if (!result.lookup) return;
-  const { title, links, phone, notes } = result.lookup;
+  const { title, links, phone, notes: [answer, privacy], suspended } = result.lookup;
   const box = element('section', undefined, 'workflow-checklist recall-lookup');
   const heading = element('h3', title);
   heading.id = 'lookup-title';
@@ -179,14 +181,20 @@ function lookup(result) {
     line.append(call);
     box.append(line);
   }
-  box.append(...notes.map(note => element('p', note)));
+  if (suspended) box.append(element('p', answer));
+  box.append(element('p', privacy));
+  if (!suspended) {
+    // Needed when the answer is there. What nobody may overlook stands in the line that opens it.
+    const reading = element('details');
+    reading.append(element('summary', t('How to read the answer (nothing found is no proof that there is no recall)', '結果の読み方（何も出なくても、リコールがない証明にはなりません）')), element('p', answer));
+    box.append(reading);
+  }
   $('lookup').append(box);
 }
 
-// One line for each attached entry; it leads to the card further down. The page of the car has the other ones too. A title that names
-// exactly this car needs its name no second time: the heading above has it.
+// One line for each attached entry, with what one needs to decide: number, date, what can happen and to which cars. It leads to the card with
+// everything else, below the questions. More than two cards are folded until then.
 function overview(result) {
-  const car = result.profile?.label[lang], short = title => [' — ', 'の'].reduce((text, next) => text.startsWith(car + next) ? text.slice((car + next).length) : text, title);
   $('overview').replaceChildren();
   if (!result.references.length) return;
   const box = element('nav', undefined, 'workflow-checklist');
@@ -195,15 +203,16 @@ function overview(result) {
   box.setAttribute('aria-labelledby', title.id);
   const list = element('ol', undefined, 'check-list');
   for (const entry of result.references) {
-    const jump = element('a');
+    const jump = element('a'), cars = coverage(entry, lang);
     jump.href = '#' + entry.id;
-    jump.append(element('strong', noticeName(entry, lang)), ' ' + short(entry.localized[lang].title));
+    if (folded) jump.setAttribute('aria-expanded', 'false');
+    jump.addEventListener('click', event => toCard(entry.id, event));
+    jump.append(element('strong', noticeName(entry, lang)), ' ' + whatHappens(entry.localized[lang].title), ...(cars ? [element('span', t('Cars: ', '対象：') + cars)] : []));
     const item = element('li');
     item.append(jump);
     list.append(item);
   }
-  box.append(title, list);
-  if (result.page) box.append(pageLink(result.page));
+  box.append(title, element('p', t('Each one leads to what to check.', '押すと、確かめることが分かります。')), list);
   $('overview').append(box);
 }
 
@@ -213,11 +222,51 @@ function pageLink(page) {
   return line;
 }
 
-// "Back" from a card returns to the overview; so does the keyboard position, to the line that led there.
+// A folded card is not on the screen, but a search in the page finds its text and opens it, where the browser can do that.
+const lineOf = id => [...$('overview').querySelectorAll('li a')].find(line => line.hash === '#' + id);
+const foldOf = id => [...$('references').querySelectorAll('.fold')].find(box => box.firstChild.id === id);
+function fold(id, closed) {
+  const box = foldOf(id);
+  if (!box) return;
+  if (closed) box.setAttribute('hidden', 'until-found'); else box.removeAttribute('hidden');
+  const line = lineOf(id);
+  if (line?.hasAttribute('aria-expanded')) line.setAttribute('aria-expanded', String(!closed));
+}
+
+// To a card and back to the list is one step in the history, however many cards somebody looks at in between.
+function toCard(id, event) {
+  if (event.ctrlKey || event.metaKey || event.shiftKey) return; // another tab or window
+  const open = location.hash.slice(1);
+  if (folded && open && open !== id) fold(open, true);
+  fold(id, false);
+  if (!open) pressed = true;
+  else if (open !== id) { event.preventDefault(); location.replace('#' + id); }
+}
+
+// "Back" from a card closes it and returns to its line, also for the keyboard. An address with a card opens it.
 addEventListener('hashchange', event => {
-  const card = new URL(event.oldURL).hash;
-  if (card && !location.hash) [...$('overview').querySelectorAll('a')].find(line => line.hash === card)?.focus({ preventScroll: true });
+  const left = new URL(event.oldURL).hash.slice(1), id = location.hash.slice(1);
+  if (id && foldOf(id)?.hasAttribute('hidden')) showCard(id); // a line has opened its card already, and the browser goes there
+  else if (left && !id) {
+    pressed = false;
+    if (folded) fold(left, true);
+    lineOf(left)?.focus({ preventScroll: true });
+  }
 });
+function showCard(id) {
+  if (!foldOf(id)) return;
+  fold(id, false);
+  $(id).focus({ preventScroll: true });
+  $(id).scrollIntoView({ behavior: 'instant' });
+}
+
+function closeCard(id) {
+  fold(id, true);
+  if (pressed && location.hash === '#' + id) { history.back(); return; } // to the line, as with the button of the browser
+  if (location.hash === '#' + id) history.replaceState(null, '', location.pathname + location.search);
+  lineOf(id).focus({ preventScroll: true });
+  lineOf(id).scrollIntoView({ block: 'center' });
+}
 
 function referenceCards(result) {
   $('references').replaceChildren();
@@ -232,12 +281,31 @@ function referenceCards(result) {
     box.append(link(messages[lang]['official-search'] + ' →', RECALL_SEARCH));
     $('references').append(box);
   }
+  const press = (label, act) => {
+    const node = element('button', label, 'text-button');
+    node.type = 'button';
+    node.addEventListener('click', act);
+    return node;
+  };
+  if (folded) {
+    const all = element('p', t('What to check for each recall opens from the list above. ', 'リコールごとに確かめることは、上の一覧から開けます。'), 'fold-note');
+    all.append(press(t(`Open all ${result.references.length} here`, `${result.references.length}件をここですべて開く`), () => {
+      folded = false;
+      for (const { id } of result.references) fold(id, false);
+      all.remove();
+      $(result.references[0].id).focus({ preventScroll: true });
+    }));
+    $('references').append(all);
+  }
   for (const entry of result.references) {
     const local = entry.localized[lang];
     const article = element('article', undefined, 'reference-card');
+    const close = () => press(t('Close ↑', '閉じる ↑'), () => closeCard(entry.id));
     article.id = entry.id;
     article.tabIndex = -1; // the overview moves the keyboard and screen-reader position here
-    article.append(element('p', noticeKind(entry, lang), 'reference-kind'));
+    const top = element('div', undefined, 'card-top');
+    top.append(element('p', noticeKind(entry, lang), 'reference-kind'), ...(folded ? [close()] : []));
+    article.append(top);
     const heading = element('h3', local.title);
     heading.id = entry.id + '-title';
     article.setAttribute('aria-labelledby', heading.id);
@@ -262,8 +330,16 @@ function referenceCards(result) {
     details.append(sources);
     details.append(link(t('Read the full reference →', '資料の全文を読む →'), '../' + local.path));
     article.append(details);
-    $('references').append(article);
+    const box = element('div', undefined, 'fold');
+    if (folded) {
+      article.append(close());
+      box.setAttribute('hidden', 'until-found');
+      box.addEventListener('beforematch', () => fold(entry.id, false));
+    }
+    box.append(article);
+    $('references').append(box);
   }
+  if (result.page && result.references.length) $('references').append(pageLink(result.page));
 }
 
 function generate({ instantly = false } = {}) {
@@ -287,6 +363,7 @@ function generate({ instantly = false } = {}) {
     const count = current.references.length, omittedCount = current.omitted?.length ?? 0;
     $('reference-count').textContent = count ? t(`${count} reviewed reference${count > 1 ? 's' : ''}`, `確認済み資料 ${count}件`) +
       (omittedCount ? t(`, and ${omittedCount} for other codes or years`, `（ほかに、別の型式・年の${omittedCount}件）`) : '') : '';
+    folded = count > 2;
     scope(current, values);
     lookup(current);
     overview(current);
@@ -425,8 +502,8 @@ try {
   if (preset.vehicle && preset.market === 'Japan') {
     $('samples').hidden = true;
     generate({ instantly: true });
-    // Somebody comes back to a card from another page.
-    [...$('references').children].find(node => node.id && '#' + node.id === location.hash)?.scrollIntoView({ behavior: 'instant' });
+    // Somebody comes to a card from another page.
+    showCard(location.hash.slice(1));
   }
 } catch {
   say(t('The references could not be loaded. Check your connection and reload the page.', '資料を読み込めませんでした。通信を確かめて、ページを再読み込みしてください。'), { seconds: 0, input: false });

@@ -81,6 +81,7 @@ test('the answer is explained as the maker gives it', () => {
   assert.equal(golf.notes[0], 'This lookup has been out of service since 2026-10-21 (as of 2026-12-23). Ask by phone or at a dealer.');
   assert.equal(golf.phone.number, '0120-993-199');
   assert.match(typed('VW ゴルフ', 'ja', {}, closed).lookup.notes[0], /2026年10月21日から止まっています（2026年12月23日確認）/);
+  assert.deepEqual([typed('VW ゴルフ', 'ja', {}, closed), typed('ホンダ フィット'), typed('')].map(({ lookup }) => lookup.suspended), [true, false, false]);
 });
 
 test('an English reader gets the English lookup where the maker has one', () => {
