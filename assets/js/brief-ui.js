@@ -212,11 +212,11 @@ function overview(result) {
     line.append(element('strong', noticeName(entry, lang)), ' ' + whatHappens(title), ...(cars ? [element('small', t('Cars: ', '対象：') + cars)] : []));
     item.append(line, ...(advice ? [element('p', advice)] : []));
     if (folded) {
-      const box = element('div', undefined, 'fold');
-      box.append(referenceCard(entry));
-      box.addEventListener('beforematch', () => fold(entry.id, false));
+      const rest = element('div', undefined, 'fold');
+      rest.append(referenceCard(entry));
+      rest.addEventListener('beforematch', () => fold(entry.id, false));
       line.addEventListener('click', event => toggle(entry.id, event));
-      item.append(box);
+      item.append(rest);
     }
     list.append(item);
   }
@@ -240,8 +240,12 @@ function fold(id, closed) {
   lineOf(id).setAttribute('aria-expanded', String(!closed));
 }
 function toLine(id) {
-  lineOf(id).focus({ preventScroll: true });
-  lineOf(id).scrollIntoView({ block: 'nearest', behavior: 'instant' });
+  const line = lineOf(id), show = () => line.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+  line.focus({ preventScroll: true });
+  // A smooth scroll that is still on its way stops in the next frame, and on the way back a browser first goes to where the page stood.
+  scrollBy({ top: 0, behavior: 'instant' });
+  show();
+  requestAnimationFrame(show);
 }
 
 // The address has the card that was opened last, as one step in the history, however many somebody opens. So “Back” closes a card instead of
@@ -252,12 +256,7 @@ function toggle(id, event) {
   if (!isClosed(id)) { closeCard(id); return; }
   fold(id, false);
   if (location.hash) history.replaceState(null, '', '#' + id);
-  else {
-    history.scrollRestoration = 'manual'; // for the way back to this step: the line that was pressed counts, not where the page stood
-    history.pushState(null, '', '#' + id);
-    history.scrollRestoration = 'auto';
-    pressed = true;
-  }
+  else { history.pushState(null, '', '#' + id); pressed = true; }
   // At the lower edge of the screen nobody would see that something has opened.
   if (foldOf(id).getBoundingClientRect().top > innerHeight - 120) lineOf(id).scrollIntoView({ block: 'center' });
 }
@@ -272,7 +271,6 @@ addEventListener('hashchange', event => {
   if (id && isClosed(id)) showCard(id);
   if (id || !lineOf(left)) return;
   pressed = false;
-  history.scrollRestoration = 'auto';
   if (folded) fold(left, true);
   toLine(left);
 });
@@ -288,7 +286,7 @@ function referenceCard(entry) {
   const local = entry.localized[lang];
   const article = element('article', undefined, 'reference-card');
   article.id = entry.id;
-  article.tabIndex = -1; // its line moves the keyboard and screen-reader position here
+  article.tabIndex = -1; // below the questions, its line moves the keyboard and screen-reader position here
   article.append(element('p', noticeKind(entry, lang), 'reference-kind'));
   const heading = element(folded ? 'h4' : 'h3', local.title);
   heading.id = entry.id + '-title';
@@ -446,7 +444,8 @@ $('share').addEventListener('click', async () => {
 $('print').addEventListener('click', () => window.print());
 // The other language starts with the same car, goal, country, code and year: a seller can then read the checklist in Japanese. The code and
 // the year stand behind the # only until the other page has read them. What was written stays on this page; so does a sample.
-for (const other of document.querySelectorAll('a[hreflang][href*="vehicle-brief"]:not([aria-current])')) other.addEventListener('click', () => {
+for (const other of document.querySelectorAll('a[hreflang][href*="vehicle-brief"]')) other.addEventListener('click', event => {
+  if (other.hasAttribute('aria-current')) { event.preventDefault(); return; } // this page: a tap beside the other language would only lose the checklist
   const values = data && !sample ? input() : null;
   other.search = values ? new URL(shareURL(data, values)).search : '';
   other.hash = values?.chosen && values.vehicle ? new URLSearchParams({ code: values.code, year: values.year }).toString() : '';

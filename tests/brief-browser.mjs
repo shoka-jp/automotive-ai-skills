@@ -35,6 +35,8 @@ const errors = [];
 page.on('pageerror', e => errors.push(e.message));
 // "Back" from a card gives the keyboard position back to the line that led there. The browser tells the page about it a moment later.
 const returned = (own, line) => own.waitForFunction(at => document.activeElement === [...document.querySelectorAll('#overview ol > li > a')].at(at), line, { timeout: 5000 });
+// site.css scrolls smoothly. The next step comes when the page stands still, as with a person.
+const still = own => own.evaluate(() => new Promise(done => { let last = -1, same = 0; const look = () => { same = scrollY === last ? same + 1 : 0; last = scrollY; if (same > 5) done(); else requestAnimationFrame(look); }; look(); }));
 const versionedAssets = new Set(['brief-ui.js', 'brief-core.js', 'vehicle-brief.json', 'brief.css']);
 const loadedVersions = new Map();
 // Simulate old unversioned responses still being cached after a deployment.
@@ -373,7 +375,7 @@ try {
         await visit.waitForFunction(() => !document.querySelector('#generate').disabled);
       };
       const inView = locator => locator.evaluate(node => { const { top, bottom } = node.getBoundingClientRect(); return top >= 0 && bottom <= innerHeight; });
-      const settled = () => visit.evaluate(() => new Promise(done => { let last = -1, same = 0; const look = () => { same = scrollY === last ? same + 1 : 0; last = scrollY; if (same > 5) done(); else requestAnimationFrame(look); }; look(); }));
+      const settled = () => still(visit);
       const message = visit.locator('#status'), make = visit.locator('#generate'), copy = visit.locator('#copy');
       // What everybody has to see stands on the screen, and no button or field below it.
       const says = async (words, name) => {
@@ -403,6 +405,11 @@ try {
       assert.equal(await visit.locator('#market').inputValue(), 'Japan');
       await make.tap();
       assert.equal(await visit.locator('.reference-card').count(), cardsFor('prius-50', '', ''));
+      // A tap on the language of this page, beside the other one, loses nothing.
+      await visit.evaluate(() => { window.stays = true; });
+      await visit.locator('.doc-langs a[aria-current]').tap();
+      await visit.waitForTimeout(200);
+      assert.deepEqual(await visit.evaluate(() => [window.stays, document.getElementById('result').hidden]), [true, false]);
       await visit.selectOption('#vehicle', 'other');
       assert.equal(await visit.locator('#market').inputValue(), 'unknown', 'a car that is not listed can come from anywhere');
       await visit.selectOption('#market', 'other');
@@ -616,10 +623,15 @@ try {
       const { references } = selectReferences(data, { vehicle: car, market: 'Japan', chosen: true }), all = references.map((_, i) => i);
       assert.ok(all.length > 4);
       // The line keeps the keyboard position and stands on the screen. The address has the card that was opened last, or none.
-      const atLine = (which, last) => own.waitForFunction(([i, hash]) => {
-        const line = document.querySelectorAll('#overview ol > li > a')[i], { top, bottom } = line.getBoundingClientRect();
-        return document.activeElement === line && location.hash === hash && top >= 0 && bottom <= innerHeight;
-      }, [which, last === undefined ? '' : '#' + references[last].id], { timeout: 5000 });
+      const atLine = async (which, last) => {
+        const there = ([i, hash]) => {
+          const line = document.querySelectorAll('#overview ol > li > a')[i], { top, bottom } = line.getBoundingClientRect();
+          return document.activeElement === line && location.hash === hash && top >= 0 && bottom <= innerHeight;
+        }, goal = [which, last === undefined ? '' : '#' + references[last].id];
+        await own.waitForFunction(there, goal, { timeout: 5000 });
+        await still(own); // on the way back a browser can move the page a moment later
+        assert.ok(await own.evaluate(there, goal), `line ${which} stays on the screen`);
+      };
       await open(car);
       await shows('at first');
       assert.deepEqual(await lines.evaluateAll(list => list.map(line => line.getAttribute('aria-expanded'))), all.map(() => 'false'));
@@ -645,7 +657,8 @@ try {
       await atLine(1);
       await shows('closed by “Back”');
       await own.goForward();
-      await atLine(1, 1);
+      await own.waitForFunction(id => location.hash === '#' + id && document.getElementById(id).checkVisibility(), references[1].id, { timeout: 5000 });
+      await still(own);
       await shows('and forward again', 1);
       await own.goBack();
       await atLine(1);

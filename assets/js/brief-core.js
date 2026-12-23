@@ -123,7 +123,7 @@ function applying(profile, entry, code, year) {
 function carsOf(profile, entry, code, year) {
   const rows = (profile.entry_windows?.[entry.id] ?? profile.variants).filter(row => !code || row.code === code), years = [];
   for (const [first, last] of rows.map(row => row.years).sort((a, b) => a[0] - b[0])) {
-    const before = years.at(-1);
+    const before = years[years.length - 1];
     if (before && first <= before[1] + 1) before[1] = Math.max(before[1], last); else years.push([first, last]);
   }
   const all = [...new Set(profile.variants.map(v => v.code))], some = all.filter(own => rows.some(row => row.code === own));
@@ -261,7 +261,7 @@ export const messages = {
     'car-page': 'All checked notices for this car, with codes and build years',
     'official-ai': 'A fetched copy of the official recall list shows 0 件 (0 results) even when there are notices. Never take it for “no recalls”; ask the user to open the list.',
     'short-ai': 'This is a short form. The full entries stand behind the links; open them before you go into details. If you cannot open links, say that you have not read them.',
-    covered: 'Cars of this model', 'more-points': 'NUMBER more points in the full entry',
+    covered: 'Cars of this model', 'more-points': 'NUMBER more in the full entry',
     'no-vin-ai': 'Never ask for the VIN or chassis number. Ask the user to enter it on the lookup page of the maker or the authority and to tell you only the result.',
     listed: 'This car may be in the list of reviewed cars: NAMES. If it is yours, choose it there to get its recalls.',
     'listed-name': '“NAME” (built YEARS)', 'listed-page': 'Recalls of NAME',
