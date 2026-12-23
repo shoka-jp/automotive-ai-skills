@@ -248,6 +248,10 @@ def build():
                     'path': 'data/known-issues/' + row['files'][lang].removesuffix('.md') + '.html',
                     'scope': section(content, scope, path.name), 'issue': section(content, issue, path.name), 'checks': checks,
                 }
+                # What the page of the car shows on the card of this entry. In the checklist tool it stands below the line of a folded card.
+                about, _ = build_car_pages.split_title(item['localized'][lang]['title'], path.name)
+                if advice := build_car_pages.for_card(item, lang, about):
+                    item['localized'][lang]['advice'] = advice
             entries[key] = item
     # The checks above reach an entry through the profiles of its cars, and evidence_type puts it into the list of reviewed entries.
     for key, row in index.items():

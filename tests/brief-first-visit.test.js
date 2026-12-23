@@ -152,8 +152,9 @@ test('a folded line says what can happen and for which cars, as far as the reade
   }
 });
 
-test('the line of a folded card has the same years and codes as the page of the car', () => {
-  const { cars } = JSON.parse(read('_data/cars.json'));
+test('the line of a folded card has the same advice, years and codes as the page of the car', () => {
+  const { cars, entries } = JSON.parse(read('_data/cars.json'));
+  for (const [id, { localized }] of Object.entries(data.entries)) for (const lang of ['en', 'ja']) assert.equal(localized[lang].advice, entries[id][lang].check, `${id} ${lang}`);
   let compared = 0;
   for (const profile of data.profiles) for (const { id, cars: found } of selectReferences(data, { vehicle: profile.id, market: 'Japan', chosen: true }).references) {
     const rows = cars[profile.id].items.find(item => item.entry === id).groups.flatMap(group => group.rows);

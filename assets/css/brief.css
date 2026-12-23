@@ -64,12 +64,12 @@
 .selection-note { margin: 12px 0; padding: 12px 14px; border-left: 3px solid var(--orange); background: var(--caution-b); font-size: 13px; line-height: 1.7; color: var(--ink-soft); }
 .selection-note p { margin: 0; }.selection-note p + p { margin-top: 6px; }
 .reference-card { margin-top: 20px; padding: 20px 0; border-top: 1px solid var(--rule); }
-.reference-card > .text-button { font-size: 14px; }
-.card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin: 0 0 8px; }
-.card-top .text-button { flex: none; font-size: 14px; }
-.reference-kind { color: var(--blue); font-size: 13px; font-weight: 650; margin: 0; }
+.reference-kind { color: var(--blue); font-size: 13px; font-weight: 650; margin: 0 0 8px; }
 #references > p { margin: 20px 0 0; font-size: 14px; } #references > p:last-child { margin-bottom: 12px; }
 .reference-card h3 { font-size: 17px; line-height: 1.5; margin: 0 0 8px; }
+/* In the overview: below its line, and as wide as the box. */
+.fold .reference-card { margin: 8px 0 8px -20px; padding: 14px; border: 1px solid var(--rule); border-left: 3px solid var(--blue); border-radius: 6px; background: var(--paper-raised); }
+.fold h4 { font-size: 15px; line-height: 1.5; margin: 0 0 8px; } .fold .check-list { list-style: disc; } .fold .text-button { margin-top: 6px; }
 .muted { color: var(--grease); }.small { font-size: 13px; }
 .check-list { padding: 0 0 0 20px; font-size: 14px; color: var(--ink-soft); }
 .check-list li { padding: 4px 0; }.check-list li::marker { color: var(--blue); }
@@ -86,9 +86,13 @@ details { font-size: 14px; } summary { cursor: pointer; color: var(--blue); font
 .official-lists > p > a { display: inline-block; padding: 4px 6px; font-size: 14px; }
 .recall-lookup > a { display: block; padding: 6px 0; font-size: 15px; font-weight: 650; line-height: 1.5; }
 .recall-lookup summary { padding: 0; line-height: 1.6; } .recall-lookup details p { margin: 8px 0 0; font-size: 13px; color: var(--ink-soft); }
-#overview a { display: block; scroll-margin: 16px; color: var(--ink-soft); text-decoration: none; }
-#overview strong { color: var(--blue); text-decoration: underline; }
-#overview small { display: block; color: var(--grease); font-size: 13px; line-height: 1.5; }
+#overview ol > li > a { display: block; scroll-margin: 16px; color: var(--ink); text-decoration: none; }
+#overview ol > li > a strong { color: var(--blue); text-decoration: underline; }
+#overview ol > li > a small { display: block; color: var(--grease); font-size: 13px; line-height: 1.5; }
+#overview ol > li > p { margin: 5px 0 0; padding-left: 9px; border-left: 2px solid var(--orange); font-size: 13px; line-height: 1.6; }
+/* The same triangle as on the other parts of the page that open. */
+#overview [aria-expanded]::before { content: ''; display: inline-block; margin-right: 4px; border: 4.5px solid transparent; border-left: 8px solid var(--blue); border-right: 0; }
+#overview [aria-expanded=true]::before { transform: rotate(90deg); }
 #share-value { margin: 8px 0; }
 /* The message for screen readers is always there. What everybody has to see stands at the lower edge of the screen (.shown), and
    a tap goes through it to what is below. */

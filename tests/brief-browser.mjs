@@ -34,7 +34,7 @@ const page = await context.newPage();
 const errors = [];
 page.on('pageerror', e => errors.push(e.message));
 // "Back" from a card gives the keyboard position back to the line that led there. The browser tells the page about it a moment later.
-const returned = (own, line) => own.waitForFunction(at => document.activeElement === [...document.querySelectorAll('#overview li a')].at(at), line, { timeout: 5000 });
+const returned = (own, line) => own.waitForFunction(at => document.activeElement === [...document.querySelectorAll('#overview ol > li > a')].at(at), line, { timeout: 5000 });
 const versionedAssets = new Set(['brief-ui.js', 'brief-core.js', 'vehicle-brief.json', 'brief.css']);
 const loadedVersions = new Map();
 // Simulate old unversioned responses still being cached after a deployment.
@@ -97,21 +97,19 @@ try {
     // Wrong-packing recall 5667 lists JF4 rows only, so it is named in the text but gets no card.
     assert.equal(await page.locator('.reference-card').count(), 3);
     // The overview above names each of them with its filing date, the newest first, and a tap leads to its card.
-    const lines = page.locator('#overview li a');
+    const lines = page.locator('#overview ol > li > a');
     assert.deepEqual(await lines.locator('strong').allTextContents(), lang === 'ja'
       ? ['リコール 5823（2026年5月28日届出）', 'リコール 5613（2025年1月31日届出）', 'リコール 5423（2023年12月8日届出）']
       : ['Recall 5823 (filed 2026-05-28)', 'Recall 5613 (filed 2025-01-31)', 'Recall 5423 (filed 2023-12-08)']);
     assert.equal(await page.locator('#overview h3').textContent(), lang === 'ja' ? '確認したいリコールなど（新しい順）' : 'Recalls and other notices to ask about (newest first)');
     await page.setViewportSize({ width: 390, height: 844 });
-    await lines.last().click();
     const card = page.locator('.reference-card').last();
-    assert.equal(await card.evaluate(node => document.activeElement === node), true, 'The keyboard position moves to the card');
-    await page.waitForFunction(() => {
-      const rect = [...document.querySelectorAll('.reference-card')].at(-1).getBoundingClientRect();
-      return rect.top >= 0 && rect.top < window.innerHeight / 2;
-    }, null, { timeout: 5000 });
+    assert.equal(await card.isVisible(), false);
+    await lines.last().click();
+    assert.equal(await card.isVisible(), true);
+    assert.equal(await lines.last().evaluate(node => document.activeElement === node), true, 'The keyboard position stays at the line');
     assert.match(await card.locator('.small').textContent(), lang === 'ja' ? /^届出番号：5423（2023年12月8日届出） · / : /^Notice IDs: 5423 \(filed 2023-12-08\) · /);
-    assert.equal(await page.getByRole('article', { name: await card.locator('h3').textContent() }).count(), 1, 'A screen reader names the card');
+    assert.equal(await page.getByRole('article', { name: await card.locator('h4').textContent() }).count(), 1, 'A screen reader names the card');
     await page.goBack();
     await returned(page, -1);
     assert.equal(await page.locator('#result').isVisible(), true, 'The brief stays open');
@@ -277,7 +275,7 @@ try {
     await page.selectOption('#vehicle', 'rx8-se3p');
     await page.fill('#year', '2005');
     await page.click('#generate');
-    assert.deepEqual(await page.locator('#overview li strong').allTextContents(), lang === 'ja'
+    assert.deepEqual(await page.locator('#overview ol > li > a strong').allTextContents(), lang === 'ja'
       ? ['リコール 5920（2026年12月10日届出）', 'リコール 4045（2017年6月1日届出）', 'リコール 3916（2016年10月27日届出）', 'リコール 3585（2015年6月4日届出）']
       : ['Recall 5920 (filed 2026-12-10)', 'Recall 4045 (filed 2017-06-01)', 'Recall 3916 (filed 2016-10-27)', 'Recall 3585 (filed 2015-06-04)']);
     const small = await page.locator('.reference-card').last().locator('.small').allTextContents();
@@ -289,7 +287,7 @@ try {
     // In the year after its last build year a notice stays, and its line and its card say up to when its cars were built.
     await page.fill('#year', '2009');
     await page.click('#generate');
-    assert.deepEqual(await page.locator('#overview li strong').allTextContents(), lang === 'ja'
+    assert.deepEqual(await page.locator('#overview ol > li > a strong').allTextContents(), lang === 'ja'
       ? ['リコール 5920（2026年12月10日届出）', 'リコール 5013（2021年9月24日届出）、3916（2016年10月27日、2008年までに製造された車が対象）',
         'リコール 4045（2017年6月1日届出、2008年までに製造された車が対象）', 'リコール 3585（2015年6月4日届出、2008年までに製造された車が対象）']
       : ['Recall 5920 (filed 2026-12-10)', 'Recalls 5013 (filed 2021-09-24), 3916 (2016-10-27, for cars built in 2008 or earlier)',
@@ -479,7 +477,7 @@ try {
       }
       // Back from a card returns to its line, also in a checklist that the link has opened.
       await open('?vehicle=nbox&task=buy&market=Japan');
-      const line = visit.locator('#overview li a').nth(1);
+      const line = visit.locator('#overview ol > li > a').nth(1);
       await line.tap();
       await settled();
       assert.ok(await visit.evaluate(() => location.hash.length > 1));
@@ -520,7 +518,7 @@ try {
         assert.deepEqual(sizes.filter(([kind, size]) => size < (kind === 'field' ? 16 : 13)), []);
       };
       await readable();
-      await visit.locator('.fold-note button').tap();
+      for (const line of await visit.locator('#overview ol > li > a').all()) await line.tap();
       await readable();
       await visit.selectOption('#vehicle', 'other');
       await make.tap();
@@ -548,7 +546,8 @@ try {
       await phone.close();
     }
   }
-  // More than two references are folded on the screen. The list says number, date and what can happen; each line opens its card with the rest.
+  // More than two references are folded on the screen: one line for each says number, date, what can happen and for which cars, and the
+  // advice that nobody should have to look for stands below it. The line opens the card with everything else in place.
   for (const lang of ['en', 'ja']) {
     const phone = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
     try {
@@ -559,50 +558,50 @@ try {
         const { setAttribute } = Element.prototype;
         Element.prototype.setAttribute = function (name, value) { return setAttribute.call(this, name, value === 'until-found' ? '' : value); };
       });
-      const lines = own.locator('#overview li a'), cards = own.locator('.reference-card'), close = own.locator('.reference-card:visible').getByRole('button', { name: ja ? '閉じる' : 'Close' });
+      const lines = own.locator('#overview ol > li > a'), cards = own.locator('.reference-card'), closers = own.getByRole('button', { name: ja ? '閉じる' : 'Close' });
       const open = async (vehicle, card = '') => {
         await own.goto('about:blank');
         await own.goto(`${base}tools/vehicle-brief${ja ? '.ja' : ''}.html?vehicle=${vehicle}&task=buy&market=Japan${card && '#' + card}`);
         await own.locator('#result').waitFor({ state: 'visible' });
       };
-      // The cards on the screen, the lines that say so to a screen reader, and the page address agree.
+      // The cards on the screen, and what the lines say about them to a screen reader.
       const shows = async (name, ...which) => {
         assert.deepEqual(await cards.evaluateAll(list => list.flatMap((card, i) => card.checkVisibility() ? [i] : [])), which, name);
         assert.deepEqual(await lines.evaluateAll(list => list.flatMap((line, i) => line.getAttribute('aria-expanded') === 'true' ? [i] : [])), which, `${name}: aria-expanded`);
       };
-      const atCard = which => own.waitForFunction(i => {
-        const card = document.querySelectorAll('.reference-card')[i], { top } = card.getBoundingClientRect();
-        return document.activeElement === card && location.hash === '#' + card.id && top >= -1 && top < 60;
-      }, which, { timeout: 5000 });
-      const atLine = async which => {
-        await returned(own, which);
-        await own.waitForFunction(i => {
-          const { top, bottom } = document.querySelectorAll('#overview li a')[i].getBoundingClientRect();
-          return !location.hash && top >= 0 && bottom <= innerHeight;
-        }, which, { timeout: 5000 });
-      };
-      await open(car);
       const { references } = selectReferences(data, { vehicle: car, market: 'Japan', chosen: true }), all = references.map((_, i) => i);
       assert.ok(all.length > 4);
+      // The line keeps the keyboard position and stands on the screen. The address has the card that was opened last, or none.
+      const atLine = (which, last) => own.waitForFunction(([i, hash]) => {
+        const line = document.querySelectorAll('#overview ol > li > a')[i], { top, bottom } = line.getBoundingClientRect();
+        return document.activeElement === line && location.hash === hash && top >= 0 && bottom <= innerHeight;
+      }, [which, last === undefined ? '' : '#' + references[last].id], { timeout: 5000 });
+      await open(car);
       await shows('at first');
       assert.deepEqual(await lines.evaluateAll(list => list.map(line => line.getAttribute('aria-expanded'))), all.map(() => 'false'));
       // Closed: what a buyer needs to decide. The copied, saved and printed texts have everything.
-      const [page1, full, ai] = [await own.locator('#result').innerText(), await own.locator('#checklist-output').inputValue(), await own.locator('#output').inputValue()];
-      for (const entry of references) {
-        const { title, checks } = entry.localized[lang];
-        for (const words of [title.split(' — ')[1].slice(1), coverage(entry, lang), ...entry.notices.map(notice => notice.id)]) assert.ok(page1.includes(words), words);
-        for (const check of checks) assert.ok(!page1.includes(check) && full.includes(check) && ai.includes(check), check);
+      const [shown, checklist] = [await own.locator('#result').innerText(), await own.locator('#checklist-output').inputValue()];
+      for (const [i, entry] of references.entries()) {
+        const { title, checks, advice } = entry.localized[lang], line = own.locator('#overview ol > li').nth(i);
+        for (const words of [title.split(' — ')[1].slice(1), coverage(entry, lang), ...entry.notices.map(notice => notice.id)]) assert.ok(shown.includes(words), words);
+        assert.deepEqual(await line.locator(':scope > p').allTextContents(), advice ? [advice] : [], title);
+        for (const check of checks) assert.ok(shown.includes(check) === (check === advice) && checklist.includes(check), check);
       }
       if (!ja) assert.deepEqual(await own.locator('.fold').evaluateAll(list => list.map(box => [box.hidden, getComputedStyle(box).display])), all.map(() => ['until-found', 'block']), 'the search of the browser finds the text');
-      // A line opens its card, and "Back" closes it and returns to the line.
+      // A line opens its card below it, and nothing above moves. “Back” closes it.
+      await lines.nth(1).scrollIntoViewIfNeeded();
+      const { y } = await lines.nth(1).boundingBox();
       await lines.nth(1).tap();
-      await atCard(1);
+      await atLine(1, 1);
       await shows('a line opens its card', 1);
+      assert.ok(Math.abs((await lines.nth(1).boundingBox()).y - y) < 1, 'the line stays where it was');
+      assert.ok(await own.locator('#overview ol > li').nth(1).locator('.reference-card').isVisible(), 'the card stands below its line');
+      await own.evaluate(() => scrollBy({ top: 900, behavior: 'instant' }));
       await own.goBack();
       await atLine(1);
-      await shows('closed by "Back"');
+      await shows('closed by “Back”');
       await own.goForward();
-      await atCard(1);
+      await atLine(1, 1);
       await shows('and forward again', 1);
       await own.goBack();
       await atLine(1);
@@ -611,58 +610,69 @@ try {
       await shows('another tab');
       assert.ok(tab.url().endsWith('#' + references[2].id), tab.url());
       await tab.close();
-      // The same with the keyboard, and with the button of the card.
+      // The same with the keyboard: the line opens and closes, and the next stop is inside the card.
       await lines.nth(2).focus();
       await own.keyboard.press('Enter');
-      await atCard(2);
+      await atLine(2, 2);
+      await shows('opened with the keyboard', 2);
       await own.keyboard.press('Tab');
-      assert.ok(await close.first().evaluate(button => document.activeElement === button), 'the next stop is the button that closes the card');
+      assert.ok(await cards.nth(2).evaluate(card => card.contains(document.activeElement)), 'into the card');
+      await own.keyboard.press('Shift+Tab');
       await own.keyboard.press('Enter');
       await atLine(2);
-      await shows('closed by its button');
-      // However many cards somebody opens, one is open, and the list is one step back.
+      await shows('closed with the keyboard');
+      // Several can be open. They are one step in the history, so that “Back” never needs more than one press to leave a card behind.
       const steps = await own.evaluate(() => history.length);
-      for (const which of [0, 4, 3]) {
-        await lines.nth(which).tap();
-        await atCard(which);
-        await shows('one after the other', which);
-      }
+      for (const which of [0, 3]) await lines.nth(which).tap();
+      await atLine(3, 3);
+      await shows('two of them', 0, 3);
       assert.equal(await own.evaluate(() => history.length), steps);
-      assert.equal(await close.count(), 2);
-      await close.last().tap();
+      assert.equal(await closers.count(), 2);
+      await closers.last().tap(); // at the end of the card, far below its line
       await atLine(3);
-      await shows('closed at its end');
+      await shows('closed at its end', 0);
+      await lines.nth(4).tap();
+      await atLine(4, 4);
+      await own.goBack();
+      await atLine(4);
+      await shows('“Back” closes the last one', 0);
+      await lines.nth(0).tap();
+      await atLine(0);
+      await shows('closed by its line');
+      // At the lower edge of the screen the page moves up, so that one sees what has opened.
+      await lines.nth(2).evaluate(line => { line.focus({ preventScroll: true }); scrollBy({ top: line.getBoundingClientRect().bottom - innerHeight, behavior: 'instant' }); });
+      await own.keyboard.press('Enter');
+      await own.waitForFunction(() => document.querySelectorAll('.reference-card')[2].getBoundingClientRect().top < innerHeight - 120, null, { timeout: 5000 });
       // The search of the browser opens a card and tells the page.
+      await open(car);
       await own.locator('.fold').nth(4).evaluate(box => box.dispatchEvent(new Event('beforematch')));
       await shows('found', 4);
-      await close.first().tap();
+      await closers.tap();
       await atLine(4);
       // Somebody comes to a card from another page.
       await open(car, references[3].id);
-      await atCard(3);
+      await atLine(3, 3);
       await shows('from outside', 3);
-      await close.first().tap();
+      assert.ok((await lines.nth(3).boundingBox()).y < 60, 'its line stands at the top');
+      await closers.tap();
       await atLine(3);
       await shows('closed again');
       assert.match(own.url(), /market=Japan$/, 'without the card, so that it stays closed when the page is loaded again');
-      // All at once: they stay open.
-      await own.locator('.fold-note button').tap();
-      assert.ok(await cards.first().evaluate(card => document.activeElement === card));
-      assert.equal(await own.locator('.fold-note').count(), 0);
+      // One or two references are open below the questions, and the line leads there.
+      const few = data.profiles.map(({ id }) => id).find(id => selectReferences(data, { vehicle: id, market: 'Japan', chosen: true }).references.length === 2);
+      await open(few);
+      assert.deepEqual(await cards.evaluateAll(list => list.map(card => card.checkVisibility())), [true, true], few);
+      assert.deepEqual([await own.locator('#overview .reference-card').count(), await closers.count(), await own.locator('[aria-expanded]').count()], [0, 0, 0]);
       await lines.nth(1).tap();
-      await atCard(1);
+      await own.waitForFunction(() => {
+        const card = document.querySelectorAll('.reference-card')[1], { top } = card.getBoundingClientRect();
+        return document.activeElement === card && location.hash === '#' + card.id && top >= -1 && top < 60;
+      }, null, { timeout: 5000 });
       await own.goBack();
-      await atLine(1);
-      await shows('all open', ...all);
-      // One or two references are open, and there is nothing to close.
-      const few = data.profiles.map(({ id }) => id).filter(id => selectReferences(data, { vehicle: id, market: 'Japan', chosen: true }).references.length === 2);
-      await open(few[0]);
-      assert.deepEqual(await cards.evaluateAll(list => list.map(card => card.checkVisibility())), [true, true], few[0]);
-      assert.deepEqual([await close.count(), await own.locator('.fold-note').count(), await own.locator('[aria-expanded]').count()], [0, 0, 0]);
-      await lines.nth(1).tap();
-      await atCard(1);
-      await own.goBack();
-      await atLine(1);
+      await own.waitForFunction(() => {
+        const line = document.querySelectorAll('#overview ol > li > a')[1], { top, bottom } = line.getBoundingClientRect();
+        return document.activeElement === line && !location.hash && top >= 0 && bottom <= innerHeight;
+      }, null, { timeout: 5000 });
       assert.deepEqual(errors, []);
     } finally {
       await phone.close();
