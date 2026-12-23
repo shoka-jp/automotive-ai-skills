@@ -41,8 +41,10 @@ test('the maker is read from the start of a typed name', () => {
     ['  トヨタ ヤリス', 'Toyota'], ['昭和63年式 トヨタ カローラ', 'Toyota'], ['S63年 トヨタ カローラ', 'Toyota'], ['令和元年式の日産 リーフ', 'Nissan'], ['2015年製 ホンダ フィット', 'Honda'], ['1998年型 スバル フォレスター', 'Subaru'],
     // Fuso with a space, a hyphen, a dot or in other letters is not Mitsubishi.
     ['三菱 ふそう キャンター', 'Mitsubishi Fuso'], ['三菱・ふそう ファイター', 'Mitsubishi Fuso'], ['三菱FUSO', 'Mitsubishi Fuso'], ['三菱 フソウ', 'Mitsubishi Fuso'], ['Mitsubishi-Fuso Canter', 'Mitsubishi Fuso'], ['Mitsubishi  Fuso', 'Mitsubishi Fuso'], ['メルセデスベンツ C200', 'Mercedes-Benz'],
+    // Trucks registered as 三菱 are in the lookup of Fuso, smart cars in the one of Mercedes-Benz.
+    ['三菱 キャンター', 'Mitsubishi Fuso'], ['Mitsubishi Canter', 'Mitsubishi Fuso'], ['Mercedes Smart', 'Mercedes-Benz'], ['スマート フォーツー', 'Mercedes-Benz'],
     // No maker, no known maker or not at the start: better the way to all lookups than a wrong one.
-    ['日産ディーゼル クオン', null], ['Nissan Diesel Quon', null], ['日産 ディーゼル', null], ['BMW MINI クーパー', null], ['BMWミニ', null], ['三菱 キャンター', null], ['Mitsubishi Canter', null], ['Mercedes Smart', null],
+    ['日産ディーゼル クオン', null], ['Nissan Diesel Quon', null], ['日産 ディーゼル', null], ['BMW MINI クーパー', null], ['BMWミニ', null], ['三菱ふそう ローザ', null], ['三菱 エアロミディ', null],
     ['H30 トヨタ', null], ['カローラ', null], ['S660', null], ['Hinode', null], ['Tesla Model 3', null], ['デリカミニ', null], ['中古のトヨタ', null], ['', null], [undefined, null],
   ]) assert.equal(makerOf(data, name), maker, String(name));
 });
@@ -63,7 +65,7 @@ test('a car without a profile gets the lookup of the typed maker, or else the tw
 
 test('the answer is explained as the maker gives it', () => {
   const [answer] = typed('ホンダ フィット', 'ja', {}, having('Honda', { done: '実施済', campaigns: '2017-05' })).lookup.notes;
-  assert.equal(answer, 'リコール・改善対策と、2017年以降のサービスキャンペーンが分かります。届出ごとに見てください。「実施済」は、その届出の修理が済んだというメーカーの記録です。何も出なくても、リコールがない証明にはなりません（古い届出は出ないことがあり、番号の打ち間違いでも同じ結果になることがあります）。');
+  assert.equal(answer, 'リコール・改善対策と、2017年以降のサービスキャンペーンが分かります。届出ごとに見てください。「実施済」は、その届出の修理が済んだというメーカーの記録です。番号を打ち間違えると、別の車の結果が出たり、何も出なかったりすることがあります。古い届出も出ないことがあるので、何も出なくてもリコールがない証明にはなりません。');
   assert.match(typed('マツダ CX-5', 'ja', {}, having('Mazda', { done: '実施済み', campaigns: '2003-08' })).lookup.notes[0], /「実施済み」は、その届出の/);
   // BMW and Mercedes-Benz list only what is open: their pages have no word for a finished repair.
   for (const [name, maker, number] of [['BMW 320i', 'BMW', '0120-954-018'], ['ベンツ C200', 'Mercedes-Benz', null]]) for (const lang of ['ja', 'en']) {
@@ -72,7 +74,7 @@ test('the answer is explained as the maker gives it', () => {
     assert.equal(phone?.number ?? null, number);
   }
   // Without a known maker the page behind the link can be one of a maker that has the word.
-  assert.equal(typed('').lookup.notes[0], texts.ja.done.replace('DONE', '実施済') + texts.ja.nothing);
+  assert.equal(typed('').lookup.notes[0], texts.ja.done.replace('DONE', '実施済') + texts.ja.some_open_only + texts.ja.nothing);
   // A lookup that is out of service: no word about its answers, but the phone number and a dealer.
   const closed = having('Volkswagen', { suspended: '2026-10-21', checked: '2026-12-23', phone: '0120-993-199' });
   const golf = typed('VW Golf', 'en', {}, closed).lookup;

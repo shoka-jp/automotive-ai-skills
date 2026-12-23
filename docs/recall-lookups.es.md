@@ -6,7 +6,7 @@ description: Dónde introducir el número de chasis de un coche vendido en Japó
 
 [English](./recall-lookups.md) | [日本語](./recall-lookups.ja.md) | **Español**
 
-Un aviso de llamada a revisión dice a qué coches puede afectar. Si a un coche concreto le queda una reparación pendiente solo lo muestra la consulta del fabricante con el número de chasis (車台番号). Antes de comprar un coche usado, empieza por aquí.
+Un aviso de llamada a revisión dice a qué coches puede afectar. Si a un coche concreto le queda una reparación pendiente lo muestra la consulta del fabricante con el número de chasis (車台番号). Antes de comprar un coche usado, empieza por aquí.
 
 1. **Consigue el número de chasis.** Figura en el certificado de matriculación japonés (車検証). Si el vendedor no quiere darlo, pídele hacer la consulta juntos.
 2. **Abre la consulta de la marca que figura en el certificado (車名).** Cuenta la marca, no la empresa que fabricó el coche: la consulta de Suzuki, por ejemplo, no incluye coches de otras marcas.
@@ -38,20 +38,22 @@ Leído en las páginas de los fabricantes: 2026-12-23.
 
 Los años indican desde cuándo se encuentran los avisos; «llamadas» incluye las medidas de mejora (改善対策) y «campañas» son las campañas de servicio (サービスキャンペーン). La última columna dice qué aparece tras la reparación y cuánto puede tardar. «–» significa que el fabricante no lo indica.
 
-Si no puedes usar la página, llama por teléfono (gratis en Japón) con el certificado a mano. La mayoría de las páginas están solo en japonés. Varios fabricantes tienen también una página pequeña en inglés, pero responde solo sobre las llamadas a revisión de los airbags Takata.
+Si no puedes usar la página, llama por teléfono (gratis en Japón) con el certificado a mano. La mayoría de las páginas están solo en japonés. Varios fabricantes tienen también una página pequeña en inglés, pero responde solo sobre las llamadas a revisión de los airbags Takata. La consulta de Subaru está cerrada de 4:00 a 6:00 de la mañana (hora de Japón) y la de Mercedes-Benz puede estarlo de 2:00 a 3:00.
 
 ## Cómo leer la respuesta
 
-- **実施済 (hecha):** el fabricante tiene registrada como hecha la reparación de este aviso. Mira cada aviso por separado: uno antiguo ya hecho no resuelve uno posterior por el mismo defecto. En las reparaciones hechas desde el 2026-04-01, los fabricantes que muestran esta palabra la usan en lugar de una marca en el coche. Suzuki menciona algunas excepciones. Una reparación de las últimas semanas puede no aparecer todavía: pide el registro del taller.
-- **未実施 (no hecha):** la reparación sigue pendiente. Los concesionarios de la marca la hacen gratis. Pide al vendedor que la haga antes de la entrega.
-- **No aparece nada:** comprueba otra vez el número, porque un error al escribirlo puede dar la misma respuesta. La consulta tampoco incluye avisos anteriores al año de la tabla y a veces falta un aviso del mismo día. Por eso no prueba que no haya ninguna llamada a revisión. Donde la tabla dice «nada», un coche no afectado y uno ya reparado reciben la misma respuesta.
-- **Reparaciones más antiguas:** una llamada a revisión reparada hasta el 2020-10-31 dejaba además una pegatina con su número, normalmente cerca del cierre de la puerta del conductor. La pegatina era para las llamadas a revisión, no para las medidas de mejora ni las campañas de servicio. Hasta marzo de 2026 los fabricantes también marcaban el coche, por ejemplo con pintura junto al número de chasis; el dibujo de cada aviso muestra dónde.
+- **実施済 (hecha; «Completed» en la página inglesa de Nissan):** el fabricante tiene registrada como hecha la reparación de este aviso. Mira cada aviso por separado: uno antiguo ya hecho no resuelve uno posterior por el mismo defecto. En las llamadas a revisión y medidas de mejora reparadas desde el 2026-04-01, los fabricantes que muestran esta palabra la usan en lugar de una marca en el coche. Suzuki y Nissan mencionan algunas excepciones. Una reparación de las últimas semanas puede no aparecer todavía: pide el registro del taller.
+- **未実施 (no hecha), o un aviso sin 実施済:** da la reparación por pendiente. Los concesionarios de la marca la hacen gratis. Pide al vendedor que la haga antes de la entrega.
+- **No aparece nada:** comprueba otra vez el número, porque un error al escribirlo puede dar la misma respuesta o incluso mostrar otro coche, como advierte Honda. Para el Otti, el Pino, el Clipper y algunos Atlas, Nissan pide probar otra vez con las siete últimas cifras. Ni siquiera entonces prueba que no haya ninguna llamada a revisión: la consulta no incluye avisos anteriores al año de la tabla ni, en algunos fabricantes, los de piezas de recambio, y a veces falta un aviso del mismo día. Donde la tabla dice «nada», un coche no afectado y uno ya reparado reciben la misma respuesta.
+- **Reparaciones más antiguas:** una llamada a revisión reparada hasta el 2020-10-31 dejaba además una pegatina con su número, normalmente cerca del cierre de la puerta del conductor. La pegatina era para las llamadas a revisión, no para las medidas de mejora ni las campañas de servicio. Hasta marzo de 2026 los fabricantes japoneses también marcaban el coche, por ejemplo con pintura junto al número de chasis; el dibujo de cada aviso muestra dónde.
 
 ## Si el fabricante no está en la tabla
 
-- **Varios fabricantes japoneses en una página:** la [consulta de la asociación de talleres](https://www.jaspa.or.jp/portals/recallsearch/index.html) (日本自動車整備振興会連合会). Elige el fabricante e introduce el número de chasis.
+- **UD Trucks, motos o varios fabricantes japoneses en una página:** la [consulta de la asociación de talleres](https://www.jaspa.or.jp/portals/recallsearch/index.html) (日本自動車整備振興会連合会). Elige el fabricante e introduce el número de chasis.
+- **smart:** usa la consulta de Mercedes-Benz de la tabla.
+- **Coches que faltan incluso en la consulta de su propia marca:** Honda nombra el Cherokee y los Crossroad, Horizon y Jazz que otros fabricaron para ella; Subaru, el Bighorn, el Leone Van y el Traviq. Pregunta por teléfono.
 - **MINI:** su [página de llamadas a revisión](https://www.mini.jp/ja_JP/home/service/recall/index.html) lleva a la consulta; teléfono 0120-971-313.
-- **Otros importadores:** el ministerio de transporte tiene una [lista de las páginas de los fabricantes](https://renrakuda.mlit.go.jp/renrakuda/recall-labelinfo.html). Si la marca tampoco está allí, pregunta a su concesionario o importador.
+- **Otros importadores:** el ministerio de transporte tiene una [lista de las páginas de los fabricantes](https://renrakuda.mlit.go.jp/renrakuda/recall-labelinfo.html), entre ellas Alpina, Bentley, Ford, GM, Porsche y Rolls-Royce. Audi, Volvo, Peugeot, Citroën, Fiat, Jeep y Renault no están en ella: pregunta a un concesionario o al importador.
 - **Importado por particulares:** estas consultas son para coches que el fabricante o su importador vendió en Japón. Usa la consulta del país para el que se fabricó el coche.
 
 Para ver qué llamadas a revisión existen para un modelo, usa el [generador en el navegador](../tools/vehicle-brief.html) (en inglés) o la [búsqueda del ministerio](https://renrakuda.mlit.go.jp/renrakuda/recall-search.html) (en japonés). El [Vehicle Recall Checker](../skills/vehicle-recall-checker/README.es.md) ayuda a registrar lo que se comprobó.
