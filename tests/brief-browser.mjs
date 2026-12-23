@@ -327,6 +327,8 @@ try {
       await page.click('#generate');
       assert.equal(await page.locator('.reference-card').count(), cardsFor(vehicle, code, year));
       assert.ok((await page.locator('#output').inputValue()).includes(marker));
+      // The campaign of the Aqua has no number that anybody could look for.
+      assert.equal(/^(?:Look for each number|検索の結果と作業記録で、下の番号を探します)/.test(await page.locator('#overview section > p').textContent()), vehicle !== 'aqua', vehicle);
       if (vehicle === 'aqua') {
         assert.equal(await page.locator('.reference-kind').textContent(), marker);
         await page.click('#copy');
