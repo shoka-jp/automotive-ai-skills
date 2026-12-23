@@ -33,10 +33,11 @@ MLIT's notification lists 19 reported defects and no accidents at the time of fi
 
 ## Buyer checklist
 
-- Enter the chassis number in Nissan's recall lookup and look for recall 5351. A repair done since 2026-04-01 is shown there as "実施済" (done). Nissan says the listed chassis ranges also contain vehicles that are not covered, so a number inside a range is not proof either way.
+- Enter the chassis number in Nissan's recall lookup and look for recall 5351. A repair done since 2026-04-01 is shown there as "実施済" (done).
 - For a repair before April 2026, Nissan's drawing shows a mark: a yellow sticker to the right of the model number plate. Recalls 5350, 5351 and 5352, filed on the same day, all use it, so it does not show which of them was done. Ask a Nissan dealer for the record of each number.
 - The repair puts a resin cap on a bolt tip that can damage the wiring harness. Ask whether such damage was found and repaired, not only whether the cap was fitted.
 - Serena e-POWER C27 is also listed in recalls 5350 and 5352; check each number separately.
+- Nissan says the chassis ranges of recall 5351 also contain vehicles that are not covered, so a number inside a range is not proof either way.
 
 ```text
 Japan-market 2019 Serena e-POWER 6AA-HFC27: which records for recalls 5350, 5351 and 5352 should I ask for before buying?

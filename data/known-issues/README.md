@@ -70,6 +70,7 @@ Each table is sorted by car. The build years and the model codes cover all cars 
 | Serena C26 Smart Simple Hybrid (HC26/<wbr>HFC26), built 2012–2016 | Recall 5269 (2023): [ECO motor recall (engine may stop)](./nissan-serena-c26-hybrid-eco-motor-bearing.md) ([日本語](./nissan-serena-c26-hybrid-eco-motor-bearing.ja.md)) |
 | Serena C26 Smart Simple Hybrid (HC26/<wbr>HFC26), built 2012–2013 | Recall 4770 (2020): [CVT recall (car may lose drive)](./nissan-serena-c26-hybrid-cvt-belt.md) ([日本語](./nissan-serena-c26-hybrid-cvt-belt.ja.md)) |
 | Serena C26 without idling stop, built 2010–2016<br>C26, FC26, NC26, FNC26, FPC26, FNPC26 | Recall 5379 (2023): [Alternator pulley recall (engine may stop, fire risk)](./nissan-serena-c26-alternator-pulley.md) ([日本語](./nissan-serena-c26-alternator-pulley.ja.md)) |
+| Serena C26 without Smart Simple Hybrid, built 2010–2016<br>C26, NC26, FNC26, FC26, FPC26, FNPC26 | Recalls 4517 (2019), 4164 (2017): [Power distributor recalls (short circuit, fire risk)](./nissan-serena-c26-power-distributor.md) ([日本語](./nissan-serena-c26-power-distributor.ja.md)) |
 | Serena C26/<wbr>FC26/<wbr>NC26/<wbr>FNC26, built 2010–2016 | Recall 5268 (2023): [ECO motor bearing recall (engine may stop, fire risk)](./nissan-serena-c26-eco-motor-bearing.md) ([日本語](./nissan-serena-c26-eco-motor-bearing.ja.md)) |
 | Serena e-POWER C27, built 2017–2021<br>HC27, HFC27 | Recall 5351 (2023): [Engine room harness recall (motor may stop while driving)](./nissan-serena-c27-epower-engine-harness.md) ([日本語](./nissan-serena-c27-epower-engine-harness.ja.md)) |
 

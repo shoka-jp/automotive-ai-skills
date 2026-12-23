@@ -59,7 +59,7 @@ _data/cars.json from the reviewed entries and profiles; the words are in _data/c
     {%- if text.cars != car.label[lang] %}
     <p><strong>{{ t.about }}{{ t.colon }}</strong>{{ text.cars | escape }}</p>
     {%- endif %}
-    <p><strong>{{ t.first }}{{ t.colon }}</strong>{{ text.check | escape }} <a href="{{ text.url | relative_url }}">{{ t.full }}&nbsp;→</a></p>
+    <p>{% if text.check %}<strong>{{ t.first }}{{ t.colon }}</strong>{{ text.check | escape }} {% endif %}<a href="{{ text.url | relative_url }}">{{ t.full }}&nbsp;→</a></p>
   </li>
   {%- endfor %}
 </ol>

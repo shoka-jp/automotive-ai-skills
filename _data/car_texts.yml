@@ -1,6 +1,7 @@
 # The words of the car pages (_layouts/car.html), the lists of cars (_includes/cars.html) and the line with the
 # car pages on the entries (_layouts/default.html), by page language. The data comes from _data/cars.json.
 # The names of the kinds are those of the brief; tests/car-pages.test.js compares them.
+# The cards do not repeat what the box with the lookup says (IN_THE_BOX in scripts/build_car_pages.py), so the box has to keep saying it.
 en:
   index: Recalls by car
   index_url: /cars/

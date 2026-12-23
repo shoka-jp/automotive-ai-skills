@@ -551,6 +551,25 @@ class Matching(unittest.TestCase):
         for number in ('2897', '3248', '3476'):
             self.assertEqual(campaigns[number], ['nissan-serena-c26-fuel-sensor-pump'], number)
 
+    def test_nissan_4164_and_4517_rows_match_the_serena_types_without_the_hybrid_system(self):
+        # Power distributor: four Serena rows in 4164, six in 4517; the other models of the two recalls are not profiled.
+        nissan = lambda code, start, end: {**self.row(code, start, end), 'maker': '日産'}
+        first = [nissan('DBA-FC26', '2010-11-15', '2012-06-30'), nissan('DBA-FNC26', '2010-11-16', '2013-09-30'),
+                 nissan('DBA-C26', '2010-11-16', '2014-08-26'), nissan('DBA-NC26', '2010-11-15', '2014-09-29')]
+        second = [nissan('DBA-FC26', '2010-11-15', '2012-06-30'), nissan('DBA-FNC26', '2010-10-28', '2016-06-07'),
+                  nissan('DBA-FPC26', '2015-11-10', '2016-06-16'), nissan('DBA-FNPC26', '2015-11-10', '2016-06-17'),
+                  nissan('DBA-C26', '2010-09-20', '2016-06-17'), nissan('DBA-NC26', '2010-09-20', '2016-06-16')]
+        for rows in (first, second):
+            self.assertEqual({(h['profile'], h['code'], h['overlap']) for h in rw.match_profiles(rows, self.profiles)},
+                             {('serena', r['code'], True) for r in rows})
+        others = [nissan('DBA-Z12', '2008-11-06', '2012-09-25'), nissan('DBA-NZ12', '2008-11-06', '2014-09-22'),
+                  nissan('DBF-VM20', '2009-04-13', '2018-09-03'), nissan('CBF-VNM20', '2018-01-17', '2018-08-30'), nissan('DBA-M20', '2009-04-13', '2018-08-30'),
+                  {**self.row('DBA-SC26', '2010-12-01', '2016-06-15'), 'maker': 'スズキ'}, {**self.row('DBA-BM20', '2011-10-01', '2018-08-30'), 'maker': '三菱'}]
+        self.assertEqual(rw.match_profiles(others, self.profiles), [])
+        campaigns = rw.indexed_campaigns(rw.repo_index())
+        for number in ('4164', '4517'):
+            self.assertEqual(campaigns[number], ['nissan-serena-c26-power-distributor'], number)
+
     def test_nissan_3595_rows_match_five_serena_codes_and_not_the_note_e_power(self):
         # Recall 3595 (start button): the five Serena rows and the two Note rows; the Note e-POWER (HE12) is another type.
         nissan = lambda code, start, end: {**self.row(code, start, end), 'maker': '日産'}
