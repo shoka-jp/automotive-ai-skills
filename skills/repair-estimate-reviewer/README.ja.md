@@ -51,7 +51,7 @@ EV専門業者に聞く質問を作成してください。DIY手順は不要で
 
 車種別の確認には[資料の選び方](../../docs/model-reference-routing.ja.md)に従って、型式・製造年・仕向けに合う資料を参照します。[チェックリストを作るページ](../../tools/vehicle-brief.ja.html)でも質問文を作れます。資料の一致だけで故障・対象・対策完了を断定しません。
 
-**スキル単体で導入した場合：** 上の相対リンク先やデータがなく、Webページを開ける場合は、[車種別のリコール](https://shoka-jp.github.io/automotive-ai-skills/cars/README.ja.html)からその車のページを開き、そこからリンクしている資料の全文を読みます。合わせ方は[オンラインの資料の選び方](https://shoka-jp.github.io/automotive-ai-skills/docs/model-reference-routing.ja.html)にあります。日本で販売された車で、一覧にないものは、[メーカーのリコール対象検索](https://shoka-jp.github.io/automotive-ai-skills/docs/recall-lookups.ja.html)から公式ページへ案内し、車台番号は利用者がそこに入力します。[チェックリストを作るページ](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.ja.html)はブラウザーでしか動かないので、利用者に案内します。型式・製造年・元の仕向けを確認し、資料全文と現在の公式情報を読みます。資料にアクセスできない場合や一致しない場合は車種別根拠が得られないと伝え、一般的な案内にとどめます。一致は診断・リコール対象・対策完了の証明ではありません。
+**スキル単体で導入した場合：** 上の相対リンク先やデータがなく、Webページを開ける場合は、[車種別のリコール](https://shoka-jp.github.io/automotive-ai-skills/cars/README.ja.html)からその車のページを開き、そこからリンクしている資料の全文を読みます。合わせ方は[オンラインの資料の選び方](https://shoka-jp.github.io/automotive-ai-skills/docs/model-reference-routing.ja.html)にあります。日本で販売された車で、一覧にないものは、[メーカーのリコール対象検索](https://shoka-jp.github.io/automotive-ai-skills/docs/recall-lookups.ja.html)から公式ページへ案内し、車台番号は利用者がそこに入力します。[チェックリストを作るページ](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.ja.html)はブラウザーでしか動かないので、利用者に案内します。型式・製造年・元の仕向けを確認し、資料全文と現在の公式情報を読みます。資料にアクセスできない場合や一致しない場合は車種別根拠が得られないと伝え、一般的な案内にとどめます。日本で販売された車なら、利用者が自分で調べられるように、車種別のリコールとメーカーのリコール対象検索のリンクを渡します。一致は診断・リコール対象・対策完了の証明ではありません。
 
 1. **背景と書類を集める。** 車両情報、走行距離、市場、症状、診断結果、見積日、通貨、税の表記、関連する全明細を確認します。氏名、住所、決済情報、不要な識別情報を伏せます。
 2. **欠けた情報を補作せず整理する。** 項目・作業、根拠、部品と数量、工賃の算定方法、その他費用、税区分、含む・含まない作業、不明点を表にします。時間が示されていない一式工賃は一式のまま扱います。
