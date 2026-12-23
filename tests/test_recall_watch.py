@@ -1292,12 +1292,21 @@ class Facts(unittest.TestCase):
             with self.subTest(code=code), mock.patch.object(rw.urllib.request, 'urlopen', answer(code)), mock.patch.object(rw.time, 'sleep'):
                 self.assertEqual([item['status'] for item in rw.check_lookups(data)], [status])
 
+    def test_a_lookup_that_nobody_has_read_for_long_is_named(self):
+        data = {'makers': {'A': {'checked': '2026-12-23'}, 'B': {'checked': '2026-12-23', 'suspended': '2026-10-21'}}}
+        names = lambda day: [item['id'] for item in rw.old_lookups(data, dt.date.fromisoformat(day))]
+        self.assertEqual(names('2027-01-22'), [])
+        self.assertEqual(names('2027-01-23'), ['recall lookup: B, out of service since 2026-10-21'])
+        self.assertEqual(names('2027-12-24'), ['recall lookup: A', 'recall lookup: B, out of service since 2026-10-21'])
+
     def test_the_weekly_check_opens_the_lookups(self):
         opened = []
-        with tempfile.TemporaryDirectory() as folder, mock.patch.object(rw, 'repo_index', return_value=[]), contextlib.redirect_stdout(io.StringIO()), \
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(rw, 'repo_index', return_value=[]), contextlib.redirect_stdout(io.StringIO()) as report, \
+                mock.patch.object(rw, 'old_lookups', return_value=[{'id': 'recall lookup: A', 'last_verified': '2020-01-01'}]), \
                 mock.patch.object(rw, 'fetch', lambda url: (opened.append(url), ('リコール'.encode(), 'text/html; charset=utf-8'))[1]):
             rw.main(['sources', '--out', folder])
         self.assertEqual(sorted(opened), sorted(rw.lookup_urls(rw.load_yaml(rw.LOOKUPS))))
+        self.assertIn('- recall lookup: A (2020-01-01)', report.getvalue())
 
     def test_listing_pages_only_checked_for_availability(self):
         self.assertTrue(rw.listing_page('https://www.nissan.co.jp/RECALL/'))
