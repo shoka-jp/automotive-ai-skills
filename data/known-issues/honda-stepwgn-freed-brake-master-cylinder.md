@@ -36,7 +36,7 @@ The cited pages give no number of reported defects or accidents, so this entry c
 
 ## Buyer checklist
 
-- First, before any test drive, enter the chassis number in Honda's recall lookup and look for recall 4274. A repair done since 2026-04-01 is shown there as "実施済" (done).
+- Before any test drive, enter the chassis number in Honda's recall lookup and look for recall 4274. A repair done since 2026-04-01 is shown there as "実施済" (done).
 - If recall 4274 is listed without "実施済", look for proof of an earlier repair: a dealer record with the number 4274, or a sticker "No.4274" near the striker of the driver's door. Only repairs up to 2020-10-31 left such a sticker. Without proof, treat the recall as open and have the master cylinder replaced before you drive the car or take it over. This is this project's advice; the repair is free.
 - Expect recall 4274 on almost every Step WGN RP1 to RP4 built from April 2015 to early August 2017, and on almost every Freed or Freed+ GB5 and GB6 built from August 2016 to mid-February 2018. If you find no trace of it on such a car, ask a Honda dealer or Honda's free recall line (0120-280524) before you drive.
 - For repairs up to March 2026, Honda points to the mark in its drawing: yellow paint on the head of the upper bolt of the lower hinge of the driver's door. Paint carries no number and other work can use the same bolt, so ask for the dealer's record as well.
@@ -58,6 +58,6 @@ Example prompt for an evidence-based check:
 
 Sources checked: 2026-12-23. MLIT's page agrees with Honda's on the filing date, the six types, all 19 chassis ranges, the build period and the total, and Honda's rows add up to 209,060. MLIT's page gives no dates or counts per row, so those rest on Honda's page. No page mentions a correction or service parts. Recheck current official status before relying on this entry. Buyer questions are this project's evidence-review workflow.
 
-Related entries: Step WGN: [improvement measures 558 and 614, tailgate](./honda-stepwgn-nbox-plus-tailgate-stay.md), [recall 5423, fuel pump](./honda-stepwgn-rp-fuel-pump.md) · Freed: [recall 5423, fuel pump](./honda-freed-gb5-gb8-fuel-pump.md)
+Related entries: Step WGN: [improvement measures 558 and 614, tailgate](./honda-stepwgn-nbox-plus-tailgate-stay.md), [recall 5423, fuel pump](./honda-stepwgn-rp-fuel-pump.md) · Freed: [recall 3999, front seat belts of cars built in September to November 2016](./honda-freed-gb5-gb8-front-seat-belt.md), [recall 5423, fuel pump](./honda-freed-gb5-gb8-fuel-pump.md)
 
 [Recall checks](../../skills/vehicle-recall-checker/) · [Used-car inspection](../../skills/used-car-inspector/)

@@ -33,7 +33,7 @@ MLIT's table lists 514 reported defects and no accidents at the time of filing (
 
 ## Buyer checklist
 
-- Enter the chassis number in the recall lookup of the car's own maker: Mitsubishi for the eK Wagon, Nissan for the Dayz. According to the notice, a completed car is shown there as "実施済" (done). This recall leaves no mark on the car: since 2026-04-01, both makers use the lookup instead. Mitsubishi says that a finished repair can take two weeks or more to appear.
+- Enter the chassis number in the maker's recall lookup (Mitsubishi for the eK Wagon, Nissan for the Dayz) and look for recall 5912. Since 2026-04-01, finished repairs are shown there as "実施済" (done); this recall leaves no mark on the car. Mitsubishi says that a finished repair can take two weeks or more to appear.
 - Do not wait for a letter. Mitsubishi says its direct mail goes to the user's address on the inspection certificate as of 2026-11-04, so a later buyer may not get one.
 - Ask for the dealer record of recall 5912 and check that it shows the clutch pulley was replaced. Other work, such as a new battery or belt, does not show that the improved pulley was fitted.
 - Confirm the type on the inspection certificate: recall 5912 lists only 5BA-B33W, 5BA-B36W, 5BA-B43W and 5BA-B46W cars without the hybrid system, and a chassis number inside a range is not proof that the car is covered. Both makers also say that the production period differs from the time of purchase, so a car sold new in 2025 may still be in range.

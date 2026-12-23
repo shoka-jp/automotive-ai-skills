@@ -33,8 +33,8 @@ The cited manufacturer information does not establish a failure probability for 
 
 ## Buyer checklist
 
-- Read the model code, not only the vehicle name, and obtain the current chassis-specific result. Nissan's lookup shows a repair done since 2026-04-01 as "実施済" (done).
-- Ask separately whether the heat shield was fitted, which is only a temporary step, and whether the revised motor was installed.
+- Enter the chassis number in Nissan's recall lookup and look for recall 5268. A repair done since 2026-04-01 is shown there as "実施済" (done). Ask even then what was fitted: the improved motor is the repair, a heat shield is only a temporary step.
+- Read the model code, not only the vehicle name: HC26 and HFC26 have their own ECO motor recall, 5269.
 - Ask the seller whether an unusual noise from the engine bay, a flashing idling-stop indicator or the charge warning light has appeared, and how it was dealt with.
 - Do not take the repair mark as proof of the new motor. For repairs before 2026-04-01, Nissan's drawing shows a white sticker to the right of the model number plate, but it does not say whether the sticker comes with the heat shield or only with the motor. Recall 5379 uses the same sticker.
 - Compare the build month with Nissan's plan for the new motor in these Serenas, last updated on 2026-02-25: built September 2010 to November 2011 in the second half of 2025; December 2011 to November 2013 in the first half of 2026; from December 2013 in the second half of 2026. The plan can change, so confirm current parts and appointment availability with the dealer.
@@ -55,6 +55,6 @@ Example prompt for an evidence-based check:
 
 Sources checked: 2026-12-23. The rows of Nissan's and Suzuki's pages add up to MLIT's total of 277,462. Recheck notices and schedules when using this entry. The buyer checklist is this project’s verification workflow, not a reproduction of a factory inspection procedure.
 
-Related entries: [recall 5269, ECO motor of the hybrid types HC26 and HFC26](./nissan-serena-c26-hybrid-eco-motor-bearing.md) · [recall 5379, alternator pulley of cars without idling stop](./nissan-serena-c26-alternator-pulley.md)
+Related entries: [recalls 4164 and 4517, power distributor of the same types, fire risk](./nissan-serena-c26-power-distributor.md) · [recall 5269, ECO motor of the hybrid types HC26 and HFC26](./nissan-serena-c26-hybrid-eco-motor-bearing.md) · [recall 5379, alternator pulley of cars without idling stop](./nissan-serena-c26-alternator-pulley.md)
 
 [Vehicle Recall Checker](../../skills/vehicle-recall-checker/) · [Used Car Inspector](../../skills/used-car-inspector/)

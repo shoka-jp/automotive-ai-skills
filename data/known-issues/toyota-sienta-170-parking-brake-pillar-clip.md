@@ -56,6 +56,6 @@ Japan-market 2017 Sienta Hybrid NHP170G with power sliding doors: what recall 54
 
 Sources checked: 2026-11-29; how a finished repair is shown and the service campaign of 2024: 2026-12-23. Recheck current official status. Buyer questions are this project's evidence-review workflow.
 
-Related entries: [recalls 5131 and 4521, rainwater in the engine of the Sienta Hybrid](./toyota-sienta-nhp170g-cowl-louver-water.md) · [recall 4522, DC-DC converter of the Sienta Hybrid built in 2018](./toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter.md) · [recalls 4185 and 4264, airbag sensors of cars built in 2015](./toyota-voxy-noah-sienta-prius-airbag-sensors.md) · [recall 4966, power conversion module of hybrids built 2020 to 2021](./toyota-aqua-voxy-sienta-hybrid-power-module.md)
+Related entries: [recall 5305, starter of the petrol Sienta NSP170G and NSP172G, fire risk](./toyota-sienta-nsp170g-starter.md) · [recalls 5131 and 4521, rainwater in the engine of the Sienta Hybrid](./toyota-sienta-nhp170g-cowl-louver-water.md) · [recall 4522, DC-DC converter of the Sienta Hybrid built in 2018](./toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter.md) · [recalls 4185 and 4264, airbag sensors of cars built in 2015](./toyota-voxy-noah-sienta-prius-airbag-sensors.md) · [recall 4966, power conversion module of hybrids built 2020 to 2021](./toyota-aqua-voxy-sienta-hybrid-power-module.md)
 
 [Recall checks](../../skills/vehicle-recall-checker/) · [Used-car inspection](../../skills/used-car-inspector/)

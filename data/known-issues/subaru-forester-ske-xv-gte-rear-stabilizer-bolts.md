@@ -33,7 +33,7 @@ The pages read for this entry give no number of defects or accidents. The 96,560
 
 ## Buyer checklist
 
-- First, enter the chassis number in Subaru's recall lookup and look for recall 4937. If it is open, the work is free. This project's advice: have a Subaru dealer do it before you rely on the car, and at once if there is a noise from the rear. If it is done, ask for the record. If the lookup does not name it although type and build date fit, ask a dealer whether the car is covered.
+- Enter the chassis number in Subaru's recall lookup and look for recall 4937. If it is open, the work is free. This project's advice: have a Subaru dealer do it before you rely on the car, and at once if there is a noise from the rear. If it is done, ask for the record. If the lookup does not name it although type and build date fit, ask a dealer whether the car is covered.
 - Ask for the dealer record. It should name recall 4937 and say that the bolts of the rear stabilizer bracket were checked and tightened. A workshop that has only tightened them has not completed the recall.
 - Do not judge by the look of the bolts: old bolts are normal after this repair.
 - For finished cars, Subaru's drawing shows yellow paint below the first of the six digits of the chassis number that is stamped on the car. The position matters, because other recalls of the Forester SKE and XV GTE put yellow paint near the same number: 4612 to the right of its end, 5434 above the second digit, and 4434 above its first character. For a repair done since 2026-04-01, Subaru uses "実施済" (done) in its lookup instead of the paint; it can take two weeks or more to appear there. Trust the lookup and the record more than the paint.
