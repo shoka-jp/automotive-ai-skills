@@ -442,6 +442,19 @@ class BuiltSite(unittest.TestCase):
             found = [error for error in validate_site.check_site(Path(folder)) if 'without market=Japan' in error]
         self.assertEqual([error.split(': ')[0] for error in found], ['index.html', 'index.html'], 'the check of the site uses it for every page')
 
+    def test_addresses_in_files_that_are_no_pages_are_checked_too(self):
+        # The external link check leaves our own site out, so nothing else would notice a wrong address in a SKILL.md.
+        base = validate_site.ORIGIN + validate_site.BASE
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / 'skills/x').mkdir(parents=True)
+            (root / 'CHANGELOG.md').write_text(f'- See <{base}docs/new.html#top>.\n', encoding='utf-8')
+            (root / 'skills/x/SKILL.md').write_text(f'The [cars]({base}cars/) and [another site](https://example.com/cars/).\n', encoding='utf-8')
+            self.assertEqual(validate_site.addresses_outside_the_pages(root), [('CHANGELOG.md', f'{base}docs/new.html#top'), ('skills/x/SKILL.md', f'{base}cars/')])
+            (root / 'index.html').write_text('<p>A site without any other page</p>', encoding='utf-8')
+            found = validate_site.check_site(root)
+        self.assertIn(f'skills/used-car-inspector/SKILL.md: broken built link: {base}cars/', found, 'the check of the site uses it')
+
     def test_only_example_questions_stand_in_a_box_of_plain_text(self):
         box = '<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{}</code></pre></div></div>'
         line, first, second = '<p class="ask-ai">Example question for an AI:</p>', box.format('Is it safe?'), box.format('What &lt;now&gt;?')

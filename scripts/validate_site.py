@@ -149,6 +149,14 @@ def car_problems(pages, data):
     return problems
 
 
+def addresses_outside_the_pages(root=ROOT):
+    """(file, address) for each address of our own site in the Markdown files that are no pages themselves (see "exclude" in
+    _config.yml). An AI that has a skill on its own opens the ones in SKILL.md."""
+    address = re.compile(re.escape(ORIGIN + BASE) + r'[^\s<>()"`]*')
+    files = [root / 'CHANGELOG.md', *sorted(root.glob('skills/*/SKILL.md'))]
+    return [(path.relative_to(root).as_posix(), url) for path in files for url in address.findall(path.read_text(encoding='utf-8'))]
+
+
 def check_site(root):
     errors = []
     pages = {}
@@ -164,6 +172,17 @@ def check_site(root):
         if not relative or relative.endswith('/'):
             relative += 'index.html'
         return relative
+
+    def check_link(path, href, url):
+        target = local_path(url)
+        if target is None:
+            return
+        if not (root / target).is_file():
+            fail(path, f'broken built link: {href}')
+        elif target in pages:
+            fragment = unquote(urlsplit(url).fragment)
+            if fragment and fragment not in pages[target].ids:
+                fail(path, f'missing anchor: {href}')
 
     for path in sorted(root.rglob('*.html')):
         relative = path.relative_to(root).as_posix()
@@ -190,16 +209,7 @@ def check_site(root):
             if target not in pages:
                 fail(path, f'canonical target is missing: {target}')
         for href in page.hrefs:
-            url = urljoin(public, href)
-            target = local_path(url)
-            if target is None:
-                continue
-            if not (root / target).is_file():
-                fail(path, f'broken built link: {href}')
-            elif target in pages:
-                fragment = unquote(urlsplit(url).fragment)
-                if fragment and fragment not in pages[target].ids:
-                    fail(path, f'missing anchor: {href}')
+            check_link(path, href, urljoin(public, href))
         errors.extend(question_problems(path, page.source))
         errors.extend(language_problems(path, page.source))
         for href in links_without_market(page):
@@ -217,6 +227,9 @@ def check_site(root):
                     fail(path, f'alternate {lang} points to a {target.lang} page')
                 if page.canonicals and target.alternates.get(page.lang) != page.canonicals[0]:
                     fail(path, f'alternate is not reciprocal: {url}')
+
+    for path, url in addresses_outside_the_pages():
+        check_link(path, url, url)
 
     # Multiple reachable URLs may deliberately share a directory canonical.
     # Count one description per canonical page, not compatibility aliases.
