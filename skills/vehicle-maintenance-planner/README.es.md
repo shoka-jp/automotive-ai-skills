@@ -52,6 +52,10 @@ Honda CR-V 2020 (40.000 km) y una furgoneta 2011 (220.000 km).
 
 ## Flujo de trabajo recomendado
 
+Para comprobaciones específicas de un modelo, sigue el [enrutamiento de referencias](../../docs/model-reference-routing.es.md) usando la variante, el año de producción y el mercado de origen. La [página de la lista de comprobación](../../tools/vehicle-brief.html) puede preparar el prompt. Una coincidencia en las referencias no establece una avería, la inclusión en una campaña ni que esta se haya completado.
+
+**Instalación independiente:** si faltan la guía de enrutamiento o los archivos de datos relativos al repositorio y puedes abrir páginas web, lee la página del coche en la lista de [llamadas a revisión por coche](https://shoka-jp.github.io/automotive-ai-skills/cars/) (en inglés y japonés) y las referencias completas que enlaza. La [guía de enrutamiento en línea](https://shoka-jp.github.io/automotive-ai-skills/docs/model-reference-routing.es.html) explica cómo compararlas. Para un coche vendido en Japón que no esté en la lista, las [consultas de llamadas a revisión de los fabricantes](https://shoka-jp.github.io/automotive-ai-skills/docs/recall-lookups.es.html) llevan a la página oficial donde el usuario introduce el número de chasis. La [página de la lista de comprobación](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html) solo funciona en un navegador, así que indícasela al usuario. Pide la variante exacta, el año de producción y el mercado de origen; revisa la referencia completa y las fuentes oficiales vigentes. Si no se puede acceder a los recursos o ningún perfil coincide, indica que no hay evidencia específica del modelo y continúa solo con orientación general. Una coincidencia no es un diagnóstico, ni la inclusión en una llamada a revisión, ni una prueba de que se haya completado.
+
 1. **Proporciona los datos del vehículo:** año, marca, modelo, motor, tipo de transmisión y kilometraje.
 2. **Describe tu conducción:** kilometraje anual, longitud de trayectos, clima, remolque, terreno.
 3. **Comparte el historial conocido:** servicios recientes y lo que sabes que se omitió.

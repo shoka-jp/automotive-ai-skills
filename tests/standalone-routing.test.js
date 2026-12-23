@@ -25,6 +25,10 @@ test('standalone copies provide a safe fallback without repository routing data'
       assert.match(japanese, /スキル単体で導入した場合/);
       assert.match(japanese, /車種別根拠が得られない/);
       for (const page of ['cars/README.ja.html', 'docs/recall-lookups.ja.html']) assert.ok(japanese.includes(`(${SITE}${page})`), `${name}/README.ja.md: ${page}`);
+      const spanish = await readFile(join(dest, 'README.es.md'), 'utf8');
+      assert.match(spanish, /Instalación independiente/, `${name}/README.es.md`);
+      assert.match(spanish, /no hay evidencia específica del modelo/);
+      for (const page of ['cars/', 'docs/recall-lookups.es.html']) assert.ok(spanish.includes(`(${SITE}${page})`), `${name}/README.es.md: ${page}`);
     }
   } finally { await rm(root, { recursive: true, force: true }); }
 });
