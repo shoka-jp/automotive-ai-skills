@@ -10,7 +10,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const root = resolve(process.argv[2] || '_site');
 // The page must show one card for each reference that the selection gives; which ones these are is tested in brief.test.js.
 const data = JSON.parse(await readFile(resolve(root, 'assets/data/vehicle-brief.json'), 'utf8'));
-const { makers } = data.recall_lookups;
+const { makers, texts } = data.recall_lookups;
 const cardsFor = (vehicle, code, year) => {
   const { length } = selectReferences(data, { vehicle, code, year, market: 'Japan', chosen: true }).references;
   assert.ok(length > 0, `${vehicle} ${code} ${year}: the example needs a reference`);
@@ -76,7 +76,8 @@ try {
     assert.deepEqual(await lookup.evaluateAll(links => links.map(a => [a.textContent, a.getAttribute('href'), a.target])), [
       [lang === 'ja' ? 'ホンダのリコール対象検索 →' : 'Honda recall lookup for cars sold in Japan (in Japanese) →', makers.Honda.url, '_blank'],
       [makers.Honda.phone, 'tel:' + makers.Honda.phone.replaceAll('-', ''), '']]);
-    assert.match(await page.locator('#lookup').textContent(), lang === 'ja' ? /「実施済」なら修理は終わっています.*AIのチャットには書かないで/ : /実施済 means that the repair is done.*never in an AI chat/);
+    const step = await page.locator('#lookup').textContent();
+    for (const words of [texts[lang].title, texts[lang].nothing, texts[lang].private]) assert.ok(step.includes(words), words);
     assert.equal(await page.getByRole('region', { name: await page.locator('#lookup h3').textContent() }).count(), 1, 'A screen reader names the box');
     assert.deepEqual(await page.locator('#lookup, #overview, #workflow-checks, #references').evaluateAll(nodes => nodes.map(node => node.id)), ['lookup', 'overview', 'workflow-checks', 'references']);
     assert.ok((await page.locator('#output').inputValue()).includes('5613'));

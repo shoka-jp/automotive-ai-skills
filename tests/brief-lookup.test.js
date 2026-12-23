@@ -63,8 +63,8 @@ test('a car without a profile gets the lookup of the typed maker, or else the tw
 
 test('the answer is explained as the maker gives it', () => {
   const [answer] = typed('ホンダ フィット', 'ja', {}, having('Honda', { done: '実施済', campaigns: '2017-05' })).lookup.notes;
-  assert.equal(answer, 'リコール・改善対策と、2017年以降のサービスキャンペーンが分かります。「実施済」なら修理は終わっています。何も出なくても、リコールがない証明にはなりません（番号の打ち間違いでも同じ結果になることがあります）。');
-  assert.match(typed('マツダ CX-5', 'ja', {}, having('Mazda', { done: '実施済み', campaigns: '2003-08' })).lookup.notes[0], /「実施済み」なら/);
+  assert.equal(answer, 'リコール・改善対策と、2017年以降のサービスキャンペーンが分かります。届出ごとに見てください。「実施済」は、その届出の修理が済んだというメーカーの記録です。何も出なくても、リコールがない証明にはなりません（古い届出は出ないことがあり、番号の打ち間違いでも同じ結果になることがあります）。');
+  assert.match(typed('マツダ CX-5', 'ja', {}, having('Mazda', { done: '実施済み', campaigns: '2003-08' })).lookup.notes[0], /「実施済み」は、その届出の/);
   // BMW and Mercedes-Benz list only what is open: their pages have no word for a finished repair.
   for (const [name, maker, number] of [['BMW 320i', 'BMW', '0120-954-018'], ['ベンツ C200', 'Mercedes-Benz', null]]) for (const lang of ['ja', 'en']) {
     const { notes, phone } = typed(name, lang, {}, having(maker, { done: null, campaigns: null, phone: number })).lookup;

@@ -4442,14 +4442,14 @@
           "Has the owner checked this vehicle directly with the manufacturer using the VIN or chassis number privately? Record the source and check date, not the full identifier here.",
           "Is the notice a recall, an improvement measure (改善対策 in Japan), a service campaign or a warranty extension? Does the record describe an interim step or the final remedy?",
           "What vehicle-specific official result or repair record supports completion? Keep missing, conflicting or unavailable results marked as unverified.",
-          "For a car sold in Japan, does the maker's lookup say 実施済 (done)? For repairs since 2026-04-01 this word usually replaces the mark on the car. A recall repaired up to 2020-10-31 also left a sticker with its number, usually near the striker of the driver's door."
+          "For a car sold in Japan, does the maker's lookup say 実施済 (done) beside each notice? Some importers' lookups list only what is still open. For repairs since 2026-04-01 this word usually replaces the mark on the car. A recall repaired up to 2020-10-31 also left a sticker with its number, usually near the striker of the driver's door."
         ],
         "ja": [
           "元の仕向け・正確な仕様・製作日は何ですか？どのメーカー公式照会先がこの車両を扱いますか？",
           "所有者がVIN・車台番号を公式照会先へ直接入力して確認しましたか？ここには番号全文を記入せず、照会先と確認日を記録してください。",
           "届出はリコール・改善対策・サービスキャンペーン・保証延長のどれですか？記録は暫定措置と最終対策のどちらを示しますか？",
           "この車両の対策完了を裏付ける公式照会結果や作業記録はありますか？欠落・矛盾・照会不可は未確認として残してください。",
-          "日本で販売された車なら、メーカーの検索で「実施済」と出ますか？2026年4月1日以降の修理は、原則として車の印ではなくこの表示で分かります。2020年10月31日までのリコールの修理では、届出番号の入ったステッカーも貼られました（代表的な位置は、運転席ドアの開口部にある金具の近く）。"
+          "日本で販売された車なら、メーカーの検索で、届出ごとに「実施済」と出ますか？輸入車には、未実施の修理だけが出る検索もあります。2026年4月1日以降の修理は、原則として車の印ではなくこの表示で分かります。2020年10月31日までのリコールの修理では、届出番号の入ったステッカーも貼られました（代表的な位置は、運転席ドアの開口部にある金具の近く）。"
         ]
       }
     },
@@ -4540,9 +4540,9 @@
         "link_en": "MAKER recall lookup for cars sold in Japan (in English)",
         "phone": "By phone",
         "kinds": "It covers recalls and improvement measures, and service campaigns since YEAR.",
-        "done": "DONE means that the repair is done.",
+        "done": "Look at each notice on its own: DONE means that the maker has this one repair on record as done.",
         "open_only": "It lists only repairs that are still open.",
-        "nothing": "Nothing found is no proof that there is no recall: a typing error can give the same answer.",
+        "nothing": "Nothing found is no proof that there is no recall: old notices can be missing, and a typing error can give the same answer.",
         "suspended": "This lookup has been out of service since DATE (as of CHECKED). Ask by phone or at a dealer.",
         "private": "Enter the chassis number (on the registration certificate) only on the lookup page, never in an AI chat.",
         "association": "Cars sold in Japan by a Japanese maker: lookup of the association of repair shops, where you choose the maker (in Japanese)",
@@ -4554,9 +4554,9 @@
         "link": "MAKERのリコール対象検索",
         "phone": "電話で確かめる場合",
         "kinds": "リコール・改善対策と、YEAR年以降のサービスキャンペーンが分かります。",
-        "done": "「DONE」なら修理は終わっています。",
+        "done": "届出ごとに見てください。「DONE」は、その届出の修理が済んだというメーカーの記録です。",
         "open_only": "まだ終わっていない修理だけが出ます。",
-        "nothing": "何も出なくても、リコールがない証明にはなりません（番号の打ち間違いでも同じ結果になることがあります）。",
+        "nothing": "何も出なくても、リコールがない証明にはなりません（古い届出は出ないことがあり、番号の打ち間違いでも同じ結果になることがあります）。",
         "suspended": "この検索はDATEから止まっています（CHECKED確認）。電話か販売店で確認してください。",
         "private": "車検証の車台番号を入力するのは検索ページだけにし、AIのチャットには書かないでください。",
         "association": "国産車：整備工場の団体（日本自動車整備振興会連合会）の検索でメーカーを選ぶ",
