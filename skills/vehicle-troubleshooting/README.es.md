@@ -69,7 +69,7 @@ Para comprobaciones específicas de un modelo, sigue la [guía de enrutamiento d
 ## Limitaciones
 
 - **El diagnóstico por descripción es probabilístico.** Los sonidos y las sensaciones son difíciles de describir con precisión; el asistente ofrece probabilidades, no certezas.
-- **La seguridad prevalece sobre el diagnóstico.** Los síntomas de fallo de frenos, problemas de dirección, olor a combustible, sobrecalentamiento y un testigo del motor que parpadea exigen detener el vehículo primero y diagnosticar después; nunca intentes reproducir una condición peligrosa.
+- **La seguridad prevalece sobre el diagnóstico.** Los síntomas de fallo de frenos, problemas de dirección, olor a combustible, sobrecalentamiento y un testigo del motor que parpadea exigen detener el vehículo primero y diagnosticar después; nunca intentes reproducir una condición peligrosa. Si huele a combustible o hay humo, mantén a todos lejos del vehículo.
 - **Los fallos intermitentes pueden requerir registro de datos** o equipo profesional (osciloscopio, estetoscopio de chasis, máquina de humo) para localizarlos.
 - **La mayoría de los clientes no pueden oír audio ni ver vídeo** — describe el síntoma o detalla el carácter del sonido (frecuencia, ritmo, correlación).
 - **Algunos patrones de síntomas son específicos del modelo** de formas que el razonamiento general no cubre; los foros específicos del modelo y los boletines técnicos (TSB) siguen siendo contrastes valiosos.

@@ -23,12 +23,13 @@ With no records, the safe assumption is that anything not visibly recent is due.
 
 | Item | Why now | DIY? | Est. cost |
 |---|---|---|---|
-| Engine oil + filter | Unknown history; baseline everything from here | ✅ | $45 |
-| Tire inspection: tread depth, date codes, pressures | Safety; tires older than ~6 years need replacing regardless of tread | ✅ | $0 |
 | Brake visual check through wheels + brake fluid look | Safety triage — determines if Phase 1 grows | ✅ | $0 |
+| Tire inspection: tread depth, date codes, pressures | Safety; tires older than ~6 years need replacing regardless of tread | ✅ | $0 |
+| Battery test (free at most parts stores) | 82k car is likely on its original or a cheap replacement | ✅ | $0 |
+| Serpentine belt, leaks, oil and coolant level (engine off and cold) | A crack, a leak or a low level changes the plan before money goes into fluids | ✅ | $0 |
+| Engine oil + filter | Unknown history; baseline everything from here | ✅ | $45 |
 | Engine + cabin air filters | Cheap, certainly ignored | ✅ | $40 |
 | Wipers, all lights check | Safety, trivial | ✅ | $30 |
-| Battery test (free at most parts stores) | 82k car is likely on its original or a cheap replacement | ✅ | $0 |
 
 **Phase 2 — Within 1–2 months (fluids with unknown history): ~$350–500, mixed**
 
@@ -45,7 +46,7 @@ With no records, the safe assumption is that anything not visibly recent is due.
 |---|---|---|
 | Spark plugs | Due at 75k — assume never done | $60–90 DIY |
 | Brake pads/rotors | Whatever Phase 1 inspection found | $0–400 |
-| Serpentine belt | Inspect for cracking at oil change | $30–60 DIY |
+| Serpentine belt | If Phase 1 found small cracks (frayed or ribs missing: now) | $30–60 DIY |
 | Alignment | If tire wear in Phase 1 was uneven | $100 |
 
 Realistic total: **$600–1,100** spread over 6 months, heavily DIY-weighted. Want the DIY procedures for any Phase 1 item?
