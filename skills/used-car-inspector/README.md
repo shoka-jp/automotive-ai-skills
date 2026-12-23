@@ -1,6 +1,6 @@
 # Used Car Inspector
 
-**English** | [日本語](./README.ja.md)
+**English** | [日本語](./README.ja.md) | [Español](./README.es.md)
 
 An AI skill that guides you through evaluating a used vehicle before purchase — inspection checklists, red-flag detection, model-specific known issues, and price negotiation support.
 

@@ -12,6 +12,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 import build_car_pages as cars  # noqa: E402
+import build_page_languages  # noqa: E402
 import validate_site  # noqa: E402
 
 
@@ -463,6 +464,29 @@ class BuiltSite(unittest.TestCase):
                 (Path(folder) / name).write_text(first, encoding='utf-8')
             found = [error for error in validate_site.check_site(Path(folder)) if 'text boxes' in error]
         self.assertEqual([error.split(': ')[0] for error in found], ['skills/x.html'], 'the check of the site uses it')
+
+    def test_a_page_has_one_switch_between_its_languages(self):
+        bar = '<span class="doc-langs"><a href="/b/x/" hreflang="en" lang="en">English</a><a href="/b/x/README.ja.html" hreflang="ja" lang="ja">日本語</a></span></div>'
+        def page(*cells):
+            return f'{bar}<main><h1>X</h1><table><tr>{"".join(f"<td>{cell}</td>" for cell in cells)}</tr></table></main>'
+        ja, es = '<a href="/b/x/README.ja.html">日本語</a>', '<a href="/b/x/README.es.html">Español</a>'
+        # The layout has taken the line out, or the table is another one, or it says that this page has two languages.
+        for good in (f'{bar}<main><h1>X</h1></main>', page('English', 'spoken in many places'), page('<strong>English / 日本語</strong>', es)):
+            self.assertEqual(validate_site.language_problems('x.html', good), [])
+        [found] = validate_site.language_problems('x.html', page('<strong>English</strong>', ja, es))
+        self.assertRegex(found, r'^x\.html: .* the bar at the top lacks Español \(/b/x/README\.es\.html\); ')
+        # A README is the same page as its folder. With all links in the bar, only the place of the line can be the reason.
+        [found] = validate_site.language_problems('x.html', page('<a href="/b/x/README.html">English</a>', '<strong>日本語</strong>'))
+        self.assertIn('has to be the first table', found)
+        with tempfile.TemporaryDirectory() as folder:
+            (Path(folder) / 'index.html').write_text(page('<strong>English</strong>', es), encoding='utf-8')
+            self.assertEqual(len([error for error in validate_site.check_site(Path(folder)) if 'lacks Español' in error]), 1, 'the check of the site uses it')
+
+    def test_the_japanese_index_of_the_documentation_belongs_to_the_other_two(self):
+        pages = build_page_languages.page_languages(['docs/README.md', 'docs/README.es.md', 'docs/ja/README.md', 'docs/ja/guide.md', 'docs/faq.md', 'docs/faq.ja.md'])
+        index = {'en': '/docs/', 'es': '/docs/README.es.html', 'ja': '/docs/ja/'}
+        self.assertEqual(pages, {'docs/README': index, 'docs/ja/README': index, 'docs/ja/guide': {'ja': '/docs/ja/guide.html'}, 'docs/faq': {'en': '/docs/faq.html', 'ja': '/docs/faq.ja.html'}})
+        self.assertEqual(build_page_languages.page_languages(['docs/ja/README.md']), {'docs/ja/README': {'ja': '/docs/ja/'}})
 
     def test_a_car_must_be_linked_from_the_lists_and_from_its_entries(self):
         for path in ('index.html', 'cars/index.html', 'cars/README.ja.html', 'data/known-issues/plain.ja.html'):

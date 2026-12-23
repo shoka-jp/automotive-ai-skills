@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="430" viewBox="0 0 340 332" xml:lang="ja" role="img" aria-labelledby="title desc">
+  <title id="title">車を選んでからチェックリストができるまでの4つの手順</title>
+  <desc id="desc">車を選びます（例：ホンダ N-BOX）。その車のリコールが出ます（例：5823、ガソリン漏れのおそれ）。聞くことが分かります（例：修理の記録はありますか？）。チェックリストをコピーか印刷して持って行くか、質問文をAIに貼り付けます。</desc>
+  <!-- One unit is one pixel on a phone (340 px wide), so no text is smaller than 14. The card has its own background in both color schemes,
+       because the theme of the page around it can differ from the one of the system. -->
+  <style>
+    text { font: 14px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Noto Sans CJK JP", "Yu Gothic", Meiryo, sans-serif; fill: #1a2028 }
+    .head { font-size: 17px; font-weight: 700 } .strong { font-weight: 700 } .label { font-weight: 600; text-anchor: middle; fill: #fff }
+    .card { fill: #fdfdfb; stroke: #c9cdc6 } .way { stroke: #c9cdc6; stroke-width: 2 } .box { fill: #f1f3ed; stroke: #a9b0a6 }
+    .dot, .mark { fill: #c2410c } .button { fill: #2456a6 } .icon { fill: #fff } .wheel { stroke: #c2410c; stroke-width: 1.4 }
+    .open, .tick, .arrow { fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round } .tick { stroke: #c2410c; stroke-width: 2 } .arrow { stroke: #3d4650; stroke-width: 2 }
+    @media (prefers-color-scheme: dark) {
+      text { fill: #e6e9e3 } .label { fill: #fff } .card { fill: #1a2028; stroke: #4a545f } .way { stroke: #4a545f } .box { fill: #12161c; stroke: #5b6570 } .arrow { stroke: #ccd3c9 }
+    }
+  </style>
+  <rect class="card" x=".5" y=".5" width="339" height="331" rx="12"/>
+  <path class="way" d="M30 32v234"/>
+  <circle class="dot" cx="30" cy="32" r="15"/><g class="icon" transform="translate(30 32)"><path d="M-9 3.5v-3l2.2-.8L-4.6-5h7.4L6-.6l3 .9v3.2z"/><circle class="wheel" cx="-4.8" cy="4" r="2.2"/><circle class="wheel" cx="4.8" cy="4" r="2.2"/></g>
+  <text class="head" x="60" y="38">車を選ぶ</text>
+  <rect class="box" x="60" y="50" width="262" height="32" rx="6"/><text x="72" y="71">ホンダ N-BOX</text><path class="arrow" d="m298 63 5.5 5.5 5.5-5.5"/>
+  <circle class="dot" cx="30" cy="110" r="15"/><g class="icon" transform="translate(30 110)"><circle class="open" cx="-1.4" cy="-1.4" r="5"/><path class="open" d="m2.4 2.4 5 5"/></g>
+  <text class="head" x="60" y="116">リコールを見る</text>
+  <rect class="box" x="60" y="128" width="262" height="32" rx="6"/><path class="mark" d="M64.5 128a6 6 0 0 0-4.5 6v20a6 6 0 0 0 4.5 6z"/><text x="74" y="149"><tspan class="strong">5823</tspan><tspan dx="8">ガソリン漏れのおそれ</tspan></text>
+  <circle class="dot" cx="30" cy="188" r="15"/><g class="icon" transform="translate(30 188)"><path d="M-7.5-6.5h15v9.6h-8l-4 4v-4h-3z"/></g>
+  <text class="head" x="60" y="194">聞くことが分かる</text>
+  <path class="box" d="M66 206h250a6 6 0 0 1 6 6v20a6 6 0 0 1-6 6H92l-9 7v-7H66a6 6 0 0 1-6-6V212a6 6 0 0 1 6-6z"/><text x="72" y="227">「修理の記録はありますか？」</text>
+  <circle class="dot" cx="30" cy="266" r="15"/><g class="icon" transform="translate(30 266)"><path d="M-6-8H6V8H-6z"/><path class="tick" d="m-3.2.2 2.4 2.6 4.2-5.4"/></g>
+  <text class="head" x="60" y="272">持って行く・AIに聞く</text>
+  <rect class="button" x="60" y="284" width="70" height="32" rx="6"/><text class="label" x="95" y="305">コピー</text><rect class="button" x="136" y="284" width="58" height="32" rx="6"/><text class="label" x="165" y="305">印刷</text><rect class="button" x="200" y="284" width="122" height="32" rx="6"/><text class="label" x="261" y="305">AIに貼り付ける</text>
+</svg>

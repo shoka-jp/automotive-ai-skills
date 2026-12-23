@@ -1,6 +1,6 @@
 # Used Car Inspector(中古車インスペクター)
 
-[English](./README.md) | **日本語**
+[English](./README.md) | **日本語** | [Español](./README.es.md)
 
 中古車の購入前評価を支援するAIスキルです。点検チェックリスト、要注意サインの検出、車種別の既知の弱点、価格交渉のサポートを提供します。
 

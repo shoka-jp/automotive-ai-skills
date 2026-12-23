@@ -52,9 +52,9 @@
       <span class="doc-tag">{{ shell.tag }}</span>
       <span class="doc-path">{{ page.url }}</span>
       <span class="doc-langs">
-        {%- if langs.en %}<a{% if pagelang == 'en' %} class="on" aria-current="page"{% endif %} href="{{ langs.en | relative_url }}" hreflang="en">EN</a>{% endif -%}
-        {%- if langs.ja %}<a{% if pagelang == 'ja' %} class="on" aria-current="page"{% endif %} href="{{ langs.ja | relative_url }}" hreflang="ja">JA</a>{% endif -%}
-        {%- if langs.es %}<a{% if pagelang == 'es' %} class="on" aria-current="page"{% endif %} href="{{ langs.es | relative_url }}" hreflang="es">ES</a>{% endif -%}
+        {%- if langs.en %}<a{% if pagelang == 'en' %} class="on" aria-current="page"{% endif %} href="{{ langs.en | relative_url }}" hreflang="en" lang="en">English</a>{% endif -%}
+        {%- if langs.ja %}<a{% if pagelang == 'ja' %} class="on" aria-current="page"{% endif %} href="{{ langs.ja | relative_url }}" hreflang="ja" lang="ja">日本語</a>{% endif -%}
+        {%- if langs.es %}<a{% if pagelang == 'es' %} class="on" aria-current="page"{% endif %} href="{{ langs.es | relative_url }}" hreflang="es" lang="es">Español</a>{% endif -%}
       </span>
     </div>
   </div>
@@ -68,6 +68,19 @@
       the first box says so. Some entries have a line of their own there, for readers on GitHub; it gives way to this one.
       scripts/validate_site.py stops when another kind of box stands there. {%- endcomment -%}
   {%- assign body = content -%}
+  {%- comment -%} Under the title of a page stand its other languages, for readers on GitHub. Here the bar above has the same links, so the small
+      table that Markdown makes of that line goes. It stays if it says anything else or has a link that the bar lacks; scripts/validate_site.py
+      then tells which one. A README is the same page under the address of its folder. {%- endcomment -%}
+  {%- assign line = content | split: '</table>' | first | split: '<table>' | last -%}
+  {%- assign rest = line -%}
+  {%- for lang in langs -%}
+    {%- assign link = lang[1] | relative_url | prepend: 'href="' -%}{%- assign readme = link | append: 'README.html"' -%}{%- assign link = link | append: '"' -%}
+    {%- assign rest = rest | remove: readme | remove: link -%}
+  {%- endfor -%}
+  {%- unless rest contains 'href=' -%}
+    {%- assign rest = rest | strip_html | strip_newlines | remove: ' ' | remove: 'English' | remove: '日本語' | remove: 'Español' -%}
+    {%- if rest == '' -%}{%- assign line = line | prepend: '<table>' | append: '</table>' -%}{%- assign body = body | remove_first: line -%}{%- endif -%}
+  {%- endunless -%}
   {%- if langkey contains 'data/known-issues/' or langkey contains 'skills/' -%}
     {%- capture first_question %}{% include ask-ai.html %}
 <div class="language-text highlighter-rouge">{% endcapture -%}

@@ -1,6 +1,6 @@
 # Mechanic Assistant(整備士アシスタント)
 
-[English](./README.md) | **日本語**
+[English](./README.md) | **日本語** | [Español](./README.es.md)
 
 プロの整備士や本格的なDIYユーザーを、修理作業の最初から最後まで支援する汎用AIスキルです。初期の症状判断から、トルク値、作業手順のウォークスルー、修理後の確認までをカバーします。
 

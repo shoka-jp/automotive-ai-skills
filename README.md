@@ -29,7 +29,7 @@ This is also an open-source collection of **AI skills for automotive diagnostics
 
 Examples: [checklist for an N-BOX](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html?vehicle=nbox&task=buy&market=Japan) · [recalls of the N-BOX](https://shoka-jp.github.io/automotive-ai-skills/cars/nbox.html) · [日本語](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.ja.html)
 
-[![Choose a car, check the official sources, and copy the checklist](./assets/vehicle-brief-overview.svg)](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html)
+[![Make a checklist in four steps: choose the car, see its recalls, get the questions to ask, take it along or ask an AI](./assets/vehicle-brief-overview.svg)](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html)
 
 **No adapter needed.** Inputs are not sent or automatically saved; choosing Save creates a file on your device. Shared links contain only the preset vehicle, the goal and, for a car sold in Japan, the market. The checklist page itself does not run an AI diagnosis or an official eligibility lookup.
 
