@@ -69,7 +69,7 @@ For model-specific checks, follow [reference routing](../../docs/model-reference
 ## Limitations
 
 - **Diagnosis by description is probabilistic.** Sounds and sensations are hard to describe precisely; the assistant gives likelihoods, not certainties.
-- **Safety overrides diagnosis.** Brake failure symptoms, steering problems, fuel smells, and overheating warrant stopping the vehicle first and diagnosing second.
+- **Safety overrides diagnosis.** Brake failure symptoms, steering problems, fuel smells, overheating, and a flashing engine light warrant stopping the vehicle first and diagnosing second; never try to reproduce a dangerous condition.
 - **Intermittent faults may need data logging** or professional equipment (oscilloscope, chassis ears, smoke machine) to pin down.
 - **Cannot hear audio or view video** in most clients — describe the symptom, or use character of the sound (frequency, rhythm, correlation).
 - **Some symptom patterns are vehicle-specific** in ways general reasoning misses; model-specific forums and TSBs remain valuable cross-checks.
