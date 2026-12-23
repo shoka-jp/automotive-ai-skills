@@ -5,6 +5,7 @@ npm test runs this file too (tests/brief-notices.test.js), because CI has no oth
 import contextlib
 import copy
 import datetime
+import functools
 import io
 import json
 import sys
@@ -217,12 +218,11 @@ class FilingDates(unittest.TestCase):
 class Mistakes(unittest.TestCase):
     """CI asks contributors to run the builder, so a mistake in the data is one sentence that names the place."""
     key = 'honda-fit-gk-gp-fuel-pump'
+    read = staticmethod(functools.cache(builder.read_yaml))  # reading the files takes most of the time of a build
 
     def changed(self, name, change):
-        read = builder.read_yaml
-
         def changed(path):
-            data = read(path)
+            data = copy.deepcopy(self.read(path))
             if path.name == name:
                 table, wanted = {'index.yaml': ('entries', self.key), 'vehicle-profiles.yaml': ('profiles', 'fit-gk-gp'), 'brief-workflows.yaml': ('workflows', 'buy')}[name]
                 change(next(row for row in data[table] if row['id'] == wanted))
@@ -307,10 +307,8 @@ class Mistakes(unittest.TestCase):
     def test_nothing_stands_twice(self):
         # This is what a careless merge of two branches leaves behind.
         def twice(name, table):
-            read = builder.read_yaml
-
             def doubled(path):
-                data = read(path)
+                data = self.read(path)
                 return {**data, table: data[table] + data[table][-1:]} if path.name == name else data
             return mock.patch.object(builder, 'read_yaml', doubled)
         for patch, message in (
