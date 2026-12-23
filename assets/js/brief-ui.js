@@ -37,6 +37,14 @@ const link = (label, href) => {
   return node;
 };
 
+// A button that looks like a link: it stands in a sentence or in the corner of a card.
+const button = (label, act) => {
+  const node = element('button', label, 'text-button');
+  node.type = 'button';
+  node.addEventListener('click', act);
+  return node;
+};
+
 // One message at a time, at the lower edge of the screen. The element is always in the page, so that screen readers read what changes in
 // it; what the page shows anyway is only for them (shown: false). A message goes after a while, or with the next input in the form.
 let timer, untilInput;
@@ -120,12 +128,6 @@ function goTo(id) {
 
 // One line under the title: what this checklist covers, and the way back to the form.
 function scope(result, values) {
-  const button = (label, act) => {
-    const node = element('button', label, 'text-button');
-    node.type = 'button';
-    node.addEventListener('click', act);
-    return node;
-  };
   const show = (text, ...buttons) => $('result-scope').replaceChildren(...(text ? [element('span', text), ' '] : []), ...buttons);
   $('result-scope').classList.toggle('made-up', sample);
   $('result-scope').classList.toggle('choices', Boolean(result.hint));
@@ -281,15 +283,9 @@ function referenceCards(result) {
     box.append(link(messages[lang]['official-search'] + ' →', RECALL_SEARCH));
     $('references').append(box);
   }
-  const press = (label, act) => {
-    const node = element('button', label, 'text-button');
-    node.type = 'button';
-    node.addEventListener('click', act);
-    return node;
-  };
   if (folded) {
     const all = element('p', t('What to check for each recall opens from the list above. ', 'リコールごとに確かめることは、上の一覧から開けます。'), 'fold-note');
-    all.append(press(t(`Open all ${result.references.length} here`, `${result.references.length}件をここですべて開く`), () => {
+    all.append(button(t(`Open all ${result.references.length} here`, `${result.references.length}件をここですべて開く`), () => {
       folded = false;
       for (const { id } of result.references) fold(id, false);
       all.remove();
@@ -300,7 +296,7 @@ function referenceCards(result) {
   for (const entry of result.references) {
     const local = entry.localized[lang];
     const article = element('article', undefined, 'reference-card');
-    const close = () => press(t('Close ↑', '閉じる ↑'), () => closeCard(entry.id));
+    const close = () => button(t('Close ↑', '閉じる ↑'), () => closeCard(entry.id));
     article.id = entry.id;
     article.tabIndex = -1; // the overview moves the keyboard and screen-reader position here
     const top = element('div', undefined, 'card-top');
