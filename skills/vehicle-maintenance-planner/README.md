@@ -59,7 +59,7 @@ For model-specific checks, follow [reference routing](../../docs/model-reference
 1. **Provide vehicle details.** Year, make, model, engine, transmission type, and current mileage.
 2. **Describe your driving.** Annual mileage, trip length, climate, towing, terrain — this determines normal vs. severe schedule.
 3. **Share known history.** Recent services and anything you know was skipped.
-4. **Request a prioritized plan.** Ask for now / next 3 months / next 12 months buckets.
+4. **Request a prioritized plan.** Ask for now / next 3 months / next 12 months buckets. Without service records, the plan begins with a look at brakes, tires, battery, belts, and leaks; fluids follow, engine oil first.
 5. **Decide DIY vs. shop per item.** Ask for difficulty ratings and required tools for anything you might do yourself.
 6. **Revisit at each service.** Update mileage and completed items to keep the plan current.
 

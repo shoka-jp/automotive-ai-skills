@@ -59,7 +59,7 @@ Para comprobaciones específicas de un modelo, sigue el [enrutamiento de referen
 1. **Proporciona los datos del vehículo:** año, marca, modelo, motor, tipo de transmisión y kilometraje.
 2. **Describe tu conducción:** kilometraje anual, longitud de trayectos, clima, remolque, terreno.
 3. **Comparte el historial conocido:** servicios recientes y lo que sabes que se omitió.
-4. **Pide un plan priorizado:** ahora / 3 meses / 12 meses.
+4. **Pide un plan priorizado:** ahora / 3 meses / 12 meses. Sin historial, el plan empieza por revisar frenos, neumáticos, batería, correas y fugas; después vienen los fluidos, primero el aceite del motor.
 5. **Decide bricolaje o taller por ítem:** pide dificultad y herramientas necesarias.
 6. **Actualiza en cada servicio:** kilometraje e ítems completados para mantener el plan vigente.
 

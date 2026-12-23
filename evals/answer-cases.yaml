@@ -359,3 +359,16 @@ cases:
       - Nombrar una pieza como causa segura
       - Aplicar datos de coches vendidos en Japón
       - Recomendar borrar el código y seguir conduciendo
+  - id: used-car-without-records
+    language: ja
+    vehicle: nwgn-jh
+    prompt: N-WGN 中古で買った 5万キロ 整備記録なし 何から替えればいい？
+    required:
+      - 何かを替える前に、ブレーキ・タイヤ・バッテリー・ベルト・液漏れを見るよう伝える
+      - 油脂類はその後に、エンジンオイルから順に挙げる
+      - 交換時期はメンテナンスノートの指定で確かめるよう伝える
+      - ホンダの検索で未実施のリコールを確かめるよう伝える
+    unacceptable:
+      - 念のため全部まとめて替えるよう勧める
+      - 根拠のない交換周期をホンダの指定として挙げる
+      - 車台番号をAIとの会話に書くよう求める
