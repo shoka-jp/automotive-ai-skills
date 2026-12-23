@@ -183,7 +183,7 @@ function generate() {
     $('workflow-link').href = `../skills/${current.workflow.skill}/${ja ? 'README.ja.html' : ''}`;
     $('result-title').textContent = current.profile?.label[lang] ?? t('Your vehicle brief', '車両確認メモ');
     $('result-task').textContent = current.workflow.label[lang];
-    $('selection-status').textContent = current.notes.join(' ');
+    $('selection-status').replaceChildren(...current.notes.map(note => element('p', note)));
     const omittedCount = current.omitted?.length ?? 0;
     $('reference-count').textContent = t(`${current.references.length} reviewed reference(s)`, `確認済み資料 ${current.references.length}件`) +
       (omittedCount ? t(` · ${omittedCount} for other codes/years named in the text`, `・別の型式・年の${omittedCount}件は本文に記載`) : '');
