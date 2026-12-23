@@ -55,7 +55,8 @@
 .checklist-privacy input { margin: 3px 0 0; flex: 0 0 auto; }
 .checklist-privacy p { margin: 5px 0 0 21px; color: var(--grease); font-size: 11px; line-height: 1.6; }
 .result-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
-.selection-note { padding: 12px 14px; border-left: 3px solid var(--orange); background: var(--caution-b); font-size: 12px; line-height: 1.7; color: var(--ink-soft); }
+.selection-note { margin: 12px 0; padding: 12px 14px; border-left: 3px solid var(--orange); background: var(--caution-b); font-size: 12px; line-height: 1.7; color: var(--ink-soft); }
+.selection-note p { margin: 0; }.selection-note p + p { margin-top: 6px; }
 .reference-card { margin-top: 20px; padding: 20px 0; border-top: 1px solid var(--rule); }
 .reference-kind { color: var(--blue); font-size: 11px; font-weight: 650; margin: 0 0 8px; }
 .reference-card h3 { font-size: 17px; line-height: 1.5; margin: 0 0 8px; }

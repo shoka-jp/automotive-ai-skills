@@ -50,7 +50,7 @@ Puede haber errores. Cada entrada enlaza sus fuentes e indica la fecha en que se
 
 1. Envía una [solicitud de vehículo](https://github.com/shoka-jp/automotive-ai-skills/issues/new?template=vehicle-request.yml) o un [hallazgo documentado](https://github.com/shoka-jp/automotive-ai-skills/issues/new?template=verified-finding.yml) (los formularios están en inglés y japonés; puedes escribir en español). Elimina los datos identificativos y separa observación, diagnóstico, reparación y resultado.
 2. Un mantenedor verifica las fuentes públicas, el mercado de origen, la variante exacta y las fechas. Un informe sigue sin verificar hasta que se revisa; un solo caso no establece una tasa de fallos.
-3. Se actualizan las entradas en los dos idiomas (inglés y japonés) y el índice estructurado. Solo se añade un perfil en `data/vehicle-profiles.yaml` cuando las evidencias lo respaldan. Cuando cambia el número de entradas o de perfiles, se actualiza en esta página, la única que lo cita, en sus tres idiomas; `python scripts/validate_repo.py` lo compara con los datos.
+3. Se actualizan las entradas en los dos idiomas (inglés y japonés) y el índice estructurado. Solo se añade un perfil en `data/vehicle-profiles.yaml` cuando las evidencias lo respaldan. Las tablas de entradas y las cifras de esta página, la única que las cita, no se escriben a mano: `python scripts/build_brief_data.py` las genera en todos los idiomas.
 4. Se añade un caso de regresión para el error o el límite. Se regenera con `python scripts/build_brief_data.py` y se revisa el resultado real.
 5. Se fusiona tras las comprobaciones y se documenta el cambio. Las fuentes desactualizadas se vuelven a comprobar antes de ampliar la cobertura.
 

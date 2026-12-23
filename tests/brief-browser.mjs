@@ -245,7 +245,10 @@ try {
       await page.click('#generate');
       assert.equal(await page.locator('.reference-card').count(), 1);
       assert.match(await page.locator('.reference-card .small').first().textContent(), lang === 'ja' ? /5843（.*届出、2020年までに製造された車が対象）/ : /5843 \(filed .*, for cars built in 2020 or earlier\)/);
-      assert.match(await page.locator('#selection-status').textContent(), lang === 'ja' ? /2021年が初度登録年なら/ : /If 2021 is the year of registration/);
+      // One line for each note: this one is easy to miss at the end of a long paragraph.
+      const notes = await page.locator('#selection-status p').allTextContents();
+      assert.equal(notes.length, 3, notes.join('\n'));
+      assert.match(notes[2], lang === 'ja' ? /^2021年が初度登録年なら/ : /^If 2021 is the year of registration/);
     }
     await page.fill('#year', '2022');
     await page.click('#generate');

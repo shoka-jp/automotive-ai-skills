@@ -84,10 +84,9 @@ def maker_order(name):
     return (MAKERS.index(name) if name in MAKERS else len(MAKERS), name)
 
 
-def split_title(entry, lang):
-    title = entry['localized'][lang]['title']
+def split_title(title, where):
     cars, dash, event = title.partition(' — ')
-    assert dash and event, f"{entry['id']}/{lang}: a title names the cars, then ' — ', then what can happen: {title}"
+    assert dash and event, f"{where}: a title names the cars, then ' — ', then what can happen: {title}"
     return cars, event[0].upper() + event[1:]
 
 
@@ -123,7 +122,7 @@ def car_data(bundle):
     for key, entry in entries.items():
         used[key] = {'kind': entry['evidence_type'], 'on': [p['id'] for p in profiles if key in p['entry_ids']]}
         for lang in ('en', 'ja'):
-            text, (about, event) = entry['localized'][lang], split_title(entry, lang)
+            text, (about, event) = entry['localized'][lang], split_title(entry['localized'][lang]['title'], f'{key}/{lang}')
             used[key][lang] = {'cars': about, 'event': event, 'check': text['checks'][0], 'url': '/' + text['path']}
     for group in makers.values():
         group['cars'].sort(key=lambda key: cars[key]['label']['en'])
@@ -199,32 +198,11 @@ def published(root):
 
 
 def files(bundle, root=ROOT):
+    """{path: text} of the pages and their data, and {path: None} for a page that has to go. The two README files in
+    cars/ are written by hand."""
     data = car_data(bundle)
     for key in sorted(published(root) - {*data['cars'], *data['former']}):
         raise AssertionError(f'cars/{key}.html is a public address, but {key} is gone from data/vehicle-profiles.yaml. '
                              f'Write there under former_ids to which id its page leads now, or null for the list of cars')
-    return {DATA: lines(data), **pages(data)}
-
-
-def present(root):
-    """The page files that exist. cars/README.md and README.ja.md are written by hand."""
-    return {path.relative_to(root).as_posix() for path in (root / 'cars').glob('*.md') if not path.name.startswith('README')}
-
-
-def outdated(bundle, root=ROOT):
-    """The generated files that are missing, different or left over."""
-    wanted = files(bundle, root)
-    wrong = [name for name, text in wanted.items() if not (root / name).is_file() or (root / name).read_text(encoding='utf-8') != text]
-    return wrong + sorted(present(root) - set(wanted))
-
-
-def write(bundle, root=ROOT):
-    """Write what is outdated. Returns whether a page was added or removed."""
-    wanted, before = files(bundle, root), present(root)
-    for name in outdated(bundle, root):
-        if name in wanted:
-            (root / name).parent.mkdir(exist_ok=True)
-            (root / name).write_text(wanted[name], encoding='utf-8')
-        else:
-            (root / name).unlink()
-    return before != present(root)
+    left = [path for path in sorted((root / 'cars').glob('*.md')) if not path.name.startswith('README')]
+    return {**{path.relative_to(root).as_posix(): None for path in left}, DATA: lines(data), **pages(data)}
