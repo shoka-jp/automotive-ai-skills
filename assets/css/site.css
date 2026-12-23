@@ -319,10 +319,12 @@ a:hover { color: var(--blue-deep); }
 .hero .lang-row {
   font-family: var(--mono);
   font-size: 0.78rem;
-  margin: 0 0 1.8rem;
+  margin: 0 0 0.5rem;
   color: var(--grease);
 }
-.hero .lang-row a { margin-right: 0.9rem; }
+.hero .lang-row a { display: inline-block; margin-left: 0.9rem; padding: 0.5rem 0; }
+.hero .hero-ja { margin: 1.5rem 0 3rem; }
+.hero .hero-ja p { margin: 0 0 0.8rem; }
 
 /* spec plate — the signature element */
 .spec-plate {
@@ -491,14 +493,12 @@ a:hover { color: var(--blue-deep); }
 
 /* load animation */
 @media (prefers-reduced-motion: no-preference) {
-  .hero .eyebrow, .hero h1, .hero .lede, .hero .lang-row, .hero .spec-plate, .hero .cta-row {
+  .hero h1, .hero .lede, .hero > .cta-row, .hero .hero-ja {
     animation: rise 0.55s cubic-bezier(0.2, 0.7, 0.3, 1) both;
   }
   .hero h1 { animation-delay: 0.06s; }
   .hero .lede { animation-delay: 0.14s; }
-  .hero .lang-row { animation-delay: 0.2s; }
-  .hero .spec-plate { animation-delay: 0.26s; }
-  .hero .cta-row { animation-delay: 0.34s; }
+  .hero > .cta-row, .hero .hero-ja { animation-delay: 0.2s; }
   @keyframes rise {
     from { opacity: 0; transform: translateY(14px); }
     to { opacity: 1; transform: none; }
@@ -506,6 +506,9 @@ a:hover { color: var(--blue-deep); }
 }
 
 @media (max-width: 560px) {
+  /* Both languages have their two buttons on the first phone screen. */
+  .landing .hero { padding-top: 0.9rem; }
+  .hero .lede { margin-bottom: 1.1rem; }
   .spec-plate table, .spec-plate tbody { display: block; }
   .spec-plate tr { display: flex; flex-wrap: wrap; }
   .spec-plate td { border-right: 0; border-bottom: 1px solid var(--rule); flex: 1 1 45%; }

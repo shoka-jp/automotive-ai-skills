@@ -2,45 +2,38 @@
 
 # 🚗 Automotive AI Skills
 
+Buying a used car, or unsure about your own? Choose the car and get a checklist, plus a question to paste into ChatGPT, Claude or another AI. **Free, no account.**
+
+<div class="cta-row">
+<a class="btn btn-primary" href="https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html">Make a checklist&nbsp;→</a>
+<a class="btn btn-ghost" href="https://shoka-jp.github.io/automotive-ai-skills/cars/">See recalls by car (Japan)&nbsp;→</a>
+</div>
+
+This is also an open-source collection of **AI skills for automotive diagnostics, maintenance, repair, customization, and vehicle ownership** — for beginners and experienced mechanics alike. [Choose one of the 20 skills](#skills) or [install them](#installation) in Claude, Codex, Cursor, Copilot or Gemini CLI.
+
+**English** | [日本語](./README.ja.md) | [Español](./README.es.md)
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/shoka-jp/automotive-ai-skills/blob/main/LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](./CONTRIBUTING.md)
 [![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-2.1-4baaaa.svg)](./CODE_OF_CONDUCT.md)
 [![CI](https://github.com/shoka-jp/automotive-ai-skills/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/shoka-jp/automotive-ai-skills/actions/workflows/ci.yml)
 [![Maintenance](https://img.shields.io/badge/Maintained%3F-yes-green.svg)](https://github.com/shoka-jp/automotive-ai-skills/graphs/commit-activity)
 
-An open-source collection of **AI skills for automotive diagnostics, maintenance, repair, customization, and vehicle ownership** — for beginners and experienced mechanics alike.
-
-**English** | [日本語](./README.ja.md) | [Español](./README.es.md)
-
-**Want to contribute?** [Find a first issue](https://github.com/shoka-jp/automotive-ai-skills/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22) or read the [contribution guide](./CONTRIBUTING.md). Documentation, tests and questions are welcome in English or Japanese; questions and translation fixes in Spanish are welcome too. Ask questions or share how you use it in [Discussions](https://github.com/shoka-jp/automotive-ai-skills/discussions), or [share first-use feedback](https://github.com/shoka-jp/automotive-ai-skills/issues/new?template=first-experience.yml) (a public GitHub issue).
-
 📖 **Browse as a website:** [shoka-jp.github.io/automotive-ai-skills](https://shoka-jp.github.io/automotive-ai-skills/)
-
----
-
-**Find your car:** [Recalls by car](https://shoka-jp.github.io/automotive-ai-skills/cars/) has one page for each checked car for the Japanese market, with its recalls and similar notices, the build years they cover and what to check first before buying.
 
 ## Try it with your vehicle
 
-**[Open the Vehicle Brief Builder →](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html)** · [Try an N-BOX buying brief](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html?vehicle=nbox&task=buy&market=Japan) · [日本語](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.ja.html)
+1. Choose a car and a goal: buying, symptoms, recall records, maintenance, estimates or selling.
+2. Read the questions to ask and the references that fit the car. Its model code and production year narrow them down.
+3. Copy or print the checklist and take it to the viewing or the workshop. To ask an AI, copy the question and paste it into ChatGPT, Claude or another AI.
 
-[![Choose a vehicle and task, check official sources, and copy a useful brief](./assets/vehicle-brief-overview.svg)](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html)
+Examples: [checklist for an N-BOX](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html?vehicle=nbox&task=buy&market=Japan) · [recalls of the N-BOX](https://shoka-jp.github.io/automotive-ai-skills/cars/nbox.html) · [日本語](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.ja.html)
 
-1. Choose a vehicle and goal: buying, symptoms, recall records, maintenance, estimates or selling.
-2. Read the relevant questions and references, filtered by model code, production year and original market.
-3. Copy or save the checklist as a text file for a viewing or workshop. You can also copy or save a separate prompt for your preferred AI.
+[![Choose a car, check the official sources, and copy the checklist](./assets/vehicle-brief-overview.svg)](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html)
 
-**No account, API key or adapter.** Inputs are not sent or automatically saved; choosing Save creates a file on your device. Shared links contain only the preset vehicle, the goal and, for a car sold in Japan, the market. The builder does not run an AI diagnosis or an official eligibility lookup.
+**Free, no account, no adapter.** Inputs are not sent or automatically saved; choosing Save creates a file on your device. Shared links contain only the preset vehicle, the goal and, for a car sold in Japan, the market. The checklist page itself does not run an AI diagnosis or an official eligibility lookup.
 
-Prefer a terminal? With Node.js 22 or later and this repository, generate the same human checklist offline:
-
-```sh
-node scripts/vehicle_brief.mjs --vehicle JF3 --market Japan --year 2019 --format checklist --omit-notes > checklist.txt
-```
-
-`--omit-notes` replaces history and concern with explicit omission markers; vehicle details remain. The default output is still an AI prompt. [CLI options and examples](./docs/vehicle-brief-cli.md).
-
-For a growing set of common used cars of the Japanese market it attaches entries on recalls and other official notices, checked against the pages of the makers and the transport ministry. Every other vehicle gets the general workflow. For any car sold in Japan, the brief starts with the [recall lookup of its maker](./docs/recall-lookups.md) and also links the official recall list. [Quality and limits](./docs/quality.md) · [Request a vehicle](https://github.com/shoka-jp/automotive-ai-skills/issues/new?template=vehicle-request.yml)
+For a growing set of common used cars of the Japanese market it attaches entries on recalls and other official notices, checked against the pages of the makers and the transport ministry; [Recalls by car](https://shoka-jp.github.io/automotive-ai-skills/cars/) has one page for each of them. Every other vehicle gets the general checklist. For any car sold in Japan, the checklist starts with the [recall lookup of its maker](./docs/recall-lookups.md) and also links the official recall list. [Quality and limits](./docs/quality.md) · [Request a vehicle](https://github.com/shoka-jp/automotive-ai-skills/issues/new?template=vehicle-request.yml)
 
 If this helps your next viewing or workshop visit, **Star** the repository to find it again and support its development. Documented findings and corrections are welcome.
 
@@ -54,7 +47,7 @@ Each skill defines:
 - **How to use it** (recommended workflow and context to provide)
 - **Ready-to-use example prompts** you can copy and adapt
 
-The skills are **platform-agnostic**: they work with Claude, ChatGPT, local models, or any capable AI assistant. Use the browser builder or copy a skill directly; no code is required for either. Looking at other automotive skill sets too? See [how this one differs](./docs/alternatives.md).
+The skills are **platform-agnostic**: they work with Claude, ChatGPT, local models, or any capable AI assistant. Make a checklist in the browser or copy a skill directly; no code is required for either. Looking at other automotive skill sets too? See [how this one differs](./docs/alternatives.md).
 
 ## Features
 
@@ -144,6 +137,16 @@ These skills are the *knowledge* layer. The companion [**obd2-mcp**](https://git
 **Claude Desktop:** download the `.mcpb` file from the [latest obd2-mcp release](https://github.com/shoka-jp/obd2-mcp/releases/latest) and open it. **Other MCP clients:** [choose how to start](https://github.com/shoka-jp/obd2-mcp#choose-how-to-start) — register the release package with `npx` (no Git) or build from source. Its `check_engine_light` guided prompt pairs well with the [OBD-II Diagnostic Assistant](./skills/obd2-diagnostic-assistant/), and its `used_car_check` prompt with the [Used Car Inspector](./skills/used-car-inspector/) ([walkthrough](https://github.com/shoka-jp/obd2-mcp/blob/main/docs/used-car-check.md)).
 
 **With a real car:** plug in the adapter, turn the ignition on and ask Claude to connect; no port name is needed. Not every adapter works on a computer (Bluetooth LE-only models do not), so check [which kind to buy](https://github.com/shoka-jp/obd2-mcp/blob/main/docs/adapters.md) first.
+
+### Checklist on the command line
+
+With Node.js 22 or later and this repository, one command makes the same checklist offline:
+
+```sh
+node scripts/vehicle_brief.mjs --vehicle JF3 --market Japan --year 2019 --format checklist --omit-notes > checklist.txt
+```
+
+`--omit-notes` replaces history and concern with explicit omission markers; vehicle details remain. The default output is still an AI prompt. [CLI options and examples](./docs/vehicle-brief-cli.md).
 
 ### Everything else
 
@@ -258,7 +261,9 @@ Have an idea? [Open an issue](https://github.com/shoka-jp/automotive-ai-skills/i
 
 ## Contributing
 
-Contributions are welcome — new skills, improvements to existing ones, corrections, translations, and example conversations. Please read:
+**Want to contribute?** [Find a first issue](https://github.com/shoka-jp/automotive-ai-skills/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22) or read the [contribution guide](./CONTRIBUTING.md). Documentation, tests and questions are welcome in English or Japanese; questions and translation fixes in Spanish are welcome too. Ask questions or share how you use it in [Discussions](https://github.com/shoka-jp/automotive-ai-skills/discussions), or [share first-use feedback](https://github.com/shoka-jp/automotive-ai-skills/issues/new?template=first-experience.yml) (a public GitHub issue).
+
+New skills, improvements to existing ones, corrections, translations, and example conversations are all welcome. Please read:
 
 - [CONTRIBUTING.md](./CONTRIBUTING.md) — process, style guide, and PR checklist
 - [Skill Authoring Guide](./docs/skill-authoring-guide.md) — required structure for new skills

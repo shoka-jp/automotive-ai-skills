@@ -1,10 +1,10 @@
 ---
-title: Vehicle brief desde la línea de comandos
+title: Lista de comprobación desde la línea de comandos
 description: Cómo generar con Node.js una lista de comprobación o un prompt para un vehículo concreto a partir de las referencias incluidas, sin red ni clave de API. La salida del programa está en inglés o japonés.
 lang: es
 locale: es_ES
 ---
-# Vehicle brief desde la línea de comandos
+# Lista de comprobación desde la línea de comandos
 
 [English](./vehicle-brief-cli.md) | [日本語](./vehicle-brief-cli.ja.md) | **Español** | [README](../README.es.md)
 
@@ -20,7 +20,7 @@ node scripts/vehicle_brief.mjs --vehicle JF3 --market Japan --year 2019 --task b
 
 Esto guarda en un archivo de texto el contexto del vehículo, las preguntas para la visita y las referencias candidatas aplicables. En un coche vendido en Japón, la [consulta de llamadas a revisión de su fabricante](./recall-lookups.es.md) figura antes de las preguntas: es lo primero que hay que hacer, con el número de chasis y no con esta herramienta. Las referencias empiezan con una línea por cada llamada a revisión u otro aviso por el que preguntar, con su número y su fecha de presentación. Primero va el más reciente; si algunos son menos graves, van al final. Después, cada una tiene sus puntos que comprobar, la fecha de revisión de las fuentes, un enlace a la entrada completa y las fuentes oficiales. La entrada completa indica los vehículos y fechas de fabricación afectados y describe el problema. El prompt para la IA incluye esos detalles; la lista de comprobación los omite, igual que las instrucciones destinadas a un asistente de IA. Las preguntas no son inspecciones realizadas ni conclusiones de seguridad. Revisa el texto guardado antes de compartirlo.
 
-Para obtener la salida en japonés, añade `--lang ja`. Los datos del vehículo son de ejemplo; sustitúyelos por información que hayas confirmado. `--year` es el año de producción; si no lo conoces, usa el de la primera matriculación. El resumen tiene en cuenta también el año anterior.
+Para obtener la salida en japonés, añade `--lang ja`. Los datos del vehículo son de ejemplo; sustitúyelos por información que hayas confirmado. `--year` es el año de producción; si no lo conoces, usa el de la primera matriculación. La lista tiene en cuenta también el año anterior.
 
 ## Elegir qué incluir
 

@@ -2,48 +2,41 @@
 
 # 🚗 Automotive AI Skills（自動車AIスキル集）
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/shoka-jp/automotive-ai-skills/blob/main/LICENSE)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](./CONTRIBUTING.md)
-[![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-2.1-4baaaa.svg)](./CODE_OF_CONDUCT.md)
-[![CI](https://github.com/shoka-jp/automotive-ai-skills/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/shoka-jp/automotive-ai-skills/actions/workflows/ci.yml)
+車種を選ぶだけで、中古車を買う前のチェックリストと、ChatGPTやClaudeに貼り付ける質問文ができます。リコールの調べ方と、売主に聞くことも分かります。**無料・会員登録なし。**
 
-**自動車の診断・整備・修理・カスタマイズ・車両所有**に関するAIスキルのオープンソースコレクションです。初心者からプロの整備士まで幅広く活用できます。
+<div class="cta-row">
+<a class="btn btn-primary" href="https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.ja.html">チェックリストを作る&nbsp;→</a>
+<a class="btn btn-ghost" href="https://shoka-jp.github.io/automotive-ai-skills/cars/README.ja.html">車種別のリコールを見る&nbsp;→</a>
+</div>
+
+どの車でも作れます。持っている車の症状・整備・見積もり・リコールの相談にも使えます。
 
 [English](./README.md) | **日本語** | [Español](./README.es.md)
 
-**開発に参加する：** [初めての方向けIssue](https://github.com/shoka-jp/automotive-ai-skills/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22)から選べます。[貢献ガイド](./CONTRIBUTING.md)もご覧ください。ドキュメント修正・テスト・質問を日本語でも歓迎します。スペイン語での質問や訳の修正も歓迎します。質問や使い方の共有は[Discussions](https://github.com/shoka-jp/automotive-ai-skills/discussions)へどうぞ。[感想・質問を送る](https://github.com/shoka-jp/automotive-ai-skills/issues/new?template=first-experience.yml)（GitHub上で公開されます）。
-
-📖 **Webサイト版:** [shoka-jp.github.io/automotive-ai-skills](https://shoka-jp.github.io/automotive-ai-skills/)
-
----
-
-**車種から探す：**[車種別のリコールと購入前の確認点](https://shoka-jp.github.io/automotive-ai-skills/cars/README.ja.html)で、日本仕様の車のリコールなどを1車種1ページで読めます。対象の製造年と、購入前に最初に確かめることも載せています。
-
 ## 車種を選んで、すぐ試す
 
-**[車種別チェックメーカーを開く →](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.ja.html)** · [N-BOXの購入前チェック](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.ja.html?vehicle=nbox&task=buy&market=Japan) · [中古N-BOX購入前ガイド](./docs/ja/nbox-used-car-check.md) · [English](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html)
+1. 車種と目的を選びます。目的は、中古車の購入・症状・リコール記録・整備計画・見積もり・販売説明の6つです。
+2. 売主や整備工場に聞くことと、その車に合うリコールなどの資料を読みます。型式や製造年が分かれば、入力すると絞り込めます。
+3. チェックリストをコピーか印刷して、現車確認や整備の相談に持って行きます。AIに聞くときは、質問文をコピーしてChatGPTやClaudeなどに貼り付けます。
 
-[![車種と目的を選び、公式出典を確認して、質問文をコピーする流れ](./assets/vehicle-brief-overview.svg)](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.ja.html)
+例：[N-BOXのチェックリストを作る](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.ja.html?vehicle=nbox&task=buy&market=Japan) · [N-BOXのリコールと購入前の確認点](https://shoka-jp.github.io/automotive-ai-skills/cars/nbox.ja.html)
 
-1. 車種と目的を選ぶ。購入前・症状・リコール記録・整備計画・見積もり・販売説明に対応。
-2. 型式・製造年・仕向けに合う資料と、確認すべき質問を読む。
-3. 確認メモをコピー・テキスト保存して、現車確認や整備相談に使う。AI向けの質問文も別にコピー・保存できます。
+[![車種と目的を選び、公式出典を確認して、チェックリストをコピーする流れ](./assets/vehicle-brief-overview.svg)](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.ja.html)
 
-**登録・APIキー・診断機は不要。** 入力内容は自動で送信・保存されません。保存を選ぶと端末にファイルが作成されます。共有リンクに含めるのは、車種・目的と、日本向けの車という指定だけです。AI診断や公式の個別照会は実行しません。
+**無料・会員登録なし。診断機も不要です。** 入力内容は自動で送信・保存されません。保存を選ぶと端末にファイルが作成されます。共有リンクに含めるのは、車種・目的と、日本向けの車という指定だけです。チェックリストのページ自体は、AIでの診断も、公式サイトでのリコールの照会も行いません。
 
-Node.js 22以降と本リポジトリがあれば、コマンドから同じ確認メモをオフラインで作成できます。
-
-```sh
-node scripts/vehicle_brief.mjs --vehicle JF3 --market Japan --year 2019 --lang ja --format checklist --omit-notes > checklist.txt
-```
-
-`--omit-notes` は履歴・相談内容を省略した旨の表示に置き換えます。車種や型式などは残ります。出力形式を指定しない場合は従来どおりAI質問文です。[CLIの使い方とオプション](./docs/vehicle-brief-cli.ja.md)。
-
-日本の中古車でよく見る車種の一部には、メーカーと国土交通省の公式ページで確認したリコールなどの資料が付きます（順次追加中）。それ以外の車でも、共通の手順を使えます。日本で販売された車なら、まず[メーカーのリコール対象検索](./docs/recall-lookups.ja.md)に案内し、型式ごとの公式リコール一覧へのリンクも付けます。[品質と限界](./docs/quality.ja.md) · [車種をリクエスト](https://github.com/shoka-jp/automotive-ai-skills/issues/new?template=vehicle-request.yml)
+日本の中古車でよく見る車種の一部には、メーカーと国土交通省の公式ページで確認したリコールなどの資料が付きます（順次追加中）。それ以外の車でも、共通の手順でチェックリストを作れます。日本で販売された車なら、まず[メーカーのリコール対象検索](./docs/recall-lookups.ja.md)に案内し、型式ごとの公式リコール一覧へのリンクも付けます。[品質と限界](./docs/quality.ja.md) · [車種をリクエスト](https://github.com/shoka-jp/automotive-ai-skills/issues/new?template=vehicle-request.yml)
 
 役立ったら、GitHubの **Star** で保存・応援していただけると嬉しいです。確認できた事例や訂正も歓迎します。
 
 ## 概要
+
+**自動車の診断・整備・修理・カスタマイズ・車両所有**に関するAIスキルのオープンソースコレクションです。初心者からプロの整備士まで幅広く活用できます。
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/shoka-jp/automotive-ai-skills/blob/main/LICENSE)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](./CONTRIBUTING.md)
+[![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-2.1-4baaaa.svg)](./CODE_OF_CONDUCT.md)
+[![CI](https://github.com/shoka-jp/automotive-ai-skills/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/shoka-jp/automotive-ai-skills/actions/workflows/ci.yml)
 
 大規模言語モデル（LLM）はガレージでも十分に役立ちます。ただし、それは適切な構造・文脈・限界の認識を持ってプロンプトを与えた場合に限ります。本リポジトリはその構造を「**スキル**」としてパッケージ化したものです。厳選されたプロンプトフレームワーク、ワークフロー、ガードレールにより、汎用AIアシスタントを自動車特化のアシスタントに変えます。
 
@@ -94,8 +87,7 @@ node scripts/vehicle_brief.mjs --vehicle JF3 --market Japan --year 2019 --lang j
 
 ## 日本のユーザー向けコンテンツ
 
-- 🚗 [中古N-BOXの購入前チェック](./docs/ja/nbox-used-car-check.md) — JF3・JF4を例に、整備記録とリコール届出の確認事項を整理。
-
+- 🚗 [車種別のリコールと購入前の確認点](https://shoka-jp.github.io/automotive-ai-skills/cars/README.ja.html) — 日本仕様の車のリコールなどを1車種1ページで。対象の製造年と、購入前に最初に確かめることも載せています。
 - 📗 [日本のユーザー向けガイド](./docs/ja/japan-guide.md) — 米国向け記述の読み替え表、軽自動車・国内中古車市場での使い方、用語対訳
 - ✅ [車検前セルフチェックリスト](./docs/ja/shaken-checklist.md) — 車検（継続検査）前の点検項目と、AIスキルとの組み合わせ方
 - 💬 会話例の日本語版 — [P0420の診断](./examples/obd2-p0420-diagnosis.ja.md) / [中古車チェック](./examples/used-car-inspection.ja.md) / [キャッチアップ整備計画](./examples/maintenance-catchup-plan.ja.md)
@@ -106,7 +98,7 @@ node scripts/vehicle_brief.mjs --vehicle JF3 --market Japan --year 2019 --lang j
 
 ## インストール
 
-読むだけならインストール不要です([`skills/`](./skills/) または[Webサイト](https://shoka-jp.github.io/automotive-ai-skills/)を閲覧)。より深く統合する場合:
+読むだけならインストール不要です([`skills/`](./skills/) または[Webサイト](https://shoka-jp.github.io/automotive-ai-skills/README.ja.html)を閲覧)。より深く統合する場合:
 
 ### Claude Code(プラグイン — 推奨)
 
@@ -151,6 +143,16 @@ npx skills add shoka-jp/automotive-ai-skills
 **Claude Desktop：** [obd2-mcpの最新リリース](https://github.com/shoka-jp/obd2-mcp/releases/latest)から `.mcpb` ファイルをダウンロードして開くだけで導入できます。**その他のMCPクライアント：** [始め方を選ぶ](https://github.com/shoka-jp/obd2-mcp/blob/main/README.ja.md#始め方を選ぶ) — `npx` でリリースパッケージを登録（Git不要）するか、ソースからビルドします。ガイド付きプロンプト `check_engine_light` は[OBD-II診断アシスタント](./skills/obd2-diagnostic-assistant/README.ja.md)と、`used_car_check` は[Used Car Inspector](./skills/used-car-inspector/README.ja.md)と組み合わせて使えます（[使い方](https://github.com/shoka-jp/obd2-mcp/blob/main/docs/used-car-check.md#日本語)）。
 
 **実車で使うとき：** アダプタを挿してイグニッションをONにし、Claudeに「つないで」と頼むだけです。ポート名は不要です。Bluetooth LE専用など、パソコンでは使えないアダプタもあるため、先に[アダプタの選び方](https://github.com/shoka-jp/obd2-mcp/blob/main/docs/adapters.md#日本語)を確認してください。
+
+### コマンドでチェックリストを作る
+
+Node.js 22以降と本リポジトリがあれば、コマンドから同じチェックリストをオフラインで作成できます。
+
+```sh
+node scripts/vehicle_brief.mjs --vehicle JF3 --market Japan --year 2019 --lang ja --format checklist --omit-notes > checklist.txt
+```
+
+`--omit-notes` は履歴・相談内容を省略した旨の表示に置き換えます。車種や型式などは残ります。出力形式を指定しない場合は従来どおりAI質問文です。[CLIの使い方とオプション](./docs/vehicle-brief-cli.ja.md)。
 
 ### その他
 
@@ -215,6 +217,8 @@ automotive-ai-skills/
 ## コントリビューション
 
 新スキルの追加、既存スキルの改善、誤りの修正、翻訳、会話例の追加を歓迎します。
+
+**開発に参加する：** [初めての方向けIssue](https://github.com/shoka-jp/automotive-ai-skills/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22)から選べます。[貢献ガイド](./CONTRIBUTING.md)もご覧ください。ドキュメント修正・テスト・質問を日本語でも歓迎します。スペイン語での質問や訳の修正も歓迎します。質問や使い方の共有は[Discussions](https://github.com/shoka-jp/automotive-ai-skills/discussions)へどうぞ。[感想・質問を送る](https://github.com/shoka-jp/automotive-ai-skills/issues/new?template=first-experience.yml)（GitHub上で公開されます）。
 
 - [CONTRIBUTING.md](./CONTRIBUTING.md) — 手順、スタイルガイド、PRチェックリスト
 - [スキル作成ガイド](./docs/skill-authoring-guide.md) — 新スキルに必要な構成

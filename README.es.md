@@ -2,30 +2,27 @@
 
 # 🚗 Automotive AI Skills (Habilidades de IA para Automoción)
 
+20 habilidades en español para consultar a ChatGPT, Claude u otra IA sobre tu coche: averías, mantenimiento, presupuestos de reparación o la compra de un coche usado. **Gratis y sin registro.**
+
+<div class="cta-row">
+<a class="btn btn-primary" href="#habilidades-20">Elegir una habilidad&nbsp;→</a>
+<a class="btn btn-ghost" href="https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html">Crear una lista de comprobación (en inglés)&nbsp;→</a>
+</div>
+
+La lista de comprobación sirve para cualquier coche: eliges el vehículo y obtienes qué preguntar y un texto para pegar en la IA.
+
+[English](./README.md) | [日本語](./README.ja.md) | **Español**
+
+**¿Buscas las llamadas a revisión de un coche del mercado japonés?** [Llamadas a revisión por coche (en inglés)](https://shoka-jp.github.io/automotive-ai-skills/cars/): una página para cada coche revisado, con los avisos, los años de fabricación que cubren y lo primero que comprobar antes de comprar.
+
+## Descripción general
+
+Una colección de código abierto de **habilidades de IA para diagnóstico, mantenimiento, reparación, personalización y propiedad de vehículos** — tanto para principiantes como para mecánicos experimentados.
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/shoka-jp/automotive-ai-skills/blob/main/LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](./CONTRIBUTING.md)
 [![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-2.1-4baaaa.svg)](./CODE_OF_CONDUCT.md)
 [![CI](https://github.com/shoka-jp/automotive-ai-skills/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/shoka-jp/automotive-ai-skills/actions/workflows/ci.yml)
-
-Una colección de código abierto de **habilidades de IA para diagnóstico, mantenimiento, reparación, personalización y propiedad de vehículos** — tanto para principiantes como para mecánicos experimentados.
-
-[English](./README.md) | [日本語](./README.ja.md) | **Español**
-
-**¿Quieres colaborar?** [Busca una tarea para empezar](https://github.com/shoka-jp/automotive-ai-skills/contribute) o [comparte una pregunta o sugerencia](https://github.com/shoka-jp/automotive-ai-skills/issues/new?template=first-experience.yml). La publicación será un issue público en GitHub. Para preguntas y conversaciones, usa [Discussions](https://github.com/shoka-jp/automotive-ai-skills/discussions). Puedes escribir en español, inglés o japonés.
-
-**¿Buscas las llamadas a revisión de un coche del mercado japonés?** [Llamadas a revisión por coche (en inglés)](https://shoka-jp.github.io/automotive-ai-skills/cars/): una página para cada coche revisado, con los avisos, los años de fabricación que cubren y lo primero que comprobar antes de comprar.
-
-**¿Prefieres la terminal?** Con Node.js 22 o posterior y este repositorio puedes generar, sin conexión, una lista de comprobación para un vehículo concreto a partir de las referencias incluidas:
-
-```sh
-node scripts/vehicle_brief.mjs --vehicle JF3 --market Japan --year 2019 --format checklist --omit-notes > checklist.txt
-```
-
-`--omit-notes` sustituye el historial y la consulta por marcas de omisión explícitas; los datos del vehículo se mantienen. Sin `--format`, la salida sigue siendo un prompt para IA. La salida del programa solo se genera en inglés o japonés, y no es una inspección ni una comprobación de si un vehículo está afectado por una llamada a revisión. [Opciones y ejemplos de la CLI](./docs/vehicle-brief-cli.es.md). Es la versión de terminal del [Vehicle Brief Builder](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html), disponible en inglés y japonés.
-
----
-
-## Descripción general
 
 Los modelos de lenguaje son genuinamente útiles en el taller — pero solo cuando se les consulta con estructura, contexto y conciencia de sus límites. Este repositorio empaqueta esa estructura como **habilidades**: marcos de prompts, flujos de trabajo y salvaguardas que convierten un asistente de IA de propósito general en un ayudante automotriz especializado.
 
@@ -78,6 +75,14 @@ Para un asistente dedicado, pega el README de una habilidad en las instrucciones
 
 **Codex, Cursor, GitHub Copilot, Gemini CLI y otros agentes:** las habilidades siguen el formato abierto [Agent Skills](https://agentskills.io). Instálalas para los agentes de tu equipo con `npx skills add shoka-jp/automotive-ai-skills` (requiere Node.js 22.20 o posterior; `-g` para tu usuario, `--skill obd2-diagnostic-assistant` para una sola). Esa CLI es un proyecto aparte y recoge datos de uso anónimos; para desactivarlo, define `DISABLE_TELEMETRY=1` o `DO_NOT_TRACK=1`. En Gemini CLI también: `gemini skills install https://github.com/shoka-jp/automotive-ai-skills.git --path skills`.
 
+**¿Prefieres la terminal?** Con Node.js 22 o posterior y este repositorio puedes generar, sin conexión, una lista de comprobación para un vehículo concreto a partir de las referencias incluidas:
+
+```sh
+node scripts/vehicle_brief.mjs --vehicle JF3 --market Japan --year 2019 --format checklist --omit-notes > checklist.txt
+```
+
+`--omit-notes` sustituye el historial y la consulta por marcas de omisión explícitas; los datos del vehículo se mantienen. Sin `--format`, la salida sigue siendo un prompt para IA. La salida del programa solo se genera en inglés o japonés, y no es una inspección ni una comprobación de si un vehículo está afectado por una llamada a revisión. [Opciones y ejemplos de la CLI](./docs/vehicle-brief-cli.es.md). Es la versión de terminal de la [lista de comprobación](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html) del navegador, disponible en inglés y japonés.
+
 ## Leer tu coche real: obd2-mcp 🔌
 
 Estas habilidades son la capa de *conocimiento*. El proyecto hermano [**obd2-mcp**](https://github.com/shoka-jp/obd2-mcp) es la capa de *herramientas*: un servidor MCP que permite a la IA leer códigos de falla, datos en vivo y freeze frame de tu coche mediante un adaptador ELM327 económico. Incluye un vehículo simulado, así que puedes probarlo sin hardware.
@@ -97,6 +102,8 @@ Estas habilidades ofrecen información general, **no asesoramiento profesional**
 Las 20 habilidades están traducidas al español (ver la tabla), además de en **inglés y japonés**. Las páginas de documentación que tienen versión en español están reunidas en el [índice en español](./docs/README.es.md). Las correcciones y mejoras de las traducciones son bienvenidas — consulta [CONTRIBUTING.md](./CONTRIBUTING.md) y abre un issue para coordinar.
 
 ## Apoya el proyecto
+
+**¿Quieres colaborar?** [Busca una tarea para empezar](https://github.com/shoka-jp/automotive-ai-skills/contribute) o [comparte una pregunta o sugerencia](https://github.com/shoka-jp/automotive-ai-skills/issues/new?template=first-experience.yml). La publicación será un issue público en GitHub. Para preguntas y conversaciones, usa [Discussions](https://github.com/shoka-jp/automotive-ai-skills/discussions). Puedes escribir en español, inglés o japonés.
 
 Si estas habilidades te ayudan con tu coche o tu taller:
 

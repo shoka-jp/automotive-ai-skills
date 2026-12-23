@@ -426,8 +426,17 @@ try {
   // The pages of the cars, as a buyer uses them on a phone: from the landing page to the list, to a car, to its checklist and back.
   await page.setViewportSize({ width: 390, height: 844 });
   const fits = () => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
-  await page.goto(base);
-  await page.getByRole('link', { name: '中古車を買う前に' }).click();
+  // The start pages show what to press on the first phone screen, the landing page in both languages.
+  const japanese = [/^チェックリストを作る\s→$/, /^車種別のリコールを見る\s→$/];
+  for (const [start, names] of [['README.ja.html', japanese], ['', [/^Make a checklist\s→$/, /^See recalls by car \(Japan\)\s→$/, ...japanese]]]) {
+    await page.goto(base + start);
+    assert.ok(await fits(), start);
+    for (const name of names) {
+      const { y, height } = await page.getByRole('link', { name }).boundingBox();
+      assert.ok(y + height <= 844, `${start || 'index.html'}: ${name} ends at ${y + height} px, below the first phone screen`);
+    }
+  }
+  await page.getByRole('link', { name: japanese[1] }).click();
   await page.waitForURL(base + 'cars/README.ja.html');
   // The contrast of small text against the page (WCAG AA needs 4.5).
   const contrast = locator => locator.first().evaluate(node => {
