@@ -596,6 +596,27 @@
    "type:DAA-NHP170G"
   ]
  },
+ "https://toyota.jp/recall/2023/0406_2.html": {
+  "digest": "f00289688903a1cc",
+  "entries": [
+   "toyota-sienta-nsp170g-starter"
+  ],
+  "facts": [
+   "date:2015-02-17",
+   "date:2015-05-12",
+   "date:2015-06-08",
+   "date:2015-06-12",
+   "date:2017-04-03",
+   "date:2017-08-31",
+   "date:2023-04-06",
+   "notice:5305",
+   "type:DBA-NRE161",
+   "type:DBA-NRE161G",
+   "type:DBA-NSP141",
+   "type:DBA-NSP170G",
+   "type:DBA-NSP172G"
+  ]
+ },
  "https://toyota.jp/recall/2023/1102_1.html": {
   "digest": "59351436c340190e",
   "entries": [
@@ -909,6 +930,68 @@
    "type:ZBA-JPD10"
   ]
  },
+ "https://www.daihatsu.co.jp/info/recall/99222.htm": {
+  "digest": "da3bfe0031f80019",
+  "entries": [
+   "daihatsu-tanto-la600s-airbag-computer"
+  ],
+  "facts": [
+   "count:33280",
+   "count:7226",
+   "date:2014-01-09",
+   "date:2014-05-27",
+   "date:2014-11-27",
+   "type:DBA-LA600S",
+   "type:DBA-LA610S"
+  ]
+ },
+ "https://www.daihatsu.co.jp/info/recall/99226.htm": {
+  "digest": "099280fba480ff77",
+  "entries": [
+   "daihatsu-tanto-la600s-front-caliper-bolts"
+  ],
+  "facts": [
+   "count:11",
+   "count:1269",
+   "count:2757",
+   "count:552",
+   "count:5812",
+   "count:9",
+   "date:2014-10-20",
+   "date:2014-10-22",
+   "date:2014-10-23",
+   "date:2014-10-31",
+   "date:2014-11-03",
+   "date:2014-11-24",
+   "date:2015-02-20",
+   "date:2015-02-23",
+   "date:2015-02-24",
+   "date:2015-02-25",
+   "date:2015-03-31",
+   "type:DBA-LA100S",
+   "type:DBA-LA110S",
+   "type:DBA-LA150S",
+   "type:DBA-LA160S",
+   "type:DBA-LA600S",
+   "type:DBA-LA610S"
+  ]
+ },
+ "https://www.daihatsu.co.jp/info/recall/99237.htm": {
+  "digest": "d048369122d07d5e",
+  "entries": [
+   "daihatsu-tanto-la600s-shift-cable"
+  ],
+  "facts": [
+   "count:107118",
+   "count:21748",
+   "date:2013-09-26",
+   "date:2013-09-27",
+   "date:2014-04-14",
+   "date:2015-12-03",
+   "type:DBA-LA600S",
+   "type:DBA-LA610S"
+  ]
+ },
  "https://www.daihatsu.co.jp/info/recall/99273.htm": {
   "digest": "83263a29f9c20b0f",
   "entries": [
@@ -1016,6 +1099,61 @@
    "type:DBA-M900S",
    "type:EBD-S500P",
    "type:EBD-S510P",
+   "type:HBD-LA700V",
+   "type:HBD-LA710V"
+  ]
+ },
+ "https://www.daihatsu.co.jp/info/recall/99292.htm": {
+  "digest": "92b2d7ce46654ea0",
+  "entries": [
+   "daihatsu-tanto-la600s-rear-brake-adjuster"
+  ],
+  "facts": [
+   "count:11287",
+   "count:11621",
+   "count:130",
+   "count:13530",
+   "count:14059",
+   "count:21673",
+   "count:22470",
+   "count:2726",
+   "count:3",
+   "count:3041",
+   "count:3359",
+   "count:37684",
+   "count:378",
+   "count:4769",
+   "count:5098",
+   "count:62419",
+   "count:636",
+   "count:7545",
+   "count:8231",
+   "date:2017-10-10",
+   "date:2017-10-11",
+   "date:2018-04-11",
+   "date:2018-05-07",
+   "date:2018-05-09",
+   "date:2018-05-10",
+   "date:2018-05-14",
+   "date:2018-05-15",
+   "date:2018-05-16",
+   "date:2018-05-18",
+   "date:2020-10-15",
+   "date:2020-10-31",
+   "type:DBA-LA150S",
+   "type:DBA-LA160S",
+   "type:DBA-LA250S",
+   "type:DBA-LA260S",
+   "type:DBA-LA360S",
+   "type:DBA-LA600S",
+   "type:DBA-LA610S",
+   "type:DBA-LA700S",
+   "type:DBA-LA710S",
+   "type:DBA-LA800S",
+   "type:DBA-LA810S",
+   "type:DBA-M700S",
+   "type:DBA-M710S",
+   "type:DBA-M900S",
    "type:HBD-LA700V",
    "type:HBD-LA710V"
   ]
@@ -1696,6 +1834,43 @@
    "type:RU4-1014372"
   ]
  },
+ "https://www.honda.co.jp/recall/auto/info/170223_3999.html": {
+  "digest": "fd014e4673da61cc",
+  "entries": [
+   "honda-freed-gb5-gb8-front-seat-belt"
+  ],
+  "facts": [
+   "date:2016-09-30",
+   "date:2016-10-03",
+   "date:2016-10-04",
+   "date:2016-10-07",
+   "date:2016-10-24",
+   "date:2016-10-25",
+   "date:2016-10-31",
+   "date:2016-11-05",
+   "date:2017-02-23",
+   "date:2017-02-24",
+   "notice:3999",
+   "type:00-17",
+   "type:0120-280524",
+   "type:DAA-GB7",
+   "type:DAA-GB8",
+   "type:DBA-GB5",
+   "type:DBA-GB6",
+   "type:GB5-1003967",
+   "type:GB5-1007797",
+   "type:GB5-5000043",
+   "type:GB5-5000068",
+   "type:GB6-1000502",
+   "type:GB6-1000765",
+   "type:GB7-1000902",
+   "type:GB7-1005794",
+   "type:GB7-5000017",
+   "type:GB7-5000059",
+   "type:GB8-1000181",
+   "type:GB8-1000959"
+  ]
+ },
  "https://www.honda.co.jp/recall/auto/info/180531_4274.html": {
   "digest": "03ea9e5c01fed4a3",
   "entries": [
@@ -2243,6 +2418,36 @@
    "type:RU3-1356261",
    "type:RU4-1311733",
    "type:RU4-1311801"
+  ]
+ },
+ "https://www.honda.co.jp/recall/auto/info/201126_4853.html": {
+  "digest": "6507216c9a34adfc",
+  "entries": [
+   "honda-nwgn-jh3-jh4-steering-joint"
+  ],
+  "facts": [
+   "count:445",
+   "date:2019-07-05",
+   "date:2019-07-23",
+   "date:2019-07-31",
+   "date:2019-08-04",
+   "date:2020-08-27",
+   "date:2020-10-06",
+   "date:2020-11-26",
+   "date:2020-11-27",
+   "notice:4853",
+   "type:00-17",
+   "type:0120-280524",
+   "type:6BA-JH3",
+   "type:6BA-JH4",
+   "type:JH3-1000058",
+   "type:JH3-1047550",
+   "type:JH3-2000143",
+   "type:JH3-2015101",
+   "type:JH4-1000454",
+   "type:JH4-1008361",
+   "type:JH4-2000234",
+   "type:JH4-2003059"
   ]
  },
  "https://www.honda.co.jp/recall/auto/info/210520_614.html": {
@@ -7070,6 +7275,155 @@
    "notice:4154",
    "type:CBA-ML21S",
    "type:DBA-ML21S"
+  ]
+ },
+ "https://www.nissan.co.jp/RECALL/DATA/report4164.html": {
+  "digest": "742c39ada4997fee",
+  "entries": [
+   "nissan-serena-c26-power-distributor"
+  ],
+  "facts": [
+   "count:103014",
+   "count:10522",
+   "count:12033",
+   "count:18919",
+   "count:29929",
+   "count:310747",
+   "count:48009",
+   "count:5827",
+   "count:82494",
+   "date:2010-02-01",
+   "date:2010-02-02",
+   "date:2010-11-15",
+   "date:2010-11-16",
+   "date:2012-06-30",
+   "date:2012-09-25",
+   "date:2013-03-13",
+   "date:2013-09-30",
+   "date:2013-12-27",
+   "date:2014-08-26",
+   "date:2014-09-29",
+   "date:2017-12-14",
+   "date:2017-12-15",
+   "notice:4164",
+   "type:C26-000001",
+   "type:C26-080004",
+   "type:DBA-C26",
+   "type:DBA-FC26",
+   "type:DBA-FNC26",
+   "type:DBA-M20",
+   "type:DBA-NC26",
+   "type:DBA-NZ12",
+   "type:DBA-Z12",
+   "type:DBF-VM20",
+   "type:FC26-000001",
+   "type:FC26-086596",
+   "type:M20-001704",
+   "type:M20-011465",
+   "type:NC26-000001",
+   "type:NC26-020006",
+   "type:NZ12-026447",
+   "type:NZ12-050943",
+   "type:VM20-007145",
+   "type:VM20-053115",
+   "type:Z12-085206",
+   "type:Z12-219241"
+  ]
+ },
+ "https://www.nissan.co.jp/RECALL/DATA/report4481.html": {
+  "digest": "1e397ef8dcd9452c",
+  "entries": [
+   "nissan-note-e12-front-coil-spring"
+  ],
+  "facts": [
+   "count:185206",
+   "count:500523",
+   "count:50494",
+   "count:745372",
+   "count:9149",
+   "date:2012-07-25",
+   "date:2016-08-25",
+   "date:2018-06-21",
+   "date:2019-01-29",
+   "date:2019-01-31",
+   "date:2019-02-01",
+   "date:2019-04-11",
+   "date:2019-04-12",
+   "notice:4481",
+   "type:DAA-HE12",
+   "type:DAA-SNE12",
+   "type:DBA-E12",
+   "type:DBA-NE12",
+   "type:E12-000101",
+   "type:E12-620812",
+   "type:HE12-000043",
+   "type:HE12-249885",
+   "type:NE12-000101",
+   "type:NE12-222911"
+  ]
+ },
+ "https://www.nissan.co.jp/RECALL/DATA/report4517.html": {
+  "digest": "72cb4281b1bc6b3e",
+  "entries": [
+   "nissan-serena-c26-power-distributor"
+  ],
+  "facts": [
+   "count:1263",
+   "count:15400",
+   "count:167175",
+   "count:20001",
+   "count:21440",
+   "count:30256",
+   "count:4062",
+   "count:482153",
+   "count:56330",
+   "count:81675",
+   "count:83673",
+   "count:878",
+   "date:2008-11-06",
+   "date:2009-04-13",
+   "date:2010-09-20",
+   "date:2010-10-28",
+   "date:2010-11-15",
+   "date:2012-06-30",
+   "date:2012-09-25",
+   "date:2014-09-22",
+   "date:2015-11-10",
+   "date:2016-06-07",
+   "date:2016-06-16",
+   "date:2016-06-17",
+   "date:2017-12-14",
+   "date:2018-01-17",
+   "date:2018-08-30",
+   "date:2018-09-03",
+   "date:2019-06-27",
+   "date:2019-06-28",
+   "notice:4517",
+   "type:C26-000027",
+   "type:C26-087786",
+   "type:CBF-VNM20",
+   "type:DBA-C26",
+   "type:DBA-FC26",
+   "type:DBA-FNC26",
+   "type:DBA-FNPC26",
+   "type:DBA-FPC26",
+   "type:DBA-M20",
+   "type:DBA-NC26",
+   "type:DBA-NZ12",
+   "type:DBA-Z12",
+   "type:DBF-VM20",
+   "type:FC26-000030",
+   "type:FC26-086596",
+   "type:M20-000019",
+   "type:M20-027942",
+   "type:NC26-000012",
+   "type:NC26-028668",
+   "type:NZ12-005047",
+   "type:NZ12-053918",
+   "type:VM20-000007",
+   "type:VM20-128785",
+   "type:Z12-000084",
+   "type:Z12-219240"
   ]
  },
  "https://www.nissan.co.jp/RECALL/DATA/report4735.html": {
