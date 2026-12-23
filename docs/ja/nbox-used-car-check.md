@@ -8,7 +8,7 @@ locale: ja_JP
 
 中古のN-BOXを見に行く前に、車の情報、整備記録、リコールへの対応状況を整理しておくと、売主や整備工場に具体的な質問ができます。このページでは、日本向け **JF3・JF4** を例に確認の進め方を紹介します。
 
-[**N-BOXの購入前チェックを試す →**](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.ja.html?vehicle=nbox&task=buy)
+[**N-BOXの購入前チェックを試す →**](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.ja.html?vehicle=nbox&task=buy&market=Japan)
 
 ツールは登録や診断機を使わずに、確認メモとAIへの質問文を作成します。**AIによる診断や、リコール対象・改修完了の判定は行いません。**
 
@@ -17,7 +17,7 @@ locale: ja_JP
 - 型式、製作時期、走行距離と、分かる範囲の使用履歴。初度登録年と製作時期は同じとは限りません。
 - 点検・整備記録、修理や部品交換の内容、記録が残っていない事項。
 - 警告灯や気になる症状についての売主の説明と、実際に確認できたこと。
-- リコールの個別対象と実施状況を確認した日、確認先、記録。個別の照会はメーカーや販売店に依頼します。
+- リコールの個別対象と実施状況を確認した日、確認先、記録。まず[メーカーのリコール対象検索](../recall-lookups.ja.md)からホンダのページを開き、車台番号で調べます。分からない点はメーカーや販売店に尋ねます。
 
 情報がない場合は空欄や「未確認」のままにし、推測で埋めないことが大切です。車台番号・氏名・連絡先をツールや公開のIssueに入力しないでください。
 
@@ -37,7 +37,7 @@ Hondaの[リコール届出5423](https://www.honda.co.jp/recall/auto/info/231208
 
 ## ツールの使い方
 
-1. [N-BOX購入前チェック](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.ja.html?vehicle=nbox&task=buy)を開きます。
+1. [N-BOX購入前チェック](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.ja.html?vehicle=nbox&task=buy&market=Japan)を開きます。
 2. **N-BOX・購入前**のサンプルを押すと、JF3・2019年・日本向けの例と、参照資料を表示します。これは説明用の架空の条件です。
 3. 実際に相談するときは型式や製作年などを分かる範囲で選び、資料の範囲と出典を確認します。質問文をコピーして任意のAIに渡せます。
 

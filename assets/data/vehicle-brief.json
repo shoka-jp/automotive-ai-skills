@@ -1,6 +1,7 @@
 {
   "schema_version": 1,
   "library_entry_count": 81,
+  "former_ids": {},
   "profiles": [
     {
       "id": "nbox",
@@ -476,6 +477,7 @@
         },
         {
           "code": "HC26",
+          "version": "hybrid",
           "years": [
             2012,
             2016
@@ -483,6 +485,7 @@
         },
         {
           "code": "HFC26",
+          "version": "hybrid",
           "years": [
             2012,
             2016
@@ -1136,6 +1139,9 @@
         "en": "Subaru BRZ ZC6",
         "ja": "スバル BRZ ZC6"
       },
+      "sisters": [
+        "86"
+      ],
       "aliases": [
         "BRZ",
         "スバルBRZ",
@@ -1550,6 +1556,7 @@
         },
         {
           "code": "GP5",
+          "version": "hybrid",
           "years": [
             2013,
             2019
@@ -1557,6 +1564,7 @@
         },
         {
           "code": "GP6",
+          "version": "hybrid",
           "years": [
             2014,
             2019
@@ -1904,6 +1912,7 @@
         },
         {
           "code": "GB7",
+          "version": "hybrid",
           "years": [
             2016,
             2022
@@ -1911,6 +1920,7 @@
         },
         {
           "code": "GB8",
+          "version": "hybrid",
           "years": [
             2016,
             2022
@@ -2153,6 +2163,7 @@
         },
         {
           "code": "RU3",
+          "version": "hybrid",
           "years": [
             2013,
             2021
@@ -2160,6 +2171,7 @@
         },
         {
           "code": "RU4",
+          "version": "hybrid",
           "years": [
             2013,
             2021
@@ -2659,6 +2671,7 @@
         },
         {
           "code": "RP5",
+          "version": "hybrid",
           "years": [
             2017,
             2021
@@ -3017,6 +3030,7 @@
         },
         {
           "code": "NHP170G",
+          "version": "hybrid",
           "years": [
             2015,
             2022
@@ -3304,6 +3318,7 @@
         },
         {
           "code": "ZWR80G",
+          "version": "hybrid",
           "years": [
             2013,
             2021
@@ -3311,6 +3326,7 @@
         },
         {
           "code": "ZWR80W",
+          "version": "hybrid",
           "years": [
             2015,
             2021
@@ -4096,6 +4112,9 @@
         "en": "Nissan Dayz B43W/B46W",
         "ja": "日産 デイズ B43W/B46W"
       },
+      "sisters": [
+        "ek-wagon-b33w"
+      ],
       "aliases": [
         "Dayz B43W",
         "Dayz B46W",
@@ -5429,13 +5448,15 @@
           "What is the vehicle's original market, exact variant and production date? Which official manufacturer lookup covers it?",
           "Has the owner checked this vehicle directly with the manufacturer using the VIN or chassis number privately? Record the source and check date, not the full identifier here.",
           "Is the notice a recall, an improvement measure (改善対策 in Japan), a service campaign or a warranty extension? Does the record describe an interim step or the final remedy?",
-          "What vehicle-specific official result or repair record supports completion? Keep missing, conflicting or unavailable results marked as unverified."
+          "What vehicle-specific official result or repair record supports completion? Keep missing, conflicting or unavailable results marked as unverified.",
+          "For a car sold in Japan, does the maker's lookup say 実施済 (done) beside each notice? Some importers' lookups list only what is still open. For repairs since 2026-04-01 this word usually replaces the mark on the car. A recall repaired up to 2020-10-31 also left a sticker with its number, usually near the striker of the driver's door."
         ],
         "ja": [
           "元の仕向け・正確な仕様・製作日は何ですか？どのメーカー公式照会先がこの車両を扱いますか？",
           "所有者がVIN・車台番号を公式照会先へ直接入力して確認しましたか？ここには番号全文を記入せず、照会先と確認日を記録してください。",
           "届出はリコール・改善対策・サービスキャンペーン・保証延長のどれですか？記録は暫定措置と最終対策のどちらを示しますか？",
-          "この車両の対策完了を裏付ける公式照会結果や作業記録はありますか？欠落・矛盾・照会不可は未確認として残してください。"
+          "この車両の対策完了を裏付ける公式照会結果や作業記録はありますか？欠落・矛盾・照会不可は未確認として残してください。",
+          "日本で販売された車なら、メーカーの検索で、届出ごとに「実施済」と出ますか？輸入車には、未実施の修理だけが出る検索もあります。2026年4月1日以降の修理は、原則として車の印ではなくこの表示で分かります。2020年10月31日までのリコールの修理では、届出番号の入ったステッカーも貼られました（代表的な位置は、運転席ドアの開口部にある金具の近く）。"
         ]
       }
     },
@@ -5518,6 +5539,308 @@
       }
     }
   ],
+  "recall_lookups": {
+    "texts": {
+      "en": {
+        "title": "First: look up the open recalls of this car with its chassis number",
+        "link": "MAKER recall lookup for cars sold in Japan (in Japanese)",
+        "link_en": "MAKER recall lookup for cars sold in Japan (in English)",
+        "phone": "By phone",
+        "kinds": "It covers recalls and improvement measures, and service campaigns since YEAR.",
+        "done": "Look at each notice on its own: DONE means that the maker has this one repair on record as done.",
+        "open_only": "It lists only repairs that are still open.",
+        "nothing": "Nothing found is no proof that there is no recall: old notices can be missing, and a typing error can give the same answer.",
+        "suspended": "This lookup has been out of service since DATE (as of CHECKED). Ask by phone or at a dealer.",
+        "private": "Enter the chassis number (on the registration certificate) only on the lookup page, never in an AI chat.",
+        "association": "Cars sold in Japan by a Japanese maker: lookup of the association of repair shops, where you choose the maker (in Japanese)",
+        "all": "Lookups and phone numbers by maker, also for some importers",
+        "all_url": "/docs/recall-lookups.html"
+      },
+      "ja": {
+        "title": "まず、車台番号でこの車の未実施のリコールを調べる",
+        "link": "MAKERのリコール対象検索",
+        "phone": "電話で確かめる場合",
+        "kinds": "リコール・改善対策と、YEAR年以降のサービスキャンペーンが分かります。",
+        "done": "届出ごとに見てください。「DONE」は、その届出の修理が済んだというメーカーの記録です。",
+        "open_only": "まだ終わっていない修理だけが出ます。",
+        "nothing": "何も出なくても、リコールがない証明にはなりません（古い届出は出ないことがあり、番号の打ち間違いでも同じ結果になることがあります）。",
+        "suspended": "この検索はDATEから止まっています（CHECKED確認）。電話か販売店で確認してください。",
+        "private": "車検証の車台番号を入力するのは検索ページだけにし、AIのチャットには書かないでください。",
+        "association": "国産車：整備工場の団体（日本自動車整備振興会連合会）の検索でメーカーを選ぶ",
+        "all": "メーカーごとの検索ページと電話番号の一覧（一部の輸入車も）",
+        "all_url": "/docs/recall-lookups.ja.html"
+      }
+    },
+    "association": {
+      "url": "https://www.jaspa.or.jp/portals/recallsearch/index.html",
+      "checked": "2026-12-23"
+    },
+    "makers": {
+      "Toyota": {
+        "ja": "トヨタ",
+        "url": "https://www.toyota.co.jp/recall-search/dc/search",
+        "recalls": "1999-01",
+        "campaigns": "2002-01",
+        "done": "実施済",
+        "done_since": "2026-04-01",
+        "delay": null,
+        "phone": "0800-700-7700",
+        "sources": [
+          "https://www.toyota.co.jp/jpn/auto/recall/shikibetsu.html"
+        ],
+        "checked": "2026-12-23"
+      },
+      "Lexus": {
+        "ja": "レクサス",
+        "url": "https://www.toyota.co.jp/recall-search/dc/search",
+        "recalls": "1999-01",
+        "campaigns": "2002-01",
+        "done": "実施済",
+        "done_since": "2026-04-01",
+        "delay": null,
+        "phone": "0800-500-5577",
+        "sources": [
+          "https://lexus.jp/recall/",
+          "https://www.toyota.co.jp/jpn/auto/recall/shikibetsu.html"
+        ],
+        "checked": "2026-12-23"
+      },
+      "Honda": {
+        "ja": "ホンダ",
+        "url": "https://recallsearch4.honda.co.jp/sqs/r001/R00101.do?fn=link.disp",
+        "recalls": "1997-08",
+        "campaigns": "2017-05",
+        "done": "実施済",
+        "done_since": "2026-04-01",
+        "delay": null,
+        "phone": "0120-280524",
+        "sources": [
+          "https://www.honda.co.jp/recall/",
+          "https://www.honda.co.jp/recall/auto/info/260331.html"
+        ],
+        "checked": "2026-12-23"
+      },
+      "Nissan": {
+        "ja": "日産",
+        "also": [
+          "ニッサン"
+        ],
+        "not": [
+          "Diesel",
+          "ディーゼル"
+        ],
+        "url": "https://www.nissan.co.jp/RECALL/search.html",
+        "url_en": "https://www.nissan.co.jp/RECALL/search_en.html",
+        "recalls": "2001-03",
+        "campaigns": "2003-01",
+        "done": "実施済",
+        "done_since": "2026-04-01",
+        "delay": "over_two_weeks",
+        "phone": "0120-941-232",
+        "sources": [],
+        "checked": "2026-12-23"
+      },
+      "Mazda": {
+        "ja": "マツダ",
+        "url": "https://www2.mazda.co.jp/service/recall/vsearch",
+        "recalls": "1999-04",
+        "campaigns": "2003-08",
+        "done": "実施済み",
+        "done_since": "2026-04-01",
+        "delay": "about_two_weeks",
+        "phone": "0120-386-073",
+        "sources": [
+          "https://www2.mazda.co.jp/service/recall/oa/20260227001/"
+        ],
+        "checked": "2026-12-23"
+      },
+      "Subaru": {
+        "ja": "スバル",
+        "url": "https://recall.subaru.co.jp/lqsb/",
+        "recalls": "1993-04",
+        "campaigns": "2003-07",
+        "done": "実施済",
+        "done_since": "2026-04-01",
+        "delay": "over_two_weeks",
+        "phone": "0120-052215",
+        "sources": [
+          "https://www.subaru.co.jp/recall/pdf/abolished_recall2.pdf"
+        ],
+        "checked": "2026-12-23"
+      },
+      "Suzuki": {
+        "ja": "スズキ",
+        "url": "https://recall-search.suzuki.co.jp/",
+        "recalls": "1981-10",
+        "campaigns": "1981-10",
+        "done": "実施済",
+        "done_since": "2026-04-01",
+        "delay": "over_two_weeks",
+        "phone": "0120-402-253",
+        "sources": [
+          "https://www.suzuki.co.jp/recall/check/"
+        ],
+        "checked": "2026-12-23"
+      },
+      "Daihatsu": {
+        "ja": "ダイハツ",
+        "url": "https://www.daihatsu.co.jp/info/recall/search/recall_search.php",
+        "recalls": "1999-04",
+        "campaigns": "2004-04",
+        "done": "実施済",
+        "done_since": "2026-04-01",
+        "delay": "over_two_weeks",
+        "phone": "0800-500-0182",
+        "sources": [
+          "https://www.daihatsu.co.jp/info/recall/000500.htm"
+        ],
+        "checked": "2026-12-23"
+      },
+      "Mitsubishi": {
+        "ja": "三菱",
+        "also": [
+          "ミツビシ"
+        ],
+        "not": [
+          "Canter",
+          "キャンター",
+          "Fighter",
+          "ファイター",
+          "Super Great",
+          "スーパーグレート",
+          "Rosa",
+          "ローザ",
+          "Aero",
+          "エアロ"
+        ],
+        "url": "https://recall.mitsubishi-motors.co.jp/Recall/jspforward.do?page=/searchrecallstatus.jsp&prefix=",
+        "recalls": "2000-07",
+        "campaigns": "2000-07",
+        "done": "実施済",
+        "done_since": "2026-04-01",
+        "delay": "over_two_weeks",
+        "phone": "0120-324-860",
+        "sources": [
+          "https://www.mitsubishi-motors.co.jp/support/recall/information/index4.html",
+          "https://www.mitsubishi-motors.co.jp/reference/index.html"
+        ],
+        "checked": "2026-12-23"
+      },
+      "Isuzu": {
+        "ja": "いすゞ",
+        "also": [
+          "いすず",
+          "イスズ"
+        ],
+        "url": "https://www.isuzu.co.jp/recall/input",
+        "recalls": "1998-07",
+        "campaigns": "2003-04",
+        "done": "実施済",
+        "done_since": "2026-04-01",
+        "delay": "over_two_weeks",
+        "phone": "0120-119-113",
+        "sources": [
+          "https://www.isuzu.co.jp/recall/recall_improvement.pdf"
+        ],
+        "checked": "2026-12-23"
+      },
+      "Mitsubishi Fuso": {
+        "ja": "三菱ふそう",
+        "also": [
+          "Fuso",
+          "ふそう",
+          "フソウ",
+          "三菱 ふそう",
+          "三菱 フソウ",
+          "三菱 Fuso"
+        ],
+        "url": "https://www.mitsubishi-fuso.com/ja/news-recall/recall-search/",
+        "recalls": "2000-07",
+        "campaigns": "2003-10",
+        "done": "実施済",
+        "done_since": "2026-04-01",
+        "delay": null,
+        "phone": "0120-930-397",
+        "sources": [
+          "https://www.mitsubishi-fuso.com/ja/news-main/customer-information/2026/03/31/recall-kaizen-notice/"
+        ],
+        "checked": "2026-12-23"
+      },
+      "Hino": {
+        "ja": "日野",
+        "url": "https://www.hino.co.jp/recall/index.html",
+        "recalls": "2002-04",
+        "campaigns": "2002-04",
+        "done": "実施済",
+        "done_since": "2026-04-01",
+        "delay": "over_two_weeks",
+        "phone": "0120-106-558",
+        "sources": [
+          "https://www.hino.co.jp/recall/notification_identification.html"
+        ],
+        "checked": "2026-12-23"
+      },
+      "BMW": {
+        "ja": "BMW",
+        "not": [
+          "MINI",
+          "ミニ",
+          "Alpina",
+          "アルピナ"
+        ],
+        "url": "https://rscjp-bmw.bmwgroup.com/recallsearchbmwweb/pages/recall_search.jsf",
+        "url_en": "https://rscjp-bmw.bmwgroup.com/recallsearchbmwweb/pages/recall_search.jsf",
+        "recalls": null,
+        "campaigns": null,
+        "done": null,
+        "delay": null,
+        "phone": "0120-954-018",
+        "sources": [
+          "https://www.bmw.co.jp/ja/topics/service-and-accessory/service/recall-info/overview.html"
+        ],
+        "checked": "2026-12-23"
+      },
+      "Mercedes-Benz": {
+        "ja": "メルセデス・ベンツ",
+        "also": [
+          "Mercedes",
+          "Benz",
+          "メルセデス",
+          "ベンツ"
+        ],
+        "not": [
+          "Smart",
+          "スマート"
+        ],
+        "url": "https://www.mercedes-benz.jp/myservice/recall/search/index.html",
+        "recalls": null,
+        "campaigns": null,
+        "done": null,
+        "delay": "about_two_weeks",
+        "phone": null,
+        "sources": [
+          "https://www.mercedes-benz.jp/myservice/recall/"
+        ],
+        "checked": "2026-12-23"
+      },
+      "Volkswagen": {
+        "ja": "フォルクスワーゲン",
+        "also": [
+          "VW",
+          "ワーゲン"
+        ],
+        "url": "https://www.volkswagen.co.jp/ja/volkswagen/recall.html",
+        "recalls": null,
+        "campaigns": null,
+        "done": null,
+        "delay": "about_two_weeks",
+        "phone": "0120-993-199",
+        "suspended": "2026-10-21",
+        "sources": [],
+        "checked": "2026-12-23"
+      }
+    }
+  },
   "entries": {
     "honda-nbox-jf3-jf4-fuel-pump": {
       "id": "honda-nbox-jf3-jf4-fuel-pump",

@@ -4,12 +4,13 @@ import { readFile, mkdir } from 'node:fs/promises';
 import { resolve, extname } from 'node:path';
 import { createRequire } from 'node:module';
 import assert from 'node:assert/strict';
-import { selectReferences } from '../assets/js/brief-core.js';
+import { makeBrief, selectReferences } from '../assets/js/brief-core.js';
 const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const root = resolve(process.argv[2] || '_site');
 // The page must show one card for each reference that the selection gives; which ones these are is tested in brief.test.js.
 const data = JSON.parse(await readFile(resolve(root, 'assets/data/vehicle-brief.json'), 'utf8'));
+const { makers, texts } = data.recall_lookups;
 const cardsFor = (vehicle, code, year) => {
   const { length } = selectReferences(data, { vehicle, code, year, market: 'Japan', chosen: true }).references;
   assert.ok(length > 0, `${vehicle} ${code} ${year}: the example needs a reference`);
@@ -56,10 +57,11 @@ try {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.click('[data-demo=nbox]');
     assert.equal(await page.evaluate(() => document.activeElement.id), 'result-title');
-    // site.css uses smooth scrolling, so focus can move before scrolling finishes.
+    // site.css uses smooth scrolling, so focus can move before scrolling finishes. The first phone screen of the brief must show
+    // the first step too, the link to the maker's lookup.
     await page.waitForFunction(() => {
-      const rect = document.querySelector('#result-title').getBoundingClientRect();
-      return rect.top >= 0 && rect.bottom <= window.innerHeight;
+      const [title, link] = ['#result-title', '#lookup a'].map(name => document.querySelector(name).getBoundingClientRect());
+      return title.top >= 0 && link.top > title.bottom && link.bottom <= window.innerHeight;
     }, null, { timeout: 5000 });
     await page.setViewportSize({ width: 1365, height: 1000 });
     assert.deepEqual(errors, [], 'The sample should render without a browser exception');
@@ -70,6 +72,15 @@ try {
     assert.match(await page.locator('#selection-status').textContent(), lang === 'ja' ? /すべて載せたものではありません/ : /not a complete list/);
     assert.equal(await page.locator('#references a').first().getAttribute('href'),
       'https://renrakuda.mlit.go.jp/renrakuda/ris-search-result-car.html?selCarTp=1&model_name=-JF3');
+    // The first step stands above everything else: Honda's own lookup, in a new tab so that the brief stays, and its phone number.
+    const lookup = page.locator('#lookup a');
+    assert.deepEqual(await lookup.evaluateAll(links => links.map(a => [a.textContent, a.getAttribute('href'), a.target])), [
+      [lang === 'ja' ? 'ホンダのリコール対象検索 →' : 'Honda recall lookup for cars sold in Japan (in Japanese) →', makers.Honda.url, '_blank'],
+      [makers.Honda.phone, 'tel:' + makers.Honda.phone.replaceAll('-', ''), '']]);
+    const step = await page.locator('#lookup').textContent();
+    for (const words of [texts[lang].title, texts[lang].nothing, texts[lang].private]) assert.ok(step.includes(words), words);
+    assert.equal(await page.getByRole('region', { name: await page.locator('#lookup h3').textContent() }).count(), 1, 'A screen reader names the box');
+    assert.deepEqual(await page.locator('#lookup, #overview, #workflow-checks, #references').evaluateAll(nodes => nodes.map(node => node.id)), ['lookup', 'overview', 'workflow-checks', 'references']);
     assert.ok((await page.locator('#output').inputValue()).includes('5613'));
     // The 2019 JF3 sample attaches the fuel-pump (5423), EGR (5613) and fuel-pump rework (5823) recalls.
     // Wrong-packing recall 5667 lists JF4 rows only, so it is named in the text but gets no card.
@@ -176,6 +187,7 @@ try {
     assert.equal(await page.locator('#overview').textContent(), '');
     assert.ok(!(await page.locator('#output').inputValue()).includes('5423'));
     assert.equal(await page.locator('#references a').count(), 0, 'Japanese recall lists do not fit a car from another market');
+    assert.equal(await page.locator('#lookup').textContent(), '', 'nor do the lookups of the makers in Japan');
     await page.selectOption('#vehicle', 'other');
     await page.selectOption('#market', 'Japan');
     await page.fill('#vehicleName', 'Custom car');
@@ -192,6 +204,14 @@ try {
     await page.fill('#customCode', '');
     await page.click('#generate');
     assert.ok((await page.locator('#output').inputValue()).includes('Custom car'));
+    // Without a known maker two links lead to all lookups; a maker in the typed name gives its own one.
+    const lookups = () => page.locator('#lookup a').evaluateAll(links => links.map(a => a.target + ' ' + a.href));
+    assert.deepEqual(await lookups(), ['_blank https://www.jaspa.or.jp/portals/recallsearch/index.html',
+      `_blank https://shoka-jp.github.io/automotive-ai-skills/docs/recall-lookups${lang === 'ja' ? '.ja' : ''}.html`]);
+    await page.fill('#vehicleName', lang === 'ja' ? '2020年式 トヨタ カローラ' : '2020 Toyota Corolla');
+    await page.click('#generate');
+    assert.deepEqual(await lookups(), ['_blank ' + makers.Toyota.url, ' tel:' + makers.Toyota.phone.replaceAll('-', '')]);
+    await page.fill('#vehicleName', 'Custom car');
     // A missing model profile must still give visible, goal-specific questions.
     const questionSets = new Set();
     for (const task of ['buy', 'symptom', 'recall', 'maintenance', 'estimate', 'sell']) {
@@ -200,7 +220,7 @@ try {
       await page.click('#generate');
       assert.equal(await page.locator('.reference-card').count(), 0);
       assert.equal(await page.locator('#workflow-checks').isVisible(), true);
-      assert.equal(await page.locator('#workflow-checks li').count(), 4);
+      assert.equal(await page.locator('#workflow-checks li').count(), task === 'recall' ? 5 : 4);
       questionSets.add(await page.locator('#workflow-checks').textContent());
       await page.click('#copy-checklist');
       const plain = await page.evaluate(() => navigator.clipboard.readText());
@@ -312,6 +332,7 @@ try {
     assert.equal(await page.locator('#output').inputValue(), '');
     assert.equal(await page.locator('#checklist-output').inputValue(), '');
     assert.equal(await page.locator('#print-output').textContent(), '');
+    assert.equal(await page.locator('#lookup').textContent(), '');
     assert.equal(await page.locator('#overview').textContent(), '');
     assert.equal(await page.locator('#result').isVisible(), false);
   }
@@ -399,6 +420,60 @@ try {
       assert.equal(await staticPage.locator('#copy-handover').isVisible(), false);
     } finally { await noScript.close(); }
   }
+  // The pages of the cars, as a buyer uses them on a phone: from the landing page to the list, to a car, to its checklist and back.
+  await page.setViewportSize({ width: 390, height: 844 });
+  const fits = () => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
+  await page.goto(base);
+  await page.getByRole('link', { name: '中古車を買う前に' }).click();
+  await page.waitForURL(base + 'cars/README.ja.html');
+  // The contrast of small text against the page (WCAG AA needs 4.5).
+  const contrast = locator => locator.first().evaluate(node => {
+    const light = color => color.match(/[\d.]+/g).slice(0, 3).map(v => v / 255).map(v => v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)
+      .reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
+    const [high, low] = [getComputedStyle(node).color, getComputedStyle(document.body).backgroundColor].map(light).sort((a, b) => b - a);
+    return (high + 0.05) / (low + 0.05);
+  });
+  const text = locator => locator.evaluateAll(nodes => nodes.map(node => node.textContent.replace(/\s+/g, ' ').trim()));
+  for (const [lang, index, suffix] of [['en', 'cars/index.html', '.html'], ['ja', 'cars/README.ja.html', '.ja.html']]) {
+    await page.goto(base + index);
+    assert.ok(await fits(), index);
+    assert.ok(await contrast(page.locator('.car-list h3')) >= 4.5, 'the names of the makers are easy to read');
+    const links = await page.locator('.car-list a').evaluateAll(list => list.map(a => a.href));
+    assert.ok(links.length >= 34 && links.every(link => link.endsWith(suffix)), index);
+    for (const link of links) {
+      await page.goto(link);
+      assert.ok(await fits(), link);
+      assert.equal(await page.locator('html').getAttribute('lang'), lang);
+      assert.ok(await page.locator('.car-notices > li').count(), link);
+      assert.equal(await page.locator('h1').evaluate(node => getComputedStyle(node).textTransform), 'none', 'eK and i-DCD keep their letters');
+      // The lookup of the maker says the same as in the brief (_includes/recall-lookup.html and recallLookup() in brief-core.js).
+      const vehicle = link.split('/').pop().replace(suffix, '');
+      const { title, links: pages, phone, notes } = makeBrief(data, { vehicle, market: 'Japan', task: 'buy', lang }).lookup;
+      const expected = [title, ...pages.map(x => x.label), ...(phone ? [`${phone.label}${lang === 'ja' ? '：' : ': '}${phone.number}`] : []), ...notes];
+      assert.deepEqual((await text(page.locator('.car-lookup > p'))).slice(0, expected.length), expected, link);
+      assert.equal(await page.locator('.car-lookup a').first().getAttribute('href'), pages[0].url, link);
+      assert.equal(await page.getByRole('region', { name: title }).count(), 1, 'a screen reader names the box');
+      assert.deepEqual(await page.locator('.car-lookup, .car-notices').evaluateAll(nodes => nodes.map(node => node.className.split(' ').pop())), ['car-lookup', 'car-notices'], 'the lookup comes first');
+    }
+    await page.goto(base + 'data/known-issues/honda-idcd-dct-judder' + suffix);
+    assert.equal(await page.locator('h1').evaluate(node => getComputedStyle(node).textTransform), 'none', 'also on the entries');
+    // The button gives a checklist with every notice of the page, without another choice, and the brief leads back to the page.
+    for (const vehicle of ['fit-gk-gp', 'wagon-r']) {
+      await page.goto(`${base}cars/${vehicle}${suffix}`);
+      await page.screenshot({ path: `browser-artifacts/car-page-${vehicle}-${lang}-390.png`, fullPage: true });
+      const cards = await page.locator('.car-notices > li').evaluateAll(list => list.map(li => li.id));
+      await page.locator('main .btn-primary').click();
+      await page.waitForFunction(() => document.querySelector('#generate') && !document.querySelector('#generate').disabled);
+      assert.deepEqual([await page.locator('#vehicle').inputValue(), await page.locator('#market').inputValue()], [vehicle, 'Japan']);
+      await page.click('#generate');
+      const attached = await page.locator('.reference-card').evaluateAll(list => list.map(card => card.id));
+      assert.deepEqual(attached.sort(), cards.sort(), `${vehicle}: the checklist has all ${cards.length} cards of the page`);
+      const back = page.locator('#overview p a');
+      assert.match(await back.evaluate(node => getComputedStyle(node).textDecorationLine), /underline/, 'it looks like a link');
+      await back.click();
+      await page.waitForURL(`${base}cars/${vehicle}${suffix}`);
+    }
+  }
   assert.deepEqual(errors, []);
-  console.log('OK: bilingual builders and OBD previews; copy/fallback, downloads, privacy, language switching, no-JS use, and mobile layout.');
+  console.log('OK: bilingual builders, car pages and OBD previews; copy/fallback, downloads, privacy, language switching, no-JS use, and mobile layout.');
 } finally { await browser.close(); server.close(); }

@@ -17,11 +17,11 @@
 
 ---
 
-追加した車種で試す：[トヨタ ヴォクシー・ノア・エスクァイア 80系](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.ja.html?vehicle=voxy-noah-esquire-80&task=buy) · [ホンダ N-BOX JF5/JF6](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.ja.html?vehicle=nbox-jf5&task=buy) · [スズキ スペーシア MK94S](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.ja.html?vehicle=spacia-mk94s&task=buy) · [日産 ノート e-POWER E12](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.ja.html?vehicle=note-e12-epower&task=buy) · [日産 セレナ e-POWER C27](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.ja.html?vehicle=serena-c27-epower&task=buy) · [日産 キックス P15](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.ja.html?vehicle=kicks-p15&task=buy) · [トヨタ シエンタ 170系](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.ja.html?vehicle=sienta-170&task=buy) · [スズキ スペーシア MK53S](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.ja.html?vehicle=spacia-mk53s&task=buy) · [スズキ スペーシア ベース MK33V](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.ja.html?vehicle=spacia-base-mk33v&task=buy) · [スズキ ハスラー MR52S](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.ja.html?vehicle=hustler-mr52s&task=buy) · [ホンダ フリード／フリード+ GB5〜GB8](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.ja.html?vehicle=freed-gb&task=buy)
+**車種から探す：**[車種別のリコールと購入前の確認点](https://shoka-jp.github.io/automotive-ai-skills/cars/README.ja.html)で、日本仕様の車のリコールなどを1車種1ページで読めます。対象の製造年と、購入前に最初に確かめることも載せています。
 
 ## 車種を選んで、すぐ試す
 
-**[車種別チェックメーカーを開く →](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.ja.html)** · [N-BOXの購入前チェック](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.ja.html?vehicle=nbox&task=buy) · [中古N-BOX購入前ガイド](./docs/ja/nbox-used-car-check.md) · [English](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html)
+**[車種別チェックメーカーを開く →](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.ja.html)** · [N-BOXの購入前チェック](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.ja.html?vehicle=nbox&task=buy&market=Japan) · [中古N-BOX購入前ガイド](./docs/ja/nbox-used-car-check.md) · [English](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html)
 
 [![車種と目的を選び、公式出典を確認して、質問文をコピーする流れ](./assets/vehicle-brief-overview.svg)](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.ja.html)
 
@@ -29,7 +29,7 @@
 2. 型式・製造年・仕向けに合う資料と、確認すべき質問を読む。
 3. 確認メモをコピー・テキスト保存して、現車確認や整備相談に使う。AI向けの質問文も別にコピー・保存できます。
 
-**登録・APIキー・診断機は不要。** 入力内容は自動で送信・保存されません。保存を選ぶと端末にファイルが作成されます。共有リンクには車種と目的だけを含めます。AI診断や公式の個別照会は実行しません。
+**登録・APIキー・診断機は不要。** 入力内容は自動で送信・保存されません。保存を選ぶと端末にファイルが作成されます。共有リンクに含めるのは、車種・目的と、日本向けの車という指定だけです。AI診断や公式の個別照会は実行しません。
 
 Node.js 22以降と本リポジトリがあれば、コマンドから同じ確認メモをオフラインで作成できます。
 
@@ -39,7 +39,7 @@ node scripts/vehicle_brief.mjs --vehicle JF3 --market Japan --year 2019 --lang j
 
 `--omit-notes` は履歴・相談内容を省略した旨の表示に置き換えます。車種や型式などは残ります。出力形式を指定しない場合は従来どおりAI質問文です。[CLIの使い方とオプション](./docs/vehicle-brief-cli.ja.md)。
 
-日本の中古車でよく見る車種の一部には、メーカーと国土交通省の公式ページで確認したリコールなどの資料が付きます（順次追加中）。それ以外の車でも、共通の手順と、型式ごとの公式リコール一覧へのリンクを使えます。[品質と限界](./docs/quality.ja.md) · [車種をリクエスト](https://github.com/shoka-jp/automotive-ai-skills/issues/new?template=vehicle-request.yml)
+日本の中古車でよく見る車種の一部には、メーカーと国土交通省の公式ページで確認したリコールなどの資料が付きます（順次追加中）。それ以外の車でも、共通の手順を使えます。日本で販売された車なら、まず[メーカーのリコール対象検索](./docs/recall-lookups.ja.md)に案内し、型式ごとの公式リコール一覧へのリンクも付けます。[品質と限界](./docs/quality.ja.md) · [車種をリクエスト](https://github.com/shoka-jp/automotive-ai-skills/issues/new?template=vehicle-request.yml)
 
 役立ったら、GitHubの **Star** で保存・応援していただけると嬉しいです。確認できた事例や訂正も歓迎します。
 
@@ -183,6 +183,7 @@ automotive-ai-skills/
 ├── docs/                     # ガイド・FAQ・免責事項
 │   └── ja/                   # 日本向け: 車検チェックリスト、日本ユーザーガイド
 ├── data/known-issues/        # 車種別の既知問題データベース（コミュニティ投稿）
+├── cars/                     # 車種ごとのページ（data/ から自動作成）
 ├── examples/                 # 会話例（日英）
 ├── integrations/             # Claude Projectテンプレート、統合システムプロンプト
 └── skills/                   # 20スキル（各フォルダに README.md / README.ja.md / SKILL.md / skill.yaml）

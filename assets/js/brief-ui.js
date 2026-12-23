@@ -70,10 +70,34 @@ function stale() {
   status.textContent = t('Inputs changed. Build a new brief to use the latest details.', '入力が変わりました。確認メモを作り直してください。');
 }
 
-// One line for each attached entry; it leads to the card further down.
+// The first step: the maker's page that tells what is still open on this one car.
+function lookup(result) {
+  $('lookup').replaceChildren();
+  if (!result.lookup) return;
+  const { title, links, phone, notes } = result.lookup;
+  const box = element('section', undefined, 'workflow-checklist recall-lookup');
+  const heading = element('h3', title);
+  heading.id = 'lookup-title';
+  box.setAttribute('aria-labelledby', heading.id);
+  box.append(heading, ...links.map(({ label, url }) => link(label + ' →', url)));
+  for (const go of box.querySelectorAll('a')) go.target = '_blank'; // also our own page: the brief stays open
+  if (phone) {
+    const call = element('a', phone.number);
+    call.href = 'tel:' + phone.number.replaceAll('-', '');
+    const line = element('p', phone.label + t(': ', '：'));
+    line.append(call);
+    box.append(line);
+  }
+  box.append(...notes.map(note => element('p', note)));
+  $('lookup').append(box);
+}
+
+// One line for each attached entry; it leads to the card further down. The page of the car has the other ones too.
 function overview(result) {
   $('overview').replaceChildren();
-  if (!result.references.length) return;
+  const more = element('p');
+  if (result.page) more.append(link(result.page.label + ' →', '../' + result.page.path));
+  if (!result.references.length) { $('overview').append(more); return; }
   const box = element('nav', undefined, 'workflow-checklist');
   const title = element('h3', overviewTitle(result.references, lang));
   title.id = 'overview-title';
@@ -87,7 +111,7 @@ function overview(result) {
     item.append(jump);
     list.append(item);
   }
-  box.append(title, list);
+  box.append(title, list, more);
   $('overview').append(box);
 }
 
@@ -163,6 +187,7 @@ function generate() {
     const omittedCount = current.omitted?.length ?? 0;
     $('reference-count').textContent = t(`${current.references.length} reviewed reference(s)`, `確認済み資料 ${current.references.length}件`) +
       (omittedCount ? t(` · ${omittedCount} for other codes/years named in the text`, `・別の型式・年の${omittedCount}件は本文に記載`) : '');
+    lookup(current);
     overview(current);
     referenceCards(current);
     $('result').hidden = false;
@@ -171,7 +196,11 @@ function generate() {
     status.textContent = t('Checklist ready. Use it at your visit or print it. An AI prompt is also available.', '確認メモを作成しました。そのまま相談や印刷に使えます。AIへの質問文もコピーできます。');
     // On narrow screens the result sits below the long form. Move both the
     // viewport and keyboard/screen-reader focus to the newly created result.
-    $('result-title').focus();
+    // Focus alone would leave a title at the lower edge where it is, with the first step below it out of sight.
+    const title = $('result-title');
+    title.focus({ preventScroll: true });
+    const { top } = title.getBoundingClientRect();
+    if (top < 0 || top > innerHeight / 3) title.scrollIntoView({ block: 'start' });
   } catch (error) {
     status.textContent = error.message;
   }
@@ -226,14 +255,14 @@ $('share').addEventListener('click', async () => {
   $('share-value').hidden = false;
   try { await navigator.clipboard.writeText(url); }
   catch { $('share-value').focus(); $('share-value').select(); }
-  status.textContent = t('Preset link ready. Your year, model code, history and concern are not included.', '車種・目的だけの共有リンクです。製造年・型式・履歴・相談内容は含みません。');
+  status.textContent = t('Preset link ready. Your year, model code, history and concern are not included.', '車種・目的・仕向けだけの共有リンクです。製造年・型式・履歴・相談内容は含みません。');
 });
 $('print').addEventListener('click', () => window.print());
 $('clear-inputs').addEventListener('click', () => {
   form.reset(); variants(); current = null; checklistWithoutNotes = undefined;
   $('omit-notes').checked = false;
   $('result').hidden = true; $('empty').hidden = false;
-  $('output').value = ''; $('print-output').textContent = ''; $('overview').replaceChildren(); $('references').replaceChildren();
+  $('output').value = ''; $('print-output').textContent = ''; $('lookup').replaceChildren(); $('overview').replaceChildren(); $('references').replaceChildren();
   $('checklist-output').value = ''; $('workflow-checks').replaceChildren();
   $('share-value').value = ''; $('share-value').hidden = true;
   status.textContent = t('Cleared. Nothing was saved to browser storage.', '入力を消去しました。ブラウザーの保存領域には記録していません。');
@@ -265,6 +294,7 @@ try {
   const preset = readPreset(data, window.location.search);
   $('vehicle').value = preset.vehicle;
   $('task').value = preset.task;
+  $('market').value = preset.market;
   variants();
   $('generate').disabled = false;
   for (const button of document.querySelectorAll('[data-demo]')) button.disabled = false;

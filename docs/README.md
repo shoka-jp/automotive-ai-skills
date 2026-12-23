@@ -23,12 +23,14 @@ The pages that have a Spanish version, and the Spanish skill guides, are listed 
 
 - [Skills index](../skills/README.md) — all 20 skills with a selection guide
 - [Examples](../examples/README.md) — full worked sessions showing the skills in use
+- [Recalls by car](../cars/README.md) / [日本語](../cars/README.ja.md) — one page for each checked car for the Japanese market
 - [Known-issue database](../data/known-issues/README.md) — community-contributed vehicle-specific known issues
 - [Integrations](../integrations/README.md) — using the skills with Claude Projects, Claude Code, and custom system prompts
 
 ## Service and sales sources / 整備・販売の確認資料
 
 - [Vehicle service and sales verification sources](./vehicle-service-sources.md) — official recall lookups, repair-estimate guidance, and Japanese used-car advertising references (EN/JA on one page; [Español](./vehicle-service-sources.es.md)).
+- [Recall lookups of the car makers in Japan](./recall-lookups.md) / [日本語](./recall-lookups.ja.md) / [Español](./recall-lookups.es.md) — the official page of each maker where the chassis number shows what is still open on one car, with phone numbers and how to read the answer.
 
 ## Start in your browser
 

@@ -28,6 +28,8 @@ Japanese-language entries are welcome — use [`TEMPLATE.ja.md`](./TEMPLATE.ja.m
 
 ## Current entries
 
+Looking for one car? [Recalls by car](../../cars/README.md) has a page for each checked car for the Japanese market.
+
 | Entry | Vehicle scope | Severity | 日本語 |
 |---|---|---|---|
 | [bmw-n20-timing-chain.md](./bmw-n20-timing-chain.md) | BMW N20/N26 2.0T (2011–2015-ish production) | Critical | [あり](./bmw-n20-timing-chain.ja.md) |

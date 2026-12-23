@@ -3,14 +3,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { makerOf } from '../assets/js/brief-core.js';
 
 const data = JSON.parse(readFileSync(new URL('../assets/data/vehicle-brief.json', import.meta.url), 'utf8'));
-const makers = { Toyota: 'トヨタ', Nissan: '日産', Honda: 'ホンダ', Mazda: 'マツダ', Subaru: 'スバル', Suzuki: 'スズキ', Mitsubishi: '三菱自動車', Daihatsu: 'ダイハツ' };
+const lookups = data.recall_lookups.makers;
+const makers = Object.fromEntries(Object.entries(lookups).map(([name, { ja }]) => [name, ja]));
 const first = entry => ({ en: entry.localized.en.checks[0], ja: entry.localized.ja.checks[0] });
 // Not about a notice, so there is no number to look up. A warranty extension is in no lookup either: if no recall concerns the same
 // part, it belongs here too, with its reason.
 const others = { 'honda-rk-stepwgn-cvt-judder': 'about the specification of the car: which gearbox it has decides the rest' };
 const notices = Object.entries(data.entries).filter(([id]) => !others[id]);
+const profileMakers = id => [...new Set(data.profiles.filter(profile => profile.entry_ids.includes(id)).map(profile => makerOf(data, profile.label.en)))];
 
 test('the first point does not begin with "First,", because no second one follows on the page of a car', () => {
   for (const [id, entry] of Object.entries(data.entries)) {
@@ -30,9 +33,9 @@ test('the first step is the lookup of the maker with the chassis number, in the 
     assert.ok(jaMaker, `${id}: 「<メーカー>のリコール対象検索に車台番号を入力し、リコール<番号>を探す。」で始める。今は「${ja}」`);
     const named = Object.keys(makers).filter(name => enMaker.includes(name));
     assert.deepEqual(Object.keys(makers).filter(name => jaMaker.includes(makers[name])), named, `${id}: the same makers in both languages`);
-    for (const { label, entry_ids: ids } of data.profiles) {
-      if (ids.includes(id)) assert.ok(named.includes(label.en.split(' ')[0]), `${id}: the lookup for the ${label.en}`);
-    }
+    // Mazda writes 実施済み, the others 実施済.
+    for (const text of [en, ja]) for (const [, word] of text.matchAll(/[「"](実施済み?)[」"]/g)) assert.ok(profileMakers(id).some(name => lookups[name].done === word), `${id}: ${word} is not the word of this maker`);
+    for (const name of profileMakers(id)) assert.ok(named.includes(name), `${id}: the lookup of ${name} is missing`);
   }
 });
 test('the first point says what to look for: every number of the entry, or the day on which a service campaign began', () => {

@@ -13,6 +13,8 @@ Una colección de código abierto de **habilidades de IA para diagnóstico, mant
 
 **¿Quieres colaborar?** [Busca una tarea para empezar](https://github.com/shoka-jp/automotive-ai-skills/contribute) o [comparte una pregunta o sugerencia](https://github.com/shoka-jp/automotive-ai-skills/issues/new?template=first-experience.yml). La publicación será un issue público en GitHub. Para preguntas y conversaciones, usa [Discussions](https://github.com/shoka-jp/automotive-ai-skills/discussions). Puedes escribir en español, inglés o japonés.
 
+**¿Buscas las llamadas a revisión de un coche del mercado japonés?** [Llamadas a revisión por coche (en inglés)](https://shoka-jp.github.io/automotive-ai-skills/cars/): una página para cada coche revisado, con los avisos, los años de fabricación que cubren y lo primero que comprobar antes de comprar.
+
 **¿Prefieres la terminal?** Con Node.js 22 o posterior y este repositorio puedes generar, sin conexión, una lista de comprobación para un vehículo concreto a partir de las referencias incluidas:
 
 ```sh

@@ -44,6 +44,7 @@ description: >-
       <nav class="shell-nav" aria-label="Site">
         <a href="#skills">Skills</a>
         <a href="{{ '/docs/' | relative_url }}">Docs</a>
+        <a href="#cars">Recalls by car</a>
         <a href="{{ '/data/known-issues/' | relative_url }}">Known issues</a>
         <a href="{{ '/examples/' | relative_url }}">Examples</a>
         <a href="https://github.com/shoka-jp/automotive-ai-skills">GitHub</a>
@@ -64,7 +65,7 @@ description: >-
       <section aria-label="日本語で試す">
         <p><strong>車のことで、何を確認したいですか？</strong><br>インストール・会員登録なしで、サンプルから試せます。</p>
         <div class="cta-row">
-          <a class="btn btn-ghost" href="{{ '/tools/vehicle-brief.ja.html' | relative_url }}?vehicle=nbox&amp;task=buy">🚗 中古車を買う前に</a>
+          <a class="btn btn-ghost" href="{{ '/cars/README.ja.html' | relative_url }}">🚗 中古車を買う前に</a>
           <a class="btn btn-ghost" href="{{ '/tools/vehicle-brief.ja.html' | relative_url }}">🔧 車の気になることを整理</a>
         </div>
       </section>
@@ -95,8 +96,8 @@ description: >-
     <section id="brief" aria-labelledby="brief-section-title">
       <div class="sec-head"><h2 id="brief-section-title">From vehicle details to useful questions</h2><span class="count">No account · No API key</span></div>
       <a href="{{ '/tools/vehicle-brief.html' | relative_url }}"><img src="{{ '/assets/vehicle-brief-overview.svg' | relative_url }}" alt="Choose a vehicle, verify source scope, and copy or save the brief" width="1120" height="420" style="width:100%;height:auto" loading="lazy"></a>
-      <p>Profiles of some common Japan-market cars come with entries on recalls and other official notices, checked against the official pages. Six workflows cover buying, symptoms, recall records, maintenance, estimates and listings. Every other vehicle gets a general brief; a car sold in Japan also gets a link to the official recall list. Inputs stay in the page; you choose what to copy.</p>
-      <p><a href="{{ '/tools/vehicle-brief.html' | relative_url }}?vehicle=nbox&amp;task=buy">Start with N-BOX →</a> · <a href="{{ '/docs/quality.html' | relative_url }}">What we test and what remains unmeasured</a> · <a href="https://github.com/shoka-jp/automotive-ai-skills/issues/new?template=vehicle-request.yml">Request your vehicle</a></p>
+      <p>Profiles of some common Japan-market cars come with entries on recalls and other official notices, checked against the official pages. Six workflows cover buying, symptoms, recall records, maintenance, estimates and listings. Every other vehicle gets a general brief. For any car sold in Japan, the brief starts with the <a href="{{ '/docs/recall-lookups.html' | relative_url }}">recall lookup of its maker</a> and also links the official recall list. Inputs stay in the page; you choose what to copy.</p>
+      <p><a href="{{ '/tools/vehicle-brief.html' | relative_url }}?vehicle=nbox&amp;task=buy&amp;market=Japan">Start with N-BOX →</a> · <a href="{{ '/docs/quality.html' | relative_url }}">What we test and what remains unmeasured</a> · <a href="https://github.com/shoka-jp/automotive-ai-skills/issues/new?template=vehicle-request.yml">Request your vehicle</a></p>
       <p>Prefer a terminal? The same brief runs offline from a copy of the repository with Node.js 22 or later; it is not an inspection or an individual recall check. <a href="{{ '/docs/vehicle-brief-cli.html' | relative_url }}">Vehicle brief CLI</a> · <a href="{{ '/docs/vehicle-brief-cli.ja.html' | relative_url }}" lang="ja">CLIの使い方（日本語）</a> · <a href="{{ '/docs/vehicle-brief-cli.es.html' | relative_url }}" lang="es">CLI en español</a></p>
     </section>
     <section id="demo" aria-labelledby="demo-title">
@@ -238,6 +239,12 @@ description: >-
       </div>
     </section>
 
+    <section id="cars" aria-labelledby="cars-title">
+      <div class="sec-head"><h2 id="cars-title">Recalls by car</h2><span class="count">Japanese market · EN / JA</span></div>
+      <p>One page for each car: its recalls and similar notices with number and filing date, what can happen, which codes and build years are covered, and what to check before buying. No page is a complete list. Each one starts with the recall lookup of the maker and leads to the list of Japan's transport ministry. <a href="{{ '/cars/README.ja.html' | relative_url }}" hreflang="ja" lang="ja">日本語の車種一覧 →</a></p>
+      {% include cars.html lang="en" %}
+    </section>
+
     <section id="resources">
       <div class="sec-head"><h2>Reference library</h2></div>
       <div class="res-grid">
@@ -251,98 +258,10 @@ description: >-
           </ul>
         </div>
         <div class="res-block">
-          <h3>Japan-market model checks</h3>
-          <p>Official notice scopes, completion records, and buyer questions, in English and Japanese.</p>
-          <ul>
-            <li><a href="{{ '/data/known-issues/toyota-86-subaru-brz-valve-spring.html' | relative_url }}">86 / BRZ valve springs</a></li>
-            <li><a href="{{ '/data/known-issues/subaru-low-pressure-fuel-pump.html' | relative_url }}">86 / BRZ and Subaru low-pressure fuel pump (5434, 4994)</a></li>
-            <li><a href="{{ '/data/known-issues/honda-nbox-jf3-jf4-fuel-pump.html' | relative_url }}">N-BOX fuel pump</a></li>
-            <li><a href="{{ '/tools/vehicle-brief.html' | relative_url }}?vehicle=aqua&amp;task=buy">Toyota Aqua NHP10/NHP10H buyer check</a></li>
-            <li><a href="{{ '/tools/vehicle-brief.html' | relative_url }}?vehicle=prius-50&amp;task=buy">Toyota Prius ZVW50/ZVW51/ZVW55 buyer check</a></li>
-            <li><a href="{{ '/tools/vehicle-brief.html' | relative_url }}?vehicle=fit-gk-gp&amp;task=buy">Honda Fit GK3–GK6 / GP5–GP6 buyer check</a></li>
-            <li><a href="{{ '/tools/vehicle-brief.html' | relative_url }}?vehicle=freed-gb&amp;task=buy">Honda Freed / Freed+ GB5–GB8 buyer check</a></li>
-            <li><a href="{{ '/tools/vehicle-brief.html' | relative_url }}?vehicle=vezel-ru&amp;task=buy">Honda Vezel RU1–RU4 buyer check</a></li>
-            <li><a href="{{ '/tools/vehicle-brief.html' | relative_url }}?vehicle=nwgn-jh&amp;task=buy">Honda N-WGN JH1–JH4 buyer check</a></li>
-            <li><a href="{{ '/tools/vehicle-brief.html' | relative_url }}?vehicle=stepwgn-rp&amp;task=buy">Honda Step WGN RP1–RP5 buyer check</a></li>
-            <li><a href="{{ '/tools/vehicle-brief.html' | relative_url }}?vehicle=sienta-170&amp;task=buy">Toyota Sienta 170 series buyer check</a></li>
-            <li><a href="{{ '/tools/vehicle-brief.html' | relative_url }}?vehicle=voxy-noah-esquire-80&amp;task=buy">Toyota Voxy / Noah / Esquire 80 series buyer check</a></li>
-            <li><a href="{{ '/tools/vehicle-brief.html' | relative_url }}?vehicle=spacia-mk53s&amp;task=buy">Suzuki Spacia MK53S buyer check</a></li>
-            <li><a href="{{ '/tools/vehicle-brief.html' | relative_url }}?vehicle=spacia-base-mk33v&amp;task=buy">Suzuki Spacia Base MK33V buyer check</a></li>
-            <li><a href="{{ '/tools/vehicle-brief.html' | relative_url }}?vehicle=hustler-mr52s&amp;task=buy">Suzuki Hustler MR52S buyer check</a></li>
-            <li><a href="{{ '/tools/vehicle-brief.html' | relative_url }}?vehicle=spacia-mk94s&amp;task=buy">Suzuki Spacia MK94S buyer check</a></li>
-            <li><a href="{{ '/data/known-issues/honda-n-series-egr-pipe.html' | relative_url }}">N-BOX / N-WGN EGR recall</a></li>
-            <li><a href="{{ '/data/known-issues/honda-fuel-pump-wrong-packing.html' | relative_url }}">Honda fuel-pump wrong packing (5667)</a></li>
-            <li><a href="{{ '/data/known-issues/honda-fuel-pump-recall-rework.html' | relative_url }}">Honda fuel-pump recall rework (5823)</a></li>
-            <li><a href="{{ '/data/known-issues/honda-n-series-rear-axle-beam.html' | relative_url }}">N-BOX / N-WGN 4WD rear axle beam (5927)</a></li>
-            <li><a href="{{ '/data/known-issues/mitsubishi-ek-nissan-dayz-alternator-pulley.html' | relative_url }}">eK Wagon / Dayz alternator pulley (5912)</a></li>
-            <li><a href="{{ '/data/known-issues/subaru-e-boxer-belt-tensioner.html' | relative_url }}">Subaru e-BOXER belt tensioner (5910)</a></li>
-            <li><a href="{{ '/data/known-issues/mazda-rx8-atenza-cx7-airbag-inflator.html' | relative_url }}">RX-8 / Atenza / CX-7 passenger airbag inflator (5920)</a></li>
-            <li><a href="{{ '/data/known-issues/nissan-serena-c26-alternator-pulley.html' | relative_url }}">Serena C26 without idling stop: alternator pulley (5379)</a></li>
-            <li><a href="{{ '/data/known-issues/mazda-rx8-se3p-fuel-pump-ball-joint.html' | relative_url }}">RX-8 fuel pump pipe and lower arm ball joints (4045)</a></li>
-            <li><a href="{{ '/data/known-issues/suzuki-wagon-r-mh23s-4wd-drive-shaft.html' | relative_url }}">Wagon R MH23S four-wheel drive: drive shaft (3992)</a></li>
-            <li><a href="{{ '/data/known-issues/suzuki-wagon-r-mh23s-ac-compressor-evaporator.html' | relative_url }}">Wagon R MH23S air conditioner: compressor and evaporator (3765, 3162)</a></li>
-            <li><a href="{{ '/data/known-issues/suzuki-wagon-r-mh23s-back-door-latch.html' | relative_url }}">Wagon R MH23S built January to May 2010: back door latch (2673)</a></li>
-            <li><a href="{{ '/data/known-issues/suzuki-wagon-r-mh23s-rear-wheel-speed-sensor.html' | relative_url }}">Wagon R MH23S four-wheel drive: rear wheel-speed sensors (4154)</a></li>
-            <li><a href="{{ '/data/known-issues/mitsubishi-ek-nissan-dayz-brake-booster-vacuum.html' | relative_url }}">eK Wagon / Dayz brake booster vacuum (4735, 4956)</a></li>
-            <li><a href="{{ '/data/known-issues/toyota-prius-zvw50-engine-wiring.html' | relative_url }}">Prius ZVW50/51/55 engine-bay wiring (4327)</a></li>
-            <li><a href="{{ '/data/known-issues/nissan-serena-c26-back-door-gas-stay.html' | relative_url }}">Serena C26 back door gas stays (3803)</a></li>
-            <li><a href="{{ '/data/known-issues/mazda-cx5-atenza-gh-rear-gate-gas-stay.html' | relative_url }}">CX-5 KE2 / Atenza GH rear gate gas stays (3877)</a></li>
-            <li><a href="{{ '/data/known-issues/honda-nbox-jf5-jf6-vsa-brake-program.html' | relative_url }}">N-BOX JF5/JF6 brake control program (improvement measure 711)</a></li>
-            <li><a href="{{ '/data/known-issues/honda-brake-operating-simulator.html' | relative_url }}">Honda hybrids: brake operating simulator (improvement measures 683, 684, 693)</a></li>
-            <li><a href="{{ '/data/known-issues/honda-idcd-dct-judder.html' | relative_url }}">Honda Fit / Vezel hybrids (i-DCD): gearbox, clutch and engine (3254, 3278, 3312, 3391, 3457, 3630)</a></li>
-            <li><a href="{{ '/data/known-issues/honda-idcd-first-gear-clutch.html' | relative_url }}">Honda Fit / Vezel / Freed hybrids (i-DCD): first gear and clutch (service campaign of 2019, longer warranty)</a></li>
-            <li><a href="{{ '/data/known-issues/honda-rear-seat-belt-retractor.html' | relative_url }}">Honda Step WGN / Fit / Vezel / Civic built August to September 2019: rear seat belts (4755)</a></li>
-            <li><a href="{{ '/data/known-issues/honda-stepwgn-nbox-plus-tailgate-stay.html' | relative_url }}">Honda Step WGN RK / RP and N-BOX+: tailgate stays (improvement measures 558, 614)</a></li>
-            <li><a href="{{ '/data/known-issues/honda-stepwgn-freed-brake-master-cylinder.html' | relative_url }}">Honda Step WGN RP1–RP4 and Freed GB5 / GB6: brake master cylinder (4274)</a></li>
-            <li><a href="{{ '/data/known-issues/nissan-serena-c26-hybrid-eco-motor-bearing.html' | relative_url }}">Serena C26 hybrid ECO motor (5269)</a></li>
-            <li><a href="{{ '/data/known-issues/nissan-serena-c26-hybrid-cvt-belt.html' | relative_url }}">Serena C26 hybrid CVT (4770)</a></li>
-            <li><a href="{{ '/data/known-issues/nissan-serena-c26-fuel-sensor-pump.html' | relative_url }}">Serena C26 fuel leak and engine stall (2897, 3248, 3476)</a></li>
-            <li><a href="{{ '/data/known-issues/nissan-serena-c26-note-e12-start-button.html' | relative_url }}">Serena C26, Note E12 and others built in 2013: start button, engine stall (3595)</a></li>
-            <li><a href="{{ '/data/known-issues/mazda-rx8-atenza-fuel-tank-pump-ring.html' | relative_url }}">RX-8 / Atenza four-wheel drive: fuel tank pump rings (3916, 5013)</a></li>
-            <li><a href="{{ '/data/known-issues/mazda-rx8-atenza-gg-gy-takata-airbags.html' | relative_url }}">RX-8 / Atenza GG/GY: Takata airbags of driver and passenger (3585, 4594 and others)</a></li>
-            <li><a href="{{ '/data/known-issues/mazda-cx7-atenza-gh-takata-passenger-airbag.html' | relative_url }}">CX-7 / Atenza GH: Takata passenger airbag (3938, 4291)</a></li>
-            <li><a href="{{ '/data/known-issues/subaru-forester-ske-xv-gte-rear-stabilizer-bolts.html' | relative_url }}">Forester SKE / XV GTE rear stabilizer bolts (4937)</a></li>
-            <li><a href="{{ '/data/known-issues/daihatsu-tanto-la600s-rear-brake-adjuster.html' | relative_url }}">Tanto LA600S/LA610S rear drum brake adjuster (4470, 4818)</a></li>
-            <li><a href="{{ '/data/known-issues/toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter.html' | relative_url }}">Aqua NHP10 / Sienta Hybrid NHP170G DC-DC converter (4522)</a></li>
-            <li><a href="{{ '/data/known-issues/subaru-forester-ske-xv-gte-pcv-valve.html' | relative_url }}">Forester SKE / XV GTE PCV valve (4612)</a></li>
-            <li><a href="{{ '/data/known-issues/toyota-sienta-nhp170g-cowl-louver-water.html' | relative_url }}">Sienta Hybrid NHP170G: rainwater in the engine (5131, 4521)</a></li>
-            <li><a href="{{ '/data/known-issues/subaru-brz-zc6-rear-spoiler-bolts.html' | relative_url }}">BRZ ZC6 rear spoiler bolts (5376)</a></li>
-            <li><a href="{{ '/data/known-issues/toyota-voxy-noah-esquire-80-fuel-pump.html' | relative_url }}">Voxy / Noah / Esquire 80 series: low-pressure fuel pump (5404, 4830, 4683)</a></li>
-            <li><a href="{{ '/data/known-issues/toyota-voxy-noah-esquire-80-hybrid-pump-front-seats.html' | relative_url }}">Voxy / Noah / Esquire 80 series: hybrid fuel pump and front seats (4567)</a></li>
-            <li><a href="{{ '/data/known-issues/toyota-voxy-noah-sienta-prius-airbag-sensors.html' | relative_url }}">Voxy / Noah / Esquire 80 series, Sienta 170 and Prius 50 built in 2015: airbag sensors (4185, 4264)</a></li>
-            <li><a href="{{ '/data/known-issues/toyota-aqua-voxy-sienta-hybrid-power-module.html' | relative_url }}">Aqua and Voxy / Noah / Esquire / Sienta hybrids: power conversion module (4966)</a></li>
-            <li><a href="{{ '/data/known-issues/toyota-voxy-noah-esquire-80-rear-seat-belts.html' | relative_url }}">Voxy / Noah / Esquire 80 series, petrol, built August to September 2019: rear seat belts (4625)</a></li>
-            <li><a href="{{ '/data/known-issues/nissan-serena-c26-power-distributor.html' | relative_url }}">Serena C26 without Smart Simple Hybrid: power distributor (4164, 4517)</a></li>
-            <li><a href="{{ '/data/known-issues/toyota-sienta-nsp170g-starter.html' | relative_url }}">Sienta 170 series, petrol NSP170G / NSP172G built 2015 to 2017: starter (5305)</a></li>
-            <li><a href="{{ '/data/known-issues/daihatsu-tanto-la600s-shift-cable.html' | relative_url }}">Tanto LA600S/LA610S built up to April 2014: shift cable (3697)</a></li>
-            <li><a href="{{ '/data/known-issues/daihatsu-tanto-la600s-airbag-computer.html' | relative_url }}">Tanto LA600S/LA610S built January to May 2014: airbag computer (3469)</a></li>
-            <li><a href="{{ '/data/known-issues/honda-freed-gb5-gb8-front-seat-belt.html' | relative_url }}">Freed / Freed+ GB5–GB8 built September to November 2016: front seat belts (3999)</a></li>
-            <li><a href="{{ '/data/known-issues/nissan-note-e12-front-coil-spring.html' | relative_url }}">Note E12 and Note e-POWER built up to early 2019: front coil springs (4481)</a></li>
-            <li><a href="{{ '/data/known-issues/daihatsu-tanto-la600s-front-caliper-bolts.html' | relative_url }}">Tanto LA600S/LA610S built October 2014 to February 2015: front brake caliper bolts (3530)</a></li>
-            <li><a href="{{ '/data/known-issues/honda-nwgn-jh3-jh4-steering-joint.html' | relative_url }}">N-WGN JH3/JH4 built July 2019 to October 2020: steering joint (4853)</a></li>
-            <li><a href="{{ '/tools/vehicle-brief.html' | relative_url }}?vehicle=nbox-jf5&amp;task=buy">Honda N-BOX JF5/JF6 buyer check</a></li>
-            <li><a href="{{ '/tools/vehicle-brief.html' | relative_url }}?vehicle=note-e12-epower&amp;task=buy">Nissan Note e-POWER E12 buyer check</a></li>
-            <li><a href="{{ '/tools/vehicle-brief.html' | relative_url }}?vehicle=serena-c27-epower&amp;task=buy">Nissan Serena e-POWER C27 buyer check</a></li>
-            <li><a href="{{ '/tools/vehicle-brief.html' | relative_url }}?vehicle=kicks-p15&amp;task=buy">Nissan Kicks P15 buyer check</a></li>
-            <li><a href="{{ '/tools/vehicle-brief.html' | relative_url }}?vehicle=dayz-b43w&amp;task=buy">Nissan Dayz B43W/B46W buyer check</a></li>
-            <li><a href="{{ '/tools/vehicle-brief.html' | relative_url }}?vehicle=ek-wagon-b33w&amp;task=buy">Mitsubishi eK Wagon B33W/B36W buyer check</a></li>
-            <li><a href="{{ '/tools/vehicle-brief.html' | relative_url }}?vehicle=forester-ske&amp;task=buy">Subaru Forester SKE (e-BOXER) buyer check</a></li>
-            <li><a href="{{ '/tools/vehicle-brief.html' | relative_url }}?vehicle=xv-gte&amp;task=buy">Subaru XV / Impreza GTE (e-BOXER) buyer check</a></li>
-            <li><a href="{{ '/tools/vehicle-brief.html' | relative_url }}?vehicle=crosstrek-gu&amp;task=buy">Subaru Crosstrek / Impreza GUD/GUE (e-BOXER) buyer check</a></li>
-            <li><a href="{{ '/tools/vehicle-brief.html' | relative_url }}?vehicle=rx8-se3p&amp;task=buy">Mazda RX-8 SE3P buyer check</a></li>
-            <li><a href="{{ '/tools/vehicle-brief.html' | relative_url }}?vehicle=atenza-gg-gy&amp;task=buy">Mazda Atenza GG/GY buyer check</a></li>
-            <li><a href="{{ '/tools/vehicle-brief.html' | relative_url }}?vehicle=atenza-gh&amp;task=buy">Mazda Atenza GH buyer check</a></li>
-            <li><a href="{{ '/tools/vehicle-brief.html' | relative_url }}?vehicle=cx7-er3p&amp;task=buy">Mazda CX-7 ER3P buyer check</a></li>
-            <li><a href="{{ '/data/known-issues/suzuki-wagon-r-mh23s-evaporator-leak.html' | relative_url }}">Wagon R evaporator leak</a></li>
-            <li><a href="{{ '/data/known-issues/daihatsu-tanto-la600s-brake-booster-corrosion.html' | relative_url }}">Tanto brake booster corrosion</a></li>
-            <li><a href="{{ '/data/known-issues/nissan-serena-c26-eco-motor-bearing.html' | relative_url }}">Serena C26 ECO motor bearing (5268)</a></li>
-            <li><a href="{{ '/data/known-issues/mazda-cx5-ke2-injector-seal-oil-strainer.html' | relative_url }}">CX-5 injector sealing / oil strainer</a></li>
-            <li><a href="{{ '/data/known-issues/README.ja.html' | relative_url }}">車種別データベース（日本語）→</a></li>
-          </ul>
-        </div>
-        <div class="res-block">
           <h3>日本のユーザー向け</h3>
           <ul>
+            <li><a href="{{ '/cars/README.ja.html' | relative_url }}">車種別のリコールと購入前の確認点</a></li>
+            <li><a href="{{ '/data/known-issues/README.ja.html' | relative_url }}">すべての資料の一覧表</a></li>
             <li><a href="{{ '/docs/ja/shaken-checklist.html' | relative_url }}">車検前セルフチェックリスト</a></li>
             <li><a href="{{ '/docs/ja/japan-guide.html' | relative_url }}">日本のユーザー向けガイド(用語対訳・軽自動車)</a></li>
             <li><a href="{{ '/README.ja.html' | relative_url }}">日本語README(全スキル日本語対応)→</a></li>

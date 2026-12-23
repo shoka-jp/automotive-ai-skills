@@ -11,12 +11,14 @@
 
 - [日本語README](../../README.ja.md) — リポジトリ全体の日本語での紹介
 - [スキル一覧](../../skills/README.ja.md) — 全20スキルの得意なことと、困りごと別の選び方
+- [車種別のリコールと購入前の確認点](../../cars/README.ja.md) — 日本仕様の車のリコールなどを、1車種1ページで
 - [既知問題データベース(日本語ガイド)](../../data/known-issues/README.ja.md) — 車種別の既知問題の投稿方法
 - [会話の実例](../../examples/README.ja.md) — 解説付きの6例。[整備受付の更新](../../examples/service-intake-intermittent.ja.md)、[診断料充当と見積比較](../../examples/repair-estimate-scope-credit.ja.md)、[販売文の修正](../../examples/used-car-listing-evidence.ja.md)。架空の入力から出力・追加確認までを追えます。
 - [はじめに](../getting-started.ja.md) — スキルの選び方、伝える車両情報、やり取りの進め方、作業前の確認
 - [よくある質問](../faq.ja.md) — スキルの使い方、正確さの限界、貢献のしかた
 - [安全に関する免責事項](../safety-disclaimer.ja.md) — 整備書で確認する項目と、専門家に任せる範囲
 - [整備・販売の確認資料](../vehicle-service-sources.md) — リコール照会、修理見積もり、中古車広告表示の一次資料と確認上の注意（英語・日本語併記）
+- [メーカーのリコール対象検索](../recall-lookups.ja.md) — 車台番号で未実施のリコールを調べる公式ページの一覧。電話番号と結果の読み方も載せています
 - [英語ドキュメント](../README.md) — スキルの書き方など
 - [スキルの書き方](../skill-authoring-guide.md)(英語のみ)— 新しいスキルを作る・既存のスキルを大きく変えるときに必要な構成と品質の基準。日本語版はまだありません。質問や提案は日本語の Issue でも受け付けています
 

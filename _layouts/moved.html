@@ -1,0 +1,18 @@
+{%- comment -%} The old address of a car page leads on. scripts/build_car_pages.py makes these pages from former_ids in
+data/vehicle-profiles.yaml. {%- endcomment -%}
+{%- assign lang = 'en' -%}{%- assign locale = 'en_US' -%}
+{%- if page.path contains '.ja.' -%}{%- assign lang = 'ja' -%}{%- assign locale = 'ja_JP' -%}{%- endif -%}
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="{{ page.description | escape }}">
+<meta property="og:locale" content="{{ locale }}">
+<meta http-equiv="refresh" content="0; url={{ page.to | relative_url }}">
+<link rel="canonical" href="{{ page.to | absolute_url }}">
+<title>{{ page.title | escape }}</title>
+</head>
+<body><p>{{ page.description | escape }} <a href="{{ page.to | relative_url }}">{{ page.title | escape }} →</a></p></body>
+</html>

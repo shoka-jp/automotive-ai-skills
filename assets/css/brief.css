@@ -49,7 +49,7 @@
 .empty-state p { max-width: 350px; color: var(--grease); font-size: 14px; margin: 0 0 22px; }
 .empty-steps { display: flex; gap: 14px; color: var(--blue); font-size: 12px; flex-wrap: wrap; justify-content: center; }
 .result-topline { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; color: var(--grease); font-size: 11px; }
-#result-title { font-size: 23px; line-height: 1.35; margin: 12px 0 16px; }
+#result-title { font-size: 23px; line-height: 1.35; margin: 12px 0 16px; scroll-margin-top: 16px; }
 .checklist-privacy { margin: 0 0 16px; padding: 12px 14px; border: 1px solid var(--rule); border-radius: 6px; background: var(--paper); }
 .checklist-privacy label { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; font-weight: 650; cursor: pointer; }
 .checklist-privacy input { margin: 3px 0 0; flex: 0 0 auto; }
@@ -73,8 +73,10 @@ details { font-size: 13px; } summary { cursor: pointer; color: var(--blue); font
 .workflow-checklist li { padding: 6px 0; }
 .workflow-checklist > a { font-size: 12px; }
 .official-lists > p > a { display: inline-block; padding: 4px 6px; font-size: 14px; }
+.recall-lookup > a { display: block; padding: 6px 0; font-size: 15px; font-weight: 650; line-height: 1.5; }
 #overview a { display: block; color: var(--ink-soft); text-decoration: none; }
 #overview strong { color: var(--blue); text-decoration: underline; }
+#overview p a { font-size: 12px; color: var(--blue); text-decoration: underline; }
 #share-value { margin: 0 0 16px; font-size: 11px; }
 #status { margin: 16px 0; color: var(--blue); font-size: 12px; min-height: 20px; }
 .after-use { margin-top: 24px; padding: 18px; background: var(--paper); border: 1px dashed var(--rule); border-radius: 8px; }

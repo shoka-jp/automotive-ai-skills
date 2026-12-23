@@ -10,9 +10,10 @@ import sys
 from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import unquote, urljoin, urlsplit
+from urllib.parse import parse_qs, unquote, urljoin, urlsplit
 from xml.etree import ElementTree
 
+ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = 'https://shoka-jp.github.io'
 BASE = '/automotive-ai-skills/'
 
@@ -78,6 +79,40 @@ class Page(HTMLParser):
             self.in_json = False
 
 
+def links_without_market(page):
+    """A link that opens the vehicle brief with a car has to name the market too: without it the checklist is empty."""
+    queries = [(href, parse_qs(urlsplit(href).query)) for href in page.hrefs if 'tools/vehicle-brief' in href]
+    return [href for href, query in queries if 'vehicle' in query and 'market' not in query]
+
+
+def car_problems(pages, data):
+    """Each car in _data/cars.json has a complete page in both languages, and the lists and its entries lead there."""
+    problems = []
+
+    def need(path, what, found):
+        if not found:
+            problems.append(f'{path}: {what}')
+
+    for lang, suffix, lists in (('en', '', ('index.html', 'cars/index.html')), ('ja', '.ja', ('cars/README.ja.html',))):
+        for key, car in data['cars'].items():
+            path = f'cars/{key}{suffix}.html'
+            page = pages.get(path)
+            if page is None:
+                problems.append(f'{path}: was not built')
+                continue
+            entries = {item['entry']: data['entries'][item['entry']][lang]['url'].lstrip('/') for item in car['items']}
+            for entry, url in entries.items():
+                need(path, f'no link to the entry {entry}', BASE + url in page.hrefs)
+            for number in (notice['id'] for item in car['items'] for group in item['groups'] for notice in group['notices']):
+                need(path, f'notice {number} is missing', number in page.source)
+            for code in (code for row in car['codes'] for code in row['codes']):
+                need(path, f'no link to the official list for {code}', data['official'] + code in page.hrefs)
+            need(path, 'no link to the builder with this car', f'{BASE}tools/vehicle-brief{suffix}.html?vehicle={key}&task=buy&market=Japan' in page.hrefs)
+            for source in (*lists, *entries.values()):
+                need(source, f'no link to {path}', source in pages and BASE + path in pages[source].hrefs)
+    return problems
+
+
 def check_site(root):
     errors = []
     pages = {}
@@ -129,6 +164,8 @@ def check_site(root):
                 fragment = unquote(urlsplit(url).fragment)
                 if fragment and fragment not in pages[target].ids:
                     fail(path, f'missing anchor: {href}')
+        for href in links_without_market(page):
+            fail(path, f'link opens the vehicle brief with a car, but without market=Japan: {href}')
         for href, lang in page.menu:
             target = pages.get(local_path(urljoin(public, href)))
             if target and target.lang != (lang or page.lang):
@@ -146,7 +183,7 @@ def check_site(root):
     # Multiple reachable URLs may deliberately share a directory canonical.
     # Count one description per canonical page, not compatibility aliases.
     snippets = [p.meta.get('description') for path, p in pages.items()
-                if path.startswith(('skills/', 'examples/', 'data/known-issues/'))
+                if path.startswith(('skills/', 'examples/', 'data/known-issues/', 'cars/'))
                 and not path.endswith('/README.html')
                 and 'noindex' not in p.meta.get('robots', '')]
     everywhere = Counter(p.meta.get('description') for path, p in pages.items() if not path.endswith('/README.html'))
@@ -158,6 +195,7 @@ def check_site(root):
                      'docs/try-obd2-mcp.es.html'):
         if required not in pages:
             fail(required, 'demo guide was not built')
+    errors.extend(car_problems(pages, json.loads((ROOT / '_data/cars.json').read_text(encoding='utf-8'))))
     for path in root.rglob('SKILL.*'):
         fail(path.relative_to(root).as_posix(), 'must not be published (see "exclude" in _config.yml)')
     home = pages['index.html']

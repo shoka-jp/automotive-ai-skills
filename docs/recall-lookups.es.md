@@ -1,0 +1,57 @@
+---
+title: Consultas de llamadas a revisión de los fabricantes en Japón
+description: Dónde introducir el número de chasis de un coche vendido en Japón para ver sus llamadas a revisión pendientes, con el teléfono de cada fabricante y cómo leer la respuesta.
+---
+# Consultas de llamadas a revisión de los fabricantes en Japón
+
+[English](./recall-lookups.md) | [日本語](./recall-lookups.ja.md) | **Español**
+
+Un aviso de llamada a revisión dice a qué coches puede afectar. Si a un coche concreto le queda una reparación pendiente solo lo muestra la consulta del fabricante con el número de chasis (車台番号). Antes de comprar un coche usado, empieza por aquí.
+
+1. **Consigue el número de chasis.** Figura en el certificado de matriculación japonés (車検証). Si el vendedor no quiere darlo, pídele hacer la consulta juntos.
+2. **Abre la consulta de la marca que figura en el certificado (車名).** Cuenta la marca, no la empresa que fabricó el coche: la consulta de Suzuki, por ejemplo, no incluye coches de otras marcas.
+3. **Introduce el número solo allí.** No lo pongas en chats de IA, anuncios ni publicaciones.
+
+<!-- table of _data/recall_lookups.yml: start -->
+
+| Consulta | Teléfono | Llamadas desde | Campañas desde | Tras la reparación |
+| --- | --- | --- | --- | --- |
+| [Toyota](https://www.toyota.co.jp/recall-search/dc/search) | 0800-700-7700 | 1999 | 2002 | 実施済 |
+| [Lexus](https://www.toyota.co.jp/recall-search/dc/search) | 0800-500-5577 | 1999 | 2002 | 実施済 |
+| [Honda](https://recallsearch4.honda.co.jp/sqs/r001/R00101.do?fn=link.disp) | 0120-280524 | 1997 | 2017 | 実施済 |
+| [Nissan (en inglés)](https://www.nissan.co.jp/RECALL/search_en.html) | 0120-941-232 | 2001 | 2003 | 実施済 (2 semanas o más) |
+| [Mazda](https://www2.mazda.co.jp/service/recall/vsearch) | 0120-386-073 | 1999 | 2003 | 実施済み (unas 2 semanas) |
+| [Subaru](https://recall.subaru.co.jp/lqsb/) | 0120-052215 | 1993 | 2003 | 実施済 (2 semanas o más) |
+| [Suzuki](https://recall-search.suzuki.co.jp/) | 0120-402-253 | 1981 | 1981 | 実施済 (2 semanas o más) |
+| [Daihatsu](https://www.daihatsu.co.jp/info/recall/search/recall_search.php) | 0800-500-0182 | 1999 | 2004 | 実施済 (2 semanas o más) |
+| [Mitsubishi](https://recall.mitsubishi-motors.co.jp/Recall/jspforward.do?page=/searchrecallstatus.jsp&prefix=) | 0120-324-860 | 2000 | 2000 | 実施済 (2 semanas o más) |
+| [Isuzu](https://www.isuzu.co.jp/recall/input) | 0120-119-113 | 1998 | 2003 | 実施済 (2 semanas o más) |
+| [Mitsubishi Fuso](https://www.mitsubishi-fuso.com/ja/news-recall/recall-search/) | 0120-930-397 | 2000 | 2003 | 実施済 |
+| [Hino](https://www.hino.co.jp/recall/index.html) | 0120-106-558 | 2002 | 2002 | 実施済 (2 semanas o más) |
+| [BMW (en inglés)](https://rscjp-bmw.bmwgroup.com/recallsearchbmwweb/pages/recall_search.jsf) | 0120-954-018 | – | – | nada |
+| [Mercedes-Benz](https://www.mercedes-benz.jp/myservice/recall/search/index.html) | – | – | – | nada (unas 2 semanas) |
+| [Volkswagen](https://www.volkswagen.co.jp/ja/volkswagen/recall.html) | 0120-993-199 | – | – | fuera de servicio desde 2026-10-21 |
+
+Leído en las páginas de los fabricantes: 2026-12-23.
+
+<!-- table: end -->
+
+Los años indican desde cuándo se encuentran los avisos; «llamadas» incluye las medidas de mejora (改善対策) y «campañas» son las campañas de servicio (サービスキャンペーン). La última columna dice qué aparece tras la reparación y cuánto puede tardar. «–» significa que el fabricante no lo indica.
+
+Si no puedes usar la página, llama por teléfono (gratis en Japón) con el certificado a mano. La mayoría de las páginas están solo en japonés. Varios fabricantes tienen también una página pequeña en inglés, pero responde solo sobre las llamadas a revisión de los airbags Takata.
+
+## Cómo leer la respuesta
+
+- **実施済 (hecha):** el fabricante tiene registrada como hecha la reparación de este aviso. Mira cada aviso por separado: uno antiguo ya hecho no resuelve uno posterior por el mismo defecto. En las reparaciones hechas desde el 2026-04-01, los fabricantes que muestran esta palabra la usan en lugar de una marca en el coche. Suzuki menciona algunas excepciones. Una reparación de las últimas semanas puede no aparecer todavía: pide el registro del taller.
+- **未実施 (no hecha):** la reparación sigue pendiente. Los concesionarios de la marca la hacen gratis. Pide al vendedor que la haga antes de la entrega.
+- **No aparece nada:** comprueba otra vez el número, porque un error al escribirlo puede dar la misma respuesta. La consulta tampoco incluye avisos anteriores al año de la tabla y a veces falta un aviso del mismo día. Por eso no prueba que no haya ninguna llamada a revisión. Donde la tabla dice «nada», un coche no afectado y uno ya reparado reciben la misma respuesta.
+- **Reparaciones más antiguas:** una llamada a revisión reparada hasta el 2020-10-31 dejaba además una pegatina con su número, normalmente cerca del cierre de la puerta del conductor. La pegatina era para las llamadas a revisión, no para las medidas de mejora ni las campañas de servicio. Hasta marzo de 2026 los fabricantes también marcaban el coche, por ejemplo con pintura junto al número de chasis; el dibujo de cada aviso muestra dónde.
+
+## Si el fabricante no está en la tabla
+
+- **Varios fabricantes japoneses en una página:** la [consulta de la asociación de talleres](https://www.jaspa.or.jp/portals/recallsearch/index.html) (日本自動車整備振興会連合会). Elige el fabricante e introduce el número de chasis.
+- **MINI:** su [página de llamadas a revisión](https://www.mini.jp/ja_JP/home/service/recall/index.html) lleva a la consulta; teléfono 0120-971-313.
+- **Otros importadores:** el ministerio de transporte tiene una [lista de las páginas de los fabricantes](https://renrakuda.mlit.go.jp/renrakuda/recall-labelinfo.html). Si la marca tampoco está allí, pregunta a su concesionario o importador.
+- **Importado por particulares:** estas consultas son para coches que el fabricante o su importador vendió en Japón. Usa la consulta del país para el que se fabricó el coche.
+
+Para ver qué llamadas a revisión existen para un modelo, usa el [generador en el navegador](../tools/vehicle-brief.html) (en inglés) o la [búsqueda del ministerio](https://renrakuda.mlit.go.jp/renrakuda/recall-search.html) (en japonés). El [Vehicle Recall Checker](../skills/vehicle-recall-checker/README.es.md) ayuda a registrar lo que se comprobó.

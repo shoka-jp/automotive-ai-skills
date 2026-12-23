@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Build the browser/CLI knowledge bundle from reviewed repository sources."""
+"""Build what the site makes of the reviewed entries and profiles: the bundle for the browser and the CLI
+(assets/data/vehicle-brief.json) and the pages of the cars (scripts/build_car_pages.py)."""
 import argparse
 import datetime
 import json
@@ -7,6 +8,10 @@ import re
 from pathlib import Path
 
 import yaml
+
+import build_recall_lookups
+import build_car_pages
+import build_page_languages
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / 'assets/data/vehicle-brief.json'
@@ -84,7 +89,8 @@ def bundle_windows(profile):
 def build():
     rows = yaml.safe_load((ROOT / 'data/known-issues/index.yaml').read_text())['entries']
     index = {r['id']: r for r in rows}
-    profiles = yaml.safe_load((ROOT / 'data/vehicle-profiles.yaml').read_text())['profiles']
+    cars = yaml.safe_load((ROOT / 'data/vehicle-profiles.yaml').read_text())
+    profiles = cars['profiles']
     workflows = yaml.safe_load((ROOT / 'data/brief-workflows.yaml').read_text())['workflows']
     entries = {}
     for profile in profiles:
@@ -127,8 +133,8 @@ def build():
             assert isinstance(checks, list) and checks, f"{workflow['id']}/{lang}: needs checklist questions"
             assert all(isinstance(check, str) and check.strip() for check in checks)
         assert len(workflow['checks']['en']) == len(workflow['checks']['ja']), workflow['id']
-    return {'schema_version': 1, 'library_entry_count': len(rows), 'profiles': [bundle_windows(p) for p in profiles],
-            'workflows': workflows, 'entries': entries}
+    return {'schema_version': 1, 'library_entry_count': len(rows), 'former_ids': cars.get('former_ids') or {}, 'profiles': [bundle_windows(p) for p in profiles],
+            'workflows': workflows, 'recall_lookups': build_recall_lookups.load(), 'entries': entries}
 
 
 def main():
@@ -138,13 +144,15 @@ def main():
     data = build()
     output = json.dumps(data, ensure_ascii=False, indent=2) + '\n'
     if args.check:
-        if not OUTPUT.is_file() or OUTPUT.read_text() != output:
+        if not OUTPUT.is_file() or OUTPUT.read_text() != output or build_car_pages.outdated(data):
             raise SystemExit('Stale brief data: run python scripts/build_brief_data.py')
     else:
         OUTPUT.parent.mkdir(parents=True, exist_ok=True)
         OUTPUT.write_text(output)
+        if build_car_pages.write(data):  # a page was added or removed
+            build_page_languages.write()
     print(f"OK: {len(data['profiles'])} vehicle profiles, {len(data['entries'])} reviewed references, "
-          f"{len(data['workflows'])} workflows; bundle {'checked' if args.check else 'written'}.")
+          f"{len(data['workflows'])} workflows; bundle and car pages {'checked' if args.check else 'written'}.")
 
 
 if __name__ == '__main__':
