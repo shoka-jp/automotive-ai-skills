@@ -4,7 +4,7 @@
 
 ## The issue
 
-Recall 4361, filed on 2018-11-01, concerns springs that can fracture. Engine noise or poor running can progress to a stall. Identify applicability and repair completion separately; a model-year match is insufficient.
+The engine can stall while driving; noise or poor running can come first. Recall 4361, filed on 2018-11-01, concerns valve springs that can fracture. Identify applicability and repair completion separately; a model-year match is insufficient.
 
 ## Scope
 

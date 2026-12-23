@@ -4,7 +4,7 @@
 
 ## The issue
 
-In a hybrid car, the DC-DC converter does the job of an alternator: it charges the 12 V battery that feeds the electronics. In some of these converters the control board was not soldered well enough, because the production equipment was not kept under proper control. Warming up and cooling down, again and again, can then make the solder come off. From that moment the 12 V battery is no longer charged, and a warning light comes on. At worst the hybrid system shuts down and the car cannot be driven any further.
+At worst the hybrid system shuts down and the car cannot be driven any further, because its 12 V battery is no longer charged. In a hybrid car, the DC-DC converter does the job of an alternator: it charges this battery, which feeds the electronics. In some of these converters the control board was not soldered well enough, because the production equipment was not kept under proper control. Warming up and cooling down, again and again, can then make the solder come off. From that moment the battery is no longer charged, and a warning light comes on.
 
 ## Scope
 

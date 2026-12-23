@@ -4,7 +4,7 @@
 
 ## The issue
 
-Because of an inadequate manufacturing process, the internal circuit of some body control modules, which control the vehicle's power supply, is damaged. With continued use the module may stop starting up, and in the worst case the engine cannot be started.
+In the worst case the engine cannot be started. Because of an inadequate manufacturing process, the internal circuit of some body control modules, which control the vehicle's power supply, is damaged. With continued use the module may stop starting up.
 
 ## Scope
 

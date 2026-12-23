@@ -4,7 +4,7 @@
 
 ## The issue
 
-Jatco belt-and-pulley CVTs in this era are sensitive to heat and fluid condition. Fluid degradation and overheating lead to belt/pulley surface wear and valve-body/torque-converter judder; debris then circulates and finishes off bearings and the pulley faces. Once wear starts, the transmission typically progresses from shudder and whine to slipping, limp mode, and total failure. Repair is usually replacement rather than overhaul.
+The transmission can fail completely, and it is then usually replaced rather than overhauled. Jatco belt-and-pulley CVTs in this era are sensitive to heat and fluid condition. Fluid degradation and overheating lead to belt/pulley surface wear and valve-body/torque-converter judder; debris then circulates and finishes off bearings and the pulley faces. Once wear starts, the transmission typically progresses from shudder and whine to slipping, limp mode, and total failure.
 
 ## Scope
 

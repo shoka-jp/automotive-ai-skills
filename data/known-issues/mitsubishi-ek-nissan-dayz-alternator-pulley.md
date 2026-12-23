@@ -4,7 +4,7 @@
 
 ## The issue
 
-Mitsubishi Motors traces the fault to the alternator's clutch pulley: its durability was not examined well enough, so the clutch inside it can wear out and break with use. The notice names two signs, an unusual noise and the charge warning light. Keeping the car in use despite them can end with the alternator no longer generating properly and the engine stopping. Other road users can be affected too, because the pulley may come off and get in their way.
+The engine may stop, and the pulley of the alternator may come off and get in the way of other road users. Mitsubishi Motors traces the fault to this clutch pulley: its durability was not examined well enough, so the clutch inside it can wear out and break with use. The notice names two signs, an unusual noise and the charge warning light. If the car stays in use despite them, the alternator can end up no longer generating properly.
 
 ## Scope
 

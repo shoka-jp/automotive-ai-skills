@@ -4,7 +4,7 @@
 
 ## The issue
 
-The plastic timing chain guides and the oil pump drive chain module can wear and break well before the engine's expected life. Fragments and a slack or derailed chain can cause loss of oil pressure or valve-to-piston contact — either outcome is typically a complete engine failure.
+This fault can destroy the engine. The plastic timing chain guides and the oil pump drive chain module can wear and break well before the engine's expected life. Fragments and a slack or derailed chain can cause loss of oil pressure or valve-to-piston contact — either outcome is typically a complete engine failure.
 
 ## Scope
 

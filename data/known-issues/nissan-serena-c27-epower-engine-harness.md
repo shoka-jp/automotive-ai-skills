@@ -4,7 +4,7 @@
 
 ## The issue
 
-Verification during development was insufficient and the harness routing is flawed. If the tip of the bolt fixing the engine control unit sits at the slit of the harness protector, it can get inside the protector and touch the wiring directly. With continued use the insulation can be damaged and the bolt can touch the core wire and short-circuit; in the worst case the motor stops while driving and the vehicle cannot be driven.
+In the worst case the motor stops while driving and the vehicle cannot be driven. Verification during development was insufficient and the harness routing is flawed. If the tip of the bolt fixing the engine control unit sits at the slit of the harness protector, it can get inside the protector and touch the wiring directly. With continued use the insulation can be damaged and the bolt can touch the core wire and short-circuit.
 
 ## Scope
 

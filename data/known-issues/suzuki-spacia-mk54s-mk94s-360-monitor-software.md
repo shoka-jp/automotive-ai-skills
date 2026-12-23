@@ -4,7 +4,7 @@
 
 ## The issue
 
-When the software of the 360-degree view monitor controller was changed, its software version information was not updated. As a result the vehicles do not meet the software update management requirements of UN Regulation No. 156. The notices describe this compliance problem only; they do not describe a monitor or driving fault.
+The vehicles do not meet a regulation; the notices describe this compliance problem only, not a monitor or driving fault. When the software of the 360-degree view monitor controller was changed, its software version information was not updated. As a result the vehicles do not meet the software update management requirements of UN Regulation No. 156.
 
 ## Scope
 

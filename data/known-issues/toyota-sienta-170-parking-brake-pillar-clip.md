@@ -4,7 +4,7 @@
 
 ## The issue
 
-(1) The bolt fixing the parking brake pedal to the body may not be tightened enough and can loosen and fall out; in the worst case the parking brake cannot be operated. (2) The front pillar garnish clips may let water into the cabin over time, wetting and shorting connectors; electric door locks and other systems may misbehave and, in the worst case, a power sliding door could open while driving.
+In the worst case the parking brake cannot be operated, or a power sliding door opens while driving. The two have different causes. (1) The bolt fixing the parking brake pedal to the body may not be tightened enough and can loosen and fall out. (2) The front pillar garnish clips may let water into the cabin over time, wetting and shorting connectors; electric door locks and other systems, including the power sliding door, may misbehave.
 
 ## Scope
 

@@ -4,7 +4,7 @@
 
 ## The issue
 
-Some low-pressure fuel pumps replaced as recall work were fitted improperly: the lock nut, a part meant to be replaced, was reused, and the parts were tightened after assembly without the specified tool. Used in this state, the seal can lose its tightness and gasoline can leak from the pump mounting. Only cars that already had earlier fuel-pump recall work are concerned.
+Gasoline can leak from the mounting of the fuel pump. Some low-pressure fuel pumps replaced as recall work were fitted improperly: the lock nut, a part meant to be replaced, was reused, and the parts were tightened after assembly without the specified tool. Used in this state, the seal can lose its tightness. Only cars that already had earlier fuel-pump recall work are concerned.
 
 ## Scope
 

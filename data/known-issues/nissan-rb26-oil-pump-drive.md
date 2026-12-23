@@ -4,7 +4,7 @@
 
 ## The issue
 
-The RB26's oil pump is driven off a small flatted collar on the crank nose. On early cranks the engagement is narrow, and sustained high rpm — where the RB26 is happiest — hammers the pump's inner gear until the drive or gear cracks. The pump stops making pressure and the engine destroys its bearings within moments. Compounding this, the stock sump lets oil surge away from the pickup under hard cornering, so track-driven GT-Rs can starve the bearings even with a healthy pump. In the GT-R community this combination is *the* canonical RB26 killer.
+The oil pump can stop making pressure, and the engine then destroys its bearings within moments. The RB26's oil pump is driven off a small flatted collar on the crank nose. On early cranks the engagement is narrow, and sustained high rpm — where the RB26 is happiest — hammers the pump's inner gear until the drive or gear cracks. Compounding this, the stock sump lets oil surge away from the pickup under hard cornering, so track-driven GT-Rs can starve the bearings even with a healthy pump. In the GT-R community this combination is *the* canonical RB26 killer.
 
 ## Scope
 

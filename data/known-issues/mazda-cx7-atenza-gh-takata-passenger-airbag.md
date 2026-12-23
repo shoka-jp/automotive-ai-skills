@@ -4,9 +4,9 @@
 
 ## The issue
 
-The inflator is the part that makes the gas for an airbag. Its container may break at the moment the airbag opens, and flying parts can then injure the people in the car. The notices blame the agent that makes the gas: in humid conditions, years of changing temperatures can degrade it. For Takata inflators in general, MLIT says that they have burst and thrown out metal pieces, and before May 2018 it already counted at least 18 deaths worldwide.
+At the moment the airbag opens, the container of its inflator may break, and flying parts can then injure the people in the car. The inflator is the part that makes the gas for the airbag. The notices blame the agent that makes the gas: in humid conditions, years of changing temperatures can degrade it. For Takata inflators in general, MLIT says that they have burst and thrown out metal pieces, and before May 2018 it already counted at least 18 deaths worldwide.
 
-For most of these cars, one finished recall is not the end. The improved part of 3938 or 4291 could itself be a Takata inflator, now with a drying agent, and since December 2026 recall 5920 replaces those. It lists 4,139 CX-7s and 16,906 cars of the Atenza GH, about nine in ten of the cars above. MLIT's list of Takata recalls has only these three for the CX-7. For the Atenza it names ten more and does not say for which generation; all ten are for the older Atenza GG and GY, built until November 2007. So every Takata recall of the CX-7 and the Atenza GH is about the passenger's side, and none is about the driver's airbag.
+For most of these cars, one finished recall is not the end. The improved part of recall 3938 or 4291 could itself be a Takata inflator, now with a drying agent, and since December 2026 recall 5920 replaces those. It lists 4,139 CX-7s and 16,906 cars of the Atenza GH, about nine in ten of the cars of recalls 3938 and 4291. MLIT's list of Takata recalls has only these three for the CX-7. For the Atenza it names ten more and does not say for which generation; all ten are for the older Atenza GG and GY, built until November 2007. So every Takata recall of the CX-7 and the Atenza GH is about the passenger's side, and none is about the driver's airbag.
 
 ## Scope
 

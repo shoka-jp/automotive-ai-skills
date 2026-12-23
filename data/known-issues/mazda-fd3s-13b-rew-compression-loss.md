@@ -4,7 +4,7 @@
 
 ## The issue
 
-The 13B-REW runs hot in a tight engine bay, and rotary compression depends entirely on small sprung seals rather than piston rings. Heat, carbon, detonation, and age wear the apex/side seals until compression drops; overheating events also let go the internal coolant O-rings, putting coolant into the combustion chambers. Either way the outcome is the same: the engine needs a rebuild. On a 25–35-year-old chassis, the degraded vacuum-hose "rat's nest" controlling the sequential turbos adds boost-control faults that can kill an otherwise healthy engine via detonation.
+The engine can lose compression or let coolant into its combustion chambers, and either way it needs a rebuild. The 13B-REW runs hot in a tight engine bay, and rotary compression depends entirely on small sprung seals rather than piston rings. Heat, carbon, detonation, and age wear the apex/side seals until compression drops; overheating events also let go the internal coolant O-rings. On a 25–35-year-old chassis, the degraded vacuum-hose "rat's nest" controlling the sequential turbos adds boost-control faults that can kill an otherwise healthy engine via detonation.
 
 ## Scope
 

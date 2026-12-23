@@ -4,7 +4,7 @@
 
 ## The issue
 
-The motor output control program was not evaluated enough during development and has a flaw. If the driver makes a specific operation immediately after ending cruise control (Intelligent Cruise Control and ProPilot included), the vehicle may accelerate unintentionally.
+The vehicle may accelerate unintentionally if the driver makes a specific operation immediately after ending cruise control (Intelligent Cruise Control and ProPilot included). The motor output control program was not evaluated enough during development and has a flaw.
 
 ## Scope
 

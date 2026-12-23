@@ -4,7 +4,7 @@
 
 ## The issue
 
-Frequent brake operation can wear the actuator's hydraulic-control valves earlier than expected. Several warning lights may remain on; continued use can lead to a warning buzzer and reduced braking assistance. This is a service campaign, not a recall notice or automatic authorization to replace every listed vehicle's parts.
+Several warning lights may remain on, and continued use can lead to a warning buzzer and reduced braking assistance. Frequent brake operation can wear the hydraulic-control valves of the brake actuator earlier than expected. This is a service campaign, not a recall notice or automatic authorization to replace every listed vehicle's parts.
 
 ## Scope
 

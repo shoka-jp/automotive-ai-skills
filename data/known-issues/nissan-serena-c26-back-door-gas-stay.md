@@ -4,7 +4,7 @@
 
 ## The issue
 
-A gas stay is a cylinder with gas sealed inside. On these cars, rust can weaken the cylinder until the gas makes it burst. If that happens while someone opens the back door, people nearby can be hurt; a stay that flies out of the car can also become an obstacle on the road. The rust comes early because the paint at the cylinder's end cap is not good enough, and it goes further the longer the car is used with the old stay.
+A gas stay of the back door can burst. If that happens while someone opens the door, people nearby can be hurt; a stay that flies out of the car can also become an obstacle on the road. A gas stay is a cylinder with gas sealed inside. On these cars, rust can weaken the cylinder until the gas makes it burst. The rust comes early because the paint at the cylinder's end cap is not good enough, and it goes further the longer the car is used with the old stay.
 
 ## Scope
 

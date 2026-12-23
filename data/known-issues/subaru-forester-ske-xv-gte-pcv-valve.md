@@ -4,7 +4,7 @@
 
 ## The issue
 
-A small valve on the engine is made of an unsuitable material. Its joint with the crankcase does not last on some cars and can break. Engine oil then gets into the combustion chambers and burns there, and thick white smoke comes out of the exhaust. At worst the engine stalls while the car is moving.
+Thick white smoke can come out of the exhaust, and at worst the engine stalls while the car is moving. The smoke comes from engine oil that gets into the combustion chambers and burns there. The cause is a small valve on the engine. It is made of an unsuitable material, and on some cars its joint with the crankcase does not last and can break.
 
 ## Scope
 

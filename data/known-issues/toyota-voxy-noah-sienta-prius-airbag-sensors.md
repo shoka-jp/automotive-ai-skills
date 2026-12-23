@@ -4,7 +4,7 @@
 
 ## The issue
 
-Sensors tell the airbag system that the car has been hit. In some of the sensors in these cars, the chip was made under the wrong conditions, and a connection inside it can break. The airbag warning light then comes on, and the airbags may not work as they should.
+The airbags may not work as they should. Sensors tell the airbag system that the car has been hit. In some of the sensors in these cars, the chip was made under the wrong conditions, and a connection inside it can break. The airbag warning light then comes on.
 
 There are two recalls because Toyota had made a mistake when it picked the cars. Four months after recall 4185, it added Sientas without side and curtain airbags in recall 4264. Their chassis numbers lie inside the ranges of 4185, so the number alone does not show to which of the two a Sienta belongs.
 

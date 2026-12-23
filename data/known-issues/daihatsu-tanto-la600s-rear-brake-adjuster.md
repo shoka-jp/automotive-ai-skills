@@ -4,7 +4,7 @@
 
 ## The issue
 
-A rear drum brake takes up its own wear: an adjuster bolt turns little by little and keeps the shoes close to the drum. On some cars this bolt has no grease on its thread, because the greasing was not done properly when the part was assembled. The dry thread can rust until the bolt is stuck, and the brake then may no longer adjust itself.
+The rear brakes may no longer adjust themselves as they wear. In a rear drum brake, an adjuster bolt normally turns little by little and keeps the shoes close to the drum. On some cars this bolt has no grease on its thread, because the greasing was not done properly when the part was assembled. The dry thread can rust until the bolt is stuck.
 
 The notice stops there. It does not say how the brakes would change for the driver. MLIT lists it under parking brakes.
 

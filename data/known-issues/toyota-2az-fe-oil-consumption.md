@@ -4,7 +4,7 @@
 
 ## The issue
 
-The piston oil control ring design allows rings to stick and clog with carbon, letting the engine burn oil at rates far beyond normal. Consumption can reach a liter per 1,000–2,000 km in affected engines. Left unmonitored, low oil can progress to bearing and catalytic converter damage.
+The engine can burn oil at rates far beyond normal, because the piston oil control ring design allows rings to stick and clog with carbon. Consumption can reach a liter per 1,000–2,000 km in affected engines. Left unmonitored, low oil can progress to bearing and catalytic converter damage.
 
 ## Scope
 

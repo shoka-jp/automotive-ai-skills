@@ -4,7 +4,7 @@
 
 ## The issue
 
-Part 1 can at worst end in a fire, because fuel may leak from a plastic pipe on the fuel pump. The pipe is not durable enough for its place: it holds fuel under pressure and gets hot from the engine and the exhaust. It can age until it cracks, and further driving makes the damage worse.
+At worst the car catches fire, because fuel may leak from a plastic pipe on the fuel pump. This is part 1 of the recall. The pipe is not durable enough for its place: it holds fuel under pressure and gets hot from the engine and the exhaust. It can age until it cracks, and further driving makes the damage worse.
 
 Part 2 can at worst leave the car unable to drive, because a ball joint may come apart. This joint is the movable link between a front lower arm and its wheel. A hard knock while driving can be enough if the socket that holds the ball is already cracked. Some cars have such cracks because the joints were not made properly.
 

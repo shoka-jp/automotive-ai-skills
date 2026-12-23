@@ -4,7 +4,7 @@
 
 ## The issue
 
-The inflator is the part that makes the gas for an airbag. Its container may break at the moment the airbag opens (the notice for recall 3580 speaks of abnormal pressure in it), and recall 3585 warns that flying parts can then injure the people in the car. For Takata inflators in general, MLIT says that they have burst and thrown out metal pieces, and before May 2018 it already counted at least 18 deaths worldwide. Recall 3585 names no cause, and recalls 3580 and 3769 say that it is not known. Recalls 4594 and 4595 do explain it: moisture, together with temperatures that go up and down for years, can degrade the agent that makes the gas.
+At the moment the airbag opens, the container of its inflator may break (the notice for recall 3580 speaks of abnormal pressure in it), and recall 3585 warns that flying parts can then injure the people in the car. The inflator is the part that makes the gas for the airbag. For Takata inflators in general, MLIT says that they have burst and thrown out metal pieces, and before May 2018 it already counted at least 18 deaths worldwide. Recall 3585 names no cause, and recalls 3580 and 3769 say that it is not known. Recalls 4594 and 4595 do explain it: moisture, together with temperatures that go up and down for years, can degrade the agent that makes the gas.
 
 One finished Takata recall does not settle the others. The driver's airbag has recalls of its own. On the passenger's side, some inflators that were fitted as the remedy of a first recall were Takata parts too, and they are recalled again: under 4594 or 4595 if they have no drying agent, under 5920 if they have one.
 

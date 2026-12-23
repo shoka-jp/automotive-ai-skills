@@ -4,9 +4,9 @@
 
 ## The issue
 
-This notice is an improvement measure (改善対策), not a recall. It is used for a fault that the safety standards do not cover but that still has to be put right for safety or for the environment. As with a recall, the maker files it with the transport ministry, contacts the owners and repairs the cars free of charge. The ministry tells owners not to skip either kind of repair.
-
 On these cars, the brake pedal may need more force than usual just after the engine has started, while the car is moving slowly. Two settings in the program are to blame. One stops the air conditioner, and it can leave the brake booster short of vacuum. The other should then help the driver by adjusting the brake pressure, but this help may not work properly either.
+
+This notice is an improvement measure (改善対策), not a recall. It is used for a fault that the safety standards do not cover but that still has to be put right for safety or for the environment. As with a recall, the maker files it with the transport ministry, contacts the owners and repairs the cars free of charge. The ministry tells owners not to skip either kind of repair.
 
 ## Scope
 

@@ -4,7 +4,7 @@
 
 ## The issue
 
-Vibration can detach the inadequately retained parking brake cable from its lever, leaving the parking brake inoperative. Toyota's remedy adds a retaining clip. This is separate from hydraulic brake actuator campaigns or other Prius recalls.
+The parking brake may stop working, because vibration can detach its inadequately retained cable from the lever. Toyota's remedy adds a retaining clip. This is separate from hydraulic brake actuator campaigns or other Prius recalls.
 
 ## Scope
 

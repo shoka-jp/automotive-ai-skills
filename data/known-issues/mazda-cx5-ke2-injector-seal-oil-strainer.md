@@ -4,7 +4,7 @@
 
 ## The issue
 
-Item (1) describes inadequate injector clamping that can allow combustion gas into the cylinder head. Carbonized oil can obstruct the strainer, reduce oil pressure, and lead to engine seizure. This is a specific published mechanism, not a diagnosis for every diesel warning light.
+The engine can seize and stall. In item (1) of recall 3997, inadequate injector clamping can allow combustion gas into the cylinder head. Carbonized oil can then obstruct the oil strainer and reduce the oil pressure. This is a specific published mechanism, not a diagnosis for every diesel warning light.
 
 ## Scope
 

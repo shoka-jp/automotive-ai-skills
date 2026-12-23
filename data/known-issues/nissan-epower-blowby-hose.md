@@ -4,7 +4,7 @@
 
 ## The issue
 
-The hose was not evaluated enough during development, and the protector that keeps its surface from deteriorating is too short. In use, the part of the hose the protector does not cover can crack. In the worst case the engine does not start and the motor stops while driving, so the vehicle cannot be driven.
+In the worst case the motor stops while driving, and the vehicle cannot be driven. The blow-by hose was not evaluated enough during development, and the protector that keeps its surface from deteriorating is too short. In use, the part of the hose the protector does not cover can crack. The engine then may not start, and the motor stops.
 
 ## Scope
 

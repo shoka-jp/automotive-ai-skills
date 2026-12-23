@@ -4,7 +4,7 @@
 
 ## The issue
 
-The impeller can deform and prevent the pump from operating, potentially stalling the engine. The 2024-06-14 correction requires checking the pump identification mark and replacing the pump when applicable; a vehicle inside a listed range is not automatically a replacement case.
+The engine can stall while driving, because the impeller in the fuel pump can deform and stop the pump. The 2024-06-14 correction of the recall requires checking the pump identification mark and replacing the pump when applicable; a vehicle inside a listed range is not automatically a replacement case.
 
 ## Scope
 

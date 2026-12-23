@@ -6,7 +6,7 @@
 
 The engine may stop, because the ECO motor can fail. Before that, a broken bearing inside the motor makes a noise, and driving on with this noise can lead to the failure. The bearings can break because foreign matter gets into them: they are not sealed well enough.
 
-Recall 5268, filed on the same day, is about the same part and the same cause in other types of the Serena C26. Two differences matter when you read a record. Recall 5268 also warns of a fire, and its cars get a heat shield while they wait for the new motor. The notice for 5269 names no fire and no interim repair.
+Recall 5268, filed on the same day as this one (5269), is about the same part and the same cause in other types of the Serena C26. Two differences matter when you read a record. Recall 5268 also warns of a fire, and its cars get a heat shield while they wait for the new motor. The notice for 5269 names no fire and no interim repair.
 
 ## Scope
 

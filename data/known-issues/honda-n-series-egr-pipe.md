@@ -4,7 +4,7 @@
 
 ## The issue
 
-On the EGR system fitted to the naturally aspirated engine, the material of the EGR pipe flange and the EGR control program are inadequate. Repeated short trips from a cold start can leave condensed water on the pipe flange and around the EGR valve opening, which then corrode. Corrosion flakes can be caught between the EGR valve and its seat; in the worst case the engine stops while driving and cannot be restarted.
+In the worst case the engine stops while driving and cannot be restarted. The fault is in the exhaust gas recirculation (EGR) of the naturally aspirated engine: the material of the EGR pipe flange and the EGR control program are inadequate. Repeated short trips from a cold start can leave condensed water on the pipe flange and around the EGR valve opening, which then corrode. Corrosion flakes can be caught between the EGR valve and its seat.
 
 ## Scope
 

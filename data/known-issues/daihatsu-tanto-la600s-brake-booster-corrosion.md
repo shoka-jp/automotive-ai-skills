@@ -4,7 +4,7 @@
 
 ## The issue
 
-Water reaching the booster can cause corrosion and, if it progresses to perforation, reduced brake assistance. Recall 4471 addresses both the water-sealing cause and the condition of the booster.
+The brakes may get less assistance. This can happen when water reaches the brake booster and corrodes it until there is a hole. Recall 4471 addresses both the water-sealing cause and the condition of the booster.
 
 ## Scope
 

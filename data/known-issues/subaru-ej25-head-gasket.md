@@ -4,7 +4,7 @@
 
 ## The issue
 
-The composite head gaskets weep externally at the head-block seam — typically oil on the left (driver's-side US) bank and coolant on the right — long before any dramatic failure. Slow coolant loss can progress to overheating, and the boxer layout means the seep is easy to miss until it drips.
+Oil and coolant can seep out of the engine, and slow coolant loss can progress to overheating. The composite head gaskets weep externally at the head-block seam — typically oil on the left (driver's-side US) bank and coolant on the right — long before any dramatic failure. The boxer layout means the seep is easy to miss until it drips.
 
 ## Scope
 

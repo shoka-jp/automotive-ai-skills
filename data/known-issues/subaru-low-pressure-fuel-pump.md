@@ -4,7 +4,7 @@
 
 ## The issue
 
-The weak point is the resin impeller that turns inside the low-pressure fuel pump. It was molded under the wrong conditions, so the resin is not dense enough. In fuel it can swell out of shape and rub against the pump's case, and the pump then no longer works properly. At worst the engine stalls while the car is moving.
+At worst the engine stalls while the car is moving. The weak point is the resin impeller that turns inside the low-pressure fuel pump. It was molded under the wrong conditions, so the resin is not dense enough. In fuel it can swell out of shape and rub against the pump's case, and the pump then no longer works properly.
 
 There are two recalls because Subaru filed 4994 first, and further checks then showed that more cars had to be covered. The BRZs and 86s of 4994 were built within the period that 5434 covers too. The notices do not say whether a car that got its new pump under 4994 is called in again, so a record of one recall does not answer for the other.
 

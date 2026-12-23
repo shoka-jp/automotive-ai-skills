@@ -6,7 +6,7 @@
 
 This fault can end in two ways: the engine stops, or, at worst, a fire starts in the engine bay. Both begin in the pulley through which the engine drives the alternator. A small clutch inside it passes on the turning force in one direction only. If this clutch breaks, the pulley can turn without driving the alternator. The car then runs short of electricity, which can stop the engine, and friction makes the pulley hot. A hot pulley that slides off its shaft may set fire to something flammable nearby. The clutch can break because it wears, and it wears because its grease does not stand the heat for long.
 
-Recall 5268 has its own entry. It is for Serena C26 cars with idling stop: the faulty part is the ECO motor, and the car gets a heat shield first and a new motor later. Recall 5379 has a single step, a new alternator.
+Recall 5268 has its own entry. It is for Serena C26 cars with idling stop: the faulty part is the ECO motor, and the car gets a heat shield first and a new motor later. Recall 5379, the one described here, has a single step, a new alternator.
 
 ## Scope
 

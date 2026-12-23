@@ -4,7 +4,7 @@
 
 ## The issue
 
-A deformed impeller can stop fuel delivery and stall the engine. The 2024-06-14 correction requires checking the pump identification mark and replacing applicable pumps: some vehicles in the published range already have countermeasure parts. Hybrid status or a transmission repair does not determine fuel-pump status.
+The engine can stall while driving, because the impeller in the fuel pump can deform and stop the fuel supply. The 2024-06-14 correction of the recall requires checking the pump identification mark and replacing applicable pumps: some vehicles in the published range already have countermeasure parts. Hybrid status or a transmission repair does not determine fuel-pump status.
 
 ## Scope
 

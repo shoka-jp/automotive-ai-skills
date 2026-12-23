@@ -4,7 +4,7 @@
 
 ## The issue
 
-The spoiler of this recall sits like a small wing on stays above the boot lid. The bolts that hold it to the brackets on those stays have the wrong length. In use they can work loose, and at worst the spoiler comes off the car.
+At worst the rear spoiler comes off the car. The spoiler of this recall sits like a small wing on stays above the boot lid. The bolts that hold it to the brackets on those stays have the wrong length, and in use they can work loose.
 
 ## Scope
 

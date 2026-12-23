@@ -4,7 +4,7 @@
 
 ## The issue
 
-Suzuki describes corrosion-related refrigerant leakage and poor cooling. The extension ran for nine years from first registration, so for these cars, built up to August 2012, it has normally ended. Do not infer present coverage from the model name or from a previous refrigerant refill.
+The air conditioner can lose refrigerant and cool poorly; Suzuki describes this as related to corrosion. The warranty extension ran for nine years from first registration, so for these cars, built up to August 2012, it has normally ended. Do not infer present coverage from the model name or from a previous refrigerant refill.
 
 ## Scope
 

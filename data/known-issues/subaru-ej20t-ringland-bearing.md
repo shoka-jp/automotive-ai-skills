@@ -4,7 +4,7 @@
 
 ## The issue
 
-Two related failure modes define used EJ turbo ownership. First, **ringland cracking**: detonation (from poor fuel, heat soak, aggressive or careless tuning, or the lean factory-calibration edge on EJ257) cracks the thin land between piston ring grooves, causing sudden compression loss and heavy blow-by — cylinder 4 is the classic victim. Second, **rod bearing failure**: oil starvation under sustained cornering load (track use with a stock pickup/baffling) or degraded oil spins a big-end bearing. Both mean the engine comes apart; on a tuned car they often arrive without warning.
+The engine can fail in two related ways, and both mean that it has to be taken apart; on a tuned car they often arrive without warning. First, **ringland cracking**: detonation (from poor fuel, heat soak, aggressive or careless tuning, or the lean factory-calibration edge on EJ257) cracks the thin land between piston ring grooves, causing sudden compression loss and heavy blow-by — cylinder 4 is the classic victim. Second, **rod bearing failure**: oil starvation under sustained cornering load (track use with a stock pickup/baffling) or degraded oil spins a big-end bearing.
 
 ## Scope
 

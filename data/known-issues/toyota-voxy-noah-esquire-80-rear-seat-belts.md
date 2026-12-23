@@ -4,7 +4,7 @@
 
 ## The issue
 
-The reel of a seat belt has to lock when the belt is pulled out fast. On some rear belts of these cars it may not. The machine that put the reels together was badly adjusted, and it fitted some of the springs in the lock bent. Such a spring can get in the way of the parts around it, and the lock then does not catch.
+Some rear seat belts of these cars may not lock when they are pulled out fast. The machine that put the reels together was badly adjusted, and it fitted some of the springs in the lock bent. Such a spring can get in the way of the parts around it, and the lock then does not catch.
 
 The notice does not say how such a belt behaves in hard braking or in a crash. This project's advice: do not rely on it, and leave the rear seats empty until the recall is done.
 

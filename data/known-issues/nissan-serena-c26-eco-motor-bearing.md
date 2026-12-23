@@ -4,7 +4,7 @@
 
 ## The issue
 
-Bearing-seal failure can lead to noise and ECO motor failure, potentially stopping the engine. The notice also describes a fire risk when surrounding components carry combustible contamination. A temporary heat shield and final motor replacement are different stages of the remedy.
+The engine can stop, because a failed bearing seal can lead to noise and to failure of the ECO motor. The notice also describes a fire risk when surrounding components carry combustible contamination. A temporary heat shield and final motor replacement are different stages of the remedy.
 
 ## Scope
 
