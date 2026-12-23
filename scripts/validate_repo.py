@@ -338,16 +338,20 @@ def check_conflict_marks() -> None:
         fail(f"{path}: line {number} is a mark of a merge conflict")
 
 
-PROBLEM_FIRST = {"en": ("The issue", "Scope"), "ja": ("問題の内容", "対象範囲")}
+FIRST_SECTION = {"en": "## The issue", "ja": "## 問題の内容"}
 
 
 def check_problem_first() -> None:
     """Right below the title a reader meets what can happen, and only then which cars and dates are covered."""
     for path in sorted((ROOT / "data" / "known-issues").glob("*.md")):
-        issue, scope = PROBLEM_FIRST["ja" if path.name.endswith(".ja.md") else "en"]
-        text = path.read_text(encoding="utf-8")
-        if -1 < text.find(f"\n## {scope}\n") < text.find(f"\n## {issue}\n"):
-            fail(f'data/known-issues/{path.name}: put "## {issue}" before "## {scope}", and let its first sentence say what can happen')
+        if path.name in ("README.md", "README.ja.md"):
+            continue
+        issue = FIRST_SECTION["ja" if path.name.endswith(".ja.md") else "en"]
+        # The first heading and not only the order: no other check reads the headings of a community entry.
+        found = re.search(r"^## .*", path.read_text(encoding="utf-8"), re.M)
+        if not found or found.group() != issue:
+            instead = f', not with "{found.group()}"' if found else ""
+            fail(f'data/known-issues/{path.name}: begin with the section "{issue}"{instead}; its first sentence says what can happen, and the scope comes after it')
 
 
 def main() -> int:
