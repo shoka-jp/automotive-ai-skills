@@ -1,6 +1,7 @@
 """Offline tests for the lists that scripts/build_brief_data.py makes from the data. npm test runs this file too (tests/entry-lists.test.js)."""
 import contextlib
 import io
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -146,6 +147,21 @@ class Tables(unittest.TestCase):
         found = [line.split(',')[0] for line in lists.tables(cars, 'en').splitlines() if '2020' in line]
         self.assertEqual(found, ['| Alto', '| iX', '| Yaris'])
 
+    def test_a_car_has_its_place_also_behind_the_car_of_another_maker(self):
+        cars = [row(key, make, '2020', f'{title} — recall (stops)', f'{title} — リコール') for key, make, title in (
+            ('one', 'Nissan', 'Nissan Serena C26'), ('two', 'Mitsubishi / Nissan', 'Mitsubishi eK Wagon and Nissan Dayz'), ('three', 'Nissan', 'Nissan Kicks'))]
+        found = [line.split(',')[0] for line in lists.tables(cars, 'en').split('#### Mitsubishi')[0].splitlines() if '2020' in line]
+        self.assertEqual(found, ['| Mitsubishi eK Wagon and Nissan Dayz', '| Kicks', '| Serena C26'])
+
+    def test_a_new_maker_has_its_japanese_name_and_a_link_that_works(self):
+        cars = [row('l', 'Lexus', '2020', 'Lexus CT200h — recall (stops)', 'レクサス CT200h — リコール'), row('m', 'Mercedes-Benz', '2020', 'Mercedes-Benz A 180 — recall (stops)', 'メルセデス・ベンツ A 180 — リコール'),
+                row('f', 'Mitsubishi Fuso', '2020', 'Mitsubishi Fuso Canter — recall (stops)', '三菱ふそう キャンター — リコール')]
+        self.assertEqual(lists.tables(cars, 'en').split('\n')[0], '[Lexus](#lexus) · [Mercedes-Benz](#mercedes-benz) · [Mitsubishi Fuso](#mitsubishi-fuso)')
+        japanese = lists.tables(cars, 'ja')
+        self.assertEqual(japanese.split('\n')[0], '[レクサス](#レクサス) · [メルセデス・ベンツ](#メルセデスベンツ) · [三菱ふそう](#三菱ふそう)')
+        for text in ('\n#### レクサス\n', '\n| CT200h、2020年製 |', '\n| A 180、2020年製 |', '\n| キャンター、2020年製 |'):
+            self.assertIn(text, japanese)
+
     def test_the_years_must_start_with_the_build_years(self):
         for years in ('since 2017', '', 'August 2017 to 2019', '20170-2019'):
             with self.subTest(years), self.assertRaisesRegex(AssertionError, 'bad: `years` starts with the build years'):
@@ -166,15 +182,27 @@ class Files(unittest.TestCase):
 
     def test_a_table_never_shows_fewer_years_than_the_page_of_a_car(self):
         # An older car can have got an affected spare part. Then the page of the car covers more years than the index names first.
-        def built(windows=None, years=(2010, 2020)):
+        def built(windows=None, years=(2010, 2020)):  # without the line of the model codes
             profile = {'id': 'one', 'variants': [{'code': 'AA1', 'years': list(years)}], 'entry_ids': ['pump'], **({'entry_windows': {'pump': windows}} if windows else {})}
             with library(entries()) as root:
                 text = lists.files({**BUNDLE, 'profiles': [profile]}, root)
             rows = [[line.split(' | ')[0] for line in text['data/known-issues/' + name].split('\n') if 'pump' in line][0] for name in ('README.md', 'README.ja.md')]
-            return rows[0].split(', built ')[1], rows[1].split('レイ、')[1]
+            return rows[0].split(', built ')[1].split('<br>')[0], rows[1].split('レイ、')[1].split('<br>')[0]
         self.assertEqual(built([{'code': 'AA1', 'years': [2017, 2017]}, {'code': 'BB1', 'years': [2019, 2020]}]), ('2017 and 2019–2020', '2017、2019〜2020年製'))
         self.assertEqual(built([{'code': 'AA1', 'years': [2013, 2014]}, {'code': 'BB1', 'years': [2016, 2016]}]), ('2013–2014, 2016–2017 and 2019–2020', '2013〜2014、2016〜2017、2019〜2020年製'))
         self.assertEqual(built(), ('2010–2020', '2010〜2020年製'), 'without windows it covers the whole profile')
+
+    def test_the_model_codes_stand_in_a_second_line(self):
+        # People search the page for the code on their registration certificate, and the title of an entry often names only the car.
+        def cells(codes, windows=None):
+            profile = {'id': 'one', 'variants': [{'code': code, 'years': [2012, 2016]} for code in codes], 'entry_ids': ['abs'], **({'entry_windows': {'abs': windows}} if windows else {})}
+            with library(entries()) as root:
+                text = lists.files({**BUNDLE, 'profiles': [profile]}, root)
+            return [next(line.split(' | ')[0] for line in text['data/known-issues/' + name].split('\n') if '(./abs' in line) for name in ('README.md', 'README.ja.md')]
+        self.assertEqual(cells(['AA1', 'AA2', 'AA3']), ['| One AA1/<wbr>AA2, built 2012–2016<br>AA1, AA2, AA3', '| ワン AA1/<wbr>AA2、2012〜2016年製<br>AA1, AA2, AA3'])
+        self.assertEqual(cells(['AA1', 'AA2', 'AA3'], [{'code': 'AA3', 'years': [2012, 2016]}])[0], '| One AA1/<wbr>AA2, built 2012–2016<br>AA3', 'only the codes of this notice')
+        self.assertEqual(cells(['AA2', 'AA1'])[0], '| One AA1/<wbr>AA2, built 2012–2016', 'the title names them all')
+        self.assertEqual(cells(['A1'])[0], '| One AA1/<wbr>AA2, built 2012–2016<br>A1', 'a part of another code is not enough')
 
     def test_a_page_without_its_place_stops_with_the_name_of_the_file(self):
         for name, text in (('data/known-issues/README.ja.md', '# Title\n' + lists.START), ('data/known-issues/README.md', '# Title\n' + lists.END),
@@ -262,6 +290,22 @@ class RepositoryCheck(unittest.TestCase):
         found = self.errors(entries(), en='| [old](./old.md) | [abs](./abs.md) |')
         self.assertEqual(len(found), 1, found)
         self.assertIn('README.md: abs.md', found[0])
+
+    def test_an_entry_that_lost_its_row_in_the_index_is_named(self):
+        # Whoever keeps one side of a conflict in index.yaml drops the row of the other branch, but not its files.
+        with library(entries()) as root, mock.patch.object(validate_repo, 'ERRORS', []) as errors, mock.patch.object(validate_repo, 'ROOT', root), \
+                mock.patch.object(validate_repo, 'notice_date_problems', lambda *_: []):
+            (root / 'data/known-issues/lost.md').write_text('# Lost\n', encoding='utf-8')
+            validate_repo.check_known_issues_index()
+        self.assertEqual(errors, ['data/known-issues/lost.md: entry file not registered in index.yaml'])
+
+    def test_marks_of_a_merge_conflict_are_found_in_every_text(self):
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(validate_repo, 'ERRORS', []) as errors, mock.patch.object(validate_repo, 'ROOT', Path(folder)):
+            subprocess.run(['git', 'init', '-q', folder], check=True)
+            Path(folder, 'CHANGELOG.md').write_text('# Changes\n<<<<<<< HEAD\n- one\n=======\n- two\n>>>>>>> branch\n', encoding='utf-8')
+            Path(folder, 'page.md').write_text('A heading\n=======\n', encoding='utf-8')
+            validate_repo.check_conflict_marks()
+        self.assertEqual(errors, [f'CHANGELOG.md: line {line} is a mark of a merge conflict' for line in (2, 6)])
 
     def test_the_title_of_a_notice_is_its_heading(self):
         rows = entries()

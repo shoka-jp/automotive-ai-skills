@@ -1,7 +1,7 @@
-{%- comment -%} The old address of a car page leads on. scripts/build_car_pages.py makes these pages from former_ids in
-data/vehicle-profiles.yaml. {%- endcomment -%}
+{%- comment -%} The old address of a page leads on. scripts/build_car_pages.py makes these pages for the cars from former_ids in
+data/vehicle-profiles.yaml; one for another page is written by hand (docs/ja/nbox-used-car-check.md). {%- endcomment -%}
 {%- assign lang = 'en' -%}{%- assign locale = 'en_US' -%}
-{%- if page.path contains '.ja.' -%}{%- assign lang = 'ja' -%}{%- assign locale = 'ja_JP' -%}{%- endif -%}
+{%- if page.path contains '.ja.' or page.path contains '/ja/' -%}{%- assign lang = 'ja' -%}{%- assign locale = 'ja_JP' -%}{%- endif -%}
 <!DOCTYPE html>
 <html lang="{{ lang }}">
 <head>

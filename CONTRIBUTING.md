@@ -75,7 +75,7 @@ For substantial changes (a new skill, restructuring), **open an issue first** to
 - Write in **clear, professional English**. Short sentences beat long ones.
 - Use **sentence case** for headings (`## Example prompts` style is fine; be consistent within a file — this repo uses Title Case for skill README section headings).
 - One idea per bullet. Prefer bullets and tables over dense paragraphs.
-- Wrap example prompts in fenced code blocks with the `text` language tag.
+- Wrap example prompts in fenced code blocks with the `text` language tag. On skill and known-issue pages, use this tag for nothing else: the site puts a line above them that calls them example questions for an AI.
 - Use relative links between files so they work on GitHub and in local clones.
 - American English spelling (`tire`, not `tyre`), with international variants noted where they aid clarity.
 
@@ -131,6 +131,6 @@ docs(readme): add Japanese translation note
 
 Ask in [Discussions](https://github.com/shoka-jp/automotive-ai-skills/discussions), or open an [issue](https://github.com/shoka-jp/automotive-ai-skills/issues) for an inaccuracy or a proposal. For conduct concerns, see [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md); for security concerns, see [SECURITY.md](./SECURITY.md).
 
-## Improve a vehicle brief
+## Improve the checklists
 
 Use the [quality workflow](./docs/quality.md) to contribute evidence and outcomes. Vehicle coverage needs original-market sources, precise variants, bilingual entries, and a regression case. Rebuild `assets/data/vehicle-brief.json` from its source files; do not edit the generated bundle alone. Reports are reviewed before they become reference claims. Issues labelled `recall-watch` come from the [weekly recall watch](./docs/recall-watch.md): they list rows read mechanically from MLIT tables and need the same review before any data changes.

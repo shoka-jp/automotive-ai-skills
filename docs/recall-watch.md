@@ -6,7 +6,7 @@ description: How the repository reads new MLIT recall notices and re-checks revi
 
 **English** | [日本語](./recall-watch.ja.md) | [Español](./recall-watch.es.md)
 
-Every Monday (09:17 JST) the [Recall watch workflow](https://github.com/shoka-jp/automotive-ai-skills/actions/workflows/recall-watch.yml) does the mechanical part of keeping model references current. It never edits entries, profiles or the builder data. It opens GitHub issues labelled `recall-watch` for a maintainer to review.
+Every Monday (09:17 JST) the [Recall watch workflow](https://github.com/shoka-jp/automotive-ai-skills/actions/workflows/recall-watch.yml) does the mechanical part of keeping model references current. It never edits entries, profiles or the checklist data. It opens GitHub issues labelled `recall-watch` for a maintainer to review.
 
 ## What it does
 
@@ -20,7 +20,7 @@ Every Monday (09:17 JST) the [Recall watch workflow](https://github.com/shoka-jp
    The monthly list of small recalls has another layout, so only its text is read.
 3. **Matches reviewed profiles.** Each listed code is compared with the profiles in `data/vehicle-profiles.yaml`, including whether the production period overlaps the profile years. If a profile has several year ranges for a code, overlapping one of them is enough. The row's maker, or else the filer, must be the profile's make, because some codes are used by more than one maker (Honda Fit GK3 and Subaru Impreza GK3). The text of the whole PDF is searched for the reviewed codes too, so a code is found even if its row was misread. Each notice number is compared with the `campaign_ids` in `data/known-issues/index.yaml`. Improvement measures (改善対策) have a numbering of their own, so their numbers get 改- in front, as in the index (改-711).
 4. **Re-checks reviewed sources.** It reads every source URL of the source-reviewed entries and extracts their facts: dates, vehicle counts, defect counts, notice numbers and type codes. These are compared with `data/known-issues/source-facts.json`, so a page redesign does not raise an alert but a changed production date or count does. Index pages such as a manufacturer's recall top page are only checked for availability. Entries last verified more than a year ago are listed too.
-5. **Opens the makers' recall lookups.** The brief sends the reader there first, so a dead address in `_data/recall_lookups.yml` is reported like a changed source: the page is not found, or it no longer mentions recalls. The watch opens only the page and never searches for a car. A site that refuses scripts or is down for now is only named in the summary of the workflow run. A lookup marked as out of service is listed in the issue as soon as nobody has looked at it for 30 days, because a script cannot see that it works again.
+5. **Opens the makers' recall lookups.** The checklist sends the reader there first, so a dead address in `_data/recall_lookups.yml` is reported like a changed source: the page is not found, or it no longer mentions recalls. The watch opens only the page and never searches for a car. A site that refuses scripts or is down for now is only named in the summary of the workflow run. A lookup marked as out of service is listed in the issue as soon as nobody has looked at it for 30 days, because a script cannot see that it works again.
 
 ## Issues it opens
 
@@ -44,7 +44,7 @@ The extracted rows are leads, not a source. Every change to the data is a pull r
 
 - opens the manufacturer's notice and compares codes, production dates, counts and conditions. Watch for equipment-only scope, partial chassis ranges, other makers' vehicles in the same notice, and later corrections;
 - decides whether an existing entry changes, a profile gets more years, or a new entry and profile are needed, and adds boundary tests;
-- writes the bilingual entry from the official wording, rebuilds the brief data and runs the tests.
+- writes the bilingual entry from the official wording, rebuilds the checklist data and runs the tests.
 
 Part of this work is done with AI assistance, so the pull request says what was compared, how, and what was not checked. [Quality and limits](./quality.md) explains what this means when you use a reference.
 
@@ -57,6 +57,6 @@ python scripts/recall_watch.py sources                    # compares sources wit
 python scripts/recall_watch.py publish --repo OWNER/REPO --dry-run
 ```
 
-After re-verifying a changed source, refresh the stored facts with `python scripts/recall_watch.py sources --write` and update `last_verified` in the index. Run the same command when you add a source-reviewed entry, so its sources are compared from then on. A source that cannot be read during `--write` keeps its stored facts. If you cannot run the command, the workflow run's summary lists the same data for new and changed sources under "Facts to store"; after verifying the sources, copy it into `data/known-issues/source-facts.json` in a pull request. For a dead recall lookup, read the maker's pages again, correct `_data/recall_lookups.yml` with the new date in `checked`, and run `python scripts/build_recall_lookups.py` and `python scripts/build_brief_data.py`. If a lookup is out of service, set `suspended`; the brief then tells to call or to ask a dealer. To look further back, run the workflow manually with an earlier `since` date and a higher `limit`. Each notice takes a few seconds because requests are spaced out.
+After re-verifying a changed source, refresh the stored facts with `python scripts/recall_watch.py sources --write` and update `last_verified` in the index. Run the same command when you add a source-reviewed entry, so its sources are compared from then on. A source that cannot be read during `--write` keeps its stored facts. If you cannot run the command, the workflow run's summary lists the same data for new and changed sources under "Facts to store"; after verifying the sources, copy it into `data/known-issues/source-facts.json` in a pull request. For a dead recall lookup, read the maker's pages again, correct `_data/recall_lookups.yml` with the new date in `checked`, and run `python scripts/build_recall_lookups.py` and `python scripts/build_brief_data.py`. If a lookup is out of service, set `suspended`; the checklist then tells to call or to ask a dealer. To look further back, run the workflow manually with an earlier `since` date and a higher `limit`. Each notice takes a few seconds because requests are spaced out.
 
 Tests run offline against real MLIT tables saved in `tests/fixtures/recall-watch/`: `python -m unittest discover -s tests -p "test_recall_watch.py"`.

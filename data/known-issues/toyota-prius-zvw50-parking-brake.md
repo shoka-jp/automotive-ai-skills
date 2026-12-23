@@ -33,11 +33,11 @@ The listed production scope does not establish a failure rate for an individual 
 
 ## Buyer checklist
 
-- Ask specifically for the recall 3905 parking-cable remedy, not just a generic "brake recall done" statement. Do not try the parking brake on a slope; if you doubt that it holds, have a workshop check it.
-- Enter the chassis number in Toyota's recall lookup and look for recall 3905. A repair done since 2026-04-01 is shown there as "実施済" (done). A listed range can include vehicles outside the recall.
+- Enter the chassis number in Toyota's recall lookup and look for recall 3905. A repair done since 2026-04-01 is shown there as "実施済" (done). Do not try the parking brake on a slope; if you doubt that it holds, have a workshop check it.
+- Ask specifically for the recall 3905 parking-cable remedy, not just a generic "brake recall done" statement.
 - For a repair before April 2026, Toyota's drawing shows a mark: yellow paint to the left of the chassis number stamped on the car. The position matters: yellow paint below the end of the number belongs to recall 4327 (engine-bay wiring), and above its fifth character to recall 4649 (seat belt warning). Repairs up to 2020-10-31 also left a recall sticker with the recall number, usually near the striker of the driver's door.
 - Separate the parking-cable record from actuator, software, or other campaign records.
-- Do not treat a 2017 registration as proof of 2017 production: recall 3905 covers cars built up to 2016-10-03. A car outside it can still have other recalls.
+- Do not treat a 2017 registration as proof of 2017 production: recall 3905 covers cars built up to 2016-10-03, and its listed ranges can include vehicles that are not covered. A car outside it can still have other recalls.
 
 ```text
 A Japan-market Prius ZVW51 was first registered in 2017, but its production date is unknown. The seller says a brake recall was done. What evidence would establish whether parking-cable recall 3905 applies and was completed?

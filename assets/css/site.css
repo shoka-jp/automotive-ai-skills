@@ -160,15 +160,18 @@ a:hover { color: var(--blue-deep); }
   white-space: nowrap;
 }
 .docbar .doc-path { overflow-wrap: anywhere; }
-.docbar .doc-langs { margin-left: auto; display: flex; gap: 0.7rem; }
+/* Links of two letters, but as large as a finger. */
+.docbar .doc-langs { margin: -0.45rem -0.7rem -0.45rem auto; display: flex; }
 .docbar .doc-langs a {
+  min-width: 2.75rem;
+  padding: 0.65rem 0.7rem;
+  text-align: center;
   color: var(--grease);
-  text-decoration: none;
-  border-bottom: 1px solid transparent;
-  padding-bottom: 1px;
+  text-decoration: underline transparent;
+  text-underline-offset: 4px;
 }
-.docbar .doc-langs a:hover { color: var(--ink); border-bottom-color: var(--orange); }
-.docbar .doc-langs a.on { color: var(--orange); border-bottom-color: var(--orange); }
+.docbar .doc-langs a:hover { color: var(--ink); text-decoration-color: var(--orange); }
+.docbar .doc-langs a.on { color: var(--orange-text); font-weight: 600; text-decoration-color: var(--orange); }
 
 .shell-footer {
   border-top: 2px solid var(--rule-strong);
@@ -259,6 +262,10 @@ a:hover { color: var(--blue-deep); }
   border-left: 4px solid var(--orange);
 }
 .doc pre code { background: none; padding: 0; color: inherit; font-size: 0.84rem; }
+/* Boxes of plain text are questions and templates for an AI: they wrap. Commands and pages with a folder tree keep their lines. */
+.doc.wrap-text .language-text pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.doc .ask-ai { margin-bottom: 0.4rem; font-size: 0.92rem; }
+.doc a[href^="tel:"] { white-space: nowrap; }
 .doc table {
   border-collapse: collapse;
   width: 100%;
@@ -319,10 +326,12 @@ a:hover { color: var(--blue-deep); }
 .hero .lang-row {
   font-family: var(--mono);
   font-size: 0.78rem;
-  margin: 0 0 1.8rem;
+  margin: 0 0 0.5rem;
   color: var(--grease);
 }
-.hero .lang-row a { margin-right: 0.9rem; }
+.hero .lang-row a { display: inline-block; margin-left: 0.9rem; padding: 0.5rem 0; }
+.hero .hero-ja { margin: 1.5rem 0 3rem; }
+.hero .hero-ja p { margin: 0 0 0.8rem; }
 
 /* spec plate — the signature element */
 .spec-plate {
@@ -491,14 +500,12 @@ a:hover { color: var(--blue-deep); }
 
 /* load animation */
 @media (prefers-reduced-motion: no-preference) {
-  .hero .eyebrow, .hero h1, .hero .lede, .hero .lang-row, .hero .spec-plate, .hero .cta-row {
+  .hero h1, .hero .lede, .hero > .cta-row, .hero .hero-ja {
     animation: rise 0.55s cubic-bezier(0.2, 0.7, 0.3, 1) both;
   }
   .hero h1 { animation-delay: 0.06s; }
   .hero .lede { animation-delay: 0.14s; }
-  .hero .lang-row { animation-delay: 0.2s; }
-  .hero .spec-plate { animation-delay: 0.26s; }
-  .hero .cta-row { animation-delay: 0.34s; }
+  .hero > .cta-row, .hero .hero-ja { animation-delay: 0.2s; }
   @keyframes rise {
     from { opacity: 0; transform: translateY(14px); }
     to { opacity: 1; transform: none; }
@@ -506,10 +513,19 @@ a:hover { color: var(--blue-deep); }
 }
 
 @media (max-width: 560px) {
+  /* Both languages have their two buttons on the first phone screen. */
+  .landing .hero { padding-top: 0.9rem; }
+  .hero .lede { margin-bottom: 1.1rem; }
   .spec-plate table, .spec-plate tbody { display: block; }
   .spec-plate tr { display: flex; flex-wrap: wrap; }
   .spec-plate td { border-right: 0; border-bottom: 1px solid var(--rule); flex: 1 1 45%; }
   .shell-nav { gap: 0.8rem; }
+  /* The address is no help on a phone, and with a long one the bar took 120 px. */
+  .docbar .doc-tag, .docbar .doc-path { display: none; }
+  .docbar .bar { padding-top: 0; padding-bottom: 0; }
+  .docbar .doc-langs { margin-top: 0; margin-bottom: 0; }
+  .doc { padding-top: 1.4rem; }
+  .doc th, .doc td { padding: 0.45rem 0.4rem; }
 }
 
 
@@ -525,18 +541,24 @@ a:hover { color: var(--blue-deep); }
 
 /* Names such as eK, i-DCD and e-POWER keep their letters. */
 .doc.names h1 { text-transform: none; }
-.car-crumbs, .car-note, .car-box p, .car-box li { font-size: 0.86rem; line-height: 1.55; }
+.car-crumbs, .car-note, .car-box p, .car-box li { font-size: 0.875rem; line-height: 1.55; }
 .doc .car-crumbs { margin: 0 0 0.7rem; }
 .doc .car-crumbs, .doc .car-note { color: var(--grease); }
 .car-box { margin: 0.9rem 0; padding: 0.9rem 1rem 1rem; border: 1px solid var(--rule); background: var(--paper-raised); }
 .car-box p { margin: 0.5rem 0 0; }
 .car-box p:first-child { margin: 0; }
-.car-box strong { font-size: 1rem; }
+.car-box > p strong { font-size: 1.05rem; }
 .car-box ul { list-style: none; margin: 0.3rem 0 0; padding: 0; }
-.car-lookup p:nth-child(2) a, .car-official .code { display: inline-block; font-weight: 600; padding: 0.3rem 0.6rem; border: 1px solid var(--blue); border-radius: 4px; text-decoration: none; }
-.car-lookup p:nth-child(2) a:hover, .car-official .code:hover { background: var(--card-hover); border-color: var(--orange); }
+.car-button, .car-official .code { display: inline-block; font-weight: 600; padding: 0.3rem 0.6rem; border: 1px solid var(--blue); border-radius: 4px; text-decoration: none; }
+.car-button:hover, .car-official .code:hover { background: var(--card-hover); border-color: var(--orange); }
 .car-lookup .btn { display: inline-block; }
-.car-lookup li { font-weight: 600; color: var(--ink); }
+.car-steps { margin: 0.5rem 0 0; padding: 0 0 0 1.4rem; }
+.car-steps li { margin: 0 0 0.6rem; }
+.car-steps li p { margin: 0.35rem 0 0; }
+.car-steps li::marker { font-weight: 700; }
+.car-steps strong { font-size: 0.95rem; }
+.doc .car-steps .car-say { padding-left: 0.7rem; border-left: 3px solid var(--blue); font-size: 1.15rem; font-weight: 700; color: var(--ink); } /* to be shown to the seller */
+.car-box span[lang] { white-space: nowrap; }
 .car-official .code { font-family: var(--mono); }
 .car-official ul { margin: 0.6rem 0 0; }
 .car-official li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 0 0 0.5rem; }

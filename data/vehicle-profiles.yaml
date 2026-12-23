@@ -273,6 +273,7 @@ profiles:
   - nissan-serena-c26-fuel-sensor-pump
   - nissan-serena-c26-note-e12-start-button
   - nissan-serena-c26-back-door-gas-stay
+  - nissan-serena-c26-power-distributor
   - nissan-serena-c26-hybrid-cvt-belt
   - nissan-serena-c26-eco-motor-bearing
   - nissan-serena-c26-hybrid-eco-motor-bearing
@@ -357,6 +358,22 @@ profiles:
       years:
       - 2015
       - 2016
+    # 4517 rows: C26 and NC26 2010-09-20 to mid-June 2016, FNC26 2010-10-28 to 2016-06-07, FC26 2010-11-15 to 2012-06-30,
+    # FPC26 and FNPC26 2015-11-10 to mid-June 2016. 4164 rows: from mid-November 2010, C26 to 2014-08-26, FC26 to 2012-06-30,
+    # NC26 to 2014-09-29, FNC26 to 2013-09-30. HC26 and HFC26 have no row in either.
+    nissan-serena-c26-power-distributor:
+      '4164':
+      - {code: C26, years: [2010, 2014]}
+      - {code: FC26, years: [2010, 2012]}
+      - {code: NC26, years: [2010, 2014]}
+      - {code: FNC26, years: [2010, 2013]}
+      '4517':
+      - {code: C26, years: [2010, 2016]}
+      - {code: FC26, years: [2010, 2012]}
+      - {code: NC26, years: [2010, 2016]}
+      - {code: FNC26, years: [2010, 2016]}
+      - {code: FPC26, years: [2015, 2016]}
+      - {code: FNPC26, years: [2015, 2016]}
     # 4770 rows: HC26 and HFC26 2012-07-03 to 2013-12-02.
     nissan-serena-c26-hybrid-cvt-belt:
     - code: HC26

@@ -1,4 +1,4 @@
-# Vehicle brief CLI
+# Checklist on the command line
 
 [日本語](./vehicle-brief-cli.ja.md) | [Español](./vehicle-brief-cli.es.md) | [README](../README.md)
 
@@ -12,7 +12,7 @@ node scripts/vehicle_brief.mjs --vehicle JF3 --market Japan --year 2019 --task b
 
 This writes the vehicle context, the questions for the visit and the applicable reference candidates to a text file. For a car sold in Japan, the [recall lookup of its maker](./recall-lookups.md) stands before the questions: it is the first thing to do, with the chassis number and not with this tool. The references start with one line for each recall or other notice to ask about, with its number and filing date. The newest comes first; if some are less serious, those come last. Each one then has its points to check, the date of the source check, a link to the full entry and the official sources. The full entry names the covered cars and build dates and describes the problem. The AI prompt includes those details; the checklist omits them and the instructions intended for an AI assistant. Questions are not completed inspections or safety findings. Review the saved text before sharing it.
 
-For Japanese output, add `--lang ja`. These are sample vehicle details; replace them with information you have confirmed. `--year` is the production year; if you do not know it, use the year of first registration. The brief also considers the year before.
+For Japanese output, add `--lang ja`. These are sample vehicle details; replace them with information you have confirmed. `--year` is the production year; if you do not know it, use the year of first registration. The checklist also considers the year before.
 
 ## Choose what to include
 

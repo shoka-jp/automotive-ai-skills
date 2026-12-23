@@ -36,7 +36,7 @@ The cited manufacturer specifications establish transmission variants, not a mod
 
 ## Buyer checklist
 
-- Confirm build information, FF/4WD, and the actual transmission. A 4WD RK is not automatically 5AT: the revised 4WD models released on 2012-06-08 have a CVT.
+- Find out which transmission the car has: fluid and repair depend on it. Front-wheel-drive (FF) cars came with a CVT, 4WD cars with a 5-speed automatic, and the revised 4WD cars released on 2012-06-08 with a CVT. Around that date, confirm the build information.
 - Obtain invoices identifying the fluid and work; “Honda CVT oil changed” is not sufficiently specific.
 - Maintenance records do not prove healthy operation. Obtain an independent assessment if vibration remains unexplained.
 - Check any claimed campaign by number and vehicle identifier instead of accepting a generic “Honda judder fix.”

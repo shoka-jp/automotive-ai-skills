@@ -1,6 +1,6 @@
 ---
 title: Cómo mejora Automotive AI Skills con evidencias
-description: Qué comprueba el Vehicle Brief Builder, qué queda sin medir y cómo las solicitudes de modelos y los hallazgos documentados mejoran la base de conocimiento.
+description: Qué se comprueba en las listas de comprobación, qué queda sin medir y cómo las solicitudes de modelos y los hallazgos documentados mejoran la base de conocimiento.
 lang: es
 locale: es_ES
 ---
@@ -10,7 +10,7 @@ locale: es_ES
 
 > Esta página es una traducción de la [versión en inglés](./quality.md). Si las dos difieren, prevalece la versión en inglés. El texto en español no ha sido revisado por un hablante nativo; las correcciones son bienvenidas.
 
-El [Vehicle Brief Builder](../tools/vehicle-brief.html) (en inglés) reúne preguntas y referencias. No ejecuta un modelo de IA, no diagnostica un coche y no consulta ninguna base de datos oficial de llamadas a revisión. Nuestro objetivo es que la siguiente conversación sea más concreta y más fácil de verificar.
+La [página de la lista de comprobación](../tools/vehicle-brief.html) (en inglés) reúne preguntas y referencias. No ejecuta un modelo de IA, no diagnostica un coche y no consulta ninguna base de datos oficial de llamadas a revisión. Nuestro objetivo es que la siguiente conversación sea más concreta y más fácil de verificar.
 
 ## Qué se comprueba automáticamente
 
@@ -20,7 +20,7 @@ El [Vehicle Brief Builder](../tools/vehicle-brief.html) (en inglés) reúne preg
 - Una primera visita con el móvil: al elegir un coche de la lista aparecen sus llamadas a revisión sin más preguntas, un nombre escrito libremente lleva al coche de la lista, el botón de la página de un coche abre la lista de comprobación terminada, y cada mensaje se ve en la pantalla sin tapar ningún botón.
 - Preguntas específicas para cada uno de los seis objetivos, también para vehículos sin referencias de modelo. La lista de comprobación para copiar o imprimir no requiere ningún servicio de IA. Sus referencias empiezan con una línea por cada llamada a revisión u otro aviso por el que preguntar, con los números que pueden corresponder al código y al año introducidos y su fecha de presentación; después vienen los puntos que comprobar, la fecha de revisión de las fuentes, un enlace a la entrada completa y las fuentes oficiales. El prompt para la IA incluye además el alcance y el problema.
 - En todo coche vendido en Japón, la [consulta de llamadas a revisión de su fabricante](./recall-lookups.es.md) figura en primer lugar, con el significado de su respuesta. Cada perfil de vehículo debe tener una. Su dirección y sus textos salen de un único archivo de datos, cuyos valores se leyeron en las páginas de los fabricantes.
-- Una página para cada coche revisado, en inglés y japonés, hecha con los mismos datos que el resumen. Las comprobaciones comparan con el resumen sus avisos, fechas, códigos, años de fabricación, enlaces oficiales y la consulta de llamadas a revisión del fabricante, siguen su botón hasta una lista de comprobación con las mismas referencias y verifican que las listas y las entradas llevan a ella.
+- Una página para cada coche revisado, en inglés y japonés, hecha con los mismos datos que la lista de comprobación. Las comprobaciones comparan con esa lista sus avisos, fechas, códigos, años de fabricación, enlaces oficiales y la consulta de llamadas a revisión del fabricante, siguen su botón hasta una lista de comprobación con las mismas referencias y verifican que las listas y las entradas llevan a ella.
 - El funcionamiento en un navegador real en inglés y japonés: ejemplos, portapapeles y alternativa de copia manual, descargas separadas de la lista de comprobación y del prompt para la IA, cambios en los campos, exclusiones de fuentes, borrado y desbordamiento en pantallas de móvil.
 - Un paquete de datos generado que debe coincidir con los archivos fuente revisados, además de las comprobaciones existentes del repositorio, de los metadatos del sitio y de los enlaces. La fecha de presentación de cada número de aviso debe figurar en los textos inglés y japonés de la entrada y no puede contradecir los datos guardados de sus fuentes. Cada llamada a revisión y cada medida de mejora revisada debe decir en ambos idiomas cómo distinguir una reparación hecha de una pendiente: en la búsqueda del fabricante, por la marca que el fabricante usó hasta marzo de 2026 y, en las llamadas a revisión más antiguas, por la pegatina con su número.
 - Cada semana, una [vigilancia de llamadas a revisión](./recall-watch.es.md) lee los nuevos avisos del MLIT (el ministerio de transporte de Japón) y vuelve a leer las fuentes revisadas. Abre un issue cuando un aviso incluye un código de modelo revisado con años de producción que el perfil cubre, o cuando cambian las fechas o las cifras de una fuente. Un código revisado con otros años de producción aparece al principio de un resumen semanal para que alguien decida. No modifica los datos; cada indicio se compara con el aviso oficial antes de cambiar una entrada.
@@ -39,7 +39,7 @@ Las comprobaciones de navegador usan una compilación real de Jekyll en [CI](htt
 
 Superar las pruebas de software **no es precisión diagnóstica**, ni una puntuación de evaluación de IA, ni una validación clínica o de seguridad. La IA que se use después, su versión y las evidencias del vehículo del usuario varían. Los [casos de revisión de respuestas](../evals/answer-cases.yaml) (en inglés) especifican preguntas, distinciones obligatorias y afirmaciones inaceptables para revisar respuestas reales de una IA. Son escenarios redactados para la revisión, no reparaciones reales confirmadas; no se afirma ningún porcentaje de acierto de ningún modelo.
 
-La biblioteca completa tiene 73 entradas. El selector usa inicialmente **64 entradas con fuentes revisadas a través de 35 perfiles de vehículos del mercado japonés**. Las entradas antiguas de la comunidad siguen disponibles en la [base de datos completa](../data/known-issues/) (en inglés y japonés), pero no se insertan automáticamente hasta que se revisen sus fuentes y su alcance. Los demás vehículos pueden usar los flujos de trabajo generales sin referencias específicas del modelo.
+La biblioteca completa tiene 74 entradas. El selector usa inicialmente **65 entradas con fuentes revisadas a través de 35 perfiles de vehículos del mercado japonés**. Las entradas antiguas de la comunidad siguen disponibles en la [base de datos completa](../data/known-issues/) (en inglés y japonés), pero no se insertan automáticamente hasta que se revisen sus fuentes y su alcance. Los demás vehículos pueden usar los flujos de trabajo generales sin referencias específicas del modelo.
 
 ## Quién comprueba las referencias
 

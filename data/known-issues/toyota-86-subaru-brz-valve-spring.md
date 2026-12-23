@@ -33,7 +33,7 @@ The cited manufacturer information does not establish a failure probability for 
 
 ## Buyer checklist
 
-- Check the chassis number privately in the maker's recall lookup (Toyota for the 86, Subaru for the BRZ) and look for recall 4361. A repair done since 2026-04-01 is shown there as "実施済" (done); in Subaru's lookup, it can take two weeks or more to appear.
+- Enter the chassis number in the maker's recall lookup (Toyota for the 86, Subaru for the BRZ) and look for recall 4361. A repair done since 2026-04-01 is shown there as "実施済" (done); in Subaru's lookup, it can take two weeks or more to appear.
 - Obtain the workshop record with the recall number (4361) and the completion date, rather than a general “recalls done” statement.
 - For a repair before April 2026, both makers' drawings show a mark: yellow paint on the right side of the right strut tower, the upper mount of the front suspension under the hood. Yellow paint in front of the same tower is not this mark. By Toyota's drawings, it belongs to four recalls about the final inspection at the factory (4137, 4188, 4352 and 4369), and 4137 covers 86s built in the same period. Repairs up to 2020-10-31 also left a recall sticker with the recall number, usually near the striker of the driver's door.
 - Ask the seller about engine noise, rough running or stalling, and have any of them diagnosed separately; recall completion does not certify overall engine condition.

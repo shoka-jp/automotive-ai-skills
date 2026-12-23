@@ -59,6 +59,6 @@ Example prompt for an evidence-based check:
 
 Sources checked: 2026-12-23. MLIT's page agrees with Nissan's page on the six Serena rows and with Suzuki's page on the two Landy rows (type and chassis range), and the makers' rows add up to MLIT's total of 48,360. MLIT's page gives no dates or counts per row, so those rest on the makers' pages alone. No page mentions a correction or service parts. Recheck current official status before relying on this entry. Buyer questions are this project's evidence-review workflow.
 
-Related entries: [recall 5268, Serena C26 with idling stop](./nissan-serena-c26-eco-motor-bearing.md) · [recall 5269, Serena C26 with the hybrid system](./nissan-serena-c26-hybrid-eco-motor-bearing.md) · [recall 5912, eK Wagon and Dayz](./mitsubishi-ek-nissan-dayz-alternator-pulley.md)
+Related entries: [recalls 4164 and 4517, power distributor of the same types, fire risk](./nissan-serena-c26-power-distributor.md) · [recall 5268, Serena C26 with idling stop](./nissan-serena-c26-eco-motor-bearing.md) · [recall 5269, Serena C26 with the hybrid system](./nissan-serena-c26-hybrid-eco-motor-bearing.md) · [recall 5912, eK Wagon and Dayz](./mitsubishi-ek-nissan-dayz-alternator-pulley.md)
 
 [Recall checks](../../skills/vehicle-recall-checker/) · [Used-car inspection](../../skills/used-car-inspector/)

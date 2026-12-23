@@ -1,14 +1,15 @@
-# Menu and footer of the documentation pages (_layouts/default.html), by page language.
+# Menu and footer of the documentation pages (_layouts/default.html), by page language. The landing page (index.html)
+# has the English menu.
 # A link leads to a page in the same language. Where there is none, it has "hreflang: en" and its text says so.
 en:
   label: Site
   tag: Doc
   home: /
   menu:
-  - {text: Try the builder, url: /tools/vehicle-brief.html}
+  - {text: Make a checklist, url: /tools/vehicle-brief.html}
+  - {text: Recalls by car, url: /cars/}
   - {text: Skills, url: /skills/}
   - {text: Docs, url: /docs/}
-  - {text: Recalls by car, url: /cars/}
   - {text: Known issues, url: /data/known-issues/}
   - {text: Examples, url: /examples/}
   footer:
@@ -19,9 +20,9 @@ ja:
   tag: 文書
   home: /README.ja.html
   menu:
-  - {text: チェックメーカー, url: /tools/vehicle-brief.ja.html}
-  - {text: 日本語ガイド, url: /docs/ja/}
+  - {text: チェックリストを作る, url: /tools/vehicle-brief.ja.html}
   - {text: 車種別のリコール, url: /cars/README.ja.html}
+  - {text: 日本語ガイド, url: /docs/ja/}
   - {text: スキル, url: /skills/README.ja.html}
   - {text: 会話の実例, url: /examples/README.ja.html}
   footer:
@@ -33,7 +34,7 @@ es:
   home: /README.es.html
   menu:
   - {text: Documentos, url: /docs/README.es.html}
-  - {text: Builder (EN), url: /tools/vehicle-brief.html, hreflang: en}
+  - {text: Lista de comprobación (EN), url: /tools/vehicle-brief.html, hreflang: en}
   - {text: Habilidades (EN), url: /skills/, hreflang: en}
   - {text: Problemas conocidos (EN), url: /data/known-issues/, hreflang: en}
   - {text: Ejemplos (EN), url: /examples/, hreflang: en}

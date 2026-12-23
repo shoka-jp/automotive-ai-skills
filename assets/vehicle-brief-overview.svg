@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="420" viewBox="0 0 1120 420" role="img" aria-labelledby="title desc">
-  <title id="title">Vehicle Brief Builder: choose a car, check sources, copy a useful brief</title>
-  <desc id="desc">An overview of the browser tool. Eight Japan-market vehicle profiles, six tasks, official source links, and export without an account or API key.</desc>
+  <title id="title">Make a checklist: choose a car, check sources, copy the checklist</title>
+  <desc id="desc">An overview of the browser page. Profiles of common Japan-market cars, six goals, official source links, and copying without an account. Free.</desc>
   <rect width="1120" height="420" rx="16" fill="#f4f5f1"/>
   <path d="M32 56H1088" stroke="#c9cdc6"/>
   <rect x="32" y="25" width="6" height="13" fill="#e8541e"/>
   <g font-family="Arial, sans-serif" fill="#1a2028">
     <text x="48" y="36" font-size="14" font-weight="700" letter-spacing="1.1">AUTOMOTIVE AI SKILLS</text>
-    <text x="1088" y="36" text-anchor="end" font-size="12" fill="#66707d">OPEN SOURCE · EN / JA</text>
+    <text x="1088" y="36" text-anchor="end" font-size="12" fill="#66707d">FREE · OPEN SOURCE · EN / JA</text>
     <text x="32" y="105" font-size="34" font-weight="700">Your car. Your questions. The evidence.</text>
     <text x="32" y="137" font-size="16" fill="#3d4650">Build a practical checklist and an AI prompt — right in your browser.</text>
     <g transform="translate(32 172)">
@@ -31,10 +31,10 @@
     <g transform="translate(768 172)">
       <rect width="320" height="178" rx="9" fill="#1a2028"/>
       <text x="20" y="30" font-size="12" fill="#ff8a57">03 / USE</text>
-      <text x="20" y="60" font-size="21" font-weight="700" fill="#fff">Take a better brief</text>
-      <text x="20" y="94" font-size="14" fill="#ccd3c9">Copy into your preferred AI</text>
-      <text x="20" y="120" font-size="14" fill="#ccd3c9">Save Markdown · print · share preset</text>
-      <text x="20" y="151" font-size="13" fill="#ccd3c9">No account. No API key. No adapter.</text>
+      <text x="20" y="60" font-size="21" font-weight="700" fill="#fff">Take the checklist along</text>
+      <text x="20" y="94" font-size="14" fill="#ccd3c9">Paste the question into your AI</text>
+      <text x="20" y="120" font-size="14" fill="#ccd3c9">Copy · save · print · share</text>
+      <text x="20" y="151" font-size="13" fill="#ccd3c9">Free. No account. No adapter.</text>
     </g>
     <text x="32" y="388" font-size="13" fill="#66707d">Inputs stay in the page. You choose what to copy or share.</text>
     <text x="1088" y="388" text-anchor="end" font-size="13" fill="#2456a6">Built by Sho Kamakura</text>

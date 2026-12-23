@@ -33,10 +33,11 @@ MLIT's notification lists 53 reported defects and no accidents at the time of fi
 
 ## Buyer checklist
 
-- Enter the chassis number in Nissan's recall lookup and look for recall 5350. A repair done since 2026-04-01 is shown there as "実施済" (done). Nissan says the listed chassis ranges also contain vehicles that are not covered, so a number inside a range is not proof either way.
+- Enter the chassis number in Nissan's recall lookup and look for recall 5350. A repair done since 2026-04-01 is shown there as "実施済" (done).
 - For a repair before April 2026, Nissan's drawing shows a mark: a yellow sticker to the right of the model number plate. Recalls 5350, 5351 and 5352, filed on the same day, all use it, so it does not show which of them was done. Ask a Nissan dealer for the record of each number.
 - Nissan sent some owners this notice together with recalls 5351 and 5352; check each number separately, because one completed recall does not prove the others.
 - Confirm the type on the inspection certificate: a Note or Serena without e-POWER is not covered by this recall.
+- Nissan says the chassis ranges of recall 5350 also contain vehicles that are not covered, so a number inside a range is not proof either way.
 
 ```text
 Japan-market 2018 Note e-POWER DAA-HE12: how do I confirm recalls 5350 and 5352 were completed before buying, and what should I check on a test drive?

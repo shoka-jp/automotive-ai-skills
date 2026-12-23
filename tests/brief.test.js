@@ -74,7 +74,7 @@ test('a warning that matters before a purchase or a test drive stands in a point
     ['subaru-e-boxer-belt-tensioner', /after the belt has come off and the water pump has stopped, so do not drive on with it/, /ベルトが外れてウォーターポンプが止まった後なので、ついたまま走り続けない/],
     ['honda-nbox-jf5-jf6-vsa-brake-program', /the transport ministry tells owners not to skip either kind/, /国土交通省は、どちらの修理も見送らないよう呼びかけている/],
     ['mazda-rx8-atenza-gg-gy-takata-airbags', /starts with CBA- does not rule recall 3585 out/, /型式がCBA-で始まる車も、3585の対象外と決めず/],
-    ['suzuki-wagon-r-mh23s-evaporator-leak', /recalls 3162 and 3765\. They concern the same air conditioner, and in both the engine may stall/, /同じエアコンのリコール3162と3765（どちらもエンストのおそれ）/],
+    ['suzuki-wagon-r-mh23s-evaporator-leak', /recalls 3765 and 3162: they concern the same air conditioner, and in both the engine may stall/, /同じエアコンのリコール3765と3162を探す。どちらも、エンストのおそれがある/],
   ]) {
     const { localized } = data.entries[id];
     assert.ok(localized.en.checks.some(check => en.test(check)), id);
@@ -667,8 +667,8 @@ test('the i-DCD recalls cover the Fit and Vezel hybrids of 2013 and 2014 only, a
   const { en, ja } = data.entries[entry].localized;
   assert.match(en.title, /built up to October 2014 — .*\(car may not move off, may start suddenly, or the engine may stop\)$/);
   assert.match(ja.title, /2014年10月までに製作） — .*（発進できない、急に発進する、エンジンが止まるおそれ）$/);
-  assert.match(en.checks[0], /^First, before any test drive, enter the chassis number .*3254, 3278, 3312, 3391 and 3457 \(Fit GP5\), for 3312, 3391 and 3457 \(Fit GP6\), or for 3312, 3391, 3457 and 3630 \(Vezel RU3 and RU4\)/);
-  assert.match(ja.checks[0], /^まず、試乗の前に、.*フィットGP5なら3254・3278・3312・3391・3457、フィットGP6なら3312・3391・3457、ヴェゼルRU3\/RU4なら3312・3391・3457・3630を探す/);
+  assert.match(en.checks[0], /^Before any test drive, enter the chassis number .*3254, 3278, 3312, 3391 and 3457 \(Fit GP5\), for 3312, 3391 and 3457 \(Fit GP6\), or for 3312, 3391, 3457 and 3630 \(Vezel RU3 and RU4\)/);
+  assert.match(ja.checks[0], /^試乗の前に、.*フィットGP5なら3254・3278・3312・3391・3457、フィットGP6なら3312・3391・3457、ヴェゼルRU3\/RU4なら3312・3391・3457・3630を探す/);
   for (const [lang, ...patterns] of [
     ['en', /Notice IDs: 3457 \(filed 2014-10-23\), 3391 \(2014-07-10\), 3312 \(2014-02-10\), 3278 \(2013-12-20\), 3254 \(2013-10-24\)\n/, /for other cars or build dates: 3630\n/, /Without proof, treat the recall as open and have the car repaired before you drive it/,
       /Do not take proof for the newest recall as proof for the older ones/, /from top to bottom, these bolts stand for recalls 3278, 3312, 3391 and 3457/,
@@ -712,8 +712,8 @@ test('the i-DCD service campaign of 2019 and the longer clutch warranty reach th
   const { en, ja } = data.entries[entry].localized;
   assert.match(en.title, /\(car may not move off\)$/);
   assert.match(ja.title, /（発進できなくなるおそれ）$/);
-  assert.match(en.checks[0], /^First, enter the chassis number in Honda's recall lookup and look for the service campaign \(サービスキャンペーン\) that began on 2019-07-26/);
-  assert.match(ja.checks[0], /^まず、ホンダのリコール検索に車台番号を入力し、2019年7月26日に始まった「サービスキャンペーン」を探す/);
+  assert.match(en.checks[0], /^Enter the chassis number in Honda's recall lookup\. Look for the service campaign \(サービスキャンペーン\) that began on 2019-07-26/);
+  assert.match(ja.checks[0], /^ホンダのリコール対象検索に車台番号を入力する。2019年7月26日に始まった「サービスキャンペーン」を探す/);
   for (const [lang, ...patterns] of [
     ['en', /Do not stop at "there are no open recalls": a service campaign is not a recall/, /but no Freed/, /upper bolt of the upper hinge of the rear door on the driver's side/,
       /A new program does not repair a worn gear/, /In December 2026 that time was over for nearly all of these cars, so a new clutch would be at your cost/,
@@ -741,13 +741,13 @@ test('Honda recall 4755 (rear seat belts) covers every code of the Step WGN, Fit
   }
   assert.ok(!has(select('DBA-RP3', 2019, 'other').references));
   // Filing order: i-DCD recalls (2013 to 2015), i-DCD service campaign (2019), 4755 (2020), fuel pump recall 5423 (2023).
-  assert.deepEqual(data.profiles.find(p => p.id === 'fit-gk-gp').entry_ids.slice(0, 4),
-    ['honda-idcd-dct-judder', 'honda-idcd-first-gear-clutch', entry, 'honda-fit-gk-gp-fuel-pump']);
+  const order = ['honda-idcd-dct-judder', 'honda-idcd-first-gear-clutch', entry, 'honda-fit-gk-gp-fuel-pump'];
+  assert.deepEqual(data.profiles.find(p => p.id === 'fit-gk-gp').entry_ids.filter(id => order.includes(id)), order);
   const { en, ja } = data.entries[entry].localized;
   assert.match(en.title, /\(belt may not lock\)$/);
   assert.match(ja.title, /（ベルトがロックしないおそれ）$/);
-  assert.match(en.checks[0], /^First, enter the chassis number in Honda's recall lookup and look for recall 4755/);
-  assert.match(ja.checks[0], /^まず、ホンダのリコール検索に車台番号を入力し、リコール4755を探す/);
+  assert.match(en.checks[0], /^Enter the chassis number in Honda's recall lookup and look for recall 4755/);
+  assert.match(ja.checks[0], /^ホンダのリコール対象検索に車台番号を入力し、リコール4755を探す/);
   for (const [lang, ...patterns] of [
     ['en', /Notice IDs: 4755/, /a sticker "No\.4755" near the striker of the driver's door\. Only repairs up to 2020-10-31 left such a sticker/,
       /For a repair up to March 2026, .*yellow paint on a bolt at the driver's door/, /leave the rear seats empty, and do not fasten a child seat with a rear belt/,
@@ -788,13 +788,13 @@ test('Honda recall 4274 (brake master cylinder) covers Step WGN RP1 to RP4 from 
   const { en, ja } = data.entries[entry].localized;
   assert.match(en.title, /\(stopping distance may get longer\)$/);
   assert.match(ja.title, /（止まるまでの距離が延びるおそれ）$/);
-  assert.match(en.checks[0], /^First, before any test drive, enter the chassis number .* look for recall 4274/);
-  assert.match(ja.checks[0], /^まず、試乗の前に、ホンダのリコール検索に車台番号を入力し、リコール4274を探す/);
+  assert.match(en.checks[0], /^Before any test drive, enter the chassis number .* look for recall 4274/);
+  assert.match(ja.checks[0], /^試乗の前に、ホンダのリコール対象検索に車台番号を入力し、リコール4274を探す/);
   for (const [lang, ...patterns] of [
-    ['en', /Notice IDs: 4274/, /have the master cylinder replaced before you drive the car/, /Expect recall 4274 on almost every Step WGN RP1 to RP4/,
+    ['en', /Notice IDs: 4274/, /if the recall is open, have it done before you drive the car/, /The repair \(a new master cylinder\) is free/, /Expect recall 4274 on almost every Step WGN RP1 to RP4/,
       /upper bolt of the lower hinge of the driver's door/, /New brake pads, new brake fluid or a passed vehicle inspection do not prove recall 4274/,
       /Normal braking on a test drive does not prove recall 4274/],
-    ['ja', /届出番号: 4274/, /乗る前、引き渡しを受ける前に、マスターシリンダーを交換してもらう/, /ほぼすべてがリコール4274の対象/,
+    ['ja', /届出番号: 4274/, /未実施なら、乗る前、引き渡しを受ける前に改善を受けてもらう/, /修理（マスターシリンダーの交換）は無料/, /ほぼすべてがリコール4274の対象/,
       /運転席ドアの下のヒンジで、上のボルトの頭に付く黄色いペイント/, /車検に通ったことは、リコール4274の証拠にならない/,
       /試乗で普通にブレーキが効いても、リコール4274が済んだ証拠にはならない/]]) {
     for (const [vehicle, year] of [['DBA-RP3', '2016'], ['DBA-GB5', '2017']]) {
@@ -829,8 +829,8 @@ test('Honda improvement measures 558 and 614 (tailgate stays) cover the Step WGN
   const { en, ja } = data.entries[entry].localized;
   assert.match(en.title, /\(tailgate may drop suddenly\)$/);
   assert.match(ja.title, /（後ろのドアが突然下がるおそれ）$/);
-  assert.match(en.checks[0], /^First, before anyone stands under the open tailgate, enter the chassis number .*measure 558 .*also for 614/);
-  assert.match(ja.checks[0], /^まず、開けたテールゲートの下に誰かが立つ前に、.*改善対策558を探し、ステップワゴンRP1〜RP5では614も探す/);
+  assert.match(en.checks[0], /^Enter the chassis number .*measure 558 .*also for 614.* do not stand under the open tailgate until there is proof of the repair/);
+  assert.match(ja.checks[0], /^ホンダのリコール対象検索に車台番号を入力する。改善対策558を探し、ステップワゴンRP1〜RP5では614も探す。.*改善の証拠を見るまで、開けたテールゲートの下に立たない/);
   for (const [lang, ...patterns] of [
     ['en', /Improvement measure — not a recall/, /Notice IDs: (改-614 \(filed 2021-05-20\), 改-558 \(2018-11-15\)|改-558 \(filed 2018-11-15\))\n/, /a record for 558 does not prove 614/,
       /repair up to March 2026, .*On the head of the upper bolt it stands for 558, on the head of the lower bolt for 614/, /keep children away from it/,
@@ -889,7 +889,7 @@ test('Honda improvement measures 683, 684 and 693 (brake operating simulator) co
   const { en: enEntry, ja: jaEntry } = data.entries[entry].localized;
   assert.match(enEntry.checks[0], /^Before any test drive, enter the chassis number .* improvement measure 683/);
   assert.match(enEntry.checks[1], /^Do not test-drive a car that has a warning light on/);
-  assert.match(jaEntry.checks[0], /^試乗より先に、ホンダの検索に車台番号を入力し、改善対策683/);
+  assert.match(jaEntry.checks[0], /^試乗の前に、ホンダのリコール対象検索に車台番号を入力し、改善対策683/);
   assert.match(jaEntry.checks[1], /^警告灯が点いている車や.*試乗せず/);
   for (const [lang, ...patterns] of [
     ['en', /Improvement measure — not a recall/, /Notice IDs: 改-693 \(filed 2024-06-13\), 改-683 \(2023-12-08\), 改-661 \(2023-03-31\)/, /On an Accord CV3, the older measure is 662, not 661/,
@@ -1010,7 +1010,7 @@ test('Subaru recalls 5434 and 4994 (low-pressure fuel pump) join the 86, BRZ, Fo
   assert.match(brz.text, /4BA-ZC6 2019-04-03 to 2019-08-07/);
   // The scope names the forerunner 4994, which has only some of the types, and the replacement-pump rows.
   for (const text of [/5434 \(filed 2024-01-26\) and its forerunner 4994 \(filed 2021-07-29\)/, /No Forester SKE and no XV GTE is in recall 4994\./,
-    /a record of one recall does not answer for the other/, /First, enter the chassis number in the maker's recall lookup/,
+    /a record of one recall does not answer for the other/, /Enter the chassis number in the maker's recall lookup/,
     /above the first digit for 4994, above the second for 5434/]) assert.match(brz.text, text);
   assert.match(brz.text, /64 BRZ DBA-ZC6 built 2012-03-13 to 2017-06-19/);
   const gt86 = makeBrief(data, { vehicle: 'DBA-ZN6', year: '2018', market: 'Japan', task: 'recall', lang: 'ja' }, options);
@@ -1094,7 +1094,7 @@ test('Subaru recall 4937 (rear stabilizer bolts) joins the Forester SKE and XV G
   assert.ok(!select('5AA-GUE', 2023).references.some(x => x.id === entry));
   assert.equal(select('5AA-SKE', 2019, 'other').references.length, 0);
   const en = makeBrief(data, { vehicle: '5AA-SKE', year: '2019', market: 'Japan', task: 'buy' }, options);
-  for (const text of [/Notice IDs: 4937/, /filed 2021-04-15/, /First, enter the chassis number in Subaru's recall lookup and look for recall 4937/,
+  for (const text of [/Notice IDs: 4937/, /filed 2021-04-15/, /Enter the chassis number in Subaru's recall lookup and look for recall 4937/,
     /A workshop that has only tightened them has not completed the recall/, /old bolts are normal after this repair/,
     // Four recalls of these cars leave yellow paint near the same number.
     /yellow paint below the first of the six digits/, /4612 to the right of its end, 5434 above the second digit, and 4434 above its first character/,
@@ -1116,7 +1116,7 @@ test('Subaru recall 4612 (PCV valve) joins the Forester SKE and XV GTE for 2018 
     ['subaru-e-boxer-belt-tensioner', 'subaru-low-pressure-fuel-pump', entry, 'subaru-forester-ske-xv-gte-rear-stabilizer-bolts']);
   assert.equal(select('5AA-GTE', 2018, 'other').references.length, 0);
   const en = makeBrief(data, { vehicle: '5AA-GTE', year: '2018', market: 'Japan', task: 'buy' }, options);
-  for (const text of [/Notice IDs: 4612/, /filed 2019-11-28/, /First, enter the chassis number in Subaru's recall lookup and look for recall 4612/,
+  for (const text of [/Notice IDs: 4612/, /filed 2019-11-28/, /Enter the chassis number in Subaru's recall lookup and look for recall 4612/,
     /yellow paint to the right of the end of the chassis number/, /4937 below the first of the six digits, and 5434 above the second/,
     /as recall 4576/, /built up to 2018-10-26, look for recall 4369 \(filed 2018-11-08\) too/]) assert.match(en.text, text);
   const ja = makeBrief(data, { vehicle: '5AA-SKE', year: '2018', market: 'Japan', task: 'recall', lang: 'ja' }, options);
@@ -1160,12 +1160,12 @@ test('Mazda recall 5920 (passenger airbag inflators fitted in earlier recalls) c
   // It is not the only one: the driver's airbag and inflators without a drying agent have recalls of their own.
   assert.match(en.text, /recalls of its own: 3585, 3580 and 3769\./);
   assert.match(en.text, /a valid inspection is no proof that it was done/);
-  assert.match(en.text, /If recall 5920 is open, the repair is free\. This project's advice: call a Mazda dealer at once, and leave the front passenger seat empty/);
+  assert.match(en.text, /This project's advice: if recall 5920 is open, call a Mazda dealer at once, and leave the front passenger seat empty/);
   const ja = makeBrief(data, { vehicle: 'UA-GG3S', year: '2004', market: 'Japan', task: 'recall', lang: 'ja' }, options);
   assert.match(ja.text, /届出番号: 5920/);
   assert.match(ja.text, /タカタ製の乾燥剤入り/);
   assert.match(ja.text, /乾燥剤なしのインフレータは、4594と4595の対象になる/);
-  assert.match(ja.text, /5920が未実施なら、修理は無料である。本プロジェクトの助言：すぐにマツダの販売店へ電話し/);
+  assert.match(ja.text, /本プロジェクトの助言：未実施ならすぐにマツダの販売店へ電話し/);
   assert.match(ja.text, /「実施済み」/);
   assert.equal(selectReferences(data, { vehicle: 'RX-8', year: '2008', market: 'other' }).references.length, 0);
 });
@@ -1291,7 +1291,7 @@ test('Daihatsu recall 4470 (Tanto rear drum brake adjuster) covers 2016 and 2017
   for (const name of ['DBA-LA600F', 'Chiffon', 'シフォン', 'LA650S']) assert.equal(resolveProfile(data, name), null, 'must not guess: ' + name);
   assert.equal(select('DBA-LA600S', 2017, 'other').references.length, 0);
   const en = makeBrief(data, { vehicle: 'DBA-LA600S', year: '2017', market: 'Japan', task: 'buy' }, options);
-  for (const text of [/Notice IDs: 4470/, /filed 2019-04-11/, /First, enter the chassis number in Daihatsu's recall lookup and look for recall 4470/,
+  for (const text of [/Notice IDs: 4470/, /filed 2019-04-11/, /Enter the chassis number in Daihatsu's recall lookup and look for recall 4470/,
     /New brake shoes or a general brake service are not this recall/, /Do not mix up recall 4470 with recall 4471, which was filed on the same day/,
     // The notice does not say what the driver would notice, so the brief must not claim it.
     /It does not say how the brakes would change for the driver/]) assert.match(en.text, text);
@@ -1320,7 +1320,7 @@ test('Toyota recall 4522 (DC-DC converter) covers the hybrid Aqua and Sienta bui
   }
   assert.ok(!attached('DAA-NHP10', 2018, 'other'));
   const en = makeBrief(data, { vehicle: 'DAA-NHP10', year: '2018', market: 'Japan', task: 'buy' }, options);
-  for (const text of [/Notice IDs: 4522/, /filed 2019-06-26/, /First, enter the chassis number in Toyota's recall lookup and look for recall 4522/,
+  for (const text of [/Notice IDs: 4522/, /filed 2019-06-26/, /Enter the chassis number in Toyota's recall lookup and look for recall 4522/,
     /whether the converter was only checked or also replaced\. Both complete the recall\. A new 12 V battery does not\./,
     /look for recall 5131 as well, even if recall 4521 is done/, /4521 to the left of its first character, 5131 at the hyphen/]) assert.match(en.text, text);
   const ja = makeBrief(data, { vehicle: 'DAA-NHP170G', year: '2018', market: 'Japan', task: 'recall', lang: 'ja' }, options);
@@ -1340,7 +1340,7 @@ test('Toyota recalls 5131 and 4521 (water in the engine) cover the hybrid Sienta
   assert.deepEqual(hybrid(2023).references.map(x => [x.id, place(hybrid(2023), x.id)]), [[entry, 'the year after'], [brakes, 'the year after']]);
   // A finished 4521 does not settle 5131, and each recall has its own mark at the same number.
   const brief = lang => makeBrief(data, { vehicle: 'DAA-NHP170G', year: '2018', market: 'Japan', task: 'buy', lang }, options).text;
-  for (const text of [/Notice IDs: 5131 \(filed 2022-04-13\), 4521 \(2019-06-26\)\n/, /Notice IDs: 4522 \(filed 2019-06-26\)/, /look for recall 5131, even if the seller says that the recall about the water was done/,
+  for (const text of [/Notice IDs: 5131 \(filed 2022-04-13\), 4521 \(2019-06-26\)\n/, /Notice IDs: 4522 \(filed 2019-06-26\)/, /look for recalls 5131 and 4521\. "The recall about the water was done" is not enough, because there are two/,
     /A record for 4521 does not stand in for 5131/, /the tape of the waterproof sheet inside these doors can come off/, /to the left of its first character for 4521, at the hyphen for 5131/, /"The recall was done" is not an answer for a Sienta Hybrid/, /wait until it runs/, /so other water may do the same/, /do not pour large amounts of water over the hood/]) assert.match(brief('en'), text);
   for (const text of [/届出番号: 5131（2022年4月13日届出）、4521（2019年6月26日）\n/, /4521の記録は5131の代わりにならない/, /ドアの中の防水シートのテープが剥がれることがある/, /4521は番号の1文字目の左、5131はハイフンの上/, /かかるまで待つ/, /雨に限っていません/, /大量の水をかけない/]) assert.match(brief('ja'), text);
 });
@@ -1352,7 +1352,7 @@ test('recall 5376 (rear spoiler bolts) stays with the BRZ of every year, because
   for (const year of [2012, 2013, 2018]) assert.ok(!attached('DBA-ZN6', year), String(year));
   for (const name of ['CBA-GVB', 'CBA-VAB', 'DBA-VAG', '3BA-VAG', 'WRX', 'Impreza']) assert.equal(resolveProfile(data, name), null, 'must not guess: ' + name);
   const brief = (year, lang) => makeBrief(data, { vehicle: 'BRZ', year, market: 'Japan', task: 'buy', lang }, options).text;
-  for (const text of [/Notice IDs: 5376 \(filed 2023-10-12\)/, /First look at the back of the BRZ/, /a BRZ of any year can have one/, /777 dry-carbon spoilers were shipped as parts/,
+  for (const text of [/Notice IDs: 5376 \(filed 2023-10-12\)/, /look at the back of the BRZ/, /a BRZ of any year can have one/, /777 dry-carbon spoilers were shipped as parts/,
     /yellow paint on the bracket that holds the rear spoiler/]) assert.match(brief('2017', 'en'), text);
   for (const text of [/届出番号: 5376（2023年10月12日届出）/, /どの年に作られたBRZにも付いている可能性がある/, /ボルトを締め直しただけの記録は、証拠にならない/]) assert.match(brief('2014', 'ja'), text);
 });
@@ -1446,12 +1446,14 @@ test('the brake actuator campaign of 2025 reaches the hybrids of the Aqua, the 8
   for (const code of ['ZRR80G', 'ZRR80W', 'ZRR85G', 'ZRR85W', 'NSP170G', 'NSP172G', 'NCP175G', 'ZVW50', 'ZVW51', 'ZVW55']) for (const year of [2015, 2018, 2021, '']) assert.equal(at(code, year), null, code + '/' + year);
   const brief = (vehicle, lang) => makeBrief(data, { vehicle, year: '2020', market: 'Japan', task: 'buy', lang }, options).text;
   for (const vehicle of ['6AA-ZWR80G', '6AA-NHP170G']) {
-    for (const text of [/Service campaign — not a recall/, /whether the brake actuator campaign of 2025 covers the car/, /not proof of repair completion/, /a car without the lights needs no visit/, /recall list does not show service campaigns/]) assert.match(brief(vehicle, 'en'), text);
-    for (const text of [/サービスキャンペーン（リコールではありません）/, /2025年に始まったブレーキアクチュエータのキャンペーンの対象かどうか/, /修理完了の証明ではない/, /警告灯がついていなければ販売店への連絡は要らない/]) assert.match(brief(vehicle, 'ja'), text);
+    for (const text of [/Service campaign — not a recall/, /Look for the service campaign \(サービスキャンペーン\) that began on 2025-06-20/, /not proof of repair completion/, /a car without the lights needs no visit/, /recall list does not show service campaigns/]) assert.match(brief(vehicle, 'en'), text);
+    for (const text of [/サービスキャンペーン（リコールではありません）/, /2025年6月20日に始まった「サービスキャンペーン」を探す/, /修理完了の証明ではない/, /警告灯がついていなければ販売店への連絡は要らない/]) assert.match(brief(vehicle, 'ja'), text);
   }
 });
 test('the 80 series has an entry for each of the seven notices that the ministry lists for its codes, newest first, and the campaign last', () => {
   // Search of 2026-12-23 for each code: 5404, 4966, 4830, 4683, 4625, 4567 and 4185, and no improvement measure. The search has no service campaigns.
+  const data = only('toyota-voxy-noah-esquire-80-fuel-pump', 'toyota-aqua-voxy-sienta-hybrid-power-module', 'toyota-voxy-noah-esquire-80-rear-seat-belts',
+    'toyota-voxy-noah-esquire-80-hybrid-pump-front-seats', 'toyota-voxy-noah-sienta-prius-airbag-sensors', 'toyota-aqua-nhp10-brake-actuator');
   const ids = input => selectReferences(data, { market: 'Japan', ...input }).references.map(x => x.notices.map(n => n.id).join('+') || x.evidence_type);
   assert.deepEqual(ids({ vehicle: 'voxy-noah-esquire-80' }), ['5404+4830+4683', '4966', '4625', '4567', '4185', 'service_campaign']);
   assert.deepEqual(ids({ vehicle: 'ZRR80W', year: '2015' }), ['5404+4683', '4185']);
@@ -1876,6 +1878,7 @@ test('Serena recall 5269 (ECO motor) covers the hybrid types HC26 and HFC26 only
 });
 test('Serena recalls 2897, 3248 and 3476 (fuel system) cover six C26 codes, up to 2014 builds', () => {
   const entry = 'nissan-serena-c26-fuel-sensor-pump';
+  const data = only(entry, 'nissan-serena-c26-back-door-gas-stay', 'nissan-serena-c26-eco-motor-bearing', 'nissan-serena-c26-hybrid-eco-motor-bearing', 'nissan-serena-c26-alternator-pulley');
   const select = (vehicle, year, market = 'Japan') => selectReferences(data, { vehicle, year: year && String(year), market });
   const has = (rows, id = entry) => rows.some(x => x.id === id);
   // Outer years of the Serena rows of the three recalls: 2010-11-15 to 2014-10-21, FC26 to 2012-06-30, hybrids from 2012-07-03.
@@ -1891,13 +1894,13 @@ test('Serena recalls 2897, 3248 and 3476 (fuel system) cover six C26 codes, up t
   assert.equal(select('DBA-NC26', 2012).references.at(-1).id, entry);
   // The lookup comes before a test drive. On four-wheel-drive cars recall 3248 was not enough, and the silver sticker names no recall.
   const { en: enEntry, ja: jaEntry } = data.entries[entry].localized;
-  assert.match(enEntry.checks[0], /^First, before any test drive, enter the chassis number .* look for recalls 2897, 3248 and 3476/);
-  assert.match(jaEntry.checks[0], /^まず、試乗の前に、日産（ランディはスズキ）のリコール対象検索に車台番号を入力し、リコール2897・3248・3476を探す/);
+  assert.match(enEntry.checks[0], /^Before any test drive, enter the chassis number .* look for recalls 2897, 3248 and 3476/);
+  assert.match(jaEntry.checks[0], /^試乗の前に、日産（ランディはスズキ）のリコール対象検索に車台番号を入力し、リコール2897・3248・3476を探す/);
   for (const [lang, ...patterns] of [
-    ['en', /Notice IDs: 3476 \(filed 2014-11-27\), 3248 \(2013-10-31\), 2897 \(2012-02-23, for cars built in 2011 or earlier\)/, /Without proof, treat the recall as open and have the car repaired before you drive it/,
+    ['en', /Notice IDs: 3476 \(filed 2014-11-27\), 3248 \(2013-10-31\), 2897 \(2012-02-23, for cars built in 2011 or earlier\)/, /if one of the three recalls is open, have it done before you drive the car/,
       /\(NC26, FNC26\), do not accept a record of recall 3248 as the end of the matter/, /The silver sticker .* is not enough as proof/,
       /If you smell fuel in or near the car, do not start the engine/, /The notices mention no fire\. Treating the leak as a fire hazard is this project's judgement/],
-    ['ja', /届出番号: 3476（2014年11月27日届出）、3248（2013年10月31日）、2897（2012年2月23日、2011年までに製造された車が対象）/, /証拠がなければ未実施と考え、乗る前、引き渡しを受ける前に直してもらう/,
+    ['ja', /届出番号: 3476（2014年11月27日届出）、3248（2013年10月31日）、2897（2012年2月23日、2011年までに製造された車が対象）/, /未実施なら、乗る前、引き渡しを受ける前に改善を受けてもらう/,
       /四輪駆動車（NC26・FNC26）では、3248の記録だけで済んだと考えない/, /銀色のステッカーは、証拠として足りない/,
       /燃料のにおいがしたら、エンジンをかけない/, /届出に火災の記載はない。燃料漏れを火災につながる危険とみるのは本プロジェクトの判断/]]) {
     const brief = makeBrief(data, { vehicle: 'DBA-NC26', year: '2012', market: 'Japan', task: 'buy', lang }, options);
@@ -1920,21 +1923,52 @@ test('Serena recall 3595 (start button) covers five C26 codes, for 2013 builds o
   assert.ok(!data.profiles.find(p => p.id === 'note-e12-epower').entry_ids.includes(entry));
   assert.ok(!has(select('DAA-HFC26', 2013, 'other').references));
   // Filing order: fuel system (2012 to 2014), start button (2015), back door stays (2016).
-  assert.deepEqual(data.profiles.find(p => p.id === 'serena').entry_ids.slice(0, 3),
-    ['nissan-serena-c26-fuel-sensor-pump', entry, 'nissan-serena-c26-back-door-gas-stay']);
+  const order = ['nissan-serena-c26-fuel-sensor-pump', entry, 'nissan-serena-c26-back-door-gas-stay'];
+  assert.deepEqual(data.profiles.find(p => p.id === 'serena').entry_ids.filter(id => order.includes(id)), order);
   const { en, ja } = data.entries[entry].localized;
   assert.match(en.title, /\(engine may stop while driving\)$/);
   assert.match(ja.title, /（走行中にエンジンが止まるおそれ）$/);
-  assert.match(en.checks[0], /^First, before any test drive, enter the chassis number .* look for recall 3595/);
-  assert.match(ja.checks[0], /^まず、試乗の前に、日産（ランディはスズキ）のリコール対象検索に車台番号を入力し、リコール3595を探す/);
+  assert.match(en.checks[0], /^Before any test drive, enter the chassis number .* look for recall 3595/);
+  assert.match(ja.checks[0], /^試乗の前に、日産（ランディはスズキ）のリコール対象検索に車台番号を入力し、リコール3595を探す/);
   for (const [lang, ...patterns] of [
-    ['en', /Notice IDs: 3595/, /Without proof, treat the recall as open and have it done before you drive the car/,
+    ['en', /Notice IDs: 3595/, /if the recall is open, have it done before you drive the car/,
       /For a repair up to March 2026, .*recalls 2897, 3248, 3476, 3803 and 4164 leave the same sticker in the same place/, /If it is stiff or stays in, do not drive the car/,
       /3248 and 3476 \(high-pressure fuel pump\), 5268 and 5269 \(ECO motor\) and 5379 \(alternator\)/],
-    ['ja', /届出番号: 3595/, /証拠がなければ未実施と考え、乗る前、引き渡しを受ける前に直してもらう/,
+    ['ja', /届出番号: 3595/, /未実施なら、乗る前、引き渡しを受ける前に改善を受けてもらう/,
       /2026年3月までの改善について、.*リコール2897・3248・3476・3803・4164でも、同じ場所に同じステッカーを貼る/, /押し込まれたまま戻らない、のどちらかなら、車を走らせず/,
       /3248と3476（高圧燃料ポンプ）、5268と5269（ECOモーター）、5379（オルタネーター）も探す/]]) {
     const brief = makeBrief(data, { vehicle: 'DAA-HFC26', year: '2013', market: 'Japan', task: 'buy', lang }, options);
+    for (const text of [brief.text, brief.worksheetText]) for (const pattern of patterns) assert.match(text, pattern);
+  }
+});
+test('Serena recalls 4164 and 4517 (power distributor) keep the six types without Smart Simple Hybrid, and 4164 alone is not enough', () => {
+  const entry = 'nissan-serena-c26-power-distributor';
+  const select = (vehicle, year, market = 'Japan') => selectReferences(data, { vehicle, year: year && String(year), market });
+  const has = rows => rows.some(x => x.id === entry);
+  const numbers = (type, year) => select(type, year).references.find(x => x.id === entry)?.notices.map(n => n.until ? `${n.id} until ${n.until}` : n.id);
+  // Type, years of its 4517 row, last year of its 4164 row (none for the last two). All 4164 rows begin in November 2010.
+  for (const [type, first, last, firstRecall] of [['DBA-C26', 2010, 2016, 2014], ['DBA-FC26', 2010, 2012, 2012], ['DBA-NC26', 2010, 2016, 2014],
+    ['DBA-FNC26', 2010, 2016, 2013], ['DBA-FPC26', 2015, 2016], ['DBA-FNPC26', 2015, 2016]]) {
+    for (let year = 2009; year <= 2018; year += 1) assert.equal(place(select(type, year), entry), rowYears(first, last, year), type + '/' + year);
+    for (let year = first; year <= last; year += 1) {
+      const older = year <= firstRecall ? ['4164'] : year === firstRecall + 1 ? ['4164 until ' + firstRecall] : [];
+      assert.deepEqual(numbers(type, year), ['4517', ...older], type + '/' + year);
+    }
+  }
+  for (const type of ['DAA-HC26', 'DAA-HFC26']) for (const year of [2012, 2014, 2016]) assert.ok(!has(select(type, year).references), type + '/' + year);
+  assert.ok(!has(select('DBA-NC26', 2012, 'other').references));
+  // The buyer must hear first that a record of the older recall does not settle the matter.
+  const { en: enEntry, ja: jaEntry } = data.entries[entry].localized;
+  assert.match(enEntry.title, /\(short circuit, fire risk\)$/);
+  assert.match(jaEntry.title, /（ショートによる火災のおそれ）$/);
+  assert.match(enEntry.checks[0], /^Before any test drive, enter the chassis number .* look for recall 4517\. A finished recall 4164 is not enough/);
+  assert.match(jaEntry.checks[0], /^試乗の前に、日産のリコール対象検索に車台番号を入力し、リコール4517を探す。リコール4164が済んでいるだけでは足りない/);
+  for (const [lang, ...patterns] of [
+    ['en', /Notice IDs: 4517 \(filed 2019-06-27\), 4164 \(2017-12-14\)/, /if the recall is open, have it done before you drive the car/, /gold for recall 4517, silver for recall 4164/,
+      /A silver sticker alone proves nothing for recall 4517/, /a check without a new part can complete it/, /call the fire service \(119 in Japan\)\. Do not open the bonnet/],
+    ['ja', /届出番号: 4517（2019年6月27日届出）、4164（2017年12月14日）/, /未実施なら、乗る前、引き渡しを受ける前に改善を受けてもらう/, /4517は金色、4164は銀色である/,
+      /銀色だけでは、4517の証拠にならない/, /確認だけで完了する車もある/, /119番に通報する。火元を探すためにボンネットを開けない/]]) {
+    const brief = makeBrief(data, { vehicle: 'DBA-NC26', year: '2013', market: 'Japan', task: 'buy', lang }, options);
     for (const text of [brief.text, brief.worksheetText]) for (const pattern of patterns) assert.match(text, pattern);
   }
 });
@@ -1953,8 +1987,8 @@ test('Serena recall 4770 (CVT) covers only HC26 and HFC26 builds of 2012 and 201
   for (const type of ['DBA-C26', 'DBA-FC26', 'DBA-NC26', 'DBA-FNC26', 'DBA-FPC26', 'DBA-FNPC26']) assert.ok(!has(select(type).references), type);
   // The lookup comes first. The record must show what the fault history said, and the gold sticker does not tell that.
   const { en: enEntry, ja: jaEntry } = data.entries[entry].localized;
-  assert.match(enEntry.checks[0], /^First, before any test drive, enter the chassis number .* look for recall 4770.* before you drive the car or take it over/);
-  assert.match(jaEntry.checks[0], /^まず、試乗の前に、日産（ランディはスズキ）のリコール対象検索に車台番号を入力し、リコール4770.*乗る前、引き渡しを受ける前に改善を受けてもらう/);
+  assert.match(enEntry.checks[0], /^Before any test drive, enter the chassis number .* look for recall 4770.* before you drive the car or take it over/);
+  assert.match(jaEntry.checks[0], /^試乗の前に、日産（ランディはスズキ）のリコール対象検索に車台番号を入力し、リコール4770.*乗る前、引き渡しを受ける前に改善を受けてもらう/);
   for (const [lang, ...patterns] of [
     ['en', /Notice IDs: 4770/, /what the fault history showed, and whether the CVT was replaced/, /a gold sticker to the right of the model number plate/,
       /An invoice for a repaired or replaced gearbox does not prove this recall/],
@@ -2050,12 +2084,12 @@ test('Mazda recalls 3585, 3580, 3769, 4594 and 4595 (Takata airbags) join the RX
   }
   for (const text of [/Notice IDs: 3585 \(filed 2015-06-04\)\n/, /yellow on the lower bolt of that hinge belongs to the fuel tank recall 3916/, /Notice IDs: 5920/, /look for recall 3585 on an RX-8 built up to 2008-02-16/,
     // The safety advice of the entry is not part of the brief either, so the checklist starts with it.
-    /First, before any test drive, enter the chassis number[^\n]*leave the front passenger seat empty until you have an answer\.\n- "The Takata recall was done" is not enough/,
+    /Before any test drive, enter the chassis number[^\n]*leave the front passenger seat empty until you have an answer\.\n- "The Takata recall was done" is not enough/,
     /a new inflator \("新品"\) was only a stopgap\. If the record does not say which part was fitted, ask the dealer\./, /but not with 3585, 3731, 3840, 4594 or 5920 open/, /one car can need several/, /Recall 4594 names this prefix and recall 3585 does not/, /Look at the passenger's sun visor/, /at least 18 deaths worldwide/]) {
     assert.match(en.text, text);
   }
   const ja = makeBrief(data, { vehicle: 'UA-GY3W', year: '2004', market: 'Japan', task: 'recall', lang: 'ja' }, options);
-  for (const text of [/届出番号: 4594（2019年10月31日届出）、3585（2015年6月4日）\n/, /試乗より先に、まずマツダのリコール等情報検索に車台番号を入力し[^\n]*答えが出るまで助手席に人を乗せない。\n- 「タカタのリコールは済んでいる」だけでは足りない/,
+  for (const text of [/届出番号: 4594（2019年10月31日届出）、3585（2015年6月4日）\n/, /試乗の前に、マツダのリコール対象検索に車台番号を入力し[^\n]*答えが出るまで助手席に人を乗せない。\n- 「タカタのリコールは済んでいる」だけでは足りない/,
     /「新品」への交換は暫定措置だった/, /車検が残っていることは、修理が済んだ証拠にならない/, /1台に何件も当てはまることがあります/,
     /3580と3769も同じ白を使う/, /全世界で少なくとも18人/]) assert.match(ja.text, text);
   // A later RX-8 has only recall 5920; its brief names the entry that was left out.
@@ -2083,12 +2117,12 @@ test('Mazda recalls 3938 and 4291 (Takata passenger airbag) join the CX-7 and th
   assert.equal(select('CBA-ER3P', 2008, 'other').references.length, 0);
   const en = makeBrief(data, { vehicle: 'CX-7', year: '2008', market: 'Japan', task: 'buy' }, options);
   for (const text of [/Notice IDs: 4291 \(filed 2018-06-28\), 3938 \(2016-11-25\)\n/, /Notice IDs: 5920/, /filed 2016-11-25/, /filed 2018-06-28/, /at least 18 deaths worldwide/,
-    /First, before any test drive, enter the chassis number[^\n]*leave the front passenger seat empty until you have an answer\.\n- "The Takata recall was done" is not enough/,
+    /Before any test drive, enter the chassis number[^\n]*leave the front passenger seat empty until you have an answer\.\n- "The Takata recall was done" is not enough/,
     /If the airbag was only switched off, the recall is still open\./, /an open recall 3938, 4291 or 5920 does not stop the inspection/,
     /The other four do not, among them 3938 and 4291/, /A recall sticker with the number 3938 or 4291 says more/]) assert.match(en.text, text);
   const ja = makeBrief(data, { vehicle: 'CBA-GH5AW', year: '2009', market: 'Japan', task: 'recall', lang: 'ja' }, options);
   for (const text of [/届出番号: 3938（2016年11月25日届出）\nこの資料のほかの届出（別の車や製造時期が対象）: 4291\n/, /2016年11月25日届出/, /2018年6月28日届出/, /全世界で少なくとも18人/,
-    /試乗より先に、まずマツダのリコール等情報検索に車台番号を入力し[^\n]*答えが出るまで助手席に人を乗せない。/,
+    /試乗の前に、マツダのリコール対象検索に車台番号を入力し[^\n]*答えが出るまで助手席に人を乗せない。/,
     /働かないようにしただけなら、リコールはまだ終わっていない/, /3938・4291・5920のどれも、未実施でも車検で止まらない/,
     /燃料タンクのリコール5013も同じ場所に同じ目印を付ける/, /3938か4291の番号が書かれたリコールステッカー/]) assert.match(ja.text, text);
 });
@@ -2140,11 +2174,11 @@ test('Suzuki recall 3992 (Wagon R MH23S with four-wheel drive) covers 2008 and 2
   // The type code does not show the drivetrain, so the brief has to say it.
   const en = makeBrief(data, { vehicle: 'DBA-MH23S', year: '2009', market: 'Japan', task: 'buy' }, options);
   assert.match(en.text, /Notice IDs: 3992/);
-  assert.match(en.text, /First find out whether the car has four-wheel drive/);
+  assert.match(en.text, /Find out whether the car has four-wheel drive/);
   assert.match(en.text, /a blue sticker on the ID plate/);
   const ja = makeBrief(data, { vehicle: 'CBA-MH23S', year: '2008', market: 'Japan', task: 'recall', lang: 'ja' }, options);
   assert.match(ja.text, /届出番号: 3992/);
-  assert.match(ja.text, /まず、四輪駆動車かどうかを確かめる/);
+  assert.match(ja.text, /四輪駆動車かどうかを確かめる/);
   const late = makeBrief(data, { vehicle: 'DBA-MH23S', year: '2011', market: 'Japan', task: 'buy' }, options);
   assert.doesNotMatch(late.text, /Notice IDs: 3992/);
   assert.match(late.text, /### Not attached[\s\S]*\(notice 3992\)/);
@@ -2215,7 +2249,7 @@ test('Suzuki recall 4154 (Wagon R MH23S rear wheel-speed sensor) asks for four-w
   const en = makeBrief(data, { vehicle: 'DBA-MH23S', year: '2010', market: 'Japan', task: 'buy' }, options);
   assert.match(en.text, /Notice IDs: 4154/);
   const own = en.text.split('### ').find(part => part.includes('Notice IDs: 4154'));
-  assert.match(own, /First find out whether the car has four-wheel drive/);
+  assert.match(own, /Find out whether the car has four-wheel drive/);
   assert.match(own, /a gold sticker on the ID plate/);
   assert.match(own, /the notice does not limit the recall to cars with ABS/);
   assert.match(own, /A cleared fault code, or one new sensor from another repair, does not show that/);

@@ -12,12 +12,12 @@ workflows:
   checks:
     en:
     - Which service, repair and ownership records can the seller show for this exact vehicle?
-    - Which claims about mileage, accident history and condition have supporting records, and which remain unknown?
+    - Is any warning light on? Any noise, smell or symptom? Which claims about mileage, accident history and condition have supporting records, and which remain unknown?
     - Can an independent professional inspect the vehicle before purchase, and document any findings and unresolved items?
     - What is included in the written total price, warranty and sale conditions? Which charges or terms still need clarification?
     ja:
     - この車両の整備・修理・所有履歴について、売主が提示できる記録はありますか？
-    - 走行距離・事故歴・状態の説明のうち、記録で裏付けられる点と、未確認の点はどれですか？
+    - 警告灯は点いていませんか？気になる音・臭い・症状はありますか？走行距離・事故歴・状態の説明のうち、記録で裏付けられる点と、未確認の点はどれですか？
     - 購入前に第三者の専門家へ点検を依頼し、指摘事項と未確認事項を記録できますか？
     - 書面の支払総額・保証・売買条件には何が含まれ、確認が必要な費用や条件はどれですか？
 - id: symptom
