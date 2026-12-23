@@ -6,7 +6,7 @@ description: Where to enter the chassis number of a car sold in Japan to see its
 
 **English** | [日本語](./recall-lookups.ja.md) | [Español](./recall-lookups.es.md)
 
-A recall notice tells which cars it can cover. Whether a repair is still open on one particular car is shown only by the maker's lookup with the chassis number (車台番号). Before you buy a used car, do this first.
+A recall notice tells which cars it can cover. Whether a repair is still open on one particular car is shown by the maker's lookup with the chassis number (車台番号). Before you buy a used car, do this first.
 
 1. **Get the chassis number.** It stands on the registration certificate (車検証). If the seller does not want to hand it out, ask to do the lookup together.
 2. **Open the lookup of the brand on the certificate (車名).** The brand counts, not the company that built the car: Suzuki's lookup, for example, leaves out cars of other brands.
@@ -38,20 +38,22 @@ Read on the makers' pages: 2026-12-23.
 
 The years tell from when on notices can be found; “recalls” includes improvement measures (改善対策), and “campaigns” are service campaigns (サービスキャンペーン). The last column has what appears after the repair, and how long that can take. “–” means that the maker does not say.
 
-If you cannot use the page, call the number (free of charge in Japan) with the registration certificate at hand. Most of the pages are in Japanese only. Several makers also have a small English page, but it answers only for the Takata airbag recalls.
+If you cannot use the page, call the number (free of charge in Japan) with the registration certificate at hand. Most of the pages are in Japanese only. Several makers also have a small English page, but it answers only for the Takata airbag recalls. Subaru's lookup is closed from 4:00 to 6:00 in the morning (Japan time), and Mercedes-Benz's can be closed from 2:00 to 3:00.
 
 ## How to read the answer
 
-- **実施済 (done):** the maker has the repair of this notice on record as done. Look at each notice on its own: an older one that is done does not finish a later one for the same fault. For repairs done since 2026-04-01, the makers that show this word use it in place of a mark on the car. Suzuki names some exceptions. A repair of the last weeks may not be shown yet: ask for the workshop's record.
-- **未実施 (not done):** the repair is still open. Dealers of the brand do it free of charge. Ask the seller to have it done before you take the car.
-- **Nothing found:** check the number again, because a typing error can give the same answer. The lookup also leaves out notices from before the year in the table, and sometimes a notice of the same day. So this is no proof that there is no recall. Where the table says “nothing”, a car that is not covered and a car that is already repaired get the same answer.
-- **Older repairs:** a recall repaired up to 2020-10-31 also left a sticker with the recall number, usually near the striker of the driver's door. The sticker was for recalls, not for improvement measures or service campaigns. Until March 2026 the makers also marked the car, for example with paint beside the chassis number; the drawing of each notice shows where.
+- **実施済 (done; “Completed” on Nissan's English page):** the maker has the repair of this notice on record as done. Look at each notice on its own: an older one that is done does not finish a later one for the same fault. For recalls and improvement measures repaired since 2026-04-01, the makers that show this word use it in place of a mark on the car. Suzuki and Nissan name some exceptions. A repair of the last weeks may not be shown yet: ask for the workshop's record.
+- **未実施 (not done), or a notice without 実施済:** treat the repair as open. Dealers of the brand do it free of charge. Ask the seller to have it done before you take the car.
+- **Nothing found:** check the number again, because a typing error can give the same answer, or even show another car, as Honda warns. For the Otti, Pino, Clipper and some Atlas, Nissan asks for a second try with the last seven digits. Even then it is no proof that there is no recall: the lookup leaves out notices from before the year in the table, at some makers recalls of spare parts, and sometimes a notice of the same day. Where the table says “nothing”, a car that is not covered and a car that is already repaired get the same answer.
+- **Older repairs:** a recall repaired up to 2020-10-31 also left a sticker with the recall number, usually near the striker of the driver's door. The sticker was for recalls, not for improvement measures or service campaigns. Until March 2026 the Japanese makers also marked the car, for example with paint beside the chassis number; the drawing of each notice shows where.
 
 ## If the maker is not in the table
 
-- **Several Japanese makers on one page:** the [lookup of the association of repair shops](https://www.jaspa.or.jp/portals/recallsearch/index.html) (日本自動車整備振興会連合会). Choose the maker, then enter the chassis number.
+- **UD Trucks, motorcycles, or several Japanese makers on one page:** the [lookup of the association of repair shops](https://www.jaspa.or.jp/portals/recallsearch/index.html) (日本自動車整備振興会連合会). Choose the maker, then enter the chassis number.
+- **smart:** use the lookup of Mercedes-Benz in the table.
+- **Cars that are missing even in the lookup of their own brand:** Honda names the Cherokee and the Crossroad, Horizon and Jazz that others built for it, Subaru the Bighorn, Leone Van and Traviq. Ask by phone.
 - **MINI:** its own [recall page](https://www.mini.jp/ja_JP/home/service/recall/index.html) leads to the lookup; phone 0120-971-313.
-- **Other importers:** the transport ministry keeps a [list of the makers' recall pages](https://renrakuda.mlit.go.jp/renrakuda/recall-labelinfo.html). If the brand is missing there too, ask its dealer or importer.
+- **Other importers:** the transport ministry keeps a [list of the makers' recall pages](https://renrakuda.mlit.go.jp/renrakuda/recall-labelinfo.html), among them Alpina, Bentley, Ford, GM, Porsche and Rolls-Royce. Audi, Volvo, Peugeot, Citroën, Fiat, Jeep and Renault are not in it: ask a dealer or the importer.
 - **Imported privately:** these lookups are for cars that the maker or its importer sold in Japan. Use the lookup of the country for which the car was built.
 
 To see which recalls exist for a model, use the [Vehicle Brief Builder](../tools/vehicle-brief.html) or the [ministry's search](https://renrakuda.mlit.go.jp/renrakuda/recall-search.html). The [Vehicle Recall Checker](../skills/vehicle-recall-checker/) helps to record what was checked.
