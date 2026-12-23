@@ -54,7 +54,7 @@
 
 車種別の確認には[資料の選び方](../../docs/model-reference-routing.ja.md)に従って、型式・製造年・仕向けに合う資料を参照します。[チェックリストを作るページ](../../tools/vehicle-brief.ja.html)でも質問文を作れます。資料の一致だけで故障・対象・対策完了を断定しません。
 
-**スキル単体で導入した場合：** 上の相対リンク先やデータがない場合は、[オンラインの資料の選び方](https://shoka-jp.github.io/automotive-ai-skills/docs/model-reference-routing.ja.html)または[チェックリストを作るページ](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.ja.html)を参照します。型式・製造年・元の仕向けを確認し、資料全文と現在の公式情報を読みます。資料にアクセスできない場合や一致しない場合は車種別根拠が得られないと伝え、一般的な案内にとどめます。一致は診断・リコール対象・対策完了の証明ではありません。
+**スキル単体で導入した場合：** 上の相対リンク先やデータがなく、Webページを開ける場合は、[車種別のリコール](https://shoka-jp.github.io/automotive-ai-skills/cars/README.ja.html)からその車のページを開き、そこからリンクしている資料の全文を読みます。合わせ方は[オンラインの資料の選び方](https://shoka-jp.github.io/automotive-ai-skills/docs/model-reference-routing.ja.html)にあります。日本で販売された車で、一覧にないものは、[メーカーのリコール対象検索](https://shoka-jp.github.io/automotive-ai-skills/docs/recall-lookups.ja.html)から公式ページへ案内し、車台番号は利用者がそこに入力します。[チェックリストを作るページ](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.ja.html)はブラウザーでしか動かないので、利用者に案内します。型式・製造年・元の仕向けを確認し、資料全文と現在の公式情報を読みます。資料にアクセスできない場合や一致しない場合は車種別根拠が得られないと伝え、一般的な案内にとどめます。一致は診断・リコール対象・対策完了の証明ではありません。
 
 1. **車両情報を伝える。** 年式、メーカー、車種、エンジン、トランスミッション形式、現在の走行距離。
 2. **使い方を説明する。** 年間走行距離、1回あたりの走行距離、気候、牽引の有無、路面環境 — これが標準/シビアコンディションの判定を決めます。

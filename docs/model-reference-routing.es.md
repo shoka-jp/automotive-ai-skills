@@ -38,7 +38,7 @@ Usa la salida como contexto, **lee completa la entrada seleccionada** y responde
 
 Lee `data/vehicle-profiles.yaml` y `data/known-issues/index.yaml`, y después el archivo del idioma correspondiente (inglés o japonés). Busca una coincidencia exacta de perfil o alias y de código; verifica el mercado de origen y los límites de producción. El campo `entry_windows` de un perfil indica los códigos y años a los que se aplica una referencia cuando sus filas cubren solo una parte del perfil. Si una referencia tiene varios avisos, los indica para cada número de aviso; `[]` significa que el aviso no tiene ninguna fila para este vehículo. `filed`, en el índice, es la fecha de presentación de cada aviso. Ten en cuenta también el año siguiente al último año de fabricación, como se describe arriba, e indica hasta cuándo se fabricaron los coches. No deduzcas un perfil a partir de una cadena parcial ni de otra generación. Los perfiles revisados actuales son específicos de Japón.
 
-Si la instalación contiene solo un skill independiente y esos recursos no están, explica esa limitación y pide la entrada correspondiente o usa la página enlazada de la lista de comprobación. No afirmes que una consulta local ha funcionado.
+Si la instalación contiene solo un skill independiente y esos recursos no están, explica esa limitación y, si puedes abrir páginas web, abre la página del coche en la lista de [llamadas a revisión por coche](../cars/README.md) (en inglés y japonés). Si no, pide la entrada correspondiente o indica al usuario la página enlazada de la lista de comprobación. No afirmes que una consulta local ha funcionado.
 
 ## Interpretar el resultado
 
