@@ -2,7 +2,10 @@
 
 npm test runs this file too (tests/brief-notices.test.js), because CI has no other step for it.
 """
+import contextlib
 import copy
+import datetime
+import io
 import json
 import sys
 import tempfile
@@ -195,30 +198,67 @@ class FilingDates(unittest.TestCase):
                 (issues / 'source-facts.json').write_text(json.dumps(self.facts), encoding='utf-8')
                 for lang, name in entry['files'].items():
                     (issues / name).write_text(self.texts[lang], encoding='utf-8')
-                    (issues / validate_repo.LISTS[lang]).write_text('', encoding='utf-8')
+                    (issues / validate_repo.build_entry_lists.LISTS[lang]).write_text(f'[two](./{name})', encoding='utf-8')
                 validate_repo.check_known_issues_index()
                 self.assertEqual(len(errors), expected, errors)
                 self.assertTrue(all('[two]' in error and '9002' in error for error in errors), errors)
 
-    def test_a_notice_has_the_same_title_in_its_entry_and_in_the_lists(self):
-        row = {**dict.fromkeys(validate_repo.REQUIRED_INDEX_FIELDS, 'x'), 'id': 'one', 'severity': 'major', 'evidence_type': 'recall',
-               'title': 'Car — part recall (engine may stop)', 'files': {'en': 'one.md', 'ja': 'one.ja.md'}}
-        lists = {'en': '| [Car — part recall (engine may stop)](./one.md) |', 'ja': '| [車 — 部品のリコール（エンストのおそれ）](./one.ja.md) |'}
-        for change, expected in (({}, []), ({'title': 'Car — part recall'}, ['title differs']), ({'title': 'Car', 'evidence_type': None}, []),
-                                 ({'en': '| [Car — part recall](./one.md) |'}, ['README.md: no row']), ({'ja': ''}, ['README.ja.md: no row'])):
-            with self.subTest(change), tempfile.TemporaryDirectory() as folder, mock.patch.object(validate_repo, 'ERRORS', []) as errors, \
-                    mock.patch.object(validate_repo, 'ROOT', Path(folder)):
-                issues = Path(folder) / 'data/known-issues'
-                issues.mkdir(parents=True)
-                (issues / 'index.yaml').write_text(yaml.safe_dump({'entries': [{**row, **{k: v for k, v in change.items() if k in row}}]}, allow_unicode=True), encoding='utf-8')
-                (issues / 'source-facts.json').write_text('{}', encoding='utf-8')
-                for lang, heading in (('en', '# Car — part recall (engine may stop)'), ('ja', '# 車 — 部品のリコール（エンストのおそれ）')):
-                    (issues / row['files'][lang]).write_text(heading + '\n', encoding='utf-8')
-                    (issues / validate_repo.LISTS[lang]).write_text(change.get(lang, lists[lang]), encoding='utf-8')
-                validate_repo.check_known_issues_index()
-                self.assertEqual(len(errors), len(expected), errors)
-                for error, text in zip(errors, expected):
-                    self.assertIn(text, error)
+
+class Mistakes(unittest.TestCase):
+    """CI asks contributors to run the builder, so a mistake in the data is one sentence that names the place."""
+    key = 'honda-fit-gk-gp-fuel-pump'
+
+    def changed(self, name, change):
+        read = builder.read_yaml
+
+        def changed(path):
+            data = read(path)
+            if path.name == name:
+                rows, wanted = (data['entries'], self.key) if name == 'index.yaml' else (data['profiles'], 'fit-gk-gp')
+                change(next(row for row in rows if row['id'] == wanted))
+            return data
+        return mock.patch.object(builder, 'read_yaml', changed)
+
+    def test_each_mistake_is_named(self):
+        entry, profile = 'index.yaml', 'vehicle-profiles.yaml'
+        for name, change, message in (
+                (entry, lambda row: row.update(evidence_type='rumour'), self.key + ': evidence_type is one of recall, improvement_measure, .*'),
+                (entry, lambda row: row.pop('markets'), self.key + ': markets is '),
+                (entry, lambda row: row['source_urls'].append('http://example.com'), self.key + ': .*https://.*http://example.com'),
+                (entry, lambda row: row.update(last_verified='2026-13-01'), self.key + ': last_verified .*2026-13-01'),
+                (entry, lambda row: row.pop('source_urls'), self.key + ': needs reviewed sources'),
+                (profile, lambda row: row['entry_ids'].append('honda-typo'), 'fit-gk-gp: entry_ids names honda-typo, .*index.yaml'),
+                (profile, lambda row: row.update(market='Mars'), 'fit-gk-gp: market is Japan'),
+                (profile, lambda row: row['variants'][0].update(years=[2019]), 'fit-gk-gp: .*GK3.*first and the last build year')):
+            with self.subTest(message), self.changed(name, change), self.assertRaisesRegex(AssertionError, '^' + message):
+                builder.build()
+        with self.assertRaisesRegex(AssertionError, '^one.md: the section "## Scope" is missing'):
+            builder.section('# Title\n\n## The issue\nText\n', 'Scope', 'one.md')
+
+    def test_numbers_and_dates_without_quotes_are_text(self):
+        plain = builder.build()['entries'][self.key]
+        self.assertEqual((plain['campaign_ids'], plain['filed']), (['5423'], {'5423': '2023-12-08'}))
+        date = datetime.date.fromisoformat
+        with self.changed('index.yaml', lambda row: row.update(campaign_ids=[5423], filed={5423: date('2023-12-08')}, last_verified=date(row['last_verified']))):
+            self.assertEqual(builder.build()['entries'][self.key], plain)
+
+    def test_a_file_that_is_no_yaml_is_named_with_the_line(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / 'index.yaml'
+            path.write_text('entries:\n  - make: BMW: X\n', encoding='utf-8')
+            with self.assertRaisesRegex(ValueError, r'(?s)index\.yaml: .*line 2, column 14.*make: BMW: X'):
+                builder.read_yaml(path)
+
+    def test_the_command_prints_the_sentence_and_no_traceback(self):
+        def stop():
+            raise AssertionError('one: needs reviewed sources')
+        for arguments in ([], ['--check']):
+            out = io.StringIO()
+            with mock.patch.object(builder, 'build', stop), mock.patch.object(sys, 'argv', ['build_brief_data.py', *arguments]), \
+                    mock.patch.dict('os.environ', GITHUB_ACTIONS='true'), contextlib.redirect_stdout(out), self.assertRaises(SystemExit) as stopped:
+                builder.main()
+            self.assertEqual(stopped.exception.code, 'There is a mistake in the data: one: needs reviewed sources')
+            self.assertEqual(out.getvalue(), '::error::There is a mistake in the data: one: needs reviewed sources\n')
 
 
 class SiteConfiguration(unittest.TestCase):

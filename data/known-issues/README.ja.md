@@ -14,7 +14,7 @@
 
 ## エントリの投稿方法
 
-[`TEMPLATE.ja.md`](./TEMPLATE.ja.md)(英語で書く場合は [`TEMPLATE.md`](./TEMPLATE.md))をコピーし、全セクションを埋めてPRを出してください。要件:
+[`TEMPLATE.ja.md`](./TEMPLATE.ja.md)(英語で書く場合は [`TEMPLATE.md`](./TEMPLATE.md))をコピーし、全セクションを埋めます。[`index.yaml`](./index.yaml) に行を追加し、`python scripts/build_brief_data.py` を実行してからPRを出してください。要件:
 
 - **1ファイル1問題。** 複数の問題はファイルを分けてください。
 - **範囲を正確に。** 年式、エンジン型式、仕向け。「BMWのタイミングチェーン」では広すぎ、「2015年頃以前に生産されたN20エンジン」が適切です。
@@ -30,87 +30,145 @@
 
 1台の車について知りたいときは、[車種別のリコールと購入前の確認点](../../cars/README.ja.md)が便利です（日本仕様の車を1車種1ページ）。
 
+### コミュニティ資料
+
+出典と対象範囲をまだ確認していない、以前からの資料です。手がかりとして使ってください。[購入前の確認メモ](../../tools/vehicle-brief.ja.html)では使いません。
+
 | エントリ | 対象車両 | 深刻度 |
 |---|---|---|
 | [BMW N20 タイミングチェーン](./bmw-n20-timing-chain.ja.md)([EN](./bmw-n20-timing-chain.md)) | BMW N20/N26 2.0ターボ(〜2015年頃生産) | 致命的 |
 | [トヨタ 2AZ-FE オイル消費](./toyota-2az-fe-oil-consumption.ja.md)([EN](./toyota-2az-fe-oil-consumption.md)) | 2AZ-FE 2.4L(〜2006〜2011年頃) | 重大 |
 | [スバル EJ25 ヘッドガスケット](./subaru-ej25-head-gasket.ja.md)([EN](./subaru-ej25-head-gasket.md)) | SOHC EJ25(〜1999〜2011年頃) | 重大 |
-| [ホンダ フィット・ヴェゼルのハイブリッド車（i-DCD、2014年10月までに製作） — 変速機・クラッチ・エンジンのリコール（発進できない、急に発進する、エンジンが止まるおそれ）](./honda-idcd-dct-judder.ja.md)([EN](./honda-idcd-dct-judder.md)) | 日本仕様：フィット GP5 / GP6、ヴェゼル RU3 / RU4 のハイブリッド車（2013年7月〜2014年10月製。正確な製作範囲は本文参照） | 致命的 |
 | [日産(ジヤトコ)CVT 早期故障](./nissan-jatco-cvt-failure.ja.md)([EN](./nissan-jatco-cvt-failure.md)) | ジヤトコ製CVT搭載日産車(〜2003〜2018年頃) | 重大 |
 | [トヨタ 30プリウス EGR詰まり・ヘッドガスケット](./toyota-zvw30-prius-egr-head-gasket.ja.md)([EN](./toyota-zvw30-prius-egr-head-gasket.md)) | ZVW30プリウス / 2ZR-FXE(2009〜2015年) | 重大 |
 | [マツダ FD3S 13B-REW 圧縮低下](./mazda-fd3s-13b-rew-compression-loss.ja.md)([EN](./mazda-fd3s-13b-rew-compression-loss.md)) | RX-7 FD3S(1991〜2002年、全年式) | 重大 |
 | [スバル EJ系ターボ リングランド割れ・メタル](./subaru-ej20t-ringland-bearing.ja.md)([EN](./subaru-ej20t-ringland-bearing.md)) | WRX/STI GC8/GDB/GRB、EJ255/257 | 重大 |
 | [日産 RB26 オイルポンプドライブ破損](./nissan-rb26-oil-pump-drive.ja.md)([EN](./nissan-rb26-oil-pump-drive.md)) | スカイラインGT-R BNR32/33/34 | 致命的 |
 | [日産 SR20 チェーンガイドのラトル音](./nissan-sr20det-chain-guide-rattle.ja.md)([EN](./nissan-sr20det-chain-guide-rattle.md)) | S13/S14/S15系ほか(1989〜2002年) | 軽微 |
-| [ホンダ RK系ステップワゴン 変速機の特定・振動の確認](./honda-rk-stepwgn-cvt-judder.ja.md)([EN](./honda-rk-stepwgn-cvt-judder.md)) | RK1/2/5/6（2009〜2015年、4WDは途中で5ATからCVTへ変更） | 重大（故障確認時） |
-| [トヨタ 86／スバル BRZ — バルブスプリングのリコール（走行中にエンストのおそれ）](./toyota-86-subaru-brz-valve-spring.ja.md)([EN](./toyota-86-subaru-brz-valve-spring.md)) | 日本仕様・86 ZN6／BRZ ZC6（2012〜2013年の指定製作範囲） | 致命的 |
-| [ホンダ N-BOX JF3/JF4 — 低圧燃料ポンプのリコール（走行中にエンストのおそれ）](./honda-nbox-jf3-jf4-fuel-pump.ja.md)([EN](./honda-nbox-jf3-jf4-fuel-pump.md)) | 日本仕様・JF3/JF4（2017〜2020年の指定製作範囲） | 致命的 |
-| [スズキ ワゴンR MH23S — エアコンのエバポレータの保証期間延長（冷媒漏れ・冷え不良のおそれ）](./suzuki-wagon-r-mh23s-evaporator-leak.ja.md)([EN](./suzuki-wagon-r-mh23s-evaporator-leak.md)) | 日本仕様・MH23S（2008〜2012年の指定製作範囲） | 重大 |
-| [ダイハツ タント LA600S/LA610S — ブレーキブースタの腐食のリコール（ブレーキの補助が弱まり、制動距離が延びるおそれ）](./daihatsu-tanto-la600s-brake-booster-corrosion.ja.md)([EN](./daihatsu-tanto-la600s-brake-booster-corrosion.md)) | 日本仕様・LA600S/LA610S（2013〜2016年の指定製作範囲） | 致命的 |
-| [日産 セレナ C26/FC26/NC26/FNC26 — ECOモーターのベアリングのリコール（エンジン停止・火災のおそれ）](./nissan-serena-c26-eco-motor-bearing.ja.md)([EN](./nissan-serena-c26-eco-motor-bearing.md)) | 日本仕様・C26/FC26/NC26/FNC26（2010〜2016年、型式別に異なる） | 致命的 |
-| [マツダ CX-5 KE2系（ディーゼル車） — インジェクタの密封不良とオイルストレーナの詰まりのリコール（エンジンの焼き付き・エンストのおそれ）](./mazda-cx5-ke2-injector-seal-oil-strainer.ja.md)([EN](./mazda-cx5-ke2-injector-seal-oil-strainer.md)) | 日本仕様・KE2FW/KE2AW（2012〜2016年、届出3997の不具合(1)該当車） | 致命的 |
-| [トヨタ アクア、ヴォクシー・ノア・エスクァイア・シエンタのハイブリッド車 — ブレーキアクチュエータのサービスキャンペーン（ブレーキの補助が弱まるおそれ）](./toyota-aqua-nhp10-brake-actuator.ja.md)([EN](./toyota-aqua-nhp10-brake-actuator.md)) | 日本仕様：アクアのNHP10 / NHP10H、ヴォクシー・ノア・エスクァイアのハイブリッド車のZWR80G・ZWR80W、シエンタ ハイブリッドのNHP170G（2011〜2022年製。ほかのトヨタのハイブリッド車も載っている。正確な製作範囲は本文参照） | 致命的 |
-| [トヨタ プリウス ZVW50/ZVW51/ZVW55 — 駐車ブレーキケーブルのリコール（駐車ブレーキが働かなくなるおそれ）](./toyota-prius-zvw50-parking-brake.ja.md)([EN](./toyota-prius-zvw50-parking-brake.md)) | 日本仕様：ZVW50 / ZVW51 / ZVW55（正確な製作範囲は本文参照） | 致命的 |
-| [ホンダ フィット GK3〜GK6／GP5〜GP6 — 低圧燃料ポンプのリコール（走行中にエンストのおそれ）](./honda-fit-gk-gp-fuel-pump.ja.md)([EN](./honda-fit-gk-gp-fuel-pump.md)) | 日本仕様：GK3 / GK4 / GK5 / GK6 / GP5 / GP6（正確な製作範囲は本文参照） | 致命的 |
-| [ホンダ フリード／フリード+ GB5〜GB8 — 低圧燃料ポンプのリコール（走行中にエンストのおそれ）](./honda-freed-gb5-gb8-fuel-pump.ja.md)([EN](./honda-freed-gb5-gb8-fuel-pump.md)) | 日本仕様：GB5 / GB6 / GB7 / GB8（正確な製作範囲は本文参照） | 致命的 |
-| [ホンダ ヴェゼル RU1〜RU4 — 低圧燃料ポンプのリコール（走行中にエンストのおそれ）](./honda-vezel-ru-fuel-pump.ja.md)([EN](./honda-vezel-ru-fuel-pump.md)) | 日本仕様：RU1 / RU2 / RU3 / RU4（正確な製作範囲は本文参照） | 致命的 |
-| [ホンダ N-WGN JH1〜JH4 — 低圧燃料ポンプのリコール（走行中にエンストのおそれ）](./honda-nwgn-jh-fuel-pump.ja.md)([EN](./honda-nwgn-jh-fuel-pump.md)) | 日本仕様：JH1 / JH2（2017年7〜8月製のみ）／ JH3 / JH4（2019〜2020年）（正確な製作範囲は本文参照） | 致命的 |
-| [ホンダ ステップワゴン RP1〜RP5 — 低圧燃料ポンプのリコール（走行中にエンストのおそれ）](./honda-stepwgn-rp-fuel-pump.ja.md)([EN](./honda-stepwgn-rp-fuel-pump.md)) | 日本仕様：RP1 / RP2 / RP3 / RP4 / RP5（正確な製作範囲は本文参照） | 致命的 |
-| [トヨタ シエンタ 170系 — パーキングブレーキのボルトとピラーのクリップのリコール（パーキングブレーキが使えなくなる・走行中に電動スライドドアが開くおそれ）](./toyota-sienta-170-parking-brake-pillar-clip.ja.md)([EN](./toyota-sienta-170-parking-brake-pillar-clip.md)) | 日本仕様：NSP170G / NSP172G / NCP175G / NHP170G（2015〜2021年、(2)は2019年6月まで。正確な製作範囲は本文参照） | 致命的 |
-| [スズキ スペーシア／スペーシア ベース／ハスラー — クランクプーリボルトのリコール（エンストのおそれ）](./suzuki-spacia-hustler-crank-pulley-bolt.ja.md)([EN](./suzuki-spacia-hustler-crank-pulley-bolt.md)) | 日本仕様：MK53S / MK54S / MK33V / MR52S（2019〜2020年、2022〜2025年。正確な製作範囲は本文参照） | 致命的 |
-| [スズキ スペーシア MK54S／MK94S — ボディコントロールモジュールのリコール（エンジンがかからなくなるおそれ）](./suzuki-spacia-mk54s-mk94s-body-control-module.ja.md)([EN](./suzuki-spacia-mk54s-mk94s-body-control-module.md)) | 日本仕様：MK54S / MK94S（2024年12月製のみ。正確な製作範囲は本文参照） | 重大 |
-| [スズキ スペーシア MK54S／MK94S — 全方位モニター用制御コントローラのソフトウェアのリコール（バージョン情報が基準に適合しない）](./suzuki-spacia-mk54s-mk94s-360-monitor-software.ja.md)([EN](./suzuki-spacia-mk54s-mk94s-360-monitor-software.md)) | 日本仕様：MK54S / MK94S（2024年2月製のみ。MK54Sは全方位モニター装着車。正確な製作範囲は本文参照） | 軽微 |
-| [日産 ノート e-POWER（E12）、セレナ e-POWER（C27）、キックス（P15） — ブローバイホースのリコール（走行中にモーターが止まるおそれ）](./nissan-epower-blowby-hose.ja.md)([EN](./nissan-epower-blowby-hose.md)) | 日本仕様：HE12 / SNE12 / HC27 / HFC27 / P15（2016〜2022年。正確な製作範囲は本文参照） | 致命的 |
-| [日産 セレナ e-POWER（C27） — エンジンルームハーネスのリコール（走行中にモーターが止まるおそれ）](./nissan-serena-c27-epower-engine-harness.ja.md)([EN](./nissan-serena-c27-epower-engine-harness.md)) | 日本仕様：HC27 / HFC27（e-POWER、2017〜2021年。正確な製作範囲は本文参照） | 致命的 |
-| [日産 e-POWER車・リーフ — ビークルコントロールモジュールのリコール（クルーズコントロール終了直後に意図せず加速するおそれ）](./nissan-epower-vcm-cruise-control.ja.md)([EN](./nissan-epower-vcm-cruise-control.md)) | 日本仕様：HE12 / SNE12 / E13 / SNE13 / FE13 / FSNE13 / HC27 / HFC27 / ZE1 / P15（2017〜2023年。型式・装備ごとの範囲は本文参照） | 致命的 |
-| [ホンダ N-BOX・N-WGN・N-VAN・N-ONE — 排気ガス再循環装置（EGR）のリコール（走行中にエンストのおそれ）](./honda-n-series-egr-pipe.ja.md)([EN](./honda-n-series-egr-pipe.md)) | 日本仕様：JF3 / JF4 / JF5 / JF6 / JH3 / JH4 / JJ1 / JJ2 / JG3 / JG4（2017〜2024年。正確な製作範囲は本文参照） | 致命的 |
-| [ホンダ N-BOX・フィット・フリード・N-WGN・ヴェゼル・ステップワゴンほか — 低圧燃料ポンプのリコール作業のやり直し（ガソリン漏れのおそれ）](./honda-fuel-pump-recall-rework.ja.md)([EN](./honda-fuel-pump-recall-rework.md)) | 日本仕様：JF3 / JF4 / GK3〜GK5 / GP5 / GP6 / GB5〜GB8 / JH1〜JH4 / RU1〜RU4 / RP1〜RP5 ほか（2017〜2020年。以前の燃料ポンプのリコール作業を受けた車。正確な製作範囲は本文参照） | 致命的 |
-| [ホンダ オデッセイ・N-BOX JF4・N-WGN JH4ほか — 燃料ポンプのリコール作業で異品のパッキン（満タン時に燃料漏れのおそれ）](./honda-fuel-pump-wrong-packing.ja.md)([EN](./honda-fuel-pump-wrong-packing.md)) | 日本仕様：JF4 / JH4 / RC1 / RC4 / FR4 / JJ2（2017〜2020年。以前の燃料ポンプのリコール作業を受けた車。正確な製作範囲は本文参照） | 致命的 |
-| [スバル BRZ ZC6・トヨタ 86 ZN6・XV・インプレッサ・フォレスターほか — 低圧燃料ポンプのリコール（走行中にエンストのおそれ）](./subaru-low-pressure-fuel-pump.ja.md)([EN](./subaru-low-pressure-fuel-pump.md)) | 日本仕様：ZC6 / ZN6 / GT2 / GT3 / GT6 / GT7 / GTE / GK2 / GK3 / GK6 / GK7 / SK9 / SKE / SJ5 / SJG / VM4 / VMG / BS9 / BN9 / VAG（2017〜2020年。対象の交換修理用部品が付いた古い車も含む。正確な製作範囲は本文参照） | 致命的 |
-| [ホンダ N-BOX・N-WGN・N-ONE の4WD — リヤアクスルビーム溶接部のリコール（右後輪が傾くおそれ）](./honda-n-series-rear-axle-beam.ja.md)([EN](./honda-n-series-rear-axle-beam.md)) | 日本仕様：JF6 / JH4 / JG4の四輪駆動車（2026年2〜6月製。対象の交換修理用部品13個が付いた車も含む。正確な製作範囲は本文参照） | 致命的 |
-| [三菱 eKワゴン・日産 デイズ（ハイブリッドシステム非搭載車） — オルタネータープーリーのリコール（エンジン停止・プーリー脱落のおそれ）](./mitsubishi-ek-nissan-dayz-alternator-pulley.ja.md)([EN](./mitsubishi-ek-nissan-dayz-alternator-pulley.md)) | 日本仕様：B33W / B36W / B43W / B46Wのハイブリッドシステム非搭載車（2019〜2024年。正確な製作範囲は本文参照） | 致命的 |
-| [スバル フォレスター・クロストレック・インプレッサ・XVのe-BOXER搭載車 — ベルトテンショナーのリコール（エンジンが止まり再始動できなくなるおそれ）](./subaru-e-boxer-belt-tensioner.ja.md)([EN](./subaru-e-boxer-belt-tensioner.md)) | 日本仕様：SKE / GUE / GUD / GTEのe-BOXER搭載車（2018〜2026年。2020年6月中旬より前の車は、対象の交換部品が付いた可能性のある車のみ。対象の交換部品462個が付いた車も含む。正確な製作範囲は本文参照） | 致命的 |
-| [マツダ RX-8・アテンザ・CX-7 — 交換済みの助手席エアバッグ用インフレータの再リコール（容器が壊れるおそれ）](./mazda-rx8-atenza-cx7-airbag-inflator.ja.md)([EN](./mazda-rx8-atenza-cx7-airbag-inflator.md)) | 日本仕様：SE3P / ER3P / GG3P / GG3S / GGEP / GGES / GY3W / GYEW / GH5AP / GH5AS / GH5AW / GH5FP / GH5FS / GH5FW / GHEFP / GHEFS / GHEFW（2002〜2012年。過去のリコールでタカタ製の乾燥剤入りインフレータに取り替えた車。正確な製作範囲は本文参照） | 致命的 |
-| [三菱 eKワゴン・日産 デイズ — エンジン制御プログラムのリコール2件（ブレーキの補助が弱まる・遅れるおそれ）](./mitsubishi-ek-nissan-dayz-brake-booster-vacuum.ja.md)([EN](./mitsubishi-ek-nissan-dayz-brake-booster-vacuum.md)) | 日本仕様：B33W / B36W / B43W / B46W（2019〜2020年。届出4735と4956の2件で、eK・デイズ・ルークスのほかの16型式も載っている。正確な製作範囲は本文参照） | 致命的 |
-| [トヨタ プリウス ZVW50/ZVW51/ZVW55 — エンジンルーム配線のリコール（ショートによる火災のおそれ）](./toyota-prius-zvw50-engine-wiring.ja.md)([EN](./toyota-prius-zvw50-engine-wiring.md)) | 日本仕様：ZVW50 / ZVW51 / ZVW55（2015〜2018年。プリウスPHV ZVW52とC-HR ZYX10も載っている。正確な製作範囲は本文参照） | 致命的 |
-| [日産 セレナC26系 — バックドアのガスステーのリコール（さびて破裂するおそれ）](./nissan-serena-c26-back-door-gas-stay.ja.md)([EN](./nissan-serena-c26-back-door-gas-stay.md)) | 日本仕様：セレナ C26 / FC26 / NC26 / FNC26 / HC26 / HFC26 / FPC26 / FNPC26（2010〜2016年。日産のほかの車種と、スズキ・マツダ・三菱の車も載っている。正確な製作範囲は本文参照） | 致命的 |
-| [マツダ CX-5 KE2・アテンザ GH — リアゲートのガスステーのリコール（さびて破裂するおそれ）](./mazda-cx5-atenza-gh-rear-gate-gas-stay.ja.md)([EN](./mazda-cx5-atenza-gh-rear-gate-gas-stay.md)) | 日本仕様：CX-5 KE2FW / KE2AWのディーゼル車（2012〜2015年）、アテンザ GH5AS / GH5AW / GH5FS / GH5FW / GHEFS / GHEFW（2007〜2012年）。ガソリンのCX-5、マツダのほかの車種、日産 ラフェスタも載っている。正確な製作範囲は本文参照 | 致命的 |
-| [日産 セレナC26系（アイドリングストップなし） — オルタネータープーリーのリコール（エンジン停止・火災のおそれ）](./nissan-serena-c26-alternator-pulley.ja.md)([EN](./nissan-serena-c26-alternator-pulley.md)) | 日本仕様：C26 / FC26 / NC26 / FNC26 / FPC26 / FNPC26のアイドリングストップがない車（2010〜2016年。スズキ ランディのSC26・SNC26も載っている。正確な製作範囲は本文参照） | 致命的 |
-| [マツダ RX-8 SE3P — 燃料ポンプのパイプと前輪ロアアームのボールジョイントのリコール（火災・走行不能のおそれ）](./mazda-rx8-se3p-fuel-pump-ball-joint.ja.md)([EN](./mazda-rx8-se3p-fuel-pump-ball-joint.md)) | 日本仕様：SE3P（LA-・ABA-。2003〜2008年。燃料ポンプは2008年2月製まで、ボールジョイントは2004年5月製まで。正確な製作範囲は本文参照） | 致命的 |
-| [スズキ ワゴンR MH23S（四輪駆動車） — ドライブシャフトのリコール（走れなくなる・駐車中に動き出すおそれ）](./suzuki-wagon-r-mh23s-4wd-drive-shaft.ja.md)([EN](./suzuki-wagon-r-mh23s-4wd-drive-shaft.md)) | 日本仕様：MH23Sの四輪駆動車（2008年9月〜2009年10月製。パレット・アルト・アルト ラパン・MRワゴン・Kei・セルボ、日産のモコ・ピノ、マツダのAZ-ワゴン・キャロル・スピアーノも載っている。正確な製作範囲は本文参照） | 致命的 |
-| [ホンダ N-BOX JF5/JF6 — ブレーキ制御プログラムの改善対策（始動直後にペダルが重くなるおそれ）](./honda-nbox-jf5-jf6-vsa-brake-program.ja.md)([EN](./honda-nbox-jf5-jf6-vsa-brake-program.md)) | 日本仕様：JF5 / JF6（2023年9月〜2024年11月製。対象の交換修理用部品11個が付いた車を含む。正確な製作範囲は本文参照） | 致命的 |
-| [日産 セレナ C26系 スマートシンプルハイブリッド車（HC26/HFC26） — ECOモーターのリコール（エンジン停止のおそれ）](./nissan-serena-c26-hybrid-eco-motor-bearing.ja.md)([EN](./nissan-serena-c26-hybrid-eco-motor-bearing.md)) | 日本仕様：セレナ HC26 / HFC26（2012年6月〜2016年6月製。スズキ ランディ SHC26も載っている。正確な製作範囲は本文参照） | 致命的 |
-| [マツダ RX-8 SE3P・アテンザ（四輪駆動車） — 燃料タンクのポンプリングのリコール（燃料漏れ・火災のおそれ）](./mazda-rx8-atenza-fuel-tank-pump-ring.ja.md)([EN](./mazda-rx8-atenza-fuel-tank-pump-ring.md)) | 日本仕様：RX-8 SE3P（2003〜2012年）、四輪駆動のアテンザ GG3P（2005〜2007年）・GH5AP / GH5AS / GH5AW（2008〜2012年）。リコール3916は2008年2月製までのRX-8、5013はその後のRX-8とアテンザ。正確な製作範囲は本文参照 | 致命的 |
-| [スズキ ワゴンR MH23S — エアコンのリコール（コンプレッサーの焼き付き・エンストのおそれ）](./suzuki-wagon-r-mh23s-ac-compressor-evaporator.ja.md)([EN](./suzuki-wagon-r-mh23s-ac-compressor-evaporator.md)) | 日本仕様：MH23S（2008〜2012年。届出3765は2008年9月〜2012年8月製、届出3162は2008年10月製まで。パレット・アルト ラパン、日産のルークス、マツダのAZ-ワゴン・フレアワゴンも載っている。正確な製作範囲は本文参照） | 致命的 |
-| [スズキ ワゴンR MH23S（2010年1月〜5月製） — バックドアラッチのリコール（走行中にドアが開くおそれ）](./suzuki-wagon-r-mh23s-back-door-latch.ja.md)([EN](./suzuki-wagon-r-mh23s-back-door-latch.md)) | 日本仕様：MH23S（2010年1月8日〜5月12日製のみ。アルト・パレット・アルト ラパン、日産のルークス、マツダのAZ-ワゴン・キャロルも載っている。正確な製作範囲は本文参照） | 致命的 |
-| [スズキ ワゴンR MH23S（四輪駆動車） — 後輪の車輪速センサーのリコール（ABSや速度計が働かなくなるおそれ）](./suzuki-wagon-r-mh23s-rear-wheel-speed-sensor.ja.md)([EN](./suzuki-wagon-r-mh23s-rear-wheel-speed-sensor.md)) | 日本仕様：MH23Sの四輪駆動車（2008年9月〜2010年11月製。パレット・アルト ラパン・アルト、日産のルークス、マツダのAZ-ワゴン・キャロルも載っている。正確な製作範囲は本文参照） | 重大 |
-| [マツダ RX-8 SE3P・アテンザ（GG系・GY系） — 運転席または助手席のタカタ製エアバッグのリコール（インフレータが壊れるおそれ）](./mazda-rx8-atenza-gg-gy-takata-airbags.ja.md)([EN](./mazda-rx8-atenza-gg-gy-takata-airbags.md)) | 日本仕様：RX-8 SE3P（2003〜2008年）、アテンザのGG系・GY系（2002〜2007年）。運転席は3580・3585・3769、助手席の再交換は4594・4595。これらの車のタカタ製エアバッグのリコールを一覧表にまとめている。正確な製作範囲は本文参照 | 致命的 |
-| [マツダ CX-7 ER3P・アテンザ（GH系） — 助手席のタカタ製エアバッグのリコール（インフレータが壊れるおそれ）](./mazda-cx7-atenza-gh-takata-passenger-airbag.ja.md)([EN](./mazda-cx7-atenza-gh-takata-passenger-airbag.md)) | 日本仕様：CX-7 ER3P（2006〜2009年）、アテンザのGH系（2007〜2009年）。3938と4291で、5920より前の1回目の交換。正確な製作範囲は本文参照 | 致命的 |
-| [スバル フォレスター SKE・XV GTE — リヤスタビライザーのボルトのリコール（ボルトが抜け落ち、ブラケットがまわりの部品を傷つけるおそれ）](./subaru-forester-ske-xv-gte-rear-stabilizer-bolts.ja.md)([EN](./subaru-forester-ske-xv-gte-rear-stabilizer-bolts.md)) | 日本仕様：フォレスターの5AA-SKE、XVの5AA-GTE（2018年8月〜2019年5月製。フォレスターのSK9、XVのGT3・GT7も載っている。正確な製作範囲は本文参照） | 重大 |
-| [ダイハツ タント LA600S/LA610S — 後輪ドラムブレーキの自動調整機構のリコール（働かなくなるおそれ）](./daihatsu-tanto-la600s-rear-brake-adjuster.ja.md)([EN](./daihatsu-tanto-la600s-rear-brake-adjuster.md)) | 日本仕様：LA600S・LA610S（2016年11月〜2017年5月製。ダイハツのほかの9車種と、トヨタ・スバルが売る同じ系統の車も載っている。正確な製作範囲は本文参照） | 重大 |
-| [トヨタ アクア NHP10・シエンタ ハイブリッド NHP170G（2018年製） — DC-DCコンバーターのリコール（補機バッテリーが充電されず、走れなくなるおそれ）](./toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter.ja.md)([EN](./toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter.md)) | 日本仕様：アクアのNHP10・NHP10H、シエンタ ハイブリッドのNHP170G（2018年2月〜10月製。カローラアクシオとフィールダーのNKE165、ヴィッツのNHP130、JPN TAXIも載っている。正確な製作範囲は本文参照） | 致命的 |
-| [スバル フォレスター SKE・XV GTE（2018年製） — PCVバルブのリコール（エンジンオイルが燃え、エンストするおそれ）](./subaru-forester-ske-xv-gte-pcv-valve.ja.md)([EN](./subaru-forester-ske-xv-gte-pcv-valve.md)) | 日本仕様：フォレスターの5AA-SKE、XVの5AA-GTE（2018年8月〜10月製。フォレスターのSK9も載っている。正確な製作範囲は本文参照） | 致命的 |
-| [ホンダ フィット・フリード・ヴェゼル・ステップワゴンのハイブリッド車ほか — ブレーキオペレーティングシミュレーターの改善対策（ペダルが重くなるおそれ）](./honda-brake-operating-simulator.ja.md)([EN](./honda-brake-operating-simulator.md)) | 日本仕様：フィット GP5 / GP6（2018〜2019年製）、フリード GB7 / GB8（2018〜2022年製）、ヴェゼル RU3 / RU4 とステップワゴン RP5（2018〜2021年製）。対象の交換修理用部品6,391個が付いた車を含む。届出の対象は、フィットGR系、ヴェゼルRV系、シャトル、オデッセイ、CR-V、インサイト、グレイス、ジェイド、アコード、Honda e、クラリティも（正確な製作範囲は本文参照） | 致命的 |
-| [日産 セレナ C26系 スマートシンプルハイブリッド車（HC26/HFC26） — CVTのリコール（走れなくなるおそれ）](./nissan-serena-c26-hybrid-cvt-belt.ja.md)([EN](./nissan-serena-c26-hybrid-cvt-belt.md)) | 日本仕様：セレナ HC26 / HFC26（2012年7月〜2013年12月初め製。スズキ ランディ SHC26も載っている。正確な製作範囲は本文参照） | 致命的 |
-| [日産 セレナC26系 — 燃料装置のリコール（燃料漏れ、厳しい寒さでエンストのおそれ）](./nissan-serena-c26-fuel-sensor-pump.ja.md)([EN](./nissan-serena-c26-fuel-sensor-pump.md)) | 日本仕様：セレナ C26 / FC26 / NC26 / FNC26 / HC26 / HFC26（2010年11月〜2014年10月製。FC26は2012年6月まで、HC26とHFC26は2012年7月から。ジューク、エクストレイル、スズキ ランディも載っている。正確な製作範囲は本文参照） | 致命的 |
-| [ホンダ ステップワゴン・フィット・ヴェゼル・シビック（2019年8月〜9月製作） — 後席シートベルトのリコール（ベルトがロックしないおそれ）](./honda-rear-seat-belt-retractor.ja.md)([EN](./honda-rear-seat-belt-retractor.md)) | 日本仕様：ステップワゴン RP1〜RP5、フィット GK3〜GK6 / GP5 / GP6、ヴェゼル RU1〜RU4、シビック FC1（2019年8月22日〜9月13日製。正確な製作範囲は本文参照） | 致命的 |
-| [ホンダ ステップワゴン（RK系・RP系）・N-BOX+ — テールゲートを支えるステーの改善対策（後ろのドアが突然下がるおそれ）](./honda-stepwgn-nbox-plus-tailgate-stay.ja.md)([EN](./honda-stepwgn-nbox-plus-tailgate-stay.md)) | 日本仕様：ステップワゴン RK1〜RK7（2009〜2015年製）と RP1〜RP5（2015〜2018年製）、N-BOX+ JF1 / JF2（2012〜2017年製）。614は、2016年11月14日〜2018年8月22日に作られた RP1〜RP5 だけ（正確な製作範囲は本文参照） | 致命的 |
-| [日産 セレナ C26系・ノート E12（2013年7月〜11月製作）ほか — エンジンのスタートボタンのリコール（走行中にエンジンが止まるおそれ）](./nissan-serena-c26-note-e12-start-button.ja.md)([EN](./nissan-serena-c26-note-e12-start-button.md)) | 日本仕様：セレナ C26 / NC26 / FNC26 / HC26 / HFC26、ノート E12 / NE12（2013年7月5日〜11月13日製）。ジューク、マーチ、キューブ、シルフィ、NV350キャラバン、リーフ、ラティオ、スズキ ランディも載っている（全体で2013年6月14日〜2014年4月10日製。正確な製作範囲は本文参照） | 致命的 |
-| [ホンダ ステップワゴン RP1〜RP4・フリード GB5/GB6 — ブレーキマスターシリンダーのリコール（止まるまでの距離が延びるおそれ）](./honda-stepwgn-freed-brake-master-cylinder.ja.md)([EN](./honda-stepwgn-freed-brake-master-cylinder.md)) | 日本仕様：ステップワゴン RP1 / RP2 / RP3 / RP4（2015年4月1日〜2017年8月10日製）、フリード・フリード+ GB5 / GB6（2016年8月3日〜2018年2月19日製。正確な製作範囲は本文参照） | 致命的 |
-| [ホンダ フィット・ヴェゼル・フリードのハイブリッド車（i-DCD） — 1速のサービスキャンペーンとクラッチの保証期間延長（発進できなくなるおそれ）](./honda-idcd-first-gear-clutch.ja.md)([EN](./honda-idcd-first-gear-clutch.md)) | 日本仕様：フィット GP5 / GP6（2013年8月〜2017年11月製）、ヴェゼル RU3 / RU4（2013年12月〜2018年1月製）、フリード GB7 / GB8（2016年9月〜2017年11月製、クラッチの保証期間延長のみ）。シャトル・グレイス・ジェイドも対象（正確な製作範囲は本文参照） | 重大 |
-| [トヨタ シエンタ ハイブリッド NHP170G — カウルルーバーのリコール（激しい雨で水が入り、エンジンが壊れるおそれ）](./toyota-sienta-nhp170g-cowl-louver-water.ja.md)([EN](./toyota-sienta-nhp170g-cowl-louver-water.md)) | 日本仕様：シエンタ ハイブリッドのNHP170G（5131は2015年5月〜2022年3月製、その前の4521は2018年9月製まで。正確な製作範囲は本文参照） | 致命的 |
-| [スバル BRZ ZC6・インプレッサ GVB・WRX VAB/VAG — リヤスポイラーのボルトのリコール（スポイラーが外れるおそれ）](./subaru-brz-zc6-rear-spoiler-bolts.ja.md)([EN](./subaru-brz-zc6-rear-spoiler-bolts.md)) | 日本仕様：BRZのZC6（2013年10月〜2014年4月製と、部品として出荷されたドライカーボン製リヤスポイラーを付けた各年式。インプレッサのGVB、WRXのVAB・VAGも載っている。正確な製作範囲は本文参照） | 致命的 |
-| [トヨタ ヴォクシー・ノア・エスクァイア 80系 — 低圧燃料ポンプのリコール（走行中にエンストするおそれ）](./toyota-voxy-noah-esquire-80-fuel-pump.ja.md)([EN](./toyota-voxy-noah-esquire-80-fuel-pump.md)) | 日本仕様：ZRR80G・ZRR80W・ZRR85G・ZRR85W・ZWR80G・ZWR80W（2014年9月〜12月製と2017〜2019年製。対象の交換修理用ポンプが付いた、ほかの年の車も含む。アルファード、ヴェルファイア、クラウンなども載っている。正確な製作範囲は本文参照） | 致命的 |
-| [トヨタ ヴォクシー・ノア・エスクァイア 80系 — ハイブリッド車の燃料ポンプと前席のリコール（エンストや、走行中に背もたれが倒れるおそれ）](./toyota-voxy-noah-esquire-80-hybrid-pump-front-seats.ja.md)([EN](./toyota-voxy-noah-esquire-80-hybrid-pump-front-seats.md)) | 日本仕様：ハイブリッド車のZWR80G・ZWR80W（2013〜2018年製、燃料ポンプ）と、80系の6型式（2017年4月〜2018年5月製、前席）。アルファードとヴェルファイアのハイブリッド車も載っている。正確な製作範囲は本文参照 | 致命的 |
-| [トヨタ ヴォクシー・ノア・エスクァイア・シエンタ・プリウス（2015年製） — エアバッグのセンサーのリコール（エアバッグが正常に作動しないおそれ）](./toyota-voxy-noah-sienta-prius-airbag-sensors.ja.md)([EN](./toyota-voxy-noah-sienta-prius-airbag-sensors.md)) | 日本仕様：ヴォクシー・ノア・エスクァイアのZRR80G・ZRR80W・ZRR85G・ZRR85W・ZWR80G、シエンタのNHP170G・NSP170G・NSP172G・NCP175G、プリウスのZVW50・ZVW51・ZVW55（2015年5月〜12月製。4264はシエンタだけ。アルファード、ヴェルファイア、プロボックス、サクシード、レクサスも載っている。正確な製作範囲は本文参照） | 致命的 |
-| [トヨタ アクア、ヴォクシー・ノア・エスクァイア・シエンタのハイブリッド車（2020〜2021年製） — 電力変換モジュールのリコール（一時的に動力を失うおそれ）](./toyota-aqua-voxy-sienta-hybrid-power-module.ja.md)([EN](./toyota-aqua-voxy-sienta-hybrid-power-module.md)) | 日本仕様：アクアのNHP10（Lグレード）、ヴォクシー・ノア・エスクァイアのハイブリッド車のZWR80G・ZWR80W、シエンタ ハイブリッドのNHP170G（2020年12月〜2021年4月製。プロボックスのハイブリッド車、JPN TAXI、プリウスα、レクサス CT200h、ダイハツ メビウスも載っている。正確な製作範囲は本文参照） | 致命的 |
-| [トヨタ ヴォクシー・ノア・エスクァイア 80系のガソリン車（2019年8月〜9月製） — 後席シートベルトのリコール（ベルトがロックしないおそれ）](./toyota-voxy-noah-esquire-80-rear-seat-belts.ja.md)([EN](./toyota-voxy-noah-esquire-80-rear-seat-belts.md)) | 日本仕様：ZRR80G・ZRR80W・ZRR85G・ZRR85W（2019年8月21日〜9月9日製。アルファード、ヴェルファイア、カムリ、コースター、ダイハツ アルティス、日野 リエッセIIも載っている。正確な製作範囲は本文参照） | 致命的 |
 
-*(この一覧は手動管理です — エントリ追加のPRでは同時にこの表にも行を追加してください。)*
+### 出典を確認した資料（メーカー別）
+
+車種名の順に並べています。製造年は、対象車全体の範囲です。型式と正確な製作期間は、各資料で確かめてください。対象の部品に交換した別の車も含む届出があります。2つのメーカーの車が対象の届出は、両方の表に載せています。
+
+<!-- Made by scripts/build_brief_data.py. Do not edit: change the entry or index.yaml, then run it again. -->
+
+[トヨタ](#トヨタ) · [日産](#日産) · [ホンダ](#ホンダ) · [マツダ](#マツダ) · [スバル](#スバル) · [スズキ](#スズキ) · [三菱](#三菱) · [ダイハツ](#ダイハツ)
+
+#### トヨタ
+
+| 車種 | 届出（届出年）と起こること |
+|---|---|
+| 86／スバル BRZ、2012〜2013年製 | リコール 4361（2018年）：[バルブスプリングのリコール（走行中にエンストのおそれ）](./toyota-86-subaru-brz-valve-spring.ja.md)([EN](./toyota-86-subaru-brz-valve-spring.md)) |
+| アクア NHP10・シエンタ ハイブリッド NHP170G（2018年製） | リコール 4522（2019年）：[DC-DCコンバーターのリコール（補機バッテリーが充電されず、走れなくなるおそれ）](./toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter.ja.md)([EN](./toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter.md)) |
+| アクア、ヴォクシー・ノア・エスクァイア・シエンタのハイブリッド車、2011〜2022年製 | サービスキャンペーン：[ブレーキアクチュエータのサービスキャンペーン（ブレーキの補助が弱まるおそれ）](./toyota-aqua-nhp10-brake-actuator.ja.md)([EN](./toyota-aqua-nhp10-brake-actuator.md)) |
+| アクア、ヴォクシー・ノア・エスクァイア・シエンタのハイブリッド車（2020〜2021年製） | リコール 4966（2021年）：[電力変換モジュールのリコール（一時的に動力を失うおそれ）](./toyota-aqua-voxy-sienta-hybrid-power-module.ja.md)([EN](./toyota-aqua-voxy-sienta-hybrid-power-module.md)) |
+| シエンタ 170系、2015〜2021年製 | リコール 5416（2023年）：[パーキングブレーキのボルトとピラーのクリップのリコール（パーキングブレーキが使えなくなる・走行中に電動スライドドアが開くおそれ）](./toyota-sienta-170-parking-brake-pillar-clip.ja.md)([EN](./toyota-sienta-170-parking-brake-pillar-clip.md)) |
+| シエンタ ハイブリッド NHP170G、2015〜2022年製 | リコール 5131（2022年）、4521（2019年）：[カウルルーバーのリコール（激しい雨で水が入り、エンジンが壊れるおそれ）](./toyota-sienta-nhp170g-cowl-louver-water.ja.md)([EN](./toyota-sienta-nhp170g-cowl-louver-water.md)) |
+| スバル BRZ ZC6・トヨタ 86 ZN6・XV・インプレッサ・フォレスターほか、2012〜2020年製 | リコール 5434（2024年）、4994（2021年）：[低圧燃料ポンプのリコール（走行中にエンストのおそれ）](./subaru-low-pressure-fuel-pump.ja.md)([EN](./subaru-low-pressure-fuel-pump.md)) |
+| プリウス ZVW50/<wbr>ZVW51/<wbr>ZVW55、2015〜2018年製 | リコール 4327（2018年）：[エンジンルーム配線のリコール（ショートによる火災のおそれ）](./toyota-prius-zvw50-engine-wiring.ja.md)([EN](./toyota-prius-zvw50-engine-wiring.md)) |
+| プリウス ZVW50/<wbr>ZVW51/<wbr>ZVW55、2015〜2016年製 | リコール 3905（2016年）：[駐車ブレーキケーブルのリコール（駐車ブレーキが働かなくなるおそれ）](./toyota-prius-zvw50-parking-brake.ja.md)([EN](./toyota-prius-zvw50-parking-brake.md)) |
+| ヴォクシー・ノア・エスクァイア 80系、2013〜2021年製 | リコール 5404（2023年）、4830・4683（2020年）：[低圧燃料ポンプのリコール（走行中にエンストするおそれ）](./toyota-voxy-noah-esquire-80-fuel-pump.ja.md)([EN](./toyota-voxy-noah-esquire-80-fuel-pump.md)) |
+| ヴォクシー・ノア・エスクァイア 80系、2013〜2018年製 | リコール 4567（2019年）：[ハイブリッド車の燃料ポンプと前席のリコール（エンストや、走行中に背もたれが倒れるおそれ）](./toyota-voxy-noah-esquire-80-hybrid-pump-front-seats.ja.md)([EN](./toyota-voxy-noah-esquire-80-hybrid-pump-front-seats.md)) |
+| ヴォクシー・ノア・エスクァイア 80系のガソリン車（2019年8月〜9月製） | リコール 4625（2019年）：[後席シートベルトのリコール（ベルトがロックしないおそれ）](./toyota-voxy-noah-esquire-80-rear-seat-belts.ja.md)([EN](./toyota-voxy-noah-esquire-80-rear-seat-belts.md)) |
+| ヴォクシー・ノア・エスクァイア・シエンタ・プリウス（2015年製） | リコール 4264・4185（2018年）：[エアバッグのセンサーのリコール（エアバッグが正常に作動しないおそれ）](./toyota-voxy-noah-sienta-prius-airbag-sensors.ja.md)([EN](./toyota-voxy-noah-sienta-prius-airbag-sensors.md)) |
+
+#### 日産
+
+| 車種 | 届出（届出年）と起こること |
+|---|---|
+| e-POWER車・リーフ、2017〜2023年製 | リコール 5352（2023年）：[ビークルコントロールモジュールのリコール（クルーズコントロール終了直後に意図せず加速するおそれ）](./nissan-epower-vcm-cruise-control.ja.md)([EN](./nissan-epower-vcm-cruise-control.md)) |
+| セレナ C26/<wbr>FC26/<wbr>NC26/<wbr>FNC26、2010〜2016年製 | リコール 5268（2023年）：[ECOモーターのベアリングのリコール（エンジン停止・火災のおそれ）](./nissan-serena-c26-eco-motor-bearing.ja.md)([EN](./nissan-serena-c26-eco-motor-bearing.md)) |
+| セレナ C26系 スマートシンプルハイブリッド車（HC26/<wbr>HFC26）、2012〜2016年製 | リコール 5269（2023年）：[ECOモーターのリコール（エンジン停止のおそれ）](./nissan-serena-c26-hybrid-eco-motor-bearing.ja.md)([EN](./nissan-serena-c26-hybrid-eco-motor-bearing.md)) |
+| セレナ C26系 スマートシンプルハイブリッド車（HC26/<wbr>HFC26）、2012〜2013年製 | リコール 4770（2020年）：[CVTのリコール（走れなくなるおそれ）](./nissan-serena-c26-hybrid-cvt-belt.ja.md)([EN](./nissan-serena-c26-hybrid-cvt-belt.md)) |
+| セレナ C26系・ノート E12（2013年7月〜11月製作）ほか | リコール 3595（2015年）：[エンジンのスタートボタンのリコール（走行中にエンジンが止まるおそれ）](./nissan-serena-c26-note-e12-start-button.ja.md)([EN](./nissan-serena-c26-note-e12-start-button.md)) |
+| セレナ e-POWER（C27）、2017〜2021年製 | リコール 5351（2023年）：[エンジンルームハーネスのリコール（走行中にモーターが止まるおそれ）](./nissan-serena-c27-epower-engine-harness.ja.md)([EN](./nissan-serena-c27-epower-engine-harness.md)) |
+| セレナC26系、2010〜2016年製 | リコール 3803（2016年）：[バックドアのガスステーのリコール（さびて破裂するおそれ）](./nissan-serena-c26-back-door-gas-stay.ja.md)([EN](./nissan-serena-c26-back-door-gas-stay.md)) |
+| セレナC26系、2010〜2014年製 | リコール 3476（2014年）、3248（2013年）、2897（2012年）：[燃料装置のリコール（燃料漏れ、厳しい寒さでエンストのおそれ）](./nissan-serena-c26-fuel-sensor-pump.ja.md)([EN](./nissan-serena-c26-fuel-sensor-pump.md)) |
+| セレナC26系（アイドリングストップなし）、2010〜2016年製 | リコール 5379（2023年）：[オルタネータープーリーのリコール（エンジン停止・火災のおそれ）](./nissan-serena-c26-alternator-pulley.ja.md)([EN](./nissan-serena-c26-alternator-pulley.md)) |
+| ノート e-POWER（E12）、セレナ e-POWER（C27）、キックス（P15）、2016〜2022年製 | リコール 5350（2023年）：[ブローバイホースのリコール（走行中にモーターが止まるおそれ）](./nissan-epower-blowby-hose.ja.md)([EN](./nissan-epower-blowby-hose.md)) |
+| 三菱 eKワゴン・日産 デイズ、2019〜2020年製 | リコール 4956（2021年）、4735（2020年）：[エンジン制御プログラムのリコール2件（ブレーキの補助が弱まる・遅れるおそれ）](./mitsubishi-ek-nissan-dayz-brake-booster-vacuum.ja.md)([EN](./mitsubishi-ek-nissan-dayz-brake-booster-vacuum.md)) |
+| 三菱 eKワゴン・日産 デイズ（ハイブリッドシステム非搭載車）、2019〜2024年製 | リコール 5912（2026年）：[オルタネータープーリーのリコール（エンジン停止・プーリー脱落のおそれ）](./mitsubishi-ek-nissan-dayz-alternator-pulley.ja.md)([EN](./mitsubishi-ek-nissan-dayz-alternator-pulley.md)) |
+
+#### ホンダ
+
+| 車種 | 届出（届出年）と起こること |
+|---|---|
+| N-BOX JF3/<wbr>JF4、2017〜2020年製 | リコール 5423（2023年）：[低圧燃料ポンプのリコール（走行中にエンストのおそれ）](./honda-nbox-jf3-jf4-fuel-pump.ja.md)([EN](./honda-nbox-jf3-jf4-fuel-pump.md)) |
+| N-BOX JF5/<wbr>JF6、2023〜2024年製 | 改善対策 711（2025年）：[ブレーキ制御プログラムの改善対策（始動直後にペダルが重くなるおそれ）](./honda-nbox-jf5-jf6-vsa-brake-program.ja.md)([EN](./honda-nbox-jf5-jf6-vsa-brake-program.md)) |
+| N-BOX・N-WGN・N-ONE の4WD、2026年製 | リコール 5927（2026年）：[リヤアクスルビーム溶接部のリコール（右後輪が傾くおそれ）](./honda-n-series-rear-axle-beam.ja.md)([EN](./honda-n-series-rear-axle-beam.md)) |
+| N-BOX・N-WGN・N-VAN・N-ONE、2017〜2024年製 | リコール 5613（2025年）：[排気ガス再循環装置（EGR）のリコール（走行中にエンストのおそれ）](./honda-n-series-egr-pipe.ja.md)([EN](./honda-n-series-egr-pipe.md)) |
+| N-BOX・フィット・フリード・N-WGN・ヴェゼル・ステップワゴンほか、2017〜2020年製 | リコール 5823（2026年）：[低圧燃料ポンプのリコール作業のやり直し（ガソリン漏れのおそれ）](./honda-fuel-pump-recall-rework.ja.md)([EN](./honda-fuel-pump-recall-rework.md)) |
+| N-WGN JH1〜JH4、2017、2019〜2020年製 | リコール 5423（2023年）：[低圧燃料ポンプのリコール（走行中にエンストのおそれ）](./honda-nwgn-jh-fuel-pump.ja.md)([EN](./honda-nwgn-jh-fuel-pump.md)) |
+| オデッセイ・N-BOX JF4・N-WGN JH4ほか、2017〜2020年製 | リコール 5667（2025年）：[燃料ポンプのリコール作業で異品のパッキン（満タン時に燃料漏れのおそれ）](./honda-fuel-pump-wrong-packing.ja.md)([EN](./honda-fuel-pump-wrong-packing.md)) |
+| ステップワゴン RK系、2009〜2015年製 | メーカー資料：[振動の診断前に変速機を特定する](./honda-rk-stepwgn-cvt-judder.ja.md)([EN](./honda-rk-stepwgn-cvt-judder.md)) |
+| ステップワゴン RP1〜RP4・フリード GB5/<wbr>GB6、2015〜2018年製 | リコール 4274（2018年）：[ブレーキマスターシリンダーのリコール（止まるまでの距離が延びるおそれ）](./honda-stepwgn-freed-brake-master-cylinder.ja.md)([EN](./honda-stepwgn-freed-brake-master-cylinder.md)) |
+| ステップワゴン RP1〜RP5、2017〜2019年製 | リコール 5423（2023年）：[低圧燃料ポンプのリコール（走行中にエンストのおそれ）](./honda-stepwgn-rp-fuel-pump.ja.md)([EN](./honda-stepwgn-rp-fuel-pump.md)) |
+| ステップワゴン・フィット・ヴェゼル・シビック（2019年8月〜9月製作） | リコール 4755（2020年）：[後席シートベルトのリコール（ベルトがロックしないおそれ）](./honda-rear-seat-belt-retractor.ja.md)([EN](./honda-rear-seat-belt-retractor.md)) |
+| ステップワゴン（RK系・RP系）・N-BOX+、2009〜2018年製 | 改善対策 614（2021年）、558（2018年）：[テールゲートを支えるステーの改善対策（後ろのドアが突然下がるおそれ）](./honda-stepwgn-nbox-plus-tailgate-stay.ja.md)([EN](./honda-stepwgn-nbox-plus-tailgate-stay.md)) |
+| フィット GK3〜GK6／GP5〜GP6、2017〜2019年製 | リコール 5423（2023年）：[低圧燃料ポンプのリコール（走行中にエンストのおそれ）](./honda-fit-gk-gp-fuel-pump.ja.md)([EN](./honda-fit-gk-gp-fuel-pump.md)) |
+| フィット・フリード・ヴェゼル・ステップワゴンのハイブリッド車ほか、2018〜2022年製 | 改善対策 693（2024年）、683・684・661・662（2023年）：[ブレーキオペレーティングシミュレーターの改善対策（ペダルが重くなるおそれ）](./honda-brake-operating-simulator.ja.md)([EN](./honda-brake-operating-simulator.md)) |
+| フィット・ヴェゼルのハイブリッド車（i-DCD、2014年10月までに製作） | リコール 3630（2015年）、3457・3391・3312（2014年）、3278・3254（2013年）：[変速機・クラッチ・エンジンのリコール（発進できない、急に発進する、エンジンが止まるおそれ）](./honda-idcd-dct-judder.ja.md)([EN](./honda-idcd-dct-judder.md)) |
+| フィット・ヴェゼル・フリードのハイブリッド車（i-DCD）、2013〜2018年製 | サービスキャンペーン：[1速のサービスキャンペーンとクラッチの保証期間延長（発進できなくなるおそれ）](./honda-idcd-first-gear-clutch.ja.md)([EN](./honda-idcd-first-gear-clutch.md)) |
+| フリード／フリード+ GB5〜GB8、2017〜2019年製 | リコール 5423（2023年）：[低圧燃料ポンプのリコール（走行中にエンストのおそれ）](./honda-freed-gb5-gb8-fuel-pump.ja.md)([EN](./honda-freed-gb5-gb8-fuel-pump.md)) |
+| ヴェゼル RU1〜RU4、2017〜2019年製 | リコール 5423（2023年）：[低圧燃料ポンプのリコール（走行中にエンストのおそれ）](./honda-vezel-ru-fuel-pump.ja.md)([EN](./honda-vezel-ru-fuel-pump.md)) |
+
+#### マツダ
+
+| 車種 | 届出（届出年）と起こること |
+|---|---|
+| CX-5 KE2・アテンザ GH、2007〜2015年製 | リコール 3877（2016年）：[リアゲートのガスステーのリコール（さびて破裂するおそれ）](./mazda-cx5-atenza-gh-rear-gate-gas-stay.ja.md)([EN](./mazda-cx5-atenza-gh-rear-gate-gas-stay.md)) |
+| CX-5 KE2系（ディーゼル車）、2012〜2016年製 | リコール 3997（2017年）：[インジェクタの密封不良とオイルストレーナの詰まりのリコール（エンジンの焼き付き・エンストのおそれ）](./mazda-cx5-ke2-injector-seal-oil-strainer.ja.md)([EN](./mazda-cx5-ke2-injector-seal-oil-strainer.md)) |
+| CX-7 ER3P・アテンザ（GH系）、2006〜2009年製 | リコール 4291（2018年）、3938（2016年）：[助手席のタカタ製エアバッグのリコール（インフレータが壊れるおそれ）](./mazda-cx7-atenza-gh-takata-passenger-airbag.ja.md)([EN](./mazda-cx7-atenza-gh-takata-passenger-airbag.md)) |
+| RX-8 SE3P、2003〜2008年製 | リコール 4045（2017年）：[燃料ポンプのパイプと前輪ロアアームのボールジョイントのリコール（火災・走行不能のおそれ）](./mazda-rx8-se3p-fuel-pump-ball-joint.ja.md)([EN](./mazda-rx8-se3p-fuel-pump-ball-joint.md)) |
+| RX-8 SE3P・アテンザ（GG系・GY系）、2002〜2008年製 | リコール 4594・4595（2019年）、3769（2016年）、3585・3580（2015年）：[運転席または助手席のタカタ製エアバッグのリコール（インフレータが壊れるおそれ）](./mazda-rx8-atenza-gg-gy-takata-airbags.ja.md)([EN](./mazda-rx8-atenza-gg-gy-takata-airbags.md)) |
+| RX-8 SE3P・アテンザ（四輪駆動車）、2003〜2012年製 | リコール 5013（2021年）、3916（2016年）：[燃料タンクのポンプリングのリコール（燃料漏れ・火災のおそれ）](./mazda-rx8-atenza-fuel-tank-pump-ring.ja.md)([EN](./mazda-rx8-atenza-fuel-tank-pump-ring.md)) |
+| RX-8・アテンザ・CX-7、2002〜2012年製 | リコール 5920（2026年）：[交換済みの助手席エアバッグ用インフレータの再リコール（容器が壊れるおそれ）](./mazda-rx8-atenza-cx7-airbag-inflator.ja.md)([EN](./mazda-rx8-atenza-cx7-airbag-inflator.md)) |
+
+#### スバル
+
+| 車種 | 届出（届出年）と起こること |
+|---|---|
+| BRZ ZC6・インプレッサ GVB・WRX VAB/<wbr>VAG、2012〜2020年製 | リコール 5376（2023年）：[リヤスポイラーのボルトのリコール（スポイラーが外れるおそれ）](./subaru-brz-zc6-rear-spoiler-bolts.ja.md)([EN](./subaru-brz-zc6-rear-spoiler-bolts.md)) |
+| BRZ ZC6・トヨタ 86 ZN6・XV・インプレッサ・フォレスターほか、2012〜2020年製 | リコール 5434（2024年）、4994（2021年）：[低圧燃料ポンプのリコール（走行中にエンストのおそれ）](./subaru-low-pressure-fuel-pump.ja.md)([EN](./subaru-low-pressure-fuel-pump.md)) |
+| トヨタ 86／スバル BRZ、2012〜2013年製 | リコール 4361（2018年）：[バルブスプリングのリコール（走行中にエンストのおそれ）](./toyota-86-subaru-brz-valve-spring.ja.md)([EN](./toyota-86-subaru-brz-valve-spring.md)) |
+| フォレスター SKE・XV GTE、2018〜2019年製 | リコール 4937（2021年）：[リヤスタビライザーのボルトのリコール（ボルトが抜け落ち、ブラケットがまわりの部品を傷つけるおそれ）](./subaru-forester-ske-xv-gte-rear-stabilizer-bolts.ja.md)([EN](./subaru-forester-ske-xv-gte-rear-stabilizer-bolts.md)) |
+| フォレスター SKE・XV GTE（2018年製） | リコール 4612（2019年）：[PCVバルブのリコール（エンジンオイルが燃え、エンストするおそれ）](./subaru-forester-ske-xv-gte-pcv-valve.ja.md)([EN](./subaru-forester-ske-xv-gte-pcv-valve.md)) |
+| フォレスター・クロストレック・インプレッサ・XVのe-BOXER搭載車、2018〜2026年製 | リコール 5910（2026年）：[ベルトテンショナーのリコール（エンジンが止まり再始動できなくなるおそれ）](./subaru-e-boxer-belt-tensioner.ja.md)([EN](./subaru-e-boxer-belt-tensioner.md)) |
+
+#### スズキ
+
+| 車種 | 届出（届出年）と起こること |
+|---|---|
+| スペーシア MK54S／MK94S、2024年製 | リコール 5635（2025年）：[ボディコントロールモジュールのリコール（エンジンがかからなくなるおそれ）](./suzuki-spacia-mk54s-mk94s-body-control-module.ja.md)([EN](./suzuki-spacia-mk54s-mk94s-body-control-module.md)) |
+| スペーシア MK54S／MK94S、2024年製 | リコール 5491（2024年）：[全方位モニター用制御コントローラのソフトウェアのリコール（バージョン情報が基準に適合しない）](./suzuki-spacia-mk54s-mk94s-360-monitor-software.ja.md)([EN](./suzuki-spacia-mk54s-mk94s-360-monitor-software.md)) |
+| スペーシア／スペーシア ベース／ハスラー、2019〜2020、2022〜2025年製 | リコール 5843（2026年）：[クランクプーリボルトのリコール（エンストのおそれ）](./suzuki-spacia-hustler-crank-pulley-bolt.ja.md)([EN](./suzuki-spacia-hustler-crank-pulley-bolt.md)) |
+| ワゴンR MH23S、2008〜2012年製 | リコール 3765（2016年）、3162（2013年）：[エアコンのリコール（コンプレッサーの焼き付き・エンストのおそれ）](./suzuki-wagon-r-mh23s-ac-compressor-evaporator.ja.md)([EN](./suzuki-wagon-r-mh23s-ac-compressor-evaporator.md)) |
+| ワゴンR MH23S、2008〜2012年製 | 保証期間延長：[エアコンのエバポレータの保証期間延長（冷媒漏れ・冷え不良のおそれ）](./suzuki-wagon-r-mh23s-evaporator-leak.ja.md)([EN](./suzuki-wagon-r-mh23s-evaporator-leak.md)) |
+| ワゴンR MH23S（2010年1月〜5月製） | リコール 2673（2010年）：[バックドアラッチのリコール（走行中にドアが開くおそれ）](./suzuki-wagon-r-mh23s-back-door-latch.ja.md)([EN](./suzuki-wagon-r-mh23s-back-door-latch.md)) |
+| ワゴンR MH23S（四輪駆動車）、2008〜2010年製 | リコール 4154（2018年）：[後輪の車輪速センサーのリコール（ABSや速度計が働かなくなるおそれ）](./suzuki-wagon-r-mh23s-rear-wheel-speed-sensor.ja.md)([EN](./suzuki-wagon-r-mh23s-rear-wheel-speed-sensor.md)) |
+| ワゴンR MH23S（四輪駆動車）、2008〜2009年製 | リコール 3992（2017年）：[ドライブシャフトのリコール（走れなくなる・駐車中に動き出すおそれ）](./suzuki-wagon-r-mh23s-4wd-drive-shaft.ja.md)([EN](./suzuki-wagon-r-mh23s-4wd-drive-shaft.md)) |
+
+#### 三菱
+
+| 車種 | 届出（届出年）と起こること |
+|---|---|
+| eKワゴン・日産 デイズ、2019〜2020年製 | リコール 4956（2021年）、4735（2020年）：[エンジン制御プログラムのリコール2件（ブレーキの補助が弱まる・遅れるおそれ）](./mitsubishi-ek-nissan-dayz-brake-booster-vacuum.ja.md)([EN](./mitsubishi-ek-nissan-dayz-brake-booster-vacuum.md)) |
+| eKワゴン・日産 デイズ（ハイブリッドシステム非搭載車）、2019〜2024年製 | リコール 5912（2026年）：[オルタネータープーリーのリコール（エンジン停止・プーリー脱落のおそれ）](./mitsubishi-ek-nissan-dayz-alternator-pulley.ja.md)([EN](./mitsubishi-ek-nissan-dayz-alternator-pulley.md)) |
+
+#### ダイハツ
+
+| 車種 | 届出（届出年）と起こること |
+|---|---|
+| タント LA600S/<wbr>LA610S、2016〜2017年製 | リコール 4470（2019年）：[後輪ドラムブレーキの自動調整機構のリコール（働かなくなるおそれ）](./daihatsu-tanto-la600s-rear-brake-adjuster.ja.md)([EN](./daihatsu-tanto-la600s-rear-brake-adjuster.md)) |
+| タント LA600S/<wbr>LA610S、2013〜2016年製 | リコール 4471（2019年）：[ブレーキブースタの腐食のリコール（ブレーキの補助が弱まり、制動距離が延びるおそれ）](./daihatsu-tanto-la600s-brake-booster-corrosion.ja.md)([EN](./daihatsu-tanto-la600s-brake-booster-corrosion.md)) |
+
+<!-- End of the tables made by scripts/build_brief_data.py -->
+
+*(メーカー別の表は、`index.yaml`と各資料の見出しから自動で作ります。変更したら、表を直さずに`python scripts/build_brief_data.py`を実行してください。手で行を加えるのは、コミュニティ資料の表だけです。)*
 
 ## 機械可読インデックス
 
-[`index.yaml`](./index.yaml) は上の表を構造化メタデータ(メーカー、プラットフォーム、年式、深刻度、タグ、言語別ファイルパス)としてミラーしたもので、プログラムからの利用を想定しています — 例:特定車種のエントリだけを抽出してAIセッションに注入する、など。エントリを投稿する際は、同じPRで `index.yaml` にも追加してください。
+[`index.yaml`](./index.yaml) には、エントリごとの構造化メタデータ(メーカー、プラットフォーム、年式、深刻度、タグ、言語別ファイルパス)があります。プログラムからの利用を想定しています — 例:特定車種のエントリだけを抽出してAIセッションに注入する、など。エントリを投稿する際は、同じPRで `index.yaml` にも追加してください。`years`は製造年で書き始め、補足はその後ろに書きます（例：`2017-2020`、`2017 and 2019-2020`）。表には、車種別のページが対象にしている年（対象の部品に交換した古い車など）も合わせて載ります。`title`は英語版の見出しです。2つのメーカーの車が対象のときは、`make`に両方を書きます（例：`Toyota / Subaru`）。
 
 新規・再検証したエントリでは、`markets`（仕向け）、`evidence_type`（`recall`／`improvement_measure`／`service_campaign`／`warranty_extension`／`manufacturer_specification`）、`campaign_ids`、`source_urls`、`last_verified`（日本時間の確認日）も記録します。改善対策の番号はリコールとは別に付けられるため、`campaign_ids`には`改-`に続けて書きます。これらは任意の追加項目で、旧エントリに存在しない場合は未確認です。概要の年式だけで対象車と判定せず、本文とメーカーの個別照会を確認してください。
 

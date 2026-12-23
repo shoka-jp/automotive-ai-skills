@@ -1,4 +1,4 @@
-# Honda RK Step WGN — identify the transmission before investigating judder
+# Honda Step WGN RK — identify the transmission before investigating judder
 
 **English** | [日本語](./honda-rk-stepwgn-cvt-judder.ja.md)
 

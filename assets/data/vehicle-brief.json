@@ -6744,7 +6744,7 @@
       "filed": {},
       "localized": {
         "en": {
-          "title": "Honda RK Step WGN — identify the transmission before investigating judder",
+          "title": "Honda Step WGN RK — identify the transmission before investigating judder",
           "path": "data/known-issues/honda-rk-stepwgn-cvt-judder.html",
           "scope": "- **Vehicles:** Japan-market Step WGN RK1/RK2 and Step WGN Spada RK5/RK6, 2009–2015 generation.\n- **Engines/components:** R20A and the actual fitted transmission; model code alone does not settle every production revision.\n- **Production window:** At the October 2009 launch, FF used a torque-converter CVT and 4WD used 5AT. Revised 4WD models released on 2012-06-08 adopted CVT. Confirm the exact build variant around changeovers.\n- **Markets:** Japan; imports still require original-market identification.",
           "issue": "Judder is a symptom, not a component diagnosis. Applying a start-clutch explanation from another Honda generation can lead to the wrong fluid or repair recommendation. Establish the transmission first, then investigate using measurements and factory procedures.",
@@ -6756,7 +6756,7 @@
           ]
         },
         "ja": {
-          "title": "ホンダ RK系ステップワゴン — 振動の診断前に変速機を特定する",
+          "title": "ホンダ ステップワゴン RK系 — 振動の診断前に変速機を特定する",
           "path": "data/known-issues/honda-rk-stepwgn-cvt-judder.ja.html",
           "scope": "- **車種:** 日本仕様のステップワゴンRK1/RK2、スパーダRK5/RK6（2009〜2015年の世代）。\n- **エンジン/部位:** R20Aと実際に搭載された変速機。型式だけで生産途中の全変更まで判定できるとは限りません。\n- **生産時期:** 2009年10月発売時はFFがトルクコンバーター付きCVT、4WDが5AT。2012年6月8日発売の改良4WD車にはCVTが導入されています。切り替え時期は実車の製造情報で確認します。\n- **仕向け:** 日本。並行輸入車も元の市場の仕様を照合します。",
           "issue": "ジャダーは症状であり、故障部品の特定結果ではありません。別世代のHonda車の発進クラッチに関する説明を流用すると、フルードや修理の選択を誤る可能性があります。最初に変速機を特定し、測定結果と純正手順に基づいて調べます。",

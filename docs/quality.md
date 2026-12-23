@@ -46,7 +46,7 @@ Mistakes are possible. Every entry links its sources and gives the date they wer
 
 1. Submit a [vehicle request](https://github.com/shoka-jp/automotive-ai-skills/issues/new?template=vehicle-request.yml) or a [documented finding](https://github.com/shoka-jp/automotive-ai-skills/issues/new?template=verified-finding.yml). Remove identifying details and separate observation, diagnosis, repair and outcome.
 2. A maintainer verifies public sources, original market, exact variant and dates. A report stays unverified until reviewed; one case does not establish a failure rate.
-3. Update both language entries and the structured index. Add a profile in `data/vehicle-profiles.yaml` only when evidence supports it. When the numbers of entries or profiles change, update them on this page, the only one that quotes them, in its three languages; `python scripts/validate_repo.py` compares them with the data.
+3. Update both language entries and the structured index. Add a profile in `data/vehicle-profiles.yaml` only when evidence supports it. The tables of entries and the numbers on this page, the only one that quotes them, are not written by hand: `python scripts/build_brief_data.py` makes them in every language.
 4. Add a regression case for the mistake or boundary. Rebuild with `python scripts/build_brief_data.py` and review the actual brief.
 5. Merge after checks and document the change. Recheck outdated sources before extending coverage.
 
