@@ -503,6 +503,16 @@ try {
       await visit.locator('#result-scope button').tap();
       assert.deepEqual([await visit.locator('#concern').inputValue(), await visit.locator('#year').inputValue(), await visit.locator('#vehicle').inputValue()], ['', '', '']);
       assert.equal(await visit.evaluate(() => document.activeElement.id), 'vehicle');
+      // Whoever goes on from the sample with the own car keeps nothing made up. The year of the sample would leave out recalls.
+      await visit.locator('[data-demo=nbox]').tap();
+      await visit.fill('#year', '2018');
+      await make.tap();
+      assert.match(await visit.locator('#result-scope').textContent(), ja ? /これは見本です。/ : /This is a sample\./, 'the rest is still made up');
+      await visit.selectOption('#vehicle', 'voxy-noah-esquire-80');
+      assert.deepEqual([await visit.locator('#year').inputValue(), await visit.locator('#concern').inputValue(), await visit.locator('#market').inputValue()], ['', '', 'Japan']);
+      await make.tap();
+      assert.equal(await visit.locator('.reference-card').count(), cardsFor('voxy-noah-esquire-80', '', ''));
+      assert.doesNotMatch(await visit.locator('#output').inputValue(), ja ? /架空/ : /made up/);
 
       // 5. The order: the lookup, the recalls, the questions, the cards; then the full texts.
       await open('?vehicle=nbox&task=buy&market=Japan');

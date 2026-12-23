@@ -98,7 +98,6 @@ function assumeMarket() {
 }
 
 function stale() {
-  sample = false;
   if (!current) return;
   current = null;
   $('result').hidden = true;
@@ -311,7 +310,14 @@ function generate({ instantly = false } = {}) {
 
 form.addEventListener('submit', event => { event.preventDefault(); generate(); });
 form.addEventListener('input', () => { if (untilInput) hush(); stale(); });
-$('vehicle').addEventListener('change', () => { variants(); assumeMarket(); stale(); });
+$('vehicle').addEventListener('change', () => {
+  // Whoever goes on from a sample with another car keeps nothing made up: the year alone would leave out recalls of that car.
+  if (sample) for (const id of ['year', 'context', 'concern']) $(id).value = '';
+  sample = false;
+  variants();
+  assumeMarket();
+  stale();
+});
 $('market').addEventListener('change', () => { marketStated = true; });
 $('omit-notes').addEventListener('change', updateChecklist);
 // Without the clipboard the text is selected, and stands in the middle of the screen, to be copied by hand.
