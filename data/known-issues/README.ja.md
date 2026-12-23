@@ -81,6 +81,7 @@
 | セレナ C26系 スマートシンプルハイブリッド車（HC26/<wbr>HFC26）、2012〜2016年製 | リコール 5269（2023年）：[ECOモーターのリコール（エンジン停止のおそれ）](./nissan-serena-c26-hybrid-eco-motor-bearing.ja.md)([EN](./nissan-serena-c26-hybrid-eco-motor-bearing.md)) |
 | セレナ C26系 スマートシンプルハイブリッド車（HC26/<wbr>HFC26）、2012〜2013年製 | リコール 4770（2020年）：[CVTのリコール（走れなくなるおそれ）](./nissan-serena-c26-hybrid-cvt-belt.ja.md)([EN](./nissan-serena-c26-hybrid-cvt-belt.md)) |
 | セレナ C26系・ノート E12（2013年7月〜11月製作）ほか | リコール 3595（2015年）：[エンジンのスタートボタンのリコール（走行中にエンジンが止まるおそれ）](./nissan-serena-c26-note-e12-start-button.ja.md)([EN](./nissan-serena-c26-note-e12-start-button.md)) |
+| セレナ C26系（スマートシンプルハイブリッド車を除く）、2010〜2016年製 | リコール 4517（2019年）、4164（2017年）：[電源分配器のリコール（ショートによる火災のおそれ）](./nissan-serena-c26-power-distributor.ja.md)([EN](./nissan-serena-c26-power-distributor.md)) |
 | セレナ e-POWER（C27）、2017〜2021年製 | リコール 5351（2023年）：[エンジンルームハーネスのリコール（走行中にモーターが止まるおそれ）](./nissan-serena-c27-epower-engine-harness.ja.md)([EN](./nissan-serena-c27-epower-engine-harness.md)) |
 | セレナC26系、2010〜2016年製 | リコール 3803（2016年）：[バックドアのガスステーのリコール（さびて破裂するおそれ）](./nissan-serena-c26-back-door-gas-stay.ja.md)([EN](./nissan-serena-c26-back-door-gas-stay.md)) |
 | セレナC26系、2010〜2014年製 | リコール 3476（2014年）、3248（2013年）、2897（2012年）：[燃料装置のリコール（燃料漏れ、厳しい寒さでエンストのおそれ）](./nissan-serena-c26-fuel-sensor-pump.ja.md)([EN](./nissan-serena-c26-fuel-sensor-pump.md)) |

@@ -33,7 +33,7 @@ MLIT's table lists 240 reported defects and no accidents at the time of filing (
 
 ## Buyer checklist
 
-- Enter the chassis number in Subaru's recall lookup. According to the notice, a completed car is shown there as "実施済" (done). This recall leaves no mark on the car: since 2026-04-01, Subaru uses the lookup instead. A finished repair can take two weeks or more to appear there.
+- Enter the chassis number in Subaru's recall lookup and look for recall 5910. Since 2026-04-01, finished repairs are shown there as "実施済" (done); this recall leaves no mark on the car. A finished repair can take two weeks or more to appear.
 - Ask for the dealer record of recall 5910 and check that it shows a replaced belt tensioner. A new belt alone does not show that the improved tensioner was fitted.
 - Confirm the type on the inspection certificate: 5AA-SKE, 5AA-GUE, 5AA-GUD or 5AA-GTE. A chassis number inside a range is not proof that the car is covered. Of the Forester SKE and XV GTE built before mid-June 2020, the notice lists only 1,651 identified cars; others can still be covered if an affected tensioner was fitted later as a replacement part.
 - If the car's belt tensioner was replaced from June 2020 on, ask the dealer whether part 23769AA090 was used. Such a car can be covered even though it is outside the listed ranges.

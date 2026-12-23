@@ -36,7 +36,7 @@ The pages read for this entry give no number of defects or accidents. The totals
 
 ## Buyer checklist
 
-- First, enter the chassis number in Toyota's recall lookup and look for recall 4567. If it is open, the work is free. This project's advice: have it done before you rely on the car.
+- Enter the chassis number in Toyota's recall lookup and look for recall 4567. The repair is free. This project's advice: have an open recall done before you rely on the car.
 - Type and build date show which repair the car needs under recall 4567. Hybrids (ZWR80G, ZWR80W) built from December 2013 to July 2018 get a new fuel pump. Petrol cars and hybrids built from April 2017 to May 2018 get an extra part in both front seats. A hybrid from those months needs both.
 - Ask for the dealer record. It should name recall 4567 and say what was done. For a hybrid built from April 2017 to May 2018, it must name the fuel pump and the front seats.
 - With the car parked, recline both front seats and put them up again a few times. The lever must go back by itself, and the backrest must hold when you lean on it. This project's advice: if one of them does not, do not drive the car until a dealer has repaired the seat.

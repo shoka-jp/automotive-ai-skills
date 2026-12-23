@@ -33,10 +33,11 @@ Neither the campaign population nor the vehicle's mileage establishes its failur
 
 ## Buyer checklist
 
-- Confirm the generation and build date first: a JH1/JH2 is a candidate only if built in July–August 2017, a JH3/JH4 only if built from July 2019 to February 2020.
+- Enter the chassis number in Honda's recall lookup and look for recall 5423. A repair done since 2026-04-01 is shown there as "実施済" (done).
+- Confirm the generation and build date: a JH1/JH2 is a candidate only if built in July–August 2017, a JH3/JH4 only if built from July 2019 to February 2020.
 - For recall 5423, dealers check the fuel pump's identification mark and replace only affected pumps. Ask for the result of the check and for any replacement record.
 - Distinguish "countermeasure part identified," "replacement completed," and "not checked." A chassis-range match alone proves none of these.
-- Have the chassis number checked in Honda's recall lookup or by a dealer. A repair done since 2026-04-01 is shown in the lookup as "実施済" (done). Old parts-supply announcements do not establish today's appointment or completion date.
+- A dealer can check the chassis number too. Old parts-supply announcements do not establish today's appointment or completion date.
 - For a repair before April 2026, Honda's drawing shows a mark: yellow paint above the fifth character from the front of the chassis number stamped on the car, letters included. That is the first or the second digit after the hyphen, because Honda does not say whether the hyphen counts. Other Honda recalls use the same paint above other characters, so look at which one is marked. If the lookup lists recall 5423 without "実施済" and this mark is missing, treat the recall as open until a dealer record proves the repair.
 
 ```text

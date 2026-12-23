@@ -35,7 +35,7 @@ The pages read for this entry give no number of defects or accidents. The totals
 
 ## Buyer checklist
 
-- First, enter the chassis number in Toyota's recall lookup and look for recall 4625. It concerns petrol cars built from 21 August to 9 September 2019, which can have been registered later. If it is open, the work is free. This project's advice: have it done before you take the car over.
+- Enter the chassis number in Toyota's recall lookup and look for recall 4625. The recall concerns petrol cars built from 21 August to 9 September 2019, which can have been registered later. The repair is free. This project's advice: have an open recall done before you take the car over.
 - Until recall 4625 is done, leave the rear seats empty, and do not fasten a child seat with a rear belt. This is this project's advice; Toyota's notice does not say how to use the car until then.
 - Ask for the dealer record. It should name recall 4625 and say what the check of the serial numbers showed and which belts were replaced. If no belt had to be replaced, the recall is complete as well.
 - With the car parked, pull the belt of every rear seat out with a quick jerk, also at the very back. Each one should lock. This project's advice: if one does not, do not use that seat, and have a Toyota dealer check it. A belt that locks does not show that the recall was done.

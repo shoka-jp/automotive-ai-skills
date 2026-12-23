@@ -10,6 +10,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const root = resolve(process.argv[2] || '_site');
 // The page must show one card for each reference that the selection gives; which ones these are is tested in brief.test.js.
 const data = JSON.parse(await readFile(resolve(root, 'assets/data/vehicle-brief.json'), 'utf8'));
+const carPages = JSON.parse(await readFile(new URL('../_data/cars.json', import.meta.url), 'utf8'));
 const { makers, texts } = data.recall_lookups;
 const cardsFor = (vehicle, code, year) => {
   const { length } = selectReferences(data, { vehicle, code, year, market: 'Japan', chosen: true }).references;
@@ -440,14 +441,29 @@ try {
   assert.equal(await page.locator('.shell-nav').getByRole('link', { name: 'Make a checklist', exact: true }).count(), 1);
   await page.getByRole('link', { name: japanese[1] }).click();
   await page.waitForURL(base + 'cars/README.ja.html');
-  // The contrast of small text against the page (WCAG AA needs 4.5).
+  // The contrast of small text against what is behind it (WCAG AA needs 4.5).
   const contrast = locator => locator.first().evaluate(node => {
+    let behind = node;
+    while (behind.parentElement && getComputedStyle(behind).backgroundColor === 'rgba(0, 0, 0, 0)') behind = behind.parentElement;
     const light = color => color.match(/[\d.]+/g).slice(0, 3).map(v => v / 255).map(v => v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)
       .reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
-    const [high, low] = [getComputedStyle(node).color, getComputedStyle(document.body).backgroundColor].map(light).sort((a, b) => b - a);
+    const [high, low] = [getComputedStyle(node).color, getComputedStyle(behind).backgroundColor].map(light).sort((a, b) => b - a);
     return (high + 0.05) / (low + 0.05);
   });
   const text = locator => locator.evaluateAll(nodes => nodes.map(node => node.textContent.replace(/\s+/g, ' ').trim()));
+  // The box at the top of the page of a car: the steps in the order in which one does them, and what to show the seller.
+  const boxes = {
+    en: { name: 'Check this car for recalls', steps: [/chassis number/, /maker's lookup/, /still open, call the nearest MAKER dealer/, /repair records/],
+      phone: 'By phone: ', answer: 'How to read the answer →', say: ['車台番号を教えてください。', 'リコールなどの作業記録を見せてください。'],
+      says: ['look for the recall numbers below', 'DONE means this repair is done.', 'A repair before April 2026 may not show DONE; then the record counts.',
+        'The repair is free.', 'リコールなどの作業記録を見せてください', 'is in neither, ask a dealer'],
+      delays: { over_two_weeks: 'It can take two weeks or more to appear.', about_two_weeks: 'It can take about two weeks to appear.' } },
+    ja: { name: 'この車のリコールを調べる', steps: [/車台番号/, /メーカーの検索/, /済んでいないリコールが出たら、MAKERの販売店/, /作業記録/],
+      phone: '電話で調べる場合：', answer: '結果の読み方 →', say: [],
+      says: ['下のリコールの番号を探します', '「DONE」は、その修理が済んだという意味です。', '2026年4月より前の修理は「DONE」と出ないことがあり、そのときは記録が頼りです。',
+        '修理は無料です。', 'リコールなどの作業記録を見せてください', '検索にも記録にもなければ、販売店に聞いてください'],
+      delays: { over_two_weeks: '出るまで2週間以上かかることがあります。', about_two_weeks: '出るまで約2週間かかることがあります。' } },
+  };
   for (const [lang, index, suffix] of [['en', 'cars/index.html', '.html'], ['ja', 'cars/README.ja.html', '.ja.html']]) {
     await page.goto(base + index);
     assert.ok(await fits(), index);
@@ -456,18 +472,39 @@ try {
     assert.ok(links.length >= 34 && links.every(link => link.endsWith(suffix)), index);
     for (const link of links) {
       await page.goto(link);
-      assert.ok(await fits(), link);
       assert.equal(await page.locator('html').getAttribute('lang'), lang);
       assert.ok(await page.locator('.car-notices > li').count(), link);
       assert.equal(await page.locator('h1').evaluate(node => getComputedStyle(node).textTransform), 'none', 'eK and i-DCD keep their letters');
-      // The lookup of the maker says the same as in the brief (_includes/recall-lookup.html and recallLookup() in brief-core.js).
-      const vehicle = link.split('/').pop().replace(suffix, '');
-      const { title, links: pages, phone, notes } = makeBrief(data, { vehicle, market: 'Japan', task: 'buy', lang }).lookup;
-      const expected = [title, ...pages.map(x => x.label), ...(phone ? [`${phone.label}${lang === 'ja' ? '：' : ': '}${phone.number}`] : []), ...notes];
-      assert.deepEqual((await text(page.locator('.car-lookup > p'))).slice(0, expected.length), expected, link);
-      assert.equal(await page.locator('.car-lookup a').first().getAttribute('href'), pages[0].url, link);
-      assert.equal(await page.getByRole('region', { name: title }).count(), 1, 'a screen reader names the box');
+      for (const width of [360, 390]) {
+        await page.setViewportSize({ width, height: 844 });
+        assert.ok(await fits(), `${link} at ${width} px`);
+      }
+      const vehicle = link.split('/').pop().replace(suffix, ''), { maker, work } = carPages.cars[vehicle], words = boxes[lang];
+      const box = page.getByRole('region', { name: words.name, exact: true }), steps = box.locator('ol > li');
+      assert.equal(await box.count(), 1, 'a screen reader names the box');
+      const heads = await text(steps.locator('p:first-child > strong'));
+      assert.equal(heads.length, work ? 4 : 3, `${link}: without a repair there are no records to ask for`);
+      heads.forEach((head, i) => assert.match(head, new RegExp(words.steps[i].source.replace('MAKER', maker[lang])), link));
+      assert.deepEqual(await text(box.locator('.car-say[lang=ja]')), words.say.slice(0, heads.length - 2), 'sentences in Japanese to show to the seller');
+      // The cards leave out what the box says for every notice (IN_THE_BOX in scripts/build_car_pages.py), so every box has to say it.
+      const [said] = await text(box), { delay, ...own } = makers[maker.en], done = lang === 'en' && own.done_en ? `“${own.done_en}”` : own.done; // the word on the linked page
+      for (const sentence of words.says) assert.ok(said.includes(sentence.replace('DONE', done)), `${link}: the box does not say “${sentence}”`);
+      assert.deepEqual(Object.keys(words.delays).filter(key => said.includes(words.delays[key])), delay ? [delay] : [], `${link}: how long ${done} can take, as far as the maker says it`);
+      // The second step has the link and phone number of the brief (_includes/recall-lookup.html and recallLookup() in brief-core.js).
+      const { links: [lookup], phone } = makeBrief(data, { vehicle, market: 'Japan', task: 'buy', lang }).lookup;
+      const second = await steps.nth(1).locator('a').evaluateAll(list => list.map(a => [a.textContent.replace(/\s+/g, ' ').trim(), a.getAttribute('href')]));
+      assert.deepEqual(second.slice(0, -1), [[lookup.label, lookup.url], ...(phone ? [[phone.number, `tel:${phone.number.replaceAll('-', '')}`]] : [])], link);
+      if (phone) assert.ok((await text(steps.nth(1).locator('p'))).includes(words.phone + phone.number), link);
+      assert.equal(second.at(-1)[0], words.answer);
+      assert.match(second.at(-1)[1], new RegExp(`/docs/recall-lookups${lang === 'ja' ? '\\.ja' : ''}\\.html#`), 'what an answer means stands on one page only');
+      const button = await steps.nth(1).locator('.car-button').boundingBox();
+      assert.ok(button.y + button.height <= 844, `${link}: the lookup is on the first screen of a phone`);
+      assert.equal(await box.locator(':scope > ol + p > .btn-primary').count(), 1, 'the checklist comes after the steps');
       assert.deepEqual(await page.locator('.car-lookup, .car-notices').evaluateAll(nodes => nodes.map(node => node.className.split(' ').pop())), ['car-lookup', 'car-notices'], 'the lookup comes first');
+      // A card has the line "What to check" only if its notice needs more than the box at the top, and always the link to the entry.
+      const [first, full] = lang === 'ja' ? ['確かめること：', '資料の全文 →'] : ['What to check: ', 'Full reference →'];
+      const rest = carPages.cars[vehicle].items.map(({ entry }) => carPages.entries[entry][lang].check);
+      assert.deepEqual(await text(page.locator('.car-notices > li > p:last-child')), rest.map(check => (check ? `${first}${check} ${full}` : full)), link);
     }
     await page.goto(base + 'data/known-issues/honda-idcd-dct-judder' + suffix);
     assert.equal(await page.locator('h1').evaluate(node => getComputedStyle(node).textTransform), 'none', 'also on the entries');
@@ -487,6 +524,41 @@ try {
       await back.click();
       await page.waitForURL(`${base}cars/${vehicle}${suffix}`);
     }
+  }
+  // An example question for an AI wraps on a phone, and one line above the questions tells what they are.
+  for (const [path, line] of [
+    ['data/known-issues/honda-nbox-jf3-jf4-fuel-pump.html', 'Example question for an AI (change it to fit your car):'],
+    ['data/known-issues/honda-nbox-jf3-jf4-fuel-pump.ja.html', 'AIに聞くときの例（自分の車に直して使ってください）：'],
+    ['skills/used-car-inspector/README.html', 'Example questions for an AI (change them to fit your vehicle):'],
+    ['skills/used-car-inspector/README.ja.html', 'AIに聞くときの例（自分の車や状況に合わせて直してください）：'],
+    ['skills/used-car-inspector/README.es.html', 'Preguntas de ejemplo para una IA (adáptalas a tu vehículo):'],
+  ]) {
+    await page.goto(base + path);
+    assert.ok(await fits(), path);
+    assert.deepEqual(await text(page.locator('.ask-ai')), [line], path);
+    const questions = await page.locator('.language-text pre').evaluateAll(list => list.map(pre => pre.scrollWidth <= pre.clientWidth));
+    assert.ok(questions.length && questions.every(Boolean), `${path}: nobody has to scroll a question sideways`);
+    // The other languages: large enough for a finger, easy to read, and no address beside them.
+    for (const link of await page.locator('.doc-langs a').all()) {
+      const { width, height } = await link.boundingBox();
+      assert.ok(width >= 40 && height >= 36, `${path}: ${width} x ${height}`);
+      assert.ok(await contrast(link) >= 4.5, `${path}: ${await link.textContent()}`);
+    }
+    assert.equal(await page.locator('.doc-langs a[aria-current=page]').count(), 1, path);
+    assert.equal(await page.locator('.doc-path').isVisible(), false, path);
+  }
+  // A folder tree would fall apart if it wrapped; it scrolls inside its box.
+  await page.goto(base + 'docs/skill-authoring-guide.html');
+  assert.equal(await page.locator('main.wrap-text').count(), 0);
+  // The lookups of the makers: a small phone shows the whole table, and no phone number breaks.
+  await page.setViewportSize({ width: 360, height: 640 });
+  for (const suffix of ['', '.ja', '.es']) {
+    await page.goto(`${base}docs/recall-lookups${suffix}.html`);
+    const table = await page.locator('main table:has(thead)').evaluate(node => ({ rows: node.querySelectorAll('tbody tr').length, right: Math.max(...[...node.querySelectorAll('td')].map(cell => cell.getBoundingClientRect().right)) }));
+    assert.equal(table.rows, Object.keys(makers).length, suffix);
+    assert.ok(await fits() && table.right <= 360, `${suffix}: the table ends at ${table.right} px`);
+    const phones = await page.locator('main a[href^="tel:"]').evaluateAll(list => list.map(a => a.getClientRects().length));
+    assert.ok(phones.length >= Object.values(makers).filter(maker => maker.phone).length && phones.every(lines => lines === 1), suffix);
   }
   assert.deepEqual(errors, []);
   console.log('OK: bilingual builders, car pages and OBD previews; copy/fallback, downloads, privacy, language switching, no-JS use, and mobile layout.');

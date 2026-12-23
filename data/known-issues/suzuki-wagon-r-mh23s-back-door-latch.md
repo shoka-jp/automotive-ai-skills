@@ -33,8 +33,8 @@ The cited pages give no number of reported defects or accidents, so this entry c
 
 ## Buyer checklist
 
+- Enter the chassis number in Suzuki's recall lookup and look for recall 2673. According to Suzuki, the lookup shows a summary of each open recall, and says so if the work is done or the car is not covered.
 - Think of the production date, not the year of sale. The recall is about MH23S cars built from 2010-01-08 to 2010-05-12, and one of them can have been registered for the first time later in 2010 or in 2011. The chassis number decides, although a number inside a range is not proof that the car is covered.
-- Enter the chassis number in Suzuki's recall lookup and look for recall 2673. According to Suzuki, it gives a summary of each recall that is still open, and says so if the work is done or the car is not covered.
 - According to Suzuki, a white sticker on the ID plate shows that the recall was done; Nissan and Mazda use the same mark. Other colours on that plate belong to other recalls of this car: yellow-green (3765), red (3162), blue (3992) and gold (4154). Repairs since 2026-04-01 get no such sticker, with some exceptions; the lookup shows them as "実施済" (done). Repairs up to 2020-10-31 also left a recall sticker with the notice number, usually near the striker of the driver's door.
 - Ask for the dealer record of recall 2673 and whether the latch was only inspected or also replaced. Either can complete the recall, so an old latch does not show that it is still open.
 - At the viewing, open and close the back door several times and pull at it when it is closed. If it does not catch or hold, have a dealer check it before you go on with the purchase. If it does hold, that does not show that the recall was done.

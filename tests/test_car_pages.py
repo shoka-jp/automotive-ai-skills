@@ -162,6 +162,72 @@ class CarData(unittest.TestCase):
         self.assertEqual(sum(line.startswith('  ') for line in text.split('\n')), 2 + 4 + 3 + 2)
 
 
+class Cards(unittest.TestCase):
+    """A card shows the first point of the checklist without what the box at the top of the page says for every notice."""
+    # Recalls 9001 and 9002 of cars built up to October 2014, so the card shows these numbers and this month.
+    SAID = {'en': (
+        "Enter the chassis number in Acme's recall lookup and look for recall 9001.",
+        "Whatever the build date, enter the chassis number in Acme's recall lookup and look for improvement measure 9001 (改善対策 9001), or 9002 on a Two DD1.",
+        "Before any test drive, enter the chassis number in the maker's recall lookup (Acme for the One, Bolt for the Twin).",
+        "Before any test drive, enter the chassis number in Acme's recall lookup and read the result for every recall number that appears, above all 9001 and 9002.",
+        'Look for improvement measure 9001 and, on a Step WGN RP1 to RP5, also for 9002.', 'On an RX-8, look for recalls 9001 and 9002; on a Two, look for 9002.',
+        'For a hybrid built up to October 2014, look for recalls 9001 and 9002 (One AA1), or for 9002 (Two DD1 and DD2).',
+        'A repair done since 2026-04-01 is shown there as "実施済" (done).', 'A repair done since 2026-04-01 is shown there as "実施済み" (done) with the repair date, also for older notices like these.',
+        'Since 2026-04-01, finished repairs are shown there as "実施済" (done); this recall leaves no mark on the car.', "Acme's lookup shows a repair done since 2026-04-01 as \"実施済\" (done).",
+        'Acme says that a finished repair can take two weeks or more to appear.', "Acme's call centre (0120-123-456) can tell you the status too.",
+        'The lookup covers both.', 'The repair is free.', 'If the recall is done, ask for the record.'), 'ja': (
+        'アクメのリコール対象検索に車台番号を入力し、リコール9001を探す。', '製作日にかかわらず、アクメのリコール対象検索に車台番号を入力し、改善対策9001（ツーDD1では9002）を探す。',
+        '試乗の前に、メーカーのリコール対象検索（ワンはアクメ、ツインはボルト）に車台番号を入力する。', 'アクメ（ツインはボルト）のリコール対象検索に車台番号を入力し、出てきた届出番号ごとに結果を読む。',
+        'とくに見るのは、9001・9002である。', '改善対策9001を探し、ステップワゴンRP1〜RP5では9002も探す。', 'RX-8では9001と9002、ツーでは9002を探す。',
+        '2014年10月までに作られたハイブリッド車では、ワンAA1なら9001・9002、ツーDD1/DD2なら9002を探す。',
+        '2026年4月1日以降に行った改善は「実施済」と表示される。', '2026年4月1日以降に行った改善は、9001のような以前の届出でも、修理日とともに「実施済み」と表示される。',
+        '2026年4月1日以降、改善が済んだ車は「実施済」と表示される。', 'このリコールでは、車に目印が付かない。', 'アクメの検索では、2026年4月1日以降に行った改善が「実施済」と表示される。',
+        'アクメは、作業の後、検索結果に反映されるまで2週間以上かかる場合があるとしている。', '実施状況はアクメコールセンター（0120-123-456）でも確認できる。',
+        '検索は、どちらにも対応している。', '修理は無料である。', '実施済みなら記録を求める。')}
+    # Another number, another date, a campaign without a number, or anything else to know.
+    OWN = {'en': (
+        "Enter the chassis number in Acme's recall lookup and look for recall 9001, even if recall 8000 was done.", "Enter the chassis number in Acme's recall lookup and look for recalls 9001 and 8000.",
+        'On a One built up to May 2012, look for recall 9002 too.', 'On a car with four-wheel drive, look for recall 9002.', 'Look for recalls 9001 and 9002: in both the engine may stall.',
+        "Enter the chassis number in Acme's recall lookup and look for the service campaign (サービスキャンペーン) that began on 2025-06-20.",
+        "Before any test drive after 2025, enter the chassis number in Acme's recall lookup.", 'Look for recall 9001 and do not drive the car.',
+        'A repair done since 2026-04-01 is shown there as "実施済" (done), and so is a car that only got the new program.', 'Check the dealer record even if the lookup says "実施済": a heat shield is only a temporary step.',
+        'A finished recall 9001 does not settle 9002.', 'The repair is free, but the parts are not ready.', 'Do not rely on P.'), 'ja': (
+        'アクメのリコール対象検索に車台番号を入力し、リコール9001と8000を探す。', '2012年5月までに作られたワンでは、9002も探す。', '四輪駆動車では、9002も探す。', 'ディーゼルでは9002を探す。', '同じエアコンのリコール9001と9002を探す。',
+        'アクメのリコール対象検索に車台番号を入力し、2025年6月20日に始まった「サービスキャンペーン」を探す。', 'リコール8000では、9001も探す。', '8000が済んでいても、9001の対象外とは言えない。',
+        'このリコールでは、車に目印が付かないが、番号は記録に残る。', 'プログラムだけの車も「実施済」と表示される。', '「実施済」と出ても、販売店の作業記録を確かめる。', '修理は無料であるが、部品はまだない。', 'Pに入れただけで安心しない。')}
+
+    def card(self, lang, *sentences):
+        one = entry('one', {'9001': '2014-01-10', '改-9002': '2018-05-20'}, title='Acme One built up to October 2014 — brake recall')
+        one['localized']['ja']['title'] = 'アクメ ワン（2014年10月までに製作） — ブレーキのリコール'
+        one['localized'][lang]['checks'][0] = (' ' if lang == 'en' else '').join(sentences)
+        return cars.for_card(one, lang, one['localized'][lang]['title'].split(' — ')[0])
+
+    def test_a_sentence_of_the_box_is_left_out(self):
+        for lang, sentences in self.SAID.items():
+            for sentence in sentences:
+                self.assertEqual(self.card(lang, sentence), '', sentence)
+            self.assertEqual(self.card(lang, *sentences), '', 'and all of them together')
+
+    def test_a_sentence_with_anything_of_its_own_stays_whole(self):
+        for lang, sentences in self.OWN.items():
+            for sentence in sentences:
+                self.assertEqual(self.card(lang, sentence), sentence)
+            mixed = [text for pair in zip(self.SAID[lang], sentences) for text in pair]
+            self.assertEqual(self.card(lang, *mixed), (' ' if lang == 'en' else '').join(sentences), 'also between others, in the same order')
+
+    def test_a_card_without_a_rest_has_no_line(self):
+        one = bundle()
+        for lang in ('en', 'ja'):
+            one['entries']['plain']['localized'][lang]['checks'][0] = self.SAID[lang][-2]
+        found = cars.car_data(one)['entries']
+        self.assertEqual([sorted(found['plain'][lang]) for lang in ('en', 'ja')], [['cars', 'event', 'url']] * 2)
+        self.assertIn('check', found['several']['en'])
+
+    def test_a_japanese_card_says_repair_as_the_box_does(self):
+        self.assertEqual(self.card('ja', '9001の改善では不十分だった。', '改善対策は、リコールではない。', '「改善済み」と言われても、改善の記録を見る。'),
+                         '9001の修理では不十分だった。改善対策は、リコールではない。「改善済み」と言われても、修理の記録を見る。')
+
+
 class Pages(unittest.TestCase):
     def test_a_page_has_only_front_matter(self):
         pages = cars.pages(cars.car_data(bundle()))
@@ -247,6 +313,12 @@ class Pages(unittest.TestCase):
     def test_the_names_of_the_kinds_are_those_on_the_page(self):
         texts = yaml.safe_load((ROOT / '_data/car_texts.yml').read_text(encoding='utf-8'))
         self.assertEqual(sorted(texts['en']), sorted(texts['ja']), 'both languages have the same texts')
+        # Only a reader of the English page needs the Japanese sentences for the seller.
+        shown = {'number_say', 'records_say'}
+        self.assertEqual(set(texts['en']['steps']) - set(texts['ja']['steps']), shown)
+        self.assertEqual(set(texts['ja']['steps']) - set(texts['en']['steps']), set())
+        for key in ('number', 'records'):
+            self.assertIn(f"「{texts['en']['steps'][key + '_say'].rstrip('。')}」と頼みます", texts['ja']['steps'][key + '_text'], 'both pages ask the seller with the same words')
         # Every word that a profile puts beside a code exists in both languages.
         profiles = yaml.safe_load((ROOT / 'data/vehicle-profiles.yaml').read_text(encoding='utf-8'))['profiles']
         used = {variant['version'] for profile in profiles for variant in profile['variants'] if 'version' in variant}
@@ -304,6 +376,29 @@ class BuiltSite(unittest.TestCase):
             (Path(folder) / 'index.html').write_text(page.source, encoding='utf-8')
             found = [error for error in validate_site.check_site(Path(folder)) if 'without market=Japan' in error]
         self.assertEqual([error.split(': ')[0] for error in found], ['index.html', 'index.html'], 'the check of the site uses it for every page')
+
+    def test_only_example_questions_stand_in_a_box_of_plain_text(self):
+        box = '<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{}</code></pre></div></div>'
+        line, first, second = '<p class="ask-ai">Example question for an AI:</p>', box.format('Is it safe?'), box.format('What &lt;now&gt;?')
+        good = f'<h2>Prompts</h2>\n{line}\n{first}\n\n{second}\n<h2>More</h2><div class="language-bash highlighter-rouge"></div>'
+        for path in ('skills/x/README.html', 'data/known-issues/x.ja.html'):
+            self.assertEqual(validate_site.question_problems(path, good), [])
+            self.assertEqual(validate_site.question_problems(path, '<h2>No box, no line</h2>'), [])
+            for wrong, message in (
+                    (good + box.format('pip install x'), '1 of 3 text boxes'),  # a command further down
+                    (good.replace('</p>\n', '</p>\n<p>or</p>\n', 1), '2 of 2 text boxes'),  # something between the line and the boxes
+                    (good.replace(line, ''), '2 of 2 text boxes'), (good.replace(line, f'<p>Example prompt:</p>\n{line}'), 'another line'),
+                    (good.replace(line, f'<p>AIに渡す例：</p>\n{line}'), 'another line')):
+                found = validate_site.question_problems(path, wrong)
+                self.assertEqual(len(found), 1, found)
+                self.assertRegex(found[0], f'^{path}: .*{message}')
+        self.assertEqual(validate_site.question_problems('docs/getting-started.html', first), [], 'other pages have templates too')
+        with tempfile.TemporaryDirectory() as folder:
+            (Path(folder) / 'skills').mkdir()
+            for name in ('index.html', 'skills/x.html'):
+                (Path(folder) / name).write_text(first, encoding='utf-8')
+            found = [error for error in validate_site.check_site(Path(folder)) if 'text boxes' in error]
+        self.assertEqual([error.split(': ')[0] for error in found], ['skills/x.html'], 'the check of the site uses it')
 
     def test_a_car_must_be_linked_from_the_lists_and_from_its_entries(self):
         for path in ('index.html', 'cars/index.html', 'cars/README.ja.html', 'data/known-issues/plain.ja.html'):

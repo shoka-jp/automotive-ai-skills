@@ -33,7 +33,7 @@ MLIT's table lists 6 reported defects and no accidents at the time of filing (fo
 
 ## Buyer checklist
 
-- For an N-BOX JF4 or N-WGN JH4, run Honda's chassis-number lookup even if the seller says the fuel-pump recall was done: a completed 5423 record does not rule out 5667, and recall 5823 (a later redo of fuel-pump work) is a separate record again. A repair done since 2026-04-01 is shown there as "実施済" (done).
+- Enter the chassis number in Honda's recall lookup and look for recall 5667. A repair done since 2026-04-01 is shown there as "実施済" (done). A record of the fuel-pump recall 5423 does not rule out 5667, and recall 5823 (a later redo of fuel-pump work) is a separate record again.
 - For a repair before April 2026, Honda's drawing shows a mark: yellow paint above the last digit of the chassis number stamped on the car. Recall 5423 uses the same paint above the fifth character from the front, letters included, which is the first or the second digit after the hyphen. So look at which digit is marked.
 - Ask for the 5667 dealer record separately: packing replaced with the correct part and the lock nut and other surrounding parts renewed.
 - Do not go by the type and build date alone: recall 5667 lists no N-BOX JF3 and no N-WGN JH1–JH3, and its ranges include vehicles not subject to the repair. Honda notifies owners by direct mail, so rely on the lookup and the dealer record.

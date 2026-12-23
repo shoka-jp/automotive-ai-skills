@@ -33,9 +33,9 @@ The notice does not establish an individual failure probability. Listed vehicles
 
 ## Buyer checklist
 
-- Keep service campaign distinct from recall and warranty extension.
-- Toyota's recall lookup shows whether the brake actuator campaign of 2025 covers the car, but not whether the repair was done. Parts are replaced only when the warning lights stay on, so the completion-status field shows an asterisk (*). It is not proof of repair completion; request the actual inspection and repair records.
-- Ask whether several brake-related warning lights have ever stayed on and what was diagnosed. Driving on with them can weaken the braking assistance. No warning today is not a repair receipt.
+- Enter the chassis number in Toyota's recall lookup. Look for the service campaign (サービスキャンペーン) that began on 2025-06-20. The lookup shows whether the car is covered, not whether it was repaired: the asterisk (*) as the status is not proof of repair completion. If brake warning lights have ever stayed on, ask for the inspection and repair records. If they never have, it is normal that there is no record.
+- Do not stop at "there are no open recalls": a service campaign is neither a recall nor a warranty extension.
+- Ask whether several brake-related warning lights have ever stayed on and what was diagnosed: parts are replaced only in that case. Driving on with these warnings can weaken the braking assistance. No warning today is not a repair receipt.
 - For the brake actuator campaign of 2025, no letter and no repair record are normal as long as the brake warning lights stay off: Toyota writes to the owners of the oldest cars first and says that a car without the lights needs no visit. The transport ministry's recall list does not show service campaigns.
 - Confirm the exact type designation, production date and current campaign conditions privately with Toyota. Do not post a full chassis number in a public prompt.
 

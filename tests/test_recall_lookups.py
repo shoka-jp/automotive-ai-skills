@@ -64,7 +64,7 @@ class Data(unittest.TestCase):
         tomorrow = datetime.date.today() + datetime.timedelta(days=2)
         for change, text in [({'recalls': 1997}, 'Honda: recalls must be a month'), ({'campaigns': '2017-13'}, 'Honda: campaigns must be a month'),
                              ({'campaigns': None}, 'campaigns is needed beside done'), ({'done': None}, 'done and done_since belong together'),
-                             ({'delay': '2 weeks'}, "delay '2 weeks' is unknown"), ({'phone': '03-1234-5678'}, 'not a free phone number'),
+                             ({'delay': '2 weeks'}, "delay '2 weeks' is unknown"), ({'done_en': 'Completed'}, 'done_en is the word of the lookup in url_en'), ({'phone': '03-1234-5678'}, 'not a free phone number'),
                              ({'checked': str(tomorrow)}, 'checked must be the day'), ({'checked': '2026-2-3'}, 'checked must be the day'),
                              ({'suspended': '2026-12-31', 'checked': '2026-12-23'}, 'suspended must be a day'), ({'suspended': '2026-10-21', 'phone': None}, 'needs a phone number'),
                              ({'hours': '9-17'}, 'unknown field hours'), ({'also': ['トヨタ']}, 'already stands for Toyota')]:
@@ -99,24 +99,33 @@ class Tables(unittest.TestCase):
 
     def test_a_row_tells_what_the_maker_says(self):
         values = {'url': 'https://maker.example/search', 'phone': '0120-000-000', 'recalls': '1997-08', 'campaigns': '2017-05', 'done': '実施済', 'delay': None}
-        self.assertEqual(self.row('en', 'Honda', **values), '| [Honda](https://maker.example/search) | 0120-000-000 | 1997 | 2017 | 実施済 |')
+        self.assertEqual(self.row('en', 'Honda', **values), '| [Honda](https://maker.example/search)<br>[0120-000-000](tel:0120000000) | 1997 / 2017 | 実施済 |')
         self.assertEqual(self.row('ja', 'Mazda', **{**values, 'done': '実施済み', 'delay': 'about_two_weeks'}),
-                         '| [マツダ](https://maker.example/search) | 0120-000-000 | 1997年〜 | 2017年〜 | 実施済み・約2週間 |')
-        self.assertEqual(self.row('es', 'Suzuki', **{**values, 'delay': 'over_two_weeks'}), '| [Suzuki](https://maker.example/search) | 0120-000-000 | 1997 | 2017 | 実施済 (2 semanas o más) |')
+                         '| [マツダ](https://maker.example/search)<br>[0120-000-000](tel:0120000000) | 1997年〜／2017年〜 | 実施済み・約2週間 |')
+        self.assertEqual(self.row('es', 'Suzuki', **{**values, 'delay': 'over_two_weeks'}),
+                         '| [Suzuki](https://maker.example/search)<br>[0120-000-000](tel:0120000000) | 1997 / 2017 | 実施済 (2 semanas o más) |')
+
+    def test_a_maker_that_names_only_one_of_the_two_years(self):
+        values = {'phone': '0120-000-000', 'recalls': '1997-08', 'campaigns': None, 'done': None, 'delay': None}
+        self.assertTrue(self.row('en', 'BMW', **values).endswith(' | 1997 / – | nothing |'))
+        self.assertTrue(self.row('ja', 'BMW', **values).endswith(' | 1997年〜／– | 出ない |'))
 
     def test_the_english_lookup_is_for_readers_of_english_and_spanish(self):
-        values = {'url': 'https://maker.example/ja', 'url_en': 'https://maker.example/en'}
+        values = {'url': 'https://maker.example/ja', 'url_en': 'https://maker.example/en', 'done': '実施済', 'done_en': 'Completed', 'delay': None}
         self.assertIn('[Nissan (in English)](https://maker.example/en)', self.row('en', 'Nissan', **values))
         self.assertIn('[Nissan (en inglés)](https://maker.example/en)', self.row('es', 'Nissan', **values))
         self.assertIn('[日産](https://maker.example/ja)', self.row('ja', 'Nissan', **values))
+        # The last column has the word that stands on the linked page.
+        self.assertEqual([self.row(lang, 'Nissan', **values).split(' | ')[-1] for lang in ('en', 'es', 'ja')], ['Completed |', 'Completed |', '実施済 |'])
 
     def test_a_lookup_that_lists_only_open_repairs_or_is_out_of_service(self):
         values = {'recalls': None, 'campaigns': None, 'done': None, 'delay': None, 'phone': '0120-000-000'}
-        self.assertTrue(self.row('en', 'BMW', **values).endswith('| 0120-000-000 | – | – | nothing |'))
-        self.assertTrue(self.row('ja', 'Mercedes-Benz', **{**values, 'delay': 'about_two_weeks', 'phone': None}).endswith('| – | – | – | 出ない・約2週間 |'))
+        self.assertTrue(self.row('en', 'BMW', **values).endswith('(tel:0120000000) | – | nothing |'))
+        self.assertEqual(self.row('ja', 'Mercedes-Benz', **{**values, 'delay': 'about_two_weeks', 'phone': None, 'url': 'https://maker.example/search'}),
+                         '| [メルセデス・ベンツ](https://maker.example/search) | – | 出ない・約2週間 |', 'no number, so no empty line')
         closed = {**values, 'suspended': '2026-10-21'}
-        self.assertTrue(self.row('en', 'Volkswagen', **closed).endswith('| 0120-000-000 | – | – | out of service since 2026-10-21 |'))
-        self.assertTrue(self.row('ja', 'Volkswagen', **closed).endswith('| 0120-000-000 | – | – | 2026年10月21日から停止中 |'))
+        self.assertTrue(self.row('en', 'Volkswagen', **closed).endswith('(tel:0120000000) | – | out of service since 2026-10-21 |'))
+        self.assertTrue(self.row('ja', 'Volkswagen', **closed).endswith('(tel:0120000000) | – | 2026年10月21日から停止中 |'))
 
     def test_the_day_of_reading_stands_below(self):
         for maker in self.data['makers'].values():

@@ -14,23 +14,23 @@ A recall notice tells which cars it can cover. Whether a repair is still open on
 
 <!-- table of _data/recall_lookups.yml: start -->
 
-| Lookup | Phone | Recalls since | Campaigns since | Once repaired |
-| --- | --- | --- | --- | --- |
-| [Toyota](https://www.toyota.co.jp/recall-search/dc/search) | 0800-700-7700 | 1999 | 2002 | 実施済 |
-| [Lexus](https://www.toyota.co.jp/recall-search/dc/search) | 0800-500-5577 | 1999 | 2002 | 実施済 |
-| [Honda](https://recallsearch4.honda.co.jp/sqs/r001/R00101.do?fn=link.disp) | 0120-280524 | 1997 | 2017 | 実施済 |
-| [Nissan (in English)](https://www.nissan.co.jp/RECALL/search_en.html) | 0120-941-232 | 2001 | 2003 | 実施済 (2+ weeks) |
-| [Mazda](https://www2.mazda.co.jp/service/recall/vsearch) | 0120-386-073 | 1999 | 2003 | 実施済み (about 2 weeks) |
-| [Subaru](https://recall.subaru.co.jp/lqsb/) | 0120-052215 | 1993 | 2003 | 実施済 (2+ weeks) |
-| [Suzuki](https://recall-search.suzuki.co.jp/) | 0120-402-253 | 1981 | 1981 | 実施済 (2+ weeks) |
-| [Daihatsu](https://www.daihatsu.co.jp/info/recall/search/recall_search.php) | 0800-500-0182 | 1999 | 2004 | 実施済 (2+ weeks) |
-| [Mitsubishi](https://recall.mitsubishi-motors.co.jp/Recall/jspforward.do?page=/searchrecallstatus.jsp&prefix=) | 0120-324-860 | 2000 | 2000 | 実施済 (2+ weeks) |
-| [Isuzu](https://www.isuzu.co.jp/recall/input) | 0120-119-113 | 1998 | 2003 | 実施済 (2+ weeks) |
-| [Mitsubishi Fuso](https://www.mitsubishi-fuso.com/ja/news-recall/recall-search/) | 0120-930-397 | 2000 | 2003 | 実施済 |
-| [Hino](https://www.hino.co.jp/recall/index.html) | 0120-106-558 | 2002 | 2002 | 実施済 (2+ weeks) |
-| [BMW (in English)](https://rscjp-bmw.bmwgroup.com/recallsearchbmwweb/pages/recall_search.jsf) | 0120-954-018 | – | – | nothing |
-| [Mercedes-Benz](https://www.mercedes-benz.jp/myservice/recall/search/index.html) | – | – | – | nothing (about 2 weeks) |
-| [Volkswagen](https://www.volkswagen.co.jp/ja/volkswagen/recall.html) | 0120-993-199 | – | – | out of service since 2026-10-21 |
+| Lookup and phone | Recalls / campaigns since | Once repaired |
+| --- | --- | --- |
+| [Toyota](https://www.toyota.co.jp/recall-search/dc/search)<br>[0800-700-7700](tel:08007007700) | 1999 / 2002 | 実施済 |
+| [Lexus](https://www.toyota.co.jp/recall-search/dc/search)<br>[0800-500-5577](tel:08005005577) | 1999 / 2002 | 実施済 |
+| [Honda](https://recallsearch4.honda.co.jp/sqs/r001/R00101.do?fn=link.disp)<br>[0120-280524](tel:0120280524) | 1997 / 2017 | 実施済 |
+| [Nissan (in English)](https://www.nissan.co.jp/RECALL/search_en.html)<br>[0120-941-232](tel:0120941232) | 2001 / 2003 | Completed (2+ weeks) |
+| [Mazda](https://www2.mazda.co.jp/service/recall/vsearch)<br>[0120-386-073](tel:0120386073) | 1999 / 2003 | 実施済み (about 2 weeks) |
+| [Subaru](https://recall.subaru.co.jp/lqsb/)<br>[0120-052215](tel:0120052215) | 1993 / 2003 | 実施済 (2+ weeks) |
+| [Suzuki](https://recall-search.suzuki.co.jp/)<br>[0120-402-253](tel:0120402253) | 1981 / 1981 | 実施済 (2+ weeks) |
+| [Daihatsu](https://www.daihatsu.co.jp/info/recall/search/recall_search.php)<br>[0800-500-0182](tel:08005000182) | 1999 / 2004 | 実施済 (2+ weeks) |
+| [Mitsubishi](https://recall.mitsubishi-motors.co.jp/Recall/jspforward.do?page=/searchrecallstatus.jsp&prefix=)<br>[0120-324-860](tel:0120324860) | 2000 / 2000 | 実施済 (2+ weeks) |
+| [Isuzu](https://www.isuzu.co.jp/recall/input)<br>[0120-119-113](tel:0120119113) | 1998 / 2003 | 実施済 (2+ weeks) |
+| [Mitsubishi Fuso](https://www.mitsubishi-fuso.com/ja/news-recall/recall-search/)<br>[0120-930-397](tel:0120930397) | 2000 / 2003 | 実施済 |
+| [Hino](https://www.hino.co.jp/recall/index.html)<br>[0120-106-558](tel:0120106558) | 2002 / 2002 | 実施済 (2+ weeks) |
+| [BMW (in English)](https://rscjp-bmw.bmwgroup.com/recallsearchbmwweb/pages/recall_search.jsf)<br>[0120-954-018](tel:0120954018) | – | nothing |
+| [Mercedes-Benz](https://www.mercedes-benz.jp/myservice/recall/search/index.html) | – | nothing (about 2 weeks) |
+| [Volkswagen](https://www.volkswagen.co.jp/ja/volkswagen/recall.html)<br>[0120-993-199](tel:0120993199) | – | out of service since 2026-10-21 |
 
 Read on the makers' pages: 2026-12-23.
 
@@ -43,13 +43,14 @@ If you cannot use the page, call the number (free of charge in Japan) with the r
 ## How to read the answer
 
 - **実施済 (done; “Completed” on Nissan's English page):** the maker has the repair of this notice on record as done. Look at each notice on its own: an older one that is done does not finish a later one for the same fault. For recalls and improvement measures repaired since 2026-04-01, the makers that show this word use it in place of a mark on the car. Suzuki and Nissan name some exceptions. A repair of the last weeks may not be shown yet: ask for the workshop's record.
-- **未実施 (not done), or a notice without 実施済:** treat the repair as open. Dealers of the brand do it free of charge. Ask the seller to have it done before you take the car.
+- **未実施 (not done), or a notice without 実施済:** treat the repair as open, unless the workshop's record shows that it was done (see “Older repairs” below). Dealers of the brand do it free of charge. Ask the seller to have it done before you take the car.
 - **Nothing found:** check the number again, because a typing error can give the same answer, or even show another car, as Honda warns. For the Otti, Pino, Clipper and some Atlas, Nissan asks for a second try with the last seven digits. Even then it is no proof that there is no recall: the lookup leaves out notices from before the year in the table, at some makers recalls of spare parts, and sometimes a notice of the same day. Where the table says “nothing”, a car that is not covered and a car that is already repaired get the same answer.
-- **Older repairs:** a recall repaired up to 2020-10-31 also left a sticker with the recall number, usually near the striker of the driver's door. The sticker was for recalls, not for improvement measures or service campaigns. Until March 2026 the Japanese makers also marked the car, for example with paint beside the chassis number; the drawing of each notice shows where.
+- **Older repairs:** a repair before April 2026 may not show 実施済 in the lookup; then the workshop's record counts. A recall repaired up to 2020-10-31 also left a sticker with the recall number, usually near the striker of the driver's door. The sticker was for recalls, not for improvement measures or service campaigns. Until March 2026 the Japanese makers also marked the car, for example with paint beside the chassis number; the drawing of each notice shows where.
 
 ## If the maker is not in the table
 
 - **UD Trucks, motorcycles, or several Japanese makers on one page:** the [lookup of the association of repair shops](https://www.jaspa.or.jp/portals/recallsearch/index.html) (日本自動車整備振興会連合会). Choose the maker, then enter the chassis number.
+- **Buses of FUSO BUS:** they have a [lookup of their own](https://www.fusobus.com/recall.html). Enter the chassis number there; it covers the same years as the one of Mitsubishi Fuso.
 - **smart:** use the lookup of Mercedes-Benz in the table.
 - **Cars that are missing even in the lookup of their own brand:** Honda names the Cherokee and the Crossroad, Horizon and Jazz that others built for it, Subaru the Bighorn, Leone Van and Traviq. Ask by phone.
 - **MINI:** its own [recall page](https://www.mini.jp/ja_JP/home/service/recall/index.html) leads to the lookup; phone 0120-971-313.

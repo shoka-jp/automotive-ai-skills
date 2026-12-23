@@ -33,7 +33,8 @@ MLIT's notification lists 1 reported defect and no accidents at the time of fili
 
 ## Buyer checklist
 
-- Enter the chassis number in Suzuki's recall lookup and ask for the dealer record of the module replacement. A red sticker on the ID plate is a marker, not a complete record. Repairs since 2026-04-01 get no such sticker, with some exceptions; the lookup shows them as "実施済" (done).
+- Enter the chassis number in Suzuki's recall lookup and look for recall 5635. A repair done since 2026-04-01 is shown there as "実施済" (done).
+- Ask for the dealer record of the module replacement. A red sticker on the ID plate is a marker, not a complete record. Repairs since 2026-04-01 get no such sticker, with some exceptions.
 - Confirm the type and build date: recall 5635 lists only MK54S and MK94S built in December 2024, and a chassis number inside the range is not proof that the car is covered.
 - An MK54S built in December 2024 is also inside the ranges of recall 5843 (crank pulley bolt); check that recall separately. Recall 5843 does not list the MK94S.
 - If the repair is still to be done, ask how many keyless remotes come with the car; Suzuki asks owners to bring every remote because the repair re-registers them.

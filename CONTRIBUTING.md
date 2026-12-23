@@ -75,7 +75,7 @@ For substantial changes (a new skill, restructuring), **open an issue first** to
 - Write in **clear, professional English**. Short sentences beat long ones.
 - Use **sentence case** for headings (`## Example prompts` style is fine; be consistent within a file — this repo uses Title Case for skill README section headings).
 - One idea per bullet. Prefer bullets and tables over dense paragraphs.
-- Wrap example prompts in fenced code blocks with the `text` language tag.
+- Wrap example prompts in fenced code blocks with the `text` language tag. On skill and known-issue pages, use this tag for nothing else: the site puts a line above them that calls them example questions for an AI.
 - Use relative links between files so they work on GitHub and in local clones.
 - American English spelling (`tire`, not `tyre`), with international variants noted where they aid clarity.
 
