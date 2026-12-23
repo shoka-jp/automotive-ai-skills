@@ -1,6 +1,6 @@
 # OBD-II Diagnostic Assistant(OBD-II診断アシスタント)
 
-[English](./README.md) | **日本語**
+[English](./README.md) | **日本語** | [Español](./README.es.md)
 
 OBD-II故障診断コード(DTC)、フリーズフレームデータ、ライブセンサーデータを解釈し、スキャンツールの出力を構造化された診断計画に変えるAIスキルです。
 

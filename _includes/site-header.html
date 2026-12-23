@@ -23,9 +23,9 @@ address that the bar names on a wide screen. Without both there is no bar. {%- e
       <span class="doc-path">{{ include.path }}</span>
       {%- endif %}
       <span class="doc-langs">
-        {%- if langs.en %}<a{% if include.lang == 'en' %} class="on" aria-current="page"{% endif %} href="{{ langs.en | relative_url }}" hreflang="en">EN</a>{% endif -%}
-        {%- if langs.ja %}<a{% if include.lang == 'ja' %} class="on" aria-current="page"{% endif %} href="{{ langs.ja | relative_url }}" hreflang="ja">JA</a>{% endif -%}
-        {%- if langs.es %}<a{% if include.lang == 'es' %} class="on" aria-current="page"{% endif %} href="{{ langs.es | relative_url }}" hreflang="es">ES</a>{% endif -%}
+        {%- if langs.en %}<a{% if include.lang == 'en' %} class="on" aria-current="page"{% endif %} href="{{ langs.en | relative_url }}" hreflang="en" lang="en">English</a>{% endif -%}
+        {%- if langs.ja %}<a{% if include.lang == 'ja' %} class="on" aria-current="page"{% endif %} href="{{ langs.ja | relative_url }}" hreflang="ja" lang="ja">日本語</a>{% endif -%}
+        {%- if langs.es %}<a{% if include.lang == 'es' %} class="on" aria-current="page"{% endif %} href="{{ langs.es | relative_url }}" hreflang="es" lang="es">Español</a>{% endif -%}
       </span>
     </div>
   </div>

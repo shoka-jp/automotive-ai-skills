@@ -1,42 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="420" viewBox="0 0 1120 420" role="img" aria-labelledby="title desc">
-  <title id="title">Make a checklist: choose a car, check sources, copy the checklist</title>
-  <desc id="desc">An overview of the browser page. Profiles of common Japan-market cars, six goals, official source links, and copying without an account. Free.</desc>
-  <rect width="1120" height="420" rx="16" fill="#f4f5f1"/>
-  <path d="M32 56H1088" stroke="#c9cdc6"/>
-  <rect x="32" y="25" width="6" height="13" fill="#e8541e"/>
-  <g font-family="Arial, sans-serif" fill="#1a2028">
-    <text x="48" y="36" font-size="14" font-weight="700" letter-spacing="1.1">AUTOMOTIVE AI SKILLS</text>
-    <text x="1088" y="36" text-anchor="end" font-size="12" fill="#66707d">FREE · OPEN SOURCE · EN / JA</text>
-    <text x="32" y="105" font-size="34" font-weight="700">Your car. Your questions. The evidence.</text>
-    <text x="32" y="137" font-size="16" fill="#3d4650">Build a practical checklist and an AI prompt — right in your browser.</text>
-    <g transform="translate(32 172)">
-      <rect width="312" height="178" rx="9" fill="#fdfdfb" stroke="#c9cdc6"/>
-      <text x="20" y="30" font-size="12" fill="#e8541e">01 / CHOOSE</text>
-      <text x="20" y="60" font-size="21" font-weight="700">Vehicle + purpose</text>
-      <rect x="20" y="78" width="272" height="36" rx="5" fill="#f4f5f1" stroke="#c9cdc6"/>
-      <text x="31" y="102" font-size="14">N-BOX JF3 · buying a used car</text>
-      <text x="20" y="141" font-size="13" fill="#66707d">Reviewed profiles · 6 workflows</text>
-      <text x="20" y="161" font-size="13" fill="#66707d">General workflow for other cars</text>
-    </g>
-    <path d="M360 260h20m-7-6 7 6-7 6" stroke="#2456a6" stroke-width="2" fill="none"/>
-    <g transform="translate(400 172)">
-      <rect width="312" height="178" rx="9" fill="#fdfdfb" stroke="#c9cdc6"/>
-      <text x="20" y="30" font-size="12" fill="#e8541e">02 / VERIFY</text>
-      <text x="20" y="60" font-size="21" font-weight="700">Sources + scope</text>
-      <text x="20" y="94" font-size="14" fill="#2456a6">Production year · variant · market</text>
-      <text x="20" y="120" font-size="14" fill="#2456a6">Official notices + review dates</text>
-      <text x="20" y="151" font-size="13" fill="#66707d">A reference match is not a diagnosis.</text>
-    </g>
-    <path d="M728 260h20m-7-6 7 6-7 6" stroke="#2456a6" stroke-width="2" fill="none"/>
-    <g transform="translate(768 172)">
-      <rect width="320" height="178" rx="9" fill="#1a2028"/>
-      <text x="20" y="30" font-size="12" fill="#ff8a57">03 / USE</text>
-      <text x="20" y="60" font-size="21" font-weight="700" fill="#fff">Take the checklist along</text>
-      <text x="20" y="94" font-size="14" fill="#ccd3c9">Paste the question into your AI</text>
-      <text x="20" y="120" font-size="14" fill="#ccd3c9">Copy · save · print · share</text>
-      <text x="20" y="151" font-size="13" fill="#ccd3c9">Free. No account. No adapter.</text>
-    </g>
-    <text x="32" y="388" font-size="13" fill="#66707d">Inputs stay in the page. You choose what to copy or share.</text>
-    <text x="1088" y="388" text-anchor="end" font-size="13" fill="#2456a6">Built by Sho Kamakura</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="430" viewBox="0 0 340 332" xml:lang="en" role="img" aria-labelledby="title desc">
+  <title id="title">From the car to the checklist in four steps</title>
+  <desc id="desc">Choose the car, for example a Honda N-BOX. See its recalls, for example 5823, gasoline may leak. Get the questions to ask, for example: Can I see the repair records? Copy or print the checklist and take it along, or paste the question into an AI.</desc>
+  <!-- One unit is one pixel on a phone (340 px wide), so no text is smaller than 14. The card has its own background in both color schemes,
+       because the theme of the page around it can differ from the one of the system. -->
+  <style>
+    text { font: 14px system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; fill: #1a2028 }
+    .head { font-size: 17px; font-weight: 700 } .strong { font-weight: 700 } .label { font-weight: 600; text-anchor: middle; fill: #fff }
+    .card { fill: #fdfdfb; stroke: #c9cdc6 } .way { stroke: #c9cdc6; stroke-width: 2 } .box { fill: #f1f3ed; stroke: #a9b0a6 }
+    .dot, .mark { fill: #c2410c } .button { fill: #2456a6 } .icon { fill: #fff } .wheel { stroke: #c2410c; stroke-width: 1.4 }
+    .open, .tick, .arrow { fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round } .tick { stroke: #c2410c; stroke-width: 2 } .arrow { stroke: #3d4650; stroke-width: 2 }
+    @media (prefers-color-scheme: dark) {
+      text { fill: #e6e9e3 } .label { fill: #fff } .card { fill: #1a2028; stroke: #4a545f } .way { stroke: #4a545f } .box { fill: #12161c; stroke: #5b6570 } .arrow { stroke: #ccd3c9 }
+    }
+  </style>
+  <rect class="card" x=".5" y=".5" width="339" height="331" rx="12"/>
+  <path class="way" d="M30 32v234"/>
+  <circle class="dot" cx="30" cy="32" r="15"/><g class="icon" transform="translate(30 32)"><path d="M-9 3.5v-3l2.2-.8L-4.6-5h7.4L6-.6l3 .9v3.2z"/><circle class="wheel" cx="-4.8" cy="4" r="2.2"/><circle class="wheel" cx="4.8" cy="4" r="2.2"/></g>
+  <text class="head" x="60" y="38">Choose the car</text>
+  <rect class="box" x="60" y="50" width="262" height="32" rx="6"/><text x="72" y="71">Honda N-BOX</text><path class="arrow" d="m298 63 5.5 5.5 5.5-5.5"/>
+  <circle class="dot" cx="30" cy="110" r="15"/><g class="icon" transform="translate(30 110)"><circle class="open" cx="-1.4" cy="-1.4" r="5"/><path class="open" d="m2.4 2.4 5 5"/></g>
+  <text class="head" x="60" y="116">See its recalls</text>
+  <rect class="box" x="60" y="128" width="262" height="32" rx="6"/><path class="mark" d="M64.5 128a6 6 0 0 0-4.5 6v20a6 6 0 0 0 4.5 6z"/><text x="74" y="149"><tspan class="strong">5823</tspan><tspan dx="8">gasoline may leak</tspan></text>
+  <circle class="dot" cx="30" cy="188" r="15"/><g class="icon" transform="translate(30 188)"><path d="M-7.5-6.5h15v9.6h-8l-4 4v-4h-3z"/></g>
+  <text class="head" x="60" y="194">Get the questions to ask</text>
+  <path class="box" d="M66 206h250a6 6 0 0 1 6 6v20a6 6 0 0 1-6 6H92l-9 7v-7H66a6 6 0 0 1-6-6V212a6 6 0 0 1 6-6z"/><text x="72" y="227">“Can I see the repair records?”</text>
+  <circle class="dot" cx="30" cy="266" r="15"/><g class="icon" transform="translate(30 266)"><path d="M-6-8H6V8H-6z"/><path class="tick" d="m-3.2.2 2.4 2.6 4.2-5.4"/></g>
+  <text class="head" x="60" y="272">Take it along or ask an AI</text>
+  <rect class="button" x="60" y="284" width="62" height="32" rx="6"/><text class="label" x="91" y="305">Copy</text><rect class="button" x="128" y="284" width="62" height="32" rx="6"/><text class="label" x="159" y="305">Print</text><rect class="button" x="196" y="284" width="126" height="32" rx="6"/><text class="label" x="259" y="305">Ask an AI</text>
 </svg>

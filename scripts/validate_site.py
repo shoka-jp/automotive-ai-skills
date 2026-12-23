@@ -86,6 +86,24 @@ def links_without_market(page):
     return [href for href, query in queries if 'vehicle' in query and 'market' not in query]
 
 
+NAMES = {'English': 'en', '日本語': 'ja', 'Español': 'es'}
+
+
+def language_problems(path, source):
+    """The line with the other languages under a title is for GitHub. _layouts/default.html takes it out if the bar at the top has all
+    of its links, so a line that is still there has one that the bar lacks."""
+    bar = re.findall(r'href="([^"]*)" hreflang="(\w+)"', source.partition('class="doc-langs"')[2].partition('</div>')[0])
+    problems = []
+    for table in re.findall(r'<table>(.*?)</table>', source, re.S):
+        cells = {re.sub(r'<[^>]+>', '', cell).strip(): re.findall(r'href="([^"]*)"', cell) for cell in re.findall(r'<t[dh][^>]*>(.*?)</t[dh]>', table, re.S)}
+        if cells and set(cells) <= set(NAMES):
+            known = {link for url, _ in bar for link in (url, url + 'README.html')}
+            lacks = [f'{name} ({link})' for name, links in cells.items() for link in links if link not in known]
+            problems.append(f"{path}: the line with the other languages is still under the title, because the bar at the top lacks {', '.join(lacks)}; see scripts/build_page_languages.py"
+                            if lacks else f'{path}: the line with the other languages has to be the first table of the page; the bar at the top has all of its links')
+    return problems
+
+
 def question_problems(path, source):
     """On the entries and the skills, all boxes of plain text are example questions for an AI, right below the one line that
     _layouts/default.html puts there. A command or a template with the same tag would get this line too."""
@@ -183,6 +201,7 @@ def check_site(root):
                 if fragment and fragment not in pages[target].ids:
                     fail(path, f'missing anchor: {href}')
         errors.extend(question_problems(path, page.source))
+        errors.extend(language_problems(path, page.source))
         for href in links_without_market(page):
             fail(path, f'link opens the vehicle brief with a car, but without market=Japan: {href}')
         for href, lang in page.menu:
