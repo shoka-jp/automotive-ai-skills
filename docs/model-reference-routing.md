@@ -34,7 +34,7 @@ Use the output as context, **read the full selected entry**, and answer the user
 
 Read `data/vehicle-profiles.yaml` and `data/known-issues/index.yaml`, then the corresponding language file. Match an exact profile/alias and code; verify the original market and production bounds. A profile's `entry_windows` lists the codes and years a reference applies to when its rows cover only part of the profile. If a reference has several notices, it lists them for each notice number; `[]` means that the notice has no row for this vehicle. `filed` in the index has the filing date of each notice. Count the year after the last build year as described above, and say up to when the cars were built. Do not guess a profile from a partial string or a different generation. The current reviewed profiles are Japan-specific.
 
-If the installation contains only a standalone skill and those resources are absent, state that limitation and ask for the relevant entry or use the linked checklist page. Do not claim that a local lookup succeeded.
+If the installation contains only a standalone skill and those resources are absent, state that limitation and open the page of the car under [recalls by car](../cars/README.md) if you can open web pages. Otherwise ask for the relevant entry, or point the user to the linked checklist page. Do not claim that a local lookup succeeded.
 
 ## Interpret the result
 
