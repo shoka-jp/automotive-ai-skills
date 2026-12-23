@@ -18,7 +18,7 @@ let data;
 let current;
 let checklistWithoutNotes;
 let sample = false; // the form holds a made-up example
-let marketAssumed = false; // set by the choice of a listed car, not by the reader
+let marketStated = false; // by the reader or by the link; until then the market follows the car
 const t = (en, jp) => ja ? jp : en;
 const element = (tag, text, className) => {
   const node = document.createElement(tag);
@@ -91,12 +91,10 @@ function variants() {
   $('code').disabled = !profile;
 }
 
-// All cars of the list were sold in Japan, so choosing one answers the question where, until the reader says otherwise. Without an
-// answer no notice would be attached, for any of these cars.
+// All cars of the list were sold in Japan, so choosing one answers the question where, until the reader says otherwise ("not sure" is
+// an answer, too). Without an answer no notice would be attached, for any of these cars.
 function assumeMarket() {
-  const profile = data.profiles.find(p => p.id === $('vehicle').value), market = $('market');
-  if (profile && market.value === 'unknown') { market.value = profile.market; marketAssumed = true; }
-  else if (!profile && marketAssumed) { market.value = 'unknown'; marketAssumed = false; }
+  if (!marketStated) $('market').value = data.profiles.find(p => p.id === $('vehicle').value)?.market ?? 'unknown';
 }
 
 function stale() {
@@ -314,7 +312,7 @@ function generate({ instantly = false } = {}) {
 form.addEventListener('submit', event => { event.preventDefault(); generate(); });
 form.addEventListener('input', () => { if (untilInput) hush(); stale(); });
 $('vehicle').addEventListener('change', () => { variants(); assumeMarket(); stale(); });
-$('market').addEventListener('change', () => { marketAssumed = false; });
+$('market').addEventListener('change', () => { marketStated = true; });
 $('omit-notes').addEventListener('change', updateChecklist);
 // Without the clipboard the text is selected, and stands in the middle of the screen, to be copied by hand.
 function selectText(details, field) {
@@ -379,7 +377,7 @@ for (const other of document.querySelectorAll('a[hreflang][href*="vehicle-brief"
   other.hash = listed ? new URLSearchParams({ code: values.code, year: values.year }).toString() : '';
 });
 function clear() {
-  form.reset(); variants(); current = null; checklistWithoutNotes = undefined; sample = marketAssumed = false;
+  form.reset(); variants(); current = null; checklistWithoutNotes = undefined; sample = marketStated = false;
   $('omit-notes').checked = false;
   $('result').hidden = true; $('empty').hidden = false; $('empty-text').textContent = firstStep;
   $('output').value = ''; $('print-output').textContent = ''; $('lookup').replaceChildren(); $('overview').replaceChildren(); $('references').replaceChildren();
@@ -396,7 +394,8 @@ for (const button of document.querySelectorAll('[data-demo]')) {
     const demo = button.dataset.demo;
     $('vehicle').value = demo;
     variants();
-    $('market').value = 'Japan';
+    marketStated = false;
+    assumeMarket();
     $('year').value = demo === 'nbox' ? '2019' : demo === 'serena' ? '2011' : '2014';
     $('code').value = demo === 'nbox' ? 'JF3' : demo === 'serena' ? 'FC26' : 'KE2FW';
     $('task').value = demo === 'nbox' ? 'buy' : 'recall';
@@ -426,6 +425,7 @@ try {
   $('vehicle').value = preset.vehicle;
   $('task').value = preset.task;
   $('market').value = preset.market;
+  marketStated = preset.market !== 'unknown';
   variants();
   assumeMarket();
   const handed = new URLSearchParams(window.location.hash.slice(1));
@@ -438,7 +438,10 @@ try {
   $('generate').disabled = false;
   for (const button of document.querySelectorAll('[data-demo]')) button.disabled = false;
   hush();
-  say(t('Ready. Choose a car.', '準備できました。車種を選んでください。'), { shown: false });
+  say(preset.vehicle ? t('Ready. Press “Make my checklist”.', '準備できました。「チェックリストを作る」を押してください。') : t('Ready. Choose a car.', '準備できました。車種を選んでください。'), { shown: false });
+  // The other language opens with the same car, goal and country, as a shared link does. What was typed stays here.
+  const otherLanguage = document.querySelector('.brief-nav a[hreflang]');
+  otherLanguage.addEventListener('click', () => { otherLanguage.href = shareURL(data, { ...input(), lang: ja ? 'en' : 'ja' }, new URL('..', location)); });
   // The button on the page of a car promises its checklist: here it is. A sample beside one's own car would only confuse.
   if (preset.vehicle && preset.market === 'Japan') {
     $('samples').hidden = true;

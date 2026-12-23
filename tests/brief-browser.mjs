@@ -391,6 +391,14 @@ try {
       await visit.selectOption('#market', 'other');
       await visit.selectOption('#vehicle', 'nbox');
       assert.equal(await visit.locator('#market').inputValue(), 'other', 'the answer of the reader stays');
+      await visit.selectOption('#market', 'unknown');
+      await visit.selectOption('#vehicle', 'prius-50');
+      assert.equal(await visit.locator('#market').inputValue(), 'unknown', '"not sure" is an answer, too');
+      await visit.tap('#clear-inputs');
+      await visit.selectOption('#vehicle', 'nbox');
+      assert.equal(await visit.locator('#market').inputValue(), 'Japan', 'an empty form starts again');
+      await open('?vehicle=nbox&task=buy&market=other');
+      assert.equal(await visit.locator('#market').inputValue(), 'other', 'what the sender of a link said');
       await open('?vehicle=prius-50&task=buy');
       assert.equal(await visit.locator('#market').inputValue(), 'Japan', 'an old link without the market');
       assert.equal(await visit.locator('#result').isVisible(), false);
@@ -423,6 +431,14 @@ try {
       assert.ok(y >= 0 && y < 60, `the title stands at ${y}px`);
       assert.equal(await visit.locator('#samples').isVisible(), false, 'no sample beside the car of the reader');
       for (const node of [visit.locator('#lookup a').first(), visit.locator('#copy-checklist'), copy]) assert.ok(await inView(node), 'the first screen has the lookup and both copy buttons');
+      // The other language has the same checklist at once, without what was typed.
+      await visit.fill('#concern', 'typed by the reader');
+      await visit.locator('.brief-nav a[hreflang]').tap();
+      await visit.locator(`html[lang=${ja ? 'en' : 'ja'}] #result-title`).waitFor({ state: 'visible' });
+      assert.deepEqual([await visit.locator('#vehicle').inputValue(), await visit.locator('#task').inputValue(), await visit.locator('#concern').inputValue()], ['voxy-noah-esquire-80', 'buy', '']);
+      await visit.goto(new URL(checklistLink, base + 'cars/').href);
+      await title.waitFor({ state: 'visible' });
+      await settled();
       // 2. The message after copying says what comes next, and goes after a while.
       await copy.tap();
       await says(ja ? /^コピーしました。ChatGPTやClaudeなどを開き、貼り付けて送信してください。/ : /^Copied\. Open ChatGPT, Claude or another AI, paste it and send\./, 'copied');

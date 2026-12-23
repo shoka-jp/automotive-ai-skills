@@ -440,6 +440,9 @@ export function makeBrief(data, input, options = {}) {
   return { ...result, workflow, lang, listed, hint, notes, lookup, official, page, text: lines.join('\n') + '\n', worksheetText: worksheet.join('\n') + '\n' };
 }
 
+// What a link can say about where the car was first sold.
+const STATED = ['Japan', 'other'];
+
 /** Share only reviewed preset identifiers, never free text or vehicle history. */
 export function shareURL(data, input, base = SITE) {
   const profile = resolveProfile(data, input.vehicle);
@@ -447,7 +450,7 @@ export function shareURL(data, input, base = SITE) {
   const url = new URL(path, base);
   if (profile) url.searchParams.set('vehicle', profile.id);
   if (data.workflows.some(w => w.id === input.task)) url.searchParams.set('task', input.task);
-  if (input.market === 'Japan') url.searchParams.set('market', 'Japan');
+  if (STATED.includes(input.market)) url.searchParams.set('market', input.market);
   return url.href;
 }
 
@@ -455,6 +458,6 @@ export function readPreset(data, search) {
   const params = new URLSearchParams(search);
   const id = params.get('vehicle'), profile = data.profiles.find(p => p.id === (data.former_ids[id] ?? id));
   const task = data.workflows.find(w => w.id === params.get('task'));
-  // The references need an explicit market. Any other value stays open, so that the reader chooses.
-  return { vehicle: profile?.id ?? '', task: task?.id ?? 'buy', market: params.get('market') === 'Japan' ? 'Japan' : 'unknown' };
+  // Any other value stays open, and then the page takes a car of the list for one sold in Japan.
+  return { vehicle: profile?.id ?? '', task: task?.id ?? 'buy', market: STATED.find(market => market === params.get('market')) ?? 'unknown' };
 }
