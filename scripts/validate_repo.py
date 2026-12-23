@@ -26,10 +26,11 @@ Checks:
      a valid name and a description of at most 200 characters, from
      SKILL.md or skill.yaml `claude_ai_description`
   9. every file that scripts/build_brief_data.py makes from the data is up to date: the bundle,
-     the pages of the cars, the tables by maker in data/known-issues/README.md and README.ja.md,
-     the numbers on the quality page (docs/quality*.md), the table of the makers' recall lookups
-     (docs/recall-lookups*.md) and _data/page_languages.json. The builder also stops at a mistake
-     in the data, for example in _data/recall_lookups.yml or a profile without a lookup
+     the pages of the cars and their list in cars/README.md and README.ja.md, the tables by maker
+     in data/known-issues/README.md and README.ja.md, the numbers on the quality page
+     (docs/quality*.md), the table of the makers' recall lookups (docs/recall-lookups*.md) and
+     _data/page_languages.json. The builder also stops at a mistake in the data, for example in
+     _data/recall_lookups.yml or a profile without a lookup
   10. no front matter default in _config.yml has a wildcard in its path, because Jekyll 3
       then needs minutes to build the site
   11. no file has marks of a merge conflict

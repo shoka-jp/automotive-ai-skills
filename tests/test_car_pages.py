@@ -1,4 +1,5 @@
 """Offline tests for the pages per car (scripts/build_car_pages.py). npm test runs this file too (tests/car-pages.test.js)."""
+import contextlib
 import copy
 import json
 import sys
@@ -46,6 +47,17 @@ def bundle():
         'plain': entry('plain', {'改-94': '2016-07-07'}, 'improvement_measure'),
         'none': entry('none', {}, 'warranty_extension'),
     }}
+
+
+@contextlib.contextmanager
+def repository():
+    """A folder with the two lists of cars as somebody writes them: words around the marks, and no car yet."""
+    with tempfile.TemporaryDirectory() as folder:
+        root = Path(folder)
+        (root / 'cars').mkdir()
+        for name in cars.LIST_FILES.values():
+            (root / name).write_text('# Cars\n\n{}\nold\n{}\n\n## Not here?\n'.format(*cars.LIST_MARKS), encoding='utf-8')
+        yield root
 
 
 def numbers(item):
@@ -167,8 +179,8 @@ class CarData(unittest.TestCase):
 
 
     def test_the_file_has_one_line_for_each_maker_car_and_entry(self):
-        with tempfile.TemporaryDirectory() as folder:
-            text = cars.files(bundle(), Path(folder))['_data/cars.json']
+        with repository() as root:
+            text = cars.files(bundle(), root)['_data/cars.json']
         self.assertEqual(json.loads(text), self.data)
         self.assertEqual(sum(line.startswith('  ') for line in text.split('\n')), 2 + 4 + 3 + 2)
 
@@ -288,8 +300,7 @@ class Pages(unittest.TestCase):
             for name, text in files.items():
                 (root / name).parent.mkdir(exist_ok=True)
                 (root / name).write_text(text, encoding='utf-8')
-        with tempfile.TemporaryDirectory() as folder:
-            root = Path(folder)
+        with repository() as root:
             write(cars.files(bundle(), root))
             for change in (lambda b: b['profiles'].pop(), lambda b: b['profiles'][1].update(id='one-xa'), lambda b: b['former_ids'].pop('gone')):
                 changed = bundle()
@@ -308,18 +319,60 @@ class Pages(unittest.TestCase):
             self.assertIn('to: "/cars/one-xa.ja.html"', cars.files(renamed, root)['cars/86.ja.md'])
 
     def test_only_the_generated_pages_of_a_car_that_is_gone_have_to_go(self):
-        with tempfile.TemporaryDirectory() as folder:
-            root = Path(folder)
-            (root / 'cars').mkdir()
-            for name in ('README.md', 'README.ja.md', 'lost.ja.md', 'one-a.md'):
+        with repository() as root:
+            for name in ('lost.ja.md', 'one-a.md'):
                 (root / 'cars' / name).write_text('Text\n', encoding='utf-8')
             files = cars.files(bundle(), root)
-            self.assertEqual([name for name, text in files.items() if text is None], ['cars/lost.ja.md'], 'the README files are written by hand')
+            self.assertEqual([name for name, text in files.items() if text is None], ['cars/lost.ja.md'])
             self.assertEqual({name for name, text in files.items() if text},
-                             {'_data/cars.json', *(f'cars/{key}{lang}.md' for key in ('one-a', '86', 'twin', 'two', 'one-old', 'gone') for lang in ('', '.ja'))})
+                             {'_data/cars.json', *cars.LIST_FILES.values(), *(f'cars/{key}{lang}.md' for key in ('one-a', '86', 'twin', 'two', 'one-old', 'gone') for lang in ('', '.ja'))})
             changed = copy.deepcopy(bundle())
             changed['entries']['plain']['localized']['en']['checks'][0] = 'New first point.'
             self.assertEqual([name for name, text in cars.files(changed, root).items() if text != files[name]], ['_data/cars.json'], 'a new text changes no page file')
+
+    def test_the_lists_on_github_have_every_car_under_its_maker(self):
+        self.assertEqual(cars.car_list(cars.car_data(bundle()), {'list_years': 'Build years.', 'dash': '–'}, 'en'), '''\
+<p class="car-note">Build years.</p>
+
+<div class="res-grid car-list" markdown="1">
+<div class="res-block" markdown="1">
+
+### Acme
+
+- [One AA1/AA2](https://shoka-jp.github.io/automotive-ai-skills/cars/one-a.html) <span>2010–2020</span>
+- [One XA (e-MOTOR)](https://shoka-jp.github.io/automotive-ai-skills/cars/86.html) <span>2021–2024</span>
+- [Two DD1](https://shoka-jp.github.io/automotive-ai-skills/cars/two.html) <span>2010</span>
+
+</div>
+<div class="res-block" markdown="1">
+
+### Bolt
+
+- [Twin CC1](https://shoka-jp.github.io/automotive-ai-skills/cars/twin.html) <span>2010–2020</span>
+
+</div>
+</div>
+''')
+
+    def test_a_new_car_appears_in_both_lists(self):
+        more = bundle()
+        more['profiles'].append(profile('one-b', 'Acme One BB9', 'アクメ ワン BB9系', [rows('BB9', 2021, 2023)], ['plain']))
+        with repository() as root:
+            before, after = cars.files(bundle(), root), cars.files(more, root)
+        for lang, above, line in (
+                ('en', '- [One AA1/AA2](', '- [One BB9](https://shoka-jp.github.io/automotive-ai-skills/cars/one-b.html) <span>2021–2023</span>'),
+                ('ja', '- [ワン AA1/AA2](', '- [ワン BB9系](https://shoka-jp.github.io/automotive-ai-skills/cars/one-b.ja.html) <span>2021〜2023</span>')):
+            old, new = (files[cars.LIST_FILES[lang]].split('\n') for files in (before, after))
+            place = new.index(line)
+            self.assertEqual(new[:place] + new[place + 1:], old, 'nothing else changes')
+            self.assertTrue(new[place - 1].startswith(above), new[place - 1])
+            self.assertEqual((new[0], new[-2]), ('# Cars', '## Not here?'), 'the words around the list stay')
+
+    def test_a_list_without_its_place_stops_with_the_name_of_the_file(self):
+        for name in cars.LIST_FILES.values():
+            with repository() as root, self.assertRaisesRegex(AssertionError, f'^{name}: '):
+                (root / name).write_text('# Cars\n', encoding='utf-8')
+                cars.files(bundle(), root)
 
     def test_the_names_of_the_kinds_are_those_on_the_page(self):
         texts = yaml.safe_load((ROOT / '_data/car_texts.yml').read_text(encoding='utf-8'))
@@ -349,7 +402,8 @@ class BuiltSite(unittest.TestCase):
             return ''.join(f'<a href="{url.replace("&", "&amp;")}">x</a>' for url in urls)
         for lang, suffix, index in (('en', '', 'cars/index.html'), ('ja', '.ja', 'cars/README.ja.html')):
             urls = [f'{base}/cars/{key}{suffix}.html' for key in self.data['cars']]
-            self.html[index] = links(urls)
+            self.html[index] = links(validate_site.ORIGIN + url for url in urls)
+            self.html.setdefault('index.html', links(urls))
             for key, car in self.data['cars'].items():
                 self.html[f'cars/{key}{suffix}.html'] = ' '.join(n for item in car['items'] for n in numbers(item)) + links(
                     [base + self.data['entries'][item['entry']][lang]['url'] for item in car['items']]
@@ -357,7 +411,6 @@ class BuiltSite(unittest.TestCase):
                     + [f'{base}/tools/vehicle-brief{suffix}.html?vehicle={key}&task=buy&market=Japan'])
             for key, entry in self.data['entries'].items():
                 self.html[entry[lang]['url'].lstrip('/')] = links(f'{base}/cars/{car}{suffix}.html' for car in entry['on'])
-        self.html['index.html'] = self.html['cars/index.html']
 
     def problems(self, **changes):
         html = {**self.html, **changes}

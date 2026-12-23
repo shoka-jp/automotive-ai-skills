@@ -11,7 +11,7 @@ from pathlib import Path
 import yaml
 
 import build_recall_lookups
-from build_car_pages import KINDS, maker_order, split_title
+from build_car_pages import KINDS, between, maker_order, split_title
 
 ROOT = Path(__file__).resolve().parents[1]
 ISSUES = 'data/known-issues/'
@@ -137,13 +137,6 @@ def by_hand(text):
     return text.partition(START)[0] + text.partition(END)[2]
 
 
-def with_tables(text, new, name):
-    before, start, rest = text.partition(START)
-    old, end, after = rest.partition(END)
-    assert start and end, f'{name}: the marks around the tables are missing: {START} and {END}'
-    return f'{before}{START}\n\n{new}\n{END}{after}'
-
-
 def with_counts(text, counts, name):
     found = re.search(COUNTS[name], text)
     assert found, f'{name}: the sentence with the numbers of entries and profiles was not found (see COUNTS in scripts/build_entry_lists.py)'
@@ -161,7 +154,7 @@ def files(bundle, root=ROOT):
         entry['headings'] = {lang: (issues / name).read_text(encoding='utf-8').split('\n')[0].removeprefix('# ') for lang, name in entry['files'].items()}
     counts = {'library': bundle['library_entry_count'], 'reviewed': len(bundle['entries']), 'profiles': len(bundle['profiles'])}
     for lang, name in LISTS.items():
-        wanted[ISSUES + name] = with_tables((issues / name).read_text(encoding='utf-8'), tables(entries, lang), ISSUES + name)
+        wanted[ISSUES + name] = between((issues / name).read_text(encoding='utf-8'), (START, END), tables(entries, lang), ISSUES + name)
     for name in COUNTS:
         wanted[name] = with_counts((root / name).read_text(encoding='utf-8'), counts, name)
     for name, text in wanted.items():
