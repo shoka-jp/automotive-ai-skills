@@ -10,6 +10,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const root = resolve(process.argv[2] || '_site');
 // The page must show one card for each reference that the selection gives; which ones these are is tested in brief.test.js.
 const data = JSON.parse(await readFile(resolve(root, 'assets/data/vehicle-brief.json'), 'utf8'));
+const { makers, texts } = data.recall_lookups;
 const cardsFor = (vehicle, code, year) => {
   const { length } = selectReferences(data, { vehicle, code, year, market: 'Japan', chosen: true }).references;
   assert.ok(length > 0, `${vehicle} ${code} ${year}: the example needs a reference`);
@@ -56,10 +57,11 @@ try {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.click('[data-demo=nbox]');
     assert.equal(await page.evaluate(() => document.activeElement.id), 'result-title');
-    // site.css uses smooth scrolling, so focus can move before scrolling finishes.
+    // site.css uses smooth scrolling, so focus can move before scrolling finishes. The first phone screen of the brief must show
+    // the first step too, the link to the maker's lookup.
     await page.waitForFunction(() => {
-      const rect = document.querySelector('#result-title').getBoundingClientRect();
-      return rect.top >= 0 && rect.bottom <= window.innerHeight;
+      const [title, link] = ['#result-title', '#lookup a'].map(name => document.querySelector(name).getBoundingClientRect());
+      return title.top >= 0 && link.top > title.bottom && link.bottom <= window.innerHeight;
     }, null, { timeout: 5000 });
     await page.setViewportSize({ width: 1365, height: 1000 });
     assert.deepEqual(errors, [], 'The sample should render without a browser exception');
@@ -70,6 +72,15 @@ try {
     assert.match(await page.locator('#selection-status').textContent(), lang === 'ja' ? /すべて載せたものではありません/ : /not a complete list/);
     assert.equal(await page.locator('#references a').first().getAttribute('href'),
       'https://renrakuda.mlit.go.jp/renrakuda/ris-search-result-car.html?selCarTp=1&model_name=-JF3');
+    // The first step stands above everything else: Honda's own lookup, in a new tab so that the brief stays, and its phone number.
+    const lookup = page.locator('#lookup a');
+    assert.deepEqual(await lookup.evaluateAll(links => links.map(a => [a.textContent, a.getAttribute('href'), a.target])), [
+      [lang === 'ja' ? 'ホンダのリコール対象検索 →' : 'Honda recall lookup for cars sold in Japan (in Japanese) →', makers.Honda.url, '_blank'],
+      [makers.Honda.phone, 'tel:' + makers.Honda.phone.replaceAll('-', ''), '']]);
+    const step = await page.locator('#lookup').textContent();
+    for (const words of [texts[lang].title, texts[lang].nothing, texts[lang].private]) assert.ok(step.includes(words), words);
+    assert.equal(await page.getByRole('region', { name: await page.locator('#lookup h3').textContent() }).count(), 1, 'A screen reader names the box');
+    assert.deepEqual(await page.locator('#lookup, #overview, #workflow-checks, #references').evaluateAll(nodes => nodes.map(node => node.id)), ['lookup', 'overview', 'workflow-checks', 'references']);
     assert.ok((await page.locator('#output').inputValue()).includes('5613'));
     // The 2019 JF3 sample attaches the fuel-pump (5423), EGR (5613) and fuel-pump rework (5823) recalls.
     // Wrong-packing recall 5667 lists JF4 rows only, so it is named in the text but gets no card.
@@ -176,6 +187,7 @@ try {
     assert.equal(await page.locator('#overview').textContent(), '');
     assert.ok(!(await page.locator('#output').inputValue()).includes('5423'));
     assert.equal(await page.locator('#references a').count(), 0, 'Japanese recall lists do not fit a car from another market');
+    assert.equal(await page.locator('#lookup').textContent(), '', 'nor do the lookups of the makers in Japan');
     await page.selectOption('#vehicle', 'other');
     await page.selectOption('#market', 'Japan');
     await page.fill('#vehicleName', 'Custom car');
@@ -192,6 +204,14 @@ try {
     await page.fill('#customCode', '');
     await page.click('#generate');
     assert.ok((await page.locator('#output').inputValue()).includes('Custom car'));
+    // Without a known maker two links lead to all lookups; a maker in the typed name gives its own one.
+    const lookups = () => page.locator('#lookup a').evaluateAll(links => links.map(a => a.target + ' ' + a.href));
+    assert.deepEqual(await lookups(), ['_blank https://www.jaspa.or.jp/portals/recallsearch/index.html',
+      `_blank https://shoka-jp.github.io/automotive-ai-skills/docs/recall-lookups${lang === 'ja' ? '.ja' : ''}.html`]);
+    await page.fill('#vehicleName', lang === 'ja' ? '2020年式 トヨタ カローラ' : '2020 Toyota Corolla');
+    await page.click('#generate');
+    assert.deepEqual(await lookups(), ['_blank ' + makers.Toyota.url, ' tel:' + makers.Toyota.phone.replaceAll('-', '')]);
+    await page.fill('#vehicleName', 'Custom car');
     // A missing model profile must still give visible, goal-specific questions.
     const questionSets = new Set();
     for (const task of ['buy', 'symptom', 'recall', 'maintenance', 'estimate', 'sell']) {
@@ -200,7 +220,7 @@ try {
       await page.click('#generate');
       assert.equal(await page.locator('.reference-card').count(), 0);
       assert.equal(await page.locator('#workflow-checks').isVisible(), true);
-      assert.equal(await page.locator('#workflow-checks li').count(), 4);
+      assert.equal(await page.locator('#workflow-checks li').count(), task === 'recall' ? 5 : 4);
       questionSets.add(await page.locator('#workflow-checks').textContent());
       await page.click('#copy-checklist');
       const plain = await page.evaluate(() => navigator.clipboard.readText());
@@ -312,6 +332,7 @@ try {
     assert.equal(await page.locator('#output').inputValue(), '');
     assert.equal(await page.locator('#checklist-output').inputValue(), '');
     assert.equal(await page.locator('#print-output').textContent(), '');
+    assert.equal(await page.locator('#lookup').textContent(), '');
     assert.equal(await page.locator('#overview').textContent(), '');
     assert.equal(await page.locator('#result').isVisible(), false);
   }

@@ -89,6 +89,7 @@
  "docs/ja/shaken-checklist": {"ja": "/docs/ja/shaken-checklist.html"},
  "docs/model-reference-routing": {"en": "/docs/model-reference-routing.html", "es": "/docs/model-reference-routing.es.html", "ja": "/docs/model-reference-routing.ja.html"},
  "docs/quality": {"en": "/docs/quality.html", "es": "/docs/quality.es.html", "ja": "/docs/quality.ja.html"},
+ "docs/recall-lookups": {"en": "/docs/recall-lookups.html", "es": "/docs/recall-lookups.es.html", "ja": "/docs/recall-lookups.ja.html"},
  "docs/recall-watch": {"en": "/docs/recall-watch.html", "es": "/docs/recall-watch.es.html", "ja": "/docs/recall-watch.ja.html"},
  "docs/safety-disclaimer": {"en": "/docs/safety-disclaimer.html", "es": "/docs/safety-disclaimer.es.html", "ja": "/docs/safety-disclaimer.ja.html"},
  "docs/skill-authoring-guide": {"en": "/docs/skill-authoring-guide.html"},
