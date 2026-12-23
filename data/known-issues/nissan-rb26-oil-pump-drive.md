@@ -2,16 +2,16 @@
 
 **English** | [日本語](./nissan-rb26-oil-pump-drive.ja.md)
 
+## The issue
+
+The RB26's oil pump is driven off a small flatted collar on the crank nose. On early cranks the engagement is narrow, and sustained high rpm — where the RB26 is happiest — hammers the pump's inner gear until the drive or gear cracks. The pump stops making pressure and the engine destroys its bearings within moments. Compounding this, the stock sump lets oil surge away from the pickup under hard cornering, so track-driven GT-Rs can starve the bearings even with a healthy pump. In the GT-R community this combination is *the* canonical RB26 killer.
+
 ## Scope
 
 - **Vehicles:** Skyline GT-R BNR32 (1989–1994), BCNR33 (1995–1998), BNR34 (1999–2002); RB26-swapped cars inherit the issue
 - **Engines/components:** RB26DETT 2.6L twin-turbo inline-six — crankshaft oil pump drive collar, oil pump inner gear, sump oil control
 - **Production window:** All RB26 years; **early BNR32 cranks with the narrow (short-engagement) drive collar are the worst case** — later cranks and N1 parts widened the drive
 - **Markets:** Originally JDM; now global via imports
-
-## The issue
-
-The RB26's oil pump is driven off a small flatted collar on the crank nose. On early cranks the engagement is narrow, and sustained high rpm — where the RB26 is happiest — hammers the pump's inner gear until the drive or gear cracks. The pump stops making pressure and the engine destroys its bearings within moments. Compounding this, the stock sump lets oil surge away from the pickup under hard cornering, so track-driven GT-Rs can starve the bearings even with a healthy pump. In the GT-R community this combination is *the* canonical RB26 killer.
 
 ## Symptoms an owner can detect
 

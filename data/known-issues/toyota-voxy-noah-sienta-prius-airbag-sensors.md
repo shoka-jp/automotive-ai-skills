@@ -2,18 +2,18 @@
 
 **English** | [日本語](./toyota-voxy-noah-sienta-prius-airbag-sensors.ja.md)
 
+## The issue
+
+Sensors tell the airbag system that the car has been hit. In some of the sensors in these cars, the chip was made under the wrong conditions, and a connection inside it can break. The airbag warning light then comes on, and the airbags may not work as they should.
+
+There are two recalls because Toyota had made a mistake when it picked the cars. Four months after recall 4185, it added Sientas without side and curtain airbags in recall 4264. Their chassis numbers lie inside the ranges of 4185, so the number alone does not show to which of the two a Sienta belongs.
+
 ## Scope
 
 - **Vehicles:** Recall 4185 (filed 2018-01-31) lists 5,253 Voxys, Noahs and Esquires of the 80 series, only cars with SRS side airbags and SRS curtain shield airbags: ZRR80G (1,010), ZRR80W (980), ZRR85G (388), ZRR85W (212) and the hybrid ZWR80G (2,663). It lists 11,699 Sientas: NHP170G (6,786), NSP170G (4,012), NCP175G (782) and NSP172G (119). And it lists 18,326 Prius: ZVW50 (11,045), ZVW51 (3,870) and ZVW55 (3,411). Recall 4264 (filed 2018-05-23) adds 639 Sientas without side and curtain airbags: NHP170G (365), NSP170G (225), NCP175G (42) and NSP172G (7). Other models in the notices are the Alphard, Vellfire, Probox, Succeed and the Lexus NX and RX.
 - **Engines/components:** Airbag control system: the chip in the acceleration sensors (80 series and Sienta) or in the pressure sensors (Prius).
 - **Production window:** 4185: 80 series 2015-05-20 to 2015-10-27, ZRR80W to 2015-11-05; Sienta 2015-06-18 to 2015-10-27; Prius 2015-10-26 to 2015-12-25. 4264: Sienta 2015-09-12 to 2015-09-16. Toyota notes that the chassis ranges include cars that are not covered, and that the production period differs from the time of purchase.
 - **Markets:** Japan.
-
-## The issue
-
-Sensors tell the airbag system that the car has been hit. In some of the sensors in these cars, the chip was made under the wrong conditions, and a connection inside it can break. The airbag warning light then comes on, and the airbags may not work as they should.
-
-There are two recalls because Toyota had made a mistake when it picked the cars. Four months after recall 4185, it added Sientas without side and curtain airbags in recall 4264. Their chassis numbers lie inside the ranges of 4185, so the number alone does not show to which of the two a Sienta belongs.
 
 ## Symptoms an owner can detect
 

@@ -2,16 +2,16 @@
 
 **English** | [日本語](./honda-fit-gk-gp-fuel-pump.ja.md)
 
+## The issue
+
+A deformed impeller can stop fuel delivery and stall the engine. The 2024-06-14 correction requires checking the pump identification mark and replacing applicable pumps: some vehicles in the published range already have countermeasure parts. Hybrid status or a transmission repair does not determine fuel-pump status.
+
 ## Scope
 
 - **Vehicles:** Fit DBA-GK3/GK4/GK5/GK6 and DAA-GP5/GP6 rows in recall 5423 (filed 2023-12-08), including the hybrid variants.
 - **Engines/components:** Low-pressure fuel pump impeller; not the i-DCD transmission.
 - **Production window:** The Fit rows contain separate subranges within 2017-06-20 to 2019-09-10. All six codes have listed production in 2017–2019, but their exact dates and chassis ranges differ.
 - **Markets:** Japan. Do not reuse N-BOX ranges, or extend this entry to GE/GR Fit or overseas Jazz.
-
-## The issue
-
-A deformed impeller can stop fuel delivery and stall the engine. The 2024-06-14 correction requires checking the pump identification mark and replacing applicable pumps: some vehicles in the published range already have countermeasure parts. Hybrid status or a transmission repair does not determine fuel-pump status.
 
 ## Symptoms an owner can detect
 

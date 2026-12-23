@@ -2,16 +2,16 @@
 
 **English** | [日本語](./honda-freed-gb5-gb8-fuel-pump.ja.md)
 
+## The issue
+
+A deformed impeller can stop fuel delivery and stall the engine. The 2024-06-14 correction requires checking the pump identification mark and replacing applicable pumps: some vehicles inside the listed rows already have countermeasure pumps. Hybrid status or other repair history does not determine fuel-pump status.
+
 ## Scope
 
 - **Vehicles:** FREED and FREED+ DBA-GB5/GB6 and DAA-GB7/GB8 rows in recall 5423 (filed 2023-12-08), including the hybrid GB7/GB8.
 - **Engines/components:** Low-pressure fuel pump impeller; not the hybrid transmission.
 - **Production window:** The Freed rows lie within 2017-07-07 to 2019-09-05: GB5 2017-07-07 to 2019-08-09, GB6 2017-07-18 to 2019-08-28, GB7 2017-07-11 to 2019-09-05 and GB8 2017-07-25 to 2019-09-04, each split into chassis-number rows. Use the exact row, not these outer dates.
 - **Markets:** Japan. Do not extend this entry to the earlier GB3/GB4 Freed, to GB5–GB8 built outside the listed rows, or to the later Freed generation.
-
-## The issue
-
-A deformed impeller can stop fuel delivery and stall the engine. The 2024-06-14 correction requires checking the pump identification mark and replacing applicable pumps: some vehicles inside the listed rows already have countermeasure pumps. Hybrid status or other repair history does not determine fuel-pump status.
 
 ## Symptoms an owner can detect
 

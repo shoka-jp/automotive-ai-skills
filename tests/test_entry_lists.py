@@ -302,6 +302,21 @@ class RepositoryCheck(unittest.TestCase):
             validate_repo.check_known_issues_index()
         self.assertEqual(errors, ['data/known-issues/lost.md: entry file not registered in index.yaml'])
 
+    def test_the_problem_stands_before_the_scope(self):
+        # Right below the title a reader first needs what can happen. Which cars and dates are covered comes after it.
+        def errors(first, second):
+            with library(entries()) as root, mock.patch.object(validate_repo, 'ERRORS', []) as errors, mock.patch.object(validate_repo, 'ROOT', root):
+                for name in ('abs.md', 'abs.ja.md', 'TEMPLATE.md', 'TEMPLATE.ja.md'):
+                    headings = ('## 問題の内容', '## 対象範囲') if '.ja' in name else ('## The issue', '## Scope')
+                    (root / 'data/known-issues' / name).write_text(f'# Title\n\n{headings[first]}\n\nText.\n\n{headings[second]}\n\nText.\n', encoding='utf-8')
+                validate_repo.check_problem_first()
+            return errors
+        self.assertEqual(errors(0, 1), [])
+        found = errors(1, 0)
+        self.assertEqual([error.split(':')[0] for error in found], [f'data/known-issues/{name}' for name in ('TEMPLATE.ja.md', 'TEMPLATE.md', 'abs.ja.md', 'abs.md')])
+        self.assertIn('put "## 問題の内容" before "## 対象範囲"', found[0])
+        self.assertIn('put "## The issue" before "## Scope"', found[1])
+
     def test_marks_of_a_merge_conflict_are_found_in_every_text(self):
         with tempfile.TemporaryDirectory() as folder, mock.patch.object(validate_repo, 'ERRORS', []) as errors, mock.patch.object(validate_repo, 'ROOT', Path(folder)):
             subprocess.run(['git', 'init', '-q', folder], check=True)

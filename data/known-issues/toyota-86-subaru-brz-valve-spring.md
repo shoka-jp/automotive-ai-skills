@@ -2,16 +2,16 @@
 
 **English** | [日本語](./toyota-86-subaru-brz-valve-spring.ja.md)
 
+## The issue
+
+Recall 4361, filed on 2018-11-01, concerns springs that can fracture. Engine noise or poor running can progress to a stall. Identify applicability and repair completion separately; a model-year match is insufficient.
+
 ## Scope
 
 - **Vehicles:** Toyota 86 DBA-ZN6 and Subaru BRZ DBA-ZC6; this entry does not cover the other Subaru models in the same notice.
 - **Engines/components:** Valve springs in the engines fitted to the listed ZN6/ZC6 vehicles.
 - **Production window:** 86: 2012-03-12 to 2013-07-02; BRZ: 2012-03-09 to 2013-07-02. These are production windows, not proof that every vehicle in the interval is affected.
 - **Markets:** Japan. Confirm a Japanese-market import with its original-market manufacturer; do not reuse these ranges as overseas campaign coverage.
-
-## The issue
-
-Recall 4361, filed on 2018-11-01, concerns springs that can fracture. Engine noise or poor running can progress to a stall. Identify applicability and repair completion separately; a model-year match is insufficient.
 
 ## Symptoms an owner can detect
 

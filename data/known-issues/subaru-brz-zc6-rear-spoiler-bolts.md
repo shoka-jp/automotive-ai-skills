@@ -2,16 +2,16 @@
 
 **English** | [日本語](./subaru-brz-zc6-rear-spoiler-bolts.ja.md)
 
+## The issue
+
+The spoiler of this recall sits like a small wing on stays above the boot lid. The bolts that hold it to the brackets on those stays have the wrong length. In use they can work loose, and at worst the spoiler comes off the car.
+
 ## Scope
 
 - **Vehicles:** Recall 5376 (filed 2023-10-12 by Subaru Tecnica International, STI) covers 955 cars: BRZ DBA-ZC6 (141), Impreza CBA-GVB (302), WRX CBA-VAB (200) and WRX DBA-VAG (312). It also covers dry-carbon rear spoilers that were shipped as parts: 656 cars that may have one could be traced, 20 of them BRZs (DBA-ZC6 or 4BA-ZC6), and 777 more spoilers could not be traced to a car. No Toyota 86 is listed.
 - **Engines/components:** Body: the bolts between the rear spoiler and its brackets. Part numbers of the untraced spoilers: ST96050AS220, ST96050VV200, 96050VV310, ST96050VV420, ST96050ZR420, ST96050ZR450 and ST96050ZR530. The notice does not say which car each one is for.
 - **Production window:** The 141 BRZs were built 2013-10-17 to 2014-04-10, all 955 cars 2012-01-23 to 2017-06-14. The 20 traced BRZs were built 2013-03-25 to 2020-07-08. The untraced spoilers were shipped 2012-07-24 to 2023-07-28. Subaru notes that the chassis ranges can include cars that are not covered.
 - **Markets:** Japan.
-
-## The issue
-
-The spoiler of this recall sits like a small wing on stays above the boot lid. The bolts that hold it to the brackets on those stays have the wrong length. In use they can work loose, and at worst the spoiler comes off the car.
 
 ## Symptoms an owner can detect
 

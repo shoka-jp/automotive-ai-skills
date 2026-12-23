@@ -2,16 +2,16 @@
 
 **English** | [日本語](./subaru-ej20t-ringland-bearing.ja.md)
 
+## The issue
+
+Two related failure modes define used EJ turbo ownership. First, **ringland cracking**: detonation (from poor fuel, heat soak, aggressive or careless tuning, or the lean factory-calibration edge on EJ257) cracks the thin land between piston ring grooves, causing sudden compression loss and heavy blow-by — cylinder 4 is the classic victim. Second, **rod bearing failure**: oil starvation under sustained cornering load (track use with a stock pickup/baffling) or degraded oil spins a big-end bearing. Both mean the engine comes apart; on a tuned car they often arrive without warning.
+
 ## Scope
 
 - **Vehicles:** Impreza WRX/STI — GC8 (1992–2000), GDA/GDB (2000–2007), GRB/GVB (2007–2014); Legacy/Forester turbos of the same era. US-market WRX/STI with EJ255/EJ257 (2002–2014) are the most failure-prone variants
 - **Engines/components:** EJ205/EJ207 2.0L and EJ255/EJ257 2.5L turbo flat-fours — piston ringlands, rod (big-end) bearings, oil pickup
 - **Production window:** Entire EJ turbo era; risk scales with tune state and how the car has been driven rather than a specific defect window
 - **Markets:** Global; JDM EJ207 is measurably tougher than the US EJ257 but not immune
-
-## The issue
-
-Two related failure modes define used EJ turbo ownership. First, **ringland cracking**: detonation (from poor fuel, heat soak, aggressive or careless tuning, or the lean factory-calibration edge on EJ257) cracks the thin land between piston ring grooves, causing sudden compression loss and heavy blow-by — cylinder 4 is the classic victim. Second, **rod bearing failure**: oil starvation under sustained cornering load (track use with a stock pickup/baffling) or degraded oil spins a big-end bearing. Both mean the engine comes apart; on a tuned car they often arrive without warning.
 
 ## Symptoms an owner can detect
 

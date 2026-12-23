@@ -2,16 +2,16 @@
 
 **English** | [日本語](./nissan-jatco-cvt-failure.ja.md)
 
+## The issue
+
+Jatco belt-and-pulley CVTs in this era are sensitive to heat and fluid condition. Fluid degradation and overheating lead to belt/pulley surface wear and valve-body/torque-converter judder; debris then circulates and finishes off bearings and the pulley faces. Once wear starts, the transmission typically progresses from shudder and whine to slipping, limp mode, and total failure. Repair is usually replacement rather than overhaul.
+
 ## Scope
 
 - **Vehicles:** Nissan Altima, Rogue, Sentra, Versa, Murano, Pathfinder (2013+), X-Trail, Serena, Teana, Lafesta and other CVT-equipped Nissans; some Mitsubishi and Suzuki models use the same Jatco units
 - **Engines/components:** Jatco CVT families — RE0F09A (3.5L V6), RE0F10A/JF011E (2.0–2.5L four), JF015E (CVT7, small cars), JF016E/JF017E (later 2.0–3.5L)
 - **Production window:** Roughly 2003–2018, with the worst reputation concentrated in 2003–2010 and again in 2013–2016 (JF016E/JF015E early years); gradual improvements after
 - **Markets:** Global. The formal warranty extension (doubling to 10 years/120,000 miles on 2003–2010 models) was a US program; Japan and other markets handled cases individually
-
-## The issue
-
-Jatco belt-and-pulley CVTs in this era are sensitive to heat and fluid condition. Fluid degradation and overheating lead to belt/pulley surface wear and valve-body/torque-converter judder; debris then circulates and finishes off bearings and the pulley faces. Once wear starts, the transmission typically progresses from shudder and whine to slipping, limp mode, and total failure. Repair is usually replacement rather than overhaul.
 
 ## Symptoms an owner can detect
 

@@ -2,16 +2,16 @@
 
 **English** | [日本語](./toyota-prius-zvw50-parking-brake.ja.md)
 
+## The issue
+
+Vibration can detach the inadequately retained parking brake cable from its lever, leaving the parking brake inoperative. Toyota's remedy adds a retaining clip. This is separate from hydraulic brake actuator campaigns or other Prius recalls.
+
 ## Scope
 
 - **Vehicles:** Prius DAA-ZVW50, DAA-ZVW51 and DAA-ZVW55 in recall 3905.
 - **Engines/components:** Parking brake cable retention at the operating lever.
 - **Production window:** Listed chassis subranges within 2015-10-26 to 2016-10-03. These are production dates, not purchase or registration dates.
 - **Markets:** Japan. This entry does not cover ZVW30, ZVW52 PHV, or later Prius generations.
-
-## The issue
-
-Vibration can detach the inadequately retained parking brake cable from its lever, leaving the parking brake inoperative. Toyota's remedy adds a retaining clip. This is separate from hydraulic brake actuator campaigns or other Prius recalls.
 
 ## Symptoms an owner can detect
 

@@ -4,13 +4,6 @@
 
 This page is about Fit and Vezel hybrids built up to October 2014. For newer cars, and for the Shuttle, Grace, Jade and Freed hybrids, see the [service campaign of 2019 and the longer clutch warranty](./honda-idcd-first-gear-clutch.md).
 
-## Scope
-
-- **Vehicles:** Honda cars with i-DCD, a hybrid system whose 7-speed gearbox has two clutches. Six recalls concern the early cars, and one car can need several of them. Fit GP5: 3254 (filed 2013-10-24), 3278 (filed 2013-12-20), 3312 (filed 2014-02-10), 3391 (filed 2014-07-10) and 3457 (filed 2014-10-23). Fit GP6: 3312, 3391 and 3457. Vezel RU3 and RU4: 3312, 3391, 3457 and 3630 (filed 2015-09-03). A later service campaign and a longer clutch warranty concern these cars and newer ones. They have an entry of their own.
-- **Engines/components:** The gearbox with its two clutches, the programs that control them and the engine, the power supply for the control computers, and the ignition coils.
-- **Production window:** The recalls cover the Fit GP5 from 2013-07-17, the Fit GP6 from 2014-01-17 and the Vezel RU3/RU4 from 2013-12-05, all of them to October 2014. Within these dates, each type code has its own. Honda says that the chassis ranges include some cars that are not covered.
-- **Markets:** Japan. Recalls 3457 and 3630 also list petrol cars because of their ignition coils, for example the Fit GK3–GK6, the Vezel RU1/RU2 and the N-WGN. This entry is about the hybrids only.
-
 ## The issue
 
 When you want to drive off, the car may not move at all, or only after a while. On a slope it can roll back. It can also start suddenly although the driver does not want it to. Recalls 3254, 3278 and 3391 blame the programs that control the gearbox, the clutches and the engine. Recall 3312 names another cause: a part for first gear inside the gearbox does not move smoothly.
@@ -22,6 +15,13 @@ The clutch has problems of its own. It gets hot when the car creeps uphill in sl
 The earlier a car was built, the more of these recalls it can need. A Fit GP5 from August or September 2013 can need all five. The last recall about driving off is 3391, and the last ones about the engine are 3457 and 3630. But no page says that a later recall includes an earlier one, and recall 3312 only became necessary because a service campaign before it had not been enough. So every number has to be shown as done.
 
 Not confirmed: owners also write about shaking that stays after all repairs, and about a new clutch or gearbox at their own cost. Honda's and the transport ministry's pages do not say this, and this project has not checked it.
+
+## Scope
+
+- **Vehicles:** Honda cars with i-DCD, a hybrid system whose 7-speed gearbox has two clutches. Six recalls concern the early cars, and one car can need several of them. Fit GP5: 3254 (filed 2013-10-24), 3278 (filed 2013-12-20), 3312 (filed 2014-02-10), 3391 (filed 2014-07-10) and 3457 (filed 2014-10-23). Fit GP6: 3312, 3391 and 3457. Vezel RU3 and RU4: 3312, 3391, 3457 and 3630 (filed 2015-09-03). A later service campaign and a longer clutch warranty concern these cars and newer ones. They have an entry of their own.
+- **Engines/components:** The gearbox with its two clutches, the programs that control them and the engine, the power supply for the control computers, and the ignition coils.
+- **Production window:** The recalls cover the Fit GP5 from 2013-07-17, the Fit GP6 from 2014-01-17 and the Vezel RU3/RU4 from 2013-12-05, all of them to October 2014. Within these dates, each type code has its own. Honda says that the chassis ranges include some cars that are not covered.
+- **Markets:** Japan. Recalls 3457 and 3630 also list petrol cars because of their ignition coils, for example the Fit GK3–GK6, the Vezel RU1/RU2 and the N-WGN. This entry is about the hybrids only.
 
 ## Which recalls and campaigns to look for
 

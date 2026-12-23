@@ -2,16 +2,16 @@
 
 **English** | [日本語](./toyota-zvw30-prius-egr-head-gasket.ja.md)
 
+## The issue
+
+The 2ZR-FXE recirculates a large volume of exhaust gas for efficiency. Over time carbon progressively clogs the EGR cooler, valve, and the individual EGR ports in the intake manifold. Clogging is uneven across cylinders, leaning some cylinders and raising combustion stress — the widely observed end result is a blown head gasket, often first noticeable as a cold-start misfire when coolant seeps into a cylinder overnight. Hybrid engine stop/start cycling means many more cold-ish restarts than a conventional car, which amplifies the symptom.
+
 ## Scope
 
 - **Vehicles:** Toyota Prius ZVW30 (3rd generation, 2009–2015); the same 2ZR-FXE powertrain in Prius v/α (ZVW40/41), Lexus CT200h, and early Prius PHV shares the mechanism at lower reported rates
 - **Engines/components:** 2ZR-FXE 1.8L Atkinson-cycle four — EGR cooler, EGR valve, intake manifold EGR passages, cylinder head gasket
 - **Production window:** 2009–2015 production; higher-mileage cars (roughly 150,000 km+) are where failures concentrate
 - **Markets:** Global; heavily documented in both Japan and North America
-
-## The issue
-
-The 2ZR-FXE recirculates a large volume of exhaust gas for efficiency. Over time carbon progressively clogs the EGR cooler, valve, and the individual EGR ports in the intake manifold. Clogging is uneven across cylinders, leaning some cylinders and raising combustion stress — the widely observed end result is a blown head gasket, often first noticeable as a cold-start misfire when coolant seeps into a cylinder overnight. Hybrid engine stop/start cycling means many more cold-ish restarts than a conventional car, which amplifies the symptom.
 
 ## Symptoms an owner can detect
 

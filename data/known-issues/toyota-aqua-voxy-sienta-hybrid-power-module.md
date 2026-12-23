@@ -2,16 +2,16 @@
 
 **English** | [日本語](./toyota-aqua-voxy-sienta-hybrid-power-module.ja.md)
 
+## The issue
+
+These cars can lose their drive power for a short time while driving. The cause is a control board in the inverter that electrical noise can disturb too easily. Such noise arises when the voltage in the high-voltage circuit changes. The circuit that controls the power supply then sees a fault that is not there and switches off for an instant. The supply voltage dips, the engine warning light comes on, and the drive can drop out until the supply is back.
+
 ## Scope
 
 - **Vehicles:** Recall 4966 (filed 2021-06-01) covers 24,162 hybrid cars. This entry is about the Voxy, Noah and Esquire 6AA-ZWR80G and 6AA-ZWR80W (9,075 cars), the Sienta Hybrid 6AA-NHP170G (7,463) and the Aqua 6AA-NHP10 (1,210, L grade only). The notice also lists the Probox Hybrid (3,865), JPN TAXI (1,684), Prius α (613), Lexus CT200h and Daihatsu Mebius. No petrol car and no Aqua NHP10H is listed.
 - **Engines/components:** Hybrid system: the control board of the power conversion module, a part inside the inverter in the engine bay.
 - **Production window:** Voxy, Noah and Esquire 2021-02-08 to 2021-04-07; Sienta Hybrid 2021-01-20 to 2021-04-12; Aqua 2020-12-02 to 2021-04-14. The whole notice runs from 2020-11-27 to 2021-04-14. Toyota notes that the chassis ranges include cars that are not covered, and that the production period differs from the time of purchase.
 - **Markets:** Japan.
-
-## The issue
-
-These cars can lose their drive power for a short time while driving. The cause is a control board in the inverter that electrical noise can disturb too easily. Such noise arises when the voltage in the high-voltage circuit changes. The circuit that controls the power supply then sees a fault that is not there and switches off for an instant. The supply voltage dips, the engine warning light comes on, and the drive can drop out until the supply is back.
 
 ## Symptoms an owner can detect
 

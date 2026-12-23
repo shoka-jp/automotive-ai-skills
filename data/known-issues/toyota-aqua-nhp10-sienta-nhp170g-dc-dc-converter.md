@@ -2,16 +2,16 @@
 
 **English** | [日本語](./toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter.ja.md)
 
+## The issue
+
+In a hybrid car, the DC-DC converter does the job of an alternator: it charges the 12 V battery that feeds the electronics. In some of these converters the control board was not soldered well enough, because the production equipment was not kept under proper control. Warming up and cooling down, again and again, can then make the solder come off. From that moment the 12 V battery is no longer charged, and a warning light comes on. At worst the hybrid system shuts down and the car cannot be driven any further.
+
 ## Scope
 
 - **Vehicles:** Recall 4522 (filed 2019-06-26) covers 19,618 hybrid cars. This entry is about the Aqua DAA-NHP10 and DAA-NHP10H (11,748 cars) and the Sienta Hybrid DAA-NHP170G and 6AA-NHP170G (2,497). The notice also lists the Corolla Axio DAA-NKE165 (773), the Corolla Fielder DAA-NKE165G (2,345), the Vitz DAA-NHP130 (1,560) and the JPN TAXI DAA-NTP10 (695). The petrol Sienta has no row.
 - **Engines/components:** Hybrid system: the DC-DC converter, which is built into the inverter in the engine bay.
 - **Production window:** Aqua 2018-02-06 to 2018-10-31; Sienta Hybrid 2018-02-06 to 2018-09-17. The whole notice runs from 2018-02-06 to 2018-11-15. Toyota notes that the chassis ranges include cars that are not covered, and that the production period differs from the time of purchase.
 - **Markets:** Japan.
-
-## The issue
-
-In a hybrid car, the DC-DC converter does the job of an alternator: it charges the 12 V battery that feeds the electronics. In some of these converters the control board was not soldered well enough, because the production equipment was not kept under proper control. Warming up and cooling down, again and again, can then make the solder come off. From that moment the 12 V battery is no longer charged, and a warning light comes on. At worst the hybrid system shuts down and the car cannot be driven any further.
 
 ## Symptoms an owner can detect
 

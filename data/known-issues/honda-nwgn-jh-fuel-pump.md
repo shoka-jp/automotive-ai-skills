@@ -2,16 +2,16 @@
 
 **English** | [日本語](./honda-nwgn-jh-fuel-pump.ja.md)
 
+## The issue
+
+A deformed impeller can stop fuel delivery and stall the engine. The 2024-06-14 correction requires checking the pump identification mark and replacing applicable pumps: some vehicles inside the listed rows already have countermeasure pumps.
+
 ## Scope
 
 - **Vehicles:** N-WGN and N-WGN Custom DBA-JH1/JH2 and 6BA-JH3/JH4 rows in recall 5423 (filed 2023-12-08).
 - **Engines/components:** Low-pressure fuel pump impeller.
 - **Production window:** Two short windows. JH1/JH2 rows cover only 2017-07-07 to 2017-08-21; JH3/JH4 rows cover 2019-07-04 to 2020-02-27. Most JH1/JH2 cars, built 2013–2019, are outside these rows.
 - **Markets:** Japan. Do not extend this entry to JH1/JH2 built outside July–August 2017, to JH3/JH4 built after the listed rows, or to other Honda kei cars, whose rows differ.
-
-## The issue
-
-A deformed impeller can stop fuel delivery and stall the engine. The 2024-06-14 correction requires checking the pump identification mark and replacing applicable pumps: some vehicles inside the listed rows already have countermeasure pumps.
 
 ## Symptoms an owner can detect
 

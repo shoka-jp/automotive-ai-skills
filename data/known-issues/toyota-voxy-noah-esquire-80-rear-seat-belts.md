@@ -2,18 +2,18 @@
 
 **English** | [日本語](./toyota-voxy-noah-esquire-80-rear-seat-belts.ja.md)
 
+## The issue
+
+The reel of a seat belt has to lock when the belt is pulled out fast. On some rear belts of these cars it may not. The machine that put the reels together was badly adjusted, and it fitted some of the springs in the lock bent. Such a spring can get in the way of the parts around it, and the lock then does not catch.
+
+The notice does not say how such a belt behaves in hard braking or in a crash. This project's advice: do not rely on it, and leave the rear seats empty until the recall is done.
+
 ## Scope
 
 - **Vehicles:** Recall 4625 (filed 2019-12-11) covers 7,790 vehicles. Among them are 1,765 petrol cars of the 80 series: ZRR80G (732), ZRR80W (641), ZRR85G (223) and ZRR85W (169). The Esquire is listed only with the types that end in G, and no hybrid (ZWR80) is listed. The other models in the notice are the Alphard, Vellfire, Camry, Coaster, Daihatsu Altis and Hino Liesse II.
 - **Engines/components:** The rear seat belts: a spring in the lock of the belt reel (retractor).
 - **Production window:** ZRR80G 2019-08-21 to 2019-09-09; ZRR80W, ZRR85G and ZRR85W 2019-08-21 to 2019-09-07. The whole notice runs from 2019-08-19 to 2019-09-12. Toyota notes that the chassis ranges include cars that are not covered, and that the production period differs from the time of purchase.
 - **Markets:** Japan.
-
-## The issue
-
-The reel of a seat belt has to lock when the belt is pulled out fast. On some rear belts of these cars it may not. The machine that put the reels together was badly adjusted, and it fitted some of the springs in the lock bent. Such a spring can get in the way of the parts around it, and the lock then does not catch.
-
-The notice does not say how such a belt behaves in hard braking or in a crash. This project's advice: do not rely on it, and leave the rear seats empty until the recall is done.
 
 ## Symptoms an owner can detect
 

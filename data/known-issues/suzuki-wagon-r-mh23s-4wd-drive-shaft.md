@@ -2,16 +2,16 @@
 
 **English** | [日本語](./suzuki-wagon-r-mh23s-4wd-drive-shaft.ja.md)
 
+## The issue
+
+At worst, a car with this fault can no longer drive, or it starts to move while it is parked. Both can happen when the right drive shaft comes out of its place. On some of these cars that shaft is not seated properly, and a strong knock, such as driving over a step, can then be enough. The reason is the design of another shaft, the intermediate shaft inside the transfer case. An unusual noise, an oil leak or weak acceleration can follow when the drive shaft has come out.
+
 ## Scope
 
 - **Vehicles:** Recall 3992 (filed 2017-02-23) covers 71,808 vehicles, all with four-wheel drive. The Wagon R rows are DBA-MH23S (22,692 vehicles) and CBA-MH23S (7,274), together 29,966. The others are the Suzuki Palette, Alto, Alto Lapin, MR Wagon, Kei and Cervo (together 25,970), the Nissan Moco and Pino (10,538) and the Mazda AZ-Wagon, Carol and Spiano (5,334). Two more cars got the part in a later repair and are listed one by one: a Wagon R CBA-MH22S and a Moco.
 - **Engines/components:** The transfer case, which passes the drive on to the rear wheels, and the right drive shaft. The faulty part is the intermediate shaft inside the transfer case.
 - **Production window:** 2008-09-19 to 2009-10-19, for the Wagon R and overall. One of the four Wagon R chassis ranges (CBA-MH23S) ends on 2009-09-30. Suzuki says that the ranges can include vehicles that are not covered, and that the production period differs from the time of purchase.
 - **Markets:** Japan. Cars with two-wheel drive are not in this recall, and no Wagon R row goes beyond 2009-10-19.
-
-## The issue
-
-At worst, a car with this fault can no longer drive, or it starts to move while it is parked. Both can happen when the right drive shaft comes out of its place. On some of these cars that shaft is not seated properly, and a strong knock, such as driving over a step, can then be enough. The reason is the design of another shaft, the intermediate shaft inside the transfer case. An unusual noise, an oil leak or weak acceleration can follow when the drive shaft has come out.
 
 ## Symptoms an owner can detect
 

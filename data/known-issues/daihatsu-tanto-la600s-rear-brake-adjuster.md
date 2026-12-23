@@ -2,18 +2,18 @@
 
 **English** | [日本語](./daihatsu-tanto-la600s-rear-brake-adjuster.ja.md)
 
+## The issue
+
+A rear drum brake takes up its own wear: an adjuster bolt turns little by little and keeps the shoes close to the drum. On some cars this bolt has no grease on its thread, because the greasing was not done properly when the part was assembled. The dry thread can rust until the bolt is stuck, and the brake then may no longer adjust itself.
+
+The notice stops there. It does not say how the brakes would change for the driver. MLIT lists it under parking brakes.
+
 ## Scope
 
 - **Vehicles:** Recall 4470 (filed 2019-04-11): Tanto DBA-LA600S (69,607 cars) and DBA-LA610S (14,345). On Daihatsu's page the recall counts 260,048 cars of ten models; the others are the Move, Move Canbus, Cast, Mira e:S, Wake, Hijet Caddie, Hijet Truck, Boon and Thor. MLIT's total is 377,654, because its table also has the versions that Toyota and Subaru sell, among them the Subaru Chiffon LA600F and LA610F.
 - **Engines/components:** Brakes: the strut set in the rear drum brakes, which adjusts the gap between shoe and drum by itself.
 - **Production window:** Tanto LA600S 2016-11-02 to 2017-05-18; LA610S 2016-11-08 to 2017-05-30. The whole notice runs from 2016-11-02 to 2017-06-01. Tantos built later have no row. Daihatsu notes that the ranges include cars that are not covered, and that the production period differs from the time of purchase.
 - **Markets:** Japan.
-
-## The issue
-
-A rear drum brake takes up its own wear: an adjuster bolt turns little by little and keeps the shoes close to the drum. On some cars this bolt has no grease on its thread, because the greasing was not done properly when the part was assembled. The dry thread can rust until the bolt is stuck, and the brake then may no longer adjust itself.
-
-The notice stops there. It does not say how the brakes would change for the driver. MLIT lists it under parking brakes.
 
 ## Symptoms an owner can detect
 

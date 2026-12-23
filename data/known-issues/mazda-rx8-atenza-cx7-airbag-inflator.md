@@ -2,16 +2,16 @@
 
 **English** | [日本語](./mazda-rx8-atenza-cx7-airbag-inflator.ja.md)
 
+## The issue
+
+This recall is about a part that was itself fitted as a recall remedy. The danger comes at the moment the airbag opens: the container of such an inflator may break. The cause lies in the agent that produces the gas. Moisture is not kept away from it well enough, and it can degrade as temperature and humidity keep going up and down. Mazda files again now because a related company has predicted a product life for these inflators, and they are getting close to it.
+
 ## Scope
 
 - **Vehicles:** Recall 5920 covers cars whose passenger airbag inflator was replaced in an earlier recall with a Takata inflator that contains a drying agent. The earlier notices are 3142, 3376, 3579, 3586, 3731, 3840, 3938 and 4291, filed 2013-04-11 to 2018-06-28. Rows: RX-8 LA-/ABA-/CBA-SE3P (32,921 vehicles); CX-7 CBA-ER3P (4,139); Atenza (28,347) with the codes below, printed with one of the prefixes LA-, UA-, CBA- or DBA- (GG and GY) or CBA- or DBA- (GH): GG3P (997), GG3S (3,694), GGEP (884), GGES (562), GY3W (4,527) and GYEW (777), and GH5AP (174), GH5AS (303), GH5AW (728), GH5FP (2,008), GH5FS (4,352), GH5FW (5,179), GHEFP (2,666), GHEFS (489) and GHEFW (1,007). Total 65,407 (38 types, 3 models).
 - **Engines/components:** Airbag system: the inflator of the front passenger's airbag.
 - **Production window:** 2002-03-05 to 2012-06-22 overall. RX-8 SE3P 2003-02-17 to 2012-06-22; CX-7 ER3P 2006-10-19 to 2009-07-24; Atenza GG3P 2002-03-05 to 2007-11-07, GG3S 2002-04-15 to 2007-11-15, GGEP 2002-03-22 to 2007-11-16, GGES 2002-04-16 to 2007-11-15, GY3W 2002-05-18 to 2007-11-13, GYEW 2002-05-28 to 2007-11-13, GH5AP 2008-01-15 to 2009-12-11, GH5AS and GH5AW 2008-01-15 to 2009-12-16, GH5FP and GHEFS 2007-12-20 to 2009-12-18, GH5FS 2007-12-12 to 2009-12-18, GH5FW and GHEFP 2007-12-13 to 2009-12-18, GHEFW 2007-12-19 to 2009-12-17. The GG and GY codes have two or three chassis ranges each. The notice says that the ranges can include vehicles that are not covered.
 - **Markets:** Japan. No other type code has a row. The type and build date alone do not show whether a car is covered, because the scope depends on the inflator that was fitted in the earlier recall.
-
-## The issue
-
-This recall is about a part that was itself fitted as a recall remedy. The danger comes at the moment the airbag opens: the container of such an inflator may break. The cause lies in the agent that produces the gas. Moisture is not kept away from it well enough, and it can degrade as temperature and humidity keep going up and down. Mazda files again now because a related company has predicted a product life for these inflators, and they are getting close to it.
 
 ## Symptoms an owner can detect
 

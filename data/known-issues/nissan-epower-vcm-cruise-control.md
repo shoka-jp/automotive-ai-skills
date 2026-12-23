@@ -2,16 +2,16 @@
 
 **English** | [日本語](./nissan-epower-vcm-cruise-control.ja.md)
 
+## The issue
+
+The motor output control program was not evaluated enough during development and has a flaw. If the driver makes a specific operation immediately after ending cruise control (Intelligent Cruise Control and ProPilot included), the vehicle may accelerate unintentionally.
+
 ## Scope
 
 - **Vehicles:** Nissan rows in recall 5352: Note e-POWER DAA-HE12 and DAA-SNE12 with Intelligent Cruise Control; Note 6AA-E13 and 6AA-SNE13 and Note Aura 6AA-FE13 and 6AA-FSNE13 with ProPilot; Serena e-POWER DAA-HC27 / 6AA-HC27 and DAA-HFC27 / 6AA-HFC27; Leaf ZAA-ZE1; and Kicks 6AA-P15.
 - **Engines/components:** The motor output control program in the vehicle control module (VCM).
 - **Production window:** HE12 from 2017-08-21 to 2020-10-05; SNE12 from 2018-06-11 to 2020-10-05; E13 from 2020-11-12 to 2022-08-31; SNE13 from 2021-02-26 to 2022-08-22; FE13 from 2021-05-14 to 2022-08-22; FSNE13 from 2021-05-17 to 2022-08-08; HC27 from 2018-01-30 to 2022-08-24; HFC27 from 2017-12-27 to 2022-08-23; ZE1 from 2017-08-23 to 2023-03-06; P15 from 2020-05-18 to 2022-03-23. Use the exact chassis row and equipment.
 - **Markets:** Japan. This project's vehicle profiles currently attach this entry to Note e-POWER E12, Serena e-POWER C27 and Kicks P15. The Note E13, Note Aura and Leaf rows are listed here for reference, but those models have other notices that are not reviewed in this project.
-
-## The issue
-
-The motor output control program was not evaluated enough during development and has a flaw. If the driver makes a specific operation immediately after ending cruise control (Intelligent Cruise Control and ProPilot included), the vehicle may accelerate unintentionally.
 
 ## Symptoms an owner can detect
 

@@ -2,16 +2,16 @@
 
 **English** | [日本語](./suzuki-wagon-r-mh23s-back-door-latch.ja.md)
 
+## The issue
+
+The worst case is a back door that opens on the road, so that things in the back fall out. On some of these cars the door may not shut firmly, because the lock inside the latch does not work. The cause is the plastic body of the latch, which was made with the wrong dimensions.
+
 ## Scope
 
 - **Vehicles:** Recall 2673 (filed 2010-12-09) covers 177,692 vehicles. The Wagon R rows are DBA-MH23S (64,447 vehicles) and CBA-MH23S (5,104), together 69,551. The others are the Suzuki Alto, Palette and Alto Lapin (together 76,456), the Nissan Roox (16,853) and the Mazda AZ-Wagon and Carol (14,832).
 - **Engines/components:** The latch that holds the back door shut.
 - **Production window:** 2010-01-08 to 2010-05-12, for the Wagon R and overall. The CBA-MH23S range ends on 2010-05-06; the DBA-MH23S has four ranges, the largest up to 2010-05-12. Suzuki says that the ranges can include vehicles that are not covered, and that the production period differs from the time of purchase.
 - **Markets:** Japan. A Wagon R built in 2010 before or after this period has no row in this recall.
-
-## The issue
-
-The worst case is a back door that opens on the road, so that things in the back fall out. On some of these cars the door may not shut firmly, because the lock inside the latch does not work. The cause is the plastic body of the latch, which was made with the wrong dimensions.
 
 ## Symptoms an owner can detect
 

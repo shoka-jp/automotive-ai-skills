@@ -2,13 +2,6 @@
 
 **English** | [日本語](./mazda-rx8-se3p-fuel-pump-ball-joint.ja.md)
 
-## Scope
-
-- **Vehicles:** Recall 4045 (filed 2017-06-01) covers the RX-8 types LA-SE3P and ABA-SE3P. It has two parts, each with its own cars. Part 1, the fuel pump: 29,902 vehicles. Part 2, the front lower arms: 12,984 vehicles. A car can be in both parts.
-- **Engines/components:** Part 1: the plastic pipe of the fuel pump on top of the fuel tank. Part 2: the ball joints of the front lower arms (front suspension).
-- **Production window:** Part 1 2003-02-14 to 2008-02-16. Part 2 2003-02-14 to 2004-05-07. Mazda says that the chassis ranges include vehicles that are not covered, and that the production period differs from the time of purchase.
-- **Markets:** Japan. The type CBA-SE3P and cars built after 2008-02-16 have no row in this recall. For chassis numbers from SE3P-300012 there is a similar one, 5013 (fuel leak at the pump ring, fire risk).
-
 ## The issue
 
 Part 1 can at worst end in a fire, because fuel may leak from a plastic pipe on the fuel pump. The pipe is not durable enough for its place: it holds fuel under pressure and gets hot from the engine and the exhaust. It can age until it cracks, and further driving makes the damage worse.
@@ -16,6 +9,13 @@ Part 1 can at worst end in a fire, because fuel may leak from a plastic pipe on 
 Part 2 can at worst leave the car unable to drive, because a ball joint may come apart. This joint is the movable link between a front lower arm and its wheel. A hard knock while driving can be enough if the socket that holds the ball is already cracked. Some cars have such cracks because the joints were not made properly.
 
 Other recalls concern the same areas, so the number on a record matters. The ball joints were already covered by recalls 1042 (filed 2004-02-26) and 1489 (filed 2005-07-21), in which the dealer checked the arm's lot number and replaced only arms from an affected lot. Fuel leaking at the top of the tank is also the subject of recalls 3916 (filed 2016-10-27) and 5013 (filed 2021-09-24), but there the faulty part is the pump ring.
+
+## Scope
+
+- **Vehicles:** Recall 4045 (filed 2017-06-01) covers the RX-8 types LA-SE3P and ABA-SE3P. It has two parts, each with its own cars. Part 1, the fuel pump: 29,902 vehicles. Part 2, the front lower arms: 12,984 vehicles. A car can be in both parts.
+- **Engines/components:** Part 1: the plastic pipe of the fuel pump on top of the fuel tank. Part 2: the ball joints of the front lower arms (front suspension).
+- **Production window:** Part 1 2003-02-14 to 2008-02-16. Part 2 2003-02-14 to 2004-05-07. Mazda says that the chassis ranges include vehicles that are not covered, and that the production period differs from the time of purchase.
+- **Markets:** Japan. The type CBA-SE3P and cars built after 2008-02-16 have no row in this recall. For chassis numbers from SE3P-300012 there is a similar one, 5013 (fuel leak at the pump ring, fire risk).
 
 ## Symptoms an owner can detect
 

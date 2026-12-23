@@ -2,18 +2,18 @@
 
 **English** | [日本語](./toyota-sienta-nhp170g-cowl-louver-water.ja.md)
 
+## The issue
+
+Very heavy rain can damage the engine of these cars. Recall 5131 speaks of large amounts of rainwater or the like, so other water may do the same. The water comes in at the cowl louver, the panel at the foot of the windshield, and finds its way past the mountings of the fuel injectors into a combustion chamber. There it can bend a connecting rod, the part that links the piston to the crankshaft. An abnormal noise is the sign of it. At worst the engine breaks, and the car can no longer be driven.
+
+Toyota filed this twice, because it found a second cause. Recall 4521 names the waterproofing of the louver as the cause. Recall 5131 names the cover of a service hole in the louver, which does not seal well enough and gets worse with age. It adds other parts and also covers cars built up to March 2022. Its chassis range takes in the whole range of 4521, and it does not say that cars repaired before are left out. By this project's calculation, at least 131,000 of the 137,016 cars of recall 4521 are in recall 5131 again.
+
 ## Scope
 
 - **Vehicles:** Two recalls for the same damage: 5131 (filed 2022-04-13) and its forerunner 4521 (filed 2019-06-26). Both list only the Sienta Hybrid. Recall 5131 covers 259,991 cars of the types DAA-NHP170G and 6AA-NHP170G, chassis numbers NHP170-7000016 to NHP170-7265654. Recall 4521 covers 137,016 cars of the type DAA-NHP170G, NHP170-7000016 to NHP170-7138943. No petrol Sienta (NSP170G, NSP172G, NCP175G) is listed.
 - **Engines/components:** Engine: water that gets past the cowl louver, the panel at the foot of the windshield, into the combustion chambers.
 - **Production window:** 5131: 2015-05-07 to 2022-03-12. 4521: 2015-05-07 to 2018-09-03. Toyota notes that the chassis ranges include cars that are not covered, and that the production period differs from the time of purchase.
 - **Markets:** Japan.
-
-## The issue
-
-Very heavy rain can damage the engine of these cars. Recall 5131 speaks of large amounts of rainwater or the like, so other water may do the same. The water comes in at the cowl louver, the panel at the foot of the windshield, and finds its way past the mountings of the fuel injectors into a combustion chamber. There it can bend a connecting rod, the part that links the piston to the crankshaft. An abnormal noise is the sign of it. At worst the engine breaks, and the car can no longer be driven.
-
-Toyota filed this twice, because it found a second cause. Recall 4521 names the waterproofing of the louver as the cause. Recall 5131 names the cover of a service hole in the louver, which does not seal well enough and gets worse with age. It adds other parts and also covers cars built up to March 2022. Its chassis range takes in the whole range of 4521, and it does not say that cars repaired before are left out. By this project's calculation, at least 131,000 of the 137,016 cars of recall 4521 are in recall 5131 again.
 
 ## Symptoms an owner can detect
 

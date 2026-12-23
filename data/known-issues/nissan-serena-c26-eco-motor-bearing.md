@@ -2,16 +2,16 @@
 
 **English** | [日本語](./nissan-serena-c26-eco-motor-bearing.ja.md)
 
+## The issue
+
+Bearing-seal failure can lead to noise and ECO motor failure, potentially stopping the engine. The notice also describes a fire risk when surrounding components carry combustible contamination. A temporary heat shield and final motor replacement are different stages of the remedy.
+
 ## Scope
 
 - **Vehicles:** ECO-motor idle-stop cars in the C26/FC26/NC26/FNC26 rows of recall 5268 (filed 2023-01-27): C26 27,934 vehicles, FC26 70,181, NC26 14,193 and FNC26 28,046. Together with the Nissan X-Trail and the Suzuki Landy, the recall covers 277,462 vehicles. The C26 family name alone is not enough to establish eligibility.
 - **Engines/components:** ECO motor internal bearings and seals.
 - **Production window:** C26: 2010-09-20 to 2012-06-30; FC26: 2010-11-15 to 2012-06-30; NC26: 2010-09-20 to 2016-06-16; FNC26: 2010-10-28 to 2016-06-17. Each requires chassis confirmation.
 - **Markets:** Japan. Do not substitute these rows for HC26/HFC26, which have their own ECO motor recall (5269), for later Serenas, or for the separate X-Trail rows.
-
-## The issue
-
-Bearing-seal failure can lead to noise and ECO motor failure, potentially stopping the engine. The notice also describes a fire risk when surrounding components carry combustible contamination. A temporary heat shield and final motor replacement are different stages of the remedy.
 
 ## Symptoms an owner can detect
 

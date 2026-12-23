@@ -2,16 +2,16 @@
 
 **English** | [日本語](./nissan-serena-c27-epower-engine-harness.ja.md)
 
+## The issue
+
+Verification during development was insufficient and the harness routing is flawed. If the tip of the bolt fixing the engine control unit sits at the slit of the harness protector, it can get inside the protector and touch the wiring directly. With continued use the insulation can be damaged and the bolt can touch the core wire and short-circuit; in the worst case the motor stops while driving and the vehicle cannot be driven.
+
 ## Scope
 
 - **Vehicles:** Serena e-POWER rows in recall 5351: DAA-HC27 / 6AA-HC27 and DAA-HFC27 / 6AA-HFC27.
 - **Engines/components:** The engine room harness where it passes the bolt that fixes the engine control unit, and the harness protector.
 - **Production window:** HC27 from 2018-01-30 to 2021-08-23; HFC27 from 2017-12-27 to 2021-08-25. Use the exact chassis row.
 - **Markets:** Japan. Only e-POWER rows are listed; Serena types without e-POWER and other Serena generations are not covered.
-
-## The issue
-
-Verification during development was insufficient and the harness routing is flawed. If the tip of the bolt fixing the engine control unit sits at the slit of the harness protector, it can get inside the protector and touch the wiring directly. With continued use the insulation can be damaged and the bolt can touch the core wire and short-circuit; in the worst case the motor stops while driving and the vehicle cannot be driven.
 
 ## Symptoms an owner can detect
 

@@ -2,13 +2,6 @@
 
 **English** | [日本語](./mazda-rx8-atenza-fuel-tank-pump-ring.ja.md)
 
-## Scope
-
-- **Vehicles:** Two recalls concern the same part, and the chassis number decides which one applies. Recall 3916 (filed 2016-10-27) covers 30,753 RX-8s of the types LA-SE3P and ABA-SE3P, chassis numbers SE3P-100065 to 144779. Recall 5013 (filed 2021-09-24) covers 12,491 cars: RX-8s with chassis numbers from SE3P-300012, ABA-SE3P (8,193 vehicles) and CBA-SE3P (230), and Atenzas with four-wheel drive. The Atenza rows are DBA-GG3P (1,782) and, each with the prefixes CBA- and DBA-, GH5AP (362), GH5AS (551) and GH5AW (1,373).
-- **Engines/components:** The pump rings: plastic rings that are tightened onto the top of the fuel tank. Mazda's drawings show two of them.
-- **Production window:** Recall 3916: 2003-02-14 to 2008-02-16. Recall 5013: RX-8 2008-01-08 to 2012-06-23 (CBA-SE3P only to 2009-05-29); Atenza GG3P 2005-02-10 to 2007-11-09, GH5AP and GH5AS 2008-01-15 to 2012-06-20, GH5AW 2008-01-15 to 2012-06-22. An RX-8 built in January or February 2008 can belong to either recall. Mazda notes that the chassis ranges include vehicles that are not covered, and that the production period differs from the time of purchase.
-- **Markets:** Japan. The Atenza rows are for four-wheel-drive cars only, and no other Atenza type is listed.
-
 ## The issue
 
 Fuel can leak at the top of the tank, and at worst the car catches fire. This can happen when a pump ring has cracked. Mazda names two causes. One is heat: on the RX-8, the rings are not protected well enough from the engine and the exhaust, and they can age. The other is tightening: a ring may be weaker than it should be, because the setting was not suitable. This second cause concerns every car of recall 5013, and for the Atenza it is the only one named.
@@ -16,6 +9,13 @@ Fuel can leak at the top of the tank, and at worst the car catches fire. This ca
 Recall 5013 exists because recall 3916 did not reach every car: Mazda says that it had chosen the range wrongly.
 
 A third recall concerns the same place on the RX-8. In recall 4045 (filed 2017-06-01), the leak comes from a plastic pipe of the fuel pump, and the pump is replaced, not the rings. It lists the same chassis numbers as recall 3916, so an RX-8 built up to February 2008 can need both repairs. RX-8s with chassis numbers from SE3P-300012 and the Atenza are not listed in recall 4045.
+
+## Scope
+
+- **Vehicles:** Two recalls concern the same part, and the chassis number decides which one applies. Recall 3916 (filed 2016-10-27) covers 30,753 RX-8s of the types LA-SE3P and ABA-SE3P, chassis numbers SE3P-100065 to 144779. Recall 5013 (filed 2021-09-24) covers 12,491 cars: RX-8s with chassis numbers from SE3P-300012, ABA-SE3P (8,193 vehicles) and CBA-SE3P (230), and Atenzas with four-wheel drive. The Atenza rows are DBA-GG3P (1,782) and, each with the prefixes CBA- and DBA-, GH5AP (362), GH5AS (551) and GH5AW (1,373).
+- **Engines/components:** The pump rings: plastic rings that are tightened onto the top of the fuel tank. Mazda's drawings show two of them.
+- **Production window:** Recall 3916: 2003-02-14 to 2008-02-16. Recall 5013: RX-8 2008-01-08 to 2012-06-23 (CBA-SE3P only to 2009-05-29); Atenza GG3P 2005-02-10 to 2007-11-09, GH5AP and GH5AS 2008-01-15 to 2012-06-20, GH5AW 2008-01-15 to 2012-06-22. An RX-8 built in January or February 2008 can belong to either recall. Mazda notes that the chassis ranges include vehicles that are not covered, and that the production period differs from the time of purchase.
+- **Markets:** Japan. The Atenza rows are for four-wheel-drive cars only, and no other Atenza type is listed.
 
 ## Symptoms an owner can detect
 

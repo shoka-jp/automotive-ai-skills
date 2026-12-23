@@ -2,16 +2,16 @@
 
 **English** | [日本語](./honda-n-series-egr-pipe.ja.md)
 
+## The issue
+
+On the EGR system fitted to the naturally aspirated engine, the material of the EGR pipe flange and the EGR control program are inadequate. Repeated short trips from a cold start can leave condensed water on the pipe flange and around the EGR valve opening, which then corrode. Corrosion flakes can be caught between the EGR valve and its seat; in the worst case the engine stops while driving and cannot be restarted.
+
 ## Scope
 
 - **Vehicles:** All rows in recall 5613 are Honda kei cars: N-BOX / N-BOX Custom DBA-JF3/JF4 and 6BA-JF3/JF4 (975,064 vehicles); N-BOX / N-BOX CUSTOM and N-BOX JOY 6BA-JF5/JF6 (175,603); N-WGN / N-WGN Custom 6BA-JH3/JH4 (195,492); N-VAN HBD-/5BD-JJ1/JJ2 (162,988); N-ONE 6BA-JG3/JG4 (47,708). Total 1,556,855.
 - **Engines/components:** Engine: the exhaust gas recirculation (EGR) system fitted to the naturally aspirated engine — the EGR pipe flange material and the EGR control program.
 - **Production window:** The listed subranges span JF3 2017-07-26 to 2023-09-19, JF4 2017-07-26 to 2023-09-15, JF5 2023-09-12 to 2024-11-12, JF6 2023-09-12 to 2024-11-14, JH3 2019-07-04 to 2024-11-14, JH4 2019-07-04 to 2024-11-08, JJ1/JJ2 2018-06-12 to 2024-11-25, and JG3/JG4 2020-10-15 to 2024-11-11. Honda notes that the ranges include some vehicles that are not subject to the repair. The notice describes the naturally aspirated engine and does not mention turbo engines, so confirm by chassis number rather than by engine type.
 - **Markets:** Japan. Other generations (for example N-WGN JH1/JH2 or N-ONE JG1/JG2) are not in these rows.
-
-## The issue
-
-On the EGR system fitted to the naturally aspirated engine, the material of the EGR pipe flange and the EGR control program are inadequate. Repeated short trips from a cold start can leave condensed water on the pipe flange and around the EGR valve opening, which then corrode. Corrosion flakes can be caught between the EGR valve and its seat; in the worst case the engine stops while driving and cannot be restarted.
 
 ## Symptoms an owner can detect
 

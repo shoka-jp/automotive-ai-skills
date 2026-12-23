@@ -2,16 +2,16 @@
 
 **English** | [日本語](./nissan-serena-c26-back-door-gas-stay.ja.md)
 
+## The issue
+
+A gas stay is a cylinder with gas sealed inside. On these cars, rust can weaken the cylinder until the gas makes it burst. If that happens while someone opens the back door, people nearby can be hurt; a stay that flies out of the car can also become an obstacle on the road. The rust comes early because the paint at the cylinder's end cap is not good enough, and it goes further the longer the car is used with the old stay.
+
 ## Scope
 
 - **Vehicles:** Recall 3803 (filed 2016-04-14) covers 727,585 vehicles. Its Serena rows are DAA-HFC26 (174,666 vehicles), DBA-FC26 (82,962), DAA-HC26 (60,354), DBA-C26 (57,402), DBA-FNC26 (28,961), DBA-NC26 (20,885), DBA-FPC26 (2,590) and DBA-FNPC26 (372), together 428,192 (Nissan's row counts contain a small error; see Sources). Nissan's other models in the notice are the X-Trail (T32 series), NV200 Vanette, e-NV200, Wingroad and AD / AD Expert (together 276,209). Suzuki's Landy (7,923), Mazda's Familia Van (7,873) and Mitsubishi's Delica Van, Delica D:3 and Lancer Cargo (together 7,288) are in it too.
 - **Engines/components:** The gas stays that support the back door.
 - **Production window:** 2009-04-13 to 2016-03-08 overall. Serena C26 2010-11-16 to 2015-12-25; FC26 2010-11-15 to 2012-06-30; NC26 2010-11-15 to 2016-01-06; FNC26 2010-11-16 to 2015-12-25; HC26 2012-07-03 to 2015-12-25; HFC26 2012-07-04 to 2016-01-06; FPC26 2015-11-10 to 2016-01-06; FNPC26 2015-11-10 to 2016-01-08. Nissan notes that the chassis ranges include vehicles that are not covered, and that the production period differs from the time of purchase.
 - **Markets:** Japan. The later Serena C27 has no row.
-
-## The issue
-
-A gas stay is a cylinder with gas sealed inside. On these cars, rust can weaken the cylinder until the gas makes it burst. If that happens while someone opens the back door, people nearby can be hurt; a stay that flies out of the car can also become an obstacle on the road. The rust comes early because the paint at the cylinder's end cap is not good enough, and it goes further the longer the car is used with the old stay.
 
 ## Symptoms an owner can detect
 
