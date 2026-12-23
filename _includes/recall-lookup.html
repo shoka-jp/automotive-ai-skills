@@ -1,6 +1,6 @@
-{%- comment -%} The recall lookup of one maker, for the second step on the page of a car (_layouts/car.html): button, phone and what to
-mind. Use: {% include recall-lookup.html maker="Honda" lang="ja" steps=t.steps %}. The maker is the English name, the language en or ja.
-The addresses are in _data/recall_lookups.yml; recallLookup() in assets/js/brief-core.js puts the same link and phone into the brief. {%- endcomment -%}
+{%- comment -%} The recall lookup of one maker, for the second step on the page of a car (_layouts/car.html): button, phone and how to read
+the answer. Use: {% include recall-lookup.html maker="Honda" lang="ja" steps=t.steps done="実施済" numbers=true %}. The maker is the English
+name, the language en or ja; done: the word for a finished repair; numbers: the page has notices whose numbers one can look for. The addresses are in _data/recall_lookups.yml; recallLookup() in assets/js/brief-core.js puts the same link and phone into the brief. {%- endcomment -%}
 {%- assign lookup_maker = site.data.recall_lookups.makers[include.maker] -%}
 {%- assign lookup_words = site.data.recall_lookups.texts[include.lang] -%}
 {%- if include.lang == 'ja' -%}{%- assign lookup_name = lookup_maker.ja -%}{%- assign lookup_day = '%Y年%-m月%-d日' -%}{%- assign lookup_gap = '' -%}
@@ -16,5 +16,12 @@ The addresses are in _data/recall_lookups.yml; recallLookup() in assets/js/brief
 <p>{{ include.steps.phone }}{{ lookup_gap }}<a href="tel:{{ lookup_maker.phone | remove: '-' }}">{{ lookup_maker.phone }}</a></p>
 {%- endif %}
 {%- unless lookup_maker.suspended %}
-<p>{% unless lookup_maker.done %}{{ lookup_words.open_only }}{{ lookup_gap }}{% endunless %}{{ include.steps.lookup_text }}{{ lookup_gap }}<a class="car-word" href="{{ include.steps.answer_url | relative_url }}">{{ include.steps.answer }}&nbsp;→</a></p>
+<p>{{ include.steps.lookup_text }}</p>
+<p>{% if include.numbers %}{{ include.steps.look }}{{ lookup_gap }}{% endif %}
+{%- if lookup_maker.done -%}
+{{ include.steps.done | replace: 'DONE', include.done }}{{ lookup_gap }}{% if lookup_maker.delay %}{{ include.steps[lookup_maker.delay] }}{{ lookup_gap }}{% endif %}
+{%- else -%}
+{{ lookup_words.open_only }}{{ lookup_gap }}
+{%- endif -%}
+{{ include.steps.nothing }}{{ lookup_gap }}<a class="car-word" href="{{ include.steps.answer_url | relative_url }}">{{ include.steps.answer }}&nbsp;→</a></p>
 {%- endunless -%}

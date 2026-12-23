@@ -21,10 +21,12 @@ KINDS = {
 # The ministry's search finds every code that contains the text; the hyphen in front stands for the prefix
 # (assets/js/brief-core.js makes the same links, and tests/car-pages.test.js compares them).
 OFFICIAL = 'https://renrakuda.mlit.go.jp/renrakuda/ris-search-result-car.html?selCarTp=1&model_name=-'
-# The box at the top of a page says for every notice: look the car up and look for this number, what 「実施済」 means, that the repair is
-# free, ask for the record (_includes/recall-lookup.html, _data/car_texts.yml). A card does not repeat these sentences of an entry. Each
-# pattern is one whole sentence, and "#" stands for a number or date that the card itself shows. So a sentence with another number or date,
-# or with a word of its own, stays on the card; if it repeats the box all the same, tests/car-pages.test.js tells its author.
+# The box at the top of a page says for every notice: look for its number in the maker's lookup, what 「実施済」 means and when it can be
+# missing, that the repair is free, ask for the record, and ask a dealer about a number that is in neither (the steps in _data/car_texts.yml,
+# _includes/recall-lookup.html). A card does not repeat these sentences of an entry. So nobody says them any more if the box stops:
+# tests/car-pages.test.js looks for them in the steps, tests/brief-browser.mjs on every built page. Each pattern here is one whole sentence,
+# and "#" stands for a number or date that the card itself shows. So a sentence with another number or date, or with a word of its own, stays
+# on the card; if it repeats the box all the same, tests/car-pages.test.js tells its author.
 SENTENCE = {'en': re.compile(r'(?<=[.!?]) (?=["“]?[A-Z])'), 'ja': re.compile(r'(?<=。)(?![」）])')}
 DATE = re.compile(r'[A-Z][a-z]+ \d{4}|\d{4}年\d+月')
 # The names and codes of cars: "Step WGN RP1 to RP5", 「ヴェゼルRU3/RU4」. "a diesel" or 「ディーゼル」 is a condition, not a name.

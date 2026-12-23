@@ -23,7 +23,7 @@ PAGES = {'en': ROOT / 'docs/recall-lookups.md', 'ja': ROOT / 'docs/recall-lookup
 START, END = '<!-- table of _data/recall_lookups.yml: start -->', '<!-- table: end -->'
 
 REQUIRED = {'ja', 'url', 'recalls', 'campaigns', 'done', 'delay', 'phone', 'sources', 'checked'}
-OPTIONAL = {'also', 'not', 'url_en', 'done_since', 'suspended'}
+OPTIONAL = {'also', 'not', 'url_en', 'done_en', 'done_since', 'suspended'}
 DELAYS = {None, 'over_two_weeks', 'about_two_weeks'}
 MONTH = re.compile(r'\d{4}-(0[1-9]|1[0-2])')
 PHONE = re.compile(r'0120-\d{6}|0120-\d{3}-\d{3}|0800-\d{3}-\d{4}')  # numbers that are free of charge in Japan
@@ -98,6 +98,8 @@ def problems(data: dict, profiles: list[dict]) -> list[str]:
                 found.append(f'{name}: {field} must be a month (YYYY-MM) or null')
         if bool(maker['done']) != bool(maker.get('done_since')):
             found.append(f'{name}: done and done_since belong together')
+        if maker.get('done_en') and not (maker.get('url_en') and maker['done']):
+            found.append(f'{name}: done_en is the word of the lookup in url_en for done, so it needs both')
         if maker['done'] and not maker['campaigns']:
             found.append(f'{name}: the brief tells since when service campaigns are included, so campaigns is needed beside done')
         if maker['delay'] not in DELAYS:
@@ -150,10 +152,10 @@ def table(data: dict, lang: str) -> str:
 
     rows = [words['head'], ['---'] * len(words['head'])]
     for name, maker in data['makers'].items():
-        label, url = maker['ja'] if lang == 'ja' else name, maker['url']
+        label, url, done = maker['ja'] if lang == 'ja' else name, maker['url'], maker['done']
         if lang != 'ja' and maker.get('url_en'):
-            label, url = words['link_en'].format(maker=label), maker['url_en']
-        repaired = maker['done'] or words['gone']
+            label, url, done = words['link_en'].format(maker=label), maker['url_en'], maker.get('done_en') or done
+        repaired = done or words['gone']
         if maker['delay']:
             repaired = words[maker['delay']].format(repaired)
         if maker.get('suspended'):

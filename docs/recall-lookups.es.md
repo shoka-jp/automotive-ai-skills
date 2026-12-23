@@ -19,7 +19,7 @@ Un aviso de llamada a revisión dice a qué coches puede afectar. Si a un coche 
 | [Toyota](https://www.toyota.co.jp/recall-search/dc/search)<br>[0800-700-7700](tel:08007007700) | 1999 / 2002 | 実施済 |
 | [Lexus](https://www.toyota.co.jp/recall-search/dc/search)<br>[0800-500-5577](tel:08005005577) | 1999 / 2002 | 実施済 |
 | [Honda](https://recallsearch4.honda.co.jp/sqs/r001/R00101.do?fn=link.disp)<br>[0120-280524](tel:0120280524) | 1997 / 2017 | 実施済 |
-| [Nissan (en inglés)](https://www.nissan.co.jp/RECALL/search_en.html)<br>[0120-941-232](tel:0120941232) | 2001 / 2003 | 実施済 (2 semanas o más) |
+| [Nissan (en inglés)](https://www.nissan.co.jp/RECALL/search_en.html)<br>[0120-941-232](tel:0120941232) | 2001 / 2003 | Completed (2 semanas o más) |
 | [Mazda](https://www2.mazda.co.jp/service/recall/vsearch)<br>[0120-386-073](tel:0120386073) | 1999 / 2003 | 実施済み (unas 2 semanas) |
 | [Subaru](https://recall.subaru.co.jp/lqsb/)<br>[0120-052215](tel:0120052215) | 1993 / 2003 | 実施済 (2 semanas o más) |
 | [Suzuki](https://recall-search.suzuki.co.jp/)<br>[0120-402-253](tel:0120402253) | 1981 / 1981 | 実施済 (2 semanas o más) |
@@ -43,9 +43,9 @@ Si no puedes usar la página, llama por teléfono (gratis en Japón) con el cert
 ## Cómo leer la respuesta
 
 - **実施済 (hecha; «Completed» en la página inglesa de Nissan):** el fabricante tiene registrada como hecha la reparación de este aviso. Mira cada aviso por separado: uno antiguo ya hecho no resuelve uno posterior por el mismo defecto. En las llamadas a revisión y medidas de mejora reparadas desde el 2026-04-01, los fabricantes que muestran esta palabra la usan en lugar de una marca en el coche. Suzuki y Nissan mencionan algunas excepciones. Una reparación de las últimas semanas puede no aparecer todavía: pide el registro del taller.
-- **未実施 (no hecha), o un aviso sin 実施済:** da la reparación por pendiente. Los concesionarios de la marca la hacen gratis. Pide al vendedor que la haga antes de la entrega.
+- **未実施 (no hecha), o un aviso sin 実施済:** da la reparación por pendiente, salvo que el registro del taller muestre que se hizo (mira «Reparaciones más antiguas» más abajo). Los concesionarios de la marca la hacen gratis. Pide al vendedor que la haga antes de la entrega.
 - **No aparece nada:** comprueba otra vez el número, porque un error al escribirlo puede dar la misma respuesta o incluso mostrar otro coche, como advierte Honda. Para el Otti, el Pino, el Clipper y algunos Atlas, Nissan pide probar otra vez con las siete últimas cifras. Ni siquiera entonces prueba que no haya ninguna llamada a revisión: la consulta no incluye avisos anteriores al año de la tabla ni, en algunos fabricantes, los de piezas de recambio, y a veces falta un aviso del mismo día. Donde la tabla dice «nada», un coche no afectado y uno ya reparado reciben la misma respuesta.
-- **Reparaciones más antiguas:** una llamada a revisión reparada hasta el 2020-10-31 dejaba además una pegatina con su número, normalmente cerca del cierre de la puerta del conductor. La pegatina era para las llamadas a revisión, no para las medidas de mejora ni las campañas de servicio. Hasta marzo de 2026 los fabricantes japoneses también marcaban el coche, por ejemplo con pintura junto al número de chasis; el dibujo de cada aviso muestra dónde.
+- **Reparaciones más antiguas:** una reparación anterior a abril de 2026 puede no aparecer como 実施済 en la consulta; entonces cuenta el registro del taller. Una llamada a revisión reparada hasta el 2020-10-31 dejaba además una pegatina con su número, normalmente cerca del cierre de la puerta del conductor. La pegatina era para las llamadas a revisión, no para las medidas de mejora ni las campañas de servicio. Hasta marzo de 2026 los fabricantes japoneses también marcaban el coche, por ejemplo con pintura junto al número de chasis; el dibujo de cada aviso muestra dónde.
 
 ## Si el fabricante no está en la tabla
 

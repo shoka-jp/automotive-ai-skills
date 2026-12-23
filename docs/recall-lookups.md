@@ -19,7 +19,7 @@ A recall notice tells which cars it can cover. Whether a repair is still open on
 | [Toyota](https://www.toyota.co.jp/recall-search/dc/search)<br>[0800-700-7700](tel:08007007700) | 1999 / 2002 | 実施済 |
 | [Lexus](https://www.toyota.co.jp/recall-search/dc/search)<br>[0800-500-5577](tel:08005005577) | 1999 / 2002 | 実施済 |
 | [Honda](https://recallsearch4.honda.co.jp/sqs/r001/R00101.do?fn=link.disp)<br>[0120-280524](tel:0120280524) | 1997 / 2017 | 実施済 |
-| [Nissan (in English)](https://www.nissan.co.jp/RECALL/search_en.html)<br>[0120-941-232](tel:0120941232) | 2001 / 2003 | 実施済 (2+ weeks) |
+| [Nissan (in English)](https://www.nissan.co.jp/RECALL/search_en.html)<br>[0120-941-232](tel:0120941232) | 2001 / 2003 | Completed (2+ weeks) |
 | [Mazda](https://www2.mazda.co.jp/service/recall/vsearch)<br>[0120-386-073](tel:0120386073) | 1999 / 2003 | 実施済み (about 2 weeks) |
 | [Subaru](https://recall.subaru.co.jp/lqsb/)<br>[0120-052215](tel:0120052215) | 1993 / 2003 | 実施済 (2+ weeks) |
 | [Suzuki](https://recall-search.suzuki.co.jp/)<br>[0120-402-253](tel:0120402253) | 1981 / 1981 | 実施済 (2+ weeks) |
@@ -43,9 +43,9 @@ If you cannot use the page, call the number (free of charge in Japan) with the r
 ## How to read the answer
 
 - **実施済 (done; “Completed” on Nissan's English page):** the maker has the repair of this notice on record as done. Look at each notice on its own: an older one that is done does not finish a later one for the same fault. For recalls and improvement measures repaired since 2026-04-01, the makers that show this word use it in place of a mark on the car. Suzuki and Nissan name some exceptions. A repair of the last weeks may not be shown yet: ask for the workshop's record.
-- **未実施 (not done), or a notice without 実施済:** treat the repair as open. Dealers of the brand do it free of charge. Ask the seller to have it done before you take the car.
+- **未実施 (not done), or a notice without 実施済:** treat the repair as open, unless the workshop's record shows that it was done (see “Older repairs” below). Dealers of the brand do it free of charge. Ask the seller to have it done before you take the car.
 - **Nothing found:** check the number again, because a typing error can give the same answer, or even show another car, as Honda warns. For the Otti, Pino, Clipper and some Atlas, Nissan asks for a second try with the last seven digits. Even then it is no proof that there is no recall: the lookup leaves out notices from before the year in the table, at some makers recalls of spare parts, and sometimes a notice of the same day. Where the table says “nothing”, a car that is not covered and a car that is already repaired get the same answer.
-- **Older repairs:** a recall repaired up to 2020-10-31 also left a sticker with the recall number, usually near the striker of the driver's door. The sticker was for recalls, not for improvement measures or service campaigns. Until March 2026 the Japanese makers also marked the car, for example with paint beside the chassis number; the drawing of each notice shows where.
+- **Older repairs:** a repair before April 2026 may not show 実施済 in the lookup; then the workshop's record counts. A recall repaired up to 2020-10-31 also left a sticker with the recall number, usually near the striker of the driver's door. The sticker was for recalls, not for improvement measures or service campaigns. Until March 2026 the Japanese makers also marked the car, for example with paint beside the chassis number; the drawing of each notice shows where.
 
 ## If the maker is not in the table
 

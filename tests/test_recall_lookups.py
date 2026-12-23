@@ -64,7 +64,7 @@ class Data(unittest.TestCase):
         tomorrow = datetime.date.today() + datetime.timedelta(days=2)
         for change, text in [({'recalls': 1997}, 'Honda: recalls must be a month'), ({'campaigns': '2017-13'}, 'Honda: campaigns must be a month'),
                              ({'campaigns': None}, 'campaigns is needed beside done'), ({'done': None}, 'done and done_since belong together'),
-                             ({'delay': '2 weeks'}, "delay '2 weeks' is unknown"), ({'phone': '03-1234-5678'}, 'not a free phone number'),
+                             ({'delay': '2 weeks'}, "delay '2 weeks' is unknown"), ({'done_en': 'Completed'}, 'done_en is the word of the lookup in url_en'), ({'phone': '03-1234-5678'}, 'not a free phone number'),
                              ({'checked': str(tomorrow)}, 'checked must be the day'), ({'checked': '2026-2-3'}, 'checked must be the day'),
                              ({'suspended': '2026-12-31', 'checked': '2026-12-23'}, 'suspended must be a day'), ({'suspended': '2026-10-21', 'phone': None}, 'needs a phone number'),
                              ({'hours': '9-17'}, 'unknown field hours'), ({'also': ['トヨタ']}, 'already stands for Toyota')]:
@@ -111,10 +111,12 @@ class Tables(unittest.TestCase):
         self.assertTrue(self.row('ja', 'BMW', **values).endswith(' | 1997年〜／– | 出ない |'))
 
     def test_the_english_lookup_is_for_readers_of_english_and_spanish(self):
-        values = {'url': 'https://maker.example/ja', 'url_en': 'https://maker.example/en'}
+        values = {'url': 'https://maker.example/ja', 'url_en': 'https://maker.example/en', 'done': '実施済', 'done_en': 'Completed', 'delay': None}
         self.assertIn('[Nissan (in English)](https://maker.example/en)', self.row('en', 'Nissan', **values))
         self.assertIn('[Nissan (en inglés)](https://maker.example/en)', self.row('es', 'Nissan', **values))
         self.assertIn('[日産](https://maker.example/ja)', self.row('ja', 'Nissan', **values))
+        # The last column has the word that stands on the linked page.
+        self.assertEqual([self.row(lang, 'Nissan', **values).split(' | ')[-1] for lang in ('en', 'es', 'ja')], ['Completed |', 'Completed |', '実施済 |'])
 
     def test_a_lookup_that_lists_only_open_repairs_or_is_out_of_service(self):
         values = {'recalls': None, 'campaigns': None, 'done': None, 'delay': None, 'phone': '0120-000-000'}

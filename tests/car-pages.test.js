@@ -60,10 +60,15 @@ test('a card does not repeat what the box at the top of the page says for every 
   for (const { id, lang, check = '' } of cards) assert.doesNotMatch(check, box[lang],
     `${id}/${lang}: give the lookup, what 実施済 means and that the repair is free a sentence each, in the words of the other entries (IN_THE_BOX in scripts/build_car_pages.py). What is special about this notice follows in sentences of its own`);
   for (const [id, { en, ja }] of Object.entries(pages.entries)) assert.equal('check' in en, 'check' in ja, `${id}: only one language has a sentence that is not in the box`);
-  // The box has to say it, or nobody does: the lookup with the chassis number, the meaning of "done", the free repair, the records.
-  const [, ...texts] = read('_data/car_texts.yml').split(/^(?:en|ja):$/m), top = lang => Object.values(data.recall_lookups.texts[lang]).join(' ') + texts[['en', 'ja'].indexOf(lang)];
-  for (const words of ['recalls of this car with its chassis number', 'has this one repair on record as done', 'The repair is free of charge', 'records of the recall work', 'is missing, check with the lookup or a dealer']) assert.ok(top('en').includes(words), words);
-  for (const words of ['車台番号でこの車の未実施のリコールを調べる', '修理が済んだというメーカーの記録', '修理は無料です', '作業記録を見せてください', 'なければ、']) assert.ok(top('ja').includes(words), words);
+  // The box has to say it, or nobody does: look for the number in the lookup, what "done" means and when it is missing, the free repair, the
+  // records, a dealer for the rest. tests/brief-browser.mjs finds the same on every built page, with the word and the delay of its maker.
+  const [, ...texts] = read('_data/car_texts.yml').split(/^(?:en|ja):$/m), steps = texts.map(text => text.match(/^  steps:\n((?: {4}.*\n)+)/m)[1]);
+  for (const [i, sentences] of [['look for the recall numbers below', 'DONE means this repair is done', 'A repair before SINCE may not show DONE; then the record counts',
+    'The repair is free', 'リコールなどの作業記録を見せてください', 'is in neither, ask a dealer'],
+  ['下のリコールの番号を探します', '「DONE」は、その修理が済んだという意味です', 'SINCEより前の修理は「DONE」と出ないことがあり、そのときは記録が頼りです',
+    '修理は無料です', 'リコールなどの作業記録を見せてください', '検索にも記録にもなければ、販売店に聞いてください']].entries()) {
+    for (const sentence of sentences) assert.ok(steps[i].includes(sentence), `the steps in _data/car_texts.yml no longer say “${sentence}”, and the cards leave it out (IN_THE_BOX in scripts/build_car_pages.py)`);
+  }
   // Both kinds exist: cards with a line and cards without one.
   for (const without of [true, false]) assert.ok(cards.filter(({ check }) => !check === without).length >= 40, String(without));
 });
