@@ -90,6 +90,17 @@ class CarData(unittest.TestCase):
         # Where the numbers stand without their groups, as in the search snippet, the newest comes first.
         self.assertIn('recalls 9003, 9002 and 9001,', cars.description(cars.car_data(same), 'one-a', 'en'))
 
+    def test_the_box_names_each_number_once_and_the_newest_first(self):
+        found = {key: (car['numbers'], car['differ']) for key, car in self.data['cars'].items()}
+        # Acme One has no row in 9003, and a reference without a number has nothing to look for.
+        self.assertEqual(found, {'one-a': (['9002', '改-94', '9001'], True), '86': (['改-94'], False), 'twin': (['9003', '改-94'], True), 'two': ([], False)})
+        same = bundle()
+        same['profiles'][2]['entry_windows']['several'] = same['profiles'][2]['notice_windows']['several']['9003'] = [rows('CC1', 2010, 2020)]
+        self.assertEqual(cars.car_data(same)['cars']['twin']['differ'], False, 'both are for every car of the profile')
+        # The order in which the codes stand makes no difference.
+        a, b = ({'rows': [{'codes': codes, 'years': [[2010, 2012]]}], 'notices': [{'id': number, 'filed': '2020-01-01'}]} for number, codes in (('1', ['A', 'B']), ('2', ['B', 'A'])))
+        self.assertEqual(cars.numbers([{'entry': 'x', 'groups': [a]}, {'entry': 'y', 'groups': [b]}]), {'numbers': ['1', '2'], 'differ': False})
+
     def test_a_word_stands_beside_a_code_where_it_tells_the_cars_apart(self):
         versions = {'A': None, 'B': None, 'H': 'hybrid', 'I': 'hybrid'}
         same = [rows(code, 2015, 2021) for code in 'ABHI']
@@ -313,8 +324,8 @@ class Pages(unittest.TestCase):
     def test_the_names_of_the_kinds_are_those_on_the_page(self):
         texts = yaml.safe_load((ROOT / '_data/car_texts.yml').read_text(encoding='utf-8'))
         self.assertEqual(sorted(texts['en']), sorted(texts['ja']), 'both languages have the same texts')
-        # Only a reader of the English page needs the Japanese sentences for the seller.
-        shown = {'number_say', 'not_done', 'open_say', 'records_say'}
+        # Only a reader of the English page needs the Japanese sentences for the seller and the meaning of 未実施; "this number" is English grammar.
+        shown = {'number_say', 'not_done', 'open_say', 'records_say', 'look_number'}
         self.assertEqual(set(texts['en']['steps']) - set(texts['ja']['steps']), shown)
         self.assertEqual(set(texts['ja']['steps']) - set(texts['en']['steps']), set())
         for key in ('number', 'records'):

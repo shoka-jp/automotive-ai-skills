@@ -554,6 +554,7 @@ a:hover { color: var(--blue-deep); }
 .car-steps li p { margin: 0.35rem 0 0; }
 .car-steps li::marker { font-weight: 700; }
 .car-steps strong { font-size: 0.95rem; }
+.car-steps .car-numbers { display: block; } /* to be compared with the answer of the lookup */
 .doc .car-steps .car-say { padding-left: 0.7rem; border-left: 3px solid var(--blue); font-size: 1.15rem; font-weight: 700; color: var(--ink); } /* to be shown to the seller */
 .car-box span[lang] { white-space: nowrap; }
 .car-official .code { font-family: var(--mono); }
