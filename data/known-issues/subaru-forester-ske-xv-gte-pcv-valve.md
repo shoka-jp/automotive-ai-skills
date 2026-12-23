@@ -2,16 +2,16 @@
 
 **English** | [日本語](./subaru-forester-ske-xv-gte-pcv-valve.ja.md)
 
+## The issue
+
+Thick white smoke can come out of the exhaust, and at worst the engine stalls while the car is moving. The smoke comes from engine oil that gets into the combustion chambers and burns there. The cause is a small valve on the engine. It is made of an unsuitable material, and on some cars its joint with the crankcase does not last and can break.
+
 ## Scope
 
 - **Vehicles:** Recall 4612 (filed 2019-11-28) covers 14,433 cars of two models. This entry is about the two types with the e-BOXER system: Forester 5AA-SKE (4,041 cars) and XV 5AA-GTE (516). The third type in the notice, the Forester 5BA-SK9 (9,876), has no profile here. Subaru had already filed the same matter for Impreza and XV cars on 2019-10-17, as recall 4576. It then found more affected cars and added them with recall 4612.
 - **Engines/components:** Engine: the PCV valve, which returns blow-by gas from the crankcase to the intake.
 - **Production window:** Forester SKE 2018-08-24 to 2018-10-17; XV GTE 2018-09-12 to 2018-10-16. The whole notice runs from 2018-07-03 to 2018-10-22. Cars of these two types that were built later have no row. Subaru notes that the ranges can include cars that are not covered.
 - **Markets:** Japan.
-
-## The issue
-
-A small valve on the engine is made of an unsuitable material. Its joint with the crankcase does not last on some cars and can break. Engine oil then gets into the combustion chambers and burns there, and thick white smoke comes out of the exhaust. At worst the engine stalls while the car is moving.
 
 ## Symptoms an owner can detect
 

@@ -2,16 +2,16 @@
 
 **English** | [日本語](./nissan-epower-blowby-hose.ja.md)
 
+## The issue
+
+In the worst case the motor stops while driving, and the vehicle cannot be driven. The blow-by hose was not evaluated enough during development, and the protector that keeps its surface from deteriorating is too short. In use, the part of the hose the protector does not cover can crack. The engine then may not start, and the motor stops.
+
 ## Scope
 
 - **Vehicles:** Nissan rows in recall 5350: Note e-POWER DAA-HE12 and DAA-SNE12, Serena e-POWER DAA-HC27 / 6AA-HC27 and DAA-HFC27 / 6AA-HFC27, and Kicks 6AA-P15.
 - **Engines/components:** The blow-by hose that carries blow-by gas from the generating engine to the intake pipe, and the protector that shields its surface.
 - **Production window:** HE12 from 2016-08-25 to 2020-10-06; SNE12 from 2018-06-11 to 2020-10-05; HC27 from 2018-01-30 to 2020-12-09; HFC27 from 2017-12-27 to 2021-04-13; P15 from 2020-05-18 to 2022-03-23. Use the exact chassis row.
 - **Markets:** Japan. Only e-POWER rows are listed; Note and Serena types without e-POWER are not covered. The later Note E13 and Note Aura are not in this notice.
-
-## The issue
-
-The hose was not evaluated enough during development, and the protector that keeps its surface from deteriorating is too short. In use, the part of the hose the protector does not cover can crack. In the worst case the engine does not start and the motor stops while driving, so the vehicle cannot be driven.
 
 ## Symptoms an owner can detect
 

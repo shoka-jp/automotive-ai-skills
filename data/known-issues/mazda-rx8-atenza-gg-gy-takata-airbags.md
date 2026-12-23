@@ -2,18 +2,18 @@
 
 **English** | [日本語](./mazda-rx8-atenza-gg-gy-takata-airbags.ja.md)
 
+## The issue
+
+At the moment the airbag opens, the container of its inflator may break. Recall 3585 warns that flying parts can then injure the people in the car, and the notice for recall 3580 speaks of abnormal pressure in the container. The inflator is the part that makes the gas for the airbag. For Takata inflators in general, MLIT says that they have burst and thrown out metal pieces, and before May 2018 it already counted at least 18 deaths worldwide. Recall 3585 names no cause, and recalls 3580 and 3769 say that it is not known. Recalls 4594 and 4595 do explain it: moisture, together with temperatures that go up and down for years, can degrade the agent that makes the gas.
+
+One finished Takata recall does not settle the others. The driver's airbag has recalls of its own. On the passenger's side, some inflators that were fitted as the remedy of a first recall were Takata parts too, and they are recalled again: under 4594 or 4595 if they have no drying agent, under 5920 if they have one.
+
 ## Scope
 
 - **Vehicles:** Five recalls. The airbag, the model and the build date decide which of them apply, and one car can need several. Driver's airbag: 3585 (filed 2015-06-04; 72,949 cars) for the RX-8 LA-/ABA-SE3P and the Atenza LA-/UA- GG3P, GG3S, GGEP, GGES, GY3W and GYEW; 3580 (filed 2015-05-22; 9,975 Atenzas) and 3769 (filed 2016-02-19; 9,016 Atenzas) for later Atenzas with the same six codes. Passenger airbag, only for cars that got a Takata inflator without a drying agent in an earlier recall: 4594 (filed 2019-10-31; 23,610 cars, only 72 of them RX-8s) for the RX-8 LA-SE3P and the Atenza, and 4595 (filed 2019-10-31; 9,669 cars) for later Atenzas. The type code of a GGEP, GGES or GYEW can also start with CBA-. Recall 4594 names this prefix and recall 3585 does not, although the chassis ranges are almost the same, so look up the chassis number before you rule out recall 3585.
 - **Engines/components:** Airbag system: the inflators of the driver's airbag and of the front passenger's airbag.
 - **Production window:** RX-8: 2003-02-14 to 2008-02-16 for recall 3585, and 2003-02-15 to 2003-06-27 for recall 4594. Atenza, driver's side: 2002-03-01 to 2005-05-17 for 3585, 2005-05-12 to 2006-03-31 for 3580, and 2006-04-03 to 2007-11-16 for 3769. Atenza, passenger's side: 2002-03-01 to 2005-05-17 for 4594, and 2005-05-12 to 2007-11-16 for 4595. Within these dates, each code has its own. Mazda's page for recall 3585 notes that the chassis ranges include cars that are not covered, and that the production period differs from the time of purchase.
 - **Markets:** Japan.
-
-## The issue
-
-The inflator is the part that makes the gas for an airbag. Its container may break at the moment the airbag opens (the notice for recall 3580 speaks of abnormal pressure in it), and recall 3585 warns that flying parts can then injure the people in the car. For Takata inflators in general, MLIT says that they have burst and thrown out metal pieces, and before May 2018 it already counted at least 18 deaths worldwide. Recall 3585 names no cause, and recalls 3580 and 3769 say that it is not known. Recalls 4594 and 4595 do explain it: moisture, together with temperatures that go up and down for years, can degrade the agent that makes the gas.
-
-One finished Takata recall does not settle the others. The driver's airbag has recalls of its own. On the passenger's side, some inflators that were fitted as the remedy of a first recall were Takata parts too, and they are recalled again: under 4594 or 4595 if they have no drying agent, under 5920 if they have one.
 
 ## Which recalls to look for
 

@@ -2,16 +2,16 @@
 
 **English** | [日本語](./mitsubishi-ek-nissan-dayz-alternator-pulley.ja.md)
 
+## The issue
+
+The engine may stop, and the pulley of the alternator may come off and get in the way of other road users. Mitsubishi Motors traces the fault to this clutch pulley: its durability was not examined well enough, so the clutch inside it can wear out and break with use. The notice names two signs, an unusual noise and the charge warning light. If the car stays in use despite them, the alternator can end up no longer generating properly.
+
 ## Scope
 
 - **Vehicles:** All four rows in recall 5912 are kei cars without the hybrid system: Mitsubishi eK Wagon 5BA-B33W (42,965 vehicles) and 5BA-B36W (10,914); Nissan Dayz 5BA-B43W (140,115) and 5BA-B46W (26,081). Total 220,075 (4 types, 2 models). Mitsubishi Motors filed the notice for both makers; Nissan lists the Dayz on its own page under the same number.
 - **Engines/components:** Electrical system: the alternator's clutch pulley (a pulley with a built-in clutch).
 - **Production window:** 2019-03-13 to 2024-10-28 overall. Listed rows: B33W, B43W and B46W 2019-03-13 to 2024-10-28; B36W 2019-03-14 to 2024-10-25. The notice says that the chassis ranges can include vehicles that are not covered.
 - **Markets:** Japan. There is no row for cars with the hybrid system (Nissan calls it Smart Simple Hybrid), for any other type code, or for service parts.
-
-## The issue
-
-Mitsubishi Motors traces the fault to the alternator's clutch pulley: its durability was not examined well enough, so the clutch inside it can wear out and break with use. The notice names two signs, an unusual noise and the charge warning light. Keeping the car in use despite them can end with the alternator no longer generating properly and the engine stopping. Other road users can be affected too, because the pulley may come off and get in their way.
 
 ## Symptoms an owner can detect
 

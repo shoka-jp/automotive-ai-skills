@@ -34,6 +34,7 @@ Checks:
   10. no front matter default in _config.yml has a wildcard in its path, because Jekyll 3
       then needs minutes to build the site
   11. no file has marks of a merge conflict
+  12. in every known-issue entry and both templates, the problem stands before the scope
 
 Exit code 0 = all checks pass; 1 = at least one failure (each printed, and shown on the page of
 the pull request in GitHub Actions).
@@ -337,9 +338,26 @@ def check_conflict_marks() -> None:
         fail(f"{path}: line {number} is a mark of a merge conflict")
 
 
+FIRST_SECTION = {"en": "## The issue", "ja": "## 問題の内容"}
+
+
+def check_problem_first() -> None:
+    """Right below the title a reader meets what can happen, and only then which cars and dates are covered."""
+    for path in sorted((ROOT / "data" / "known-issues").glob("*.md")):
+        if path.name in ("README.md", "README.ja.md"):
+            continue
+        issue = FIRST_SECTION["ja" if path.name.endswith(".ja.md") else "en"]
+        # The first heading and not only the order: no other check reads the headings of a community entry.
+        found = re.search(r"^## .*", path.read_text(encoding="utf-8"), re.M)
+        if not found or found.group() != issue:
+            instead = f', not with "{found.group()}"' if found else ""
+            fail(f'data/known-issues/{path.name}: begin with the section "{issue}"{instead}; its first sentence says what can happen, and the scope comes after it')
+
+
 def main() -> int:
     for check in (check_known_issues_index, check_skill_folders, check_versions, check_skill_tables, check_landing_languages,
-                  check_claude_ai_packaging, check_generated_files, check_site_defaults, check_conflict_marks):
+                  check_claude_ai_packaging, check_generated_files, check_site_defaults, check_conflict_marks,
+                  check_problem_first):
         try:
             check()
         except (AssertionError, ValueError, FileNotFoundError) as error:  # these messages name the place

@@ -2,16 +2,16 @@
 
 **English** | [日本語](./nissan-sr20det-chain-guide-rattle.ja.md)
 
+## The issue
+
+The engine rattles at idle, the famous SR "chain rattle". The SR20's upper chain guide is a plastic-faced part that wears and embrittles with age and heat. As the chain tensioner also ages, chain slap chews the guide. Worn-through or shattered guides drop plastic fragments into the sump, and severely neglected engines can wear the chain and tensioner to the point of noisy timing scatter — but outright chain failure is rare. The community fix of simply deleting the upper guide during a rebuild is widespread and accepted, since the guide causes more problems than it solves once old.
+
 ## Scope
 
 - **Vehicles:** Silvia/180SX S13, Silvia S14/S15, Pulsar GTI-R, Avenir/Bluebird SR20DET variants; naturally aspirated SR20DE shows it too
 - **Engines/components:** SR20DET/SR20DE — upper timing chain guide, chain tensioner, single-row timing chain
 - **Production window:** All production years (1989–2002); appears with age and mileage rather than a specific batch
 - **Markets:** JDM primarily; global via imports
-
-## The issue
-
-The SR20's upper chain guide is a plastic-faced part that wears and embrittles with age and heat. As the chain tensioner also ages, chain slap chews the guide, producing the famous SR "chain rattle" at idle. Worn-through or shattered guides drop plastic fragments into the sump, and severely neglected engines can wear the chain and tensioner to the point of noisy timing scatter — but outright chain failure is rare. The community fix of simply deleting the upper guide during a rebuild is widespread and accepted, since the guide causes more problems than it solves once old.
 
 ## Symptoms an owner can detect
 

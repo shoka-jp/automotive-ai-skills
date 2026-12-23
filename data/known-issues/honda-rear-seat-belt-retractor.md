@@ -2,18 +2,18 @@
 
 **English** | [日本語](./honda-rear-seat-belt-retractor.ja.md)
 
+## The issue
+
+A rear seat belt may stay loose at the moment when it should hold. Normally the reel locks as soon as someone pulls the belt out quickly. In some of these cars, a small spring in the locking part is bent, because the assembly equipment was not set up correctly. If the bent spring touches other parts, the belt may not lock.
+
+The notice speaks only about a belt that is pulled out quickly. It does not say what happens in hard braking or in a crash. This project's advice is not to rely on such a belt: leave the rear seats empty until the recall is done.
+
 ## Scope
 
 - **Vehicles:** Recall 4755 (filed 2020-06-04) covers 8,390 Hondas of 16 types. Step WGN: RP1 (104 cars), RP2 (36), RP3 (2,270), RP4 (440) and RP5 (1,136). Fit: GK3 (2,464), GK4 (313), GK5 (141), GK6 (5), GP5 (318) and GP6 (82). Vezel: RU1 (374), RU2 (46), RU3 (552) and RU4 (69). Civic: FC1 (40).
 - **Engines/components:** The rear seat belts: the reel that winds up the belt and also locks it (the retractor).
 - **Production window:** Step WGN 2019-08-22 to 2019-09-13, Fit 2019-08-26 to 2019-09-13, Vezel 2019-08-30 to 2019-09-05, Civic 2019-09-02 to 2019-09-04; the dates differ a little from type to type. These are build dates, not registration dates. Honda says that some cars inside the chassis ranges are not covered.
 - **Markets:** Japan.
-
-## The issue
-
-A rear seat belt may stay loose at the moment when it should hold. Normally the reel locks as soon as someone pulls the belt out quickly. In some of these cars, a small spring in the locking part is bent, because the assembly equipment was not set up correctly. If the bent spring touches other parts, the belt may not lock.
-
-The notice speaks only about a belt that is pulled out quickly. It does not say what happens in hard braking or in a crash. This project's advice is not to rely on such a belt: leave the rear seats empty until the recall is done.
 
 ## Symptoms an owner can detect
 

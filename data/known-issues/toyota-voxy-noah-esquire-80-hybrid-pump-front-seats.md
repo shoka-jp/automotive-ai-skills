@@ -2,18 +2,18 @@
 
 **English** | [日本語](./toyota-voxy-noah-esquire-80-hybrid-pump-front-seats.ja.md)
 
+## The issue
+
+Hybrids: a worn-out pump motor can stop the engine. The brushes of this motor were not fitted properly, and the pump runs on a high voltage. Together, this can make a brush tilt, spark heavily and wear away much faster than it should. When the pump fails, the engine stalls.
+
+Front seats, petrol cars and hybrids: a spring in the recliner locks the backrest. The part that holds this spring, a spacer, was moulded with the wrong shape at its end, so the spring can slip off after the seat has been reclined many times. The backrest is then no longer held. The lever gives it away, because it does not return. If the driver sets off without noticing that, the backrest can fall back unexpectedly.
+
 ## Scope
 
 - **Vehicles:** Recall 4567 (filed 2019-09-19) covers two faults. The fuel pump concerns hybrids only: 330,851 of the 80 series, ZWR80G (266,292 cars) and ZWR80W (64,559), and 59,782 Alphard and Vellfire Hybrids (AYH30W). The recliners of the front seats concern 202,917 cars, all of the 80 series: ZRR80G (39,739), ZRR80W (66,615), ZRR85G (12,093), ZRR85W (13,274), ZWR80G (41,838) and ZWR80W (29,358). So 71,196 hybrids are covered for both. The Esquire is listed only with the types that end in G.
 - **Engines/components:** Fuel system of the hybrids: the brushes in the motor of the fuel pump. Seats: the lock spring in the recliners of the driver's and the front passenger's seat.
 - **Production window:** Fuel pump: ZWR80G built 2013-12-20 to 2018-07-18, ZWR80W built 2015-12-15 to 2018-07-04. Recliners: 2017-04-10 to 2018-05-11, all six types. Toyota notes that the chassis ranges include cars that are not covered, and that the production period differs from the time of purchase.
 - **Markets:** Japan.
-
-## The issue
-
-Hybrids: a worn-out pump motor can stop the engine. The brushes of this motor were not fitted properly, and the pump runs on a high voltage. Together, this can make a brush tilt, spark heavily and wear away much faster than it should. When the pump fails, the engine stalls.
-
-Front seats, petrol cars and hybrids: a spring in the recliner locks the backrest. The part that holds this spring, a spacer, was moulded with the wrong shape at its end, so the spring can slip off after the seat has been reclined many times. The backrest is then no longer held. The lever gives it away, because it does not return. If the driver sets off without noticing that, the backrest can fall back unexpectedly.
 
 ## Symptoms an owner can detect
 

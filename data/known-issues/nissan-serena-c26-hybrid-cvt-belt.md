@@ -2,18 +2,18 @@
 
 **English** | [日本語](./nissan-serena-c26-hybrid-cvt-belt.ja.md)
 
+## The issue
+
+If the steel belt inside the gearbox breaks, the car can no longer drive. The belt is damaged before it comes to that. The program that controls the CVT is unsuitable, and on some cars the belt gets scratched. Driving on with a scratched belt can, at worst, end in a break.
+
+The dealer does two things. Every covered car gets a corrected program. The dealer also reads the fault history that the control unit has stored, and if it shows events that lead to this fault, the whole CVT is replaced. So this recall is more than a software update, and on a used car it matters what the history showed.
+
 ## Scope
 
 - **Vehicles:** Recall 4770 (filed 2020-07-02) covers 111,546 cars. The Serena types DAA-HC26 and DAA-HFC26 make up 110,319 of them. The other 1,227 are Suzuki Landys (DAA-SHC26), which Nissan supplied to Suzuki. Nissan calls the hybrid system of these types Smart Simple Hybrid.
 - **Engines/components:** The CVT, which is the stepless gearbox of these cars, with the steel belt inside it and its control unit.
 - **Production window:** Both Serena types 2012-07-03 to 2013-12-02; the Landy 2012-07-12 to 2013-11-22. The makers say that the chassis ranges can include cars that are not covered, and that the production period differs from the time of purchase.
 - **Markets:** Japan. There is no row for HC26 and HFC26 cars built before or after these dates, or for the types without the hybrid system.
-
-## The issue
-
-If the steel belt inside the gearbox breaks, the car can no longer drive. The belt is damaged before it comes to that. The program that controls the CVT is unsuitable, and on some cars the belt gets scratched. Driving on with a scratched belt can, at worst, end in a break.
-
-The dealer does two things. Every covered car gets a corrected program. The dealer also reads the fault history that the control unit has stored, and if it shows events that lead to this fault, the whole CVT is replaced. So this recall is more than a software update, and on a used car it matters what the history showed.
 
 ## Symptoms an owner can detect
 

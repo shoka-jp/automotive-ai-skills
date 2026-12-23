@@ -2,16 +2,16 @@
 
 **English** | [日本語](./mitsubishi-ek-nissan-dayz-brake-booster-vacuum.ja.md)
 
+## The issue
+
+In the worst case, stopping takes both more leg force and more distance than usual. The brake booster needs vacuum from the engine to take work off the driver's foot, and both recalls trace a shortage of it to the program in the engine computer. The two differ in when this can happen. With recall 4735, the moments to think of are driving off with a cold engine and going down a long slope. If the battery is low on charge then, engine vacuum can drop, because the program does not control the alternator properly. Recall 4956 is about timing: the vacuum can reach the booster too late for strong braking. That takes several conditions at once, and the notice does not say which.
+
 ## Scope
 
 - **Vehicles:** Two recalls about the program of the engine computer. Recall 4956 (filed 2021-05-27) covers 302,097 vehicles and recall 4735 (filed 2020-04-16) covers 140,682. Each lists the same 20 types from Mitsubishi and Nissan. Four of them have a profile in this project: the Mitsubishi eK Wagon 5BA-B33W (14,403 vehicles in 4956, 10,111 in 4735) and 5BA-B36W (3,524 and 2,388), and the Nissan Dayz 5BA-B43W (56,023 and 34,261) and 5BA-B46W (9,703 and 6,030). The other 16 types are Mitsubishi's eK X, eK Space and eK X Space, and Nissan's other Dayz types and the Roox.
 - **Engines/components:** The control program of the engine computer (engine ECU); in recall 4735, the part of it that controls the alternator. What suffers is the vacuum supply of the brake booster, the device that adds to the driver's force on the brake pedal.
 - **Production window:** Recall 4956: 2019-03-13 to 2021-03-19 overall; B33W, B43W and B46W 2019-03-13 to 2020-12-22, B36W 2019-03-14 to 2020-12-22. Recall 4735: 2019-03-13 to 2020-03-28 overall; B33W, B43W and B46W 2019-03-13 to 2020-03-27, B36W 2019-03-14 to 2020-03-27. The makers' pages note that the production period differs from the time of purchase and that a chassis range can include vehicles that are not covered.
 - **Markets:** Japan. Neither notice has a row for a B33W, B36W, B43W or B46W built after 2020-12-22.
-
-## The issue
-
-A brake booster needs vacuum from the engine to take work off the driver's foot. Both notices trace a shortage of it to the program in the engine computer. In the worst case, stopping takes both more leg force and more distance than usual. The two differ in when this can happen. With recall 4735, the moments to think of are driving off with a cold engine and going down a long slope. If the battery is low on charge then, engine vacuum can drop, because the program does not control the alternator properly. Recall 4956 is about timing: the vacuum can reach the booster too late for strong braking. That takes several conditions at once, and the notice does not say which.
 
 ## Symptoms an owner can detect
 

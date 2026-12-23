@@ -2,16 +2,16 @@
 
 **English** | [日本語](./toyota-prius-zvw50-engine-wiring.ja.md)
 
+## The issue
+
+At worst, wiring in the engine bay can set the car on fire. That can happen when wires with damaged insulation short-circuit, heat up and burn. The damage comes from vibration on the road, on cars where the wiring touches the parts next to it. One stretch of the wiring has no protective cover, and whether it touches anything there depends on how the car was put together. Toyota says that it did not consider this variation well enough.
+
 ## Scope
 
 - **Vehicles:** Recall 4327 (filed 2018-09-05) covers 553,870 vehicles. The Prius types with a profile in this project are DAA-ZVW50 (215,921 vehicles), DAA-ZVW51 (113,099) and DAA-ZVW55 (62,593), together 391,613. The notice also lists the Prius PHV DLA-ZVW52 (33,630) and the C-HR DAA-ZYX10 (128,627).
 - **Engines/components:** The engine wiring harness, at the connector of the hybrid system's power control unit (PCU).
 - **Production window:** 2015-10-26 to 2018-05-16 overall. ZVW50 and ZVW55 2015-10-26 to 2018-05-15, ZVW51 2015-10-26 to 2018-05-16. ZVW50 and ZVW51 have two chassis-number series each; the ZVW51 series that starts with 8 ends on 2018-05-14. Toyota says that the ranges include vehicles that are not covered, and that the production period differs from the time of purchase.
 - **Markets:** Japan. Apart from the Prius PHV ZVW52, no other Prius type has a row, and no row goes beyond 2018-05-16.
-
-## The issue
-
-At worst, wiring in the engine bay can set the car on fire. That can happen when wires with damaged insulation short-circuit, heat up and burn. The damage comes from vibration on the road, on cars where the wiring touches the parts next to it. One stretch of the wiring has no protective cover, and whether it touches anything there depends on how the car was put together. Toyota says that it did not consider this variation well enough.
 
 ## Symptoms an owner can detect
 

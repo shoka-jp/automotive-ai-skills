@@ -2,16 +2,16 @@
 
 **English** | [日本語](./subaru-ej25-head-gasket.ja.md)
 
+## The issue
+
+Oil and coolant can seep out of the engine, and slow coolant loss can progress to overheating. The composite head gaskets weep externally at the head-block seam — typically oil on the left (driver's-side US) bank and coolant on the right — long before any dramatic failure. The boxer layout means the seep is easy to miss until it drips.
+
 ## Scope
 
 - **Vehicles:** Subaru Legacy/Outback, Forester, Impreza (non-turbo) with the SOHC EJ25 — roughly 1999–2011 depending on model
 - **Engines/components:** EJ251/EJ252/EJ253 2.5L SOHC flat-four — composite head gaskets at the head-to-block joint (the earlier DOHC EJ25D, ~1996–1999, had a different *internal* leak pattern)
 - **Production window:** Late 1990s through late 2000s; later FB-series engines are a different design
 - **Markets:** Global; especially well documented in North America where these models sold in volume
-
-## The issue
-
-The composite head gaskets weep externally at the head-block seam — typically oil on the left (driver's-side US) bank and coolant on the right — long before any dramatic failure. Slow coolant loss can progress to overheating, and the boxer layout means the seep is easy to miss until it drips.
 
 ## Symptoms an owner can detect
 

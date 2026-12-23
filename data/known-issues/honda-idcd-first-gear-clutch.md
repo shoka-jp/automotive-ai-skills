@@ -2,13 +2,6 @@
 
 **English** | [日本語](./honda-idcd-first-gear-clutch.ja.md)
 
-## Scope
-
-- **Vehicles:** Honda cars with i-DCD, a hybrid system whose 7-speed gearbox has two clutches. Two large measures without a recall number belong to them. A service campaign that began on 2019-07-26 covers 661,156 cars: Fit GP5/GP6 (288,631), Vezel RU3/RU4 (230,851), Shuttle GP7/GP8 (83,788), Grace GM4/GM5 (41,833) and Jade FR4 (16,053). A longer warranty for the clutch, announced on 2020-07-17, lists the same types and also the Freed and Freed+ GB7/GB8. There is a small service campaign too, which began on 2015-10-23: 74 cars of six models, built from July 2014 to August 2015, may not shift out of P or N after parking. Honda's lookup does not show it, so ask a Honda dealer.
-- **Engines/components:** The gearbox (a part of first gear, and the program that shifts the gears) and the clutch for the even gears.
-- **Production window:** Service campaign: Fit 2013-08-23 to 2017-06-02, Vezel 2013-12-05 to 2018-01-10, Shuttle 2015-04-17 to 2017-08-25, Grace 2014-11-12 to 2017-06-14, Jade 2015-01-27 to 2018-02-02. Clutch warranty: Fit 2013-08-23 to 2017-11-28, Vezel 2013-12-05 to 2017-09-01, Freed 2016-09-15 to 2017-11-24, Shuttle 2015-04-17 to 2017-08-25, Grace 2014-11-12 to 2017-08-26, Jade 2015-01-27 to 2017-08-25. Within these dates, each type code has its own. Honda says that the chassis ranges include some cars that are not covered.
-- **Markets:** Japan. Fit and Vezel hybrids built up to October 2014 also have recalls of the gearbox and the engine. Those have an entry of their own.
-
 ## The issue
 
 After a stop, the car may not move off again, or only with difficulty. Honda describes two different faults behind this.
@@ -20,6 +13,13 @@ The second is a leaking clutch. The bearing of the clutch for the even gears can
 The clutch can also get hot because of the way the car is driven: when it creeps uphill in slow traffic, or when the driver holds it on a slope with the accelerator. The same message then appears. In February 2025, Honda asked all owners of i-DCD cars to avoid this kind of driving.
 
 Not confirmed: owners also write about shaking that stays after new programs, and about a new clutch or gearbox at their own cost. Honda's pages do not say this, and this project has not checked it.
+
+## Scope
+
+- **Vehicles:** Honda cars with i-DCD, a hybrid system whose 7-speed gearbox has two clutches. Two large measures without a recall number belong to them. A service campaign that began on 2019-07-26 covers 661,156 cars: Fit GP5/GP6 (288,631), Vezel RU3/RU4 (230,851), Shuttle GP7/GP8 (83,788), Grace GM4/GM5 (41,833) and Jade FR4 (16,053). A longer warranty for the clutch, announced on 2020-07-17, lists the same types and also the Freed and Freed+ GB7/GB8. There is a small service campaign too, which began on 2015-10-23: 74 cars of six models, built from July 2014 to August 2015, may not shift out of P or N after parking. Honda's lookup does not show it, so ask a Honda dealer.
+- **Engines/components:** The gearbox (a part of first gear, and the program that shifts the gears) and the clutch for the even gears.
+- **Production window:** Service campaign: Fit 2013-08-23 to 2017-06-02, Vezel 2013-12-05 to 2018-01-10, Shuttle 2015-04-17 to 2017-08-25, Grace 2014-11-12 to 2017-06-14, Jade 2015-01-27 to 2018-02-02. Clutch warranty: Fit 2013-08-23 to 2017-11-28, Vezel 2013-12-05 to 2017-09-01, Freed 2016-09-15 to 2017-11-24, Shuttle 2015-04-17 to 2017-08-25, Grace 2014-11-12 to 2017-08-26, Jade 2015-01-27 to 2017-08-25. Within these dates, each type code has its own. Honda says that the chassis ranges include some cars that are not covered.
+- **Markets:** Japan. Fit and Vezel hybrids built up to October 2014 also have recalls of the gearbox and the engine. Those have an entry of their own.
 
 ## Symptoms an owner can detect
 

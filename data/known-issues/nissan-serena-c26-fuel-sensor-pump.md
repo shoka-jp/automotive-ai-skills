@@ -2,13 +2,6 @@
 
 **English** | [日本語](./nissan-serena-c26-fuel-sensor-pump.ja.md)
 
-## Scope
-
-- **Vehicles:** Three recalls belong together here, and one car can be in all of them. Recall 2897 (filed 2012-02-23) covers 92,682 cars: the Serena types DBA-C26, DBA-FC26, DBA-NC26 and DBA-FNC26, and the Juke. Recall 3248 (filed 2013-10-31) covers 256,538 cars: the same four Serena types and the two hybrid types, DAA-HC26 and DAA-HFC26. Recall 3476 (filed 2014-11-27) covers 251,225 cars: all six Serena types, the X-Trail (T32, NT32) and the Juke. All three also list the Suzuki Landy, which Nissan supplied to Suzuki.
-- **Engines/components:** The fuel pressure sensor, which sits on the pipe that feeds the engine's injectors, and the high-pressure fuel pump with its filter.
-- **Production window:** The Serena rows of the three recalls together: C26 2010-11-16 to 2014-08-26; FC26 2010-11-15 to 2012-06-30; NC26 2010-11-15 to 2014-10-21; FNC26 2010-11-16 to 2014-10-21; HC26 2012-07-03 to 2014-09-19; HFC26 2012-07-03 to 2014-09-12. In recall 2897 they end on 2011-12-17, in recall 3248 on 2013-08-22. The makers say that the chassis ranges can include cars that are not covered, and that the production period differs from the time of purchase.
-- **Markets:** Japan. The Serena types FPC26 and FNPC26 have no row in these recalls.
-
 ## The issue
 
 Two different things can go wrong: fuel can leak at the engine, or the engine can stall on the road in severe cold.
@@ -16,6 +9,13 @@ Two different things can go wrong: fuel can leak at the engine, or the engine ca
 Recall 2897 and part 1 of recall 3476 are about the leak. The fuel comes out where the pressure sensor is screwed in. The sensor was not tightened firmly enough, so a running engine can shake it loose. Recall 2897 dealt with the early cars. Nissan also took a measure on the cars that it was still building, but that measure turned out to be flawed. So recall 3476 brings in cars that recall 2897 had left out.
 
 Recall 3248 and part 2 of recall 3476 are about the stalling. The engine stops because it no longer gets enough fuel. In extreme cold, water in the fuel can turn to ice at the filter of the high-pressure pump and block the way. The engine may only run badly, but at worst it cuts out while the car is moving. Recall 3248 gives the car a new pump cover and a corrected engine program. On cars with four-wheel drive (NC26 and FNC26), this later proved to be too little in some conditions of use. For them, recall 3476 replaces the whole pump, so a record of recall 3248 does not finish the matter.
+
+## Scope
+
+- **Vehicles:** Three recalls belong together here, and one car can be in all of them. Recall 2897 (filed 2012-02-23) covers 92,682 cars: the Serena types DBA-C26, DBA-FC26, DBA-NC26 and DBA-FNC26, and the Juke. Recall 3248 (filed 2013-10-31) covers 256,538 cars: the same four Serena types and the two hybrid types, DAA-HC26 and DAA-HFC26. Recall 3476 (filed 2014-11-27) covers 251,225 cars: all six Serena types, the X-Trail (T32, NT32) and the Juke. All three also list the Suzuki Landy, which Nissan supplied to Suzuki.
+- **Engines/components:** The fuel pressure sensor, which sits on the pipe that feeds the engine's injectors, and the high-pressure fuel pump with its filter.
+- **Production window:** The Serena rows of the three recalls together: C26 2010-11-16 to 2014-08-26; FC26 2010-11-15 to 2012-06-30; NC26 2010-11-15 to 2014-10-21; FNC26 2010-11-16 to 2014-10-21; HC26 2012-07-03 to 2014-09-19; HFC26 2012-07-03 to 2014-09-12. In recall 2897 they end on 2011-12-17, in recall 3248 on 2013-08-22. The makers say that the chassis ranges can include cars that are not covered, and that the production period differs from the time of purchase.
+- **Markets:** Japan. The Serena types FPC26 and FNPC26 have no row in these recalls.
 
 ## Symptoms an owner can detect
 

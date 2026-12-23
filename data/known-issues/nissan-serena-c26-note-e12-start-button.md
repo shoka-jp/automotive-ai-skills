@@ -2,18 +2,18 @@
 
 **English** | [日本語](./nissan-serena-c26-note-e12-start-button.ja.md)
 
+## The issue
+
+The engine can stop by itself, and in the worst case this happens while the car is moving. The cause is the start button. When it is pressed, it can stay in instead of coming back out. The car reads this as an emergency stop, the way to switch the engine off in an emergency, and stops the engine.
+
+The button gets stuck because it has too little room. The ring around it was not moulded correctly and shrinks when it gets hot. The gap to the button becomes too narrow, and the button moves with more and more friction.
+
 ## Scope
 
 - **Vehicles:** Recall 3595 (filed 2015-06-25) covers 91,274 cars. The Serena types are HFC26 (18,335 cars), HC26 (5,090), FNC26 (1,739), NC26 (702) and C26 (333), together 26,199. The Note types are E12 (40,306) and NE12 (3,296). Nissan's other models are the Juke YF15 / NF15 / F15 (7,170), March K13 / NK13 (5,068), Cube Z12 / NZ12 (4,469), Sylphy TB17 (1,757), NV350 Caravan (1,353), Leaf AZE0 (1,146) and Latio N17 (13). Suzuki's Landy SHC26 / SC26 / SNC26 (497) is in it too.
 - **Engines/components:** The start button on the dashboard and the ring that holds it. The ring is also the antenna of the immobiliser.
 - **Production window:** Serena and Note 2013-07-05 to 2013-11-13, Landy 2013-07-05 to 2013-11-07, the other models 2013-06-14 to 2014-04-10. The dates differ a little from type to type. The makers say that the chassis ranges can include cars that are not covered, and that the build dates differ from the time of purchase.
 - **Markets:** Japan. There is no row for the Serena types FC26, FPC26 and FNPC26, and none for the Note e-POWER.
-
-## The issue
-
-The engine can stop by itself, and in the worst case this happens while the car is moving. The cause is the start button. When it is pressed, it can stay in instead of coming back out. The car reads this as an emergency stop, the way to switch the engine off in an emergency, and stops the engine.
-
-The button gets stuck because it has too little room. The ring around it was not moulded correctly and shrinks when it gets hot. The gap to the button becomes too narrow, and the button moves with more and more friction.
 
 ## Symptoms an owner can detect
 

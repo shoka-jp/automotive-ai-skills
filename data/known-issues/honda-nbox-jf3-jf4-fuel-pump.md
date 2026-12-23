@@ -2,16 +2,16 @@
 
 **English** | [日本語](./honda-nbox-jf3-jf4-fuel-pump.ja.md)
 
+## The issue
+
+The engine can stall while driving, because the impeller in the fuel pump can deform and stop the pump. The 2024-06-14 correction of the recall requires checking the pump identification mark and replacing the pump when applicable; a vehicle inside a listed range is not automatically a replacement case.
+
 ## Scope
 
 - **Vehicles:** N-BOX and N-BOX Custom, DBA-JF3/JF4 and 6BA-JF3/JF4 rows in recall 5423 (filed 2023-12-08).
 - **Engines/components:** Low-pressure fuel pump and its resin impeller.
 - **Production window:** Listed subranges span 2017-07-26 to 2020-02-14 for JF3 and to 2020-02-12 for JF4. They are not continuous eligibility ranges; use the complete manufacturer table.
 - **Markets:** Japan. The same notice lists other Honda models; their ranges are not interchangeable with N-BOX ranges.
-
-## The issue
-
-The impeller can deform and prevent the pump from operating, potentially stalling the engine. The 2024-06-14 correction requires checking the pump identification mark and replacing the pump when applicable; a vehicle inside a listed range is not automatically a replacement case.
 
 ## Symptoms an owner can detect
 

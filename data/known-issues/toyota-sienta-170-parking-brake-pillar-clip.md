@@ -2,16 +2,16 @@
 
 **English** | [日本語](./toyota-sienta-170-parking-brake-pillar-clip.ja.md)
 
+## The issue
+
+In the worst case the parking brake cannot be operated, or a power sliding door opens while driving. The two have different causes. (1) The bolt fixing the parking brake pedal to the body may not be tightened enough and can loosen and fall out. (2) The front pillar garnish clips may let water into the cabin over time, wetting and shorting connectors; electric door locks and other systems, including the power sliding door, may misbehave.
+
 ## Scope
 
 - **Vehicles:** Sienta NSP170G, NSP172G, NCP175G and NHP170G (hybrid) rows in recall 5416, with type prefixes DBA, 5BA, 3BA, DAA and 6AA.
 - **Engines/components:** (1) the foot-operated parking brake pedal's mounting bolt; (2) the front pillar garnish clips, interior water entry and electrical connectors, including the power sliding door control.
 - **Production window:** 2015-05-12 to 2021-06-17. Rows built up to 2019-06-18 are listed for both (1) and (2); rows from 2019-06-18 to 2021-06-16 (2021-06-17 for NHP170G) are listed for (1) only. Use the exact chassis row.
 - **Markets:** Japan. Do not extend this entry to the later Sienta (MXPC/MXPL, 2022 on), which has separate notices, or to the JPN TAXI rows in the same notice.
-
-## The issue
-
-(1) The bolt fixing the parking brake pedal to the body may not be tightened enough and can loosen and fall out; in the worst case the parking brake cannot be operated. (2) The front pillar garnish clips may let water into the cabin over time, wetting and shorting connectors; electric door locks and other systems may misbehave and, in the worst case, a power sliding door could open while driving.
 
 ## Symptoms an owner can detect
 

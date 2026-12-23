@@ -2,16 +2,16 @@
 
 **English** | [日本語](./honda-n-series-rear-axle-beam.ja.md)
 
+## The issue
+
+At worst the right rear wheel tilts, and the car may become unstable. The fault goes back to production. The welding equipment was not managed properly, so some rear axle beams for four-wheel-drive cars have welds that are too weak. Vibration, among other things, can crack such a weld as the car is driven, until it breaks.
+
 ## Scope
 
 - **Vehicles:** All rows in recall 5927 are four-wheel-drive Honda kei cars: N-BOX / N-BOX CUSTOM 6BA-JF6 (8,117 vehicles); N-BOX JOY 6BA-JF6 (1,449); N-WGN / N-WGN CUSTOM 5BA-JH4 (1,109); N-ONE 5BA-JG4 (410). Total 11,085 (3 types, 6 models).
 - **Engines/components:** Suspension: the welds of the rear axle beam fitted to four-wheel-drive cars.
 - **Production window:** 2026-02-27 to 2026-06-12 overall. Listed subranges: N-BOX / N-BOX CUSTOM JF6 2026-02-27 to 2026-06-12, N-BOX JOY JF6 2026-02-27 to 2026-06-10, N-WGN JH4 2026-03-02 to 2026-06-09, N-ONE JG4 2026-02-27 to 2026-06-08. The notice says that the chassis ranges can include vehicles that are not covered.
 - **Markets:** Japan. There is no row for the front-wheel-drive JF5, JH3 or JG3, or for other build dates of the listed types. In addition, 13 rear axle beams shipped as service parts are covered, because the cars they were fitted to could not be identified.
-
-## The issue
-
-The fault goes back to production. The welding equipment was not managed properly, so some rear axle beams for four-wheel-drive cars have welds that are too weak. Vibration, among other things, can crack such a weld as the car is driven, until it breaks. At worst the right rear wheel then tilts, and the car may become unstable.
 
 ## Symptoms an owner can detect
 

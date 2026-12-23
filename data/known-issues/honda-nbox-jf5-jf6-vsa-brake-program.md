@@ -2,18 +2,18 @@
 
 **English** | [日本語](./honda-nbox-jf5-jf6-vsa-brake-program.ja.md)
 
+## The issue
+
+On these cars, the brake pedal may need more force than usual just after the engine has started, while the car is moving slowly. Two settings in the program are to blame. One stops the air conditioner, and it can leave the brake booster short of vacuum. The other should then help the driver by adjusting the brake pressure, but this help may not work properly either.
+
+This notice is an improvement measure (改善対策), not a recall. It is used for a fault that the safety standards do not cover but that still has to be put right for safety or for the environment. As with a recall, the maker files it with the transport ministry, contacts the owners and repairs the cars free of charge. The ministry tells owners not to skip either kind of repair.
+
 ## Scope
 
 - **Vehicles:** Honda's improvement measure 711 (改善対策 711, filed 2025-01-31) covers 245,739 cars: N-BOX, N-BOX CUSTOM and N-BOX JOY of the types 6BA-JF5 (208,053 vehicles) and 6BA-JF6 (37,686).
 - **Engines/components:** The program in the VSA modulator, which is part of the brake system. VSA (Vehicle Stability Assist) is Honda's stability control. What suffers is the brake booster, the device that adds to the driver's force on the brake pedal.
 - **Production window:** JF5 2023-09-12 to 2024-11-20, JF6 2023-09-12 to 2024-11-18. The N-BOX JOY rows of both types begin on 2024-08-21. Honda notes that the chassis ranges include some vehicles that are not covered.
 - **Markets:** Japan. There is no row for cars built after 2024-11-20 or for the older N-BOX types JF3 and JF4. The notice also covers 11 VSA modulators shipped as service parts, because Honda could not identify the cars they were fitted to.
-
-## The issue
-
-This notice is an improvement measure (改善対策), not a recall. It is used for a fault that the safety standards do not cover but that still has to be put right for safety or for the environment. As with a recall, the maker files it with the transport ministry, contacts the owners and repairs the cars free of charge. The ministry tells owners not to skip either kind of repair.
-
-On these cars, the brake pedal may need more force than usual just after the engine has started, while the car is moving slowly. Two settings in the program are to blame. One stops the air conditioner, and it can leave the brake booster short of vacuum. The other should then help the driver by adjusting the brake pressure, but this help may not work properly either.
 
 ## Symptoms an owner can detect
 

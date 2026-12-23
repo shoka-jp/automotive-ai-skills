@@ -2,18 +2,18 @@
 
 **English** | [日本語](./nissan-serena-c26-hybrid-eco-motor-bearing.ja.md)
 
+## The issue
+
+The engine may stop, because the ECO motor can fail. Before that, a broken bearing inside the motor makes a noise, and driving on with this noise can lead to the failure. The bearings can break because foreign matter gets into them: they are not sealed well enough.
+
+Recall 5268, filed on the same day as this one (5269), is about the same part and the same cause in other types of the Serena C26. Two differences matter when you read a record. Recall 5268 also warns of a fire, and its cars get a heat shield while they wait for the new motor. The notice for 5269 names no fire and no interim repair.
+
 ## Scope
 
 - **Vehicles:** Recall 5269 (filed 2023-01-27) covers 250,029 cars with idling stop and the hybrid system that Nissan calls Smart Simple Hybrid. The Serena rows are DAA-HC26 (61,434 vehicles) and DAA-HFC26 (185,399), together 246,833. The other 3,196 are Suzuki Landys (DAA-SHC26), which Nissan supplied to Suzuki.
 - **Engines/components:** The bearings inside the ECO motor. The transport ministry lists this part as a generator.
 - **Production window:** Serena HC26 2012-06-15 to 2016-06-17; HFC26 2012-07-03 to 2016-06-21. Landy SHC26 2012-07-12 to 2016-06-15. Nissan says that the chassis ranges include vehicles that are not covered, and that the production period differs from the time of purchase.
 - **Markets:** Japan. The types C26, FC26, NC26 and FNC26 have no row here; their ECO motor recall is 5268.
-
-## The issue
-
-The engine may stop, because the ECO motor can fail. Before that, a broken bearing inside the motor makes a noise, and driving on with this noise can lead to the failure. The bearings can break because foreign matter gets into them: they are not sealed well enough.
-
-Recall 5268, filed on the same day, is about the same part and the same cause in other types of the Serena C26. Two differences matter when you read a record. Recall 5268 also warns of a fire, and its cars get a heat shield while they wait for the new motor. The notice for 5269 names no fire and no interim repair.
 
 ## Symptoms an owner can detect
 

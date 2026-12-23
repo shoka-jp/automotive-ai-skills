@@ -2,16 +2,16 @@
 
 **English** | [日本語](./suzuki-wagon-r-mh23s-rear-wheel-speed-sensor.ja.md)
 
+## The issue
+
+The ABS or the speedometer may stop working; if it is the ABS, its warning light comes on. Either can happen when a rear wheel-speed sensor sends a wrong signal. The cause is moisture. The plastic used for these sensors was not suitable and can take up water, and the electronics inside can then short out.
+
 ## Scope
 
 - **Vehicles:** Recall 4154 (filed 2018-01-18) covers 126,171 vehicles, all with four-wheel drive. The Wagon R rows are DBA-MH23S (42,375 vehicles) and CBA-MH23S (10,659), together 53,034. The others are the Suzuki Palette, Alto Lapin and Alto (together 54,076), the Nissan Roox (8,686) and the Mazda AZ-Wagon and Carol (10,375).
 - **Engines/components:** The wheel-speed sensors of the rear wheels. The anti-lock brakes (ABS), which keep the wheels from locking in hard braking, and the speedometer depend on their signal.
 - **Production window:** Wagon R 2008-09-03 to 2010-11-02, all models 2008-01-09 to 2010-11-02. One of the seven Wagon R chassis ranges (CBA-MH23S) ends on 2009-09-30. Suzuki says that the ranges can include vehicles that are not covered, and that the production period differs from the time of purchase.
 - **Markets:** Japan. Cars with two-wheel drive are not in this recall, and no Wagon R row goes beyond 2010-11-02.
-
-## The issue
-
-The ABS or the speedometer may stop working; if it is the ABS, its warning light comes on. Either can happen when a rear wheel-speed sensor sends a wrong signal. The cause is moisture. The plastic used for these sensors was not suitable and can take up water, and the electronics inside can then short out.
 
 ## Symptoms an owner can detect
 

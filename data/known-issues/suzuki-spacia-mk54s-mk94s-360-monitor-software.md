@@ -2,16 +2,16 @@
 
 **English** | [日本語](./suzuki-spacia-mk54s-mk94s-360-monitor-software.ja.md)
 
+## The issue
+
+The vehicles do not meet a regulation; the notices describe this compliance problem only, not a monitor or driving fault. When the software of the 360-degree view monitor controller was changed, its software version information was not updated. As a result the vehicles do not meet the software update management requirements of UN Regulation No. 156.
+
 ## Scope
 
 - **Vehicles:** Suzuki rows in recall 5491: Spacia 4AA-MK54S (chassis MK54S-111997 to MK54S-112584; vehicles with the 360-degree view monitor only) and Spacia 5AA-MK94S (chassis MK94S-134784 to MK94S-135962).
 - **Engines/components:** Electrical system: the controller for the 360-degree view monitor (全方位モニター).
 - **Production window:** February 2024 builds only: both types 2024-02-21 to 2024-02-23. MK54S: 356 vehicles. MK94S: 633 vehicles. Suzuki's notice prints the "360-degree view monitor only" remark on the MK54S row and none on the MK94S row. The notices say a chassis range can include vehicles that are not covered, so use the chassis lookup, not the build date alone.
 - **Markets:** Japan. The same MLIT notification also lists Mazda-badged Flair Wagon rows (4AA-MM54S and 5AA-MM94S), which this entry does not cover. Other Spacia types and build dates are not in these rows.
-
-## The issue
-
-When the software of the 360-degree view monitor controller was changed, its software version information was not updated. As a result the vehicles do not meet the software update management requirements of UN Regulation No. 156. The notices describe this compliance problem only; they do not describe a monitor or driving fault.
 
 ## Symptoms an owner can detect
 

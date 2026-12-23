@@ -2,18 +2,18 @@
 
 **English** | [日本語](./mazda-cx7-atenza-gh-takata-passenger-airbag.ja.md)
 
+## The issue
+
+At the moment the airbag opens, the container of its inflator may break, and flying parts can then injure the people in the car. The inflator is the part that makes the gas for the airbag. The notices blame the agent that makes the gas: in humid conditions, years of changing temperatures can degrade it. For Takata inflators in general, MLIT says that they have burst and thrown out metal pieces, and before May 2018 it already counted at least 18 deaths worldwide.
+
+For most of these cars, one finished recall is not the end. The improved part of recall 3938 or 4291 could itself be a Takata inflator, now with a drying agent, and since December 2026 recall 5920 replaces those. It lists 4,139 CX-7s and 16,906 cars of the Atenza GH, about nine in ten of the cars of recalls 3938 and 4291. MLIT's list of Takata recalls has only these three for the CX-7. For the Atenza it names ten more and does not say for which generation; all ten are for the older Atenza GG and GY, built until November 2007. So every Takata recall of the CX-7 and the Atenza GH is about the passenger's side, and none is about the driver's airbag.
+
 ## Scope
 
 - **Vehicles:** Two recalls for the front passenger's airbag. Recall 3938 (filed 2016-11-25; 22,928 cars) lists the CX-7 CBA-ER3P (4,661 cars) and nine codes of the Atenza GH (18,267 cars): GH5AP, GH5AS and GH5AW with the prefix CBA-, and GH5FP, GH5FS, GH5FW, GHEFP, GHEFS and GHEFW with DBA-. Recall 4291 (filed 2018-06-28) adds 18 cars that the first one had missed: nine CX-7s and nine Atenzas (DBA-GH5FP, GH5FS, GH5FW, GHEFP and GHEFW). Their chassis numbers lie inside the ranges of recall 3938 or right next to them, so only the lookup shows which of the two applies.
 - **Engines/components:** Airbag system: the inflator of the front passenger's airbag.
 - **Production window:** CX-7: 2006-10-19 to 2009-07-24. Atenza: 2007-12-12 to 2009-12-18 for the six codes with DBA-, and 2008-01-15 to 2009-12-16 for GH5AP, GH5AS and GH5AW. Within these dates, each code has its own. Later cars have no row in these two notices. Mazda notes that the chassis ranges include cars that are not covered, and that the production period differs from the time of purchase.
 - **Markets:** Japan.
-
-## The issue
-
-The inflator is the part that makes the gas for an airbag. Its container may break at the moment the airbag opens, and flying parts can then injure the people in the car. The notices blame the agent that makes the gas: in humid conditions, years of changing temperatures can degrade it. For Takata inflators in general, MLIT says that they have burst and thrown out metal pieces, and before May 2018 it already counted at least 18 deaths worldwide.
-
-For most of these cars, one finished recall is not the end. The improved part of 3938 or 4291 could itself be a Takata inflator, now with a drying agent, and since December 2026 recall 5920 replaces those. It lists 4,139 CX-7s and 16,906 cars of the Atenza GH, about nine in ten of the cars above. MLIT's list of Takata recalls has only these three for the CX-7. For the Atenza it names ten more and does not say for which generation; all ten are for the older Atenza GG and GY, built until November 2007. So every Takata recall of the CX-7 and the Atenza GH is about the passenger's side, and none is about the driver's airbag.
 
 ## Symptoms an owner can detect
 
