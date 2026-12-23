@@ -427,8 +427,8 @@ try {
   await page.setViewportSize({ width: 390, height: 844 });
   const fits = () => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
   // The start pages show what to press on the first phone screen, the landing page in both languages.
-  const japanese = [/^チェックリストを作る\s→$/, /^車種別のリコールを見る\s→$/];
-  for (const [start, names] of [['README.ja.html', japanese], ['', [/^Make a checklist\s→$/, /^See recalls by car \(Japan\)\s→$/, ...japanese]]]) {
+  const english = [/^Make a checklist\s→$/, /^See recalls by car \(Japan\)\s→$/], japanese = [/^チェックリストを作る\s→$/, /^車種別のリコールを見る\s→$/];
+  for (const [start, names] of [['README.ja.html', japanese], ['README.html', english], ['', [...english, ...japanese]]]) {
     await page.goto(base + start);
     assert.ok(await fits(), start);
     for (const name of names) {
@@ -436,6 +436,8 @@ try {
       assert.ok(y + height <= 844, `${start || 'index.html'}: ${name} ends at ${y + height} px, below the first phone screen`);
     }
   }
+  // The landing page has a header of its own, but the menu of the other pages.
+  assert.equal(await page.locator('.shell-nav').getByRole('link', { name: 'Make a checklist', exact: true }).count(), 1);
   await page.getByRole('link', { name: japanese[1] }).click();
   await page.waitForURL(base + 'cars/README.ja.html');
   // The contrast of small text against the page (WCAG AA needs 4.5).
