@@ -29,17 +29,21 @@ _data/cars.json from the reviewed entries and profiles; the words are in _data/c
 <p class="car-say" lang="ja">{{ steps.number_say }}</p>
 {%- endif %}</li>
 <li><p><strong>{{ steps.lookup }}</strong></p>
-{% include recall-lookup.html maker=car.maker.en lang=lang steps=steps done=done numbers=car.filed %}</li>
-<li><p><strong>{{ steps.open | replace: 'MAKER', car.maker[lang] }}</strong>{{ gap }}{{ steps.open_text }}</p></li>
+{% include recall-lookup.html maker=car.maker.en lang=lang steps=steps done=done numbers=car.numbers differ=car.differ %}</li>
 {%- if car.work > 0 %}
 <li><p><strong>{{ steps.records }}</strong>{{ gap }}{{ steps.records_text }}
 {%- if steps.records_say -%}
 </p>
 <p class="car-say" lang="ja">{{ steps.records_say }}</p>
 <p>
+{%- else -%}{{ gap }}
 {%- endif -%}
 {%- if lookup.done %}{{ steps.records_old | replace: 'SINCE', since | replace: 'DONE', done }}{{ gap }}{% endif %}{{ steps.records_check }}</p></li>
 {%- endif %}
+<li><p><strong>{{ steps.open | replace: 'MAKER', car.maker[lang] }}</strong>{{ gap }}{{ steps.open_text }}</p>
+{%- if steps.open_say %}
+<p class="car-say" lang="ja">{{ steps.open_say }}</p>
+{%- endif %}</li>
 </ol>
 <p><a class="btn btn-primary" href="{{ t.builder | relative_url }}?vehicle={{ page.car }}&amp;task=buy&amp;market=Japan">{{ t.brief }}&nbsp;→</a></p>
 </section>

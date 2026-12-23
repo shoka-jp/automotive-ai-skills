@@ -1,12 +1,14 @@
-# The words of the car pages (_layouts/car.html), the lists of cars (_includes/cars.html) and the line with the
-# car pages on the entries (_layouts/default.html), by page language. The data comes from _data/cars.json.
+# The words of the car pages (_layouts/car.html), the lists of cars (_includes/cars.html, and scripts/build_car_pages.py for the two README
+# files in cars/) and the line with the car pages on the entries (_layouts/default.html), by page language. The data comes from _data/cars.json.
 # The names of the kinds are those of the brief; tests/car-pages.test.js compares them.
 # steps: the box at the top of the page of a car. The cards below it leave out what it says for every notice: look for its number in the
 # lookup, what 「実施済」 means, that the repair is free, ask for the record (IN_THE_BOX in scripts/build_car_pages.py). So the box has to
 # keep saying it; tests/car-pages.test.js and tests/brief-browser.mjs stop when it does not. How to read an answer in full stands on
 # docs/recall-lookups*.md only. What differs from maker to maker comes from _data/recall_lookups.yml: MAKER is the name, DONE the word for a
 # finished repair in the lookup that the page links, SINCE the month since which the lookup shows this word, over_two_weeks or
-# about_two_weeks how long that can take. On the English pages the sentences for the seller (*_say) are in Japanese, to be shown on the phone.
+# about_two_weeks how long that can take. look_numbers introduces the numbers of the notices on the page, numbers in _data/cars.json (English:
+# look_number for a single one); if there are more than six, look stands there instead. differ follows if they are for different codes or
+# years. On the English pages the sentences for the seller (*_say) are in Japanese, to be shown on the phone.
 en:
   index: Recalls by car
   index_url: /cars/
@@ -44,20 +46,25 @@ en:
     lookup: Enter it in the maker's lookup.
     phone: "By phone:"
     lookup_text: Enter it only there, never in an AI chat.
-    look: In the answer, look for the recall numbers below.
+    look_number: "In the answer, look for this number:"
+    look_numbers: "In the answer, look for these numbers:"
+    look: In the answer, look for the numbers of the notices below.
+    differ: Not every number concerns every car.
     done: DONE means this repair is done.
+    not_done: "<span lang=\"ja\">未実施</span> means not done."
     over_two_weeks: It can take two weeks or more to appear.
     about_two_weeks: It can take about two weeks to appear.
-    nothing: Nothing found is no proof that there is no recall.
+    nothing: With a typing error in the chassis number, the page can show another car or nothing. Nothing found is no proof that there is no recall.
     answer: How to read the answer
     answer_url: /docs/recall-lookups.html#how-to-read-the-answer
-    open: If a recall is still open, call the nearest MAKER dealer.
-    open_text: The repair is free. If you are buying, ask the seller to have it done first.
     records: Look for the same numbers in the repair records.
     records_text: "Show this to a seller:"
     records_say: リコールなどの作業記録を見せてください。
     records_old: A repair before SINCE may not show DONE; then the record counts.
-    records_check: "If a number fits the model code (<span lang=\"ja\">型式</span>) and build year of this car but is in neither, ask a dealer: the car may not be affected. “All recalls are done” is not enough."
+    records_check: “All recalls are done” is not enough.
+    open: If nothing shows that a repair is done, call the nearest MAKER dealer.
+    open_text: "The repair is free (some cars are not affected). If you are buying, ask the seller to have it done first:"
+    open_say: 引き渡しの前に、リコールの修理を済ませてもらえますか。
   brief: Make a checklist for this car
   official: List of Japan's transport ministry
   official_text: "Choose the model code (<span lang=\"ja\">型式</span>) on the registration certificate (<span lang=\"ja\">車検証</span>). The list is in Japanese and shows 0 件 (0 results) until its rows appear. Other cars are mixed in: check the model name, also on the next pages. A notice can stand there under the name of a sister model only. Recent notices can be missing."
@@ -109,20 +116,22 @@ ja:
     number_text: 車検証に書かれています。買う前なら、試乗の前に、売主に「車台番号を教えてください」と頼みます。
     lookup: メーカーの検索に入力する。
     phone: 電話で調べる場合：
-    lookup_text: 車台番号を入力するのはこのページだけにし、AIのチャットには書かないでください。
-    look: 結果の中で、下のリコールの番号を探します。
+    lookup_text: 車台番号を入力するのはメーカーの検索だけにし、AIのチャットには書かないでください。
+    look_numbers: 結果の中で、この番号を探します：
+    look: 結果の中で、下のリコールなどの番号を探します。
+    differ: 車によって、関係のない番号もあります。
     done: 「DONE」は、その修理が済んだという意味です。
     over_two_weeks: 出るまで2週間以上かかることがあります。
     about_two_weeks: 出るまで約2週間かかることがあります。
-    nothing: 何も出なくても、リコールがない証明にはなりません。
+    nothing: 車台番号を打ち間違えると、別の車の結果が出たり、何も出なかったりすることがあります。何も出なくても、リコールがない証明にはなりません。
     answer: 結果の読み方
     answer_url: /docs/recall-lookups.ja.html#結果の読み方
-    open: 済んでいないリコールが出たら、MAKERの販売店に電話する。
-    open_text: 修理は無料です。買う前なら、先に売主に済ませてもらいます。
     records: 作業記録でも同じ番号を探す。
     records_text: 買う前なら、売主に「リコールなどの作業記録を見せてください」と頼みます。
     records_old: SINCEより前の修理は「DONE」と出ないことがあり、そのときは記録が頼りです。
-    records_check: 型式と製造年が合う番号が検索にも記録にもなければ、販売店に聞いてください（対象外の車もあります）。「全部済んでいます」だけでは足りません。
+    records_check: 「全部済んでいます」だけでは足りません。
+    open: 済んだと確かめられない番号があれば、MAKERの販売店に電話する。
+    open_text: 修理は無料です（対象外の車もあります）。買う前なら、引き渡しの前に売主に済ませてもらいます。
   brief: この車のチェックリストを作る
   official: 国土交通省の公式の一覧
   official_text: 車検証の型式を選んでください（表が出るまでは「0 件」と出ます）。別の車も混ざるので、通称名（車名）を確かめてください。兄弟車の名前だけで載ることもあります。次のページも見てください。最近の届出は載っていないことがあります。

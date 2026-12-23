@@ -2,7 +2,8 @@
 """Write every file that is made from the entries, data/known-issues/index.yaml and the vehicle profiles:
 
 - assets/data/vehicle-brief.json, the bundle for the browser and the CLI
-- the page of each car: cars/ and _data/cars.json (scripts/build_car_pages.py)
+- the page of each car, and the list of the cars in cars/README.md and README.ja.md: cars/ and _data/cars.json
+  (scripts/build_car_pages.py)
 - the tables by maker in data/known-issues/README.md and README.ja.md, and the numbers on the quality pages
   (scripts/build_entry_lists.py)
 - the table of the makers' recall lookups in docs/recall-lookups*.md (scripts/build_recall_lookups.py)

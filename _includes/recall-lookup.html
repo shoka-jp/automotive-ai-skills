@@ -1,6 +1,6 @@
 {%- comment -%} The recall lookup of one maker, for the second step on the page of a car (_layouts/car.html): button, phone and how to read
-the answer. Use: {% include recall-lookup.html maker="Honda" lang="ja" steps=t.steps done="実施済" numbers=true %}. The maker is the English
-name, the language en or ja; done: the word for a finished repair; numbers: the page has notices whose numbers one can look for. The addresses are in _data/recall_lookups.yml; recallLookup() in assets/js/brief-core.js puts the same link and phone into the brief. {%- endcomment -%}
+the answer. Use: {% include recall-lookup.html maker="Honda" lang="ja" steps=t.steps done="実施済" numbers=car.numbers differ=car.differ %}. The
+maker is the English name, the language en or ja; done: the word for a finished repair; numbers and differ: from _data/cars.json. The addresses are in _data/recall_lookups.yml; recallLookup() in assets/js/brief-core.js puts the same link and phone into the brief. {%- endcomment -%}
 {%- assign lookup_maker = site.data.recall_lookups.makers[include.maker] -%}
 {%- assign lookup_words = site.data.recall_lookups.texts[include.lang] -%}
 {%- if include.lang == 'ja' -%}{%- assign lookup_name = lookup_maker.ja -%}{%- assign lookup_day = '%Y年%-m月%-d日' -%}{%- assign lookup_gap = '' -%}
@@ -17,9 +17,21 @@ name, the language en or ja; done: the word for a finished repair; numbers: the 
 {%- endif %}
 {%- unless lookup_maker.suspended %}
 <p>{{ include.steps.lookup_text }}</p>
-<p>{% if include.numbers %}{{ include.steps.look }}{{ lookup_gap }}{% endif %}
+{%- endunless %}
+{%- if include.numbers.size > 0 %}
+<p>
+{%- if include.numbers.size > 6 -%}
+{{ include.steps.look }}{{ lookup_gap }}
+{%- else -%}
+{% if include.numbers.size == 1 and include.steps.look_number %}{{ include.steps.look_number }}{% else %}{{ include.steps.look_numbers }}{% endif %}
+<strong class="car-numbers">{% for number in include.numbers %}<span class="car-word">{{ number }}</span>{% unless forloop.last %}{{ site.data.car_texts[include.lang].joiner }}{% endunless %}{% endfor %}</strong>
+{% endif -%}
+{%- if include.differ %}{{ include.steps.differ }}{% endif %}</p>
+{%- endif %}
+{%- unless lookup_maker.suspended %}
+<p>
 {%- if lookup_maker.done -%}
-{{ include.steps.done | replace: 'DONE', include.done }}{{ lookup_gap }}{% if lookup_maker.delay %}{{ include.steps[lookup_maker.delay] }}{{ lookup_gap }}{% endif %}
+{{ include.steps.done | replace: 'DONE', include.done }}{{ lookup_gap }}{% if lookup_maker.delay %}{{ include.steps[lookup_maker.delay] }}{{ lookup_gap }}{% endif %}{% if include.steps.not_done and lookup_maker.done_en == nil %}{{ include.steps.not_done }}{{ lookup_gap }}{% endif %}
 {%- else -%}
 {{ lookup_words.open_only }}{{ lookup_gap }}
 {%- endif -%}

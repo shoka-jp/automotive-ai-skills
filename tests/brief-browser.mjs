@@ -285,7 +285,7 @@ try {
     assert.doesNotMatch(small[0], /3580|3769|4594|4595/);
     assert.equal(small[1], (lang === 'ja' ? 'この資料のほかの届出（別の車や製造時期が対象）：' : 'Other notices in this entry, for other cars or build dates: ') + '3580, 3769, 4594, 4595');
     // Whoever does not know the production year may enter the year of first registration.
-    assert.match(await page.locator('#year-hint').textContent(), lang === 'ja' ? /不明なら初度登録年でも可/ : /If unknown, the year of first registration/);
+    assert.match(await page.locator('#year-hint').textContent(), lang === 'ja' ? /不明なら初度登録年でも可/ : /If unknown, enter the year of first registration/);
     // In the year after its last build year a notice stays, and its line and its card say up to when its cars were built.
     await page.fill('#year', '2009');
     await page.click('#generate');
@@ -463,7 +463,20 @@ try {
       await visit.fill('#year', '2016');
       await make.tap();
       assert.equal(await visit.locator('.reference-card').count(), cardsFor('voxy-noah-esquire-80', 'ZWR80G', '2016'));
-      assert.equal(await narrow.textContent(), ja ? '入力を直す →' : 'Change the inputs →');
+      assert.equal(await visit.locator('#result-scope').textContent(), ja ? 'ZWR80G・2016年に絞り込みました。 入力を直す →' : 'Narrowed down to ZWR80G, 2016. Change the inputs →');
+      // The other language opens the same checklist, for a seller who reads Japanese. The address keeps neither the code nor the year.
+      for (const other of await visit.locator('a[hreflang]:not([aria-current])').all()) {
+        const here = visit.url();
+        await other.evaluate(node => node.click());
+        await visit.waitForFunction(from => location.href !== from && !document.getElementById('result')?.hidden && !location.hash, here);
+        assert.equal(await visit.locator('html').getAttribute('lang'), ja ? 'en' : 'ja');
+        assert.deepEqual([await visit.inputValue('#vehicle'), await visit.inputValue('#code'), await visit.inputValue('#year')], ['voxy-noah-esquire-80', 'ZWR80G', '2016']);
+        assert.equal(await visit.locator('.reference-card').count(), cardsFor('voxy-noah-esquire-80', 'ZWR80G', '2016'));
+        assert.ok(!/ZWR80G|2016/.test(visit.url()), 'the address');
+        await open('?vehicle=voxy-noah-esquire-80&task=buy&market=Japan');
+        await visit.selectOption('#code', 'ZWR80G');
+        await visit.fill('#year', '2016');
+      }
       // Back from a card returns to its line, also in a checklist that the link has opened.
       await open('?vehicle=nbox&task=buy&market=Japan');
       const line = visit.locator('#overview li a').nth(1);
@@ -768,23 +781,37 @@ try {
   const text = locator => locator.evaluateAll(nodes => nodes.map(node => node.textContent.replace(/\s+/g, ' ').trim()));
   // The box at the top of the page of a car: the steps in the order in which one does them, and what to show the seller.
   const boxes = {
-    en: { name: 'Check this car for recalls', steps: [/chassis number/, /maker's lookup/, /still open, call the nearest MAKER dealer/, /repair records/],
-      phone: 'By phone: ', answer: 'How to read the answer →', say: ['車台番号を教えてください。', 'リコールなどの作業記録を見せてください。'],
-      says: ['look for the recall numbers below', 'DONE means this repair is done.', 'A repair before April 2026 may not show DONE; then the record counts.',
-        'The repair is free.', 'リコールなどの作業記録を見せてください', 'is in neither, ask a dealer'],
+    en: { name: 'Check this car for recalls', steps: [/chassis number/, /maker's lookup/, /repair records/, /nothing shows that a repair is done, call the nearest MAKER dealer/],
+      phone: 'By phone: ', answer: 'How to read the answer →', say: ['車台番号を教えてください。', 'リコールなどの作業記録を見せてください。', '引き渡しの前に、リコールの修理を済ませてもらえますか。'],
+      look: ({ length }) => (length > 6 ? 'look for the numbers of the notices below.' : `look for ${length > 1 ? 'these numbers' : 'this number'}: `), joiner: ', ', differ: 'Not every number concerns every car.',
+      says: ['DONE means this repair is done.', 'A repair before April 2026 may not show DONE; then the record counts.',
+        'The repair is free (some cars are not affected).', 'リコールなどの作業記録を見せてください'],
       delays: { over_two_weeks: 'It can take two weeks or more to appear.', about_two_weeks: 'It can take about two weeks to appear.' } },
-    ja: { name: 'この車のリコールを調べる', steps: [/車台番号/, /メーカーの検索/, /済んでいないリコールが出たら、MAKERの販売店/, /作業記録/],
+    ja: { name: 'この車のリコールを調べる', steps: [/車台番号/, /メーカーの検索/, /作業記録でも同じ番号/, /済んだと確かめられない番号があれば、MAKERの販売店/],
       phone: '電話で調べる場合：', answer: '結果の読み方 →', say: [],
-      says: ['下のリコールの番号を探します', '「DONE」は、その修理が済んだという意味です。', '2026年4月より前の修理は「DONE」と出ないことがあり、そのときは記録が頼りです。',
-        '修理は無料です。', 'リコールなどの作業記録を見せてください', '検索にも記録にもなければ、販売店に聞いてください'],
+      look: ({ length }) => (length > 6 ? '下のリコールなどの番号を探します。' : 'この番号を探します：'), joiner: '・', differ: '車によって、関係のない番号もあります。',
+      says: ['「DONE」は、その修理が済んだという意味です。', '2026年4月より前の修理は「DONE」と出ないことがあり、そのときは記録が頼りです。',
+        '修理は無料です（対象外の車もあります）。', 'リコールなどの作業記録を見せてください'],
       delays: { over_two_weeks: '出るまで2週間以上かかることがあります。', about_two_weeks: '出るまで約2週間かかることがあります。' } },
   };
+  // Both lists are Markdown, so that GitHub shows them (car_list in scripts/build_car_pages.py), with the whole address of each page. They
+  // look like the one of the landing page (_includes/cars.html): the same cars in the same boxes, next to each other if there is room.
+  const list = async () => [await text(page.locator('.car-note, .car-list > .res-block')), await page.locator('.car-list a').evaluateAll(cars => cars.map(a => a.href))];
+  const columns = () => page.locator('.car-list > .res-block').evaluateAll(boxes => new Set(boxes.map(box => box.getBoundingClientRect().x)).size);
+  await page.goto(base);
+  const [landing, pages] = await list();
+  assert.ok(pages.length >= 34);
   for (const [lang, index, suffix] of [['en', 'cars/index.html', '.html'], ['ja', 'cars/README.ja.html', '.ja.html']]) {
+    await page.setViewportSize({ width: 1365, height: 844 });
     await page.goto(base + index);
+    assert.ok(await columns() > 1, `${index} has columns on a desktop`);
+    await page.setViewportSize({ width: 390, height: 844 });
+    assert.equal(await columns(), 1, index);
     assert.ok(await fits(), index);
     assert.ok(await contrast(page.locator('.car-list h3')) >= 4.5, 'the names of the makers are easy to read');
-    const links = await page.locator('.car-list a').evaluateAll(list => list.map(a => a.href));
-    assert.ok(links.length >= 34 && links.every(link => link.endsWith(suffix)), index);
+    const [shown, addresses] = await list(), links = addresses.map(link => link.replace('https://shoka-jp.github.io/automotive-ai-skills/', base));
+    if (lang === 'en') assert.deepEqual(shown, landing);
+    assert.deepEqual(links, pages.map(link => link.replace(/\.html$/, suffix)), index);
     for (const link of links) {
       await page.goto(link);
       assert.equal(await page.locator('html').getAttribute('lang'), lang);
@@ -794,16 +821,21 @@ try {
         await page.setViewportSize({ width, height: 844 });
         assert.ok(await fits(), `${link} at ${width} px`);
       }
-      const vehicle = link.split('/').pop().replace(suffix, ''), { maker, work } = carPages.cars[vehicle], words = boxes[lang];
+      const vehicle = link.split('/').pop().replace(suffix, ''), { maker, work, numbers, differ } = carPages.cars[vehicle], words = boxes[lang];
       const box = page.getByRole('region', { name: words.name, exact: true }), steps = box.locator('ol > li');
       assert.equal(await box.count(), 1, 'a screen reader names the box');
       const heads = await text(steps.locator('p:first-child > strong'));
-      assert.equal(heads.length, work ? 4 : 3, `${link}: without a repair there are no records to ask for`);
-      heads.forEach((head, i) => assert.match(head, new RegExp(words.steps[i].source.replace('MAKER', maker[lang])), link));
-      assert.deepEqual(await text(box.locator('.car-say[lang=ja]')), words.say.slice(0, heads.length - 2), 'sentences in Japanese to show to the seller');
+      // First compare the lookup and the records, then call about what is left. Without a repair there are no records to ask for.
+      const own = list => list.filter((_, i) => work || i !== list.length - 2);
+      assert.equal(heads.length, own(words.steps).length, link);
+      own(words.steps).forEach((step, i) => assert.match(heads[i], new RegExp(step.source.replace('MAKER', maker[lang])), link));
+      assert.deepEqual(await text(box.locator('.car-say[lang=ja]')), own(words.say), 'sentences in Japanese to show to the seller');
       // The cards leave out what the box says for every notice (IN_THE_BOX in scripts/build_car_pages.py), so every box has to say it.
-      const [said] = await text(box), { delay, ...own } = makers[maker.en], done = lang === 'en' && own.done_en ? `“${own.done_en}”` : own.done; // the word on the linked page
-      for (const sentence of words.says) assert.ok(said.includes(sentence.replace('DONE', done)), `${link}: the box does not say “${sentence}”`);
+      const [said] = await text(box), { delay, done: word, done_en: english } = makers[maker.en], done = lang === 'en' && english ? `“${english}”` : word; // the word on the linked page
+      for (const sentence of [words.look(numbers), ...words.says]) assert.ok(said.includes(sentence.replace('DONE', done)), `${link}: the box does not say “${sentence}”`);
+      // The numbers stand on a line of their own, so that one can compare them with the answer of the lookup.
+      assert.deepEqual(await text(steps.nth(1).locator('.car-numbers')), numbers.length > 6 ? [] : [numbers.join(words.joiner)], link);
+      assert.equal(said.includes(words.differ), differ, `${link}: not every number is for every code and year`);
       assert.deepEqual(Object.keys(words.delays).filter(key => said.includes(words.delays[key])), delay ? [delay] : [], `${link}: how long ${done} can take, as far as the maker says it`);
       // The second step has the link and phone number of the brief (_includes/recall-lookup.html and recallLookup() in brief-core.js).
       const { links: [lookup], phone } = makeBrief(data, { vehicle, market: 'Japan', task: 'buy', lang }).lookup;

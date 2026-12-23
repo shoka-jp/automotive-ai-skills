@@ -110,6 +110,7 @@ def library(rows, **readme):
         issues = root / 'data/known-issues'
         issues.mkdir(parents=True)
         (root / 'docs').mkdir()
+        (root / 'cars').mkdir()
         for entry in rows:
             for lang, name in entry['files'].items():
                 (issues / name).write_text('# ' + entry['headings'][lang] + '\n', encoding='utf-8')
@@ -121,6 +122,8 @@ def library(rows, **readme):
             (issues / name).write_text(f'# Title\n\n{by_hand}\n\n{lists.START}\n\nold tables\n\n{lists.END}\n\nLast words.\n', encoding='utf-8')
         for name, text in SENTENCES.items():
             (root / name).write_text(text, encoding='utf-8')
+        for page in test_car_pages.cars.LIST_FILES.values():
+            (root / page).write_text('{}\nold\n{}\n'.format(*test_car_pages.cars.LIST_MARKS), encoding='utf-8')
         for page in LOOKUPS:
             (root / page).write_text(f'{build_recall_lookups.START}\nold\n{build_recall_lookups.END}\n', encoding='utf-8')
         yield root
@@ -238,7 +241,7 @@ class Builder(unittest.TestCase):
 
     def test_whatever_is_out_of_date_is_named_and_written(self):
         with library(self.rows) as root:
-            lists_and_pages = ['data/known-issues/README.md', 'data/known-issues/README.ja.md', *SENTENCES, *LOOKUPS]
+            lists_and_pages = ['data/known-issues/README.md', 'data/known-issues/README.ja.md', 'cars/README.md', 'cars/README.ja.md', *SENTENCES, *LOOKUPS]
             stale = builder.outdated(self.data, root)
             self.assertTrue({'assets/data/vehicle-brief.json', '_data/cars.json', 'cars/86.ja.md', *lists_and_pages} <= set(stale), stale)
             self.assertEqual(sorted(builder.write(self.data, root)), sorted(stale))
