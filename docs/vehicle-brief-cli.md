@@ -22,6 +22,7 @@ For Japanese output, add `--lang ja`. These are sample vehicle details; replace 
 | `--format checklist` | Generate a human-readable checklist. |
 | `--omit-notes` | Replace the engine/mileage/history field and concern with `[Omitted for sharing]` in the selected output format. Takes no value. |
 | `--code MK54S` | Supply the exact model code. With a family name such as `--vehicle Spacia` or `--vehicle N-BOX`, it selects the one profile that lists that code. Optional. |
+| `--market Japan` / `other` / `unknown` | Say where the car was first sold. Without it, a car of the list counts as sold in Japan, because all of them were; the CLI then says so on standard error. Any other car stays `unknown`. |
 | `--context "..."` | Supply known engine, mileage and history details. Optional; text on several lines is quoted like the concern. |
 | `--concern "..."` | Supply the question or concern. Optional; treated as quoted data. |
 | `--lang en` / `--lang ja` | Choose the output language; English is the default. |
@@ -37,4 +38,4 @@ Existing calls without `--format` still produce an AI prompt. Invalid formats, m
 
 ## Keep uncertainty visible
 
-Use `--market Japan` only for a confirmed Japan-market vehicle. `other` and `unknown` retain the general questions without attaching Japan-only references. Model codes and production-year boundaries use the same selector as the browser. A matching reference does not establish a defect, recall eligibility, repair completion or safety; an unmatched vehicle is not cleared of problems. See [reference routing](./model-reference-routing.md) and [quality and limits](./quality.md).
+Add `--market other` if the car was first sold outside Japan: a car of the list otherwise counts as a car sold in Japan. `other` and `unknown` retain the general questions without attaching Japan-only references. If a typed name or code has no match but can mean a car of the list, such as `--vehicle "Honda N-BOX 2019"`, the output names that car first, with its build years and a link to its recalls, and leaves the choice to you. Model codes and production-year boundaries use the same selector as the browser. A matching reference does not establish a defect, recall eligibility, repair completion or safety; an unmatched vehicle is not cleared of problems. See [reference routing](./model-reference-routing.md) and [quality and limits](./quality.md).

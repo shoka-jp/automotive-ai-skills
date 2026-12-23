@@ -231,8 +231,10 @@ def build():
             name = 'README.ja.md' if lang == 'ja' else 'README.md'
             assert (ROOT / 'skills' / workflow['skill'] / name).is_file(), f"{workflow['id']}: skills/{workflow['skill']}/{name} does not exist"
         assert len(workflow['checks']['en']) == len(workflow['checks']['ja']), f"{workflow['id']}: needs as many questions in Japanese as in English"
-    return {'schema_version': 1, 'library_entry_count': len(rows), 'former_ids': cars.get('former_ids') or {}, 'profiles': [bundle_windows(p) for p in profiles],
-            'workflows': workflows, 'recall_lookups': lookups, 'entries': entries}
+    bundle = {'schema_version': 1, 'library_entry_count': len(rows), 'former_ids': cars.get('former_ids') or {}, 'profiles': [bundle_windows(p) for p in profiles],
+              'workflows': workflows, 'recall_lookups': lookups, 'entries': entries}
+    # The list of the checklist tool has the makers in the same order as the list of the pages.
+    return {**bundle, 'makers': build_car_pages.car_data(bundle)['makers']}
 
 
 def files(data, root=ROOT):

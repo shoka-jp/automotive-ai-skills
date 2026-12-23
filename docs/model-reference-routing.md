@@ -14,6 +14,8 @@ Open the [Vehicle Brief Builder](../tools/vehicle-brief.html), select the vehicl
 
 Three [sample presets](../tools/vehicle-brief.html) demonstrate missing N-BOX pump-identification evidence, Serena interim versus final measures, and CX-5 item-specific completion. Sample inputs are fictional teaching scenarios.
 
+A car of the list counts as a car sold in Japan, because all of them were. If yours was first sold elsewhere, change “Where was the car first sold?”.
+
 ## In this repository or a full plugin checkout
 
 With Node.js 22 or later, run from the repository root:

@@ -1,8 +1,7 @@
 ---
 layout: null
-title: Vehicle Brief Builder — car checklists with official sources
-description: Choose a vehicle and task to build a source-linked checklist and AI prompt. No login, API key, or adapter.
-  Japan-market vehicle profiles, plus a general workflow for any vehicle.
+title: 'Make a used-car checklist: recalls and what to ask (free)'
+description: Choose a car and get a checklist with its recalls and what to ask the seller or the workshop, plus a question to paste into ChatGPT, Claude or another AI. Free, no account. For cars sold in Japan, with general questions for any other car.
 lang: en
 locale: en_US
 ---
@@ -12,13 +11,14 @@ locale: en_US
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {% include seo.html %}
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Vehicle Brief Builder", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web browser", "isAccessibleForFree": true, "inLanguage": "en", "url": "https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html", "author": {"@type": "Person", "name": "Sho Kamakura", "url": "https://github.com/shoka-jp"}, "codeRepository": "https://github.com/shoka-jp/automotive-ai-skills"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Used-car checklist", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web browser", "isAccessibleForFree": true, "inLanguage": "en", "url": "https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html", "author": {"@type": "Person", "name": "Sho Kamakura", "url": "https://github.com/shoka-jp"}, "codeRepository": "https://github.com/shoka-jp/automotive-ai-skills"}</script>
   <link rel="alternate" hreflang="en" href="{{ '/tools/vehicle-brief.html' | absolute_url }}">
   <link rel="alternate" hreflang="ja" href="{{ '/tools/vehicle-brief.ja.html' | absolute_url }}">
   <link rel="alternate" hreflang="x-default" href="{{ '/tools/vehicle-brief.html' | absolute_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/brief.css' | relative_url }}?v={{ site.github.build_revision | default: 'checklist-privacy-20261108' }}">
   <link rel="icon" type="image/svg+xml" href="{{ '/assets/automotive-ai-skills-logo.svg' | relative_url }}">
+  {% include theme-init.html %}
 </head>
 <body>
 <div class="brief-shell">
@@ -32,64 +32,68 @@ locale: en_US
   <main>
     <section class="brief-hero" aria-labelledby="brief-title">
       <div>
-        <p class="brief-eyebrow">AUTOMOTIVE AI SKILLS / FIELD GUIDE 01</p>
-        <h1 id="brief-title">Better questions.<br>Better car decisions.</h1>
-        <p class="lead">Turn your vehicle details into a practical checklist and a prompt for your preferred AI. Keep the evidence, the unknowns, and the next questions together. For any car sold in Japan it leads to the maker’s recall lookup and the official recall list.</p>
-        <div class="trust-row"><span>No account or API key</span><span>Inputs stay in this page</span><span>English + Japanese</span></div>
+        <h1 id="brief-title">Make a checklist</h1>
+        <p class="lead">Choose a car and a goal. You get its recalls and what to ask the seller or the workshop, and a question to paste into ChatGPT, Claude or another AI. It works for cars that are not in the list, too.</p>
+        <div class="trust-row"><span>Free, no account</span><span>Inputs stay in this page</span><span>English + Japanese</span></div>
       </div>
-      <div class="brief-spec"><strong>06</strong>practical workflows<br>for any vehicle</div>
+      <div class="brief-spec"><strong>06</strong>sets of questions<br>for any vehicle</div>
     </section>
-    <div class="sample-bar"><span>TRY A SAMPLE</span>
-      <button type="button" data-demo="nbox" disabled>N-BOX · buying</button>
-      <button type="button" data-demo="serena" disabled>Serena · recall records</button>
-      <button type="button" data-demo="cx5" disabled>CX-5 · repair evidence</button>
+    <div id="samples" class="sample-bar"><span>See a sample (made up)</span>
+      <button type="button" data-demo="nbox" disabled>Buying an N-BOX</button>
+      <button type="button" data-demo="serena" disabled>Serena recall records</button>
+      <button type="button" data-demo="cx5" disabled>CX-5 repair records</button>
     </div>
     <div class="brief-grid">
       <form id="brief-form" class="brief-panel" autocomplete="off">
-        <div class="panel-heading"><span class="step">01</span><h2>Your vehicle &amp; goal</h2></div>
+        <div class="panel-heading"><span class="step">01</span><h2>Your car &amp; goal</h2></div>
         <div class="form-body">
-          <div class="field"><label for="vehicle">Vehicle profile</label><select id="vehicle" name="vehicle" required><option value="">Choose a vehicle</option></select></div>
-          <div class="field" id="custom-vehicle" hidden><label for="vehicleName">Maker, model, generation</label><input id="vehicleName" name="vehicleName" maxlength="120" placeholder="e.g. 2020 Toyota Corolla hybrid"></div>
+          <div class="field"><label for="vehicle">Car</label><select id="vehicle" name="vehicle" required aria-describedby="vehicle-hint"><option value="">Choose a car</option></select><small id="vehicle-hint">All of these were sold in Japan. You can also make a checklist for a car that is not listed.</small></div>
+          <div class="field" id="custom-vehicle" hidden><label for="vehicleName">Maker and model</label><input id="vehicleName" name="vehicleName" maxlength="120" placeholder="e.g. Toyota Corolla 2020"></div>
           <div class="field"><label for="task">What would you like to do?</label><select id="task" name="task" required></select></div>
-          <div class="field"><label for="market">Original market</label><select id="market" name="market"><option value="unknown">Unknown</option><option value="Japan">Japan</option><option value="other">Outside Japan</option></select></div>
+          <div class="field"><label for="market">Where was the car first sold?</label><select id="market" name="market"><option value="unknown">Not sure</option><option value="Japan">Japan</option><option value="other">Outside Japan</option></select></div>
           <div class="field-pair">
-            <div class="field" id="profile-code"><label for="code">Model code <span class="optional">optional</span></label><select id="code" name="code"></select></div>
-            <div class="field" id="custom-code" hidden><label for="customCode">Model code <span class="optional">optional</span></label><input id="customCode" name="customCode" maxlength="24" autocapitalize="characters" spellcheck="false" placeholder="e.g. ZVW30" aria-describedby="custom-code-hint"><small id="custom-code-hint">On the Japanese registration (型式)</small></div>
-            <div class="field"><label for="year">Production year <span class="optional">optional</span></label><input id="year" name="year" type="number" inputmode="numeric" min="1900" max="2100" step="1" placeholder="2019" aria-describedby="year-hint"><small id="year-hint">If unknown, the year of first registration. The year before is also considered.</small></div>
+            <div class="field" id="profile-code"><label for="code">Model code <span class="optional">optional</span></label><select id="code" name="code" aria-describedby="code-hint"></select><small id="code-hint">On the registration (型式)</small></div>
+            <div class="field" id="custom-code" hidden><label for="customCode">Model code <span class="optional">optional</span></label><input id="customCode" name="customCode" maxlength="24" autocapitalize="characters" spellcheck="false" placeholder="e.g. ZVW30" aria-describedby="custom-code-hint"><small id="custom-code-hint">On the registration (型式)</small></div>
+            <div class="field"><label for="year">Year built <span class="optional">optional</span></label><input id="year" name="year" type="number" inputmode="numeric" min="1900" max="2100" step="1" placeholder="2019" aria-describedby="year-hint"><small id="year-hint">If unknown, the year of first registration. The year before is also considered.</small></div>
           </div>
           <div class="field"><label for="context">Engine, mileage &amp; history <span class="optional">optional</span></label><textarea id="context" name="context" maxlength="1000" rows="2" placeholder="Only details you know; leave unknowns blank."></textarea></div>
           <div class="field"><label for="concern">What needs checking? <span class="optional">optional</span></label><textarea id="concern" name="concern" maxlength="2000" rows="3" placeholder="e.g. The seller says all recalls are done, but I have no completion record."></textarea></div>
-          <button id="generate" class="brief-button primary full" type="submit" disabled>Build my brief →</button>
+          <button id="generate" class="brief-button primary full" type="submit" disabled>Make my checklist →</button>
           <button id="clear-inputs" class="reset-button" type="button">Clear inputs</button>
-          <p class="privacy-note">Do not enter VIN/chassis numbers, names or contact details. This page does not automatically send or save form input. Choosing Save creates a file on your device. Copying into an external AI is your choice.</p>
+          <p class="privacy-note">Do not enter VIN/chassis numbers, names or contact details. This page does not automatically send or save form input. Choosing Save creates a file on your device. Pasting into an AI is your choice.</p>
         </div>
       </form>
       <section class="brief-panel" aria-labelledby="output-title">
-        <div class="panel-heading"><span class="step">02</span><h2 id="output-title">Your evidence brief</h2></div>
+        <div class="panel-heading"><span class="step">02</span><h2 id="output-title">Your checklist</h2></div>
         <div id="empty" class="empty-state">
           <div class="empty-symbol" aria-hidden="true"><i></i><i></i><i></i></div>
-          <h3>A useful starting point, ready to copy.</h3><p>Choose a vehicle and goal, or try a sample. The builder assembles existing guidance; it does not run an AI diagnosis.</p>
+          <h3>Your checklist appears here</h3><p id="empty-text">Choose a car and a goal, then “Make my checklist”. It is made from reviewed references; it does not run an AI diagnosis.</p>
           <div class="empty-steps"><span>01 Choose</span><span>02 Check sources</span><span>03 Copy &amp; use</span></div>
         </div>
         <div id="result" class="output-body" hidden>
-          <div class="result-topline"><span id="result-task"></span><span id="reference-count"></span></div>
           <h2 id="result-title" tabindex="-1"></h2>
+          <div class="result-topline"><span id="result-task"></span><span id="reference-count"></span></div>
+          <div id="result-scope" class="result-scope"></div>
           <div id="lookup"></div>
-          <div class="checklist-privacy">
-            <label><input id="omit-notes" type="checkbox" aria-describedby="omit-notes-description"> <span>Omit history and concern from the checklist</span></label>
-            <p id="omit-notes-description">Applies when copying, saving or printing the checklist. Vehicle details remain; review before sharing. The AI prompt is unchanged.</p>
-          </div>
           <div class="result-actions">
-            <button id="copy-checklist" class="brief-button primary" type="button">Copy checklist</button>
-            <button id="copy" class="brief-button" type="button">Copy AI prompt</button>
-            <button id="download-checklist" class="brief-button" type="button">Save checklist (text)</button>
-            <button id="download" class="brief-button" type="button">Save AI prompt (Markdown)</button>
-            <button id="share" class="brief-button" type="button">Share preset</button>
-            <button id="print" class="brief-button" type="button">Print</button>
+            <button id="copy-checklist" class="brief-button primary" type="button">Copy the checklist</button>
+            <button id="copy" class="brief-button" type="button">Copy the question for an AI</button>
           </div>
-          <input id="share-value" readonly hidden aria-label="Preset link (no personal details)">
-          <div id="selection-status" class="selection-note"></div>
+          <details id="keep" class="result-keep"><summary>Save, share, print</summary>
+            <div class="checklist-privacy">
+              <label><input id="omit-notes" type="checkbox" aria-describedby="omit-notes-description"> <span>Leave history and concern out of the checklist</span></label>
+              <p id="omit-notes-description">Applies to the checklist that you copy, save or print. Vehicle details remain; review it before you pass it on. The question for the AI does not change.</p>
+            </div>
+            <div class="result-actions">
+              <button id="download-checklist" class="brief-button" type="button">Save the checklist (text)</button>
+              <button id="download" class="brief-button" type="button">Save the question for an AI</button>
+              <button id="share" class="brief-button" type="button">Copy a link (car and goal only)</button>
+              <button id="print" class="brief-button" type="button">Print</button>
+            </div>
+            <input id="share-value" readonly hidden aria-label="Link to this checklist (no personal details)">
+          </details>
           <div id="overview"></div>
+          <div id="selection-status" class="selection-note"></div>
           <section class="workflow-checklist" aria-labelledby="workflow-title">
             <h3 id="workflow-title">Questions for this visit</h3>
             <p>Take these to a viewing or workshop, with no AI needed. They are questions to discuss, not inspection findings or a safety assessment.</p>
@@ -97,8 +101,8 @@ locale: en_US
             <a id="workflow-link">Read the full workflow →</a>
           </section>
           <div id="references"></div>
-          <details id="checklist-details"><summary>Read the checklist to copy or print</summary><label for="checklist-output" class="small">Vehicle checklist</label><textarea id="checklist-output" readonly spellcheck="false"></textarea></details>
-          <details id="prompt-details"><summary>Read or edit the copied prompt in your AI</summary><label for="output" class="small">Generated prompt</label><textarea id="output" readonly spellcheck="false"></textarea></details>
+          <details id="checklist-details"><summary>The checklist that is copied or printed</summary><label for="checklist-output" class="small">Checklist</label><textarea id="checklist-output" readonly spellcheck="false"></textarea></details>
+          <details id="prompt-details"><summary>The question for an AI</summary><label for="output" class="small">Question for an AI</label><textarea id="output" readonly spellcheck="false"></textarea></details>
           <pre id="print-output"></pre>
           <div class="after-use"><p>Useful for your next viewing or workshop visit?</p>
             <a target="_blank" rel="noopener noreferrer" href="https://github.com/shoka-jp/automotive-ai-skills">☆ Star on GitHub</a>
@@ -108,8 +112,8 @@ locale: en_US
         </div>
       </section>
     </div>
-    <p id="status" role="status" aria-live="polite">Loading reviewed references…</p>
-    <noscript><p>JavaScript is needed for the builder. You can still browse the skills and model library linked below.</p></noscript>
+    <p id="status" role="status" aria-live="polite">Loading the references…</p>
+    <noscript><p>Making a checklist here needs JavaScript. You can still browse the skills and model library linked below.</p></noscript>
   </main>
   <footer class="brief-footer">
     <a href="{{ '/skills/' | relative_url }}">All 20 skills</a>

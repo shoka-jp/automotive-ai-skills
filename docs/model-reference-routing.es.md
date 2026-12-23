@@ -18,6 +18,8 @@ Abre el [Vehicle Brief Builder](../tools/vehicle-brief.html) (en inglés), selec
 
 Tres [ejemplos preparados](../tools/vehicle-brief.html) muestran un N-BOX al que le falta la evidencia que identifica la bomba, las medidas provisionales frente a las definitivas en un Serena, y la realización elemento por elemento en un CX-5. Los datos de los ejemplos son situaciones ficticias con fines didácticos.
 
+Un coche de la lista cuenta como vendido en Japón, porque todos lo fueron. Si el tuyo se vendió primero en otro país, cambia la respuesta a «Where was the car first sold?».
+
 ## En este repositorio o en una copia completa del plugin
 
 Con Node.js 22 o posterior, ejecuta desde la raíz del repositorio:
