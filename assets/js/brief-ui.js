@@ -69,7 +69,7 @@ function place() {
     .map(node => node.getBoundingClientRect()).filter(box => box.height && box.left < right && box.right > left);
   const free = edge => !boxes.some(box => box.top < innerHeight - edge && box.bottom > innerHeight - edge - height);
   let edge = 8;
-  while (edge < innerHeight / 2 && !free(edge)) edge += 4;
+  while (edge < innerHeight - height && !free(edge)) edge += 4;
   status.style.bottom = `${free(edge) ? edge : 8}px`;
 }
 

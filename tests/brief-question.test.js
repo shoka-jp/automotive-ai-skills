@@ -45,7 +45,9 @@ for (const lang of ['en', 'ja']) test(`${lang}: for every car, code and year the
       assert.equal(question.includes(messages[lang]['short-ai']), Boolean(missing), `${name}: says that something is left out`);
       if (missing) assert.ok(question.length + missing.length > LONGEST[lang] - 60 * references.length, `${name}: ${question.length} and room for ${missing.length} more`);
       // With code and year every question keeps to the limit. Without them a car with very many notices may need a little more.
-      if (input.year || found.some(({ points, issue, scope }) => points > 1 || issue || scope)) assert.ok(question.length <= LONGEST[lang], `${name}: ${question.length}`);
+      if (input.year || found.some(({ points, issue, scope }) => points > 1 || issue || scope)) {
+        assert.ok(question.length <= LONGEST[lang], `${name}: ${question.length} characters. If only the first points are in it, make those of its entries shorter, or raise LONGEST in brief-core.js`);
+      }
     }
   }
 });
