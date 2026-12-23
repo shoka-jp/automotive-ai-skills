@@ -152,6 +152,8 @@ test('a folded line says what can happen and for which cars, as far as the reade
   const [belts, module, pump] = ['toyota-voxy-noah-esquire-80-rear-seat-belts', 'toyota-aqua-voxy-sienta-hybrid-power-module', 'toyota-voxy-noah-esquire-80-fuel-pump'];
   assert.deepEqual([belts, module].map(id => lines(voxy, 'ja')[id]), ['2019年製、ハイブリッド車以外', '2021年製、ハイブリッド車']);
   assert.deepEqual([belts, module].map(id => lines(voxy, 'en')[id]), ['built 2019, not the hybrids', 'built 2021, hybrids']);
+  // Of many codes the few others are named.
+  assert.deepEqual(['en', 'ja'].map(lang => lines({ vehicle: 'serena' }, lang)['nissan-serena-c26-note-e12-start-button']), ['built 2013, not FC26, FPC26, FNPC26', '2013年製、FC26・FPC26・FNPC26以外']);
   assert.match(lines(voxy, 'ja')[pump], /^20\d\d〜20\d\d年製$/, 'nothing about the codes when it is for all of them');
   // What the reader has entered is not repeated.
   assert.deepEqual(Object.values(lines({ ...voxy, code: 'ZWR80G', year: '2021' }, 'ja')).filter(Boolean), []);

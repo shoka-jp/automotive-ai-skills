@@ -214,7 +214,7 @@ function overview(result) {
     item.append(line, ...(advice ? [element('p', advice)] : []), rest);
     list.append(item);
   }
-  box.append(heading, element('p', t('Press a line to see everything there is to check.', '押すと、確かめることがすべて出ます。')), list);
+  box.append(heading, element('p', t("Look for each number in the lookup's answer and in the repair records. Press a line to see everything there is to check.", '検索の結果と作業記録で、下の番号を探します。行を押すと、確かめることがすべて出ます。')), list);
   $('overview').append(box);
   for (const { id } of result.references) fold(id, true);
 }

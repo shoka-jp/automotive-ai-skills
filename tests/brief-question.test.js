@@ -43,6 +43,7 @@ for (const lang of ['en', 'ja']) test(`${lang}: for every car, code and year the
         : local.find((_, i) => !found[i].issue)?.issue ?? local.find((_, i) => !found[i].scope)?.scope;
       if (cut.length) assert.ok(found.every(({ issue, scope }) => !issue && !scope) && cut.every(({ points }) => points <= next + 1), `${name}: evenly`);
       assert.equal(question.includes(messages[lang]['short-ai']), Boolean(missing), `${name}: says that something is left out`);
+      assert.equal(question.includes(messages[lang]['wide-years']), references.length > 0, `${name}: the years are no proof`);
       if (missing) assert.ok(question.length + missing.length > LONGEST[lang] - 60 * references.length, `${name}: ${question.length} and room for ${missing.length} more`);
       // With code and year every question keeps to the limit. Without them a car with very many notices may need a little more.
       if (input.year || found.some(({ points, issue, scope }) => points > 1 || issue || scope)) {

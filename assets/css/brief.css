@@ -67,7 +67,8 @@
 #more-sources > p { margin: 20px 0 0; font-size: 14px; } #more-sources > p:last-child { margin-bottom: 12px; }
 /* Below its line in the overview, and as wide as the box. */
 .reference-card { margin: 8px 0 8px -20px; padding: 14px; border: 1px solid var(--rule); border-left: 3px solid var(--blue); border-radius: 6px; background: var(--paper-raised); }
-.reference-card h4 { font-size: 15px; line-height: 1.5; margin: 0 0 8px; } .reference-card .check-list { list-style: disc; } .reference-card .text-button { margin-top: 6px; }
+/* The line above has the title already; it is only for screen readers here. */
+.reference-card h4 { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); } .reference-card .check-list { list-style: disc; } .reference-card .text-button { margin-top: 6px; }
 .muted { color: var(--grease); }.small { font-size: 13px; }
 .check-list { padding: 0 0 0 20px; font-size: 14px; color: var(--ink-soft); }
 .check-list li { padding: 4px 0; }.check-list li::marker { color: var(--blue); }

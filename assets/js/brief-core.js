@@ -129,7 +129,7 @@ function carsOf(profile, entry, code, year) {
   const all = [...new Set(profile.variants.map(v => v.code))], some = all.filter(own => rows.some(row => row.code === own));
   const hybrids = all.filter(own => profile.variants.some(v => v.code === own && v.version === 'hybrid')), same = codes => codes.length === some.length && codes.every(own => some.includes(own));
   const partly = !code && some.length < all.length;
-  return { years: year ? null : years, codes: partly ? some : null, version: !partly ? null : same(hybrids) ? 'hybrids' : same(all.filter(own => !hybrids.includes(own))) ? 'not-hybrids' : null };
+  return { years: year ? null : years, codes: partly ? some : null, others: partly ? all.filter(own => !some.includes(own)) : null, version: !partly ? null : same(hybrids) ? 'hybrids' : same(all.filter(own => !hybrids.includes(own))) ? 'not-hybrids' : null };
 }
 
 // ISO dates compare as text. A reference without a notice number has no date and comes last within its severity;
@@ -261,6 +261,7 @@ export const messages = {
     'car-page': 'All checked notices for this car, with codes and build years',
     'official-ai': 'A fetched copy of the official recall list shows 0 件 (0 results) even when there are notices. Never take it for “no recalls”; ask the user to open the list.',
     'short-ai': 'This is a short form. The full entries stand behind the links; open them before you go into details. If you cannot open links, say that you have not read them.',
+    'wide-years': 'The build years under “Cars of this model” are counted widely: a notice can cover only some of these cars.',
     covered: 'Cars of this model', 'more-points': 'NUMBER more in the full entry',
     'no-vin-ai': 'Never ask for the VIN or chassis number. Ask the user to enter it on the lookup page of the maker or the authority and to tell you only the result.',
     listed: 'This car may be in the list of reviewed cars: NAMES. If it is yours, choose it there to get its recalls.',
@@ -290,6 +291,7 @@ export const messages = {
     'car-page': 'この車のリコールなどの一覧（型式・製造年つき）',
     'official-ai': '公式のリコール一覧は、ページを取得しただけでは、届出があっても「0 件」に見えます。それを「リコールなし」と扱わず、利用者に一覧を開いて確認してもらってください。',
     'short-ai': 'これは短い形です。詳しい内容は、それぞれの「全文」のリンク先にあります。細かい点に答える前に開いてください。開けない場合は、全文を読んでいないと伝えてください。',
+    'wide-years': '「この車種での対象」の製造年は広めに示しています。実際の対象は、その一部の車だけのことがあります。',
     covered: 'この車種での対象', 'more-points': 'ほかのNUMBER点は全文にあります',
     'no-vin-ai': 'VINや車台番号を尋ねないでください。メーカーや公的機関の検索ページで調べてもらい、結果だけを教えてもらってください。',
     listed: 'この車は、確認済みの車の一覧にあるかもしれません：NAMES。その車なら、一覧から選ぶとリコールなどが載ります。',
@@ -344,10 +346,11 @@ const NOTICE_KINDS = {
 };
 
 /** 「2019年製、ハイブリッド車以外」, "built 2020–2021, hybrids": empty when the reader has entered the code and the year. */
-export function coverage({ cars: { years, codes, version } }, lang) {
-  const ja = lang === 'ja';
-  return [...(years ? [builtIn(years, lang)] : []),
-    ...(codes ? [version ? messages[lang][version] : codes.length > 4 ? messages[lang]['some-codes'] : codes.join(ja ? '・' : ', ')] : [])].join(ja ? '、' : ', ');
+export function coverage({ cars: { years, codes, others, version } }, lang) {
+  const ja = lang === 'ja', list = own => own.join(ja ? '・' : ', ');
+  // Of many codes the few others say it shorter: 「GK6以外」.
+  const which = () => version ? messages[lang][version] : codes.length <= 4 ? list(codes) : others.length <= 4 ? (ja ? list(others) + '以外' : 'not ' + list(others)) : messages[lang]['some-codes'];
+  return [...(years ? [builtIn(years, lang)] : []), ...(codes ? [which()] : [])].join(ja ? '、' : ', ');
 }
 const builtIn = (spans, lang) => {
   const years = spans.map(([first, last]) => first === last ? first : first + (lang === 'ja' ? '〜' : '–') + last);
@@ -518,7 +521,7 @@ export function makeBrief(data, input, options = {}) {
       ...(issue ? ['', issue] : []), ...(scope ? ['', scope] : []), ...(issue ? [''] : []), ...links(entry)];
   };
   const question = ({ kept, all }) => [title, ...context, ...checklist, ...instructions, ...selection, ...ministry,
-    ...(kept.length ? ['', `### ${overviewTitle(result.references, lang)}`, ...(all ? [] : [messages[lang]['short-ai']]), ...result.references.flatMap((entry, i) => short(kept[i], entry, i))] : []),
+    ...(kept.length ? ['', `### ${overviewTitle(result.references, lang)}`, messages[lang]['wide-years'], ...(all ? [] : [messages[lang]['short-ai']]), ...result.references.flatMap((entry, i) => short(kept[i], entry, i))] : []),
     ...notAttached(entry => `- ${noticeName(entry, lang)}${colon}${whatHappens(entry.localized[lang].title)} — ${codesAndYears(result.profile, entry, '', lang)}`), ...about].join('\n') + '\n';
   const room = LONGEST[lang] - question(whatFits(result.references, lang, 0)).length;
   const worksheet = [`# ${ja ? '車両確認チェックリスト' : 'Vehicle checklist'}`, ...context, ...checklist, ...references(false),
