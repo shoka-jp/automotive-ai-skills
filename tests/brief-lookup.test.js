@@ -101,9 +101,12 @@ test('Japanese lookups are left out only for a car from another market', () => {
 
 test('nobody is asked to hand the chassis number to an AI', () => {
   for (const [lang, words] of [['en', 'Never ask for the VIN or chassis number.'], ['ja', 'VINや車台番号を尋ねないでください。']]) {
-    const { text, worksheetText } = brief({ vehicle: 'nbox' }, lang);
-    assert.ok(text.includes(words));
-    assert.ok(!worksheetText.includes(words), 'an instruction for the assistant does not belong into the checklist');
+    // The rule holds for a car from every market, with or without a lookup in the brief.
+    for (const market of ['Japan', 'other', 'unknown']) {
+      const { text, worksheetText } = brief({ vehicle: 'nbox', market }, lang);
+      assert.ok(text.includes(words), market);
+      assert.ok(!worksheetText.includes(words), 'an instruction for the assistant does not belong into the checklist');
+    }
   }
   // Nothing of the car goes into the address of a lookup.
   const link = typed('ホンダ フィット', 'ja', { customCode: 'GK3', code: 'GK3-1234567', context: 'GK3-1234567' }).lookup.links[0].url;
