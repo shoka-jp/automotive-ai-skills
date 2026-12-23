@@ -5,7 +5,8 @@ import { readFileSync } from 'node:fs';
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 const drawings = { en: read('assets/vehicle-brief-overview.svg'), ja: read('assets/vehicle-brief-overview.ja.svg') };
-const shapes = svg => svg.replace(/<(title|desc|style)[\s\S]*?<\/\1>|<!--[\s\S]*?-->/g, '').replace(/>[^<]+</g, '><').replace(/ (?:x|d|width|xml:lang)="[^"]*"/g, '').replace(/\s+/g, ' ');
+// The elements that are drawn, without what depends on the length of the words.
+const shapes = svg => [...svg.split('</style>')[1].matchAll(/<([a-z]+)([^>]*)>/gi)].map(([, name, attributes]) => name + attributes.replaceAll(/ (?:x|d|width|xml:lang)="[^"]*"/g, ''));
 
 test('both drawings can be read on a phone and need nothing from elsewhere', () => {
   for (const [lang, svg] of Object.entries(drawings)) {
@@ -20,7 +21,8 @@ test('both drawings can be read on a phone and need nothing from elsewhere', () 
     for (const part of ['title', 'desc']) assert.match(svg, new RegExp(`<${part} id="${part}">[^<]{12,}</${part}>`), lang);
     assert.equal(svg.match(/class="head"/g).length, 4, lang);
   }
-  assert.equal(shapes(drawings.en), shapes(drawings.ja), 'only the words and their boxes differ');
+  assert.ok(shapes(drawings.en).length > 30);
+  assert.deepEqual(shapes(drawings.en), shapes(drawings.ja), 'only the words and their boxes differ');
 });
 test('the example in the drawing is true', () => {
   const { cars, entries } = JSON.parse(read('_data/cars.json'));
