@@ -59,6 +59,6 @@
 
 出典確認日: 2026-12-23。国土交通省のページは、型式、26区間の車台番号、全体の製作期間、台数のすべてで、メーカーのページと一致します。日産の90,777台とスズキの497台を足すと、国土交通省の91,274台になり、各行の合計もそれぞれの台数と合います。国土交通省のページには行ごとの製作期間と台数がないため、これらはメーカーのページに基づきます。日産の「後から対象車両を追加したリコール」の一覧には3595も載っており、合計は91,260台から91,274台に増えました。どのページにも、交換修理用部品の記載はありません。利用時に公式の最新状況を再確認してください。購入前の質問は本プロジェクトの根拠確認用の整理です。
 
-関連する資料（セレナC26系）: [リコール2897・3248・3476（燃料装置）](./nissan-serena-c26-fuel-sensor-pump.ja.md) · [リコール3803（バックドアのガスステー）](./nissan-serena-c26-back-door-gas-stay.ja.md) · [リコール4164・4517（HC26・HFC26以外の電源分配器、火災のおそれ）](./nissan-serena-c26-power-distributor.ja.md) · [リコール5268（ECOモーター）](./nissan-serena-c26-eco-motor-bearing.ja.md) · [リコール5269（HC26とHFC26のECOモーター）](./nissan-serena-c26-hybrid-eco-motor-bearing.ja.md) · [リコール5379（オルタネーターのプーリー）](./nissan-serena-c26-alternator-pulley.ja.md)。ノートE12: [リコール4481（前のコイルスプリング）](./nissan-note-e12-front-coil-spring.ja.md)
+関連する資料（セレナC26系）: [リコール2897・3248・3476（燃料装置）](./nissan-serena-c26-fuel-sensor-pump.ja.md) · [リコール3803（バックドアのガスステー）](./nissan-serena-c26-back-door-gas-stay.ja.md) · [リコール4164・4517（HC26・HFC26以外の電源分配器、火災のおそれ）](./nissan-serena-c26-power-distributor.ja.md) · [リコール5268（ECOモーター）](./nissan-serena-c26-eco-motor-bearing.ja.md) · [リコール5269（HC26とHFC26のECOモーター）](./nissan-serena-c26-hybrid-eco-motor-bearing.ja.md) · [リコール5379（オルタネーターのプーリー）](./nissan-serena-c26-alternator-pulley.ja.md)
 
 [リコール確認](../../skills/vehicle-recall-checker/README.ja.md) · [中古車チェック](../../skills/used-car-inspector/README.ja.md)

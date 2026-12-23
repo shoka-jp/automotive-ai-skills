@@ -183,20 +183,17 @@ profiles:
   - LA610S
   market: Japan
   variants:
-  # From the first rows of recalls 3697 and 4471 (September 2013) to the last ones of recall 4818 (May 2018).
+  # Outer years of recalls 4471 (to 2016-10-04) and 4470 (to May 2017), both filed on 2019-04-11.
   - code: LA600S
     years:
     - 2013
-    - 2018
+    - 2017
   - code: LA610S
     years:
     - 2013
-    - 2018
+    - 2017
   entry_ids:
   - daihatsu-tanto-la600s-brake-booster-corrosion
-  - daihatsu-tanto-la600s-shift-cable
-  - daihatsu-tanto-la600s-airbag-computer
-  - daihatsu-tanto-la600s-front-caliper-bolts
   - daihatsu-tanto-la600s-rear-brake-adjuster
   entry_windows:
     # 4471 rows: LA600S 2013-09-26 to 2016-10-04, LA610S 2013-09-27 to 2016-10-04.
@@ -209,27 +206,16 @@ profiles:
       years:
       - 2013
       - 2016
-    # 3697 rows: LA600S 2013-09-26 to 2014-04-14, LA610S 2013-09-27 to 2014-04-14.
-    daihatsu-tanto-la600s-shift-cable:
-    - {code: LA600S, years: [2013, 2014]}
-    - {code: LA610S, years: [2013, 2014]}
-    # 3469 rows: both codes 2014-01-09 to 2014-05-27.
-    daihatsu-tanto-la600s-airbag-computer:
-    - {code: LA600S, years: [2014, 2014]}
-    - {code: LA610S, years: [2014, 2014]}
-    # 3530 rows: LA600S 2014-10-20 to 2015-02-24, LA610S to 2015-02-23.
-    daihatsu-tanto-la600s-front-caliper-bolts:
-    - {code: LA600S, years: [2014, 2015]}
-    - {code: LA610S, years: [2014, 2015]}
     # 4470 rows: LA600S 2016-11-02 to 2017-05-18, LA610S 2016-11-08 to 2017-05-30.
-    # 4818 rows: LA600S 2017-10-10 to 2018-05-07, LA610S 2017-10-11 to 2018-05-16.
     daihatsu-tanto-la600s-rear-brake-adjuster:
-      '4470':
-      - {code: LA600S, years: [2016, 2017]}
-      - {code: LA610S, years: [2016, 2017]}
-      '4818':
-      - {code: LA600S, years: [2017, 2018]}
-      - {code: LA610S, years: [2017, 2018]}
+    - code: LA600S
+      years:
+      - 2016
+      - 2017
+    - code: LA610S
+      years:
+      - 2016
+      - 2017
 - id: serena
   label:
     en: Nissan Serena C26 family
@@ -894,7 +880,6 @@ profiles:
     - 2022
   entry_ids:
   - honda-stepwgn-freed-brake-master-cylinder
-  - honda-freed-gb5-gb8-front-seat-belt
   - honda-idcd-first-gear-clutch
   - honda-freed-gb5-gb8-fuel-pump
   - honda-brake-operating-simulator
@@ -910,12 +895,6 @@ profiles:
       years:
       - 2016
       - 2018
-    # 3999 rows: GB5 2016-10-03 to 2016-11-05, GB6 in October 2016, GB7 and GB8 2016-09-30 to 2016-10-31.
-    honda-freed-gb5-gb8-front-seat-belt:
-    - {code: GB5, years: [2016, 2016]}
-    - {code: GB6, years: [2016, 2016]}
-    - {code: GB7, years: [2016, 2016]}
-    - {code: GB8, years: [2016, 2016]}
     # The longer clutch warranty lists GB7 from 2016-09-15 to 2017-11-24 and GB8 from 2016-09-16 to 2017-08-25.
     honda-idcd-first-gear-clutch:
     - code: GB7
@@ -1146,17 +1125,12 @@ profiles:
     - 2026
     - 2026
   entry_ids:
-  - honda-nwgn-jh3-jh4-steering-joint
   - honda-nwgn-jh-fuel-pump
   - honda-n-series-egr-pipe
   - honda-fuel-pump-wrong-packing
   - honda-fuel-pump-recall-rework
   - honda-n-series-rear-axle-beam
   entry_windows:
-    # 4853 rows: JH3 2019-07-05 to 2020-10-06, JH4 2019-07-23 to 2020-10-06. JH1 and JH2 have no row.
-    honda-nwgn-jh3-jh4-steering-joint:
-    - {code: JH3, years: [2019, 2020]}
-    - {code: JH4, years: [2019, 2020]}
     # 5423 rows: JH1/JH2 2017-07-07 to 2017-08-21; JH3/JH4 2019-07-04 to 2020-02-27.
     honda-nwgn-jh-fuel-pump:
     - code: JH1
@@ -1406,7 +1380,6 @@ profiles:
     - 2022
   entry_ids:
   - toyota-sienta-170-parking-brake-pillar-clip
-  - toyota-sienta-nsp170g-starter
   - toyota-sienta-nhp170g-cowl-louver-water
   - toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter
   - toyota-voxy-noah-sienta-prius-airbag-sensors
@@ -1437,10 +1410,6 @@ profiles:
       - {code: NHP170G, years: [2015, 2022]}
       '4521':
       - {code: NHP170G, years: [2015, 2018]}
-    # 5305 rows: NSP170G and NSP172G 2015-05-12 to 2017-08-31. NCP175G and NHP170G have no row.
-    toyota-sienta-nsp170g-starter:
-    - {code: NSP170G, years: [2015, 2017]}
-    - {code: NSP172G, years: [2015, 2017]}
     # 5416 rows: all four codes within 2015-05-12 to 2021-06-17.
     toyota-sienta-170-parking-brake-pillar-clip:
     - {code: NSP170G, years: [2015, 2021]}
@@ -1701,12 +1670,7 @@ profiles:
   entry_ids:
   - nissan-epower-blowby-hose
   - nissan-epower-vcm-cruise-control
-  - nissan-note-e12-front-coil-spring
   entry_windows:
-    # 4481 rows: HE12 2016-08-25 to 2019-01-29, SNE12 2018-06-21 to 2019-01-29. The Note without e-POWER has no profile.
-    nissan-note-e12-front-coil-spring:
-    - {code: HE12, years: [2016, 2019]}
-    - {code: SNE12, years: [2018, 2019]}
     # 5352 rows: HE12 from 2017-08-21.
     nissan-epower-vcm-cruise-control:
     - code: HE12

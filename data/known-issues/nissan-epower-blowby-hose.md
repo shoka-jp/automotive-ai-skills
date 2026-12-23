@@ -52,6 +52,4 @@ Japan-market 2018 Note e-POWER DAA-HE12: how do I confirm recalls 5350 and 5352 
 
 Sources checked: 2026-11-29; how a finished repair is shown: 2026-12-23. Recheck current official status. Buyer questions are this project's evidence-review workflow.
 
-Related entries: [recall 4481, front coil springs of the Note E12 built up to early 2019](./nissan-note-e12-front-coil-spring.md)
-
 [Recall checks](../../skills/vehicle-recall-checker/) · [Used-car inspection](../../skills/used-car-inspector/)

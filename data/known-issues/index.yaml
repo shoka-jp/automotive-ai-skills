@@ -1402,11 +1402,11 @@ entries:
       en: subaru-forester-ske-xv-gte-rear-stabilizer-bolts.md
       ja: subaru-forester-ske-xv-gte-rear-stabilizer-bolts.ja.md
   - id: daihatsu-tanto-la600s-rear-brake-adjuster
-    title: Daihatsu Tanto LA600S/LA610S — rear drum brake adjuster recalls (automatic adjustment may stop working)
+    title: Daihatsu Tanto LA600S/LA610S — rear drum brake adjuster recall (automatic adjustment may stop working)
     make: Daihatsu
     platform: LA600S / LA610S
     models: Tanto
-    years: 2016-2018 (November 2016 to May 2017 and October 2017 to May 2018 builds)
+    years: 2016-2017 (code-specific subranges)
     severity: major
     tags:
     - brakes
@@ -1418,13 +1418,10 @@ entries:
     evidence_type: recall
     campaign_ids:
     - '4470'
-    - '4818'
     filed:
       '4470': '2019-04-11'
-      '4818': '2020-10-15'
     source_urls:
     - https://www.daihatsu.co.jp/info/recall/99274.htm
-    - https://www.daihatsu.co.jp/info/recall/99292.htm
     last_verified: '2026-12-23'
     files:
       en: daihatsu-tanto-la600s-rear-brake-adjuster.md
@@ -1942,177 +1939,3 @@ entries:
     files:
       en: nissan-serena-c26-power-distributor.md
       ja: nissan-serena-c26-power-distributor.ja.md
-  - id: toyota-sienta-nsp170g-starter
-    title: Toyota Sienta NSP170G/NSP172G built 2015 to 2017, and other models — starter recall (engine may not start, fire risk)
-    make: Toyota
-    platform: NSP170G / NSP172G
-    models: Sienta, petrol (the recall also lists the Porte, Spade, Corolla Axio and Corolla Fielder)
-    years: 2015-2017 (May 2015 to August 2017 builds)
-    severity: critical
-    tags:
-    - starter
-    - fire
-    - recall
-    - minivan
-    markets:
-    - Japan
-    evidence_type: recall
-    campaign_ids:
-    - '5305'
-    filed:
-      '5305': '2023-04-06'
-    source_urls:
-    - https://toyota.jp/recall/2023/0406_2.html
-    last_verified: '2026-12-23'
-    files:
-      en: toyota-sienta-nsp170g-starter.md
-      ja: toyota-sienta-nsp170g-starter.ja.md
-  - id: daihatsu-tanto-la600s-shift-cable
-    title: Daihatsu Tanto LA600S/LA610S built up to April 2014 — shift cable recall (car may move off unintentionally)
-    make: Daihatsu
-    platform: LA600S / LA610S
-    models: Tanto
-    years: 2013-2014 (September 2013 to April 2014 builds)
-    severity: critical
-    tags:
-    - transmission
-    - shift-cable
-    - recall
-    - kei-car
-    markets:
-    - Japan
-    evidence_type: recall
-    campaign_ids:
-    - '3697'
-    filed:
-      '3697': '2015-12-03'
-    source_urls:
-    - https://www.daihatsu.co.jp/info/recall/99237.htm
-    last_verified: '2026-12-23'
-    files:
-      en: daihatsu-tanto-la600s-shift-cable.md
-      ja: daihatsu-tanto-la600s-shift-cable.ja.md
-  - id: daihatsu-tanto-la600s-airbag-computer
-    title: Daihatsu Tanto LA600S/LA610S built January to May 2014 — airbag computer recall (airbags may open without a crash)
-    make: Daihatsu
-    platform: LA600S / LA610S
-    models: Tanto
-    years: 2014 (January to May builds)
-    severity: critical
-    tags:
-    - airbag
-    - recall
-    - kei-car
-    markets:
-    - Japan
-    evidence_type: recall
-    campaign_ids:
-    - '3469'
-    filed:
-      '3469': '2014-11-27'
-    source_urls:
-    - https://www.daihatsu.co.jp/info/recall/99222.htm
-    last_verified: '2026-12-23'
-    files:
-      en: daihatsu-tanto-la600s-airbag-computer.md
-      ja: daihatsu-tanto-la600s-airbag-computer.ja.md
-  - id: honda-freed-gb5-gb8-front-seat-belt
-    title: Honda Freed and Freed+ GB5–GB8 built in September to November 2016 — front seat belt recall (belt may not tighten in a crash)
-    make: Honda
-    platform: GB5 / GB6 / GB7 / GB8
-    models: Freed; Freed+; Freed Hybrid; Freed+ Hybrid
-    years: 2016 (30 September to 5 November builds)
-    severity: critical
-    tags:
-    - seat-belt
-    - recall
-    - minivan
-    - hybrid
-    markets:
-    - Japan
-    evidence_type: recall
-    campaign_ids:
-    - '3999'
-    filed:
-      '3999': '2017-02-23'
-    source_urls:
-    - https://www.honda.co.jp/recall/auto/info/170223_3999.html
-    last_verified: '2026-12-23'
-    files:
-      en: honda-freed-gb5-gb8-front-seat-belt.md
-      ja: honda-freed-gb5-gb8-front-seat-belt.ja.md
-  - id: nissan-note-e12-front-coil-spring
-    title: Nissan Note E12 and Note e-POWER built up to early 2019 — front coil spring recall (spring may break)
-    make: Nissan
-    platform: HE12 / SNE12 / E12 / NE12
-    models: Note e-POWER; Note
-    years: 2012-2019 (July 2012 to February 2019 builds; e-POWER from August 2016)
-    severity: major
-    tags:
-    - suspension
-    - coil-spring
-    - corrosion
-    - recall
-    - hybrid
-    markets:
-    - Japan
-    evidence_type: recall
-    campaign_ids:
-    - '4481'
-    filed:
-      '4481': '2019-04-11'
-    source_urls:
-    - https://www.nissan.co.jp/RECALL/DATA/report4481.html
-    last_verified: '2026-12-23'
-    files:
-      en: nissan-note-e12-front-coil-spring.md
-      ja: nissan-note-e12-front-coil-spring.ja.md
-  - id: daihatsu-tanto-la600s-front-caliper-bolts
-    title: Daihatsu Tanto LA600S/LA610S and Move built October 2014 to February 2015 — front brake caliper bolt recall (braking force may drop)
-    make: Daihatsu
-    platform: LA600S / LA610S
-    models: Tanto (the recall also lists the Move and the Subaru Stella)
-    years: 2014-2015 (October 2014 to February 2015 builds)
-    severity: critical
-    tags:
-    - brakes
-    - bolts
-    - recall
-    - kei-car
-    markets:
-    - Japan
-    evidence_type: recall
-    campaign_ids:
-    - '3530'
-    filed:
-      '3530': '2015-03-31'
-    source_urls:
-    - https://www.daihatsu.co.jp/info/recall/99226.htm
-    last_verified: '2026-12-23'
-    files:
-      en: daihatsu-tanto-la600s-front-caliper-bolts.md
-      ja: daihatsu-tanto-la600s-front-caliper-bolts.ja.md
-  - id: honda-nwgn-jh3-jh4-steering-joint
-    title: Honda N-WGN JH3/JH4 built July 2019 to October 2020 — steering joint recall (steering may stop working)
-    make: Honda
-    platform: JH3 / JH4
-    models: N-WGN; N-WGN Custom
-    years: 2019-2020 (July 2019 to October 2020 builds)
-    severity: critical
-    tags:
-    - steering
-    - recall
-    - kei-car
-    markets:
-    - Japan
-    evidence_type: recall
-    campaign_ids:
-    - '4853'
-    filed:
-      '4853': '2020-11-26'
-    source_urls:
-    - https://www.honda.co.jp/recall/auto/info/201126_4853.html
-    last_verified: '2026-12-23'
-    files:
-      en: honda-nwgn-jh3-jh4-steering-joint.md
-      ja: honda-nwgn-jh3-jh4-steering-joint.ja.md

@@ -58,6 +58,6 @@ Example prompt for an evidence-based check:
 
 Sources checked: 2026-12-23. MLIT's page agrees with Honda's on the filing date, the six types, all 19 chassis ranges, the build period and the total, and Honda's rows add up to 209,060. MLIT's page gives no dates or counts per row, so those rest on Honda's page. No page mentions a correction or service parts. Recheck current official status before relying on this entry. Buyer questions are this project's evidence-review workflow.
 
-Related entries: Step WGN: [improvement measures 558 and 614, tailgate](./honda-stepwgn-nbox-plus-tailgate-stay.md), [recall 5423, fuel pump](./honda-stepwgn-rp-fuel-pump.md) · Freed: [recall 3999, front seat belts of cars built in September to November 2016](./honda-freed-gb5-gb8-front-seat-belt.md), [recall 5423, fuel pump](./honda-freed-gb5-gb8-fuel-pump.md)
+Related entries: Step WGN: [improvement measures 558 and 614, tailgate](./honda-stepwgn-nbox-plus-tailgate-stay.md), [recall 5423, fuel pump](./honda-stepwgn-rp-fuel-pump.md) · Freed: [recall 5423, fuel pump](./honda-freed-gb5-gb8-fuel-pump.md)
 
 [Recall checks](../../skills/vehicle-recall-checker/) · [Used-car inspection](../../skills/used-car-inspector/)

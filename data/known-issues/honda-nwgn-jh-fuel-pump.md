@@ -53,6 +53,4 @@ Japan-market N-WGN Custom JH3 built in November 2019: which recall 5423 records 
 
 Sources checked: 2026-11-29; how a finished repair is shown: 2026-12-23. Recheck current official status. Buyer questions are this project's evidence-review workflow.
 
-Related entries: [recall 4853, steering joint of the JH3 and JH4 built July 2019 to October 2020](./honda-nwgn-jh3-jh4-steering-joint.md)
-
 [Recall checks](../../skills/vehicle-recall-checker/) · [Used-car inspection](../../skills/used-car-inspector/)
