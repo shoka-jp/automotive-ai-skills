@@ -32,6 +32,8 @@ const context = await browser.newContext({ viewport: { width: 1365, height: 1000
 const page = await context.newPage();
 const errors = [];
 page.on('pageerror', e => errors.push(e.message));
+// "Back" from a card gives the keyboard position back to the line that led there. The browser tells the page about it a moment later.
+const returned = (own, line) => own.waitForFunction(at => document.activeElement === [...document.querySelectorAll('#overview li a')].at(at), line, { timeout: 5000 });
 const versionedAssets = new Set(['brief-ui.js', 'brief-core.js', 'vehicle-brief.json', 'brief.css']);
 const loadedVersions = new Map();
 // Simulate old unversioned responses still being cached after a deployment.
@@ -102,7 +104,7 @@ try {
     assert.match(await card.locator('.small').textContent(), lang === 'ja' ? /^届出番号：5423（2023年12月8日届出） · / : /^Notice IDs: 5423 \(filed 2023-12-08\) · /);
     assert.equal(await page.getByRole('article', { name: await card.locator('h3').textContent() }).count(), 1, 'A screen reader names the card');
     await page.goBack();
-    assert.equal(await lines.last().evaluate(node => document.activeElement === node), true, 'Back returns the keyboard position to the line');
+    await returned(page, -1);
     assert.equal(await page.locator('#result').isVisible(), true, 'The brief stays open');
     await page.setViewportSize({ width: 1365, height: 1000 });
     assert.ok((await page.locator('#output').inputValue()).includes('5823'));
@@ -359,6 +361,8 @@ try {
       const message = visit.locator('#status'), make = visit.locator('#generate'), copy = visit.locator('#copy');
       // What everybody has to see stands on the screen, and no button or field below it.
       const says = async (words, name) => {
+        // The clipboard answers when it likes.
+        await visit.waitForFunction(([source, flags]) => new RegExp(source, flags).test(document.querySelector('#status').textContent), [words.source, words.flags], { timeout: 5000 }).catch(() => {});
         await settled();
         assert.match(await message.textContent(), words, name);
         assert.ok(await message.evaluate(node => node.classList.contains('shown')) && await inView(message), `${name}: on the screen`);
@@ -393,7 +397,7 @@ try {
       // 4. The list has the makers as on the page of all cars, and what somebody without a listed car needs stands first.
       assert.deepEqual(await visit.locator('#vehicle optgroup').evaluateAll(groups => groups.map(group => [group.label, ...[...group.children].map(option => option.value)])),
         data.makers.map(maker => [maker[lang], ...maker.cars]));
-      assert.deepEqual(await visit.locator('#vehicle > option').evaluateAll(options => options.map(option => option.value)), ['', 'other']);
+      assert.deepEqual(await visit.locator('#vehicle > *').evaluateAll(nodes => nodes.map(node => node.value ?? node.label)), ['', 'other', ...data.makers.map(maker => maker[lang])]);
       // A name typed freely leads to the car of the list; one tap takes it over, with the year.
       await visit.selectOption('#vehicle', 'other');
       await visit.fill('#vehicleName', ja ? 'ホンダ N-BOX 2019年' : 'Honda N-BOX 2019');
@@ -453,7 +457,7 @@ try {
       await settled();
       assert.ok(await visit.evaluate(() => location.hash.length > 1));
       await visit.goBack();
-      assert.equal(await line.evaluate(node => document.activeElement === node), true, 'Back returns to the line');
+      await returned(visit, 1);
       // Whoever comes back from the full entry stands at the card again.
       const card = await visit.locator('.reference-card').nth(1).getAttribute('id');
       await visit.goto('about:blank');
