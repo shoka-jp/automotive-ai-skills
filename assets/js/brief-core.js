@@ -190,6 +190,9 @@ export function detailsFor(profile, input) {
   return { code: typedCodes(input).map(code => variantCode(profile, code)).find(Boolean) ?? '', year: String(input.year || typedYear(typedName(input)) || '') };
 }
 
+// A full model code such as GE6 or ZVW30. H27 and R1 are years.
+const FULL_CODE = /^(?=.{3})(?![HRS]\d{1,2}$)[A-Z]{1,4}\d{1,3}[A-Z]{0,2}$/;
+
 // The cars of the list that a name or code without a match can mean. They are only named, not chosen: makers share codes (GK3 is a Honda
 // Fit and a Subaru Impreza), and a name goes on for generations. A code says more than a name, and its first letters are enough (ZRR80).
 // Of the names the longest one counts: スペーシア ベース is not スペーシア.
@@ -199,12 +202,15 @@ function listedCars(data, input) {
   const having = same => cars.filter(p => p.variants.some(v => codes.some(code => same(v.code, code))));
   const exact = having((own, code) => normalize(own) === normalize(code));
   const coded = exact.length ? exact : having((own, code) => /^[A-Z]+\d/.test(code) && code.length > 2 && own.startsWith(code));
-  if (coded.length || normalizeCode(input.code)) return coded;
+  // A full code that no car of the list has means another generation, in the field for the code and in the name (フィット GE6).
+  const own = cars.flatMap(p => [...Object.values(p.label), ...p.aliases, ...modelNames(data, p)]).flatMap(words => [normalize(words), ...plain(words).split(/[^a-z\d]+/)]);
+  if (coded.length || normalizeCode(input.code) || codes.some(code => FULL_CODE.test(code) && !own.includes(normalize(code)))) return coded;
   const year = Number(input.year) || typedYear(typed), text = rest.replace(/(?:元|\d{1,4})\s*年[式製型]?/g, ' ');
   // Latin letters and digits need an end: CX-50 is no CX-5, GR86 no 86, a notebook no Note.
   const has = name => new RegExp((/^[a-z]/.test(name) ? '(?:^|[^a-z])' : /^\d/.test(name) ? '(?:^|[^a-z\\d])' : '') + spelled(name) +
     (/[a-z]$/.test(name) ? '(?![a-z])' : /\d$/.test(name) ? '(?!\\d)' : '')).test(text);
-  const found = cars.map(p => ({ p, length: Math.max(0, ...modelNames(data, p).filter(has).map(name => normalize(name).length)) }));
+  // A word of `not` in the profile makes it another car: フィットシャトル is no フィット.
+  const found = cars.filter(p => !p.not?.some(has)).map(p => ({ p, length: Math.max(0, ...modelNames(data, p).filter(has).map(name => normalize(name).length)) }));
   const longest = Math.max(...found.map(({ length }) => length));
   return found.filter(({ p, length }) => length && length === longest && (!year || matching(p.variants, '', year))).map(({ p }) => p);
 }
@@ -521,6 +527,9 @@ export function makeBrief(data, input, options = {}) {
   return { ...result, workflow, lang, listed, hint, notes, lookup, official, page, text: lines.join('\n') + '\n', question: question(whatFits(result.references, lang, room)), worksheetText: worksheet.join('\n') + '\n' };
 }
 
+// What a link can say about where the car was first sold.
+const STATED = ['Japan', 'other'];
+
 /** Share only reviewed preset identifiers, never free text or vehicle history. */
 export function shareURL(data, input, base = SITE) {
   const profile = resolveProfile(data, input.vehicle);
@@ -528,7 +537,7 @@ export function shareURL(data, input, base = SITE) {
   const url = new URL(path, base);
   if (profile) url.searchParams.set('vehicle', profile.id);
   if (data.workflows.some(w => w.id === input.task)) url.searchParams.set('task', input.task);
-  if (input.market === 'Japan') url.searchParams.set('market', 'Japan');
+  if (STATED.includes(input.market)) url.searchParams.set('market', input.market);
   return url.href;
 }
 
@@ -536,6 +545,6 @@ export function readPreset(data, search) {
   const params = new URLSearchParams(search);
   const id = params.get('vehicle'), profile = data.profiles.find(p => p.id === (data.former_ids[id] ?? id));
   const task = data.workflows.find(w => w.id === params.get('task'));
-  // The references need an explicit market. Any other value stays open, so that the reader chooses.
-  return { vehicle: profile?.id ?? '', task: task?.id ?? 'buy', market: params.get('market') === 'Japan' ? 'Japan' : 'unknown' };
+  // Any other value stays open, and then the page takes a car of the list for one sold in Japan.
+  return { vehicle: profile?.id ?? '', task: task?.id ?? 'buy', market: STATED.find(market => market === params.get('market')) ?? 'unknown' };
 }

@@ -383,12 +383,13 @@ try {
         assert.match(await message.textContent(), words, name);
         assert.ok(await message.evaluate(node => node.classList.contains('shown')) && await inView(message), `${name}: on the screen`);
         assert.deepEqual(await message.evaluate(node => {
-          const bar = node.getBoundingClientRect();
-          return [...document.querySelectorAll('button, input, select, textarea, summary')].filter(other => {
+          const bar = node.getBoundingClientRect(), lift = innerHeight - 8 - bar.bottom;
+          const under = by => [...document.querySelectorAll('button, input, select, textarea, summary')].filter(other => {
             const box = other.getBoundingClientRect();
-            return box.height && box.top < bar.bottom && box.bottom > bar.top && box.left < bar.right && box.right > bar.left;
+            return other.checkVisibility() && box.top < bar.bottom + by && box.bottom > bar.top + by && box.left < bar.right && box.right > bar.left;
           }).map(other => other.id);
-        }), [], `${name}: covers nothing to press`);
+          return [under(0), lift < 1 || under(lift).length > 0];
+        }), [[], true], `${name}: covers nothing to press, and stands higher than the edge only because of that`);
       };
       const quiet = async name => assert.equal(await message.evaluate(node => node.classList.contains('shown')), false, name);
 
@@ -407,6 +408,14 @@ try {
       await visit.selectOption('#market', 'other');
       await visit.selectOption('#vehicle', 'nbox');
       assert.equal(await visit.locator('#market').inputValue(), 'other', 'the answer of the reader stays');
+      await visit.selectOption('#market', 'unknown');
+      await visit.selectOption('#vehicle', 'prius-50');
+      assert.equal(await visit.locator('#market').inputValue(), 'unknown', '"not sure" is an answer, too');
+      await visit.tap('#clear-inputs');
+      await visit.selectOption('#vehicle', 'nbox');
+      assert.equal(await visit.locator('#market').inputValue(), 'Japan', 'an empty form starts again');
+      await open('?vehicle=nbox&task=buy&market=other');
+      assert.equal(await visit.locator('#market').inputValue(), 'other', 'what the sender of a link said');
       await open('?vehicle=prius-50&task=buy');
       assert.equal(await visit.locator('#market').inputValue(), 'Japan', 'an old link without the market');
       assert.equal(await visit.locator('#result').isVisible(), false);
@@ -439,12 +448,32 @@ try {
       assert.ok(y >= 0 && y < 60, `the title stands at ${y}px`);
       assert.equal(await visit.locator('#samples').isVisible(), false, 'no sample beside the car of the reader');
       for (const node of [visit.locator('#lookup a').first(), visit.locator('#copy-checklist'), copy]) assert.ok(await inView(node), 'the first screen has the lookup and both copy buttons');
+      // The other language has the same checklist at once, without what was typed.
+      await visit.fill('#concern', 'typed by the reader');
+      await visit.locator('.doc-langs a:not([aria-current])').press('Enter');
+      await visit.locator(`html[lang=${ja ? 'en' : 'ja'}] #result-title`).waitFor({ state: 'visible' });
+      assert.deepEqual([await visit.locator('#vehicle').inputValue(), await visit.locator('#task').inputValue(), await visit.locator('#concern').inputValue()], ['voxy-noah-esquire-80', 'buy', '']);
+      await visit.goto(new URL(checklistLink, base + 'cars/').href);
+      await title.waitFor({ state: 'visible' });
+      await settled();
       // 2. The message after copying says what comes next, and goes after a while.
       await copy.tap();
       await says(ja ? /^コピーしました。ChatGPTやClaudeなどを開き、貼り付けて送信してください。/ : /^Copied\. Open ChatGPT, Claude or another AI, paste it and send\./, 'copied');
       assert.equal(await visit.evaluate(() => navigator.clipboard.readText()), await visit.locator('#output').inputValue());
       await visit.clock.fastForward(16000);
       await quiet('gone after a while');
+      // The buttons in the closed "Save, share, print" would stand at the lower edge now. Nobody sees them, so they push nothing up.
+      await visit.locator('#keep summary').evaluate(node => scrollTo({ top: scrollY + node.getBoundingClientRect().bottom - innerHeight + 200, behavior: 'instant' }));
+      await copy.tap();
+      await says(ja ? /^コピーしました。/ : /^Copied\./, 'copied above the closed part');
+      await visit.clock.fastForward(16000);
+      await quiet('gone again');
+      // The same with the button at the end of a folded card.
+      await visit.locator('.fold .text-button').nth(1).evaluate(node => scrollTo({ top: scrollY + node.getBoundingClientRect().bottom - innerHeight + 20, behavior: 'instant' }));
+      await copy.evaluate(node => node.click());
+      await says(ja ? /^コピーしました。/ : /^Copied\./, 'copied above a folded card');
+      await visit.clock.fastForward(16000);
+      await quiet('gone once more');
       // Without code and year all notices are listed. One line leads to the two fields.
       const narrow = visit.locator('#result-scope button');
       await narrow.tap();
@@ -503,6 +532,16 @@ try {
       await visit.locator('#result-scope button').tap();
       assert.deepEqual([await visit.locator('#concern').inputValue(), await visit.locator('#year').inputValue(), await visit.locator('#vehicle').inputValue()], ['', '', '']);
       assert.equal(await visit.evaluate(() => document.activeElement.id), 'vehicle');
+      // Whoever goes on from the sample with the own car keeps nothing made up. The year of the sample would leave out recalls.
+      await visit.locator('[data-demo=nbox]').tap();
+      await visit.fill('#year', '2018');
+      await make.tap();
+      assert.match(await visit.locator('#result-scope').textContent(), ja ? /これは見本です。/ : /This is a sample\./, 'the rest is still made up');
+      await visit.selectOption('#vehicle', 'voxy-noah-esquire-80');
+      assert.deepEqual([await visit.locator('#year').inputValue(), await visit.locator('#concern').inputValue(), await visit.locator('#market').inputValue()], ['', '', 'Japan']);
+      await make.tap();
+      assert.equal(await visit.locator('.reference-card').count(), cardsFor('voxy-noah-esquire-80', '', ''));
+      assert.doesNotMatch(await visit.locator('#output').inputValue(), ja ? /架空/ : /made up/);
 
       // 5. The order: the lookup, the recalls, the questions, the cards; then the full texts.
       await open('?vehicle=nbox&task=buy&market=Japan');

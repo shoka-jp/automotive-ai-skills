@@ -40,7 +40,7 @@ FORMS = {
         'markets?': [str], 'evidence_type?': str, 'campaign_ids?': list, 'filed?': dict, 'source_urls?': [str], 'last_verified?': (str, datetime.date)}]},
     'vehicle-profiles.yaml': {'schema_version': int, 'former_ids?': dict, 'profiles': [{
         'id': str, 'label': BOTH, 'aliases': [str], 'market': str, 'variants': [{**WINDOW, 'version?': str}], 'entry_ids': [str],
-        'entry_windows?': dict, 'sisters?': [str]}]},
+        'entry_windows?': dict, 'sisters?': [str], 'not?': [str]}]},
     'brief-workflows.yaml': {'schema_version': int, 'workflows': [{
         'id': str, 'skill': str, 'label': BOTH, 'request': BOTH, 'checks': {'en': [str], 'ja': [str]}}]},
 }

@@ -16,6 +16,13 @@
         "JF3",
         "JF4"
       ],
+      "not": [
+        "SLASH",
+        "スラッシュ",
+        "Plus",
+        "プラス",
+        "+"
+      ],
       "market": "Japan",
       "variants": [
         {
@@ -95,6 +102,13 @@
         "N-BOX JOY",
         "JF5",
         "JF6"
+      ],
+      "not": [
+        "SLASH",
+        "スラッシュ",
+        "Plus",
+        "プラス",
+        "+"
       ],
       "market": "Japan",
       "variants": [
@@ -179,6 +193,16 @@
         "Wagon R",
         "ワゴンR",
         "MH23S"
+      ],
+      "not": [
+        "Smile",
+        "スマイル",
+        "Solio",
+        "ソリオ",
+        "Wide",
+        "ワイド",
+        "Plus",
+        "プラス"
       ],
       "market": "Japan",
       "variants": [
@@ -269,6 +293,10 @@
         "タント",
         "LA600S",
         "LA610S"
+      ],
+      "not": [
+        "Exe",
+        "エグゼ"
       ],
       "market": "Japan",
       "variants": [
@@ -1299,6 +1327,12 @@
         "ZVW51",
         "ZVW55"
       ],
+      "not": [
+        "α",
+        "Alpha",
+        "アルファ",
+        "PHV"
+      ],
       "market": "Japan",
       "variants": [
         {
@@ -1422,6 +1456,12 @@
         "GK6",
         "GP5",
         "GP6"
+      ],
+      "not": [
+        "Shuttle",
+        "シャトル",
+        "Aria",
+        "アリア"
       ],
       "market": "Japan",
       "variants": [
@@ -1792,6 +1832,10 @@
         "GB6",
         "GB7",
         "GB8"
+      ],
+      "not": [
+        "Spike",
+        "スパイク"
       ],
       "market": "Japan",
       "variants": [
@@ -3120,6 +3164,12 @@
         "ZRR85",
         "ZWR80"
       ],
+      "not": [
+        "Lite Ace",
+        "ライトエース",
+        "Town Ace",
+        "タウンエース"
+      ],
       "market": "Japan",
       "variants": [
         {
@@ -3697,6 +3747,10 @@
         "HE12",
         "SNE12"
       ],
+      "not": [
+        "Aura",
+        "オーラ"
+      ],
       "market": "Japan",
       "variants": [
         {
@@ -3940,6 +3994,10 @@
         "B43W",
         "B46W"
       ],
+      "not": [
+        "Roox",
+        "ルークス"
+      ],
       "market": "Japan",
       "variants": [
         {
@@ -4101,6 +4159,9 @@
         "スバル インプレッサGTE",
         "GTE"
       ],
+      "not": [
+        "WRX"
+      ],
       "market": "Japan",
       "variants": [
         {
@@ -4182,6 +4243,9 @@
         "スバル インプレッサGUE",
         "GUD",
         "GUE"
+      ],
+      "not": [
+        "WRX"
       ],
       "market": "Japan",
       "variants": [
