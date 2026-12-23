@@ -48,6 +48,7 @@ class Windows(unittest.TestCase):
         self.refuses(needs)
         self.refuses(needs, two=[rows('AA1', 2010, 2015)])
         self.refuses(needs, two={'9002': [rows('AA1', 2010, 2012)]})
+        self.refuses(needs, two={'9002': [rows('AA1', 2010, 2012)], '9003': None})
         self.refuses(needs, two={'9002': [rows('AA1', 2010, 2012)], '9003': [], '9004': []})
         # A new number in index.yaml cannot be forgotten in the profile.
         more = {**INDEX, 'two': {'campaign_ids': ['9002', '9003', '9005']}}
@@ -66,7 +67,7 @@ class Windows(unittest.TestCase):
     def test_the_windows_of_a_notice_follow_the_same_rules_as_before(self):
         self.refuses('outside the profile variants', two={'9002': [rows('AA1', 2009, 2012)], '9003': []})
         self.refuses('outside the profile variants', two={'9002': [rows('CC3', 2010, 2012)], '9003': []})
-        self.refuses('code and years only', two={'9002': [{**rows('AA1', 2010, 2012), 'note': 'x'}], '9003': []})
+        self.refuses('a window: note is not one of the fields code, years', two={'9002': [{**rows('AA1', 2010, 2012), 'note': 'x'}], '9003': []})
         # Every year of every variant keeps a reference: here BB2 has none.
         alone = {**profile(two={'9002': [rows('AA1', 2010, 2012)], '9003': [rows('AA1', 2012, 2015)]}), 'entry_ids': ['two']}
         with self.assertRaisesRegex(AssertionError, 'no reference applies to BB2 2012'):
@@ -176,14 +177,14 @@ class FilingDates(unittest.TestCase):
         self.assertEqual(self.problems(facts=facts('date:2016-03-04', 'notice:9002', url='https://www.recall.caa.go.jp/result/detail.php?rcl=1')), [])
 
     def test_the_bundle_is_not_built_without_a_date(self):
-        load = yaml.safe_load
+        read = builder.read_yaml
 
-        def without_dates(text):
-            data = load(text)
+        def without_dates(path):
+            data = read(path)
             for row in data.get('entries', []):
                 row.pop('filed', None)
             return data
-        with mock.patch.object(builder.yaml, 'safe_load', without_dates), self.assertRaisesRegex(AssertionError, 'filed needs the filing date'):
+        with mock.patch.object(builder, 'read_yaml', without_dates), self.assertRaisesRegex(AssertionError, 'filed needs the filing date'):
             builder.build()
 
     def test_the_repository_check_reports_these_problems(self):
@@ -227,9 +228,12 @@ class Mistakes(unittest.TestCase):
                 (entry, lambda row: row['source_urls'].append('http://example.com'), self.key + ': .*https://.*http://example.com'),
                 (entry, lambda row: row.update(last_verified='2026-13-01'), self.key + ': last_verified .*2026-13-01'),
                 (entry, lambda row: row.pop('source_urls'), self.key + ': needs reviewed sources'),
+                (entry, lambda row: row['campaign_ids'].append('5423'), self.key + ': campaign_ids has a number twice'),
+                # The tables on GitHub go by this field, and a typo would open a table for a maker that does not exist.
+                (entry, lambda row: row.update(make='Hondaa'), self.key + ': make names the makers of its cars, but Honda .fit-gk-gp. is not in Hondaa'),
                 (profile, lambda row: row['entry_ids'].append('honda-typo'), 'fit-gk-gp: entry_ids names honda-typo, .*index.yaml'),
                 (profile, lambda row: row.update(market='Mars'), 'fit-gk-gp: market is Japan'),
-                (profile, lambda row: row['variants'][0].update(years=[2019]), 'fit-gk-gp: .*GK3.*first and the last build year')):
+                (profile, lambda row: row['variants'][0].update(years=[2019, 2013]), 'fit-gk-gp: years of GK3 .*first and the last build year, not .2019, 2013.')):
             with self.subTest(message), self.changed(name, change), self.assertRaisesRegex(AssertionError, '^' + message):
                 builder.build()
         # A profile needs the recall lookup of its maker, because the brief and the page of the car start with it.
@@ -239,6 +243,63 @@ class Mistakes(unittest.TestCase):
             builder.build()
         with self.assertRaisesRegex(AssertionError, '^one.md: the section "## Scope" is missing'):
             builder.section('# Title\n\n## The issue\nText\n', 'Scope', 'one.md')
+
+    def test_a_slip_in_a_field_is_named_too(self):
+        entry, profile = 'index.yaml', 'vehicle-profiles.yaml'
+        for name, change, message in (
+                (entry, lambda row: row['files'].pop('ja'), self.key + ': files: ja is missing'),
+                (entry, lambda row: row.update(source_urls=row['source_urls'][0]), self.key + ": source_urls needs a list, not 'https://"),
+                (entry, lambda row: row.update(filled=row.pop('filed')), self.key + ': filled is not one of the fields id, title, .*filed'),
+                (entry, lambda row: row.pop('id'), r'index\.yaml: entries \d+: id is missing'),
+                (profile, lambda row: row['label'].update(ja=' '), 'fit-gk-gp: label: ja is empty'),
+                (profile, lambda row: row.update(entry_ids=[]), 'fit-gk-gp: entry_ids is empty'),
+                (profile, lambda row: row['variants'][1].update(years=['2013', 2016]), "fit-gk-gp: variants 2: years 1 needs a whole number.*, not '2013'"),
+                (profile, lambda row: row['variants'][1].update(code=86), 'fit-gk-gp: variants 2: code needs a text .in quotes .*, not 86'),
+                # Without its windows, a recall would count for every code and build year of the car.
+                (profile, lambda row: row.update(entry_window=row.pop('entry_windows')), 'fit-gk-gp: entry_window is not one of the fields .*entry_windows'),
+                (profile, lambda row: row['entry_windows'].update({self.key: [{'code': 'GK3', 'years': [2019]}]}), f'fit-gk-gp/{self.key}: years of GK3 .*first and the last build year, not .2019.'),
+                (profile, lambda row: row['entry_windows'].update({self.key: [{'code': 'GK3', 'year': [2019, 2020]}]}), f'fit-gk-gp/{self.key}: a window: year is not one of the fields code, years')):
+            with self.subTest(message), self.changed(name, change), self.assertRaisesRegex(AssertionError, '^' + message):
+                builder.build()
+
+    def test_every_field_of_every_file_is_checked(self):
+        for name, form in builder.FORMS.items():
+            data = builder.read_yaml(ROOT / 'data' / name)
+            table = next(key for key, part in form.items() if isinstance(part, list))
+            for field, kind in form[table][0].items():
+                plain, optional = field.removesuffix('?'), field.endswith('?')
+                row = next(row for row in data[table] if plain in row)
+                for change, message in (
+                        (lambda own: own.pop(plain), None if optional else f'{plain} is missing'),
+                        (lambda own: own.update({plain: None}), f'{plain} needs ' if kind in (list, dict) else f'{plain} is empty'),
+                        (lambda own: own.update({plain + 'x': own.pop(plain)}), f'{plain}x is not one of the fields')):
+                    own = copy.deepcopy(row)
+                    change(own)
+                    refused = self.assertRaisesRegex(AssertionError, f"^{own.get('id') or f'{name}: {table} 1'}: {message}") if message else contextlib.nullcontext()
+                    with self.subTest(name=name, message=message or f'{plain} can be left out'), refused:
+                        builder.check_form({**data, table: [own]}, form, name)
+
+    def test_nothing_stands_twice(self):
+        # This is what a careless merge of two branches leaves behind.
+        def twice(name, table):
+            read = builder.read_yaml
+
+            def doubled(path):
+                data = read(path)
+                return {**data, table: data[table] + data[table][-1:]} if path.name == name else data
+            return mock.patch.object(builder, 'read_yaml', doubled)
+        for patch, message in (
+                (twice('index.yaml', 'entries'), r'index\.yaml: entries: \S+ stands there twice'),
+                (twice('vehicle-profiles.yaml', 'profiles'), r'vehicle-profiles\.yaml: profiles: \S+ stands there twice'),
+                (self.changed('vehicle-profiles.yaml', lambda row: row['entry_ids'].append(row['entry_ids'][0])), r'fit-gk-gp: entry_ids: \S+ stands there twice')):
+            with self.subTest(message), patch, self.assertRaisesRegex(AssertionError, '^' + message):
+                builder.build()
+        # YAML itself would keep the second block and drop the first one.
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / 'vehicle-profiles.yaml'
+            path.write_text('profiles:\n- id: one\n  entry_windows: {a: []}\n  market: Japan\n  entry_windows: {b: []}\n', encoding='utf-8')
+            with self.assertRaisesRegex(ValueError, r'(?s)^vehicle-profiles\.yaml: the field entry_windows stands here a second time.*line 5, column 3'):
+                builder.read_yaml(path)
 
     def test_numbers_and_dates_without_quotes_are_text(self):
         plain = builder.build()['entries'][self.key]
@@ -252,6 +313,9 @@ class Mistakes(unittest.TestCase):
             path = Path(folder) / 'index.yaml'
             path.write_text('entries:\n  - make: BMW: X\n', encoding='utf-8')
             with self.assertRaisesRegex(ValueError, r'(?s)index\.yaml: .*line 2, column 14.*make: BMW: X'):
+                builder.read_yaml(path)
+            path.write_text('entries:\n  - title: {{ name }}\n', encoding='utf-8')
+            with self.assertRaisesRegex(ValueError, r'(?s)index\.yaml: .*line 2, column 13'):
                 builder.read_yaml(path)
 
     def test_the_command_prints_the_sentence_and_no_traceback(self):

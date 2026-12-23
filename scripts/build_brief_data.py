@@ -29,13 +29,68 @@ ROOT = Path(__file__).resolve().parents[1]
 BUNDLE = 'assets/data/vehicle-brief.json'
 LANGUAGES = '_data/page_languages.json'
 KINDS = ('recall', 'improvement_measure', 'service_campaign', 'warranty_extension', 'manufacturer_specification')
+# The fields of the three files in data/. A question mark stands behind one that can be left out; only `list` and `dict` can be
+# empty. A misspelled name must not pass: without its entry_windows, a recall would count for every code and build year.
+BOTH = {'en': str, 'ja': str}
+WINDOW = {'code': str, 'years': [int]}
+FORMS = {
+    'known-issues/index.yaml': {'schema_version': int, 'entries': [{
+        'id': str, 'title': str, 'make': str, 'platform': str, 'models': str, 'years': (str, int), 'severity': str, 'tags': [str], 'files': BOTH,
+        'markets?': [str], 'evidence_type?': str, 'campaign_ids?': list, 'filed?': dict, 'source_urls?': [str], 'last_verified?': (str, datetime.date)}]},
+    'vehicle-profiles.yaml': {'schema_version': int, 'former_ids?': dict, 'profiles': [{
+        'id': str, 'label': BOTH, 'aliases': [str], 'market': str, 'variants': [{**WINDOW, 'version?': str}], 'entry_ids': [str],
+        'entry_windows?': dict, 'sisters?': [str]}]},
+    'brief-workflows.yaml': {'schema_version': int, 'workflows': [{
+        'id': str, 'skill': str, 'label': BOTH, 'request': BOTH, 'checks': {'en': [str], 'ja': [str]}}]},
+}
+NEEDS = {str: 'a text (in quotes if it looks like a number)', int: 'a whole number (without quotes)', list: 'a list', dict: 'fields with names'}
+
+
+class Reader(yaml.SafeLoader):
+    """YAML itself keeps the last of two fields with the same name and says nothing."""
+
+    def construct_mapping(self, node, deep=False):
+        names = set()
+        for key in (key for key, _ in node.value if isinstance(key, yaml.ScalarNode)):
+            if key.value in names:
+                raise yaml.MarkedYAMLError(problem=f'the field {key.value} stands here a second time', problem_mark=key.start_mark)
+            names.add(key.value)
+        return super().construct_mapping(node, deep)
 
 
 def read_yaml(path):
     try:
-        return yaml.safe_load(path.read_text(encoding='utf-8'))
+        return yaml.load(path.read_text(encoding='utf-8'), Reader)
     except yaml.YAMLError as error:
         raise ValueError(f'{path.name}: {error}') from None
+
+
+def check_form(value, form, place):
+    """Stop with the place of a field that is missing, misspelled, empty or of another kind, and of a row or text that
+    stands in a list twice, as a careless merge leaves it."""
+    kind = form if isinstance(form, (type, tuple)) else type(form)
+    empty = value in (None, []) or isinstance(value, str) and not value.strip()
+    assert not empty or form in (list, dict), f'{place} is empty'
+    assert isinstance(value, kind), f'{place} needs {NEEDS[kind if isinstance(kind, type) else kind[0]]}, not {value!r:.60}'
+    if isinstance(form, dict):
+        names = [name.removesuffix('?') for name in form]
+        for name in value:
+            assert name in names, f"{place}: {name} is not one of the fields {', '.join(names)}"
+        for name, part in zip(names, form.values()):
+            assert name in value or f'{name}?' in form, f'{place}: {name} is missing'
+            if name in value:
+                check_form(value[name], part, f'{place}: {name}')
+    elif isinstance(form, list):
+        ids = [part.get('id') if isinstance(part, dict) else part if isinstance(part, str) else None for part in value]
+        for number, (name, part) in enumerate(zip(ids, value), 1):
+            assert name is None or ids.index(name) == number - 1, f'{place}: {name} stands there twice'
+            check_form(part, form[0], name if isinstance(part, dict) and isinstance(name, str) else f'{place} {number}')
+
+
+def read_data(name):
+    data = read_yaml(ROOT / 'data' / name)
+    check_form(data, FORMS[name], Path(name).name)
+    return data
 
 
 def section(text, heading, name):
@@ -56,6 +111,11 @@ def notice_numbers(row):
     return [str(number) for number in row.get('campaign_ids') or []]
 
 
+def check_years(row, place):
+    years = row['years']
+    assert len(years) == 2 and years[0] <= years[1], f"{place}: years of {row['code']} has the first and the last build year, not {years}"
+
+
 def inside(row, outer):
     return row['code'] == outer['code'] and outer['years'][0] <= row['years'][0] and row['years'][1] <= outer['years'][1]
 
@@ -73,7 +133,7 @@ def check_entry_windows(profile, index):
     for key in profile['entry_ids']:
         rows, numbers = (profile.get('entry_windows') or {}).get(key), notice_numbers(index[key])
         if len(numbers) > 1:
-            assert isinstance(rows, dict) and sorted(map(str, rows)) == sorted(numbers), (
+            assert isinstance(rows, dict) and sorted(map(str, rows)) == sorted(numbers) and all(isinstance(own, list) for own in rows.values()), (
                 f"{pid}/{key}: entry_windows needs the windows of each notice ({', '.join(numbers)}), and [] for one without a row for this car")
             rows = [row for own in rows.values() for row in own]
         elif rows is None:
@@ -81,8 +141,8 @@ def check_entry_windows(profile, index):
         assert isinstance(rows, list), f'{pid}/{key}: needs a list of windows, because it has no more than one notice'
         assert rows, f'{pid}/{key}: needs at least one window'
         for row in rows:
-            assert set(row) == {'code', 'years'}, f'{pid}/{key}: a window has code and years only'
-            assert row['years'][0] <= row['years'][1], f'{pid}/{key}: {row}'
+            check_form(row, WINDOW, f'{pid}/{key}: a window')
+            check_years(row, f'{pid}/{key}')
             assert any(inside(row, variant) for variant in profile['variants']), f'{pid}/{key}: {row} is outside the profile variants'
         windows[key] = rows
 
@@ -114,11 +174,11 @@ def bundle_windows(profile):
 
 
 def build():
-    rows = read_yaml(ROOT / 'data/known-issues/index.yaml')['entries']
+    rows = read_data('known-issues/index.yaml')['entries']
     index = {r['id']: r for r in rows}
-    cars = read_yaml(ROOT / 'data/vehicle-profiles.yaml')
+    cars = read_data('vehicle-profiles.yaml')
     profiles = cars['profiles']
-    workflows = read_yaml(ROOT / 'data/brief-workflows.yaml')['workflows']
+    workflows = read_data('brief-workflows.yaml')['workflows']
     lookups = build_recall_lookups.load()
     problems = build_recall_lookups.problems(lookups, profiles)
     assert not problems, '_data/recall_lookups.yml: ' + '; '.join(problems)
@@ -127,13 +187,16 @@ def build():
         pid = profile['id']
         assert profile['market'] == 'Japan', f"{pid}: market is Japan, not {profile['market']}"
         for variant in profile['variants']:
-            years = variant['years']
-            assert len(years) == 2 and years[0] <= years[1], f"{pid}: years of {variant['code']} has the first and the last build year, not {years}"
+            check_years(variant, pid)
         for key in profile['entry_ids']:
             assert key in index, f'{pid}: entry_ids names {key}, which is not in data/known-issues/index.yaml'
+            numbers = notice_numbers(index[key])
+            assert len(set(numbers)) == len(numbers), f'{key}: campaign_ids has a number twice'
         check_entry_windows(profile, index)
+        maker = build_recall_lookups.maker_of(profile['label']['en'], lookups['makers'])
         for key in profile['entry_ids']:
-            row = index[key]
+            row, numbers = index[key], notice_numbers(index[key])
+            assert maker in row['make'].split(' / '), f"{key}: make names the makers of its cars, but {maker} ({pid}) is not in {row['make']}"
             assert row.get('source_urls') and row.get('last_verified'), f'{key}: needs reviewed sources'
             for url in row['source_urls']:
                 assert url.startswith('https://'), f'{key}: source_urls start with https://, not {url}'
@@ -142,11 +205,11 @@ def build():
             assert is_date(verified), f'{key}: last_verified is a date like 2026-12-01, not {verified}'
             assert row.get('evidence_type') in KINDS, f"{key}: evidence_type is one of {', '.join(KINDS)}, not {row.get('evidence_type')}"
             assert row.get('markets') == ['Japan'], f"{key}: markets is [Japan], not {row.get('markets')}"
-            item = {'id': key, 'severity': row['severity'], 'evidence_type': row['evidence_type'], 'campaign_ids': notice_numbers(row),
+            item = {'id': key, 'severity': row['severity'], 'evidence_type': row['evidence_type'], 'campaign_ids': numbers,
                     'source_urls': row['source_urls'], 'last_verified': verified}
             # scripts/validate_repo.py compares these dates with the texts and the stored facts of the sources.
             item['filed'] = {str(number): str(date) for number, date in (row.get('filed') or {}).items()}
-            assert set(item['filed']) == set(notice_numbers(row)), f'{key}: filed needs the filing date of each notice'
+            assert set(item['filed']) == set(numbers), f'{key}: filed needs the filing date of each notice'
             item['localized'] = {}
             for lang, scope, issue, buyer in [('en', 'Scope', 'The issue', 'Buyer checklist'),
                                             ('ja', '対象範囲', '問題の内容', '購入検討者向けチェックリスト')]:
@@ -167,9 +230,6 @@ def build():
         for lang in ('en', 'ja'):
             name = 'README.ja.md' if lang == 'ja' else 'README.md'
             assert (ROOT / 'skills' / workflow['skill'] / name).is_file(), f"{workflow['id']}: skills/{workflow['skill']}/{name} does not exist"
-            checks = workflow.get('checks', {}).get(lang)
-            assert isinstance(checks, list) and checks, f"{workflow['id']}/{lang}: needs checklist questions"
-            assert all(isinstance(check, str) and check.strip() for check in checks), f"{workflow['id']}/{lang}: a question is empty"
         assert len(workflow['checks']['en']) == len(workflow['checks']['ja']), f"{workflow['id']}: needs as many questions in Japanese as in English"
     return {'schema_version': 1, 'library_entry_count': len(rows), 'former_ids': cars.get('former_ids') or {}, 'profiles': [bundle_windows(p) for p in profiles],
             'workflows': workflows, 'recall_lookups': lookups, 'entries': entries}
