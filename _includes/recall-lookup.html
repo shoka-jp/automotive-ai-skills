@@ -19,7 +19,7 @@ name, the language en or ja; done: the word for a finished repair; numbers: the 
 <p>{{ include.steps.lookup_text }}</p>
 <p>{% if include.numbers %}{{ include.steps.look }}{{ lookup_gap }}{% endif %}
 {%- if lookup_maker.done -%}
-{{ include.steps.done | replace: 'DONE', include.done }}{{ lookup_gap }}{% if lookup_maker.delay %}{{ include.steps[lookup_maker.delay] }}{{ lookup_gap }}{% endif %}
+{{ include.steps.done | replace: 'DONE', include.done }}{{ lookup_gap }}{% if lookup_maker.delay %}{{ include.steps[lookup_maker.delay] }}{{ lookup_gap }}{% endif %}{% if include.steps.not_done and lookup_maker.done_en == nil %}{{ include.steps.not_done }}{{ lookup_gap }}{% endif %}
 {%- else -%}
 {{ lookup_words.open_only }}{{ lookup_gap }}
 {%- endif -%}

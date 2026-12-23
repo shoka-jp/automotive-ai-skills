@@ -30,7 +30,10 @@ _data/cars.json from the reviewed entries and profiles; the words are in _data/c
 {%- endif %}</li>
 <li><p><strong>{{ steps.lookup }}</strong></p>
 {% include recall-lookup.html maker=car.maker.en lang=lang steps=steps done=done numbers=car.filed %}</li>
-<li><p><strong>{{ steps.open | replace: 'MAKER', car.maker[lang] }}</strong>{{ gap }}{{ steps.open_text }}</p></li>
+<li><p><strong>{{ steps.open | replace: 'MAKER', car.maker[lang] }}</strong>{{ gap }}{{ steps.open_text }}</p>
+{%- if steps.open_say %}
+<p class="car-say" lang="ja">{{ steps.open_say }}</p>
+{%- endif %}</li>
 {%- if car.work > 0 %}
 <li><p><strong>{{ steps.records }}</strong>{{ gap }}{{ steps.records_text }}
 {%- if steps.records_say -%}

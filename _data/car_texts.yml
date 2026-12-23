@@ -44,15 +44,17 @@ en:
     lookup: Enter it in the maker's lookup.
     phone: "By phone:"
     lookup_text: Enter it only there, never in an AI chat.
-    look: In the answer, look for the recall numbers below.
+    look: In the answer, look for the numbers of the notices below.
     done: DONE means this repair is done.
+    not_done: "<span lang=\"ja\">未実施</span> means not done."
     over_two_weeks: It can take two weeks or more to appear.
     about_two_weeks: It can take about two weeks to appear.
-    nothing: Nothing found is no proof that there is no recall.
+    nothing: With a typing error in the chassis number, the page can show another car or nothing. Nothing found is no proof that there is no recall.
     answer: How to read the answer
     answer_url: /docs/recall-lookups.html#how-to-read-the-answer
     open: If a recall is still open, call the nearest MAKER dealer.
-    open_text: The repair is free. If you are buying, ask the seller to have it done first.
+    open_text: "The repair is free. If you are buying, ask the seller to have it done first:"
+    open_say: 引き渡しの前に、リコールの修理を済ませてもらえますか。
     records: Look for the same numbers in the repair records.
     records_text: "Show this to a seller:"
     records_say: リコールなどの作業記録を見せてください。
@@ -109,12 +111,12 @@ ja:
     number_text: 車検証に書かれています。買う前なら、試乗の前に、売主に「車台番号を教えてください」と頼みます。
     lookup: メーカーの検索に入力する。
     phone: 電話で調べる場合：
-    lookup_text: 車台番号を入力するのはこのページだけにし、AIのチャットには書かないでください。
-    look: 結果の中で、下のリコールの番号を探します。
+    lookup_text: 車台番号を入力するのはメーカーの検索だけにし、AIのチャットには書かないでください。
+    look: 結果の中で、下のリコールなどの番号を探します。
     done: 「DONE」は、その修理が済んだという意味です。
     over_two_weeks: 出るまで2週間以上かかることがあります。
     about_two_weeks: 出るまで約2週間かかることがあります。
-    nothing: 何も出なくても、リコールがない証明にはなりません。
+    nothing: 車台番号を打ち間違えると、別の車の結果が出たり、何も出なかったりすることがあります。何も出なくても、リコールがない証明にはなりません。
     answer: 結果の読み方
     answer_url: /docs/recall-lookups.ja.html#結果の読み方
     open: 済んでいないリコールが出たら、MAKERの販売店に電話する。

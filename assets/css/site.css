@@ -359,6 +359,7 @@ a:hover { color: var(--blue-deep); }
 
 .cta-row { display: flex; gap: 0.8rem; flex-wrap: wrap; }
 .btn {
+  display: inline-block;
   font-family: var(--mono);
   font-size: 0.82rem;
   letter-spacing: 0.05em;
@@ -548,7 +549,6 @@ a:hover { color: var(--blue-deep); }
 .car-box ul { list-style: none; margin: 0.3rem 0 0; padding: 0; }
 .car-button, .car-official .code { display: inline-block; font-weight: 600; padding: 0.3rem 0.6rem; border: 1px solid var(--blue); border-radius: 4px; text-decoration: none; }
 .car-button:hover, .car-official .code:hover { background: var(--card-hover); border-color: var(--orange); }
-.car-lookup .btn { display: inline-block; }
 .car-steps { margin: 0.5rem 0 0; padding: 0 0 0 1.4rem; }
 .car-steps li { margin: 0 0 0.6rem; }
 .car-steps li p { margin: 0.35rem 0 0; }

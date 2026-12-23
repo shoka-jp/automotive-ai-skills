@@ -63,9 +63,9 @@ test('a card does not repeat what the box at the top of the page says for every 
   // The box has to say it, or nobody does: look for the number in the lookup, what "done" means and when it is missing, the free repair, the
   // records, a dealer for the rest. tests/brief-browser.mjs finds the same on every built page, with the word and the delay of its maker.
   const [, ...texts] = read('_data/car_texts.yml').split(/^(?:en|ja):$/m), steps = texts.map(text => text.match(/^  steps:\n((?: {4}.*\n)+)/m)[1]);
-  for (const [i, sentences] of [['look for the recall numbers below', 'DONE means this repair is done', 'A repair before SINCE may not show DONE; then the record counts',
+  for (const [i, sentences] of [['look for the numbers of the notices below', 'DONE means this repair is done', 'A repair before SINCE may not show DONE; then the record counts',
     'The repair is free', 'リコールなどの作業記録を見せてください', 'is in neither, ask a dealer'],
-  ['下のリコールの番号を探します', '「DONE」は、その修理が済んだという意味です', 'SINCEより前の修理は「DONE」と出ないことがあり、そのときは記録が頼りです',
+  ['下のリコールなどの番号を探します', '「DONE」は、その修理が済んだという意味です', 'SINCEより前の修理は「DONE」と出ないことがあり、そのときは記録が頼りです',
     '修理は無料です', 'リコールなどの作業記録を見せてください', '検索にも記録にもなければ、販売店に聞いてください']].entries()) {
     for (const sentence of sentences) assert.ok(steps[i].includes(sentence), `the steps in _data/car_texts.yml no longer say “${sentence}”, and the cards leave it out (IN_THE_BOX in scripts/build_car_pages.py)`);
   }
