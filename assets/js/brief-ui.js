@@ -53,8 +53,9 @@ function hush() {
 // A button or field at the lower edge stays free: the message then stands above it.
 function place() {
   const { left, right, height } = status.getBoundingClientRect();
-  const boxes = [...document.querySelectorAll('button, input, select, textarea, summary')].map(node => node.getBoundingClientRect())
-    .filter(box => box.height && box.left < right && box.right > left);
+  // What stands in a closed <details> has a size as well, but nobody sees it.
+  const boxes = [...document.querySelectorAll('button, input, select, textarea, summary')].filter(node => node.matches('summary') || !node.closest('details:not([open])'))
+    .map(node => node.getBoundingClientRect()).filter(box => box.height && box.left < right && box.right > left);
   const free = edge => !boxes.some(box => box.top < innerHeight - edge && box.bottom > innerHeight - edge - height);
   let edge = 8;
   while (edge < innerHeight / 2 && !free(edge)) edge += 4;

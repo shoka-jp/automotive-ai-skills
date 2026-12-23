@@ -368,12 +368,13 @@ try {
         assert.match(await message.textContent(), words, name);
         assert.ok(await message.evaluate(node => node.classList.contains('shown')) && await inView(message), `${name}: on the screen`);
         assert.deepEqual(await message.evaluate(node => {
-          const bar = node.getBoundingClientRect();
-          return [...document.querySelectorAll('button, input, select, textarea, summary')].filter(other => {
+          const bar = node.getBoundingClientRect(), lift = innerHeight - 8 - bar.bottom;
+          const under = by => [...document.querySelectorAll('button, input, select, textarea, summary')].filter(other => {
             const box = other.getBoundingClientRect();
-            return box.height && box.top < bar.bottom && box.bottom > bar.top && box.left < bar.right && box.right > bar.left;
+            return other.checkVisibility() && box.top < bar.bottom + by && box.bottom > bar.top + by && box.left < bar.right && box.right > bar.left;
           }).map(other => other.id);
-        }), [], `${name}: covers nothing to press`);
+          return [under(0), lift < 1 || under(lift).length > 0];
+        }), [[], true], `${name}: covers nothing to press, and stands higher than the edge only because of that`);
       };
       const quiet = async name => assert.equal(await message.evaluate(node => node.classList.contains('shown')), false, name);
 
@@ -433,7 +434,7 @@ try {
       for (const node of [visit.locator('#lookup a').first(), visit.locator('#copy-checklist'), copy]) assert.ok(await inView(node), 'the first screen has the lookup and both copy buttons');
       // The other language has the same checklist at once, without what was typed.
       await visit.fill('#concern', 'typed by the reader');
-      await visit.locator('.brief-nav a[hreflang]').tap();
+      await visit.locator('.brief-nav a[hreflang]').press('Enter');
       await visit.locator(`html[lang=${ja ? 'en' : 'ja'}] #result-title`).waitFor({ state: 'visible' });
       assert.deepEqual([await visit.locator('#vehicle').inputValue(), await visit.locator('#task').inputValue(), await visit.locator('#concern').inputValue()], ['voxy-noah-esquire-80', 'buy', '']);
       await visit.goto(new URL(checklistLink, base + 'cars/').href);
@@ -445,6 +446,12 @@ try {
       assert.equal(await visit.evaluate(() => navigator.clipboard.readText()), await visit.locator('#output').inputValue());
       await visit.clock.fastForward(16000);
       await quiet('gone after a while');
+      // The buttons in the closed "Save, share, print" would stand at the lower edge now. Nobody sees them, so they push nothing up.
+      await visit.locator('#keep summary').evaluate(node => scrollTo({ top: scrollY + node.getBoundingClientRect().bottom - innerHeight + 200, behavior: 'instant' }));
+      await copy.tap();
+      await says(ja ? /^コピーしました。/ : /^Copied\./, 'copied above the closed part');
+      await visit.clock.fastForward(16000);
+      await quiet('gone again');
       // Without code and year all notices are listed. One line leads to the two fields.
       const narrow = visit.locator('#result-scope button');
       await narrow.tap();
