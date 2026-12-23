@@ -11,6 +11,7 @@
 
 - [日本語README](../../README.ja.md) — リポジトリ全体の日本語での紹介
 - [スキル一覧](../../skills/README.ja.md) — 全20スキルの得意なことと、困りごと別の選び方
+- [車種別のリコールと購入前の確認点](../../cars/README.ja.md) — 日本仕様の車のリコールなどを、1車種1ページで
 - [既知問題データベース(日本語ガイド)](../../data/known-issues/README.ja.md) — 車種別の既知問題の投稿方法
 - [会話の実例](../../examples/README.ja.md) — 解説付きの6例。[整備受付の更新](../../examples/service-intake-intermittent.ja.md)、[診断料充当と見積比較](../../examples/repair-estimate-scope-credit.ja.md)、[販売文の修正](../../examples/used-car-listing-evidence.ja.md)。架空の入力から出力・追加確認までを追えます。
 - [はじめに](../getting-started.ja.md) — スキルの選び方、伝える車両情報、やり取りの進め方、作業前の確認

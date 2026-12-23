@@ -1,0 +1,316 @@
+"""Offline tests for the pages per car (scripts/build_car_pages.py). npm test runs this file too (tests/car-pages.test.js)."""
+import copy
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'scripts'))
+import build_car_pages as cars  # noqa: E402
+import validate_site  # noqa: E402
+
+
+def rows(code, first, last):
+    return {'code': code, 'years': [first, last]}
+
+
+def entry(key, filed, kind='recall', title='Acme One and Two (4WD) — brake recall (ABS may fail)', check='Ask first.'):
+    ja = title.replace('Acme One and Two (4WD)', 'アクメ ワン・ツー（四輪駆動車）').replace('brake recall (ABS may fail)', 'ブレーキのリコール（ABSが効かないおそれ）')
+    return {'id': key, 'severity': 'critical', 'evidence_type': kind, 'campaign_ids': list(filed), 'filed': filed, 'last_verified': '2026-12-01',
+            'source_urls': ['https://example.com/' + key], 'localized': {
+                'en': {'title': title, 'path': f'data/known-issues/{key}.html', 'scope': 'S', 'issue': 'I', 'checks': [check, 'Second.']},
+                'ja': {'title': ja, 'path': f'data/known-issues/{key}.ja.html', 'scope': 'S', 'issue': 'I', 'checks': ['まず聞く。', '次。']}}}
+
+
+def profile(key, en, ja, variants, entries, **windows):
+    return {'id': key, 'label': {'en': en, 'ja': ja}, 'aliases': [], 'market': 'Japan', 'variants': variants, 'entry_ids': entries, **windows}
+
+
+def bundle():
+    """Acme One has two generations, Bolt Twin is the first one under another badge, and Acme Two only shares a reference with it."""
+    several = {'9001': [rows('AA1', 2010, 2012)], '9002': [rows('AA1', 2012, 2016), rows('AA2', 2012, 2016), rows('BB1', 2015, 2016)], '9003': []}
+    one = [rows('AA1', 2010, 2020), rows('AA2', 2010, 2020), {**rows('BB1', 2014, 2018), 'version': 'hybrid'}]
+    return {'former_ids': {'one-old': 'one-a', 'gone': None}, 'profiles': [
+        profile('one-a', 'Acme One AA1/AA2', 'アクメ ワン AA1/AA2', one, ['none', 'several', 'plain'],
+                entry_windows={'several': [r for own in several.values() for r in own]}, notice_windows={'several': several}),
+        profile('86', 'Acme One XA (e-MOTOR)', 'アクメ ワン XA系', [rows('XA9', 2021, 2022), rows('XA9', 2024, 2024)], ['plain']),
+        profile('twin', 'Bolt Twin CC1', 'ボルト ツイン CC1', [rows('CC1', 2010, 2020)], ['plain', 'none', 'several'], sisters=['one-a'],
+                entry_windows={'several': [rows('CC1', 2012, 2012)]}, notice_windows={'several': {'9001': [], '9002': [], '9003': [rows('CC1', 2012, 2012)]}}),
+        profile('two', 'Acme Two DD1', 'アクメ ツー DD1', [rows('DD1', 2010, 2010)], ['none']),
+    ], 'entries': {
+        'several': entry('several', {'9001': '2014-01-10', '9002': '2018-05-20', '9003': '2024-03-01'}),
+        'plain': entry('plain', {'改-94': '2016-07-07'}, 'improvement_measure'),
+        'none': entry('none', {}, 'warranty_extension'),
+    }}
+
+
+def numbers(item):
+    return [notice['id'] for group in item['groups'] for notice in group['notices']]
+
+
+class CarData(unittest.TestCase):
+    def setUp(self):
+        self.data = cars.car_data(bundle())
+        self.one = self.data['cars']['one-a']
+
+    def test_the_newest_notice_comes_first_and_references_without_a_number_last(self):
+        self.assertEqual([item['entry'] for item in self.one['items']], ['several', 'plain', 'none'])
+        self.assertEqual(numbers(self.one['items'][0]), ['9002', '9001'], 'also inside a reference')
+        # The date of a notice counts only for the cars it has a row for: 9003 of 2024 is not in the list of Acme One.
+        self.assertEqual([numbers(item) for item in self.data['cars']['twin']['items']], [['9003'], ['改-94'], []])
+        older = bundle()
+        older['entries']['several']['filed'].update({'9001': '2013-01-01', '9002': '2015-01-01'})
+        self.assertEqual([item['entry'] for item in cars.car_data(older)['cars']['one-a']['items']], ['plain', 'several', 'none'])
+
+    def test_each_notice_has_its_codes_and_build_years_for_this_car(self):
+        several, plain, none = self.one['items']
+        self.assertEqual(several['groups'], [
+            {'rows': [{'codes': ['AA1', 'AA2'], 'years': [[2012, 2016]]}, {'codes': ['BB1'], 'years': [[2015, 2016]], 'version': 'hybrid'}],
+             'notices': [{'id': '9002', 'filed': '2018-05-20'}]},
+            {'rows': [{'codes': ['AA1'], 'years': [[2010, 2012]]}], 'notices': [{'id': '9001', 'filed': '2014-01-10'}]}])
+        # Without windows a reference has rows for the whole profile, and one without a number has them itself.
+        whole = [{'codes': ['AA1', 'AA2'], 'years': [[2010, 2020]]}, {'codes': ['BB1'], 'years': [[2014, 2018]], 'version': 'hybrid'}]
+        self.assertEqual(plain['groups'], [{'rows': whole, 'notices': [{'id': '改-94', 'filed': '2016-07-07'}]}])
+        self.assertEqual(none['groups'], [{'rows': whole, 'notices': []}])
+        self.assertEqual(self.one['codes'], whole)
+        # Two production windows of one code stand in one row, and only codes with exactly the same years share it.
+        self.assertEqual(cars.by_years([rows('A', 2019, 2020), rows('B', 2019, 2020), rows('A', 2022, 2023), rows('C', 2019, 2020)]),
+                         [{'codes': ['A'], 'years': [[2019, 2020], [2022, 2023]]}, {'codes': ['B', 'C'], 'years': [[2019, 2020]]}])
+
+    def test_notices_for_the_same_codes_and_years_stand_together(self):
+        same = bundle()
+        windows = same['profiles'][0]['notice_windows']['several']
+        windows['9003'] = windows['9001']
+        groups = cars.car_data(same)['cars']['one-a']['items'][0]['groups']
+        self.assertEqual([[notice['id'] for notice in group['notices']] for group in groups], [['9003', '9001'], ['9002']], 'the newest one decides the order')
+        # Where the numbers stand without their groups, as in the search snippet, the newest comes first.
+        self.assertIn('recalls 9003, 9002 and 9001,', cars.description(cars.car_data(same), 'one-a', 'en'))
+
+    def test_a_word_stands_beside_a_code_where_it_tells_the_cars_apart(self):
+        versions = {'A': None, 'B': None, 'H': 'hybrid', 'I': 'hybrid'}
+        same = [rows(code, 2015, 2021) for code in 'ABHI']
+        # In the list of codes a hybrid has a row of its own, even with the same years.
+        self.assertEqual(cars.by_years(same, versions, split=True),
+                         [{'codes': ['A', 'B'], 'years': [[2015, 2021]]}, {'codes': ['H', 'I'], 'years': [[2015, 2021]], 'version': 'hybrid'}])
+        # A notice for all of them needs no word, one only for hybrids does.
+        self.assertEqual(cars.by_years(same, versions), [{'codes': ['A', 'B', 'H', 'I'], 'years': [[2015, 2021]]}])
+        self.assertEqual(cars.by_years(same[2:], versions), [{'codes': ['H', 'I'], 'years': [[2015, 2021]], 'version': 'hybrid'}])
+
+    def test_a_title_is_split_into_the_cars_and_what_can_happen(self):
+        text = self.data['entries']['plain']
+        self.assertEqual(text['en'], {'cars': 'Acme One and Two (4WD)', 'event': 'Brake recall (ABS may fail)', 'check': 'Ask first.', 'url': '/data/known-issues/plain.html'})
+        self.assertEqual(text['ja'], {'cars': 'アクメ ワン・ツー（四輪駆動車）', 'event': 'ブレーキのリコール（ABSが効かないおそれ）', 'check': 'まず聞く。', 'url': '/data/known-issues/plain.ja.html'})
+        broken = bundle()
+        broken['entries']['plain']['localized']['ja']['title'] = 'ダッシュのない題名'
+        with self.assertRaisesRegex(AssertionError, 'plain/ja: .* — '):
+            cars.car_data(broken)
+
+    def test_an_entry_knows_the_pages_of_its_cars(self):
+        self.assertEqual({key: value['on'] for key, value in self.data['entries'].items()},
+                         {'several': ['one-a', 'twin'], 'plain': ['one-a', '86', 'twin'], 'none': ['one-a', 'twin', 'two']})
+
+    def test_the_other_generations_come_first_and_then_the_same_car_under_another_badge(self):
+        related = {key: car['related'] for key, car in self.data['cars'].items()}
+        self.assertEqual(related, {'one-a': ['86', 'twin'], '86': ['one-a'], 'twin': ['one-a'], 'two': []}, 'one of the two profiles names the other')
+        # It does not depend on the references: a new recall of one of them changes nothing, and the same recalls make no sisters.
+        fewer, unnamed, wrong = bundle(), bundle(), bundle()
+        fewer['profiles'][2]['entry_ids'] = ['plain']
+        self.assertEqual({key: car['related'] for key, car in cars.car_data(fewer)['cars'].items()}, related)
+        del unnamed['profiles'][2]['sisters']
+        self.assertEqual(cars.car_data(unnamed)['cars']['twin']['related'], [])
+        wrong['profiles'][2]['sisters'] = ['one-z']
+        with self.assertRaisesRegex(AssertionError, 'twin: sisters names one-z'):
+            cars.car_data(wrong)
+        # "Spacia" and "Spacia Base", "XV / Impreza" and "Crosstrek / Impreza": one shared name is enough, a shared word is not.
+        for a, b, same in (('Acme Spacia MK53S', 'Acme Spacia Base MK53S', True), ('Acme XV / Impreza MK53S', 'Acme Crosstrek / Impreza MK53S', True),
+                           ('Acme CX-5 MK5 diesel', 'Acme CX-7 MK53S', False), ('Acme Step WGN MK53S', 'Acme N WGN MK53S', False),
+                           ('Acme One MK53S', 'Bolt One MK53S', False)):
+            names = [cars.model_names({'label': {'en': label}, 'variants': [rows('MK53S', 2010, 2011)]}) for label in (a, b)]
+            self.assertEqual(cars.same_model(*names), same, (a, b))
+
+    def test_the_cars_are_grouped_by_maker(self):
+        self.assertEqual([(m['en'], m['ja'], m['cars']) for m in self.data['makers']], [('Acme', 'アクメ', ['one-a', '86', 'two']), ('Bolt', 'ボルト', ['twin'])])
+        # The known makers have a fixed order, and a new one needs no change here.
+        order = [cars.maker_order(name) for name in ('Toyota', 'Nissan', 'Daihatsu', 'Acme', 'Bolt')]
+        self.assertEqual(order, sorted(order))
+        mixed = bundle()
+        mixed['profiles'][1]['label']['ja'] = 'エース ワン XA系'
+        with self.assertRaisesRegex(AssertionError, 'Acme'):
+            cars.car_data(mixed)
+
+    def test_the_page_knows_whether_there_is_any_notice_and_when_the_sources_were_checked(self):
+        self.assertEqual([car['filed'] for car in self.data['cars'].values()], [True, True, True, False])
+        self.assertEqual([car['built'] for car in self.data['cars'].values()], [[2010, 2020], [2021, 2024], [2010, 2020], [2010]])
+        # The buyer asks for the records of so many pieces of work. Manufacturer information is none.
+        self.assertEqual([car['work'] for car in self.data['cars'].values()], [3, 1, 3, 1])
+        self.assertEqual([car['unnumbered'] for car in self.data['cars'].values()], [True, False, True, True])
+        dated = bundle()
+        dated['entries']['none']['evidence_type'] = 'manufacturer_specification'
+        self.assertEqual([car['work'] for car in cars.car_data(dated)['cars'].values()], [2, 1, 2, 0])
+        dated['entries']['plain']['last_verified'] = '2026-10-30'
+        self.assertEqual([car['checked'] for car in cars.car_data(dated)['cars'].values()], [['2026-10-30', '2026-12-01'], ['2026-10-30'], ['2026-10-30', '2026-12-01'], ['2026-12-01']])
+
+
+    def test_the_file_has_one_line_for_each_maker_car_and_entry(self):
+        with tempfile.TemporaryDirectory() as folder:
+            text = cars.files(bundle(), Path(folder))['_data/cars.json']
+        self.assertEqual(json.loads(text), self.data)
+        self.assertEqual(sum(line.startswith('  ') for line in text.split('\n')), 2 + 4 + 3 + 2)
+
+
+class Pages(unittest.TestCase):
+    def test_a_page_has_only_front_matter(self):
+        pages = cars.pages(cars.car_data(bundle()))
+        self.assertEqual(sorted(pages), sorted(f'cars/{key}{lang}.md' for key in ('one-a', '86', 'twin', 'two', 'one-old', 'gone') for lang in ('', '.ja')))
+        pages = {name: text for name, text in pages.items() if 'old' not in name and 'gone' not in name}
+        for name, text in pages.items():
+            self.assertTrue(text.startswith('---\n') and text.endswith('\n---\n') and text.count('---\n') == 2, name)
+            self.assertIn('build_brief_data.py', text, 'says where it comes from')
+            data = yaml.safe_load(text.split('---\n')[1])
+            self.assertEqual(sorted(data), ['car', 'description', 'layout', 'title'], name)
+            self.assertEqual((data['layout'], data['car']), ('car', Path(name).name.split('.')[0]), 'the car 86 is text, not a number')
+        front = {name: yaml.safe_load(text.split('---\n')[1]) for name, text in pages.items()}
+        self.assertEqual(front['cars/one-a.md']['title'], 'Acme One AA1/AA2: recalls and checks before buying')
+        self.assertEqual(front['cars/one-a.ja.md']['title'], 'アクメ ワン AA1/AA2 のリコールと購入前の確認点')
+        self.assertEqual(front['cars/86.ja.md']['title'], 'アクメ ワン XA系のリコールと購入前の確認点', 'no space after a Japanese letter')
+        # No two pages may share a search snippet.
+        self.assertEqual(len({page['description'] for page in front.values()}), len(front))
+
+    def test_the_description_names_the_kinds_the_newest_numbers_and_the_years(self):
+        data = cars.car_data(bundle())
+        self.assertEqual(cars.description(data, 'one-a', 'en'), 'Acme One AA1/AA2 for the Japanese market, built 2010–2020: recalls 9002 and 9001, improvement measure 94, warranty extension. '
+                         'What can happen, which codes and years, what to check before buying, and the official list.')
+        self.assertEqual(cars.description(data, 'one-a', 'ja'), 'アクメ ワン AA1/AA2（2010〜2020年製）のリコール9002・9001、改善対策94、保証期間延長。起こること、対象の型式と製造年、購入前に確かめること、国土交通省の届出一覧へのリンクをまとめています。')
+        self.assertIn('built 2010:', cars.description(data, 'two', 'en'))
+        self.assertIn('（2010年製）', cars.description(data, 'two', 'ja'))
+        # Of many numbers only the newest four stand there.
+        many = bundle()
+        many['entries']['plain'].update(evidence_type='recall', campaign_ids=[str(n) for n in range(1, 7)], filed={str(n): f'2020-01-0{n}' for n in range(1, 7)})
+        for one in many['profiles']:
+            one.setdefault('notice_windows', {})['plain'] = {str(n): one['variants'] for n in range(1, 7)}
+        self.assertIn('recalls 6, 5, 4, 3 and others,', cars.description(cars.car_data(many), 'one-a', 'en'))
+        self.assertIn('リコール6・5・4・3など、', cars.description(cars.car_data(many), 'one-a', 'ja'))
+
+    def test_an_old_address_leads_on(self):
+        pages = cars.pages(cars.car_data(bundle()))
+        front = {name: yaml.safe_load(pages[f'cars/{name}.md'].split('---\n')[1]) for name in ('one-old', 'one-old.ja', 'gone', 'gone.ja')}
+        self.assertEqual({name: (page['layout'], page['to']) for name, page in front.items()}, {
+            'one-old': ('moved', '/cars/one-a.html'), 'one-old.ja': ('moved', '/cars/one-a.ja.html'), 'gone': ('moved', '/cars/'), 'gone.ja': ('moved', '/cars/README.ja.html')})
+        self.assertEqual(front['one-old.ja']['title'], 'アクメ ワン AA1/AA2 のリコールと購入前の確認点')
+        self.assertTrue(all(page['noindex'] and page['description'] and page['title'] for page in front.values()), front)
+        for wrong, message in (({'one-old': 'nowhere'}, 'nowhere'), ({'one-a': 'twin'}, 'one-a')):
+            with self.assertRaisesRegex(AssertionError, 'former_ids.*' + message):
+                cars.car_data({**bundle(), 'former_ids': wrong})
+
+    def test_a_public_address_cannot_disappear(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            self.assertTrue(cars.write(bundle(), root))
+            for change in (lambda b: b['profiles'].pop(), lambda b: b['profiles'][1].update(id='one-xa'), lambda b: b['former_ids'].pop('gone')):
+                changed = bundle()
+                change(changed)
+                for entry_id, entry in list(changed['entries'].items()):
+                    entry['id'] = entry_id
+                with self.assertRaisesRegex(AssertionError, r'cars/(two|86|gone)\.html .*former_ids'):
+                    cars.files(changed, root)
+            renamed = bundle()
+            renamed['profiles'][1]['id'] = 'one-xa'
+            renamed['former_ids']['86'] = 'one-xa'
+            self.assertTrue(cars.write(renamed, root))
+            self.assertIn('to: "/cars/one-xa.ja.html"', (root / 'cars/86.ja.md').read_text(encoding='utf-8'))
+
+    def test_outdated_and_left_over_files_are_found_and_written_once(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / 'cars').mkdir()
+            (root / 'cars/README.md').write_text('# By hand\n', encoding='utf-8')
+            (root / 'cars/lost.ja.md').write_text('---\nlayout: car\n---\n', encoding='utf-8')
+            wrong = cars.outdated(bundle(), root)
+            self.assertIn('_data/cars.json', wrong)
+            self.assertIn('cars/one-a.ja.md', wrong)
+            self.assertIn('cars/lost.ja.md', wrong)
+            self.assertNotIn('cars/README.md', wrong)
+            self.assertTrue(cars.write(bundle(), root), 'pages were added and removed')
+            self.assertEqual(cars.outdated(bundle(), root), [])
+            self.assertFalse((root / 'cars/lost.ja.md').exists())
+            self.assertTrue((root / 'cars/README.md').exists())
+            changed = copy.deepcopy(bundle())
+            changed['entries']['plain']['localized']['en']['checks'][0] = 'New first point.'
+            self.assertEqual(cars.outdated(changed, root), ['_data/cars.json'], 'a new text changes no page file')
+            self.assertFalse(cars.write(changed, root), 'no page was added or removed')
+
+    def test_the_names_of_the_kinds_are_those_on_the_page(self):
+        texts = yaml.safe_load((ROOT / '_data/car_texts.yml').read_text(encoding='utf-8'))
+        self.assertEqual(sorted(texts['en']), sorted(texts['ja']), 'both languages have the same texts')
+        # Every word that a profile puts beside a code exists in both languages.
+        profiles = yaml.safe_load((ROOT / 'data/vehicle-profiles.yaml').read_text(encoding='utf-8'))['profiles']
+        used = {variant['version'] for profile in profiles for variant in profile['variants'] if 'version' in variant}
+        self.assertEqual(used, set(texts['en']['versions']))
+        self.assertEqual(used, set(texts['ja']['versions']))
+        self.assertEqual({kind: (name.capitalize(), ja) for kind, (name, ja) in cars.KINDS.items()},
+                         {kind: (name, texts['ja']['kinds'][kind]) for kind, name in texts['en']['kinds'].items()})
+
+
+class BuiltSite(unittest.TestCase):
+    """scripts/validate_site.py compares the built pages with _data/cars.json."""
+
+    def setUp(self):
+        self.data = cars.car_data(bundle())
+        base, self.html = '/automotive-ai-skills', {}
+        def links(urls):
+            return ''.join(f'<a href="{url.replace("&", "&amp;")}">x</a>' for url in urls)
+        for lang, suffix, index in (('en', '', 'cars/index.html'), ('ja', '.ja', 'cars/README.ja.html')):
+            urls = [f'{base}/cars/{key}{suffix}.html' for key in self.data['cars']]
+            self.html[index] = links(urls)
+            for key, car in self.data['cars'].items():
+                self.html[f'cars/{key}{suffix}.html'] = ' '.join(n for item in car['items'] for n in numbers(item)) + links(
+                    [base + self.data['entries'][item['entry']][lang]['url'] for item in car['items']]
+                    + [self.data['official'] + code for row in car['codes'] for code in row['codes']]
+                    + [f'{base}/tools/vehicle-brief{suffix}.html?vehicle={key}&task=buy&market=Japan'])
+            for key, entry in self.data['entries'].items():
+                self.html[entry[lang]['url'].lstrip('/')] = links(f'{base}/cars/{car}{suffix}.html' for car in entry['on'])
+        self.html['index.html'] = self.html['cars/index.html']
+
+    def problems(self, **changes):
+        html = {**self.html, **changes}
+        return validate_site.car_problems({path: validate_site.Page(text) for path, text in html.items() if text is not None}, self.data)
+
+    def test_a_complete_site_passes(self):
+        self.assertEqual(self.problems(), [])
+
+    def test_whatever_is_missing_on_a_page_is_named(self):
+        page = self.html['cars/one-a.ja.html']
+        for text, expected in (
+                (None, 'not built'), (page.replace('9001', ''), '9001'), (page.replace('model_name=-BB1', ''), 'BB1'),
+                (page.replace('plain.ja.html', 'plain.html'), 'plain'), (page.replace('vehicle=one-a', 'vehicle=two'), 'builder'),
+                (page.replace('&amp;market=Japan', ''), 'builder')):
+            found = self.problems(**{'cars/one-a.ja.html': text})
+            self.assertTrue(found and all('cars/one-a.ja.html' in problem for problem in found), found)
+            self.assertIn(expected, ' '.join(found))
+
+    def test_a_link_that_opens_the_builder_with_a_car_names_the_market(self):
+        # Without the market the checklist attaches nothing, and the reader sees an empty one.
+        base = 'https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief'
+        page = validate_site.Page(''.join(f'<a href="{url}">x</a>' for url in (
+            f'{base}.ja.html?vehicle=nbox&amp;task=buy', f'{base}.html?vehicle=nbox&amp;task=buy&amp;market=Japan', f'{base}.html', '../tools/vehicle-brief.html?vehicle=86')))
+        wrong = [f'{base}.ja.html?vehicle=nbox&task=buy', '../tools/vehicle-brief.html?vehicle=86']
+        self.assertEqual(validate_site.links_without_market(page), wrong)
+        with tempfile.TemporaryDirectory() as folder:
+            (Path(folder) / 'index.html').write_text(page.source, encoding='utf-8')
+            found = [error for error in validate_site.check_site(Path(folder)) if 'without market=Japan' in error]
+        self.assertEqual([error.split(': ')[0] for error in found], ['index.html', 'index.html'], 'the check of the site uses it for every page')
+
+    def test_a_car_must_be_linked_from_the_lists_and_from_its_entries(self):
+        for path in ('index.html', 'cars/index.html', 'cars/README.ja.html', 'data/known-issues/plain.ja.html'):
+            found = self.problems(**{path: self.html[path].replace('/cars/twin', '/cars/other')})
+            self.assertEqual(len(found), 1, found)
+            self.assertIn(path, found[0])
+            self.assertIn('twin', found[0])
+
+
+if __name__ == '__main__':
+    unittest.main()

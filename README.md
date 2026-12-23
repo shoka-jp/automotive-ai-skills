@@ -18,11 +18,11 @@ An open-source collection of **AI skills for automotive diagnostics, maintenance
 
 ---
 
-New vehicle checks: [Toyota Voxy / Noah / Esquire 80 series](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html?vehicle=voxy-noah-esquire-80&task=buy) · [Honda N-BOX JF5/JF6](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html?vehicle=nbox-jf5&task=buy) · [Suzuki Spacia MK94S](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html?vehicle=spacia-mk94s&task=buy) · [Nissan Note e-POWER E12](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html?vehicle=note-e12-epower&task=buy) · [Nissan Serena e-POWER C27](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html?vehicle=serena-c27-epower&task=buy) · [Nissan Kicks P15](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html?vehicle=kicks-p15&task=buy) · [Toyota Sienta 170 series](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html?vehicle=sienta-170&task=buy) · [Suzuki Spacia MK53S](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html?vehicle=spacia-mk53s&task=buy) · [Suzuki Spacia Base MK33V](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html?vehicle=spacia-base-mk33v&task=buy) · [Suzuki Hustler MR52S](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html?vehicle=hustler-mr52s&task=buy) · [Honda Freed / Freed+ GB5–GB8](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html?vehicle=freed-gb&task=buy)
+**Find your car:** [Recalls by car](https://shoka-jp.github.io/automotive-ai-skills/cars/) has one page for each checked car for the Japanese market, with its recalls and similar notices, the build years they cover and what to check first before buying.
 
 ## Try it with your vehicle
 
-**[Open the Vehicle Brief Builder →](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html)** · [Try an N-BOX buying brief](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html?vehicle=nbox&task=buy) · [日本語](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.ja.html)
+**[Open the Vehicle Brief Builder →](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html)** · [Try an N-BOX buying brief](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html?vehicle=nbox&task=buy&market=Japan) · [日本語](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.ja.html)
 
 [![Choose a vehicle and task, check official sources, and copy a useful brief](./assets/vehicle-brief-overview.svg)](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html)
 
@@ -30,7 +30,7 @@ New vehicle checks: [Toyota Voxy / Noah / Esquire 80 series](https://shoka-jp.gi
 2. Read the relevant questions and references, filtered by model code, production year and original market.
 3. Copy or save the checklist as a text file for a viewing or workshop. You can also copy or save a separate prompt for your preferred AI.
 
-**No account, API key or adapter.** Inputs are not sent or automatically saved; choosing Save creates a file on your device. Shared links contain only the preset vehicle and goal. The builder does not run an AI diagnosis or an official eligibility lookup.
+**No account, API key or adapter.** Inputs are not sent or automatically saved; choosing Save creates a file on your device. Shared links contain only the preset vehicle, the goal and, for a car sold in Japan, the market. The builder does not run an AI diagnosis or an official eligibility lookup.
 
 Prefer a terminal? With Node.js 22 or later and this repository, generate the same human checklist offline:
 
@@ -189,6 +189,7 @@ automotive-ai-skills/
 │   └── ja/                   # Japan-specific guides (shaken checklist, market notes)
 ├── data/
 │   └── known-issues/         # Community model-specific known-issue entries
+├── cars/                     # One page per car, generated from data/ (see AGENTS.md)
 ├── examples/                 # Full example conversations (EN + JA)
 │   ├── README.md
 │   ├── obd2-p0420-diagnosis.md       (+ .ja.md)

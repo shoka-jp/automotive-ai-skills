@@ -62,6 +62,12 @@ def is_current() -> bool:
     return OUTPUT.is_file() and OUTPUT.read_text(encoding='utf-8') == render()
 
 
+def write() -> None:
+    OUTPUT.parent.mkdir(exist_ok=True)
+    OUTPUT.write_text(render(), encoding='utf-8')
+    print(f'Wrote {OUTPUT.relative_to(ROOT)}.')
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--check', action='store_true', help='fail if the file is out of date instead of writing it')
@@ -70,6 +76,4 @@ if __name__ == '__main__':
             sys.exit('_data/page_languages.json is out of date; run python3 scripts/build_page_languages.py')
         print('OK: _data/page_languages.json is up to date.')
     else:
-        OUTPUT.parent.mkdir(exist_ok=True)
-        OUTPUT.write_text(render(), encoding='utf-8')
-        print(f'Wrote {OUTPUT.relative_to(ROOT)}.')
+        write()

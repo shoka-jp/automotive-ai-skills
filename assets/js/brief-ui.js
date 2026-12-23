@@ -92,10 +92,12 @@ function lookup(result) {
   $('lookup').append(box);
 }
 
-// One line for each attached entry; it leads to the card further down.
+// One line for each attached entry; it leads to the card further down. The page of the car has the other ones too.
 function overview(result) {
   $('overview').replaceChildren();
-  if (!result.references.length) return;
+  const more = element('p');
+  if (result.page) more.append(link(result.page.label + ' →', '../' + result.page.path));
+  if (!result.references.length) { $('overview').append(more); return; }
   const box = element('nav', undefined, 'workflow-checklist');
   const title = element('h3', overviewTitle(result.references, lang));
   title.id = 'overview-title';
@@ -109,7 +111,7 @@ function overview(result) {
     item.append(jump);
     list.append(item);
   }
-  box.append(title, list);
+  box.append(title, list, more);
   $('overview').append(box);
 }
 
@@ -253,7 +255,7 @@ $('share').addEventListener('click', async () => {
   $('share-value').hidden = false;
   try { await navigator.clipboard.writeText(url); }
   catch { $('share-value').focus(); $('share-value').select(); }
-  status.textContent = t('Preset link ready. Your year, model code, history and concern are not included.', '車種・目的だけの共有リンクです。製造年・型式・履歴・相談内容は含みません。');
+  status.textContent = t('Preset link ready. Your year, model code, history and concern are not included.', '車種・目的・仕向けだけの共有リンクです。製造年・型式・履歴・相談内容は含みません。');
 });
 $('print').addEventListener('click', () => window.print());
 $('clear-inputs').addEventListener('click', () => {
@@ -292,6 +294,7 @@ try {
   const preset = readPreset(data, window.location.search);
   $('vehicle').value = preset.vehicle;
   $('task').value = preset.task;
+  $('market').value = preset.market;
   variants();
   $('generate').disabled = false;
   for (const button of document.querySelectorAll('[data-demo]')) button.disabled = false;

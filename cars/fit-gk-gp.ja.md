@@ -1,0 +1,7 @@
+---
+# Made by scripts/build_brief_data.py. Do not edit.
+layout: "car"
+car: "fit-gk-gp"
+title: "ホンダ フィット GK3〜GK6／GP5〜GP6 のリコールと購入前の確認点"
+description: "ホンダ フィット GK3〜GK6／GP5〜GP6（2013〜2019年製）のリコール5823・5423・4755・3457など、改善対策693・683・661、サービスキャンペーン。起こること、対象の型式と製造年、購入前に確かめること、国土交通省の届出一覧へのリンクをまとめています。"
+---

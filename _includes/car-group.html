@@ -1,0 +1,13 @@
+{%- comment -%} The codes and build years of a notice, one line for each, and below them its kind and number. The years come first,
+because the first question is whether it is one's own car: 「2013〜2014年製：GP5 ハイブリッド」, then 「リコール 3457（2014年10月23日届出）」.
+group: from _data/cars.json; kind: its kind; t: the words of the page language; lang: en or ja. {%- endcomment -%}
+{%- for row in include.group.rows -%}
+  {%- capture years %}{% include car-years.html years=row.years t=include.t %}{% endcapture -%}
+  <strong>{{ years | capitalize }}{{ include.t.colon }}</strong>{{ row.codes | join: include.t.joiner }}{% if row.version %} <span class="car-word">{{ include.t.versions[row.version] }}</span>{% endif %}<br>
+{%- endfor -%}
+{{ include.t.kinds[include.kind] }}{% if include.group.notices.size > 1 %}{{ include.t.plural }}{% endif %}
+{%- for notice in include.group.notices -%}
+  {%- if include.lang == 'ja' -%}{%- assign day = notice.filed | date: '%Y年%-m月%-d日' -%}{%- else -%}{%- assign day = notice.filed -%}{%- endif -%}
+  {%- if forloop.first %} {{ notice.id }}{{ include.t.filed }}{{ day }}{{ include.t.filed_after }}
+  {%- else -%}{% if include.lang == 'ja' %}、{% else %}, {% endif %}{{ notice.id }}{{ include.t.date }}{{ day }}{{ include.t.date_after }}{%- endif -%}
+{%- endfor -%}

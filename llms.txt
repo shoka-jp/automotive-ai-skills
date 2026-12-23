@@ -56,6 +56,8 @@ Key facts:
 
 ## Data
 
+- [Recalls by car](https://shoka-jp.github.io/automotive-ai-skills/cars/): one page for each checked car for the Japanese market, with its recalls, improvement measures and similar notices (numbers, filing dates, what can happen, model codes and build years, first point to check) and links to the ministry's official list; not a complete list
+- [車種別のリコールと購入前の確認点](https://shoka-jp.github.io/automotive-ai-skills/cars/README.ja.html): 上のページの日本語版。車種ごとに1ページ
 - [Known-Issues Database](https://shoka-jp.github.io/automotive-ai-skills/data/known-issues/): community-contributed model-specific issues covering BMW, Toyota, Subaru, Honda, Nissan, Mazda, Mitsubishi, Suzuki, and Daihatsu (engines, transmissions, fuel systems, brakes, and A/C) and growing, with a machine-readable index.yaml
 - [Example Conversations](https://shoka-jp.github.io/automotive-ai-skills/examples/): six bilingual illustrative conversations, not verified customer results — P0420 diagnosis, used-car inspection, maintenance catch-up, intermittent service intake, estimate scope and diagnostic credits, evidence-based listing revisions
 

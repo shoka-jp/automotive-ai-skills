@@ -1,0 +1,76 @@
+---
+layout: default
+---
+{%- comment -%} The page of a car: cars/<profile>.md has only front matter. scripts/build_car_pages.py makes it and
+_data/cars.json from the reviewed entries and profiles; the words are in _data/car_texts.yml. {%- endcomment -%}
+{%- assign lang = 'en' -%}{%- if page.path contains '.ja.' -%}{%- assign lang = 'ja' -%}{%- endif -%}
+{%- assign t = site.data.car_texts[lang] -%}
+{%- assign cars = site.data.cars -%}
+{%- assign car = cars.cars[page.car] -%}
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+  {"@type": "ListItem", "position": 1, "name": {{ t.index | jsonify }}, "item": {{ t.index_url | absolute_url | jsonify }}},
+  {"@type": "ListItem", "position": 2, "name": {{ car.label[lang] | jsonify }}}
+]}
+</script>
+<p class="car-crumbs"><a href="{{ t.index_url | relative_url }}">{{ t.index }}</a> › {{ car.maker[lang] | escape }}</p>
+<h1>{{ page.title | escape | replace: '/', '/<wbr>' }}</h1>
+<p>{% if car.filed %}{{ t.lead }}{% else %}{{ t.lead_none }}{% endif %}</p>
+<section class="car-box car-lookup" aria-label="{{ site.data.recall_lookups.texts[lang].title | escape }}">
+{% include recall-lookup.html maker=car.maker.en lang=lang %}
+<p>{{ t.open_recall }}</p>
+<p><strong>{{ t.ask }}</strong></p>
+<ul>
+  <li>{{ t.ask_number }}</li>
+  {%- if car.work > 0 %}
+  <li>{{ t.ask_work }}</li>
+  {%- endif %}
+</ul>
+<p>{{ t.proof }}</p>
+<p><a class="btn btn-primary" href="{{ t.builder | relative_url }}?vehicle={{ page.car }}&amp;task=buy&amp;market=Japan">{{ t.brief }}&nbsp;→</a></p>
+</section>
+<section class="car-box car-official" aria-label="{{ t.official | escape }}">
+  <p><strong>{{ t.official }}</strong></p>
+  <ul>
+    {%- for row in car.codes %}
+    <li>{% for code in row.codes %}<a class="code" href="{{ cars.official | escape }}{{ code }}">{{ code }}</a> {% endfor %}<span>{% if row.version %}{{ t.versions[row.version] }}{{ t.joiner }}{% endif %}{% include car-years.html years=row.years t=t %}</span></li>
+    {%- endfor %}
+  </ul>
+  <p>{{ t.years_text }}</p>
+  <p>{{ t.official_text }}</p>
+</section>
+
+<h2>{% if car.filed %}{{ t.notices }}{% else %}{{ t.notices_none }}{% endif %}</h2>
+{%- if car.filed and car.items.size > 1 %}
+<p class="car-note">{% if car.unnumbered %}{{ t.order_unnumbered }}{% else %}{{ t.order }}{% endif %}</p>
+{%- endif %}
+<ol class="car-notices">
+  {%- for item in car.items %}
+  {%- assign entry = cars.entries[item.entry] %}
+  {%- assign text = entry[lang] %}
+  <li id="{{ item.entry }}">
+    <h3><a href="{{ text.url | relative_url }}">{{ text.event | escape }}</a></h3>
+    {%- for group in item.groups %}
+    <p>{% include car-group.html group=group kind=entry.kind t=t lang=lang %}</p>
+    {%- endfor %}
+    {%- if t.notes[entry.kind] %}
+    <p class="car-note">{{ t.notes[entry.kind] }}</p>
+    {%- endif %}
+    {%- if text.cars != car.label[lang] %}
+    <p><strong>{{ t.about }}{{ t.colon }}</strong>{{ text.cars | escape }}</p>
+    {%- endif %}
+    <p><strong>{{ t.first }}{{ t.colon }}</strong>{{ text.check | escape }} <a href="{{ text.url | relative_url }}">{{ t.full }}&nbsp;→</a></p>
+  </li>
+  {%- endfor %}
+</ol>
+{%- if car.related.size > 0 %}
+<p class="car-note">{{ t.related }}{{ t.colon }}
+  {%- for other in car.related %}
+  <a href="{{ '/cars/' | append: other | relative_url }}{% if lang == 'ja' %}.ja{% endif %}.html">{{ cars.cars[other].label[lang] | escape }}</a>{% unless forloop.last %} · {% endunless %}
+  {%- endfor %}</p>
+{%- endif %}
+<p class="car-note">{{ t.checked }}{{ t.colon }}
+  {%- for day in car.checked -%}
+    {%- if lang == 'ja' -%}{{ day | date: '%Y年%-m月%-d日' }}{%- else -%}{{ day }}{%- endif -%}{%- unless forloop.last -%}{{ t.until }}{%- endunless -%}
+  {%- endfor -%}
+</p>

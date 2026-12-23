@@ -23,6 +23,7 @@ The pages that have a Spanish version, and the Spanish skill guides, are listed 
 
 - [Skills index](../skills/README.md) — all 20 skills with a selection guide
 - [Examples](../examples/README.md) — full worked sessions showing the skills in use
+- [Recalls by car](../cars/README.md) / [日本語](../cars/README.ja.md) — one page for each checked car for the Japanese market
 - [Known-issue database](../data/known-issues/README.md) — community-contributed vehicle-specific known issues
 - [Integrations](../integrations/README.md) — using the skills with Claude Projects, Claude Code, and custom system prompts
 

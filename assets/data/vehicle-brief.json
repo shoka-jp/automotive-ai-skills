@@ -1,6 +1,7 @@
 {
   "schema_version": 1,
   "library_entry_count": 73,
+  "former_ids": {},
   "profiles": [
     {
       "id": "nbox",
@@ -375,6 +376,7 @@
         },
         {
           "code": "HC26",
+          "version": "hybrid",
           "years": [
             2012,
             2016
@@ -382,6 +384,7 @@
         },
         {
           "code": "HFC26",
+          "version": "hybrid",
           "years": [
             2012,
             2016
@@ -914,6 +917,9 @@
         "en": "Subaru BRZ ZC6",
         "ja": "スバル BRZ ZC6"
       },
+      "sisters": [
+        "86"
+      ],
       "aliases": [
         "BRZ",
         "スバルBRZ",
@@ -1328,6 +1334,7 @@
         },
         {
           "code": "GP5",
+          "version": "hybrid",
           "years": [
             2013,
             2019
@@ -1335,6 +1342,7 @@
         },
         {
           "code": "GP6",
+          "version": "hybrid",
           "years": [
             2014,
             2019
@@ -1682,6 +1690,7 @@
         },
         {
           "code": "GB7",
+          "version": "hybrid",
           "years": [
             2016,
             2022
@@ -1689,6 +1698,7 @@
         },
         {
           "code": "GB8",
+          "version": "hybrid",
           "years": [
             2016,
             2022
@@ -1900,6 +1910,7 @@
         },
         {
           "code": "RU3",
+          "version": "hybrid",
           "years": [
             2013,
             2021
@@ -1907,6 +1918,7 @@
         },
         {
           "code": "RU4",
+          "version": "hybrid",
           "years": [
             2013,
             2021
@@ -2389,6 +2401,7 @@
         },
         {
           "code": "RP5",
+          "version": "hybrid",
           "years": [
             2017,
             2021
@@ -2747,6 +2760,7 @@
         },
         {
           "code": "NHP170G",
+          "version": "hybrid",
           "years": [
             2015,
             2022
@@ -3017,6 +3031,7 @@
         },
         {
           "code": "ZWR80G",
+          "version": "hybrid",
           "years": [
             2013,
             2021
@@ -3024,6 +3039,7 @@
         },
         {
           "code": "ZWR80W",
+          "version": "hybrid",
           "years": [
             2015,
             2021
@@ -3792,6 +3808,9 @@
         "en": "Nissan Dayz B43W/B46W",
         "ja": "日産 デイズ B43W/B46W"
       },
+      "sisters": [
+        "ek-wagon-b33w"
+      ],
       "aliases": [
         "Dayz B43W",
         "Dayz B46W",

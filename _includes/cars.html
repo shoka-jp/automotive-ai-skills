@@ -1,0 +1,18 @@
+{%- comment -%} The cars with a page of their own, grouped by maker. lang: en or ja. The list comes from _data/cars.json,
+so a new car needs no change here (scripts/build_car_pages.py). {%- endcomment -%}
+{%- assign t = site.data.car_texts[include.lang] -%}
+{%- assign cars = site.data.cars.cars -%}
+<p class="car-note">{{ t.list_years }}</p>
+<div class="res-grid car-list">
+{%- for maker in site.data.cars.makers %}
+<div class="res-block">
+<h3>{{ maker[include.lang] | escape }}</h3>
+<ul>
+{%- for id in maker.cars %}
+{%- assign car = cars[id] %}
+<li><a href="{{ '/cars/' | append: id | relative_url }}{% if include.lang == 'ja' %}.ja{% endif %}.html">{{ car.label[include.lang] | remove_first: maker[include.lang] | strip | escape }}</a> <span>{{ car.built | join: t.dash }}</span></li>
+{%- endfor %}
+</ul>
+</div>
+{%- endfor %}
+</div>

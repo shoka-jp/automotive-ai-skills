@@ -9,7 +9,14 @@
 # a number left out by mistake is worse than one too many.
 # In the year after its last build year a reference stays, and the brief says "for cars built in
 # 2008 or earlier". That year is the last one of the window, or of the variant if there is no window.
+# sisters (optional) names the profile of the same car under another badge, so that their pages link to each other.
+# One of the two is enough.
+# version (optional) is a word that stands beside a code on the page of the car, where it tells buyers more than the code:
+# hybrid. Take it only from the entries. The words are in _data/car_texts.yml under `versions`.
 schema_version: 1
+# The id of a profile is a public address: cars/<id>.html and ?vehicle=<id>. Keep it. If a profile has to be renamed or
+# removed, write here to which id its old address leads now, for example `old-id: new-id`, or null for the list of cars.
+former_ids: {}
 profiles:
 - id: nbox
   label:
@@ -245,10 +252,12 @@ profiles:
     - 2010
     - 2016
   - code: HC26
+    version: hybrid
     years:
     - 2012
     - 2016
   - code: HFC26
+    version: hybrid
     years:
     - 2012
     - 2016
@@ -486,6 +495,7 @@ profiles:
   label:
     en: Subaru BRZ ZC6
     ja: スバル BRZ ZC6
+  sisters: ['86']
   aliases:
   - BRZ
   - スバルBRZ
@@ -686,10 +696,12 @@ profiles:
     - 2017
     - 2019
   - code: GP5
+    version: hybrid
     years:
     - 2013
     - 2019
   - code: GP6
+    version: hybrid
     years:
     - 2014
     - 2019
@@ -840,10 +852,12 @@ profiles:
     - 2016
     - 2019
   - code: GB7
+    version: hybrid
     years:
     - 2016
     - 2022
   - code: GB8
+    version: hybrid
     years:
     - 2016
     - 2022
@@ -945,10 +959,12 @@ profiles:
     - 2017
     - 2019
   - code: RU3
+    version: hybrid
     years:
     - 2013
     - 2021
   - code: RU4
+    version: hybrid
     years:
     - 2013
     - 2021
@@ -1188,6 +1204,7 @@ profiles:
     - 2015
     - 2019
   - code: RP5
+    version: hybrid
     years:
     - 2017
     - 2021
@@ -1340,6 +1357,7 @@ profiles:
   # The brake actuator campaign of 2025 lists NHP170G built up to 2022-07-07, recall 5131 up to 2022-03-12; the last rows
   # of recall 5416 are of June 2021.
   - code: NHP170G
+    version: hybrid
     years:
     - 2015
     - 2022
@@ -1438,8 +1456,8 @@ profiles:
   - {code: ZRR80W, years: [2013, 2021]}
   - {code: ZRR85G, years: [2013, 2021]}
   - {code: ZRR85W, years: [2013, 2021]}
-  - {code: ZWR80G, years: [2013, 2021]}
-  - {code: ZWR80W, years: [2015, 2021]}
+  - {code: ZWR80G, version: hybrid, years: [2013, 2021]}
+  - {code: ZWR80W, version: hybrid, years: [2015, 2021]}
   entry_ids:
   - toyota-voxy-noah-esquire-80-fuel-pump
   - toyota-voxy-noah-esquire-80-hybrid-pump-front-seats
@@ -1749,6 +1767,7 @@ profiles:
   label:
     en: Nissan Dayz B43W/B46W
     ja: 日産 デイズ B43W/B46W
+  sisters: [ek-wagon-b33w]
   aliases:
   - Dayz B43W
   - Dayz B46W

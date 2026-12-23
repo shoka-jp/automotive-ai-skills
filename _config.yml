@@ -545,6 +545,21 @@ defaults:
       lang: es
       locale: es_ES
   - scope:
+      path: cars/README.md
+    values:
+      title: Recalls by car for the Japanese market
+      description: One page for each checked car, with its recalls and similar notices, what can happen, which model codes
+        and build years are covered, and what to check first before buying.
+      lang: en
+      locale: en_US
+  - scope:
+      path: cars/README.ja.md
+    values:
+      title: 車種別のリコールと購入前の確認点
+      description: 日本仕様の車のリコールや改善対策を、車種ごとに1ページにまとめました。届出番号と届出日、起こること、対象の型式と製造年、購入前に最初に確かめることが分かります。
+      lang: ja
+      locale: ja_JP
+  - scope:
       path: data/known-issues/toyota-86-subaru-brz-valve-spring.md
     values:
       description: 'Japan-market 86 / BRZ valve springs: production scope, official sources, remedy records, and questions
