@@ -717,7 +717,7 @@ test('the i-DCD service campaign of 2019 and the longer clutch warranty reach th
   assert.match(en.checks[0], /^Enter the chassis number in Honda's recall lookup\. Look for the service campaign \(サービスキャンペーン\) that began on 2019-07-26/);
   assert.match(ja.checks[0], /^ホンダのリコール対象検索に車台番号を入力する。2019年7月26日に始まった「サービスキャンペーン」を探す/);
   for (const [lang, ...patterns] of [
-    ['en', /Do not stop at "there are no open recalls": a service campaign is not a recall/, /but no Freed/, /upper bolt of the upper hinge of the rear door on the driver's side/,
+    ['en', /Do not stop at "there are no open recalls": a service campaign is not a recall/, /No Freed is covered/, /upper bolt of the upper hinge of the rear door on the driver's side/,
       /A new program does not repair a worn gear/, /In December 2026 that time was over for nearly all of these cars, so a new clutch would be at your cost/,
       /To keep the clutch cool in slow traffic uphill, stop with the brake/],
     ['ja', /「未実施のリコールはない」という答えで終わらせない/, /フリードは対象に入っていない/, /運転席側の後ろのドアで、上のヒンジの上のボルトの頭に付く黄色いペイント/,
@@ -1167,7 +1167,7 @@ test('Mazda recall 5920 (passenger airbag inflators fitted in earlier recalls) c
   assert.match(ja.text, /届出番号: 5920/);
   assert.match(ja.text, /タカタ製の乾燥剤入り/);
   assert.match(ja.text, /乾燥剤なしのインフレータは、4594と4595の対象になる/);
-  assert.match(ja.text, /本プロジェクトの助言：未実施ならすぐにマツダの販売店へ電話し/);
+  assert.match(ja.text, /本プロジェクトの助言：5920が未実施なら、すぐにマツダの販売店へ電話し/);
   assert.match(ja.text, /「実施済み」/);
   assert.equal(selectReferences(data, { vehicle: 'RX-8', year: '2008', market: 'other' }).references.length, 0);
 });
