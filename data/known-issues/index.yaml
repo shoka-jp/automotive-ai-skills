@@ -334,11 +334,11 @@ entries:
       en: mazda-cx5-ke2-injector-seal-oil-strainer.md
       ja: mazda-cx5-ke2-injector-seal-oil-strainer.ja.md
   - id: toyota-aqua-nhp10-brake-actuator
-    title: Toyota Aqua NHP10/NHP10H — brake actuator service campaign (brake assistance may weaken)
+    title: Toyota Aqua and Voxy, Noah, Esquire and Sienta hybrids — brake actuator service campaign (brake assistance may weaken)
     make: Toyota
-    platform: NHP10 / NHP10H
-    models: Aqua NHP10 / NHP10H
-    years: 2011-2021; NHP10H from 2017 (listed subranges only)
+    platform: NHP10 / NHP10H / ZWR80G / ZWR80W / NHP170G
+    models: Aqua; Voxy, Noah, Esquire and Sienta hybrids (the campaign also lists the Vitz, Alphard, Vellfire, Harrier, RAV4, Corolla Axio and Fielder, Prius α, Crown and others)
+    years: 2011-2022 (code-specific subranges)
     severity: critical
     tags:
     - brakes
@@ -1782,7 +1782,7 @@ entries:
     make: Toyota
     platform: ZRR80G / ZRR80W / ZRR85G / ZRR85W / ZWR80G / ZWR80W
     models: Voxy, Noah and Esquire of the 80 series (the recalls also list the Alphard, Vellfire, Crown and other models)
-    years: 2014 and 2017-2019 (code-specific subranges; also older cars fitted with an affected replacement pump)
+    years: 2014 and 2017-2019 (code-specific subranges; also cars of other years fitted with an affected replacement pump)
     severity: critical
     tags:
     - fuel-system

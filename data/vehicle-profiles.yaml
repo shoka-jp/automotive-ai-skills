@@ -1380,7 +1380,8 @@ profiles:
     years:
     - 2015
     - 2021
-  # Recall 5131 lists NHP170G built up to 2022-03-12; the last rows of recall 5416 are of June 2021.
+  # The brake actuator campaign of 2025 lists NHP170G built up to 2022-07-07, recall 5131 up to 2022-03-12; the last rows
+  # of recall 5416 are of June 2021.
   - code: NHP170G
     years:
     - 2015
@@ -1392,7 +1393,11 @@ profiles:
   - toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter
   - toyota-voxy-noah-sienta-prius-airbag-sensors
   - toyota-aqua-voxy-sienta-hybrid-power-module
+  - toyota-aqua-nhp10-brake-actuator
   entry_windows:
+    # Service campaign of 2025-06-20, row NHP170G (DAA- and 6AA-) 2015-05-12 to 2022-07-07. No petrol row.
+    toyota-aqua-nhp10-brake-actuator:
+    - {code: NHP170G, years: [2015, 2022]}
     # 4966 row: NHP170G (6AA-) 2021-01-20 to 2021-04-12.
     toyota-aqua-voxy-sienta-hybrid-power-module:
     - {code: NHP170G, years: [2021, 2021]}
@@ -1472,25 +1477,29 @@ profiles:
   - ZWR80
   market: Japan
   variants:
-  # Petrol: recall 5404 names replacement pumps in ZRR80G built from 2014-01-15 and in ZRR80W built up to 2020-04-30; the
-  # last rows of the other petrol types are of September 2019 (4625). Hybrid: recall 4567 starts with ZWR80G built
-  # 2013-12-20 and ZWR80W built 2015-12-15, recall 5404 ends on 2019-05-20, and recall 4966 lists builds from 2021-02-08 to
-  # 2021-04-07. No row lists a hybrid built in 2020.
-  - {code: ZRR80G, years: [2014, 2019]}
-  - {code: ZRR80W, years: [2014, 2020]}
-  - {code: ZRR85G, years: [2014, 2019]}
-  - {code: ZRR85W, years: [2014, 2019]}
-  - {code: ZWR80G, years: [2013, 2019]}
-  - {code: ZWR80G, years: [2021, 2021]}
-  - {code: ZWR80W, years: [2015, 2019]}
-  - {code: ZWR80W, years: [2021, 2021]}
+  # Petrol: Toyota's page on a free CVT repair (July 2017) has all four types from their first chassis numbers on, built
+  # from December 2013. The last petrol car in a notice is a ZRR80W of 2020-04-30 (5404), but Toyota's used-car catalogue
+  # has petrol cars on sale until January 2022; the next generation was built from December 2021 on. Hybrid: the brake
+  # actuator campaign of 2025 lists ZWR80G built from 2013-12-20 and ZWR80W built from 2015-12-15, both up to 2021-12-10
+  # and without a gap.
+  - {code: ZRR80G, years: [2013, 2021]}
+  - {code: ZRR80W, years: [2013, 2021]}
+  - {code: ZRR85G, years: [2013, 2021]}
+  - {code: ZRR85W, years: [2013, 2021]}
+  - {code: ZWR80G, years: [2013, 2021]}
+  - {code: ZWR80W, years: [2015, 2021]}
   entry_ids:
   - toyota-voxy-noah-esquire-80-fuel-pump
   - toyota-voxy-noah-esquire-80-hybrid-pump-front-seats
   - toyota-voxy-noah-sienta-prius-airbag-sensors
   - toyota-aqua-voxy-sienta-hybrid-power-module
   - toyota-voxy-noah-esquire-80-rear-seat-belts
+  - toyota-aqua-nhp10-brake-actuator
   entry_windows:
+    # Service campaign of 2025-06-20, hybrids only: ZWR80G 2013-12-20 to 2021-12-10, ZWR80W 2015-12-15 to 2021-12-10.
+    toyota-aqua-nhp10-brake-actuator:
+    - {code: ZWR80G, years: [2013, 2021]}
+    - {code: ZWR80W, years: [2015, 2021]}
     # 4625 rows: petrol only, 2019-08-21 to 2019-09-09 (ZRR80G) and to 2019-09-07 (ZRR80W, ZRR85G, ZRR85W).
     toyota-voxy-noah-esquire-80-rear-seat-belts:
     - {code: ZRR80G, years: [2019, 2019]}
@@ -1523,15 +1532,16 @@ profiles:
     # 4683 rows: petrol 2014-09-01 to 2014-12-04. 4830 rows: petrol 2018-06-12 to 2018-12-24, hybrid from 2018-06-25.
     # 5404 rows: petrol 2017-07-07 to 2019-05-23, hybrid 2018-12-25 to 2019-05-20, and 210 petrol cars built 2014-01-15 to
     # 2020-04-30 that may have an affected replacement pump. 119 such pumps, shipped until July 2019, cannot be traced, and
-    # Toyota does not say whether they are for petrol cars or hybrids. So 5404 keeps every year up to 2019, ZRR80W to 2020.
+    # Toyota does not say whether they are for petrol cars or hybrids. The car of 2020-04-30 shows that they can sit in
+    # cars built after that, so 5404 keeps every year of each type.
     toyota-voxy-noah-esquire-80-fuel-pump:
       '5404':
-      - {code: ZRR80G, years: [2014, 2019]}
-      - {code: ZRR80W, years: [2014, 2020]}
-      - {code: ZRR85G, years: [2014, 2019]}
-      - {code: ZRR85W, years: [2014, 2019]}
-      - {code: ZWR80G, years: [2013, 2019]}
-      - {code: ZWR80W, years: [2015, 2019]}
+      - {code: ZRR80G, years: [2013, 2021]}
+      - {code: ZRR80W, years: [2013, 2021]}
+      - {code: ZRR85G, years: [2013, 2021]}
+      - {code: ZRR85W, years: [2013, 2021]}
+      - {code: ZWR80G, years: [2013, 2021]}
+      - {code: ZWR80W, years: [2015, 2021]}
       '4830':
       - {code: ZRR80G, years: [2018, 2018]}
       - {code: ZRR80W, years: [2018, 2018]}

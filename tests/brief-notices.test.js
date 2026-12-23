@@ -388,12 +388,7 @@ test('the 86 and the BRZ keep recall 5434 for every year, and get its forerunner
       assert.deepEqual([shown(code, year, pump), shown(code, year, springs)], [['5434', ...first[year] ?? []], spring[year]], code + '/' + year);
     }
     assert.deepEqual(shown(code, last + 1, pump), [`5434 until ${last}`], code);
-    for (const year of [2011, last + 2]) assert.equal(shown(code, year, pump), undefined, code + '/' + year);
-  }
-  for (const code of ['5AA-SKE', '5AA-GTE']) {
-    for (const year of [2018, 2019, '']) assert.deepEqual(shown(code, year, pump), ['5434'], code + '/' + year);
-    assert.deepEqual(shown(code, 2020, pump), ['5434 until 2019'], code);
-    assert.equal(shown(code, 2021, pump), undefined, code);
+    for (const year of [2010, 2011, last + 2, last + 3]) assert.equal(shown(code, year, pump), undefined, code + '/' + year);
   }
   for (const code of ['5AA-SKE', '5AA-GTE']) {
     for (const year of [2018, 2019, '']) assert.deepEqual(shown(code, year, pump), ['5434'], code + '/' + year);
@@ -426,8 +421,8 @@ test('the early i-DCD hybrids and the Step WGN get only the numbers that can app
 test('the 80 series keeps recall 5404 for every year, and gets its forerunners only in their build years', () => {
   const pump = 'toyota-voxy-noah-esquire-80-fuel-pump';
   // 4683: petrol, September to December 2014. 4830: June to December 2018. An affected replacement pump (5404) can sit in any car.
-  const petrol = { 2014: ['5404', '4683'], 2015: ['5404', '4683 until 2014'], 2016: ['5404'], 2017: ['5404'], 2018: ['5404', '4830'], 2019: ['5404', '4830 until 2018'], '': ['5404', '4830', '4683'] };
-  const hybrid = { 2015: ['5404'], 2017: ['5404'], 2018: ['5404', '4830'], 2019: ['5404', '4830 until 2018'], '': ['5404', '4830'] };
+  const petrol = { 2013: ['5404'], 2020: ['5404'], 2021: ['5404'], 2022: ['5404 until 2021'], 2014: ['5404', '4683'], 2015: ['5404', '4683 until 2014'], 2016: ['5404'], 2017: ['5404'], 2018: ['5404', '4830'], 2019: ['5404', '4830 until 2018'], '': ['5404', '4830', '4683'] };
+  const hybrid = { 2015: ['5404'], 2017: ['5404'], 2018: ['5404', '4830'], 2019: ['5404', '4830 until 2018'], 2020: ['5404'], 2021: ['5404'], 2022: ['5404 until 2021'], '': ['5404', '4830'] };
   for (const [codes, expected] of [[['ZRR80G', 'ZRR80W', 'ZRR85G', 'ZRR85W'], petrol], [['ZWR80G', 'ZWR80W'], hybrid]]) {
     for (const code of codes) for (const [year, ids] of Object.entries(expected)) assert.deepEqual(shown(code, year, pump), ids, code + '/' + year);
   }

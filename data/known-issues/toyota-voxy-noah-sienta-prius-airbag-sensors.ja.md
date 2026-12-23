@@ -54,9 +54,9 @@
 - [トヨタ：車台番号での検索](https://www.toyota.co.jp/recall-search/dc/search)
 - [トヨタ：2026年4月1日以降の改善済みの表示方法](https://www.toyota.co.jp/jpn/auto/recall/shikibetsu.html)
 - [国土交通省：届出番号の書かれたリコールステッカー（2020年10月31日の改善まで）](https://renrakuda.mlit.go.jp/renrakuda/recall-labelinfo.html)
-- 国土交通省のリコール検索：[4185（加速度センサー）](https://renrakuda.mlit.go.jp/renrakuda/ris-detail-car.html?selCarTp=1&model_name=ZRR80&id=3004179)と[4264](https://renrakuda.mlit.go.jp/renrakuda/ris-detail-car.html?selCarTp=1&model_name=NHP170&id=3004264)
+- 国土交通省のリコール検索：[4185（加速度センサー）](https://renrakuda.mlit.go.jp/renrakuda/ris-detail-car.html?selCarTp=1&model_name=ZRR80&id=3004179)、[4185（圧力センサー、プリウス）](https://renrakuda.mlit.go.jp/renrakuda/ris-detail-car.html?selCarTp=1&model_name=DAA-ZVW50&id=3004180)、[4264](https://renrakuda.mlit.go.jp/renrakuda/ris-detail-car.html?selCarTp=1&model_name=NHP170&id=3004264)
 
-出典確認日: 2026-12-23。4264について、トヨタと国土交通省のページは、届出日・本文・シエンタの型式と車台番号の範囲が一致します。国土交通省の合計1,239台には、レクサスの車が含まれます。4185は、届出日と本文、ZRR80G・ZRR85G・ZWR80G・NHP170G・NSP170Gの車台番号の範囲が一致します。そのほかの範囲と、すべての製作期間・台数は、トヨタのページに基づきます。国土交通省のプリウスのページを開いていないためです。ほかのリコールの目印の位置は、4567・4521・4327のトヨタの図によります。国土交通省のページによると、届出番号の書かれたリコールステッカーは、2020年11月1日から使われていません。利用時に公式の最新状況を再確認してください。購入前の質問は本プロジェクトの根拠確認用の整理です。
+出典確認日: 2026-12-23。4264について、トヨタと国土交通省のページは、届出日・本文・シエンタの型式と車台番号の範囲が一致します。国土交通省の合計1,239台には、レクサスの車が含まれます。4185は、届出日と本文、この資料で挙げたすべての型式の車台番号の範囲が一致します。国土交通省のページには行ごとの製作期間と台数がないため、これらはトヨタのページに基づきます。ほかのリコールの目印の位置は、4567・4521・4327のトヨタの図によります。国土交通省のページによると、届出番号の書かれたリコールステッカーは、2020年11月1日から使われていません。利用時に公式の最新状況を再確認してください。購入前の質問は本プロジェクトの根拠確認用の整理です。
 
 関連する資料: ヴォクシー・ノア・エスクァイアは [リコール4567（ハイブリッド車の燃料ポンプと前席）](./toyota-voxy-noah-esquire-80-hybrid-pump-front-seats.ja.md) · シエンタは [リコール5305（ガソリン車のスターター、火災のおそれ）](./toyota-sienta-nsp170g-starter.ja.md)、[リコール5131・4521（ハイブリッド車のエンジンに入る水）](./toyota-sienta-nhp170g-cowl-louver-water.ja.md)、[リコール5416（パーキングブレーキと車内への水の浸入）](./toyota-sienta-170-parking-brake-pillar-clip.ja.md) · プリウスは [リコール4327（エンジンルームの配線）](./toyota-prius-zvw50-engine-wiring.ja.md)、[リコール3905（パーキングブレーキ）](./toyota-prius-zvw50-parking-brake.ja.md)
 
