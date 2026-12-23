@@ -32,6 +32,7 @@ Checks:
      in the data, for example in _data/recall_lookups.yml or a profile without a lookup
   10. no front matter default in _config.yml has a wildcard in its path, because Jekyll 3
       then needs minutes to build the site
+  11. no file has marks of a merge conflict
 
 Exit code 0 = all checks pass; 1 = at least one failure (each printed, and shown on the page of
 the pull request in GitHub Actions).
@@ -40,6 +41,7 @@ the pull request in GitHub Actions).
 import datetime
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -326,9 +328,17 @@ def check_site_defaults() -> None:
         fail(f"_config.yml: the default for '{path}' slows the site build down; name the files or folders without '*'")
 
 
+def check_conflict_marks() -> None:
+    """Two branches with new data also meet in texts that no other check reads, such as CHANGELOG.md."""
+    found = subprocess.run(["git", "grep", "-nIE", "--untracked", "^(<{7}|>{7}) "], cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
+    for line in found.stdout.splitlines():
+        path, number, _ = line.split(":", 2)
+        fail(f"{path}: line {number} is a mark of a merge conflict")
+
+
 def main() -> int:
     for check in (check_known_issues_index, check_skill_folders, check_versions, check_skill_tables, check_landing_languages,
-                  check_claude_ai_packaging, check_generated_files, check_site_defaults):
+                  check_claude_ai_packaging, check_generated_files, check_site_defaults, check_conflict_marks):
         try:
             check()
         except (AssertionError, ValueError, FileNotFoundError) as error:  # these messages name the place

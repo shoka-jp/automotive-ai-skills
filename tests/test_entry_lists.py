@@ -1,6 +1,7 @@
 """Offline tests for the lists that scripts/build_brief_data.py makes from the data. npm test runs this file too (tests/entry-lists.test.js)."""
 import contextlib
 import io
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -289,6 +290,22 @@ class RepositoryCheck(unittest.TestCase):
         found = self.errors(entries(), en='| [old](./old.md) | [abs](./abs.md) |')
         self.assertEqual(len(found), 1, found)
         self.assertIn('README.md: abs.md', found[0])
+
+    def test_an_entry_that_lost_its_row_in_the_index_is_named(self):
+        # Whoever keeps one side of a conflict in index.yaml drops the row of the other branch, but not its files.
+        with library(entries()) as root, mock.patch.object(validate_repo, 'ERRORS', []) as errors, mock.patch.object(validate_repo, 'ROOT', root), \
+                mock.patch.object(validate_repo, 'notice_date_problems', lambda *_: []):
+            (root / 'data/known-issues/lost.md').write_text('# Lost\n', encoding='utf-8')
+            validate_repo.check_known_issues_index()
+        self.assertEqual(errors, ['data/known-issues/lost.md: entry file not registered in index.yaml'])
+
+    def test_marks_of_a_merge_conflict_are_found_in_every_text(self):
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(validate_repo, 'ERRORS', []) as errors, mock.patch.object(validate_repo, 'ROOT', Path(folder)):
+            subprocess.run(['git', 'init', '-q', folder], check=True)
+            Path(folder, 'CHANGELOG.md').write_text('# Changes\n<<<<<<< HEAD\n- one\n=======\n- two\n>>>>>>> branch\n', encoding='utf-8')
+            Path(folder, 'page.md').write_text('A heading\n=======\n', encoding='utf-8')
+            validate_repo.check_conflict_marks()
+        self.assertEqual(errors, [f'CHANGELOG.md: line {line} is a mark of a merge conflict' for line in (2, 6)])
 
     def test_the_title_of_a_notice_is_its_heading(self):
         rows = entries()

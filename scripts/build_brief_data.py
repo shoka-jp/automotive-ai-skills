@@ -156,6 +156,24 @@ def check_entry_windows(profile, index):
                 f"{pid}: no reference applies to {variant['code']} {year}"
 
 
+def check_numbers(profile, index):
+    """Two branches can bring the same notice under two ids. Then the car would have it twice."""
+    found = {}
+    for key in profile['entry_ids']:
+        rows = (profile.get('entry_windows') or {}).get(key)
+        others = {str(number) for number, own in rows.items() if not own} if isinstance(rows, dict) else set()  # not for this car
+        for number in sorted(set(notice_numbers(index[key])) - others):
+            assert number not in found, f"{profile['id']}: {found[number]} and {key} both have notice {number}"
+            found[number] = key
+
+
+def check_heading(heading, makers, name):
+    """The tables on GitHub take the cars from the heading and show them under each maker."""
+    for maker in makers:
+        assert maker in heading, f'{name}: the heading does not name {maker}, but `make` in index.yaml does'
+    assert '|' not in heading, f'{name}: the heading has a |, which would split its row in the tables'
+
+
 def bundle_windows(profile):
     """In the bundle entry_windows stays a plain list for every reference, as its readers know it.
     For a reference with several notices this list covers all of them, and notice_windows has the
@@ -193,6 +211,7 @@ def build():
             numbers = notice_numbers(index[key])
             assert len(set(numbers)) == len(numbers), f'{key}: campaign_ids has a number twice'
         check_entry_windows(profile, index)
+        check_numbers(profile, index)
         maker = build_recall_lookups.maker_of(profile['label']['en'], lookups['makers'])
         for key in profile['entry_ids']:
             row, numbers = index[key], notice_numbers(index[key])
@@ -217,6 +236,7 @@ def build():
                                             ('ja', '対象範囲', '問題の内容', '購入検討者向けチェックリスト')]:
                 path = ROOT / 'data/known-issues' / row['files'][lang]
                 content = path.read_text(encoding='utf-8')
+                check_heading(content.split('\n')[0], [lookups['makers'][name]['ja'] if lang == 'ja' else name for name in row['make'].split(' / ')], path.name)
                 for url in row['source_urls']:
                     assert '](' + url + ')' in content, f'{path.name}: missing source {url}'
                 # Only the checklist bullets, not the embedded example prompt.
