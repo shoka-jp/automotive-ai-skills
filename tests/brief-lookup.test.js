@@ -7,9 +7,12 @@ import { makeBrief, makerOf, SITE } from '../assets/js/brief-core.js';
 
 const data = JSON.parse(readFileSync(new URL('../assets/data/vehicle-brief.json', import.meta.url), 'utf8'));
 const { makers, association, texts } = data.recall_lookups;
-const brief = (input, lang = 'ja') => makeBrief(data, { market: 'Japan', task: 'buy', lang, ...input }, { today: '2026-12-23' });
+const brief = (input, lang = 'ja', own = data) => makeBrief(own, { market: 'Japan', task: 'buy', lang, ...input }, { today: '2026-12-23' });
 // As the page sends it: "Another vehicle" with a typed name.
-const typed = (vehicleName, lang, more) => brief({ vehicle: 'other', vehicleName, ...more }, lang);
+const typed = (vehicleName, lang, more, own) => brief({ vehicle: 'other', vehicleName, ...more }, lang, own);
+// The data file follows the makers' pages: a lookup can go out of service or come back on any day. What a test says about one kind of
+// lookup therefore uses values of its own.
+const having = (maker, values) => ({ ...data, recall_lookups: { ...data.recall_lookups, makers: { ...makers, [maker]: { ...makers[maker], suspended: undefined, ...values } } } });
 
 test('every vehicle profile starts with the lookup of its maker, in the checklist and in the prompt', () => {
   const words = { en: ['## First: look up', '## Questions for this visit', '### Official recall list'], ja: ['## まず、', '## 今回の確認事項', '### 公式のリコール一覧'] };
@@ -22,7 +25,8 @@ test('every vehicle profile starts with the lookup of its maker, in the checklis
       const [first, questions, ministry] = words[lang].map(heading => own.indexOf(heading));
       assert.ok(first > 0 && first < questions && questions < ministry, `${profile.id} ${lang}: first the maker's lookup, then the questions, then the ministry's list`);
       const step = own.slice(first, questions);
-      for (const part of [lookup.links[0].url, maker.phone, maker.done, maker.campaigns.slice(0, 4), texts[lang].nothing, texts[lang].private]) assert.ok(step.includes(part), `${profile.id} ${lang}: ${part}`);
+      const answer = maker.suspended ? [] : [texts[lang].nothing, ...(maker.done ? [maker.done, maker.campaigns.slice(0, 4)] : [texts[lang].open_only])];
+      for (const part of [lookup.links[0].url, ...(maker.phone ? [maker.phone] : []), ...answer, texts[lang].private]) assert.ok(step.includes(part), `${profile.id} ${lang}: ${part}`);
       assert.doesNotMatch(step, /MAKER|YEAR|DONE|DATE|CHECKED|undefined|null/, profile.id);
     }
   }
@@ -34,8 +38,12 @@ test('the maker is read from the start of a typed name', () => {
     ['2018 Toyota Prius', 'Toyota'], ['TOYOTA86', 'Toyota'], ['Lexus RX', 'Lexus'], ['レクサスRX', 'Lexus'], ['ニッサン ノート', 'Nissan'], ['Suzuki Wagon R MH23S', 'Suzuki'],
     ['三菱 デリカミニ', 'Mitsubishi'], ['三菱ふそう キャンター', 'Mitsubishi Fuso'], ['Mitsubishi Fuso Canter', 'Mitsubishi Fuso'], ['いすず ビッグホーン', 'Isuzu'], ['ベンツ C200', 'Mercedes-Benz'],
     ['mercedes benz C200', 'Mercedes-Benz'], ['ＢＭＷ 320i', 'BMW'], ['VW ゴルフ', 'Volkswagen'], ['Volkswagen Golf', 'Volkswagen'],
+    ['  トヨタ ヤリス', 'Toyota'], ['昭和63年式 トヨタ カローラ', 'Toyota'], ['S63年 トヨタ カローラ', 'Toyota'], ['令和元年式の日産 リーフ', 'Nissan'], ['2015年製 ホンダ フィット', 'Honda'], ['1998年型 スバル フォレスター', 'Subaru'],
+    // Fuso with a space, a hyphen, a dot or in other letters is not Mitsubishi.
+    ['三菱 ふそう キャンター', 'Mitsubishi Fuso'], ['三菱・ふそう ファイター', 'Mitsubishi Fuso'], ['三菱FUSO', 'Mitsubishi Fuso'], ['三菱 フソウ', 'Mitsubishi Fuso'], ['Mitsubishi-Fuso Canter', 'Mitsubishi Fuso'], ['Mitsubishi  Fuso', 'Mitsubishi Fuso'], ['メルセデスベンツ C200', 'Mercedes-Benz'],
     // No maker, no known maker or not at the start: better the way to all lookups than a wrong one.
-    ['カローラ', null], ['S660', null], ['Hinode', null], ['Tesla Model 3', null], ['デリカミニ', null], ['中古のトヨタ', null], ['', null], [undefined, null],
+    ['日産ディーゼル クオン', null], ['Nissan Diesel Quon', null], ['日産 ディーゼル', null], ['BMW MINI クーパー', null], ['BMWミニ', null], ['三菱 キャンター', null], ['Mitsubishi Canter', null], ['Mercedes Smart', null],
+    ['H30 トヨタ', null], ['カローラ', null], ['S660', null], ['Hinode', null], ['Tesla Model 3', null], ['デリカミニ', null], ['中古のトヨタ', null], ['', null], [undefined, null],
   ]) assert.equal(makerOf(data, name), maker, String(name));
 });
 
@@ -54,26 +62,32 @@ test('a car without a profile gets the lookup of the typed maker, or else the tw
 });
 
 test('the answer is explained as the maker gives it', () => {
-  const [answer] = typed('ホンダ フィット').lookup.notes;
+  const [answer] = typed('ホンダ フィット', 'ja', {}, having('Honda', { done: '実施済', campaigns: '2017-05' })).lookup.notes;
   assert.equal(answer, 'リコール・改善対策と、2017年以降のサービスキャンペーンが分かります。「実施済」なら修理は終わっています。何も出なくても、リコールがない証明にはなりません（番号の打ち間違いでも同じ結果になることがあります）。');
-  assert.match(typed('マツダ CX-5').lookup.notes[0], /「実施済み」なら/);
+  assert.match(typed('マツダ CX-5', 'ja', {}, having('Mazda', { done: '実施済み', campaigns: '2003-08' })).lookup.notes[0], /「実施済み」なら/);
   // BMW and Mercedes-Benz list only what is open: their pages have no word for a finished repair.
-  for (const name of ['BMW 320i', 'ベンツ C200']) {
-    const { notes, phone } = typed(name).lookup;
-    assert.equal(notes[0], texts.ja.open_only + texts.ja.nothing);
-    assert.equal(phone?.number ?? null, makers[makerOf(data, name)].phone);
+  for (const [name, maker, number] of [['BMW 320i', 'BMW', '0120-954-018'], ['ベンツ C200', 'Mercedes-Benz', null]]) for (const lang of ['ja', 'en']) {
+    const { notes, phone } = typed(name, lang, {}, having(maker, { done: null, campaigns: null, phone: number })).lookup;
+    assert.equal(notes[0], texts[lang].open_only + (lang === 'ja' ? '' : ' ') + texts[lang].nothing);
+    assert.equal(phone?.number ?? null, number);
   }
+  // Without a known maker the page behind the link can be one of a maker that has the word.
+  assert.equal(typed('').lookup.notes[0], texts.ja.done.replace('DONE', '実施済') + texts.ja.nothing);
   // A lookup that is out of service: no word about its answers, but the phone number and a dealer.
-  const golf = typed('VW Golf', 'en').lookup;
+  const closed = having('Volkswagen', { suspended: '2026-10-21', checked: '2026-12-23', phone: '0120-993-199' });
+  const golf = typed('VW Golf', 'en', {}, closed).lookup;
   assert.equal(golf.notes[0], 'This lookup has been out of service since 2026-10-21 (as of 2026-12-23). Ask by phone or at a dealer.');
   assert.equal(golf.phone.number, '0120-993-199');
-  assert.match(typed('VW ゴルフ').lookup.notes[0], /2026年10月21日から止まっています（2026年12月23日確認）/);
+  assert.match(typed('VW ゴルフ', 'ja', {}, closed).lookup.notes[0], /2026年10月21日から止まっています（2026年12月23日確認）/);
 });
 
 test('an English reader gets the English lookup where the maker has one', () => {
-  assert.deepEqual(brief({ vehicle: 'serena' }, 'en').lookup.links, [{ label: 'Nissan recall lookup for cars sold in Japan (in English)', url: 'https://www.nissan.co.jp/RECALL/search_en.html' }]);
-  assert.deepEqual(brief({ vehicle: 'serena' }).lookup.links, [{ label: '日産のリコール対象検索', url: 'https://www.nissan.co.jp/RECALL/search.html' }]);
-  assert.equal(brief({ vehicle: 'nbox' }, 'en').lookup.links[0].label, 'Honda recall lookup for cars sold in Japan (in Japanese)');
+  const own = having('Nissan', { url: 'https://nissan.example/ja', url_en: 'https://nissan.example/en' });
+  assert.deepEqual(brief({ vehicle: 'serena' }, 'en', own).lookup.links, [{ label: 'Nissan recall lookup for cars sold in Japan (in English)', url: 'https://nissan.example/en' }]);
+  assert.deepEqual(brief({ vehicle: 'serena' }, 'ja', own).lookup.links, [{ label: '日産のリコール対象検索', url: 'https://nissan.example/ja' }]);
+  assert.equal(brief({ vehicle: 'nbox' }, 'en', having('Honda', { url_en: undefined })).lookup.links[0].label, 'Honda recall lookup for cars sold in Japan (in Japanese)');
+  // The typed name stays in the form when a reader then chooses a car from the list.
+  assert.equal(brief({ vehicle: 'nbox', vehicleName: 'トヨタ ヤリス' }).lookup.links[0].url, makers.Honda.url);
 });
 
 test('Japanese lookups are left out only for a car from another market', () => {
