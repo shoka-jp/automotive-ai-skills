@@ -1,6 +1,6 @@
 # Vehicle Maintenance Planner(車両整備計画アシスタント)
 
-[English](./README.md) | **日本語**
+[English](./README.md) | **日本語** | [Español](./README.es.md)
 
 車種・走行距離・気候・使い方に合わせた予防整備スケジュールを作成・管理するAIスキルです。
 
