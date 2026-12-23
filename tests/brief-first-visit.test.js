@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
-import { makeBrief, makerOf, messages, selectReferences } from '../assets/js/brief-core.js';
+import { detailsFor, makeBrief, makerOf, messages, selectReferences } from '../assets/js/brief-core.js';
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 const data = JSON.parse(read('assets/data/vehicle-brief.json'));
@@ -24,6 +24,14 @@ test('a typed name leads to the car in the list, however it is written', () => {
     ['ホンダ N-BOX JF5', 'nbox-jf5'], ['ヴォクシー ZRR80', 'voxy-noah-esquire-80'], ['DBA-GK3', 'fit-gk-gp'], ['N-BOX JF3-1234567', 'nbox'],
     // Another car: a longer name, another maker, a year before or after the listed ones, a number that is a year.
     ['GR86'], ['マツダ CX-50'], ['スバル レガシィ ツーリングワゴン'], ['ホンダ N-BOX 2012年'], ['マツダ RX-8 2020'], ['86年式 カローラ'], ['1986 Toyota Corolla'], ['Outfitter'], ['notebook'],
+    // Another car whose name contains a listed one.
+    ['フィットシャトル 2014年'], ['Honda Fit Shuttle 2014'], ['プリウスα 2016'], ['Toyota Prius Alpha 2016'], ['プリウスPHV 2018'], ['N-BOX SLASH 2018'], ['N-BOXスラッシュ'], ['Ｎ－ＢＯＸ＋'], ['フリードスパイク 2016'],
+    ['タントエグゼ 2013'], ['デイズ ルークス 2019'], ['ノート オーラ'], ['ワゴンRスマイル'], ['タウンエースノア'], ['インプレッサ WRX STI'],
+    // Another generation: a full code in the name that no car of the list has. The code of the Camry is no Subaru XV.
+    ['フィット GE6 2013年'], ['ホンダ N-BOX JF1'], ['ワゴンR MH34S 2012'], ['プリウス ZVW30'], ['ヴォクシー ZRR70G'], ['CX-5 KE5FW 2014'], ['フォレスター SK9 2019'], ['スバル インプレッサ GK3'], ['カムリ XV50'],
+    ['日産 ノート E12 2018', 'note-e12-epower'], ['マツダ CX5 2013', 'cx5'], ['セレナ C27 2018', 'serena-c27-epower'], ['フィット 13G 2015', 'fit-gk-gp'], ['H27 フィット', 'fit-gk-gp'],
+    // The first and the last year of the N-BOX JF3 in Japanese years: 2017 and 2023, and 2024 as the year of registration.
+    ['N-BOX 平成28年'], ['N-BOX 平成29年', 'nbox'], ['N-BOX 令和6年', 'nbox', 'nbox-jf5'], ['N-BOX 令和7年', 'nbox-jf5'],
     ['トヨタ カローラ 2020年式'], ['Tesla Model 3'], ['三菱 デリカミニ'], ['ダイハツ ハスラー'], [''], ['2019年'], [undefined],
   ]) assert.deepEqual(listed(name), ids, String(name));
 });
@@ -52,6 +60,13 @@ test('a code without its last letters is enough to be told where the car stands'
   // The year of registration: a car of 2024 can have been built in 2023.
   assert.deepEqual(listed('ホンダ N-BOX', { year: '2024' }), ['nbox', 'nbox-jf5']);
   assert.deepEqual(listed('ホンダ N-BOX', { year: '2025' }), ['nbox-jf5']);
+});
+
+test('whoever takes over a suggested car keeps the code and the year of the typed name', () => {
+  const nbox = data.profiles.find(p => p.id === 'nbox');
+  for (const [name, more, code, year] of [['ホンダ N-BOX JF3 2019年', {}, 'JF3', '2019'], ['N-BOX 6BA-JF4 令和元年', {}, 'JF4', '2019'], ['ホンダ N-BOX 2019年', { code: 'jf4', year: '2020' }, 'JF4', '2020'], ['ホンダ N-BOX', {}, '', '']]) {
+    assert.deepEqual(detailsFor(nbox, typed(name, more)), { code, year }, name);
+  }
 });
 
 test('the checklist names the car of the list first, with its build years and its page, and chooses nothing', () => {
