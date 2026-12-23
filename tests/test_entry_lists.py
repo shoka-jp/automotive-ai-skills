@@ -166,15 +166,27 @@ class Files(unittest.TestCase):
 
     def test_a_table_never_shows_fewer_years_than_the_page_of_a_car(self):
         # An older car can have got an affected spare part. Then the page of the car covers more years than the index names first.
-        def built(windows=None, years=(2010, 2020)):
+        def built(windows=None, years=(2010, 2020)):  # without the line of the model codes
             profile = {'id': 'one', 'variants': [{'code': 'AA1', 'years': list(years)}], 'entry_ids': ['pump'], **({'entry_windows': {'pump': windows}} if windows else {})}
             with library(entries()) as root:
                 text = lists.files({**BUNDLE, 'profiles': [profile]}, root)
             rows = [[line.split(' | ')[0] for line in text['data/known-issues/' + name].split('\n') if 'pump' in line][0] for name in ('README.md', 'README.ja.md')]
-            return rows[0].split(', built ')[1], rows[1].split('レイ、')[1]
+            return rows[0].split(', built ')[1].split('<br>')[0], rows[1].split('レイ、')[1].split('<br>')[0]
         self.assertEqual(built([{'code': 'AA1', 'years': [2017, 2017]}, {'code': 'BB1', 'years': [2019, 2020]}]), ('2017 and 2019–2020', '2017、2019〜2020年製'))
         self.assertEqual(built([{'code': 'AA1', 'years': [2013, 2014]}, {'code': 'BB1', 'years': [2016, 2016]}]), ('2013–2014, 2016–2017 and 2019–2020', '2013〜2014、2016〜2017、2019〜2020年製'))
         self.assertEqual(built(), ('2010–2020', '2010〜2020年製'), 'without windows it covers the whole profile')
+
+    def test_the_model_codes_stand_in_a_second_line(self):
+        # People search the page for the code on their registration certificate, and the title of an entry often names only the car.
+        def cells(codes, windows=None):
+            profile = {'id': 'one', 'variants': [{'code': code, 'years': [2012, 2016]} for code in codes], 'entry_ids': ['abs'], **({'entry_windows': {'abs': windows}} if windows else {})}
+            with library(entries()) as root:
+                text = lists.files({**BUNDLE, 'profiles': [profile]}, root)
+            return [next(line.split(' | ')[0] for line in text['data/known-issues/' + name].split('\n') if '(./abs' in line) for name in ('README.md', 'README.ja.md')]
+        self.assertEqual(cells(['AA1', 'AA2', 'AA3']), ['| One AA1/<wbr>AA2, built 2012–2016<br>AA1, AA2, AA3', '| ワン AA1/<wbr>AA2、2012〜2016年製<br>AA1, AA2, AA3'])
+        self.assertEqual(cells(['AA1', 'AA2', 'AA3'], [{'code': 'AA3', 'years': [2012, 2016]}])[0], '| One AA1/<wbr>AA2, built 2012–2016<br>AA3', 'only the codes of this notice')
+        self.assertEqual(cells(['AA2', 'AA1'])[0], '| One AA1/<wbr>AA2, built 2012–2016', 'the title names them all')
+        self.assertEqual(cells(['A1'])[0], '| One AA1/<wbr>AA2, built 2012–2016<br>A1', 'a part of another code is not enough')
 
     def test_a_page_without_its_place_stops_with_the_name_of_the_file(self):
         for name, text in (('data/known-issues/README.ja.md', '# Title\n' + lists.START), ('data/known-issues/README.md', '# Title\n' + lists.END),

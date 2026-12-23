@@ -34,13 +34,15 @@ def build_years(entry):
 
 
 def covered(profiles):
-    """{entry: the years that the pages of its cars show}. They can be more than the index names, for example when an
-    older car can have got an affected spare part."""
+    """{entry: (years, codes)} as the pages of its cars show them. The years can be more than the index names, for example
+    when an older car can have got an affected spare part."""
     found = {}
     for profile in profiles:
         for key in profile['entry_ids']:
+            years, codes = found.setdefault(key, (set(), []))
             for row in profile.get('entry_windows', {}).get(key) or profile['variants']:
-                found.setdefault(key, set()).update(range(row['years'][0], row['years'][1] + 1))
+                years.update(range(row['years'][0], row['years'][1] + 1))
+                codes += [row['code']] if row['code'] not in codes else []
     return found
 
 
@@ -58,6 +60,14 @@ def built(entry, cars, lang):
     if ja:
         return f"{cars}、{'、'.join(shown)}年製"
     return f"{cars}, built {' and '.join(filter(None, [', '.join(shown[:-1]), shown[-1]]))}"
+
+
+def with_codes(entry, cars):
+    """The model codes in a second line, because they stand on the registration certificate and people search the page for
+    them. A title that names every code needs no second line."""
+    codes = entry.get('codes', [])
+    named = set(re.findall(r'\w+', cars))
+    return cars if named.issuperset(codes) else f"{cars}<br>{', '.join(codes)}"
 
 
 def newest_first(entry):
@@ -88,7 +98,7 @@ def table_row(entry, maker, lang):
     cars, event = split_title(entry['headings'][lang], ISSUES + entry['files'][lang])
     cars, files = cars.removeprefix(maker_name(maker, lang) + ' '), entry['files']
     # A list of codes can break after each slash. In one piece it leaves the other column no room on a phone.
-    shown = re.sub(r'(?<=\w)/(?=\w)', '/<wbr>', built(entry, cars, lang))
+    shown = with_codes(entry, re.sub(r'(?<=\w)/(?=\w)', '/<wbr>', built(entry, cars, lang)))
     colon, other = ('：', f"([EN](./{files['en']}))") if lang == 'ja' else (': ', f" ([日本語](./{files['ja']}))")
     return cars, f'| {shown} | {notice(entry, lang)}{colon}[{event}](./{files[lang]}){other} |'
 
@@ -129,10 +139,10 @@ def with_counts(text, counts, name):
 
 def files(bundle, root=ROOT):
     """{path: text} of the lists and the quality pages as they should be."""
-    issues, wanted, years = root / ISSUES, {}, covered(bundle['profiles'])
+    issues, wanted, shown = root / ISSUES, {}, covered(bundle['profiles'])
     entries = yaml.safe_load((issues / 'index.yaml').read_text(encoding='utf-8'))['entries']
     for entry in entries:
-        entry['covered'] = years.get(entry['id'], set())
+        entry['covered'], entry['codes'] = shown.get(entry['id'], (set(), []))
         entry['headings'] = {lang: (issues / name).read_text(encoding='utf-8').split('\n')[0].removeprefix('# ') for lang, name in entry['files'].items()}
     counts = {'library': bundle['library_entry_count'], 'reviewed': len(bundle['entries']), 'profiles': len(bundle['profiles'])}
     for lang, name in LISTS.items():
