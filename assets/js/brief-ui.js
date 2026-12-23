@@ -19,7 +19,6 @@ let current;
 let checklistWithoutNotes;
 let sample = false; // the form holds a made-up example
 let marketStated = false; // by the reader or by the link; until then the market follows the car
-let pressed = false; // the address got its card when somebody pressed a line, so that the list is one step back
 const t = (en, jp) => ja ? jp : en;
 const element = (tag, text, className) => {
   const node = document.createElement(tag);
@@ -249,8 +248,8 @@ function toggle(id, event) {
   event.preventDefault();
   if (!isClosed(id)) { closeCard(id); return; }
   fold(id, false);
-  if (location.hash) history.replaceState(null, '', '#' + id);
-  else { history.pushState(null, '', '#' + id); pressed = true; }
+  // `list`: the list without a card is one step back. The browser keeps this also when the page is loaded again and for “Forward”.
+  if (location.hash) history.replaceState(history.state, '', '#' + id); else history.pushState({ list: true }, '', '#' + id);
   // At the lower edge of the screen nobody would see that something has opened.
   if (foldOf(id).getBoundingClientRect().top > innerHeight - 120) lineOf(id).scrollIntoView({ block: 'center' });
 }
@@ -258,13 +257,12 @@ function closeCard(id) {
   fold(id, true);
   toLine(id);
   if (location.hash !== '#' + id) return;
-  if (pressed) history.back(); else history.replaceState(null, '', location.pathname + location.search);
+  if (history.state?.list) history.back(); else history.replaceState(null, '', location.pathname + location.search);
 }
 addEventListener('hashchange', event => {
   const left = new URL(event.oldURL).hash.slice(1), id = location.hash.slice(1);
   if (id && isClosed(id)) showCard(id);
   if (id || !lineOf(left)) return;
-  pressed = false;
   fold(left, true);
   toLine(left);
 });
@@ -440,6 +438,13 @@ for (const other of document.querySelectorAll('a[hreflang][href*="vehicle-brief"
   const values = data && !sample ? input() : null;
   other.search = values ? new URL(shareURL(data, values)).search : '';
   other.hash = values?.chosen && values.vehicle ? new URLSearchParams({ code: values.code, year: values.year }).toString() : '';
+});
+// The menu names this page with the words of the button below the form, which is out of sight at first. There it would load the page again and
+// lose everything, so it does what the button does. Without the data the page needs to be loaded again.
+for (const own of document.querySelectorAll('.shell-nav a')) if (own.pathname === location.pathname) own.addEventListener('click', event => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || $('generate').disabled) return;
+  event.preventDefault();
+  generate();
 });
 function clear() {
   form.reset(); variants(); current = null; checklistWithoutNotes = undefined; sample = marketStated = false;

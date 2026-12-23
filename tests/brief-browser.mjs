@@ -410,6 +410,17 @@ try {
       await visit.locator('.doc-langs a[aria-current]').tap();
       await visit.waitForTimeout(200);
       assert.deepEqual(await visit.evaluate(() => [window.stays, document.getElementById('result').hidden]), [true, false]);
+      // The menu has the words of the button below the form. A tap there makes the checklist, or asks for the car, and loses nothing.
+      const menu = visit.locator(`.shell-nav a[href$="vehicle-brief${ja ? '.ja' : ''}.html"]`);
+      await visit.fill('#concern', 'typed by the reader');
+      assert.equal(await visit.locator('#result').isVisible(), false);
+      await menu.tap();
+      await visit.locator('#result').waitFor({ state: 'visible' });
+      assert.deepEqual(await visit.evaluate(() => [window.stays, document.getElementById('concern').value]), [true, 'typed by the reader']);
+      await visit.tap('#clear-inputs');
+      await menu.tap();
+      assert.deepEqual(await visit.evaluate(() => [window.stays, document.activeElement.id, document.getElementById('result').hidden]), [true, 'vehicle', true]);
+      await visit.selectOption('#vehicle', 'prius-50');
       await visit.selectOption('#vehicle', 'other');
       assert.equal(await visit.locator('#market').inputValue(), 'unknown', 'a car that is not listed can come from anywhere');
       await visit.selectOption('#market', 'other');
@@ -715,6 +726,24 @@ try {
       await atLine(3);
       await shows('closed again');
       assert.match(own.url(), /market=Japan$/, 'without the card, so that it stays closed when the page is loaded again');
+      // “Forward” and a reload do not forget that the list is one step back: a card that is closed leaves no second copy of the page there.
+      await open(car);
+      await lines.nth(1).tap();
+      await atLine(1, 1);
+      await own.goBack();
+      await atLine(1);
+      await own.goForward();
+      await own.waitForFunction(() => location.hash);
+      await own.reload();
+      await own.locator('#result').waitFor({ state: 'visible' });
+      await shows('loaded again', 1);
+      await lines.nth(3).tap(); // a second card takes over the step of the first one
+      await atLine(3, 3);
+      await closers.last().tap();
+      await atLine(3);
+      await shows('the first one stays', 1);
+      await own.goBack();
+      await own.waitForURL('about:blank', { timeout: 5000 });
       // A single one is closed too: its advice stands below the line anyway, and the questions come sooner.
       const single = data.profiles.map(({ id }) => id).find(id => selectReferences(data, { vehicle: id, market: 'Japan', chosen: true }).references.length === 1);
       await open(single);
