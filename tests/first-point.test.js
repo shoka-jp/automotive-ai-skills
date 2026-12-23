@@ -7,7 +7,8 @@ import { readFileSync } from 'node:fs';
 const data = JSON.parse(readFileSync(new URL('../assets/data/vehicle-brief.json', import.meta.url), 'utf8'));
 const makers = { Toyota: 'トヨタ', Nissan: '日産', Honda: 'ホンダ', Mazda: 'マツダ', Subaru: 'スバル', Suzuki: 'スズキ', Mitsubishi: '三菱自動車', Daihatsu: 'ダイハツ' };
 const first = entry => ({ en: entry.localized.en.checks[0], ja: entry.localized.ja.checks[0] });
-// Not about a notice, so there is no number to look up.
+// Not about a notice, so there is no number to look up. A warranty extension is in no lookup either: if no recall concerns the same
+// part, it belongs here too, with its reason.
 const others = { 'honda-rk-stepwgn-cvt-judder': 'about the specification of the car: which gearbox it has decides the rest' };
 const notices = Object.entries(data.entries).filter(([id]) => !others[id]);
 
@@ -19,14 +20,14 @@ test('the first point does not begin with "First,", because no second one follow
   }
 });
 test('the first step is the lookup of the maker with the chassis number, in the same words for every car', () => {
-  for (const id of Object.keys(others)) assert.equal(data.entries[id]?.evidence_type, 'manufacturer_specification', id);
+  for (const id of Object.keys(others)) assert.match(data.entries[id]?.evidence_type ?? '', /^(?:manufacturer_specification|warranty_extension)$/, id);
   for (const [id, entry] of notices) {
     const { en, ja } = first(entry);
     // Only what comes before it, such as "Before any test drive", and the maker differ.
-    const [, enMaker] = en.match(/^(?:(?:Before|Whatever) [^,.]+, e|E)nter the chassis number in ((?:[A-Z][a-z]+'s|the maker's) recall lookup(?: \([^)]+\))?)(?:\.| and (?:look for|read))/) ?? [];
+    const [, enMaker] = en.match(/^(?:(?:Before|Whatever) [^,.]+, e|E)nter the chassis number in ((?:[A-Z][\w-]*'s|the maker's) recall lookup(?: \([^)]+\))?)(?:\.| and (?:look for|read))/) ?? [];
     const [, jaMaker] = ja.match(/^(?:[^、。]+、)?((?:[^、。（]+)(?:（[^）]+）)?のリコール対象検索(?:（[^）]+）)?)に車台番号を入力(?:し、|する。)/) ?? [];
-    assert.ok(enMaker, `${id}: ${en}`);
-    assert.ok(jaMaker, `${id}: ${ja}`);
+    assert.ok(enMaker, `${id}: begin with "Enter the chassis number in <Maker>'s recall lookup and look for recall <number>.", not with "${en}"`);
+    assert.ok(jaMaker, `${id}: 「<メーカー>のリコール対象検索に車台番号を入力し、リコール<番号>を探す。」で始める。今は「${ja}」`);
     const named = Object.keys(makers).filter(name => enMaker.includes(name));
     assert.deepEqual(Object.keys(makers).filter(name => jaMaker.includes(makers[name])), named, `${id}: the same makers in both languages`);
     for (const { label, entry_ids: ids } of data.profiles) {
@@ -43,12 +44,23 @@ test('the first point says what to look for: every number of the entry, or the d
     const { en, ja } = first(entry);
     assert.deepEqual(listed(en), listed(ja), `${id}: the same numbers in both languages`);
     if (entry.evidence_type === 'service_campaign') {
-      const [, year, month, day] = en.match(/look for the service campaign \(サービスキャンペーン\) that began on (\d+)-0?(\d+)-0?(\d+)\./) ?? [];
-      assert.ok(year && ja.includes(`${year}年${month}月${day}日に始まった「サービスキャンペーン」を探す`), id);
+      const [, date, year, month, day] = en.match(/look for the service campaign \(サービスキャンペーン\) that began on ((\d+)-0?(\d+)-0?(\d+))\./) ?? [];
+      assert.ok(year && ja.includes(`${year}年${month}月${day}日に始まった「サービスキャンペーン」を探す`), `${id}: name the campaign by its first day, "look for the service campaign (サービスキャンペーン) that began on 2025-06-20." and 「2025年6月20日に始まった「サービスキャンペーン」を探す」`);
+      assert.ok(entry.localized.en.scope.includes(date), `${id}: the scope has no campaign of ${date}`);
     }
-    if (/for each recall number/.test(en) && /届出番号ごとに/.test(ja)) continue;
+    // Who asks for recalls only misses an improvement measure.
+    const measure = entry.campaign_ids.some(number => number.startsWith('改-'));
+    assert.deepEqual([/\blook for improvement measure \d/i.test(en), /改善対策\d/.test(ja)], [measure, measure], `${id}: recall or improvement measure`);
     for (const number of entry.campaign_ids) {
       if (!later[id]?.includes(number)) assert.ok(listed(en).includes(number.replace('改-', '')), `${id}: ${number}`);
     }
+  }
+});
+test('the first point does not take "done" for the end where a car may have had only an interim repair', () => {
+  // A new program, a heat shield, added software, a cable tie: no maker says how its lookup shows a car with only this step.
+  for (const id of ['honda-n-series-egr-pipe', 'nissan-serena-c26-eco-motor-bearing', 'honda-brake-operating-simulator', 'honda-stepwgn-nbox-plus-tailgate-stay']) {
+    const { en, ja } = first(data.entries[id]);
+    assert.match(en, /"実施済" \(done\)\. .*\beven then\b/, id);
+    assert.match(ja, /「実施済」と表示される。.*それでも/, id);
   }
 });
