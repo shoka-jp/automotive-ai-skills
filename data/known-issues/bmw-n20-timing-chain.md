@@ -2,16 +2,16 @@
 
 **English** | [日本語](./bmw-n20-timing-chain.ja.md)
 
+## The issue
+
+This fault can destroy the engine. The plastic timing chain guides and the oil pump drive chain module can wear and break well before the engine's expected life. Fragments and a slack or derailed chain can cause loss of oil pressure or valve-to-piston contact — either outcome is typically a complete engine failure.
+
 ## Scope
 
 - **Vehicles:** BMW F30 320i/328i, F10 528i, E84 X1 28i, F25 X3 28i and other N20/N26-powered models
 - **Engines/components:** N20B20 and N26B20 2.0L turbo four — timing chain guides and oil pump drive chain module
 - **Production window:** Engines built roughly 2011 to early 2015; BMW revised the chain module around 01/2015 (verify an individual car by production date and any documented repair)
 - **Markets:** Global; a US class-action settlement extended coverage for some owners — other markets vary
-
-## The issue
-
-The plastic timing chain guides and the oil pump drive chain module can wear and break well before the engine's expected life. Fragments and a slack or derailed chain can cause loss of oil pressure or valve-to-piston contact — either outcome is typically a complete engine failure.
 
 ## Symptoms an owner can detect
 

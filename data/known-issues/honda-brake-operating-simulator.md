@@ -2,13 +2,6 @@
 
 **English** | [日本語](./honda-brake-operating-simulator.ja.md)
 
-## Scope
-
-- **Vehicles:** Honda's improvement measure 683 (改善対策 683, filed 2023-12-08) covers 525,568 cars. Among them are the hybrids Fit GP5/GP6, Freed and Freed+ GB7/GB8, Vezel RU3/RU4 and Step WGN RP5. It also lists the Fit GR3/GR4/GR6/GR8, Vezel RV5/RV6, Shuttle, Odyssey, CR-V, Insight, Grace, Jade, Accord CR7, Honda e and Clarity. Measure 684, filed on the same day, is for the Accord CV3 (6,625 cars). Measure 693 (filed 2024-06-13) is for 6,391 spare parts for all these models, and for one Freed+.
-- **Engines/components:** The brake operating simulator, a part of the electric servo brake system, with the pressure sensor inside it.
-- **Production window:** Measure 683: 2018-07-02 to 2022-03-01. Within it, Fit GP5/GP6 2018-07-05 to 2019-09-30, Freed GB7/GB8 2018-07-02 to 2022-02-04, Vezel RU3/RU4 2018-07-02 to 2021-02-15, Step WGN RP5 2018-07-04 to 2021-12-27. Measure 684: 2019-12-18 to 2022-09-15. The spare parts of measure 693 were shipped from 2018-11-08 to 2024-04-26 and may sit in an older car; the one Freed+ was built on 2018-02-14. Honda notes that the chassis ranges of measure 683 include some cars that are not covered.
-- **Markets:** Japan. The versions without the hybrid system have no row: Fit GK3–GK6, Freed GB5/GB6, Vezel RU1/RU2 and Step WGN RP1–RP4.
-
 ## The issue
 
 The brake pedal may need more force than usual. A warning light then comes on as well, because the car has switched to a safety mode (fail-safe). It does this when a pressure sensor in the brakes reports wrong values. That sensor is inside the brake operating simulator. Oil from the assembly of this part can have got into the sensor, and a resistor there corrodes while the car is in use.
@@ -18,6 +11,13 @@ These notices are improvement measures (改善対策), not recalls. Such a notic
 Measure 661 (filed 2023-03-31) was the first notice for this part; for the Accord CV3 it was measure 662 (filed 2023-03-31, 7,050 cars). Dealers then checked the sensor and replaced the part only if its reading was outside the limit. Later Honda found another cause and filed measures 683 and 684, under which every covered car gets an improved part. So the check under measure 661 or 662 does not settle the matter. Measure 693 followed because Honda had not picked out everything that belonged in 683 and 684.
 
 Honda says that supplying the improved part takes time. Until then, owners who want it can have software added. The display then shows a message when the car needs an inspection. This is a warning, not a repair.
+
+## Scope
+
+- **Vehicles:** Honda's improvement measure 683 (改善対策 683, filed 2023-12-08) covers 525,568 cars. Among them are the hybrids Fit GP5/GP6, Freed and Freed+ GB7/GB8, Vezel RU3/RU4 and Step WGN RP5. It also lists the Fit GR3/GR4/GR6/GR8, Vezel RV5/RV6, Shuttle, Odyssey, CR-V, Insight, Grace, Jade, Accord CR7, Honda e and Clarity. Measure 684, filed on the same day, is for the Accord CV3 (6,625 cars). Measure 693 (filed 2024-06-13) is for 6,391 spare parts for all these models, and for one Freed+.
+- **Engines/components:** The brake operating simulator, a part of the electric servo brake system, with the pressure sensor inside it.
+- **Production window:** Measure 683: 2018-07-02 to 2022-03-01. Within it, Fit GP5/GP6 2018-07-05 to 2019-09-30, Freed GB7/GB8 2018-07-02 to 2022-02-04, Vezel RU3/RU4 2018-07-02 to 2021-02-15, Step WGN RP5 2018-07-04 to 2021-12-27. Measure 684: 2019-12-18 to 2022-09-15. The spare parts of measure 693 were shipped from 2018-11-08 to 2024-04-26 and may sit in an older car; the one Freed+ was built on 2018-02-14. Honda notes that the chassis ranges of measure 683 include some cars that are not covered.
+- **Markets:** Japan. The versions without the hybrid system have no row: Fit GK3–GK6, Freed GB5/GB6, Vezel RU1/RU2 and Step WGN RP1–RP4.
 
 ## Symptoms an owner can detect
 

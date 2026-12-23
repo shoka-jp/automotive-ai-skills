@@ -302,6 +302,24 @@ class RepositoryCheck(unittest.TestCase):
             validate_repo.check_known_issues_index()
         self.assertEqual(errors, ['data/known-issues/lost.md: entry file not registered in index.yaml'])
 
+    def test_the_problem_stands_before_the_scope(self):
+        # Right below the title a reader first needs what can happen. Which cars and dates are covered comes after it.
+        def errors(en, ja):
+            with library(entries()[-1:]) as root, mock.patch.object(validate_repo, 'ERRORS', []) as errors, mock.patch.object(validate_repo, 'ROOT', root):
+                for name in ('abs.md', 'abs.ja.md', 'TEMPLATE.md', 'TEMPLATE.ja.md'):
+                    sections = ''.join(f'{heading}\n\nText.\n\n' for heading in (ja if '.ja' in name else en))
+                    (root / 'data/known-issues' / name).write_text('# Title\n\nA line below the title.\n\n' + sections, encoding='utf-8')
+                validate_repo.check_problem_first()
+            return errors
+        self.assertEqual(errors(['## The issue', '## Scope'], ['## 問題の内容', '## 対象範囲']), [])
+        found = errors(['## Scope', '## The issue'], ['## 対象範囲', '## 問題の内容'])
+        self.assertEqual([error.split(':')[0] for error in found], [f'data/known-issues/{name}' for name in ('TEMPLATE.ja.md', 'TEMPLATE.md', 'abs.ja.md', 'abs.md')])
+        self.assertIn('begin with the section "## 問題の内容", not with "## 対象範囲"', found[0])
+        self.assertIn('begin with the section "## The issue", not with "## Scope"', found[1])
+        # A misspelled heading must not hide the order: no other check reads the headings of a community entry.
+        for en, ja in ((['## Scope', '## The Issue'], ['## 対象範囲', '## 問題']), (['## The issue '], ['## 問題の内容 ']), ([], [])):
+            self.assertEqual(len(errors(en, ja)), 4, (en, ja))
+
     def test_marks_of_a_merge_conflict_are_found_in_every_text(self):
         with tempfile.TemporaryDirectory() as folder, mock.patch.object(validate_repo, 'ERRORS', []) as errors, mock.patch.object(validate_repo, 'ROOT', Path(folder)):
             subprocess.run(['git', 'init', '-q', folder], check=True)

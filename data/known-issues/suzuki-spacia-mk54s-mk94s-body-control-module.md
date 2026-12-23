@@ -2,16 +2,16 @@
 
 **English** | [日本語](./suzuki-spacia-mk54s-mk94s-body-control-module.ja.md)
 
+## The issue
+
+In the worst case the engine cannot be started. Because of an inadequate manufacturing process, the internal circuit of some body control modules, which control the vehicle's power supply, is damaged. With continued use the module may stop starting up.
+
 ## Scope
 
 - **Vehicles:** Suzuki rows in recall 5635: Spacia 4AA-MK54S (chassis MK54S-145741 to MK54S-147743) and Spacia 5AA-MK94S (chassis MK94S-235672 to MK94S-244920).
 - **Engines/components:** Electrical system: the body control module that controls the vehicle's power supply.
 - **Production window:** December 2024 builds only. MK54S: 2024-12-02 to 2024-12-18 (1,745 vehicles). MK94S: 2024-12-02 to 2024-12-27 (4,494 vehicles). The notices say a chassis range can include vehicles that are not covered, so use the chassis lookup, not the build date alone.
 - **Markets:** Japan. The same MLIT notification also lists Mazda-badged Flair Wagon rows (4AA-MM54S and 5AA-MM94S), which this entry does not cover. Other Spacia types and build dates are not in these rows.
-
-## The issue
-
-Because of an inadequate manufacturing process, the internal circuit of some body control modules, which control the vehicle's power supply, is damaged. With continued use the module may stop starting up, and in the worst case the engine cannot be started.
 
 ## Symptoms an owner can detect
 

@@ -2,16 +2,16 @@
 
 **English** | [日本語](./subaru-e-boxer-belt-tensioner.ja.md)
 
+## The issue
+
+The worst outcome is an engine that stops and will not start again. It begins at the tensioner that keeps the accessory belt tight. Subaru says that its design was not examined well enough: its components are too weak for the pull of the belt when the engine is started, so it can break. The same belt turns the water pump. If the car is driven on and the belt comes off, the pump stops, and that is when the coolant temperature warning light comes on.
+
 ## Scope
 
 - **Vehicles:** All rows in recall 5910 are Subaru cars with the e-BOXER hybrid system: Forester 5AA-SKE (67,937 vehicles); Crosstrek 5AA-GUE (42,345) and 5AA-GUD (19,558); Impreza 5AA-GUE (8,382), 5AA-GUD (7,470) and 5AA-GTE (4,260); XV 5AA-GTE (28,055). Total 178,007 (4 types, 4 models). A second list names 1,651 older cars that may have been fitted with an affected tensioner as a replacement part: Forester 5AA-SKE (1,111) and XV 5AA-GTE (540).
 - **Engines/components:** Engine: the tensioner of the accessory belt.
 - **Production window:** 2020-06-12 to 2026-09-21 overall. Listed subranges: Forester SKE 2020-06-12 to 2025-06-02; Crosstrek GUE 2023-01-17 to 2026-09-04 and GUD 2023-01-17 to 2026-09-07; Impreza GUE 2023-04-03 to 2026-09-21, GUD 2023-04-04 to 2026-09-01 and GTE 2020-09-14 to 2023-03-08; XV GTE 2020-06-12 to 2022-12-17. Second list: Forester SKE 2018-08-28 to 2020-06-10, XV GTE 2018-09-13 to 2020-06-12. The notice says that the chassis ranges can include vehicles that are not covered.
 - **Markets:** Japan. Both lists are limited to cars with e-BOXER, and no other type code has a row. In addition, 462 belt tensioners shipped as service parts are covered (part number 23769AA090, shipped 2020-06-02 to 2026-09-23), because the cars they were fitted to could not be identified. The notice does not say which models these parts are for.
-
-## The issue
-
-The worst outcome is an engine that stops and will not start again. It begins at the tensioner that keeps the accessory belt tight. Subaru says that its design was not examined well enough: its components are too weak for the pull of the belt when the engine is started, so it can break. The same belt turns the water pump. If the car is driven on and the belt comes off, the pump stops, and that is when the coolant temperature warning light comes on.
 
 ## Symptoms an owner can detect
 

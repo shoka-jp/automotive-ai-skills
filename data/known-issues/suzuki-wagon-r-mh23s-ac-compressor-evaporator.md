@@ -2,16 +2,16 @@
 
 **English** | [日本語](./suzuki-wagon-r-mh23s-ac-compressor-evaporator.ja.md)
 
+## The issue
+
+At worst, the engine stalls while the car is moving. In both recalls this can happen when the compressor of the air conditioner is short of oil and locks up; they differ in why the oil is short. In recall 3162 it can leak out, together with refrigerant, through a hole in the evaporator, and the air conditioner then cools less well. The hole comes from corrosion inside the part. Two things together lead to it: a flaw in the way the evaporator was made, and its use with certain compressors. In recall 3765 the affected compressors were not filled with the right amount of oil, and they can seize if the air conditioner stays in use like that. Suzuki found this second cause later, revised the repair and the list of cars, and filed again. The notices place the stall at low speed (3162) or at the moment the engine speed drops (3765).
+
 ## Scope
 
 - **Vehicles:** Two recalls about the air conditioner. Recall 3765 (filed 2016-03-03) covers 1,616,125 vehicles and recall 3162 (filed 2013-06-06) covers 86,288. The Wagon R rows are DBA-MH23S (682,605 vehicles in 3765, 12,519 in 3162) and CBA-MH23S (55,376 and 2,930), together 737,981 and 15,449. The other models in 3765 are the Suzuki Palette and Alto Lapin (598,232), the Nissan Roox (173,394) and the Mazda AZ-Wagon and Flair Wagon (106,518). In 3162 they are the Suzuki Palette (68,853) and the Mazda AZ-Wagon (1,986).
 - **Engines/components:** The compressor of the air conditioner and, in recall 3162, the evaporator, the part that cools the cabin air. The repair for recall 3765 also changes the program of the engine computer.
 - **Production window:** Recall 3765: Wagon R 2008-09-02 to 2012-08-11, all models 2008-01-09 to 2015-05-18. Recall 3162: Wagon R 2008-09-02 to 2008-10-10, all models 2008-01-09 to 2008-10-10. Suzuki says that the ranges can include vehicles that are not covered, and that the production period differs from the time of purchase.
 - **Markets:** Japan. In both recalls, no Wagon R row goes beyond 2012-08-11.
-
-## The issue
-
-At worst, the engine stalls while the car is moving. In both recalls this can happen when the compressor of the air conditioner is short of oil and locks up; they differ in why the oil is short. In recall 3162 it can leak out, together with refrigerant, through a hole in the evaporator, and the air conditioner then cools less well. The hole comes from corrosion inside the part. Two things together lead to it: a flaw in the way the evaporator was made, and its use with certain compressors. In recall 3765 the affected compressors were not filled with the right amount of oil, and they can seize if the air conditioner stays in use like that. Suzuki found this second cause later, revised the repair and the list of cars, and filed again. The notices place the stall at low speed (3162) or at the moment the engine speed drops (3765).
 
 ## Symptoms an owner can detect
 

@@ -2,16 +2,16 @@
 
 **English** | [日本語](./subaru-forester-ske-xv-gte-rear-stabilizer-bolts.ja.md)
 
+## The issue
+
+What can go wrong is a loose bracket at the rear of the car that damages the parts around it. The bracket holds the rear stabilizer bar, which limits how far the body leans in a bend. The bolts that fix it to the body can work loose with use. The joint then has play, and an unusual noise can come from it. If the car is driven on like this, a bolt can finally drop out. Subaru gives no reason why the bolts loosen and does not say which parts are at risk.
+
 ## Scope
 
 - **Vehicles:** Recall 4937 (filed 2021-04-15) covers 96,560 cars of two models. This entry is about the two types with the e-BOXER system: Forester 5AA-SKE (15,277 cars) and XV 5AA-GTE (5,671). The notice also lists types without a profile here: Forester 5BA-SK9 (19,025), XV DBA-GT3 (16,634) and XV DBA-GT7 (39,953).
 - **Engines/components:** Suspension: the bolts between the bracket of the rear stabilizer bar and the body.
 - **Production window:** Forester SKE 2018-08-24 to 2019-05-07; XV GTE 2018-09-12 to 2019-05-08. The whole notice runs from 2017-04-21 to 2019-05-31. Cars of these two types that were built later have no row. Subaru notes that the ranges can include cars that are not covered.
 - **Markets:** Japan.
-
-## The issue
-
-What can go wrong is a loose bracket at the rear of the car that damages the parts around it. The bracket holds the rear stabilizer bar, which limits how far the body leans in a bend. The bolts that fix it to the body can work loose with use. The joint then has play, and an unusual noise can come from it. If the car is driven on like this, a bolt can finally drop out. Subaru gives no reason why the bolts loosen and does not say which parts are at risk.
 
 ## Symptoms an owner can detect
 

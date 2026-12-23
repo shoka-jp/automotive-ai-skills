@@ -2,18 +2,18 @@
 
 **English** | [日本語](./subaru-low-pressure-fuel-pump.ja.md)
 
+## The issue
+
+At worst the engine stalls while the car is moving. The weak point is the resin impeller that turns inside the low-pressure fuel pump. It was molded under the wrong conditions, so the resin is not dense enough. In fuel it can swell out of shape and rub against the pump's case, and the pump then no longer works properly.
+
+There are two recalls because Subaru filed 4994 first, and further checks then showed that more cars had to be covered. The BRZs and 86s of 4994 were built within the period that 5434 covers too. The notices do not say whether a car that got its new pump under 4994 is called in again, so a record of one recall does not answer for the other.
+
 ## Scope
 
 - **Vehicles:** Two recalls that Subaru filed for the same defect, with the same remedy: 5434 (filed 2024-01-26) and its forerunner 4994 (filed 2021-07-29). Recall 5434 lists 229,843 vehicles (22 types, 8 models). Profiled here: Subaru BRZ DBA-ZC6 (1,930) and 4BA-ZC6 (587), Subaru Forester 5AA-SKE (20,161), Subaru XV 5AA-GTE (8,436), and Toyota 86 DBA-ZN6 (5,449) and 4BA-ZN6 (1,675). The notice lists the 86 rows under Toyota, and Toyota publishes them (7,124) on its 86 recall page; Subaru's own notice totals its seven models (222,719). The other rows (other XV and Forester types, Impreza, Levorg, Legacy and WRX; GT2/GT3/GT6/GT7, GK2/GK3/GK6/GK7, SK9/SJ5/SJG, VM4/VMG, BS9/BN9, VAG) are not profiled. Recall 4994 lists 14,459 cars. Of the profiled types it has only the BRZ DBA-ZC6 (820) and the 86 DBA-ZN6 (3,108); the rest are Levorg VM4 and VMG, WRX VAG and Forester SJG. No Forester SKE and no XV GTE is in recall 4994.
 - **Engines/components:** Fuel system: the low-pressure fuel pump in the fuel tank (its resin impeller).
 - **Production window:** Recall 5434: 2017-07-03 to 2020-01-08 overall. Profiled subranges: BRZ DBA-ZC6 2017-07-10 to 2019-04-02 and 4BA-ZC6 2019-04-03 to 2019-08-07; 86 DBA-ZN6 2017-07-10 to 2019-04-02 and 4BA-ZN6 2019-04-03 to 2019-08-09; Forester 5AA-SKE 2018-08-24 to 2019-08-03; XV 5AA-GTE 2018-09-12 to 2019-07-31. Recall 4994: BRZ and 86 2018-04-06 to 2018-11-05, all its cars 2018-04-06 to 2019-04-25. In addition, the notice for 5434 lists 343 older vehicles (built 2012-03-13 to 2017-06-28) identified as possibly fitted with an affected pump shipped as a replacement part, among them 64 BRZ DBA-ZC6 built 2012-03-13 to 2017-06-19 (there is no 86, SKE or GTE row), and replacement pumps that cannot be traced to a vehicle, among them the BRZ/86 pump module 42021CA010 and pump 42022CA000 and several parts for the XV and the Forester. Toyota's 86 page lists the two BRZ/86 parts as shipped from June or July 2017 to 2019-08-31 (Subaru's page: the module for the BRZ until 2019-09-30) and says cars fitted with them get the same remedy. Subaru and Toyota note that the ranges include vehicles that are not covered.
 - **Markets:** Japan. The valve-spring recall 4361 (2012–2013 builds) has its own entry; 5434 has no 86 row for those years.
-
-## The issue
-
-The weak point is the resin impeller that turns inside the low-pressure fuel pump. It was molded under the wrong conditions, so the resin is not dense enough. In fuel it can swell out of shape and rub against the pump's case, and the pump then no longer works properly. At worst the engine stalls while the car is moving.
-
-There are two recalls because Subaru filed 4994 first, and further checks then showed that more cars had to be covered. The BRZs and 86s of 4994 were built within the period that 5434 covers too. The notices do not say whether a car that got its new pump under 4994 is called in again, so a record of one recall does not answer for the other.
 
 ## Symptoms an owner can detect
 

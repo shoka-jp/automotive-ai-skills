@@ -2,18 +2,18 @@
 
 **English** | [日本語](./honda-stepwgn-freed-brake-master-cylinder.ja.md)
 
+## The issue
+
+At worst, the car needs a longer distance to stop. This can happen when the driver presses the brake pedal slowly. Brake fluid can then leak past a seal inside the master cylinder.
+
+The seal, called the secondary cup, has an unsuitable material and shape. It swells, because a substance from a hose gets into the brake fluid, and the heat of the engine makes it grow further. In the end it loses its shape and no longer closes well.
+
 ## Scope
 
 - **Vehicles:** Recall 4274 (filed 2018-05-31) covers 209,060 cars. Step WGN: RP1 (29,099 cars), RP2 (6,378), RP3 (80,845) and RP4 (13,158), together 129,480. Freed and Freed+: GB5 (70,652) and GB6 (8,928), together 79,580.
 - **Engines/components:** The brake master cylinder. It turns the force on the brake pedal into pressure in the brake fluid.
 - **Production window:** Step WGN 2015-04-01 to 2017-08-10; Freed and Freed+ GB5 2016-08-03 to 2018-02-19, GB6 2016-08-23 to 2018-02-14. Honda says that some cars inside the chassis ranges are not covered, but these can only be a few: all ranges together hold just four numbers more than the cars covered.
 - **Markets:** Japan. There is no row for the Step WGN RP5 or the Freed GB7/GB8.
-
-## The issue
-
-At worst, the car needs a longer distance to stop. This can happen when the driver presses the brake pedal slowly. Brake fluid can then leak past a seal inside the master cylinder.
-
-The seal, called the secondary cup, has an unsuitable material and shape. It swells, because a substance from a hose gets into the brake fluid, and the heat of the engine makes it grow further. In the end it loses its shape and no longer closes well.
 
 ## Symptoms an owner can detect
 

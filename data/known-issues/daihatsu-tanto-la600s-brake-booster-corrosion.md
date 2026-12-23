@@ -2,16 +2,16 @@
 
 **English** | [日本語](./daihatsu-tanto-la600s-brake-booster-corrosion.ja.md)
 
+## The issue
+
+The brakes may get less assistance. This can happen when water reaches the brake booster and corrodes it until there is a hole. Recall 4471 addresses both the water-sealing cause and the condition of the booster.
+
 ## Scope
 
 - **Vehicles:** Tanto DBA-LA600S/LA610S in the 2019-04-11 notice. Other Daihatsu models have their own ranges.
 - **Engines/components:** Water sealing at the cowl/dash-panel joint and the brake booster.
 - **Production window:** LA600S: 2013-09-26 to 2016-10-04; LA610S: 2013-09-27 to 2016-10-04. Check the actual chassis range and status.
 - **Markets:** Japan; do not generalize the notice to later Tanto generations.
-
-## The issue
-
-Water reaching the booster can cause corrosion and, if it progresses to perforation, reduced brake assistance. Recall 4471 addresses both the water-sealing cause and the condition of the booster.
 
 ## Symptoms an owner can detect
 

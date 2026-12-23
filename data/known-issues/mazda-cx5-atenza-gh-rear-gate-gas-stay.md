@@ -2,16 +2,16 @@
 
 **English** | [日本語](./mazda-cx5-atenza-gh-rear-gate-gas-stay.ja.md)
 
+## The issue
+
+The moment to watch is when someone opens the rear gate: a gas stay can burst then, and at worst people nearby are injured. A stay that gets that far has already changed. Its cylinder has swollen and the end cap has cracked, because it stayed in use while it corroded. The corrosion comes from salt and starts where the paint is not good enough, at the end cap of the outer cylinder. Mazda names areas with salt damage as the place where this can happen.
+
 ## Scope
 
 - **Vehicles:** Recall 3877 (filed 2016-09-01) covers 394,941 vehicles of 29 types. The types with a profile in this project are the diesel CX-5 LDA-KE2FW (56,736 vehicles) and LDA-KE2AW (44,679), and the Atenza CBA-GH5AS (497), CBA-GH5AW (1,152), DBA-GH5FS (7,141), DBA-GH5FW (7,242), DBA-GHEFS (556) and DBA-GHEFW (4,813). Petrol CX-5 cars (KE5FW, KE5AW, KEEFW and KEEAW, together 29,241) are covered too, but have no profile here. The notice also lists Mazda's Axela, the later Atenza GJ, CX-3 and Premacy, and Nissan's Lafesta (38,381).
 - **Engines/components:** The gas stays that support the rear gate.
 - **Production window:** 2007-12-12 to 2015-12-26 overall. CX-5 KE2FW 2012-02-13 to 2015-12-26 and KE2AW 2012-02-17 to 2015-12-26. Atenza GH5AS 2008-01-15 to 2012-06-20; GH5AW 2008-01-15 to 2012-06-22; GH5FS 2007-12-12 to 2012-09-14; GH5FW 2007-12-13 to 2012-09-07; GHEFS 2007-12-20 to 2009-12-18; GHEFW 2007-12-12 to 2012-09-11. Mazda notes that the chassis ranges include vehicles that are not covered, and that the production period differs from the time of purchase.
 - **Markets:** Japan. The Atenza types GH5AP, GH5FP and GHEFP have no row, and no row goes beyond 2015-12-26.
-
-## The issue
-
-The moment to watch is when someone opens the rear gate: a gas stay can burst then, and at worst people nearby are injured. A stay that gets that far has already changed. Its cylinder has swollen and the end cap has cracked, because it stayed in use while it corroded. The corrosion comes from salt and starts where the paint is not good enough, at the end cap of the outer cylinder. Mazda names areas with salt damage as the place where this can happen.
 
 ## Symptoms an owner can detect
 

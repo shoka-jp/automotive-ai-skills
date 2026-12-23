@@ -2,16 +2,16 @@
 
 **English** | [日本語](./honda-vezel-ru-fuel-pump.ja.md)
 
+## The issue
+
+The engine can stall while driving, because the impeller in the fuel pump can deform and stop the fuel supply. The 2024-06-14 correction of the recall requires checking the pump identification mark and replacing applicable pumps: some of the cars in the recall's list already have countermeasure pumps. Hybrid status or other repair history does not determine fuel-pump status.
+
 ## Scope
 
 - **Vehicles:** VEZEL DBA-RU1/RU2 and DAA-RU3/RU4 rows in recall 5423 (filed 2023-12-08), including the hybrid RU3/RU4.
 - **Engines/components:** Low-pressure fuel pump impeller; not the hybrid transmission.
 - **Production window:** The Vezel rows lie within 2017-07-07 to 2019-09-03: RU1 to 2019-09-03, RU2 to 2019-08-08, RU3 to 2019-08-08 and RU4 to 2019-08-08. Each code has separate rows with a gap around January 2018, so the outer dates are not continuous coverage; use the exact chassis row.
 - **Markets:** Japan. Do not extend this entry to RU1–RU4 built outside the listed rows, to the later RV Vezel, or to overseas HR-V models.
-
-## The issue
-
-A deformed impeller can stop fuel delivery and stall the engine. The 2024-06-14 correction requires checking the pump identification mark and replacing applicable pumps: some vehicles inside the listed rows already have countermeasure pumps. Hybrid status or other repair history does not determine fuel-pump status.
 
 ## Symptoms an owner can detect
 

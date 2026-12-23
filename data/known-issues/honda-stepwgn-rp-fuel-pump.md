@@ -2,16 +2,16 @@
 
 **English** | [日本語](./honda-stepwgn-rp-fuel-pump.ja.md)
 
+## The issue
+
+The engine can stall while driving, because the impeller in the fuel pump can deform and stop the fuel supply. The 2024-06-14 correction of the recall requires checking the pump identification mark and replacing applicable pumps: some of the cars in the recall's list already have countermeasure pumps. Hybrid status or other repair history does not determine fuel-pump status.
+
 ## Scope
 
 - **Vehicles:** Step WGN (ステップワゴン) DBA-RP1/RP2/RP3/RP4 and 6AA-RP5 rows in recall 5423 (filed 2023-12-08), including the RP5 hybrid.
 - **Engines/components:** Low-pressure fuel pump impeller; not the transmission or the hybrid system.
 - **Production window:** The RP rows lie within 2017-07-08 to 2019-09-05; RP5 rows start on 2017-09-05 and end on 2019-08-07. Each code is split into several chassis-number rows, so use the exact row rather than the outer dates.
 - **Markets:** Japan. This is a different generation and issue from the RK Step WGN entry; do not extend it to RK models, to RP1–RP5 built outside the listed rows, or to the later RP6–RP8.
-
-## The issue
-
-A deformed impeller can stop fuel delivery and stall the engine. The 2024-06-14 correction requires checking the pump identification mark and replacing applicable pumps: some vehicles inside the listed rows already have countermeasure pumps. Hybrid status or other repair history does not determine fuel-pump status.
 
 ## Symptoms an owner can detect
 

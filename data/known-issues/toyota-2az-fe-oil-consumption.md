@@ -2,16 +2,16 @@
 
 **English** | [日本語](./toyota-2az-fe-oil-consumption.ja.md)
 
+## The issue
+
+The engine can burn oil at rates far beyond normal, because the piston oil control ring design allows rings to stick and clog with carbon. Consumption can reach a liter per 1,000–2,000 km in affected engines. Left unmonitored, low oil can progress to bearing and catalytic converter damage.
+
 ## Scope
 
 - **Vehicles:** Toyota Camry, RAV4, Scion tC/xB, and other 2AZ-FE-powered models — most affected are roughly 2007–2011 model years (2AZ-FE was used more widely; the consumption problem concentrates in this window)
 - **Engines/components:** 2AZ-FE 2.4L four — pistons and low-tension oil control rings
 - **Production window:** Approximately 2006–2011 production
 - **Markets:** Global engine; the formal warranty enhancement program (ZE7) was a US program — other markets handled cases individually
-
-## The issue
-
-The piston oil control ring design allows rings to stick and clog with carbon, letting the engine burn oil at rates far beyond normal. Consumption can reach a liter per 1,000–2,000 km in affected engines. Left unmonitored, low oil can progress to bearing and catalytic converter damage.
 
 ## Symptoms an owner can detect
 

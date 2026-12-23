@@ -4,16 +4,16 @@
 
 Correction: the former version incorrectly described this generation as a start-clutch CVT family and generalized its fluid, repair, and failure-frequency claims. Those claims have been withdrawn. This URL remains a diagnostic verification note, not evidence of a confirmed widespread defect.
 
+## The issue
+
+Judder is a symptom, not a component diagnosis. Applying a start-clutch explanation from another Honda generation can lead to the wrong fluid or repair recommendation. Establish the transmission first, then investigate using measurements and factory procedures.
+
 ## Scope
 
 - **Vehicles:** Japan-market Step WGN RK1/RK2 and Step WGN Spada RK5/RK6, 2009–2015 generation.
 - **Engines/components:** R20A and the actual fitted transmission; model code alone does not settle every production revision.
 - **Production window:** At the October 2009 launch, FF used a torque-converter CVT and 4WD used 5AT. Revised 4WD models released on 2012-06-08 adopted CVT. Confirm the exact build variant around changeovers.
 - **Markets:** Japan; imports still require original-market identification.
-
-## The issue
-
-Judder is a symptom, not a component diagnosis. Applying a start-clutch explanation from another Honda generation can lead to the wrong fluid or repair recommendation. Establish the transmission first, then investigate using measurements and factory procedures.
 
 ## Symptoms an owner can detect
 

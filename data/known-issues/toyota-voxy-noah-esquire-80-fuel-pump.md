@@ -2,18 +2,18 @@
 
 **English** | [日本語](./toyota-voxy-noah-esquire-80-fuel-pump.ja.md)
 
+## The issue
+
+At worst the engine stalls while the car is moving, because the low-pressure fuel pump no longer works properly. This pump stands in the fuel tank and feeds the engine. The small resin wheel inside it, the impeller, was moulded under the wrong conditions, and its material is not dense enough. In fuel it can swell, lose its shape and scrape along the pump case.
+
+Toyota filed three times because further checks twice showed that more cars had to be covered. For petrol cars, the build dates of recall 4830 lie within those of recall 5404. The notices do not say whether a car that got its new pump under one recall is called in again under the next, so the record of one does not answer for the other.
+
 ## Scope
 
 - **Vehicles:** Three recalls for the same defect, with the same remedy: 5404 (filed 2023-11-02), 4830 (filed 2020-10-28) and 4683 (filed 2020-03-04). They list the petrol types ZRR80G, ZRR80W, ZRR85G and ZRR85W, and 5404 and 4830 also the hybrid types ZWR80G and ZWR80W. The Esquire is listed only with the types that end in G. Of the 80 series, 5404 covers 190,470 cars, 4830 covers 93,087 and 4683 covers 34,403. With the other models, such as the Alphard, Vellfire and Crown, the recalls cover 328,108, 210,363 and 112,934 cars.
 - **Engines/components:** Fuel system: the low-pressure fuel pump in the fuel tank (its resin impeller).
 - **Production window:** 4683: petrol cars built 2014-09-01 to 2014-12-04. 4830: petrol cars built 2018-06-12 to 2018-12-24 and hybrids built 2018-06-25 to 2018-12-24. 5404: petrol cars built 2017-07-07 to 2019-05-23 and hybrids built 2018-12-25 to 2019-05-20. In addition, 5404 names 210 petrol cars built 2014-01-15 to 2020-04-30 that may have received an affected pump as a replacement part, and 119 such pumps (part numbers 23220-37221 and 23220-37200), shipped 2017-06-01 to 2019-07-31 for these three models, that cannot be traced to a car. Toyota notes that the chassis ranges include cars that are not covered, and that the production period differs from the time of purchase.
 - **Markets:** Japan.
-
-## The issue
-
-The low-pressure pump stands in the fuel tank and feeds the engine. The small resin wheel inside it, the impeller, was moulded under the wrong conditions, and its material is not dense enough. In fuel it can swell, lose its shape and scrape along the pump case. The pump then no longer works properly, and at worst the engine stalls while the car is moving.
-
-Toyota filed three times because further checks twice showed that more cars had to be covered. For petrol cars, the build dates of 4830 lie within those of 5404. The notices do not say whether a car that got its new pump under one recall is called in again under the next, so the record of one does not answer for the other.
 
 ## Symptoms an owner can detect
 

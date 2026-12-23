@@ -3,16 +3,16 @@
 <!-- One issue per file. File name: <make>-<platform-or-model>-<issue>.md -->
 <!-- The title of a recall or another notice ends with what can happen, as the notice puts it: "… — alternator pulley recall (engine may stop)". It is what people see in search results. -->
 
+## The issue
+
+<2–4 sentences. The first one stands right below the title and says what can happen to the driver, like “The engine can stall while driving.” It must make sense without the scope below. Then: what fails and why.>
+
 ## Scope
 
 - **Vehicles:** <models and generations affected; a recall or similar notice with its number and filing date, like “recall 3765 (filed 2016-03-03)”>
 - **Engines/components:** <engine codes, transmission codes, part families>
 - **Production window:** <years or VIN/production ranges, as precisely as known>
 - **Markets:** <regions where this applies, if known to differ>
-
-## The issue
-
-<2–4 sentences: what fails, why, and what happens if it lets go.>
 
 ## Symptoms an owner can detect
 

@@ -2,18 +2,18 @@
 
 **English** | [日本語](./nissan-serena-c26-power-distributor.ja.md)
 
+## The issue
+
+At worst, the car catches fire. The heat comes from a short circuit inside the power distributor. Some circuit boards have solder where none should be, hidden under the coating that keeps moisture out, because equipment at the factory was not controlled properly. The coating can crack while the car is in use. In damp air, very small currents then flow between neighbouring contacts and slowly carry metal across, until the metal connects them.
+
+Nissan filed two recalls about this fault. Under the first one, 4164, every car got a new distributor. Nissan then found that this repair was not sufficient, changed the range of cars and filed recall 4517.
+
 ## Scope
 
 - **Vehicles:** Recall 4517 (filed 2019-06-27) covers 491,345 vehicles, 194,641 of them Serenas: FC26 (81,675), C26 (56,330), FNC26 (30,256), NC26 (21,440), FPC26 (4,062) and FNPC26 (878). It follows recall 4164 (filed 2017-12-14) with 316,759 vehicles, 161,455 of them Serenas: FC26 (82,494), C26 (48,009), FNC26 (18,919) and NC26 (12,033). Both also list the Nissan Cube Z12 / NZ12 and NV200 (Vanette), the Suzuki Landy SC26 / SNC26, and the Mitsubishi Delica D:3 and Delica Van.
 - **Engines/components:** The power distributor, a box with fuses and relays. Nissan's drawings show it at the left side of the engine bay. The fault is on the circuit board inside it.
 - **Production window:** Recall 4517: C26 2010-09-20 to 2016-06-17, FC26 2010-11-15 to 2012-06-30, NC26 2010-09-20 to 2016-06-16, FNC26 2010-10-28 to 2016-06-07, FPC26 2015-11-10 to 2016-06-16, FNPC26 2015-11-10 to 2016-06-17. Recall 4164: C26 2010-11-16 to 2014-08-26, FC26 2010-11-15 to 2012-06-30, NC26 2010-11-15 to 2014-09-29, FNC26 2010-11-16 to 2013-09-30. In each of these four types, the chassis range of recall 4517 starts a few numbers later (FC26-000030 instead of FC26-000001, for example), so a very early car can be listed in recall 4164 only. Nissan says that the ranges include cars that are not covered, and that the build dates differ from the time of purchase.
 - **Markets:** Japan. Neither recall has a row for the Smart Simple Hybrid types HC26 and HFC26.
-
-## The issue
-
-At worst, the car catches fire. The heat comes from a short circuit inside the power distributor. Some circuit boards have solder where none should be, hidden under the coating that keeps moisture out, because equipment at the factory was not controlled properly. The coating can crack while the car is in use. In damp air, very small currents then flow between neighbouring contacts and slowly carry metal across, until the metal connects them.
-
-Nissan filed two recalls about this fault. Under the first one, 4164, every car got a new distributor. Nissan then found that this repair was not sufficient, changed the range of cars and filed recall 4517.
 
 ## Symptoms an owner can detect
 
