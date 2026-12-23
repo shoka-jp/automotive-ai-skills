@@ -158,7 +158,7 @@ function recallLookup(data, { profile }, input, lang) {
     : [{ label: t.association, url: association.url }, { label: t.all, url: SITE + t.all_url.slice(1) }];
   const answer = maker?.suspended ? [t.suspended.replace('DATE', day(maker.suspended)).replace('CHECKED', day(maker.checked))]
     : [...(maker?.done ? [t.kinds.replace('YEAR', maker.campaigns.slice(0, 4))] : []),
-      maker && !maker.done ? t.open_only : t.done.replace('DONE', maker?.done ?? '実施済'), t.nothing];
+      maker && !maker.done ? t.open_only : t.done.replace('DONE', maker?.done ?? '実施済'), ...(maker ? [] : [t.some_open_only]), t.nothing];
   return { title: t.title, links, phone: maker?.phone ? { label: t.phone, number: maker.phone } : null, notes: [answer.join(ja ? '' : ' '), t.private] };
 }
 

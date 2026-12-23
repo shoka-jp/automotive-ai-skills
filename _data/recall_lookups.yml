@@ -30,7 +30,8 @@ texts:
     kinds: "It covers recalls and improvement measures, and service campaigns since YEAR."
     done: "Look at each notice on its own: DONE means that the maker has this one repair on record as done."
     open_only: "It lists only repairs that are still open."
-    nothing: "Nothing found is no proof that there is no recall: old notices can be missing, and a typing error can give the same answer."
+    some_open_only: "The lookups of some importers list only repairs that are still open."
+    nothing: "With a typing error in the number, the page can show another car or nothing. Old notices can be missing too, so nothing found is no proof that there is no recall."
     suspended: "This lookup has been out of service since DATE (as of CHECKED). Ask by phone or at a dealer."
     private: "Enter the chassis number (on the registration certificate) only on the lookup page, never in an AI chat."
     association: "Cars sold in Japan by a Japanese maker: lookup of the association of repair shops, where you choose the maker (in Japanese)"
@@ -43,14 +44,15 @@ texts:
     kinds: "リコール・改善対策と、YEAR年以降のサービスキャンペーンが分かります。"
     done: "届出ごとに見てください。「DONE」は、その届出の修理が済んだというメーカーの記録です。"
     open_only: "まだ終わっていない修理だけが出ます。"
-    nothing: "何も出なくても、リコールがない証明にはなりません（古い届出は出ないことがあり、番号の打ち間違いでも同じ結果になることがあります）。"
+    some_open_only: "輸入車では、まだ終わっていない修理だけが出る検索もあります。"
+    nothing: "番号を打ち間違えると、別の車の結果が出たり、何も出なかったりすることがあります。古い届出も出ないことがあるので、何も出なくてもリコールがない証明にはなりません。"
     suspended: "この検索はDATEから止まっています（CHECKED確認）。電話か販売店で確認してください。"
     private: "車検証の車台番号を入力するのは検索ページだけにし、AIのチャットには書かないでください。"
     association: "国産車：整備工場の団体（日本自動車整備振興会連合会）の検索でメーカーを選ぶ"
     all: "メーカーごとの検索ページと電話番号の一覧（一部の輸入車も）"
     all_url: /docs/recall-lookups.ja.html
 
-# 日本自動車整備振興会連合会 (JASPA): one page for the Japanese makers. Honda, Toyota, Suzuki, Mazda, Mitsubishi and Isuzu name it as another way to check.
+# 日本自動車整備振興会連合会 (JASPA): one page for the Japanese makers, UD Trucks and motorcycles. Honda, Toyota, Suzuki, Mazda, Isuzu and Mitsubishi Fuso name it as another way to check.
 association:
   url: https://www.jaspa.or.jp/portals/recallsearch/index.html
   checked: "2026-12-23"
@@ -101,7 +103,7 @@ makers:
     done_since: "2026-04-01"
     delay: over_two_weeks
     phone: 0120-941-232
-    sources: []
+    sources: [https://www.nissan.co.jp/RECALL/]
     checked: "2026-12-23"
   Mazda:
     ja: マツダ
@@ -172,9 +174,11 @@ makers:
     phone: 0120-119-113
     sources: [https://www.isuzu.co.jp/recall/recall_improvement.pdf]
     checked: "2026-12-23"
-  Mitsubishi Fuso: # trucks; a maker of its own, and not in the lookup of the association
+  Mitsubishi Fuso: # trucks; in the menu of the association, but its notice sends Fuso and FUSO BUS to their own lookups
     ja: 三菱ふそう
-    also: [Fuso, ふそう, フソウ, 三菱 ふそう, 三菱 フソウ, 三菱 Fuso]
+    # Its page explains the chassis number with a certificate of 1999 that has 三菱 as 車名.
+    also: [Fuso, ふそう, フソウ, 三菱 ふそう, 三菱 フソウ, 三菱 Fuso, 三菱 キャンター, Mitsubishi Canter, 三菱 ファイター, Mitsubishi Fighter, 三菱 スーパーグレート, Mitsubishi Super Great]
+    not: [Rosa, ローザ, Aero, エアロ] # buses: FUSO BUS has a lookup of its own (docs/recall-lookups.md)
     url: https://www.mitsubishi-fuso.com/ja/news-recall/recall-search/
     recalls: 2000-07
     campaigns: 2003-10
@@ -209,8 +213,7 @@ makers:
     checked: "2026-12-23"
   Mercedes-Benz:
     ja: メルセデス・ベンツ
-    also: [Mercedes, Benz, メルセデス, ベンツ]
-    not: [Smart, スマート]
+    also: [Mercedes, Benz, メルセデス, ベンツ, Smart, スマート] # its page names smart cars too
     url: https://www.mercedes-benz.jp/myservice/recall/search/index.html
     recalls: null
     campaigns: null
