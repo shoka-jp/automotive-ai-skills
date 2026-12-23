@@ -376,12 +376,12 @@ $('share').addEventListener('click', async () => {
   }
 });
 $('print').addEventListener('click', () => window.print());
-// The other language starts with the same car, goal, code and year: a seller can then read the checklist in Japanese. The code and the year
-// stand behind the # only until the other page has read them. What was written stays on this page.
+// The other language starts with the same car, goal, country, code and year: a seller can then read the checklist in Japanese. The code and
+// the year stand behind the # only until the other page has read them. What was written stays on this page; so does a sample.
 for (const other of document.querySelectorAll('a[hreflang][href*="vehicle-brief"]')) other.addEventListener('click', () => {
-  const values = data && !sample ? input() : {}, listed = values.chosen && values.vehicle;
-  other.search = listed ? new URL(shareURL(data, values)).search : '';
-  other.hash = listed ? new URLSearchParams({ code: values.code, year: values.year }).toString() : '';
+  const values = data && !sample ? input() : null;
+  other.search = values ? new URL(shareURL(data, values)).search : '';
+  other.hash = values?.chosen && values.vehicle ? new URLSearchParams({ code: values.code, year: values.year }).toString() : '';
 });
 function clear() {
   form.reset(); variants(); current = null; checklistWithoutNotes = undefined; sample = marketStated = false;
@@ -446,9 +446,6 @@ try {
   for (const button of document.querySelectorAll('[data-demo]')) button.disabled = false;
   hush();
   say(preset.vehicle ? t('Ready. Press “Make my checklist”.', '準備できました。「チェックリストを作る」を押してください。') : t('Ready. Choose a car.', '準備できました。車種を選んでください。'), { shown: false });
-  // The other language opens with the same car, goal and country, as a shared link does. What was typed stays here.
-  const otherLanguage = document.querySelector('.brief-nav a[hreflang]');
-  otherLanguage.addEventListener('click', () => { otherLanguage.href = shareURL(data, { ...input(), lang: ja ? 'en' : 'ja' }, new URL('..', location)); });
   // The button on the page of a car promises its checklist: here it is. A sample beside one's own car would only confuse.
   if (preset.vehicle && preset.market === 'Japan') {
     $('samples').hidden = true;
