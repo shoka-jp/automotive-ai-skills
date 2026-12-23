@@ -58,13 +58,13 @@
 
 | 車種 | 届出（届出年）と起こること |
 |---|---|
+| スバル BRZ ZC6・トヨタ 86 ZN6・XV・インプレッサ・フォレスターほか、2012〜2020年製<br>ZN6, ZC6, SKE, GTE | リコール 5434（2024年）、4994（2021年）：[低圧燃料ポンプのリコール（走行中にエンストのおそれ）](./subaru-low-pressure-fuel-pump.ja.md)([EN](./subaru-low-pressure-fuel-pump.md)) |
 | 86／スバル BRZ、2012〜2013年製<br>ZN6, ZC6 | リコール 4361（2018年）：[バルブスプリングのリコール（走行中にエンストのおそれ）](./toyota-86-subaru-brz-valve-spring.ja.md)([EN](./toyota-86-subaru-brz-valve-spring.md)) |
 | アクア NHP10・シエンタ ハイブリッド NHP170G（2018年製）<br>NHP10, NHP10H, NHP170G | リコール 4522（2019年）：[DC-DCコンバーターのリコール（補機バッテリーが充電されず、走れなくなるおそれ）](./toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter.ja.md)([EN](./toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter.md)) |
 | アクア、ヴォクシー・ノア・エスクァイア・シエンタのハイブリッド車、2011〜2022年製<br>NHP10, NHP10H, NHP170G, ZWR80G, ZWR80W | サービスキャンペーン：[ブレーキアクチュエータのサービスキャンペーン（ブレーキの補助が弱まるおそれ）](./toyota-aqua-nhp10-brake-actuator.ja.md)([EN](./toyota-aqua-nhp10-brake-actuator.md)) |
 | アクア、ヴォクシー・ノア・エスクァイア・シエンタのハイブリッド車（2020〜2021年製）<br>NHP10, NHP170G, ZWR80G, ZWR80W | リコール 4966（2021年）：[電力変換モジュールのリコール（一時的に動力を失うおそれ）](./toyota-aqua-voxy-sienta-hybrid-power-module.ja.md)([EN](./toyota-aqua-voxy-sienta-hybrid-power-module.md)) |
 | シエンタ 170系、2015〜2021年製<br>NSP170G, NSP172G, NCP175G, NHP170G | リコール 5416（2023年）：[パーキングブレーキのボルトとピラーのクリップのリコール（パーキングブレーキが使えなくなる・走行中に電動スライドドアが開くおそれ）](./toyota-sienta-170-parking-brake-pillar-clip.ja.md)([EN](./toyota-sienta-170-parking-brake-pillar-clip.md)) |
 | シエンタ ハイブリッド NHP170G、2015〜2022年製 | リコール 5131（2022年）、4521（2019年）：[カウルルーバーのリコール（激しい雨で水が入り、エンジンが壊れるおそれ）](./toyota-sienta-nhp170g-cowl-louver-water.ja.md)([EN](./toyota-sienta-nhp170g-cowl-louver-water.md)) |
-| スバル BRZ ZC6・トヨタ 86 ZN6・XV・インプレッサ・フォレスターほか、2012〜2020年製<br>ZN6, ZC6, SKE, GTE | リコール 5434（2024年）、4994（2021年）：[低圧燃料ポンプのリコール（走行中にエンストのおそれ）](./subaru-low-pressure-fuel-pump.ja.md)([EN](./subaru-low-pressure-fuel-pump.md)) |
 | プリウス ZVW50/<wbr>ZVW51/<wbr>ZVW55、2015〜2018年製 | リコール 4327（2018年）：[エンジンルーム配線のリコール（ショートによる火災のおそれ）](./toyota-prius-zvw50-engine-wiring.ja.md)([EN](./toyota-prius-zvw50-engine-wiring.md)) |
 | プリウス ZVW50/<wbr>ZVW51/<wbr>ZVW55、2015〜2016年製 | リコール 3905（2016年）：[駐車ブレーキケーブルのリコール（駐車ブレーキが働かなくなるおそれ）](./toyota-prius-zvw50-parking-brake.ja.md)([EN](./toyota-prius-zvw50-parking-brake.md)) |
 | ヴォクシー・ノア・エスクァイア 80系、2013〜2021年製<br>ZRR80G, ZRR80W, ZRR85G, ZRR85W, ZWR80G, ZWR80W | リコール 5404（2023年）、4830・4683（2020年）：[低圧燃料ポンプのリコール（走行中にエンストするおそれ）](./toyota-voxy-noah-esquire-80-fuel-pump.ja.md)([EN](./toyota-voxy-noah-esquire-80-fuel-pump.md)) |
@@ -85,9 +85,9 @@
 | セレナC26系、2010〜2016年製<br>C26, FC26, NC26, FNC26, HC26, HFC26, FPC26, FNPC26 | リコール 3803（2016年）：[バックドアのガスステーのリコール（さびて破裂するおそれ）](./nissan-serena-c26-back-door-gas-stay.ja.md)([EN](./nissan-serena-c26-back-door-gas-stay.md)) |
 | セレナC26系、2010〜2014年製<br>NC26, FNC26, C26, FC26, HC26, HFC26 | リコール 3476（2014年）、3248（2013年）、2897（2012年）：[燃料装置のリコール（燃料漏れ、厳しい寒さでエンストのおそれ）](./nissan-serena-c26-fuel-sensor-pump.ja.md)([EN](./nissan-serena-c26-fuel-sensor-pump.md)) |
 | セレナC26系（アイドリングストップなし）、2010〜2016年製<br>C26, FC26, NC26, FNC26, FPC26, FNPC26 | リコール 5379（2023年）：[オルタネータープーリーのリコール（エンジン停止・火災のおそれ）](./nissan-serena-c26-alternator-pulley.ja.md)([EN](./nissan-serena-c26-alternator-pulley.md)) |
-| ノート e-POWER（E12）、セレナ e-POWER（C27）、キックス（P15）、2016〜2022年製<br>HE12, SNE12, HC27, HFC27, P15 | リコール 5350（2023年）：[ブローバイホースのリコール（走行中にモーターが止まるおそれ）](./nissan-epower-blowby-hose.ja.md)([EN](./nissan-epower-blowby-hose.md)) |
 | 三菱 eKワゴン・日産 デイズ、2019〜2020年製<br>B33W, B36W, B43W, B46W | リコール 4956（2021年）、4735（2020年）：[エンジン制御プログラムのリコール2件（ブレーキの補助が弱まる・遅れるおそれ）](./mitsubishi-ek-nissan-dayz-brake-booster-vacuum.ja.md)([EN](./mitsubishi-ek-nissan-dayz-brake-booster-vacuum.md)) |
 | 三菱 eKワゴン・日産 デイズ（ハイブリッドシステム非搭載車）、2019〜2024年製<br>B33W, B36W, B43W, B46W | リコール 5912（2026年）：[オルタネータープーリーのリコール（エンジン停止・プーリー脱落のおそれ）](./mitsubishi-ek-nissan-dayz-alternator-pulley.ja.md)([EN](./mitsubishi-ek-nissan-dayz-alternator-pulley.md)) |
+| ノート e-POWER（E12）、セレナ e-POWER（C27）、キックス（P15）、2016〜2022年製<br>HE12, SNE12, HC27, HFC27, P15 | リコール 5350（2023年）：[ブローバイホースのリコール（走行中にモーターが止まるおそれ）](./nissan-epower-blowby-hose.ja.md)([EN](./nissan-epower-blowby-hose.md)) |
 
 #### ホンダ
 
@@ -128,9 +128,9 @@
 
 | 車種 | 届出（届出年）と起こること |
 |---|---|
+| トヨタ 86／スバル BRZ、2012〜2013年製<br>ZN6, ZC6 | リコール 4361（2018年）：[バルブスプリングのリコール（走行中にエンストのおそれ）](./toyota-86-subaru-brz-valve-spring.ja.md)([EN](./toyota-86-subaru-brz-valve-spring.md)) |
 | BRZ ZC6・インプレッサ GVB・WRX VAB/<wbr>VAG、2012〜2020年製 | リコール 5376（2023年）：[リヤスポイラーのボルトのリコール（スポイラーが外れるおそれ）](./subaru-brz-zc6-rear-spoiler-bolts.ja.md)([EN](./subaru-brz-zc6-rear-spoiler-bolts.md)) |
 | BRZ ZC6・トヨタ 86 ZN6・XV・インプレッサ・フォレスターほか、2012〜2020年製<br>ZN6, ZC6, SKE, GTE | リコール 5434（2024年）、4994（2021年）：[低圧燃料ポンプのリコール（走行中にエンストのおそれ）](./subaru-low-pressure-fuel-pump.ja.md)([EN](./subaru-low-pressure-fuel-pump.md)) |
-| トヨタ 86／スバル BRZ、2012〜2013年製<br>ZN6, ZC6 | リコール 4361（2018年）：[バルブスプリングのリコール（走行中にエンストのおそれ）](./toyota-86-subaru-brz-valve-spring.ja.md)([EN](./toyota-86-subaru-brz-valve-spring.md)) |
 | フォレスター SKE・XV GTE、2018〜2019年製 | リコール 4937（2021年）：[リヤスタビライザーのボルトのリコール（ボルトが抜け落ち、ブラケットがまわりの部品を傷つけるおそれ）](./subaru-forester-ske-xv-gte-rear-stabilizer-bolts.ja.md)([EN](./subaru-forester-ske-xv-gte-rear-stabilizer-bolts.md)) |
 | フォレスター SKE・XV GTE（2018年製） | リコール 4612（2019年）：[PCVバルブのリコール（エンジンオイルが燃え、エンストするおそれ）](./subaru-forester-ske-xv-gte-pcv-valve.ja.md)([EN](./subaru-forester-ske-xv-gte-pcv-valve.md)) |
 | フォレスター・クロストレック・インプレッサ・XVのe-BOXER搭載車、2018〜2026年製<br>SKE, GTE, GUD, GUE | リコール 5910（2026年）：[ベルトテンショナーのリコール（エンジンが止まり再始動できなくなるおそれ）](./subaru-e-boxer-belt-tensioner.ja.md)([EN](./subaru-e-boxer-belt-tensioner.md)) |

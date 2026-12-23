@@ -146,6 +146,21 @@ class Tables(unittest.TestCase):
         found = [line.split(',')[0] for line in lists.tables(cars, 'en').splitlines() if '2020' in line]
         self.assertEqual(found, ['| Alto', '| iX', '| Yaris'])
 
+    def test_a_car_has_its_place_also_behind_the_car_of_another_maker(self):
+        cars = [row(key, make, '2020', f'{title} — recall (stops)', f'{title} — リコール') for key, make, title in (
+            ('one', 'Nissan', 'Nissan Serena C26'), ('two', 'Mitsubishi / Nissan', 'Mitsubishi eK Wagon and Nissan Dayz'), ('three', 'Nissan', 'Nissan Kicks'))]
+        found = [line.split(',')[0] for line in lists.tables(cars, 'en').split('#### Mitsubishi')[0].splitlines() if '2020' in line]
+        self.assertEqual(found, ['| Mitsubishi eK Wagon and Nissan Dayz', '| Kicks', '| Serena C26'])
+
+    def test_a_new_maker_has_its_japanese_name_and_a_link_that_works(self):
+        cars = [row('l', 'Lexus', '2020', 'Lexus CT200h — recall (stops)', 'レクサス CT200h — リコール'), row('m', 'Mercedes-Benz', '2020', 'Mercedes-Benz A 180 — recall (stops)', 'メルセデス・ベンツ A 180 — リコール'),
+                row('f', 'Mitsubishi Fuso', '2020', 'Mitsubishi Fuso Canter — recall (stops)', '三菱ふそう キャンター — リコール')]
+        self.assertEqual(lists.tables(cars, 'en').split('\n')[0], '[Lexus](#lexus) · [Mercedes-Benz](#mercedes-benz) · [Mitsubishi Fuso](#mitsubishi-fuso)')
+        japanese = lists.tables(cars, 'ja')
+        self.assertEqual(japanese.split('\n')[0], '[レクサス](#レクサス) · [メルセデス・ベンツ](#メルセデスベンツ) · [三菱ふそう](#三菱ふそう)')
+        for text in ('\n#### レクサス\n', '\n| CT200h、2020年製 |', '\n| A 180、2020年製 |', '\n| キャンター、2020年製 |'):
+            self.assertIn(text, japanese)
+
     def test_the_years_must_start_with_the_build_years(self):
         for years in ('since 2017', '', 'August 2017 to 2019', '20170-2019'):
             with self.subTest(years), self.assertRaisesRegex(AssertionError, 'bad: `years` starts with the build years'):

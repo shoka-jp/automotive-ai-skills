@@ -59,6 +59,7 @@ Each table is sorted by car. The build years and the model codes cover all cars 
 | Car | Notice (year filed) and what can happen |
 |---|---|
 | 86 / Subaru BRZ, built 2012–2013<br>ZN6, ZC6 | Recall 4361 (2018): [Valve spring recall (engine may stall while driving)](./toyota-86-subaru-brz-valve-spring.md) ([日本語](./toyota-86-subaru-brz-valve-spring.ja.md)) |
+| Subaru BRZ ZC6, Toyota 86 ZN6, XV, Impreza, Forester and others, built 2012–2020<br>ZN6, ZC6, SKE, GTE | Recalls 5434 (2024), 4994 (2021): [Low-pressure fuel pump recall (engine may stall while driving)](./subaru-low-pressure-fuel-pump.md) ([日本語](./subaru-low-pressure-fuel-pump.ja.md)) |
 | Aqua and Voxy, Noah, Esquire and Sienta hybrids, built 2011–2022<br>NHP10, NHP10H, NHP170G, ZWR80G, ZWR80W | Service campaign: [Brake actuator service campaign (brake assistance may weaken)](./toyota-aqua-nhp10-brake-actuator.md) ([日本語](./toyota-aqua-nhp10-brake-actuator.ja.md)) |
 | Aqua and Voxy, Noah, Esquire and Sienta hybrids built 2020 to 2021<br>NHP10, NHP170G, ZWR80G, ZWR80W | Recall 4966 (2021): [Power conversion module recall (temporary loss of drive power)](./toyota-aqua-voxy-sienta-hybrid-power-module.md) ([日本語](./toyota-aqua-voxy-sienta-hybrid-power-module.ja.md)) |
 | Aqua NHP10 and Sienta Hybrid NHP170G built in 2018<br>NHP10, NHP10H, NHP170G | Recall 4522 (2019): [DC-DC converter recall (12 V battery not charged, car may stop)](./toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter.md) ([日本語](./toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter.ja.md)) |
@@ -66,7 +67,6 @@ Each table is sorted by car. The build years and the model codes cover all cars 
 | Prius ZVW50/<wbr>ZVW51/<wbr>ZVW55, built 2015–2016 | Recall 3905 (2016): [Parking brake cable recall (parking brake may stop working)](./toyota-prius-zvw50-parking-brake.md) ([日本語](./toyota-prius-zvw50-parking-brake.ja.md)) |
 | Sienta 170 series, built 2015–2021<br>NSP170G, NSP172G, NCP175G, NHP170G | Recall 5416 (2023): [Parking brake bolt and pillar clip recall (parking brake may stop working, power sliding door may open while driving)](./toyota-sienta-170-parking-brake-pillar-clip.md) ([日本語](./toyota-sienta-170-parking-brake-pillar-clip.ja.md)) |
 | Sienta Hybrid NHP170G, built 2015–2022 | Recalls 5131 (2022), 4521 (2019): [Cowl louver recalls (engine may break after heavy rain)](./toyota-sienta-nhp170g-cowl-louver-water.md) ([日本語](./toyota-sienta-nhp170g-cowl-louver-water.ja.md)) |
-| Subaru BRZ ZC6, Toyota 86 ZN6, XV, Impreza, Forester and others, built 2012–2020<br>ZN6, ZC6, SKE, GTE | Recalls 5434 (2024), 4994 (2021): [Low-pressure fuel pump recall (engine may stall while driving)](./subaru-low-pressure-fuel-pump.md) ([日本語](./subaru-low-pressure-fuel-pump.ja.md)) |
 | Voxy, Noah and Esquire 80 series, built 2013–2021<br>ZRR80G, ZRR80W, ZRR85G, ZRR85W, ZWR80G, ZWR80W | Recalls 5404 (2023), 4830, 4683 (2020): [Low-pressure fuel pump recalls (engine may stall while driving)](./toyota-voxy-noah-esquire-80-fuel-pump.md) ([日本語](./toyota-voxy-noah-esquire-80-fuel-pump.ja.md)) |
 | Voxy, Noah and Esquire 80 series, built 2013–2018<br>ZWR80G, ZWR80W, ZRR80G, ZRR80W, ZRR85G, ZRR85W | Recall 4567 (2019): [Hybrid fuel pump and front seat recall (engine may stall, seatback may fall back while driving)](./toyota-voxy-noah-esquire-80-hybrid-pump-front-seats.md) ([日本語](./toyota-voxy-noah-esquire-80-hybrid-pump-front-seats.ja.md)) |
 | Voxy, Noah and Esquire 80 series, petrol cars built in August and September 2019<br>ZRR80G, ZRR80W, ZRR85G, ZRR85W | Recall 4625 (2019): [Rear seat belt recall (belt may not lock)](./toyota-voxy-noah-esquire-80-rear-seat-belts.md) ([日本語](./toyota-voxy-noah-esquire-80-rear-seat-belts.ja.md)) |
@@ -76,9 +76,9 @@ Each table is sorted by car. The build years and the model codes cover all cars 
 
 | Car | Notice (year filed) and what can happen |
 |---|---|
-| e-POWER models and Leaf, built 2017–2023<br>HE12, SNE12, HC27, HFC27, P15 | Recall 5352 (2023): [Vehicle control module recall (car may accelerate unintentionally just after cruise control ends)](./nissan-epower-vcm-cruise-control.md) ([日本語](./nissan-epower-vcm-cruise-control.ja.md)) |
 | Mitsubishi eK Wagon and Nissan Dayz, built 2019–2020<br>B33W, B36W, B43W, B46W | Recalls 4956 (2021), 4735 (2020): [Two engine-computer recalls (brake assistance may be weak or late)](./mitsubishi-ek-nissan-dayz-brake-booster-vacuum.md) ([日本語](./mitsubishi-ek-nissan-dayz-brake-booster-vacuum.ja.md)) |
 | Mitsubishi eK Wagon and Nissan Dayz without hybrid system, built 2019–2024<br>B33W, B36W, B43W, B46W | Recall 5912 (2026): [Alternator pulley recall (engine may stop, pulley may come off)](./mitsubishi-ek-nissan-dayz-alternator-pulley.md) ([日本語](./mitsubishi-ek-nissan-dayz-alternator-pulley.ja.md)) |
+| e-POWER models and Leaf, built 2017–2023<br>HE12, SNE12, HC27, HFC27, P15 | Recall 5352 (2023): [Vehicle control module recall (car may accelerate unintentionally just after cruise control ends)](./nissan-epower-vcm-cruise-control.md) ([日本語](./nissan-epower-vcm-cruise-control.ja.md)) |
 | Note e-POWER E12, Serena e-POWER C27 and Kicks P15, built 2016–2022<br>HE12, SNE12, HC27, HFC27, P15 | Recall 5350 (2023): [Blow-by hose recall (motor may stop while driving)](./nissan-epower-blowby-hose.md) ([日本語](./nissan-epower-blowby-hose.ja.md)) |
 | Serena C26, built 2010–2016<br>C26, FC26, NC26, FNC26, HC26, HFC26, FPC26, FNPC26 | Recall 3803 (2016): [Back door gas stay recall (corroded stay may burst)](./nissan-serena-c26-back-door-gas-stay.md) ([日本語](./nissan-serena-c26-back-door-gas-stay.ja.md)) |
 | Serena C26, built 2010–2014<br>NC26, FNC26, C26, FC26, HC26, HFC26 | Recalls 3476 (2014), 3248 (2013), 2897 (2012): [Fuel system recalls (fuel leak, engine may stall in severe cold)](./nissan-serena-c26-fuel-sensor-pump.md) ([日本語](./nissan-serena-c26-fuel-sensor-pump.ja.md)) |
@@ -128,12 +128,12 @@ Each table is sorted by car. The build years and the model codes cover all cars 
 
 | Car | Notice (year filed) and what can happen |
 |---|---|
+| Toyota 86 / Subaru BRZ, built 2012–2013<br>ZN6, ZC6 | Recall 4361 (2018): [Valve spring recall (engine may stall while driving)](./toyota-86-subaru-brz-valve-spring.md) ([日本語](./toyota-86-subaru-brz-valve-spring.ja.md)) |
 | BRZ ZC6, Impreza GVB and WRX VAB/<wbr>VAG, built 2012–2020 | Recall 5376 (2023): [Rear spoiler bolt recall (spoiler may come off)](./subaru-brz-zc6-rear-spoiler-bolts.md) ([日本語](./subaru-brz-zc6-rear-spoiler-bolts.ja.md)) |
 | BRZ ZC6, Toyota 86 ZN6, XV, Impreza, Forester and others, built 2012–2020<br>ZN6, ZC6, SKE, GTE | Recalls 5434 (2024), 4994 (2021): [Low-pressure fuel pump recall (engine may stall while driving)](./subaru-low-pressure-fuel-pump.md) ([日本語](./subaru-low-pressure-fuel-pump.ja.md)) |
 | Forester SKE and XV GTE, built 2018–2019 | Recall 4937 (2021): [Rear stabilizer bolt recall (bolts may drop out, bracket may damage nearby parts)](./subaru-forester-ske-xv-gte-rear-stabilizer-bolts.md) ([日本語](./subaru-forester-ske-xv-gte-rear-stabilizer-bolts.ja.md)) |
 | Forester SKE and XV GTE built in 2018 | Recall 4612 (2019): [PCV valve recall (engine burns oil and may stall)](./subaru-forester-ske-xv-gte-pcv-valve.md) ([日本語](./subaru-forester-ske-xv-gte-pcv-valve.ja.md)) |
 | Forester, Crosstrek, Impreza and XV with e-BOXER, built 2018–2026<br>SKE, GTE, GUD, GUE | Recall 5910 (2026): [Belt tensioner recall (engine may stop and not restart)](./subaru-e-boxer-belt-tensioner.md) ([日本語](./subaru-e-boxer-belt-tensioner.ja.md)) |
-| Toyota 86 / Subaru BRZ, built 2012–2013<br>ZN6, ZC6 | Recall 4361 (2018): [Valve spring recall (engine may stall while driving)](./toyota-86-subaru-brz-valve-spring.md) ([日本語](./toyota-86-subaru-brz-valve-spring.ja.md)) |
 
 #### Suzuki
 

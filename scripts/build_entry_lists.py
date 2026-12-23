@@ -4,12 +4,14 @@ scripts/build_brief_data.py writes them together with everything else that comes
 the two marks and the three numbers change; the words around them, and the table of the community entries, are written
 by hand.
 """
+import functools
 import re
 from pathlib import Path
 
 import yaml
 
-from build_car_pages import KINDS, MAKERS, maker_order, split_title
+import build_recall_lookups
+from build_car_pages import KINDS, maker_order, split_title
 
 ROOT = Path(__file__).resolve().parents[1]
 ISSUES = 'data/known-issues/'
@@ -89,18 +91,31 @@ def notice(entry, lang):
     return f'{kind} {listed}'.strip()
 
 
+@functools.cache
+def japanese_names():
+    """{maker: its name in Japanese}. The recall lookups have them, and every reviewed car needs the lookup of its maker."""
+    return {maker: row['ja'] for maker, row in build_recall_lookups.load()['makers'].items()}
+
+
 def maker_name(maker, lang):
-    return MAKERS.get(maker, maker) if lang == 'ja' else maker
+    return japanese_names().get(maker, maker) if lang == 'ja' else maker
+
+
+def anchor(heading):
+    """The address that GitHub and the site give to a heading."""
+    return '#' + re.sub(r'[^\w -]', '', heading.lower()).replace(' ', '-')
 
 
 def table_row(entry, maker, lang):
-    """(cars, line). The heading above the table names the maker, so only another maker stands in the row."""
+    """(own cars, line). The heading above the table names the maker, so only another maker stands in the row. The table is
+    sorted by its own cars: in the one of Nissan, "Mitsubishi eK Wagon and Nissan Dayz" has its place at Dayz."""
     cars, event = split_title(entry['headings'][lang], ISSUES + entry['files'][lang])
     cars, files = cars.removeprefix(maker_name(maker, lang) + ' '), entry['files']
     # A list of codes can break after each slash. In one piece it leaves the other column no room on a phone.
     shown = with_codes(entry, re.sub(r'(?<=\w)/(?=\w)', '/<wbr>', built(entry, cars, lang)))
     colon, other = ('：', f"([EN](./{files['en']}))") if lang == 'ja' else (': ', f" ([日本語](./{files['ja']}))")
-    return cars, f'| {shown} | {notice(entry, lang)}{colon}[{event}](./{files[lang]}){other} |'
+    own = cars.partition(maker_name(maker, lang) + ' ')[2] or cars
+    return own, f'| {shown} | {notice(entry, lang)}{colon}[{event}](./{files[lang]}){other} |'
 
 
 def tables(entries, lang):
@@ -112,7 +127,7 @@ def tables(entries, lang):
         for maker in entry['make'].split(' / ') if entry.get('evidence_type') else []:
             makers.setdefault(maker, []).append(table_row(entry, maker, lang))
     found = [(maker_name(maker, lang), sorted(makers[maker], key=lambda row: row[0].casefold())) for maker in sorted(makers, key=maker_order)]
-    blocks = [' · '.join(f'[{name}](#{name.lower()})' for name, _ in found)]
+    blocks = [' · '.join(f'[{name}]({anchor(name)})' for name, _ in found)]
     blocks += ['\n'.join([f'#### {name}', '', COLUMNS[lang], '|---|---|', *(line for _, line in rows)]) for name, rows in found]
     return '\n\n'.join(blocks) + '\n'
 
