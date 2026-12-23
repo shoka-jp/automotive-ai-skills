@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Check _data/recall_lookups.yml and write its table into docs/recall-lookups.md, .ja.md and .es.md.
 
+scripts/build_brief_data.py does this too, and validate_repo.py checks the result in CI. Only this file and its pages:
+
     python3 scripts/build_recall_lookups.py           # after a change of the data file
-    python3 scripts/build_recall_lookups.py --check   # what validate_repo.py checks in CI
+    python3 scripts/build_recall_lookups.py --check
 
 The table stands in the pages themselves because GitHub shows them without running Liquid.
 """
@@ -168,6 +170,12 @@ def page(text: str, data: dict, lang: str) -> str:
     if not found or not closed:
         raise ValueError(f'docs/{PAGES[lang].name}: the lines "{START}" and "{END}" must stay around the table')
     return f'{before}{START}\n\n{table(data, lang)}\n\n{END}{after}'
+
+
+def files(root: Path = ROOT) -> dict[str, str]:
+    """{path: text} of the three pages with the table that belongs to the data."""
+    data, names = load(), {lang: path.relative_to(ROOT).as_posix() for lang, path in PAGES.items()}
+    return {name: page((root / name).read_text(encoding='utf-8'), data, lang) for lang, name in names.items()}
 
 
 def check(write: bool = False) -> list[str]:

@@ -200,7 +200,7 @@ class Cards(unittest.TestCase):
         one = entry('one', {'9001': '2014-01-10', '改-9002': '2018-05-20'}, title='Acme One built up to October 2014 — brake recall')
         one['localized']['ja']['title'] = 'アクメ ワン（2014年10月までに製作） — ブレーキのリコール'
         one['localized'][lang]['checks'][0] = (' ' if lang == 'en' else '').join(sentences)
-        return cars.for_card(one, lang)
+        return cars.for_card(one, lang, one['localized'][lang]['title'].split(' — ')[0])
 
     def test_a_sentence_of_the_box_is_left_out(self):
         for lang, sentences in self.SAID.items():
@@ -273,41 +273,42 @@ class Pages(unittest.TestCase):
                 cars.car_data({**bundle(), 'former_ids': wrong})
 
     def test_a_public_address_cannot_disappear(self):
+        def write(files):
+            for name, text in files.items():
+                (root / name).parent.mkdir(exist_ok=True)
+                (root / name).write_text(text, encoding='utf-8')
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
-            self.assertTrue(cars.write(bundle(), root))
+            write(cars.files(bundle(), root))
             for change in (lambda b: b['profiles'].pop(), lambda b: b['profiles'][1].update(id='one-xa'), lambda b: b['former_ids'].pop('gone')):
                 changed = bundle()
                 change(changed)
-                for entry_id, entry in list(changed['entries'].items()):
-                    entry['id'] = entry_id
                 with self.assertRaisesRegex(AssertionError, r'cars/(two|86|gone)\.html .*former_ids'):
                     cars.files(changed, root)
+                # Marks of a merge conflict in the generated file change nothing.
+                before = (root / '_data/cars.json').read_text(encoding='utf-8')
+                (root / '_data/cars.json').write_text('<<<<<<< HEAD\n' + before.replace('"entries"', '=======\n"entries"'), encoding='utf-8')
+                with self.assertRaisesRegex(AssertionError, 'former_ids'):
+                    cars.files(changed, root)
+                (root / '_data/cars.json').write_text(before, encoding='utf-8')
             renamed = bundle()
             renamed['profiles'][1]['id'] = 'one-xa'
             renamed['former_ids']['86'] = 'one-xa'
-            self.assertTrue(cars.write(renamed, root))
-            self.assertIn('to: "/cars/one-xa.ja.html"', (root / 'cars/86.ja.md').read_text(encoding='utf-8'))
+            self.assertIn('to: "/cars/one-xa.ja.html"', cars.files(renamed, root)['cars/86.ja.md'])
 
-    def test_outdated_and_left_over_files_are_found_and_written_once(self):
+    def test_only_the_generated_pages_of_a_car_that_is_gone_have_to_go(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             (root / 'cars').mkdir()
-            (root / 'cars/README.md').write_text('# By hand\n', encoding='utf-8')
-            (root / 'cars/lost.ja.md').write_text('---\nlayout: car\n---\n', encoding='utf-8')
-            wrong = cars.outdated(bundle(), root)
-            self.assertIn('_data/cars.json', wrong)
-            self.assertIn('cars/one-a.ja.md', wrong)
-            self.assertIn('cars/lost.ja.md', wrong)
-            self.assertNotIn('cars/README.md', wrong)
-            self.assertTrue(cars.write(bundle(), root), 'pages were added and removed')
-            self.assertEqual(cars.outdated(bundle(), root), [])
-            self.assertFalse((root / 'cars/lost.ja.md').exists())
-            self.assertTrue((root / 'cars/README.md').exists())
+            for name in ('README.md', 'README.ja.md', 'lost.ja.md', 'one-a.md'):
+                (root / 'cars' / name).write_text('Text\n', encoding='utf-8')
+            files = cars.files(bundle(), root)
+            self.assertEqual([name for name, text in files.items() if text is None], ['cars/lost.ja.md'], 'the README files are written by hand')
+            self.assertEqual({name for name, text in files.items() if text},
+                             {'_data/cars.json', *(f'cars/{key}{lang}.md' for key in ('one-a', '86', 'twin', 'two', 'one-old', 'gone') for lang in ('', '.ja'))})
             changed = copy.deepcopy(bundle())
             changed['entries']['plain']['localized']['en']['checks'][0] = 'New first point.'
-            self.assertEqual(cars.outdated(changed, root), ['_data/cars.json'], 'a new text changes no page file')
-            self.assertFalse(cars.write(changed, root), 'no page was added or removed')
+            self.assertEqual([name for name, text in cars.files(changed, root).items() if text != files[name]], ['_data/cars.json'], 'a new text changes no page file')
 
     def test_the_names_of_the_kinds_are_those_on_the_page(self):
         texts = yaml.safe_load((ROOT / '_data/car_texts.yml').read_text(encoding='utf-8'))

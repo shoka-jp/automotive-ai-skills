@@ -2,9 +2,8 @@
 # repairs are still open for this one car. Each of them needs the chassis number; none answers for a model code alone.
 #
 # Used by the vehicle brief (scripts/build_brief_data.py copies this file into the bundle), by _includes/recall-lookup.html
-# and by the table of docs/recall-lookups*.md. After a change run both:
-#   python3 scripts/build_recall_lookups.py   checks this file and writes the table in three languages
-#   python3 scripts/build_brief_data.py
+# and by the table of docs/recall-lookups*.md. After a change run
+# python scripts/build_brief_data.py: it checks this file and writes the bundle and the table in three languages.
 # The weekly recall watch opens every address and reports the ones that no longer answer (docs/recall-watch.md).
 #
 # The key of a maker is how it starts the English labels in data/vehicle-profiles.yaml. Every value was read on the maker's

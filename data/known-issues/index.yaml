@@ -1,5 +1,6 @@
 # Machine-readable index of known-issue entries.
-# Add one entry per issue when contributing; keep in sync with README tables.
+# Add one entry per issue when contributing, then run python scripts/build_brief_data.py: it makes the tables in the README files.
+# years starts with the build years, for example 2017-2020 or 2017 and 2019-2020; remarks follow in brackets.
 # severity: critical (catastrophic/safety) | major (expensive but contained) | annoyance
 schema_version: 1
 entries:

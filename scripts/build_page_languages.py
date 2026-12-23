@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Write _data/page_languages.json: the language versions of every Markdown page.
 
+scripts/build_brief_data.py runs this too, and validate_repo.py checks the result in CI. Only this file:
+
     python3 scripts/build_page_languages.py           # after adding, renaming or removing a page
-    python3 scripts/build_page_languages.py --check   # what validate_repo.py checks in CI
+    python3 scripts/build_page_languages.py --check
 
 _layouts/default.html reads this file for the hreflang links and the EN/JA/ES
 switch. It must not search site.pages for the other languages instead: Jekyll 3

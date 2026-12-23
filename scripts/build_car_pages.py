@@ -11,8 +11,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DATA = '_data/cars.json'
 LIST = {'en': ('/cars/', 'Recalls by car'), 'ja': ('/cars/README.ja.html', '車種別のリコール')}
-# The usual order in Japan. Other makers follow by name.
-MAKERS = ('Toyota', 'Nissan', 'Honda', 'Mazda', 'Subaru', 'Suzuki', 'Mitsubishi', 'Daihatsu')
+# The usual order in Japan, with the Japanese names. Other makers follow by name.
+MAKERS = {'Toyota': 'トヨタ', 'Nissan': '日産', 'Honda': 'ホンダ', 'Mazda': 'マツダ', 'Subaru': 'スバル', 'Suzuki': 'スズキ', 'Mitsubishi': '三菱', 'Daihatsu': 'ダイハツ'}
 KINDS = {
     'recall': ('recall', 'リコール'), 'improvement_measure': ('improvement measure', '改善対策'),
     'service_campaign': ('service campaign', 'サービスキャンペーン'), 'warranty_extension': ('warranty extension', '保証期間延長'),
@@ -117,20 +117,19 @@ def same_model(one, other):
 
 
 def maker_order(name):
-    return (MAKERS.index(name) if name in MAKERS else len(MAKERS), name)
+    return (list(MAKERS).index(name) if name in MAKERS else len(MAKERS), name)
 
 
-def split_title(entry, lang):
-    title = entry['localized'][lang]['title']
+def split_title(title, where):
     cars, dash, event = title.partition(' — ')
-    assert dash and event, f"{entry['id']}/{lang}: a title names the cars, then ' — ', then what can happen: {title}"
+    assert dash and event, f"{where}: a title names the cars, then ' — ', then what can happen: {title}"
     return cars, event[0].upper() + event[1:]
 
 
-def for_card(entry, lang):
+def for_card(entry, lang, cars):
     """The first point of the checklist as a card shows it: without the sentences that the box at the top of the page says anyway.
     Often nothing is left. Like the box, the card says 修理 and not 改善, except in 改善対策 and in quotations."""
-    shown = [number.removeprefix('改-') for number in entry['campaign_ids']] + DATE.findall(split_title(entry, lang)[0])
+    shown = [number.removeprefix('改-') for number in entry['campaign_ids']] + DATE.findall(cars)
 
     def said(sentence):
         for text in shown:
@@ -174,8 +173,9 @@ def car_data(bundle):
     for key, entry in entries.items():
         used[key] = {'kind': entry['evidence_type'], 'on': [p['id'] for p in profiles if key in p['entry_ids']]}
         for lang in ('en', 'ja'):
-            (about, event), check = split_title(entry, lang), for_card(entry, lang)
-            used[key][lang] = {'cars': about, 'event': event, **({'check': check} if check else {}), 'url': '/' + entry['localized'][lang]['path']}
+            text, (about, event) = entry['localized'][lang], split_title(entry['localized'][lang]['title'], f'{key}/{lang}')
+            check = for_card(entry, lang, about)
+            used[key][lang] = {'cars': about, 'event': event, **({'check': check} if check else {}), 'url': '/' + text['path']}
     for group in makers.values():
         group['cars'].sort(key=lambda key: cars[key]['label']['en'])
     for old, new in former.items():
@@ -250,32 +250,11 @@ def published(root):
 
 
 def files(bundle, root=ROOT):
+    """{path: text} of the pages and their data, and {path: None} for a page that has to go. The two README files in
+    cars/ are written by hand."""
     data = car_data(bundle)
     for key in sorted(published(root) - {*data['cars'], *data['former']}):
         raise AssertionError(f'cars/{key}.html is a public address, but {key} is gone from data/vehicle-profiles.yaml. '
                              f'Write there under former_ids to which id its page leads now, or null for the list of cars')
-    return {DATA: lines(data), **pages(data)}
-
-
-def present(root):
-    """The page files that exist. cars/README.md and README.ja.md are written by hand."""
-    return {path.relative_to(root).as_posix() for path in (root / 'cars').glob('*.md') if not path.name.startswith('README')}
-
-
-def outdated(bundle, root=ROOT):
-    """The generated files that are missing, different or left over."""
-    wanted = files(bundle, root)
-    wrong = [name for name, text in wanted.items() if not (root / name).is_file() or (root / name).read_text(encoding='utf-8') != text]
-    return wrong + sorted(present(root) - set(wanted))
-
-
-def write(bundle, root=ROOT):
-    """Write what is outdated. Returns whether a page was added or removed."""
-    wanted, before = files(bundle, root), present(root)
-    for name in outdated(bundle, root):
-        if name in wanted:
-            (root / name).parent.mkdir(exist_ok=True)
-            (root / name).write_text(wanted[name], encoding='utf-8')
-        else:
-            (root / name).unlink()
-    return before != present(root)
+    left = [path for path in sorted((root / 'cars').glob('*.md')) if not path.name.startswith('README')]
+    return {**{path.relative_to(root).as_posix(): None for path in left}, DATA: lines(data), **pages(data)}

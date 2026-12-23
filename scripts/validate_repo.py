@@ -11,7 +11,8 @@ Checks:
      has the filing date of each notice number: the one that the entry states
      beside the number in both languages, and that data/known-issues/source-facts.json
      has for a source with exactly this notice; the entry of a notice has the same
-     title in its heading, in index.yaml and in the README table
+     title in its heading and in index.yaml; an entry without checked sources has its row
+     in the table of community entries of README.md and README.ja.md, which is written by hand
   3. every skill folder has README.md / README.ja.md / SKILL.md / skill.yaml,
      and skill.yaml `name` matches the folder name
   4. skill.yaml `languages.es` is declared iff README.es.md exists
@@ -24,18 +25,16 @@ Checks:
   8. every skill can be packaged for Claude.ai (scripts/package_skills.py):
      a valid name and a description of at most 200 characters, from
      SKILL.md or skill.yaml `claude_ai_description`
-  9. the number of entries, source-reviewed entries and vehicle profiles on
-     the quality page (docs/quality*.md) matches the data
-  10. _data/page_languages.json lists the language versions of every page
-      (scripts/build_page_languages.py)
-  11. _data/cars.json and the pages in cars/ are what scripts/build_brief_data.py makes
-  12. no front matter default in _config.yml has a wildcard in its path, because Jekyll 3
+  9. every file that scripts/build_brief_data.py makes from the data is up to date: the bundle,
+     the pages of the cars, the tables by maker in data/known-issues/README.md and README.ja.md,
+     the numbers on the quality page (docs/quality*.md), the table of the makers' recall lookups
+     (docs/recall-lookups*.md) and _data/page_languages.json. The builder also stops at a mistake
+     in the data, for example in _data/recall_lookups.yml or a profile without a lookup
+  10. no front matter default in _config.yml has a wildcard in its path, because Jekyll 3
       then needs minutes to build the site
-  13. _data/recall_lookups.yml is complete, every vehicle profile has the
-      lookup of its maker, and docs/recall-lookups*.md have its table
-      (scripts/build_recall_lookups.py)
 
-Exit code 0 = all checks pass; 1 = at least one failure (each printed).
+Exit code 0 = all checks pass; 1 = at least one failure (each printed, and shown on the page of
+the pull request in GitHub Actions).
 """
 
 import datetime
@@ -47,9 +46,7 @@ from pathlib import Path
 import yaml
 
 import build_brief_data
-import build_car_pages
-import build_page_languages
-import build_recall_lookups
+import build_entry_lists
 
 ROOT = Path(__file__).resolve().parent.parent
 ERRORS: list[str] = []
@@ -121,13 +118,10 @@ def notice_date_problems(row: dict, texts: dict[str, str], facts: dict) -> list[
     return problems
 
 
-LISTS = {"en": "README.md", "ja": "README.ja.md"}
-
-
 def check_known_issues_index() -> None:
     ki_dir = ROOT / "data" / "known-issues"
     index_path = ki_dir / "index.yaml"
-    index = yaml.safe_load(index_path.read_text(encoding="utf-8"))
+    index = build_brief_data.read_yaml(index_path)
     entries = index.get("entries", index) if isinstance(index, dict) else index
     if not isinstance(entries, list):
         fail(f"{index_path}: expected a list of entries")
@@ -135,7 +129,7 @@ def check_known_issues_index() -> None:
     facts = json.loads((ki_dir / "source-facts.json").read_text(encoding="utf-8"))
 
     listed_files: set[str] = set()
-    lists = {lang: (ki_dir / name).read_text(encoding="utf-8") for lang, name in LISTS.items()}
+    by_hand = {name: build_entry_lists.by_hand((ki_dir / name).read_text(encoding="utf-8")) for name in build_entry_lists.LISTS.values()}
     for row in entries:
         row_id = row.get("id", "<missing id>")
         for field in REQUIRED_INDEX_FIELDS:
@@ -157,15 +151,18 @@ def check_known_issues_index() -> None:
                 fail(f"index.yaml [{row_id}]: files.{lang} -> '{rel}' does not exist")
                 continue
             texts[lang] = (ki_dir / rel).read_text(encoding="utf-8")
-            # The entry of a notice has one title: its heading, the index and the table of the README. Older
-            # community entries and the comparison of the Step WGN transmissions have shorter titles in the lists.
-            if row.get("evidence_type") in (None, "manufacturer_specification"):
-                continue
-            heading = texts[lang].splitlines()[0].removeprefix("# ")
-            if lang == "en" and row.get("title") != heading:
+            # Only a community entry, without checked sources, has a row by hand. The others stand in the generated tables.
+            name = build_entry_lists.LISTS[lang]
+            if (f"](./{rel})" in by_hand[name]) == bool(row.get("evidence_type")):
+                fail(f"data/known-issues/{name}: {rel} has evidence_type, so take its row out of the table of community entries"
+                     if row.get("evidence_type") else
+                     f"data/known-issues/{name}: no row for {rel}. Add one to the table of community entries by hand, "
+                     "or give the entry evidence_type and its sources in index.yaml")
+            # The entry of a notice has one title. Older community entries and the comparison of the Step WGN
+            # transmissions have a shorter one in the index.
+            heading = texts[lang].split("\n")[0].removeprefix("# ")
+            if lang == "en" and row.get("evidence_type") not in (None, "manufacturer_specification") and row.get("title") != heading:
                 fail(f"index.yaml [{row_id}]: title differs from the heading of {rel}: '{heading}'")
-            if f"[{heading}](./{rel})" not in lists[lang]:
-                fail(f"data/known-issues/{LISTS[lang]}: no row for {rel} with its heading as the title: '{heading}'")
         for problem in notice_date_problems(row, texts, facts):
             fail(f"index.yaml [{row_id}]: {problem}")
 
@@ -307,37 +304,14 @@ def check_claude_ai_packaging() -> None:
                 fail(f"Claude.ai packaging: {folder.name}.zip lacks README.md, which SKILL.md asks Claude to read")
 
 
-# The quality page is the only one that quotes the size of the library, in three languages. Other pages say it in words.
-QUOTED_COUNTS = {
-    "docs/quality.md": r"library has (?P<library>\d+) entries.*?(?P<reviewed>\d+) source-reviewed entries through (?P<profiles>\d+) ",
-    "docs/quality.ja.md": r"資料全体は(?P<library>\d+)件.*?(?P<reviewed>\d+)件を、日本向け(?P<profiles>\d+)車種",
-    "docs/quality.es.md": r"completa tiene (?P<library>\d+) entradas.*?(?P<reviewed>\d+) entradas con fuentes.*?(?P<profiles>\d+) perfiles",
-}
-
-
-def check_published_counts() -> None:
-    entries = yaml.safe_load((ROOT / "data/known-issues/index.yaml").read_text(encoding="utf-8"))["entries"]
-    profiles = yaml.safe_load((ROOT / "data/vehicle-profiles.yaml").read_text(encoding="utf-8"))["profiles"]
-    actual = {
-        "library": len(entries),
-        "reviewed": len({key for profile in profiles for key in profile["entry_ids"]}),
-        "profiles": len(profiles),
-    }
-    for path, pattern in QUOTED_COUNTS.items():
-        match = re.search(pattern, (ROOT / path).read_text(encoding="utf-8"))
-        quoted = {kind: int(number) for kind, number in match.groupdict().items()} if match else None
-        if quoted != actual:
-            fail(f"{path}: the sentence with the numbers says {quoted or 'nothing (not found)'}, but the data has {actual}")
-
-
-def check_car_pages() -> None:
+def check_generated_files() -> None:
     try:
-        outdated = build_car_pages.outdated(build_brief_data.build())
-    except Exception as error:  # the builder stops at the first mistake in the data and says which
+        names = build_brief_data.outdated(build_brief_data.build())
+    except (KeyError, TypeError, AttributeError) as error:  # data in a form that the builder does not expect
         fail(f"scripts/build_brief_data.py stops: {type(error).__name__}: {error}")
         return
-    if outdated:
-        fail(f"{', '.join(outdated[:5])}{' and others' if len(outdated) > 5 else ''} out of date; run python scripts/build_brief_data.py")
+    if names:
+        fail(build_brief_data.advice(names))
 
 
 def wildcard_defaults(config: dict) -> list[str]:
@@ -347,25 +321,26 @@ def wildcard_defaults(config: dict) -> list[str]:
     return [path for path in paths if "*" in path]
 
 
-def main() -> int:
-    check_known_issues_index()
-    check_skill_folders()
-    check_versions()
-    check_skill_tables()
-    check_landing_languages()
-    check_claude_ai_packaging()
-    check_published_counts()
-    check_car_pages()
-    for path in wildcard_defaults(yaml.safe_load((ROOT / "_config.yml").read_text(encoding="utf-8"))):
+def check_site_defaults() -> None:
+    for path in wildcard_defaults(build_brief_data.read_yaml(ROOT / "_config.yml")):
         fail(f"_config.yml: the default for '{path}' slows the site build down; name the files or folders without '*'")
-    if not build_page_languages.is_current():
-        fail("_data/page_languages.json is out of date; run python scripts/build_page_languages.py")
-    for problem in build_recall_lookups.check():
-        fail(problem)
+
+
+def main() -> int:
+    for check in (check_known_issues_index, check_skill_folders, check_versions, check_skill_tables, check_landing_languages,
+                  check_claude_ai_packaging, check_generated_files, check_site_defaults):
+        try:
+            check()
+        except (AssertionError, ValueError, FileNotFoundError) as error:  # these messages name the place
+            if str(error) not in ERRORS:
+                fail(str(error))
     if ERRORS:
         print(f"FAIL: {len(ERRORS)} problem(s) found\n")
         for err in ERRORS:
-            print(f"  - {err}")
+            print("  - " + err.replace("\n", "\n    "))
+        print()
+        for err in ERRORS:
+            build_brief_data.annotate(err)
         return 1
     print("OK: all repository consistency checks passed")
     return 0
