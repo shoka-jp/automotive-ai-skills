@@ -14,7 +14,7 @@
 
 ## エントリの投稿方法
 
-[`TEMPLATE.ja.md`](./TEMPLATE.ja.md)(英語で書く場合は [`TEMPLATE.md`](./TEMPLATE.md))をコピーし、全セクションを埋めます。[`index.yaml`](./index.yaml) に行を追加し、`python scripts/build_brief_data.py` を実行してからPRを出してください。要件:
+[`TEMPLATE.ja.md`](./TEMPLATE.ja.md)(英語で書く場合は [`TEMPLATE.md`](./TEMPLATE.md))をコピーし、全セクションを埋めます。[`index.yaml`](./index.yaml) に行を追加し、出典を確認した資料は [`vehicle-profiles.yaml`](../vehicle-profiles.yaml) の対象車の `entry_ids` にも書きます。`python scripts/build_brief_data.py` を実行してからPRを出してください。要件:
 
 - **1ファイル1問題。** 複数の問題はファイルを分けてください。
 - **範囲を正確に。** 年式、エンジン型式、仕向け。「BMWのタイミングチェーン」では広すぎ、「2015年頃以前に生産されたN20エンジン」が適切です。

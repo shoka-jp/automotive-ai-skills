@@ -14,7 +14,7 @@ Each entry is one Markdown file describing one issue on one platform (model/gene
 
 ## Contributing an entry
 
-Copy [`TEMPLATE.md`](./TEMPLATE.md), fill in every section, add a row to [`index.yaml`](./index.yaml), run `python scripts/build_brief_data.py`, and open a PR. Requirements:
+Copy [`TEMPLATE.md`](./TEMPLATE.md), fill in every section, add a row to [`index.yaml`](./index.yaml), name a reviewed entry under `entry_ids` of its cars in [`vehicle-profiles.yaml`](../vehicle-profiles.yaml), run `python scripts/build_brief_data.py`, and open a PR. Requirements:
 
 - **One issue per file.** Split multi-issue write-ups.
 - **Scope precisely.** Years, engine codes, and markets. "BMW timing chains" is too broad; "N20 engines built before ~2015" is right.

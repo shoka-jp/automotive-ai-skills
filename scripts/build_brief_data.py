@@ -197,6 +197,8 @@ def build():
         for key in profile['entry_ids']:
             row, numbers = index[key], notice_numbers(index[key])
             assert maker in row['make'].split(' / '), f"{key}: make names the makers of its cars, but {maker} ({pid}) is not in {row['make']}"
+            unknown = sorted(set(row['make'].split(' / ')) - set(lookups['makers']))
+            assert not unknown, f"{key}: make names {', '.join(unknown)}, but _data/recall_lookups.yml has no such maker"
             assert row.get('source_urls') and row.get('last_verified'), f'{key}: needs reviewed sources'
             for url in row['source_urls']:
                 assert url.startswith('https://'), f'{key}: source_urls start with https://, not {url}'
@@ -226,6 +228,10 @@ def build():
                     'scope': section(content, scope, path.name), 'issue': section(content, issue, path.name), 'checks': checks,
                 }
             entries[key] = item
+    # The checks above reach an entry through the profiles of its cars, and evidence_type puts it into the list of reviewed entries.
+    for key, row in index.items():
+        assert key in entries or not row.get('evidence_type'), (
+            f'{key}: has evidence_type, but no car in data/vehicle-profiles.yaml has it under entry_ids, so the brief and the page of the car would leave it out')
     for workflow in workflows:
         for lang in ('en', 'ja'):
             name = 'README.ja.md' if lang == 'ja' else 'README.md'

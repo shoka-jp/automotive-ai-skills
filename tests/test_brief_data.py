@@ -231,6 +231,7 @@ class Mistakes(unittest.TestCase):
                 (entry, lambda row: row['campaign_ids'].append('5423'), self.key + ': campaign_ids has a number twice'),
                 # The tables on GitHub go by this field, and a typo would open a table for a maker that does not exist.
                 (entry, lambda row: row.update(make='Hondaa'), self.key + ': make names the makers of its cars, but Honda .fit-gk-gp. is not in Hondaa'),
+                (entry, lambda row: row.update(make='Honda / Hondaa'), self.key + ': make names Hondaa, but _data/recall_lookups.yml has no such maker'),
                 (profile, lambda row: row['entry_ids'].append('honda-typo'), 'fit-gk-gp: entry_ids names honda-typo, .*index.yaml'),
                 (profile, lambda row: row.update(market='Mars'), 'fit-gk-gp: market is Japan'),
                 (profile, lambda row: row['variants'][0].update(years=[2019, 2013]), 'fit-gk-gp: years of GK3 .*first and the last build year, not .2019, 2013.')):
@@ -243,6 +244,14 @@ class Mistakes(unittest.TestCase):
             builder.build()
         with self.assertRaisesRegex(AssertionError, '^one.md: the section "## Scope" is missing'):
             builder.section('# Title\n\n## The issue\nText\n', 'Scope', 'one.md')
+
+    def test_a_reviewed_entry_needs_a_car(self):
+        # The list on GitHub would call it reviewed, but its sources, date and numbers are checked only through the profile of a car.
+        self.key = 'bmw-n20-timing-chain'
+        for kind in ('recall', 'recal'):
+            with self.subTest(kind), self.changed('index.yaml', lambda row: row.update(evidence_type=kind)), \
+                    self.assertRaisesRegex(AssertionError, '^bmw-n20-timing-chain: has evidence_type, but no car in data/vehicle-profiles.yaml has it under entry_ids'):
+                builder.build()
 
     def test_a_slip_in_a_field_is_named_too(self):
         entry, profile = 'index.yaml', 'vehicle-profiles.yaml'
