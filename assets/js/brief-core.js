@@ -129,14 +129,22 @@ const seriousAndNewFirst = (a, b) => SEVERITIES.indexOf(a.severity) - SEVERITIES
 
 // The maker with which a vehicle name starts, or null. A typed name can have the year in front ("2018 Toyota Prius",
 // "平成30年式 トヨタ プリウス"), and Japanese needs no space after the maker. The longest spelling wins: 三菱ふそう is not 三菱.
+// A word of the list `not` behind the maker means another one ("BMW MINI", 日産ディーゼル): no lookup is better than a wrong one.
 export function makerOf(data, name) {
-  const text = String(name ?? '').normalize('NFKC').trim().toLowerCase()
+  const plain = words => words.normalize('NFKC').trim().toLowerCase();
+  const text = plain(String(name ?? ''))
     .replace(/^(?:(?:19|20)\d\d|(?:令和|平成|昭和|[rhs])\s*(?:元|\d{1,2})(?=\s*年))\s*(?:年[式製型]?の?)?\s*/, '');
-  const spellings = Object.entries(data.recall_lookups.makers).flatMap(([maker, { ja, also = [] }]) =>
-    [maker, ja, ...also].map(spelling => ({ maker, spelling: spelling.normalize('NFKC').toLowerCase() })));
-  // "Hinode" is not Hino.
-  const starts = ({ spelling }) => text.startsWith(spelling) && !/^[a-z]{2}/.test(text.slice(spelling.length - 1));
-  return spellings.filter(starts).sort((a, b) => b.spelling.length - a.spelling.length)[0]?.maker ?? null;
+  // What follows the words at the start of a text, or undefined. A space, hyphen or dot in the words stands for any or none of
+  // them: "Mitsubishi-Fuso", 三菱 ふそう. "Hinode" is not Hino.
+  const behind = (start, words) => {
+    const parts = plain(words).split(/[\s・-]+/).map(part => part.replace(/[^\p{L}\p{N}]/gu, '\\$&'));
+    const found = start.match(new RegExp(`^${parts.join('[\\s・-]*')}${/[a-z]$/.test(plain(words)) ? '(?![a-z])' : ''}[\\s・-]*`));
+    return found ? start.slice(found[0].length) : undefined;
+  };
+  const found = Object.entries(data.recall_lookups.makers).flatMap(([maker, { ja, also = [], not = [] }]) =>
+    [maker, ja, ...also].map(words => ({ maker, not, rest: behind(text, words) })))
+    .filter(({ rest }) => rest !== undefined).sort((a, b) => a.rest.length - b.rest.length)[0];
+  return found && !found.not.some(words => behind(found.rest, words) !== undefined) ? found.maker : null;
 }
 
 // The first step for a car sold in Japan: only the maker's lookup, with the chassis number, tells what is still open on this

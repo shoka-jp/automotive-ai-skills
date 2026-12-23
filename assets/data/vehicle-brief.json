@@ -4618,6 +4618,10 @@
         "also": [
           "ニッサン"
         ],
+        "not": [
+          "Diesel",
+          "ディーゼル"
+        ],
         "url": "https://www.nissan.co.jp/RECALL/search.html",
         "url_en": "https://www.nissan.co.jp/RECALL/search_en.html",
         "recalls": "2001-03",
@@ -4690,6 +4694,18 @@
         "also": [
           "ミツビシ"
         ],
+        "not": [
+          "Canter",
+          "キャンター",
+          "Fighter",
+          "ファイター",
+          "Super Great",
+          "スーパーグレート",
+          "Rosa",
+          "ローザ",
+          "Aero",
+          "エアロ"
+        ],
         "url": "https://recall.mitsubishi-motors.co.jp/Recall/jspforward.do?page=/searchrecallstatus.jsp&prefix=",
         "recalls": "2000-07",
         "campaigns": "2000-07",
@@ -4725,7 +4741,11 @@
         "ja": "三菱ふそう",
         "also": [
           "Fuso",
-          "ふそう"
+          "ふそう",
+          "フソウ",
+          "三菱 ふそう",
+          "三菱 フソウ",
+          "三菱 Fuso"
         ],
         "url": "https://www.mitsubishi-fuso.com/ja/news-recall/recall-search/",
         "recalls": "2000-07",
@@ -4755,6 +4775,12 @@
       },
       "BMW": {
         "ja": "BMW",
+        "not": [
+          "MINI",
+          "ミニ",
+          "Alpina",
+          "アルピナ"
+        ],
         "url": "https://rscjp-bmw.bmwgroup.com/recallsearchbmwweb/pages/recall_search.jsf",
         "url_en": "https://rscjp-bmw.bmwgroup.com/recallsearchbmwweb/pages/recall_search.jsf",
         "recalls": null,
@@ -4774,6 +4800,10 @@
           "Benz",
           "メルセデス",
           "ベンツ"
+        ],
+        "not": [
+          "Smart",
+          "スマート"
         ],
         "url": "https://www.mercedes-benz.jp/myservice/recall/search/index.html",
         "recalls": null,
