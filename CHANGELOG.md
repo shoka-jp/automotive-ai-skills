@@ -9,6 +9,9 @@ invalidates existing links or skill usage patterns.
 
 ## [Unreleased]
 
+### Changed
+- obd2-mcp v0.10.0 is out: the car-free demo command (English, Japanese and Spanish) uses it, and the OBD-II Diagnostic Assistant guide recommends it for a real car (earlier versions usually showed an error instead of the codes on cars with CAN that have three or more of them) and names `obd2-mcp --report` for places without internet. The READMEs, the demo guide and `llms.txt` say that Claude Code installs it with one command, and the READMEs that a Bluetooth LE-only adapter works neither with the Claude Desktop extension nor with the Claude Code plugin. The Spanish sentences have not been reviewed by a native speaker.
+
 ## [1.7.0] - 2026-12-25
 
 One page for each of 35 cars sold in Japan with the recalls this project has checked, a checklist tool that fits a phone, the recall lookups of 15 makers, what to get in writing before you sign for a used car or sell yours, and all 20 skills in Spanish as well.

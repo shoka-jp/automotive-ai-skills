@@ -68,7 +68,7 @@ Key facts:
 - [Spanish README (Español)](https://shoka-jp.github.io/automotive-ai-skills/README.es.html)
 - [Documentación en español (índice)](https://shoka-jp.github.io/automotive-ai-skills/docs/README.es.html): las páginas con versión en español y las guías de las habilidades
 - [GitHub repository](https://github.com/shoka-jp/automotive-ai-skills)
-- [obd2-mcp](https://github.com/shoka-jp/obd2-mcp): companion MCP server that reads real vehicles (DTCs, live data, freeze frame, VIN) via ELM327 adapters; mock vehicle included; installs in Claude Desktop as a one-file extension (.mcpb) or runs with npx
+- [obd2-mcp](https://github.com/shoka-jp/obd2-mcp): companion MCP server that reads real vehicles (DTCs, live data, freeze frame, VIN) via ELM327 adapters; mock vehicle included; installs in Claude Desktop as a one-file extension (.mcpb) and in Claude Code as a plugin, or runs with npx
 
 ## Interactive entry point
 

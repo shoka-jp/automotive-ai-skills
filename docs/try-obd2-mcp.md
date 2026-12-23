@@ -19,7 +19,7 @@ Automotive AI Skills supplies prompt frameworks. obd2-mcp supplies data-reading 
 Use Node.js 22 or 24. Run the released package directly, without Git or a build:
 
 ```bash
-npm exec --yes --package=https://github.com/shoka-jp/obd2-mcp/releases/download/v0.9.0/obd2-mcp-0.9.0.tgz -- obd2-mcp --demo
+npm exec --yes --package=https://github.com/shoka-jp/obd2-mcp/releases/download/v0.10.0/obd2-mcp-0.10.0.tgz -- obd2-mcp --demo
 ```
 
 Add `--summary` for a short summary, or `--summary --lang ja` for Japanese. Add `--scenario cleared` to see a car whose codes were cleared recently, as in a used-car check. To build from source instead:
@@ -64,7 +64,7 @@ If the demo runs in a terminal but the server does not start in Claude Desktop, 
 
 ## Use the data with an assistant
 
-Install the Claude Desktop extension from the [latest release](https://github.com/shoka-jp/obd2-mcp/releases/latest), or read the [MCP client setup guide](https://github.com/shoka-jp/obd2-mcp/blob/main/docs/try-mock.md). Once a client is connected in mock mode, combine it with the [OBD-II Diagnostic Assistant](../skills/obd2-diagnostic-assistant/):
+Install the Claude Desktop extension from the [latest release](https://github.com/shoka-jp/obd2-mcp/releases/latest), type `/plugin install obd2-mcp --marketplace shoka-jp/obd2-mcp` in Claude Code, or read the [MCP client setup guide](https://github.com/shoka-jp/obd2-mcp/blob/main/docs/try-mock.md). Once a client is connected in mock mode, combine it with the [OBD-II Diagnostic Assistant](../skills/obd2-diagnostic-assistant/):
 
 > Read the mock vehicle's codes, freeze frame and live data. Separate observations from hypotheses and list what still needs verification. Do not clear codes.
 
