@@ -109,6 +109,10 @@ test('what stays on a card makes sense without the sentence before it', () => {
   // Like the box, the card says 修理. 改善 stays only in 改善対策 and in quotations.
   for (const { id, lang, check = '' } of cards) if (lang === 'ja') assert.doesNotMatch(check.replace(/「[^」]*」/g, ''), /改善(?!対策)/, id);
 });
+test('a card is short, because the checklist shows it below the line of each folded notice', () => {
+  for (const { id, lang, check = '' } of cards) if (lang === 'ja') assert.ok(check.length <= 120,
+    `${id}: ${check.length} characters. Leave the one thing that a buyer must know or do in the first point, in about 90 characters (180 in English), and move the rest to the second point`);
+});
 test('reviewed cards: what is special about a notice stays, what the box says does not', () => {
   const check = (id, lang = 'en') => pages.entries[id][lang].check;
   for (const id of ['honda-fit-gk-gp-fuel-pump', 'nissan-epower-blowby-hose', 'mitsubishi-ek-nissan-dayz-alternator-pulley', 'suzuki-spacia-hustler-crank-pulley-bolt']) for (const lang of ['en', 'ja']) assert.equal(check(id, lang), undefined, id);
