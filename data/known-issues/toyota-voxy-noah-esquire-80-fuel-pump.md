@@ -6,7 +6,7 @@
 
 At worst the engine stalls while the car is moving, because the low-pressure fuel pump no longer works properly. This pump stands in the fuel tank and feeds the engine. The small resin wheel inside it, the impeller, was moulded under the wrong conditions, and its material is not dense enough. In fuel it can swell, lose its shape and scrape along the pump case.
 
-Toyota filed three times because further checks twice showed that more cars had to be covered. For petrol cars, the build dates of 4830 lie within those of 5404. The notices do not say whether a car that got its new pump under one recall is called in again under the next, so the record of one does not answer for the other.
+Toyota filed three times because further checks twice showed that more cars had to be covered. For petrol cars, the build dates of recall 4830 lie within those of recall 5404. The notices do not say whether a car that got its new pump under one recall is called in again under the next, so the record of one does not answer for the other.
 
 ## Scope
 
