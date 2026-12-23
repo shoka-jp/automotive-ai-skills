@@ -101,7 +101,7 @@ test('the year after the last production year of a code still gives its referenc
   for (const [vehicle, expected] of [['Made-up car AA1', next], ['made-up car aa1', next], ['Made-up car', ['outside-years']]]) {
     assert.deepEqual(all(selectReferences(named, { vehicle, year: '2021', market: 'Japan' })), expected, vehicle);
   }
-  for (const [lang, hint] of [['en', 'If you know the model code, enter it: the brief can then also list notices for cars built in 2020 or earlier.'],
+  for (const [lang, hint] of [['en', 'If you know the model code, enter it: the checklist can then also have notices for cars built in 2020 or earlier.'],
     ['ja', '型式が分かれば入力してください。2020年までに製造された車が対象の届出も載せられる場合があります。']]) {
     const make = (code, year) => makeBrief(car(), { vehicle: 'made-up', code, year, market: 'Japan', lang }, options);
     assert.ok(make('', '2021').notes.includes(hint) && make('', '2021').worksheetText.includes(`\n${hint}\n`), lang);

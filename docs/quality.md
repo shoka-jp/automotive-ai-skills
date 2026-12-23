@@ -1,21 +1,22 @@
 ---
 title: How Automotive AI Skills improves with evidence
-description: What the builder tests, what remains unmeasured, and how model requests and documented findings improve the knowledge base.
+description: What we test in the checklists, what remains unmeasured, and how model requests and documented findings improve the knowledge base.
 ---
 # How we check quality
 
 **English** | [日本語](./quality.ja.md) | [Español](./quality.es.md)
 
-The [Vehicle Brief Builder](../tools/vehicle-brief.html) assembles questions and references. It does not run an AI model, diagnose a car, or query an official recall database. Our goal is to make the next conversation more specific and easier to verify.
+The [checklist page](../tools/vehicle-brief.html) puts together questions and references. It does not run an AI model, diagnose a car, or query an official recall database. Our goal is to make the next conversation more specific and easier to verify.
 
 ## What is checked automatically
 
 - Exact vehicle aliases, model-code differences, production-year bounds and original-market scope. A match is always a **reference candidate**, never proof of eligibility or completion.
 - Recall versus improvement-measure versus service-campaign versus warranty-extension versus specification/correction labels; source dates older than 180 days get a recheck notice. A fresh date still does not replace current official lookup.
 - Browser/CLI output, bilingual workflows, and preset links that exclude personal notes, history, year and model code.
+- A first visit on a phone: a listed car gets its recalls without further questions, a name typed freely leads to the car in the list, the button on the page of a car opens the finished checklist, and each message stands on the screen without covering a button.
 - Purpose-specific questions for all six goals, including vehicles without model references. The copy/print checklist does not require an AI service. Its references start with one line for each recall or other notice to ask about, with the numbers that can apply to the code and year entered and their filing dates; then come the points to check, the date of the source check, a link to the full entry and the official sources. The AI prompt also has the scope and the problem.
 - For every car sold in Japan, the [recall lookup of its maker](./recall-lookups.md) stands first, with what its answer means. Every vehicle profile must have one. Its address and words come from one data file, whose values were read on the makers' pages.
-- One page for each reviewed car in English and Japanese, made from the same data as the brief. The checks compare its notices, dates, codes, build years, official links and the maker's recall lookup with the brief, follow its button to a checklist with the same references, and make sure that the lists and the entries lead there.
+- One page for each reviewed car in English and Japanese, made from the same data as the checklist. The checks compare its notices, dates, codes, build years, official links and the maker's recall lookup with the checklist, follow its button to a checklist with the same references, and make sure that the lists and the entries lead there.
 - Real-browser operation in English and Japanese: samples, clipboard and manual-copy fallback, separate checklist and AI-prompt downloads, field changes, source exclusions, clearing and mobile overflow.
 - A generated data bundle that must match the reviewed source files, plus existing repository, site metadata and link checks. The filing date of every notice number must stand in the entry's English and Japanese text and must not contradict the facts stored from its sources. Every reviewed recall and improvement measure must say in both languages how to tell a finished repair from an open one: in the maker's lookup, by the mark that the maker used until March 2026 and, for older recalls, by the recall sticker with the number.
 - Every week, a [recall watch](./recall-watch.md) reads new MLIT notices and re-reads the reviewed sources. It opens an issue when a notice lists a reviewed model code for production years that the profile covers, or when a source's dates or counts change. A reviewed code with other production years is put at the top of a weekly digest for a decision. It does not edit data; every lead is compared with the official notice before an entry changes.
@@ -28,13 +29,13 @@ python scripts/validate_repo.py
 npm test
 ```
 
-Browser checks use a real Jekyll build in [CI](https://github.com/shoka-jp/automotive-ai-skills/actions/workflows/ci.yml). Screenshots are attached to the run. The dependency-free builder itself does not require Node.js or Python in a visitor's browser.
+Browser checks use a real Jekyll build in [CI](https://github.com/shoka-jp/automotive-ai-skills/actions/workflows/ci.yml). Screenshots are attached to the run. The dependency-free checklist page itself does not require Node.js or Python in a visitor's browser.
 
 ## What these checks do not prove
 
 Passing software tests is **not diagnostic accuracy**, an AI benchmark score, or clinical/safety validation. The downstream AI, its version, and the user's vehicle evidence vary. [Answer review cases](../evals/answer-cases.yaml) specify questions, required distinctions and unacceptable claims for reviewing actual AI outputs. They are authored scenarios, not confirmed real-world repairs; no model accuracy percentage is claimed.
 
-The full library has 74 entries. The builder initially selects **65 source-reviewed entries through 35 Japan-market vehicle profiles**. Older community entries remain readable in the [full database](../data/known-issues/) but are not automatically injected until their sources and scope are reviewed. Other vehicles can use the general workflows without model-specific references.
+The full library has 74 entries. The checklists initially draw on **65 source-reviewed entries through 35 Japan-market vehicle profiles**. Older community entries remain readable in the [full database](../data/known-issues/) but are not automatically injected until their sources and scope are reviewed. Other vehicles can use the general workflows without model-specific references.
 
 ## Who checks the references
 
@@ -47,10 +48,10 @@ Mistakes are possible. Every entry links its sources and gives the date they wer
 1. Submit a [vehicle request](https://github.com/shoka-jp/automotive-ai-skills/issues/new?template=vehicle-request.yml) or a [documented finding](https://github.com/shoka-jp/automotive-ai-skills/issues/new?template=verified-finding.yml). Remove identifying details and separate observation, diagnosis, repair and outcome.
 2. A maintainer verifies public sources, original market, exact variant and dates. A report stays unverified until reviewed; one case does not establish a failure rate.
 3. Update both language entries and the structured index. Add a profile in `data/vehicle-profiles.yaml` only when evidence supports it. The tables of entries and the numbers on this page, the only one that quotes them, are not written by hand: `python scripts/build_brief_data.py` makes them in every language.
-4. Add a regression case for the mistake or boundary. Rebuild with `python scripts/build_brief_data.py` and review the actual brief.
+4. Add a regression case for the mistake or boundary. Rebuild with `python scripts/build_brief_data.py` and review the actual checklist.
 5. Merge after checks and document the change. Recheck outdated sources before extending coverage.
 
-Data stays in the user's page while drafting. It is not sent to this project or stored in browser storage. Sharing an issue or pasting a brief into an AI is a separate user action and can make its contents available to that service.
+Data stays in the user's page while drafting. It is not sent to this project or stored in browser storage. Sharing an issue or pasting a question into an AI is a separate user action and can make its contents available to that service.
 
 ## What to build next
 

@@ -1,5 +1,5 @@
-# The words of the car pages (_layouts/car.html), the lists of cars (_includes/cars.html) and the line with the
-# car pages on the entries (_layouts/default.html), by page language. The data comes from _data/cars.json.
+# The words of the car pages (_layouts/car.html), the lists of cars (_includes/cars.html, and scripts/build_car_pages.py for the two README
+# files in cars/) and the line with the car pages on the entries (_layouts/default.html), by page language. The data comes from _data/cars.json.
 # The names of the kinds are those of the brief; tests/car-pages.test.js compares them.
 # steps: the box at the top of the page of a car. The cards below it leave out what it says for every notice: look for its number in the
 # lookup, what 「実施済」 means, that the repair is free, ask for the record (IN_THE_BOX in scripts/build_car_pages.py). So the box has to

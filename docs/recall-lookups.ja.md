@@ -57,4 +57,4 @@ description: 車台番号を入力して、その車に未実施のリコール�
 - **その他の輸入車：** 国土交通省に[メーカーのリコール検索ページの一覧](https://renrakuda.mlit.go.jp/renrakuda/recall-labelinfo.html)があります。アルピナ、ベントレー、フォード、GM、ポルシェ、ロールス・ロイスなどが載っています。アウディ、ボルボ、プジョー、シトロエン、フィアット、ジープ、ルノーは載っていないので、販売店か輸入元に尋ねてください。
 - **並行輸入車：** ここに挙げた検索は、メーカーや正規の輸入元が日本で販売した車が対象です。元の市場の検索を使ってください。
 
-車種にどんなリコールがあるかは、[チェックメーカー](../tools/vehicle-brief.ja.html)か[国土交通省の検索](https://renrakuda.mlit.go.jp/renrakuda/recall-search.html)で調べられます。確かめた内容の残し方は、[Vehicle Recall Checker](../skills/vehicle-recall-checker/README.ja.md)にあります。
+車種にどんなリコールがあるかは、[チェックリスト](../tools/vehicle-brief.ja.html)か[国土交通省の検索](https://renrakuda.mlit.go.jp/renrakuda/recall-search.html)で調べられます。確かめた内容の残し方は、[Vehicle Recall Checker](../skills/vehicle-recall-checker/README.ja.md)にあります。

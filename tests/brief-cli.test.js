@@ -62,7 +62,7 @@ test('checklist format preserves market exclusions and general guidance', () => 
   const result = cli(['--vehicle', 'JF3', '--market', 'other', '--format', 'checklist']);
   assert.equal(result.status, 0, result.stderr);
   assert.doesNotMatch(result.stdout, /5423/);
-  assert.match(result.stdout, /original market/);
+  assert.match(result.stdout, /the country where the car was first sold/);
   assert.match(result.stdout, /## Questions for this visit/);
 });
 

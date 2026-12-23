@@ -153,7 +153,7 @@ Each table is sorted by car. The build years and the model codes cover all cars 
 
 ### Community entries
 
-Older entries whose sources and scope have not been reviewed yet. Treat them as leads; the [vehicle brief](../../tools/vehicle-brief.html) does not use them.
+Older entries whose sources and scope have not been reviewed yet. Treat them as leads; the [checklist](../../tools/vehicle-brief.html) does not use them.
 
 | Entry | Vehicle scope | Severity | 日本語 |
 |---|---|---|---|
@@ -173,4 +173,4 @@ Older entries whose sources and scope have not been reviewed yet. Treat them as 
 
 New or reverified entries also record optional `markets`, `evidence_type` (`recall`, `improvement_measure`, `service_campaign`, `warranty_extension`, or `manufacturer_specification`), `campaign_ids`, `source_urls`, and `last_verified` (verification date in Japan). An improvement measure (改善対策) gets the notice ID `改-` plus its number, because recalls have a separate numbering. Absence of these fields on a legacy entry means they have not been recorded, not that its evidence was rechecked. Summary years alone never establish eligibility; read the entry and use the manufacturer’s individual-vehicle lookup.
 
-An entry with `campaign_ids` also has `filed`, the filing date of each notice, for example `'3765': '2016-03-03'`. The same date stands beside the number in both language files, as “3765 (filed 2016-03-03)” and 「3765（2016年3月3日届出）」. The first day of the repairs and the date of a correction are other dates. `scripts/validate_repo.py` compares `filed` with both texts and with the facts that `source-facts.json` has stored for the sources. The vehicle brief shows the date with each number. If an entry has several notices, `entry_windows` in `data/vehicle-profiles.yaml` lists the codes and years of each one, so that a reader sees only the numbers that can apply to the car.
+An entry with `campaign_ids` also has `filed`, the filing date of each notice, for example `'3765': '2016-03-03'`. The same date stands beside the number in both language files, as “3765 (filed 2016-03-03)” and 「3765（2016年3月3日届出）」. The first day of the repairs and the date of a correction are other dates. `scripts/validate_repo.py` compares `filed` with both texts and with the facts that `source-facts.json` has stored for the sources. The checklist shows the date with each number. If an entry has several notices, `entry_windows` in `data/vehicle-profiles.yaml` lists the codes and years of each one, so that a reader sees only the numbers that can apply to the car.

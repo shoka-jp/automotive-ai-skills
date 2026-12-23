@@ -8,7 +8,7 @@ import { makeBrief, makerOf, SITE } from '../assets/js/brief-core.js';
 const data = JSON.parse(readFileSync(new URL('../assets/data/vehicle-brief.json', import.meta.url), 'utf8'));
 const { makers, association, texts } = data.recall_lookups;
 const brief = (input, lang = 'ja', own = data) => makeBrief(own, { market: 'Japan', task: 'buy', lang, ...input }, { today: '2026-12-23' });
-// As the page sends it: "Another vehicle" with a typed name.
+// As the page sends it: "Not listed, or not sure" with a typed name.
 const typed = (vehicleName, lang, more, own) => brief({ vehicle: 'other', vehicleName, ...more }, lang, own);
 // The data file follows the makers' pages: a lookup can go out of service or come back on any day. What a test says about one kind of
 // lookup therefore uses values of its own.
@@ -65,7 +65,7 @@ test('a car without a profile gets the lookup of the typed maker, or else the tw
 
 test('the answer is explained as the maker gives it', () => {
   const [answer] = typed('ホンダ フィット', 'ja', {}, having('Honda', { done: '実施済', campaigns: '2017-05' })).lookup.notes;
-  assert.equal(answer, 'リコール・改善対策と、2017年以降のサービスキャンペーンが分かります。届出ごとに見てください。「実施済」は、その届出の修理が済んだというメーカーの記録です。番号を打ち間違えると、別の車の結果が出たり、何も出なかったりすることがあります。古い届出も出ないことがあるので、何も出なくてもリコールがない証明にはなりません。');
+  assert.equal(answer, 'リコール・改善対策と、2017年以降のサービスキャンペーンが分かります。メーカーが国に出した届出ごとに見てください。「実施済」は、その届出の修理が済んだというメーカーの記録です。番号を打ち間違えると、別の車の結果が出たり、何も出なかったりすることがあります。古い届出も出ないことがあるので、何も出なくてもリコールがない証明にはなりません。');
   assert.match(typed('マツダ CX-5', 'ja', {}, having('Mazda', { done: '実施済み', campaigns: '2003-08' })).lookup.notes[0], /「実施済み」は、その届出の/);
   // BMW and Mercedes-Benz list only what is open: their pages have no word for a finished repair.
   for (const [name, maker, number] of [['BMW 320i', 'BMW', '0120-954-018'], ['ベンツ C200', 'Mercedes-Benz', null]]) for (const lang of ['ja', 'en']) {

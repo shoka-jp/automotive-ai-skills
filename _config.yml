@@ -403,8 +403,8 @@ defaults:
   - scope:
       path: README.ja.md
     values:
-      title: 自動車の診断・整備を支援する20のAIスキル
-      description: 故障診断、整備計画、中古車選び、EV、バイクを支援するオープンソースのプロンプト集。全20スキルに日本語版と利用上の限界を収録。
+      title: 中古車のチェックリストと自動車AIスキル集（無料）
+      description: 車種を選ぶだけで、中古車を買う前のチェックリストと、ChatGPTやClaudeに貼り付ける質問文ができます。無料・会員登録なし。故障診断、整備計画、EV、バイクなど20のAIスキルも日本語で読めます。
       lang: ja
       locale: ja_JP
   - scope:

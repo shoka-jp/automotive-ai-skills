@@ -9,6 +9,8 @@
 # a number left out by mistake is worse than one too many.
 # In the year after its last build year a reference stays, and the brief says "for cars built in
 # 2008 or earlier". That year is the last one of the window, or of the variant if there is no window.
+# not (optional) has words that make another car of the name: フィットシャトル is no フィット. The checklist tool then does not suggest this
+# car for a typed name. In _data/recall_lookups.yml the makers have the same field.
 # sisters (optional) names the profile of the same car under another badge, so that their pages link to each other.
 # One of the two is enough.
 # version (optional) is a word that stands beside a code on the page of the car, where it tells buyers more than the code:
@@ -28,6 +30,7 @@ profiles:
   - エヌボックス
   - JF3
   - JF4
+  not: [SLASH, スラッシュ, Plus, プラス, +] # N-BOX SLASH and N-BOX+ are JF1 and JF2
   market: Japan
   variants:
   # Recall 5423 rows run to February 2020; recall 5613 rows to September 2023.
@@ -81,6 +84,7 @@ profiles:
   - N-BOX JOY
   - JF5
   - JF6
+  not: [SLASH, スラッシュ, Plus, プラス, +]
   market: Japan
   variants:
   # Recall 5613 lists 6BA-JF5/JF6 (N-BOX, N-BOX CUSTOM, N-BOX JOY) built
@@ -135,6 +139,7 @@ profiles:
   - Wagon R
   - ワゴンR
   - MH23S
+  not: [Smile, スマイル, Solio, ソリオ, Wide, ワイド, Plus, プラス]
   market: Japan
   variants:
   - code: MH23S
@@ -181,6 +186,7 @@ profiles:
   - タント
   - LA600S
   - LA610S
+  not: [Exe, エグゼ]
   market: Japan
   variants:
   # Outer years of recalls 4471 (to 2016-10-04) and 4470 (to May 2017), both filed on 2019-04-11.
@@ -638,6 +644,7 @@ profiles:
   - ZVW50
   - ZVW51
   - ZVW55
+  not: [α, Alpha, アルファ, PHV]
   market: Japan
   variants:
   # Recall 4327 lists all three codes built 2015-10-26 to mid-May 2018; recall 3905 ends in 2016.
@@ -694,6 +701,7 @@ profiles:
   - GK6
   - GP5
   - GP6
+  not: [Shuttle, シャトル, Aria, アリア]
   market: Japan
   variants:
   - code: GK3
@@ -858,6 +866,7 @@ profiles:
   - GB6
   - GB7
   - GB8
+  not: [Spike, スパイク]
   market: Japan
   variants:
   - code: GB5
@@ -1462,6 +1471,7 @@ profiles:
   - ZRR80
   - ZRR85
   - ZWR80
+  not: [Lite Ace, ライトエース, Town Ace, タウンエース] # older vans called Noah
   market: Japan
   variants:
   # Petrol: Toyota's page on a free CVT repair (July 2017) has all four types from their first chassis numbers on, built
@@ -1657,6 +1667,7 @@ profiles:
   - ノート e-POWER E12
   - HE12
   - SNE12
+  not: [Aura, オーラ]
   market: Japan
   variants:
   - code: HE12
@@ -1792,6 +1803,7 @@ profiles:
   - デイズB46W
   - B43W
   - B46W
+  not: [Roox, ルークス]
   market: Japan
   variants:
   # Recall 5912 lists 5BA-B43W and 5BA-B46W built 2019-03-13 to 2024-10-28, cars
@@ -1870,6 +1882,7 @@ profiles:
   - スバル インプレッサGTE
   # The type code 5AA-GTE needs this alias. VW also uses GTE as a trim name, but Golf GTE and Passat GTE match nothing.
   - GTE
+  not: [WRX]
   market: Japan
   variants:
   # Recall 5910 lists 5AA-GTE as XV built 2020-06-12 to 2022-12-17 and as Impreza built 2020-09-14 to
@@ -1920,6 +1933,7 @@ profiles:
   - スバル インプレッサGUE
   - GUD
   - GUE
+  not: [WRX]
   market: Japan
   variants:
   # Recall 5910 lists 5AA-GUD built 2023-01-17 to 2026-09-07 and 5AA-GUE built 2023-01-17 to 2026-09-21.

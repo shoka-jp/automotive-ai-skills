@@ -1,10 +1,10 @@
 ---
-title: Vehicle brief desde la línea de comandos
+title: Lista de comprobación desde la línea de comandos
 description: Cómo generar con Node.js una lista de comprobación o un prompt para un vehículo concreto a partir de las referencias incluidas, sin red ni clave de API. La salida del programa está en inglés o japonés.
 lang: es
 locale: es_ES
 ---
-# Vehicle brief desde la línea de comandos
+# Lista de comprobación desde la línea de comandos
 
 [English](./vehicle-brief-cli.md) | [日本語](./vehicle-brief-cli.ja.md) | **Español** | [README](../README.es.md)
 
@@ -20,7 +20,7 @@ node scripts/vehicle_brief.mjs --vehicle JF3 --market Japan --year 2019 --task b
 
 Esto guarda en un archivo de texto el contexto del vehículo, las preguntas para la visita y las referencias candidatas aplicables. En un coche vendido en Japón, la [consulta de llamadas a revisión de su fabricante](./recall-lookups.es.md) figura antes de las preguntas: es lo primero que hay que hacer, con el número de chasis y no con esta herramienta. Las referencias empiezan con una línea por cada llamada a revisión u otro aviso por el que preguntar, con su número y su fecha de presentación. Primero va el más reciente; si algunos son menos graves, van al final. Después, cada una tiene sus puntos que comprobar, la fecha de revisión de las fuentes, un enlace a la entrada completa y las fuentes oficiales. La entrada completa indica los vehículos y fechas de fabricación afectados y describe el problema. El prompt para la IA incluye esos detalles; la lista de comprobación los omite, igual que las instrucciones destinadas a un asistente de IA. Las preguntas no son inspecciones realizadas ni conclusiones de seguridad. Revisa el texto guardado antes de compartirlo.
 
-Para obtener la salida en japonés, añade `--lang ja`. Los datos del vehículo son de ejemplo; sustitúyelos por información que hayas confirmado. `--year` es el año de producción; si no lo conoces, usa el de la primera matriculación. El resumen tiene en cuenta también el año anterior.
+Para obtener la salida en japonés, añade `--lang ja`. Los datos del vehículo son de ejemplo; sustitúyelos por información que hayas confirmado. `--year` es el año de producción; si no lo conoces, usa el de la primera matriculación. La lista tiene en cuenta también el año anterior.
 
 ## Elegir qué incluir
 
@@ -30,6 +30,7 @@ Para obtener la salida en japonés, añade `--lang ja`. Los datos del vehículo 
 | `--format checklist` | Genera una lista de comprobación pensada para que la lea una persona. |
 | `--omit-notes` | Sustituye el campo de motor, kilometraje e historial y la consulta por `[Omitted for sharing]` en el formato de salida elegido. No lleva valor. |
 | `--code MK54S` | Indica el código de modelo exacto. Con un nombre de familia como `--vehicle Spacia` o `--vehicle N-BOX`, selecciona el único perfil que incluye ese código. Opcional. |
+| `--market Japan` / `other` / `unknown` | Indica dónde se vendió el coche por primera vez. Sin esta opción, un coche de la lista cuenta como vendido en Japón, porque todos lo fueron; el programa lo avisa por la salida de error estándar. Cualquier otro coche queda como `unknown`. |
 | `--context "..."` | Indica el motor, el kilometraje y el historial que conozcas. Opcional; un texto de varias líneas se cita igual que la consulta. |
 | `--concern "..."` | Indica la pregunta o la preocupación. Opcional; se trata como dato citado. |
 | `--lang en` / `--lang ja` | Elige el idioma de la salida; el inglés es el valor por defecto. |
@@ -45,4 +46,4 @@ Las llamadas existentes sin `--format` siguen generando un prompt para IA. Un fo
 
 ## Mantener visible la incertidumbre
 
-Usa `--market Japan` solo para un vehículo que hayas confirmado que es del mercado japonés. Con `other` y `unknown` se conservan las preguntas generales sin adjuntar referencias exclusivas de Japón. Los códigos de modelo y los límites de año de producción usan el mismo selector que el navegador. Que una referencia coincida no demuestra un defecto, que el vehículo esté afectado por una llamada a revisión, que una reparación esté hecha ni que el vehículo sea seguro; que no haya coincidencia no significa que el vehículo no tenga problemas. Consulta [cómo elegir las referencias por modelo](./model-reference-routing.es.md) y [calidad y límites](./quality.es.md).
+Añade `--market other` si el coche se vendió primero fuera de Japón: si no, un coche de la lista cuenta como vendido en Japón. Con `other` y `unknown` se conservan las preguntas generales sin adjuntar referencias exclusivas de Japón. Los códigos de modelo y los límites de año de producción usan el mismo selector que el navegador. Que una referencia coincida no demuestra un defecto, que el vehículo esté afectado por una llamada a revisión, que una reparación esté hecha ni que el vehículo sea seguro; que no haya coincidencia no significa que el vehículo no tenga problemas. Consulta [cómo elegir las referencias por modelo](./model-reference-routing.es.md) y [calidad y límites](./quality.es.md).

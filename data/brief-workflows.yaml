@@ -12,12 +12,12 @@ workflows:
   checks:
     en:
     - Which service, repair and ownership records can the seller show for this exact vehicle?
-    - Which claims about mileage, accident history and condition have supporting records, and which remain unknown?
+    - Is any warning light on? Any noise, smell or symptom? Which claims about mileage, accident history and condition have supporting records, and which remain unknown?
     - Can an independent professional inspect the vehicle before purchase, and document any findings and unresolved items?
     - What is included in the written total price, warranty and sale conditions? Which charges or terms still need clarification?
     ja:
     - この車両の整備・修理・所有履歴について、売主が提示できる記録はありますか？
-    - 走行距離・事故歴・状態の説明のうち、記録で裏付けられる点と、未確認の点はどれですか？
+    - 警告灯は点いていませんか？気になる音・臭い・症状はありますか？走行距離・事故歴・状態の説明のうち、記録で裏付けられる点と、未確認の点はどれですか？
     - 購入前に第三者の専門家へ点検を依頼し、指摘事項と未確認事項を記録できますか？
     - 書面の支払総額・保証・売買条件には何が含まれ、確認が必要な費用や条件はどれですか？
 - id: symptom
@@ -48,7 +48,7 @@ workflows:
   request:
     en: Identify official lookup sources and questions about applicability and completion. Separate interim actions,
       final repairs, and unknown status. Distinguish a warranty extension from a recall.
-    ja: 公式照会先と、個別の対象・実施状況についての質問を整理してください。暫定措置、最終対策、未確認を分け、保証延長とリコールを区別してください。
+    ja: 公式の問い合わせ先と、この車が対象か、修理が済んだかを確かめる質問を整理してください。暫定措置、最終対策、未確認を分け、保証延長とリコールを区別してください。
   checks:
     en:
     - What is the vehicle's original market, exact variant and production date? Which official manufacturer lookup covers it?
@@ -57,10 +57,10 @@ workflows:
     - What vehicle-specific official result or repair record supports completion? Keep missing, conflicting or unavailable results marked as unverified.
     - For a car sold in Japan, does the maker's lookup say 実施済 (done) beside each notice? Some importers' lookups list only what is still open. For repairs since 2026-04-01 this word usually replaces the mark on the car. A recall repaired up to 2020-10-31 also left a sticker with its number, usually near the striker of the driver's door.
     ja:
-    - 元の仕向け・正確な仕様・製作日は何ですか？どのメーカー公式照会先がこの車両を扱いますか？
-    - 所有者がVIN・車台番号を公式照会先へ直接入力して確認しましたか？ここには番号全文を記入せず、照会先と確認日を記録してください。
+    - どこで売られた車で、正確な仕様と製作日は何ですか？この車を扱うメーカーの公式の問い合わせ先はどこですか？
+    - 所有者が、VIN・車台番号をメーカーの公式の検索に直接入力して確認しましたか？ここには番号を書かず、問い合わせ先と確認日を記録してください。
     - 届出はリコール・改善対策・サービスキャンペーン・保証延長のどれですか？記録は暫定措置と最終対策のどちらを示しますか？
-    - この車両の対策完了を裏付ける公式照会結果や作業記録はありますか？欠落・矛盾・照会不可は未確認として残してください。
+    - この車両の修理が済んだことを裏付ける、公式の検索の結果や作業記録はありますか？記録がない、食い違う、確かめられない場合は、未確認として残してください。
     - 日本で販売された車なら、メーカーの検索で、届出ごとに「実施済」と出ますか？輸入車には、未実施の修理だけが出る検索もあります。2026年4月1日以降の修理は、原則として車の印ではなくこの表示で分かります。2020年10月31日までのリコールの修理では、届出番号の入ったステッカーも貼られました（代表的な位置は、運転席ドアの開口部にある金具の近く）。
 - id: maintenance
   skill: vehicle-maintenance-planner
@@ -78,7 +78,7 @@ workflows:
     - How is the vehicle used, including trip length, towing and climate? Does the manufacturer define special maintenance conditions for that use?
     - Which service items have missing records? Ask the workshop what should be inspected or scheduled before assuming work was completed or inventing intervals.
     ja:
-    - 正確なエンジン・変速機・仕向けに合うメーカー整備表はどれですか？
+    - 正確なエンジン・変速機と、売られた国に合うメーカーの整備表はどれですか？
     - 現在の走行距離と、提示できる各整備記録の実施日・走行距離・作業内容は何ですか？
     - 走行距離の短い移動・けん引・気候など、どのように使っていますか？メーカーが定める特別な使用条件に該当しますか？
     - 記録のない整備項目はどれですか？実施済みと決めつけたり交換周期を作ったりせず、点検や予定が必要な項目を整備工場に確認してください。
@@ -110,7 +110,7 @@ workflows:
   request:
     en: Draft a listing outline from documented specifications and condition. Separate evidence-backed claims, reported
       history, and unknowns; identify disclosures and price components to verify for the market.
-    ja: 裏付けのある仕様と状態から販売説明の下書きを作成してください。根拠のある事実、申告された履歴、不明点を分け、仕向けに応じて確認すべき開示事項と価格内訳を整理してください。
+    ja: 裏付けのある仕様と状態から販売説明の下書きを作成してください。根拠のある事実、申告された履歴、不明点を分け、売る国に応じて確認すべき開示事項と価格内訳を整理してください。
   checks:
     en:
     - Which documents support the advertised specification, mileage and equipment? Separate documented facts from reported history and unknowns.

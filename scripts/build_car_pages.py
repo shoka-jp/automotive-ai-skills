@@ -1,16 +1,23 @@
-"""The pages of the cars: cars/<profile>.md and .ja.md, and _data/cars.json, which _layouts/car.html reads.
+"""The pages of the cars: cars/<profile>.md and .ja.md, their lists in cars/README.md and README.ja.md, and _data/cars.json, which
+_layouts/car.html reads.
 
 scripts/build_brief_data.py writes them together with the data of the brief, from the same sources, so a new
 entry or profile needs no other step and no text by hand. The page files have only front matter. The words
-around the data are in _data/car_texts.yml, and the lists of cars in _includes/cars.html.
+around the data are in _data/car_texts.yml. The landing page has the same list from _includes/cars.html.
 """
 import json
 import re
 from pathlib import Path
 
+import yaml
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA = '_data/cars.json'
+SITE = 'https://shoka-jp.github.io/automotive-ai-skills'
 LIST = {'en': ('/cars/', 'Recalls by car'), 'ja': ('/cars/README.ja.html', '車種別のリコール')}
+LIST_FILES = {'en': 'cars/README.md', 'ja': 'cars/README.ja.md'}
+LIST_MARKS = ('<!-- Made by scripts/build_brief_data.py. Do not edit: change data/vehicle-profiles.yaml, then run it again. -->',
+              '<!-- End of the list made by scripts/build_brief_data.py -->')
 # The usual order in Japan. Other makers follow by name.
 MAKERS = ('Toyota', 'Nissan', 'Honda', 'Mazda', 'Subaru', 'Suzuki', 'Mitsubishi', 'Daihatsu')
 KINDS = {
@@ -238,6 +245,30 @@ def pages(data):
             for name, values in files.items()}
 
 
+def car_list(data, texts, lang):
+    """The list of the landing page (_includes/cars.html) as Markdown, because GitHub shows a template tag as it is. There the file of a
+    car shows only its front matter, so the links lead to the site. The boxes give the list its columns on the site; on GitHub they change nothing."""
+    suffix = '.ja' if lang == 'ja' else ''
+    rows = [f'<p class="car-note">{texts["list_years"]}</p>', '', '<div class="res-grid car-list" markdown="1">']
+    for maker in data['makers']:
+        rows += ['<div class="res-block" markdown="1">', '', f'### {maker[lang]}', '']
+        for key in maker['cars']:
+            car = data['cars'][key]
+            name, built = car['label'][lang].removeprefix(maker[lang]).strip(), texts['dash'].join(map(str, car['built']))
+            rows.append(f'- [{name}]({SITE}/cars/{key}{suffix}.html) <span>{built}</span>')
+        rows += ['', '</div>']
+    return '\n'.join([*rows, '</div>', ''])
+
+
+def between(text, marks, new, name):
+    """The text with something new between its two marks. The words around them are written by hand."""
+    start, end = marks
+    before, found, rest = text.partition(start)
+    _, closed, after = rest.partition(end)
+    assert found and closed, f'{name}: the marks around the generated part are missing: {start} and {end}'
+    return f'{before}{start}\n\n{new}\n{end}{after}'
+
+
 def lines(data):
     """JSON with one line for each maker, car and entry, so that a change shows what it is about."""
     def text(value):
@@ -261,11 +292,12 @@ def published(root):
 
 
 def files(bundle, root=ROOT):
-    """{path: text} of the pages and their data, and {path: None} for a page that has to go. The two README files in
-    cars/ are written by hand."""
+    """{path: text} of the pages, their lists and their data, and {path: None} for a page that has to go."""
     data = car_data(bundle)
     for key in sorted(published(root) - {*data['cars'], *data['former']}):
         raise AssertionError(f'cars/{key}.html is a public address, but {key} is gone from data/vehicle-profiles.yaml. '
                              f'Write there under former_ids to which id its page leads now, or null for the list of cars')
+    texts = yaml.safe_load((ROOT / '_data/car_texts.yml').read_text(encoding='utf-8'))
+    lists = {name: between((root / name).read_text(encoding='utf-8'), LIST_MARKS, car_list(data, texts[lang], lang), name) for lang, name in LIST_FILES.items()}
     left = [path for path in sorted((root / 'cars').glob('*.md')) if not path.name.startswith('README')]
-    return {**{path.relative_to(root).as_posix(): None for path in left}, DATA: lines(data), **pages(data)}
+    return {**{path.relative_to(root).as_posix(): None for path in left}, DATA: lines(data), **pages(data), **lists}
