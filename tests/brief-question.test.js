@@ -100,9 +100,10 @@ test('the short form asks for a new check after 180 days, and the quality pages 
     for (const block of question.split('\n#### ').slice(1)) assert.match(block, lang === 'ja' ? /\n確認日から180日を超えています。/ : /\nMore than 180 days since source review\./);
     assert.ok(references.length > 1);
   }
-  for (const [page, mark] of [['quality.md', ','], ['quality.ja.md', ','], ['quality.es.md', '.']]) {
+  // Spanish writes 8000 and 12 000 (docs/spanish-terms.md): a point there is a decimal point in Mexico.
+  for (const [page, mark, thousands] of [['quality.md', ','], ['quality.ja.md', ','], ['quality.es.md', '&nbsp;', /(?<=\d\d)(?=\d{3}$)/]]) {
     const text = readFileSync(new URL('../docs/' + page, import.meta.url), 'utf8');
-    for (const limit of Object.values(LONGEST)) assert.ok(text.includes(String(limit).replace(/(?=\d{3}$)/, mark)), `docs/${page}: ${limit}`);
+    for (const limit of Object.values(LONGEST)) assert.ok(text.includes(String(limit).replace(thousands ?? /(?=\d{3}$)/, mark)), `docs/${page}: ${limit}`);
   }
 });
 

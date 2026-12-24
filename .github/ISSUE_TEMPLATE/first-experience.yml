@@ -8,7 +8,7 @@ body:
         **This issue will be public.** Remove VINs, license plates, credentials, names, contact details and other private information, including from screenshots and logs.
         試して分かりにくかった点や質問を歓迎します。**Issueは公開されます。** 車台番号、ナンバープレート、認証情報、氏名・連絡先などは画像やログからも取り除いてください。
         ¡Gracias por probar el proyecto! Puedes escribir una pregunta o sugerencia sin saber programar ni tener un coche.
-        **Este issue será público.** No incluyas VIN, matrículas, credenciales, nombres, datos de contacto ni otra información privada, tampoco en capturas o registros.
+        **Este issue será público.** No incluyas VIN, matrículas (placas), credenciales, nombres, datos de contacto ni otra información privada, tampoco en capturas o registros.
   - type: dropdown
     id: area
     attributes:

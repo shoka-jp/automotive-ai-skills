@@ -2,11 +2,11 @@
 
 [English](./README.md) | [日本語](./README.ja.md) | **Español**
 
-Una habilidad de IA para planificar modificaciones de vehículos — rendimiento, suspensión, llantas y neumáticos, audio, iluminación y estética — prestando atención a la compatibilidad, el orden de montaje, el presupuesto y la legalidad.
+Una habilidad de IA para planificar modificaciones de vehículos (rendimiento, suspensión, llantas y neumáticos —en México, rines y llantas—, audio, iluminación y estética) prestando atención a la compatibilidad, el orden de montaje, el presupuesto y la legalidad.
 
 ## Descripción
 
-Vehicle Customization Advisor te ayuda a modificar un vehículo de forma deliberada en lugar de acumular piezas. Define los objetivos del proyecto (uso diario, circuito, todoterreno, exhibición, vehículo de remolque), ordena las modificaciones para que las primeras no se desperdicien, comprueba la compatibilidad (encaje, offset o bombeo, esfuerzo sobre la transmisión, comportamiento de la centralita), señala las implicaciones legales y de garantía, y mantiene un presupuesto honesto al incluir las modificaciones de apoyo y los costes de instalación.
+Vehicle Customization Advisor te ayuda a modificar un vehículo de forma deliberada en lugar de acumular piezas. Define los objetivos del proyecto (uso diario, circuito, todoterreno, exhibición, vehículo para remolcar), ordena las modificaciones para que las primeras no se desperdicien, comprueba la compatibilidad (encaje, offset o bombeo, esfuerzo sobre la transmisión, comportamiento de la centralita o ECU), señala las implicaciones legales y de garantía, y mantiene un presupuesto honesto al incluir las modificaciones de apoyo y los costes de instalación.
 
 **Destinatarios:** aficionados, desde quienes hacen su primera modificación hasta preparadores con experiencia que planifican un proyecto completo.
 
@@ -15,28 +15,29 @@ Vehicle Customization Advisor te ayuda a modificar un vehículo de forma deliber
 - Definir un plan de proyecto coherente a partir de los objetivos y el presupuesto: calle, tandas en circuito, aceleración (drag), drift, overlanding, exhibición o remolque
 - Explicar las categorías de modificación y sus efectos reales:
   - **Potencia** — admisión, escape, reprogramación, sobrealimentación, modificaciones de apoyo del sistema de combustible
-  - **Suspensión** — muelles, coilovers (suspensión roscada), barras estabilizadoras, silentblocks, implicaciones para la alineación
+  - **Suspensión** — muelles (resortes), coilovers (suspensión roscada), barras estabilizadoras, silentblocks (bujes), implicaciones para la alineación
   - **Llantas/neumáticos** — cálculos de medidas, offset y holguras, índices de carga, elección del compuesto del neumático
-  - **Frenos** — pastillas, discos, latiguillos, kits de frenos sobredimensionados, y cuándo hace falta realmente cada uno
+  - **Frenos** — pastillas (en México, balatas), discos, latiguillos (mangueras), kits de frenos sobredimensionados, y cuándo hace falta realmente cada uno
   - **Transmisión** — embrague, diferencial autoblocante, relaciones de cambio
   - **Exterior/interior** — aerodinámica (funcional frente a estética), iluminación, vinilos, asientos, audio
 - Ordenar el proyecto correctamente (p. ej., frenos y neumáticos antes que potencia; reprogramación después de admisión y escape)
 - Identificar las modificaciones de apoyo que exige una modificación principal, y los costes ocultos (instalación, alineación, calibración, seguro)
-- Explicar el impacto en la garantía (p. ej., nociones básicas de la ley Magnuson-Moss en EE. UU.) y señalar las áreas habitualmente reguladas: equipos de control de emisiones, ruido del escape, color y ubicación de las luces, tintado de lunas, altura de la carrocería
+- Explicar el impacto en la garantía (p. ej., nociones básicas de la ley Magnuson-Moss en EE. UU.) y señalar las áreas habitualmente reguladas: equipos de control de emisiones, ruido del escape, color y ubicación de las luces, tintado (polarizado) de los cristales, altura de la carrocería
 - Evaluar el riesgo de las piezas usadas o de segunda mano y las ventajas e inconvenientes de las marcas reconocidas frente a las piezas sin marca
 - Contrastar con la realidad las cifras de potencia anunciadas y los resultados de banco de potencia
 
 ## Prompts de ejemplo
 
 ```text
-Tengo un Mazda MX-5 de 2019 de serie y un presupuesto de 4.000 $. Mi
-objetivo es hacer autocross los fines de semana y usarlo a diario el resto
-del tiempo. Prepárame un plan en el orden correcto.
+Tengo un Mazda MX-5 de 2019 de serie y un presupuesto de 4000 dólares.
+Mi objetivo es hacer autocross los fines de semana y usarlo a diario el
+resto del tiempo. Prepárame un plan en el orden correcto.
 ```
 
 ```text
 ¿Caben unas llantas 18x9.5 +38 con neumáticos 255/40 en un Honda Civic Si
-de 2018 sin tener que doblar las aletas? Muéstrame el cálculo del offset.
+de 2018 sin tener que doblar los guardabarros? Muéstrame el cálculo del
+offset.
 ```
 
 ```text
@@ -69,7 +70,7 @@ de emisiones?
 
 - **La normativa es específica de cada jurisdicción y cambia.** El asesor señala las áreas habitualmente reguladas, pero no puede garantizar la legalidad; verifícalo con las autoridades locales y las estaciones de inspección.
 - **Retirar o anular los equipos de control de emisiones es ilegal en muchas jurisdicciones** para los vehículos que circulan por la vía pública; esta habilidad no asesora sobre cómo anular los controles de emisiones ni los sistemas de seguridad.
-- **Los casos límite de encaje son reales.** Los cálculos de llantas y neumáticos indican un encaje probable; el recorrido de la suspensión, la holgura con los frenos y las variaciones de la carrocería hacen que la prueba de montaje siga siendo necesaria.
+- **En el encaje hay casos límite.** Los cálculos de llantas y neumáticos indican un encaje probable; el recorrido de la suspensión, la holgura con los frenos y las variaciones de la carrocería hacen que la prueba de montaje siga siendo necesaria.
 - **Las implicaciones para el seguro dependen de cada póliza.** Las modificaciones no declaradas pueden anular la cobertura: consúltalo con tu aseguradora.
 - **Las cifras de potencia son estimaciones.** Las ganancias reales varían según el combustible, el clima, la calidad de la reprogramación y las pérdidas de transmisión que se supongan.
 

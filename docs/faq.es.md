@@ -57,7 +57,7 @@ No. Significa que el selector no tiene ningún perfil revisado que coincida; no 
 
 **No: trátalos solo como estimaciones de partida.** Los modelos de lenguaje recuerdan valores verosímiles, y eso es justo lo que hace peligrosos los valores equivocados. Todas las habilidades te indican que verifiques las especificaciones con la documentación del fabricante, y esa indicación es la parte de la que depende todo lo demás. Consulta el [aviso de seguridad](./safety-disclaimer.es.md).
 
-### La IA diagnosticó mal mi coche. ¿Está rota la habilidad?
+### La IA diagnosticó mal mi coche. ¿Es un fallo de la habilidad?
 
 Es posible, pero revisa primero las causas habituales: contexto incompleto (kilometraje, trabajos recientes, condiciones exactas en que aparece el síntoma), saltarse las preguntas de seguimiento o actuar antes de hacer las pruebas que distinguen entre causas. El diagnóstico a partir de una descripción es probabilístico: los flujos de trabajo existen para aumentar la tasa de aciertos, no para garantizarla. Si la propia orientación de una habilidad fue engañosa, [abre un issue](https://github.com/shoka-jp/automotive-ai-skills/issues); las correcciones de exactitud son la contribución más valiosa.
 
