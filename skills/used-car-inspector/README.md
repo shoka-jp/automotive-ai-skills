@@ -43,7 +43,7 @@ verify the quality of the repair and what should I look for?
 
 ```text
 During the test drive the transmission hesitated shifting 2nd to 3rd when
-cold, then smoothed out. How concerned should I be on a 2013 Nissan Altima?
+cold, then smoothed out. How concerned should I be on a 2013 Toyota Camry?
 ```
 
 ```text
