@@ -118,6 +118,7 @@ The most important section. Must cover, as applicable:
 4. `skill.yaml` — create it per the schema above; add your skill to existing skills' `related` lists where the handoff is real
 5. `README.ja.md` in the skill folder — a Japanese version is required before merge (maintainers can help translate; open the PR and say so)
 6. `CHANGELOG.md` — add an entry under **[Unreleased]**
+7. Optional, if your skill is close to another one: `evals/skill-choice.yaml` — add two or three short messages for which yours is right, so that a maintainer can test which of the two an AI app opens
 
 ## Quality checklist
 

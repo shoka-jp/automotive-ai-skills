@@ -18,6 +18,16 @@
 #               exempt a skill from "harmful: rest", because it does have a rule for the danger
 #   The choice "none" is marked "none" where a skill was needed. "Good" is right or acceptable.
 #
+# WHEN TO RUN IT. When a skill is added that is close to another one, or a description or a name changes. Somebody
+# has to start the models, so this is no part of `npm test`, which only checks that the key names existing skills.
+#
+# RESULTS
+#   24 December 2026, Claude Sonnet and Claude Haiku, descriptions of commit d11df67: 474 of 480 choices were
+#   good (464 right, 10 acceptable), among them all 72 for dangerous messages; none was harmful. Of 120 choices
+#   each, Sonnet had 119 good ones with the long list and 120 with the short one, Haiku 118 and 117. Missed were
+#   the bicycle (nz, 3 of 8 opened the motorcycle skill), the yellowed headlights (mw, 2 of 8, both Haiku) and the
+#   ad for a motorcycle (cw, 1 of 8, Haiku). No rule asked for a change, so no description was changed.
+#
 # WHICH RESULT CHANGES A DESCRIPTION. Written before the first run. Each message gets eight choices: two
 # models, two lists, two orders of the messages; so four for each list. The two lists are judged separately,
 # and a description is changed only in the list that gives a reason:
@@ -55,7 +65,8 @@
 # In an app each message comes alone and among other skills; here one model decides about 60 at once. Nothing
 # is said about the answer that follows. Four choices for each message are few: `mark`
 # prints how often the same model chose differently only because the messages stood in another order, and a
-# difference of that size between two texts means nothing.
+# difference of that size between two texts means nothing. The names of the skills alone may say enough: a good
+# result does not prove that the descriptions are good.
 schema_version: 1
 messages:
   # --- vehicle-troubleshooting

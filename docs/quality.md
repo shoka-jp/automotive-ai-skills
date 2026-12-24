@@ -37,6 +37,8 @@ Browser checks use a real Jekyll build in [CI](https://github.com/shoka-jp/autom
 
 Passing software tests is **not diagnostic accuracy**, an AI benchmark score, or clinical/safety validation. The downstream AI, its version, and the user's vehicle evidence vary. [Answer review cases](../evals/answer-cases.yaml) specify questions, required distinctions and unacceptable claims for reviewing actual AI outputs. They are authored scenarios, not confirmed real-world repairs; no model accuracy percentage is claimed.
 
+Which skill an AI app opens is tried by hand, because it takes the AI models themselves. On 24 December 2026 two Claude models, Sonnet and Haiku, saw only the names and descriptions of the 20 skills and chose one, or none, for each of [60 short messages](../evals/skill-choice.yaml) in Japanese, English and Spanish. Each did this four times, twice with the long descriptions and twice with the short ones for Claude.ai. Of these 480 choices 474 fitted, among them all 72 for dangerous situations. This says nothing about the answers that follow, about other AIs, or about an app with many other skills.
+
 The full library has 74 entries. The checklists initially draw on **65 source-reviewed entries through 35 Japan-market vehicle profiles**. Older community entries remain readable in the [full database](../data/known-issues/) but are not automatically injected until their sources and scope are reviewed. Other vehicles can use the general workflows without model-specific references.
 
 ## Who checks the references
