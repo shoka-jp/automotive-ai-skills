@@ -1032,6 +1032,14 @@ try {
       await page.waitForURL(`${base}cars/${vehicle}${suffix}`);
     }
   }
+  // Two fonts come from another company. A page must not stay white until that answers.
+  const patient = await browser.newContext(), first = await patient.newPage();
+  await patient.route('https://fonts.googleapis.com/**', () => {}); // no answer
+  for (const path of ['', 'cars/fit-gk-gp.ja.html']) {
+    await first.goto(base + path, { waitUntil: 'commit' });
+    await first.waitForFunction(() => performance.getEntriesByName('first-contentful-paint').length, null, { timeout: 5000 });
+  }
+  await patient.close();
   // An example question for an AI wraps on a phone, and one line above the questions tells what they are.
   for (const [path, line] of [
     ['data/known-issues/honda-nbox-jf3-jf4-fuel-pump.html', 'Example question for an AI (change it to fit your car):'],
