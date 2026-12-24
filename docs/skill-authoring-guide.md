@@ -26,6 +26,8 @@ skills/
 
 Each skill folder also contains a `SKILL.md` so the repository works as a Claude Code plugin. Keep it thin — frontmatter (`name` matching the folder, `description` stating *when to use* the skill with concrete trigger phrases, `license`) plus the shared operating rules and a pointer to `README.md`, which remains the source of truth. Copy an existing skill's `SKILL.md` and adjust the title and description; do not duplicate README content into it.
 
+**An app chooses by the name.** When two Claude models had to pick a skill for 60 short messages, the title of each skill was enough; our descriptions did not make the choice better ([messages, key and results](../evals/skill-choice.yaml)). So choose a name that says the job in plain words, and write the description for the people who read it in a list of plugins. A description can do harm, though, when it promises too much: an invented skill for "any question about a price, a bill, or a quote" was opened in half of the choices about repair estimates. Promise only the job of your skill. Keep the "Use when …" part all the same, because other AIs and apps with many skills have not been tested.
+
 ## Machine-readable definitions (skill.yaml)
 
 Each skill folder contains a `skill.yaml` for agent frameworks and tooling:
@@ -118,7 +120,7 @@ The most important section. Must cover, as applicable:
 4. `skill.yaml` — create it per the schema above; add your skill to existing skills' `related` lists where the handoff is real
 5. `README.ja.md` in the skill folder — a Japanese version is required before merge (maintainers can help translate; open the PR and say so)
 6. `CHANGELOG.md` — add an entry under **[Unreleased]**
-7. Optional, if your skill is close to another one: `evals/skill-choice.yaml` — add two or three short messages for which yours is right, so that a maintainer can test which of the two an AI app opens
+7. `evals/skill-choice.yaml` (optional) — two or three short messages for which your skill is right. With `scripts/skill_choice.py` a maintainer can see whether it takes messages from another skill
 
 ## Quality checklist
 
