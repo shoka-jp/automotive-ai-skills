@@ -35,5 +35,5 @@ maker is the English name, the language en or ja; done: the word for a finished 
 {%- else -%}
 {{ lookup_words.open_only }}{{ lookup_gap }}
 {%- endif -%}
-{{ include.steps.nothing }}{{ lookup_gap }}<a class="car-word" href="{{ include.steps.answer_url | relative_url }}">{{ include.steps.answer }}&nbsp;→</a></p>
+{{ include.steps.nothing }}{{ lookup_gap }}<a href="{{ include.steps.answer_url | relative_url }}">{{ include.steps.answer }}&nbsp;→</a></p>
 {%- endunless -%}

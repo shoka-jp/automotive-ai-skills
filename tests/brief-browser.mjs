@@ -915,6 +915,14 @@ try {
   // The pages of the cars, as a buyer uses them on a phone: from the landing page to the list, to a car, to its checklist and back.
   await page.setViewportSize({ width: 390, height: 844 });
   const fits = () => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
+  // Whoever has set a phone of 360 px to 200 % has room for 180 px: nothing may stick out at the side there.
+  const enlarged = async name => { await page.setViewportSize({ width: 180, height: 422 }); assert.ok(await fits(), `${name} at 200 %`); await page.setViewportSize({ width: 390, height: 844 }); };
+  for (const suffix of ['.ja', '']) {
+    await page.goto(base + `tools/vehicle-brief${suffix}.html?vehicle=fit-gk-gp&task=buy&market=Japan`);
+    await page.locator('#result').waitFor({ state: 'visible' });
+    await page.locator('#result details').evaluateAll(nodes => nodes.forEach(node => { node.open = true; }));
+    await enlarged(`the checklist${suffix}`);
+  }
   // The start pages show what to press on the first phone screen, the landing page in both languages.
   const english = [/^Make a checklist\s→$/, /^See recalls by car \(Japan\)\s→$/], japanese = [/^チェックリストを作る\s→$/, /^車種別のリコールを見る\s→$/];
   for (const [start, names] of [['README.ja.html', japanese], ['README.html', english], ['', [...english, ...japanese]]]) {
@@ -924,6 +932,7 @@ try {
       const { y, height } = await page.getByRole('link', { name }).boundingBox();
       assert.ok(y + height <= 844, `${start || 'index.html'}: ${name} ends at ${y + height} px, below the first phone screen`);
     }
+    await enlarged(start || 'index.html');
   }
   // The landing page has a header of its own, but the menu of the other pages.
   assert.equal(await page.locator('.shell-nav').getByRole('link', { name: 'Make a checklist', exact: true }).count(), 1);
@@ -969,6 +978,7 @@ try {
     assert.equal(await columns(), 1, index);
     assert.ok(await fits(), index);
     assert.ok(await contrast(page.locator('.car-list h3')) >= 4.5, 'the names of the makers are easy to read');
+    await enlarged(index);
     const [shown, addresses] = await list(), links = addresses.map(link => link.replace('https://shoka-jp.github.io/automotive-ai-skills/', base));
     if (lang === 'en') assert.deepEqual(shown, landing);
     assert.deepEqual(links, pages.map(link => link.replace(/\.html$/, suffix)), index);
@@ -977,7 +987,7 @@ try {
       assert.equal(await page.locator('html').getAttribute('lang'), lang);
       assert.ok(await page.locator('.car-notices > li').count(), link);
       assert.equal(await page.locator('h1').evaluate(node => getComputedStyle(node).textTransform), 'none', 'eK and i-DCD keep their letters');
-      for (const width of [360, 390]) {
+      for (const width of [180, 360, 390]) {
         await page.setViewportSize({ width, height: 844 });
         assert.ok(await fits(), `${link} at ${width} px`);
       }

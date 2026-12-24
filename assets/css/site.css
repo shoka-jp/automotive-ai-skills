@@ -94,7 +94,6 @@ a:hover { color: var(--blue-deep); }
   text-transform: uppercase;
   color: var(--ink);
   text-decoration: none;
-  white-space: nowrap;
 }
 .wordmark:hover { color: var(--ink); }
 .wordmark .tick { color: var(--orange); }
@@ -161,7 +160,7 @@ a:hover { color: var(--blue-deep); }
 }
 .docbar .doc-path { overflow-wrap: anywhere; }
 /* The only language switch of a page: names that everybody can read, as large as a finger. */
-.docbar .doc-langs { margin: -0.45rem -0.7rem -0.45rem auto; display: flex; font-family: var(--body); font-size: 0.85rem; letter-spacing: 0; }
+.docbar .doc-langs { margin: -0.45rem -0.7rem -0.45rem auto; display: flex; flex-wrap: wrap; font-family: var(--body); font-size: 0.85rem; letter-spacing: 0; }
 .docbar .doc-langs a {
   min-width: 2.75rem;
   padding: 0.65rem 0.7rem;
@@ -291,12 +290,14 @@ a:hover { color: var(--blue-deep); }
   color: var(--ink-soft);
 }
 .doc tr:nth-child(even) td { background: var(--paper-raised); }
+/* From five columns on a table scrolls sideways on a phone. Without this a Japanese one had columns of two letters. */
+.doc td:nth-last-child(n+5), .doc td:nth-last-child(n+5) ~ td { min-width: 6.5em; }
 .doc hr { border: 0; border-top: 1px solid var(--rule); margin: 2rem 0; }
 .doc img { max-width: 100%; }
 
 /* ---------- landing page ---------- */
 
-.landing { max-width: 1080px; margin: 0 auto; padding: 0 1.25rem; }
+.landing { max-width: 1080px; margin: 0 auto; padding: 0 1.25rem; overflow-wrap: break-word; }
 
 .hero { padding: 3.2rem 0 2.4rem; border-bottom: 2px solid var(--rule-strong); }
 .hero .eyebrow {
@@ -402,8 +403,9 @@ a:hover { color: var(--blue-deep); }
 .landing section { padding: 2.8rem 0 0.4rem; }
 .sec-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: 1rem;
+  gap: 0 1rem;
   border-bottom: 3px solid var(--rule-strong);
   padding-bottom: 0.4rem;
   margin-bottom: 1.4rem;
@@ -424,7 +426,7 @@ a:hover { color: var(--blue-deep); }
 }
 
 /* procedure steps */
-.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.2rem; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 1.2rem; }
 .step { border-left: 3px solid var(--blue); padding-left: 1rem; }
 .step .no {
   font-family: var(--mono);
@@ -440,7 +442,7 @@ a:hover { color: var(--blue-deep); }
 /* skill index cards */
 .skill-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(245px, 100%), 1fr));
   gap: 0;
   border: 2px solid var(--rule-strong);
   background: var(--rule);
@@ -482,7 +484,7 @@ a:hover { color: var(--blue-deep); }
 }
 
 /* resources two-column */
-.res-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.6rem; }
+.res-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 1.6rem; }
 .res-block h3 {
   font-family: var(--mono);
   font-size: 0.75rem;
