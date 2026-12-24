@@ -17,6 +17,7 @@ The archives are reproducible: same files, same order, fixed timestamps.
 validate_repo.py and the tests).
 """
 
+import argparse
 import re
 import sys
 import zipfile
@@ -98,25 +99,28 @@ def check() -> list[str]:
     return problems
 
 
-def main(argv: list[str]) -> int:
-    if argv[1:2] == ["--check"]:
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("output", nargs="?", type=Path, default=ROOT / "dist" / "claude-ai", help="folder for the ZIPs (default: dist/claude-ai)")
+    parser.add_argument("--check", action="store_true", help="validate every skill and write nothing")
+    args = parser.parse_args()
+    if args.check:
         problems = check()
         for problem in problems:
             print(f"FAIL: {problem}")
         if not problems:
             print(f"OK: {len(skill_dirs())} skills can be packaged for Claude.ai")
         return 1 if problems else 0
-    out = Path(argv[1]) if len(argv) > 1 else ROOT / "dist" / "claude-ai"
-    out.mkdir(parents=True, exist_ok=True)
     problems = check()
     if problems:
         for problem in problems:
             print(f"FAIL: {problem}")
         return 1
+    args.output.mkdir(parents=True, exist_ok=True)
     for folder in skill_dirs():
-        print(build(folder, out))
+        print(build(folder, args.output))
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv))
+    sys.exit(main())

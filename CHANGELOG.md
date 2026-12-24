@@ -171,8 +171,8 @@ invalidates existing links or skill usage patterns.
 - Link the Skill Authoring Guide directly from the Japanese documentation index (`docs/ja/README.md`) and say that it is English only. Before, the index only pointed at the English documentation index for it. The guide itself is unchanged and still has no Japanese version.
 
 ### Fixed
+- `scripts/package_skills.py`: `--help` shows the help, and a mistyped option is refused. Before, both made a folder with that name and wrote 20 ZIPs into it. The output folder stays the first argument.
 - Long model codes in a title, such as ZVW50/ZVW51/ZVW55, no longer make a page wider than the screen of a phone.
-
 - Toyota 86 ZN6: an 86 built in 2014, 2015 or 2016 now gets recall 5434 (low-pressure fuel pump). The profile had a gap for these years, because no row of recalls 4361 and 5434 lists builds between July 2013 and July 2017, and such a car got nothing at all. It was built in those years too, and recall 5434 also covers older cars fitted with a replacement pump. The profile now has one range, 2012 to 2019, like the BRZ, and the recall watch reports a new notice about 86s built in between as a match.
 - Towing & Trailer Advisor, in all three languages: when a trailer sways, the driver eases off the accelerator, holds the wheel straight, and does not brake hard or steer against it. Until now the text said “steady throttle”. It also gave 10–15% tongue weight as the rule for every trailer; now it adds that European caravans usually have 5–7%, and that the limits of car, hitch and trailer come first.
 - Mazda RX-8 and Atenza GG/GY, entry on the Takata airbags: the checklist line about the first replacement of the passenger airbag now names the same recalls as the table of the entry. For an RX-8 built from July 2003 this is recall 3840 only; before, the line named 3142 and 3376 for every RX-8.
