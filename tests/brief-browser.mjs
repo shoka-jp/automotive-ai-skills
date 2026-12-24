@@ -657,6 +657,15 @@ try {
       await says(ja ? /^資料を読み込めませんでした。/ : /^The references could not be loaded\./, 'not loaded');
       await visit.clock.fastForward(60000);
       await says(ja ? /^資料を読み込めませんでした。/ : /^The references could not be loaded\./, 'still not loaded');
+      // Without one of the scripts, or in a browser that is too old for them, the page itself says after ten seconds what to do.
+      const lost = await phone.newPage(), notWorking = lost.locator('#not-working');
+      await lost.route('**/brief-core.js*', route => route.abort());
+      await lost.goto(base + `tools/vehicle-brief${ja ? '.ja' : ''}.html`);
+      assert.equal(await notWorking.isVisible(), false, 'not yet');
+      await lost.evaluate(() => document.getAnimations().forEach(animation => animation.finish()));
+      assert.ok(await notWorking.isVisible() && await inView(notWorking), 'on the first screen');
+      await lost.close();
+      assert.equal(await visit.locator('#not-working').count(), 0);
       assert.deepEqual(errors, []);
     } finally {
       await phone.close();
@@ -894,6 +903,13 @@ try {
       await staticPage.locator('#sample-handover').fill('Editable without JavaScript');
       assert.equal(await staticPage.locator('#sample-handover').inputValue(), 'Editable without JavaScript');
       assert.equal(await staticPage.locator('#copy-handover').isVisible(), false);
+      // The checklist needs it. The page says so on the first screen of a phone and leads to the recalls, which do not.
+      await staticPage.setViewportSize({ width: 390, height: 844 });
+      await staticPage.goto(base + preview.replace('obd2-preview', 'vehicle-brief'));
+      const { y, height } = await staticPage.locator('#not-working').boundingBox();
+      assert.ok(y + height <= 844, `the message ends at ${y + height} px`);
+      assert.equal(await staticPage.locator('#brief-form').isVisible(), false, 'no form that cannot be used');
+      assert.equal(await staticPage.locator('#not-working a').getAttribute('href'), `/automotive-ai-skills/cars/${lang === 'ja' ? 'README.ja.html' : ''}`);
     } finally { await noScript.close(); }
   }
   // The pages of the cars, as a buyer uses them on a phone: from the landing page to the list, to a car, to its checklist and back.

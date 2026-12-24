@@ -7,6 +7,7 @@ const assetURL = path => {
   return url.href;
 };
 const { coverage, detailsFor, listedName, localDate, makeBrief, messages, noticeKind, noticeName, noticeNumbers, otherNotices, overviewTitle, readPreset, RECALL_SEARCH, shareURL, whatHappens } = await import(assetURL('./brief-core.js'));
+document.getElementById('not-working')?.remove(); // the scripts are here, and this browser can run them
 
 const lang = document.documentElement.lang === 'ja' ? 'ja' : 'en';
 const ja = lang === 'ja';

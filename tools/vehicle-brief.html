@@ -20,6 +20,7 @@ langs: {en: /tools/vehicle-brief.html, ja: /tools/vehicle-brief.ja.html}
   <link rel="stylesheet" href="{{ '/assets/css/brief.css' | relative_url }}?v={{ site.github.build_revision | default: 'checklist-privacy-20261108' }}">
   <link rel="icon" type="image/svg+xml" href="{{ '/assets/automotive-ai-skills-logo.svg' | relative_url }}">
   {% include theme-init.html %}
+  <noscript><style>#not-working { animation: none; } main > div[class], #status { display: none; }</style></noscript>
 </head>
 <body>
 {% include site-header.html lang='en' langs=page.langs %}
@@ -30,6 +31,7 @@ langs: {en: /tools/vehicle-brief.html, ja: /tools/vehicle-brief.ja.html}
         <h1 id="brief-title">Make a checklist</h1>
         <p class="lead">Choose a car and a goal. You get its recalls and what to ask the seller or the workshop, and a question to paste into ChatGPT, Claude or another AI. It works for cars that are not in the list, too.</p>
         <div class="trust-row"><span>Free, no account</span><span>Your input stays on this page</span><span>English and Japanese</span></div>
+        <p id="not-working" class="selection-note">The checklist cannot be made: JavaScript is switched off, the connection broke, or this browser is too old. Reload the page. If that does not help, see <a href="{{ '/cars/' | relative_url }}">Recalls by car</a>: the recalls and what to check, without JavaScript.</p>
       </div>
       <div class="brief-spec"><strong>06</strong>sets of questions<br>for any vehicle</div>
     </section>
@@ -109,7 +111,6 @@ langs: {en: /tools/vehicle-brief.html, ja: /tools/vehicle-brief.ja.html}
       </section>
     </div>
     <p id="status" role="status" aria-live="polite">Loading the references…</p>
-    <noscript><p>Making a checklist here needs JavaScript. You can still browse the skills and model library linked below.</p></noscript>
   </main>
   <footer class="brief-footer">
     <a href="{{ '/skills/' | relative_url }}">All 20 skills</a>
