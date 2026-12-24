@@ -23,9 +23,9 @@ Al usar estas habilidades aceptas que:
 
 ## Verifica siempre con la documentación del fabricante
 
-Las especificaciones que recuerda una IA son estimaciones fundadas, no datos autorizados. Antes de aplicar cualquiera de los siguientes valores, confírmalo en el manual de taller del fabricante o en los datos oficiales del fabricante para tu vehículo exacto (año, mercado, motor y fecha de fabricación):
+Las especificaciones que recuerda una IA son estimaciones fundadas, no datos oficiales. Antes de aplicar cualquiera de los siguientes valores, confírmalo en el manual de taller del fabricante o en los datos oficiales del fabricante para tu vehículo exacto (año, mercado, motor y fecha de fabricación):
 
-- Pares de apriete y secuencias de apriete
+- Pares de apriete (torque) y secuencias de apriete
 - Tipos, especificaciones y capacidades de los fluidos
 - Holguras, tolerancias y valores de ajuste
 - Puntos de elevación y de apoyo
@@ -35,18 +35,18 @@ Las especificaciones que recuerda una IA son estimaciones fundadas, no datos aut
 
 Los errores en estos sistemas pueden causar lesiones o la muerte. Si no tienes la formación y el equipo necesarios, encarga el trabajo a un profesional cualificado o pídele que lo verifique:
 
-- **Frenos**: circuito hidráulico, tuberías y latiguillos, pinzas, bomba de freno, componentes del ABS
-- **Dirección y suspensión**: rótulas de dirección, rótulas de suspensión, cremalleras de dirección, muelles (la energía acumulada en un muelle es peligrosa)
-- **Airbags / SRS**: los condensadores conservan carga; un despliegue accidental causa lesiones graves
+- **Frenos**: circuito hidráulico, tuberías y latiguillos (mangueras), pinzas (cáliper), bomba de freno (cilindro maestro), componentes del ABS
+- **Dirección y suspensión**: bieletas y rótulas (terminales) de dirección, rótulas de suspensión, cremalleras de dirección, muelles o resortes (la energía que acumulan es peligrosa)
+- **Airbags (bolsas de aire) / SRS**: los condensadores eléctricos (capacitores) conservan carga; un despliegue accidental causa lesiones graves
 - **Sistemas de combustible**: combustible a presión, riesgo de incendio
-- **Sistemas de alto voltaje en vehículos eléctricos e híbridos**: los sistemas de cables naranjas funcionan a 400–800 V y pueden ser mortales; exigen formación certificada y equipo aislado, sin excepciones
-- **Ruedas, neumáticos y ejes**: un fallo a velocidad es catastrófico, sobre todo en motocicletas
+- **Sistemas de alto voltaje en vehículos eléctricos e híbridos**: los sistemas de cables naranjas funcionan a 400-800 V y pueden ser mortales; exigen formación certificada y equipo aislado, sin excepciones
+- **Ruedas, neumáticos (en México, llantas) y ejes**: un fallo en plena marcha es catastrófico, sobre todo en motocicletas
 
 ## Prácticas de trabajo seguras
 
 Las habilidades dan por supuesta la seguridad básica de taller y nunca la sustituyen:
 
-- Apoya el vehículo sobre borriquetas (caballetes) o rampas con la capacidad de carga adecuada; nunca solo sobre un gato
+- Apoya el vehículo sobre borriquetas (caballetes o torres) o rampas con la capacidad de carga adecuada; nunca solo sobre un gato
 - Desconecta la batería antes de trabajar en el sistema eléctrico; antes de trabajar en el SRS, espera el tiempo que indique el fabricante
 - Ventila cuando haya motores en marcha o cuando trabajes con combustible y disolventes
 - Usa protección ocular; libera la presión (combustible, refrigeración, hidráulica, muelles) antes de abrir un sistema
@@ -55,7 +55,7 @@ Las habilidades dan por supuesta la seguridad básica de taller y nunca la susti
 ## Cumplimiento legal
 
 - Los equipos de control de emisiones deben seguir funcionando donde la ley lo exija. Este proyecto no ofrece ninguna orientación para anular sistemas de emisiones, sistemas de seguridad, cuentakilómetros o inmovilizadores, y no aceptará contribuciones que lo hagan.
-- La legalidad de las modificaciones del vehículo (alumbrado, ruido del escape, lunas tintadas, altura de la carrocería, cambios de motor) varía según la jurisdicción. Compruébalo en tu zona antes de modificar nada.
+- La legalidad de las modificaciones del vehículo (alumbrado, ruido del escape, cristales tintados o polarizados, altura de la carrocería, cambios de motor) varía según la jurisdicción. Compruébalo en tu zona antes de modificar nada.
 - Confirmar cómo afectan a la garantía y al seguro los trabajos hechos por ti mismo y las modificaciones es responsabilidad tuya.
 
 ## En caso de duda

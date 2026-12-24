@@ -94,7 +94,7 @@ defaults:
       path: skills/car-audio-electronics/README.es.md
     values:
       title: Car Audio & Electronics Assistant — audio y electrónica de 12 V
-      description: Una habilidad de IA para el audio no original y la electrónica de 12 V — sustitución de la radio, instalación de altavoces y amplificadores, dash cams y cableado de accesorios, alimentación y masa bien hechas, y saber dónde los vehículos modernos con bus CAN dicen que no.
+      description: Una habilidad de IA para el audio que no es de fábrica y la electrónica de 12 V — sustitución de la radio, instalación de altavoces y amplificadores, dash cams y cableado de accesorios, alimentación y masa (tierra) bien hechas, y saber dónde los vehículos modernos con bus CAN dicen que no.
       lang: es
       locale: es_ES
   - scope:
@@ -156,7 +156,7 @@ defaults:
       path: skills/diesel-specialist/README.es.md
     values:
       title: Diesel Specialist — especialista en motores diésel
-      description: Una habilidad de IA para motores diésel modernos y antiguos — sistemas common rail, postratamiento de emisiones (DPF/EGR/SCR), calentadores, turbocompresores y el diagnóstico y mantenimiento propios del diésel.
+      description: Una habilidad de IA para motores diésel modernos y antiguos — sistemas common rail, postratamiento de emisiones (DPF/EGR/SCR), calentadores (bujías de precalentamiento), turbocompresores y el diagnóstico y mantenimiento propios del diésel.
       lang: es
       locale: es_ES
   - scope:
@@ -239,7 +239,7 @@ defaults:
       path: skills/motorcycle-mechanic/README.es.md
     values:
       title: Motorcycle Mechanic — mecánico de motocicletas
-      description: Una habilidad de IA para el mantenimiento, el diagnóstico y la reparación de motocicletas — cadena y piñones, carburación e inyección electrónica, reglaje de válvulas, neumáticos y suspensión, y almacenamiento estacional.
+      description: Una habilidad de IA para el mantenimiento, el diagnóstico y la reparación de motocicletas — cadena, piñón y corona, carburación e inyección electrónica, reglaje de válvulas, neumáticos y suspensión, y almacenamiento estacional.
       lang: es
       locale: es_ES
   - scope:
@@ -259,8 +259,8 @@ defaults:
   - scope:
       path: skills/obd2-diagnostic-assistant/README.es.md
     values:
-      description: Una habilidad de IA para interpretar códigos de falla OBD-II (DTC), datos de freeze frame
-        y lecturas de sensores en vivo — convirtiendo la salida del escáner en un plan de diagnóstico estructurado.
+      description: Una habilidad de IA para interpretar códigos de avería OBD-II (DTC), datos congelados (freeze frame)
+        y lecturas de sensores en vivo, y para convertir lo que muestra el escáner en un plan de diagnóstico estructurado.
       lang: es
       locale: es_ES
   - scope:
@@ -279,8 +279,8 @@ defaults:
   - scope:
       path: skills/tire-wheel-advisor/README.es.md
     values:
-      title: Tire & Wheel Advisor — neumáticos y llantas
-      description: Una habilidad de IA dedicada a neumáticos y llantas — cálculo de medidas y compatibilidad, estrategia estacional, índices de carga y velocidad, TPMS, desgaste y almacenamiento.
+      title: Tire & Wheel Advisor — neumáticos y ruedas
+      description: Una habilidad de IA dedicada a neumáticos y llantas (en México, llantas y rines) — cálculo de medidas y compatibilidad, estrategia estacional, índices de carga y velocidad, TPMS, desgaste y almacenamiento.
       lang: es
       locale: es_ES
   - scope:
@@ -300,7 +300,7 @@ defaults:
       path: skills/towing-trailer-advisor/README.es.md
     values:
       title: Towing & Trailer Advisor — remolques y enganches
-      description: Una habilidad de IA para remolcar con seguridad — elección y capacidades del enganche, peso en punta y reparto de la carga, cableado y controladores de freno, prevención del serpenteo y mantenimiento del remolque.
+      description: Una habilidad de IA para remolcar con seguridad — elección y capacidades del enganche, carga vertical sobre la bola y reparto de la carga, cableado y controladores de freno, prevención del serpenteo y mantenimiento del remolque.
       lang: es
       locale: es_ES
   - scope:
@@ -361,7 +361,7 @@ defaults:
   - scope:
       path: skills/vehicle-maintenance-planner/README.es.md
     values:
-      description: Una habilidad de IA que construye y gestiona calendarios de mantenimiento preventivo
+      description: Una habilidad de IA que elabora y gestiona calendarios de mantenimiento preventivo
         adaptados a tu vehículo, kilometraje, clima y patrón de conducción.
       lang: es
       locale: es_ES
@@ -382,7 +382,7 @@ defaults:
       path: skills/vehicle-troubleshooting/README.es.md
     values:
       description: Una habilidad de IA para el diagnóstico por síntomas — ruidos, vibraciones, olores,
-        fugas, luces de advertencia y problemas de conducción — que acota las causas antes de comprar
+        fugas, testigos y problemas de conducción — que acota las causas antes de comprar
         repuestos.
       lang: es
       locale: es_ES
@@ -474,7 +474,7 @@ defaults:
       path: skills/service-intake-assistant/README.es.md
     values:
       title: Service Intake Assistant — recepción de servicio
-      description: Organiza los síntomas y las pruebas del cliente en una nota de recepción y un traspaso al técnico, sin inventar un diagnóstico.
+      description: Organiza los síntomas y las evidencias del cliente en una nota de recepción y un traspaso al técnico, sin inventar un diagnóstico.
       lang: es
       locale: es_ES
   - scope:
@@ -541,7 +541,7 @@ defaults:
       path: skills/vehicle-recall-checker/README.es.md
     values:
       title: Vehicle Recall Checker — llamadas a revisión
-      description: Guía las consultas oficiales de llamadas a revisión, separa los avisos por modelo de la aplicabilidad al vehículo y documenta las pruebas de reparación o lo que queda sin confirmar.
+      description: Guía las consultas oficiales de llamadas a revisión, separa los avisos por modelo de la aplicabilidad al vehículo y documenta los comprobantes de la reparación o lo que queda sin confirmar.
       lang: es
       locale: es_ES
   - scope:

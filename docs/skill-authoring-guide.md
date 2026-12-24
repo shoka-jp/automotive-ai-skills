@@ -111,6 +111,7 @@ The most important section. Must cover, as applicable:
 - **Safety-critical systems** (brakes, steering, SRS, fuel, high-voltage): mention them only with explicit professional-deferral language.
 - **Prohibited content:** anything enabling emissions-control defeat, safety-system defeat, odometer fraud, or immobilizer/anti-theft bypass. No exceptions.
 - **Links:** relative paths only, so they work on GitHub and in clones.
+- **Spanish texts** (`README.es.md`): take the [words for the Spanish texts](./spanish-terms.md), which readers in Spain and in Latin America understand. The list also says how to write numbers.
 
 ## When you add a skill, also update
 

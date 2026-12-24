@@ -33,9 +33,9 @@ es:
   tag: Doc
   home: /README.es.html
   menu:
-  - {text: Documentos, url: /docs/README.es.html}
+  - {text: Guías, url: /docs/README.es.html}
   - {text: Lista de comprobación (EN), url: /tools/vehicle-brief.html, hreflang: en}
-  - {text: Habilidades (EN), url: /skills/, hreflang: en}
+  - {text: Habilidades, url: /README.es.html#habilidades-20}
   - {text: Problemas conocidos (EN), url: /data/known-issues/, hreflang: en}
   - {text: Ejemplos (EN), url: /examples/, hreflang: en}
   footer:

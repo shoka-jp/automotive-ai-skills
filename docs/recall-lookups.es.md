@@ -6,7 +6,7 @@ description: Dónde introducir el número de chasis de un coche vendido en Japó
 
 [English](./recall-lookups.md) | [日本語](./recall-lookups.ja.md) | **Español**
 
-Un aviso de llamada a revisión dice a qué coches puede afectar. Si a un coche concreto le queda una reparación pendiente lo muestra la consulta del fabricante con el número de chasis (車台番号). Antes de comprar un coche usado, empieza por aquí.
+Un aviso de llamada a revisión (recall) dice a qué coches puede afectar. Si a un coche concreto le queda una reparación pendiente lo muestra la consulta del fabricante con el número de chasis (車台番号). Antes de comprar un coche usado, empieza por aquí.
 
 1. **Consigue el número de chasis.** Figura en el certificado de matriculación japonés (車検証). Si el vendedor no quiere darlo, pídele hacer la consulta juntos.
 2. **Abre la consulta de la marca que figura en el certificado (車名).** Cuenta la marca, no la empresa que fabricó el coche: la consulta de Suzuki, por ejemplo, no incluye coches de otras marcas.
@@ -14,7 +14,7 @@ Un aviso de llamada a revisión dice a qué coches puede afectar. Si a un coche 
 
 <!-- table of _data/recall_lookups.yml: start -->
 
-| Consulta y teléfono | Llamadas / campañas desde | Tras la reparación |
+| Consulta y teléfono | Llamadas a revisión / campañas desde | Tras la reparación |
 | --- | --- | --- |
 | [Toyota](https://www.toyota.co.jp/recall-search/dc/search)<br>[0800-700-7700](tel:08007007700) | 1999 / 2002 | 実施済 |
 | [Lexus](https://www.toyota.co.jp/recall-search/dc/search)<br>[0800-500-5577](tel:08005005577) | 1999 / 2002 | 実施済 |
@@ -36,16 +36,16 @@ Leído en las páginas de los fabricantes: 2026-12-23.
 
 <!-- table: end -->
 
-Los años indican desde cuándo se encuentran los avisos; «llamadas» incluye las medidas de mejora (改善対策) y «campañas» son las campañas de servicio (サービスキャンペーン). La última columna dice qué aparece tras la reparación y cuánto puede tardar. «–» significa que el fabricante no lo indica.
+Los años indican desde cuándo se encuentran los avisos; «llamadas a revisión» incluye las medidas de mejora (改善対策) y «campañas» son las campañas de servicio (サービスキャンペーン). La última columna dice qué aparece tras la reparación y cuánto puede tardar. «–» significa que el fabricante no lo indica.
 
 Si no puedes usar la página, llama por teléfono (gratis en Japón) con el certificado a mano. La mayoría de las páginas están solo en japonés. Varios fabricantes tienen también una página pequeña en inglés, pero responde solo sobre las llamadas a revisión de los airbags Takata. La consulta de Subaru está cerrada de 4:00 a 6:00 de la mañana (hora de Japón) y la de Mercedes-Benz puede estarlo de 2:00 a 3:00.
 
 ## Cómo leer la respuesta
 
-- **実施済 (hecha; «Completed» en la página inglesa de Nissan):** el fabricante tiene registrada como hecha la reparación de este aviso. Mira cada aviso por separado: uno antiguo ya hecho no resuelve uno posterior por el mismo defecto. En las llamadas a revisión y medidas de mejora reparadas desde el 2026-04-01, los fabricantes que muestran esta palabra la usan en lugar de una marca en el coche. Suzuki y Nissan mencionan algunas excepciones. Una reparación de las últimas semanas puede no aparecer todavía: pide el registro del taller.
-- **未実施 (no hecha), o un aviso sin 実施済:** da la reparación por pendiente, salvo que el registro del taller muestre que se hizo (mira «Reparaciones más antiguas» más abajo). Los concesionarios de la marca la hacen gratis. Pide al vendedor que la haga antes de la entrega.
+- **実施済 (hecha; «Completed» en la página inglesa de Nissan):** el fabricante tiene registrada como hecha la reparación de este aviso. Mira cada aviso por separado: uno antiguo ya hecho no resuelve uno posterior por el mismo defecto. En los coches reparados desde el 1 de abril de 2026 por una llamada a revisión o una medida de mejora, los fabricantes que muestran esta palabra la usan en lugar de una marca en el coche. Suzuki y Nissan mencionan algunas excepciones. Una reparación de las últimas semanas puede no aparecer todavía: pide el registro del taller.
+- **未実施 (no hecha), o un aviso sin 実施済:** da la reparación por pendiente, salvo que el registro del taller muestre que se hizo (mira «Reparaciones más antiguas» más abajo). Los concesionarios de la marca la hacen gratis. Pide al vendedor que la deje hecha en el concesionario antes de entregarte el coche.
 - **No aparece nada:** comprueba otra vez el número, porque un error al escribirlo puede dar la misma respuesta o incluso mostrar otro coche, como advierte Honda. Para el Otti, el Pino, el Clipper y algunos Atlas, Nissan pide probar otra vez con las siete últimas cifras. Ni siquiera entonces prueba que no haya ninguna llamada a revisión: la consulta no incluye avisos anteriores al año de la tabla ni, en algunos fabricantes, los de piezas de recambio, y a veces falta un aviso del mismo día. Donde la tabla dice «nada», un coche no afectado y uno ya reparado reciben la misma respuesta.
-- **Reparaciones más antiguas:** una reparación anterior a abril de 2026 puede no aparecer como 実施済 en la consulta; entonces cuenta el registro del taller. Una llamada a revisión reparada hasta el 2020-10-31 dejaba además una pegatina con su número, normalmente cerca del cierre de la puerta del conductor. La pegatina era para las llamadas a revisión, no para las medidas de mejora ni las campañas de servicio. Hasta marzo de 2026 los fabricantes japoneses también marcaban el coche, por ejemplo con pintura junto al número de chasis; el dibujo de cada aviso muestra dónde.
+- **Reparaciones más antiguas:** una reparación anterior a abril de 2026 puede no aparecer como 実施済 en la consulta; entonces cuenta el registro del taller. Un coche reparado por una llamada a revisión hasta el 31 de octubre de 2020 recibía además una pegatina con el número de esa llamada a revisión, normalmente cerca del cerradero de la puerta del conductor (la pieza del marco donde encaja el cierre). La pegatina era para las llamadas a revisión, no para las medidas de mejora ni las campañas de servicio. Hasta marzo de 2026 los fabricantes japoneses también marcaban el coche, por ejemplo con pintura junto al número de chasis; el dibujo de cada aviso muestra dónde.
 
 ## Si el fabricante no está en la tabla
 

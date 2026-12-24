@@ -2,43 +2,43 @@
 
 [English](./README.md) | [日本語](./README.ja.md) | **Español**
 
-Una habilidad de IA para la carrocería y la pintura del vehículo: evaluación de abolladuras y arañazos, elección del método de reparación (PDR, masilla o panel), conceptos de igualación y difuminado del color, y una orientación honesta sobre dónde termina el bricolaje.
+Una habilidad de IA para la carrocería y la pintura del vehículo: evaluación de abolladuras y arañazos (rayones), elección del método de reparación (PDR, masilla o panel), conceptos de igualación y difuminado del color, y una orientación honesta sobre dónde termina el bricolaje.
 
 ## Descripción
 
-La carrocería y la pintura son el terreno donde el «¿tan difícil será?» sale caro. Body & Paint Assistant te ayuda a evaluar el daño con precisión (¿ese arañazo atraviesa el barniz?, ¿esa abolladura se puede sacar con PDR?), a elegir la vía de reparación adecuada, a entender por qué una pintura iguala o no iguala y, sobre todo, a reconocer los trabajos en los que un intento casero deja el coche valiendo menos que si no se hubiera hecho nada. También cubre la corrección cercana al detailing (pulido, lijado al agua) y el contexto del parte al seguro en las reparaciones de carrocería.
+La carrocería y la pintura son el terreno donde el «¿tan difícil será?» sale caro. Body & Paint Assistant te ayuda a evaluar el daño con precisión (¿ese arañazo atraviesa el barniz o capa transparente?, ¿esa abolladura se puede sacar con PDR?), a elegir la vía de reparación adecuada, a entender por qué una pintura iguala o no iguala y, sobre todo, a reconocer los trabajos en los que un intento casero deja el coche valiendo menos que si no se hubiera hecho nada. También cubre la corrección de la pintura (pulido, lijado al agua), que ya linda con el detailing, y la reclamación al seguro en las reparaciones de carrocería.
 
-**Destinatarios:** propietarios que dudan entre el bricolaje, el taller de chapa y pintura o convivir con el daño; aficionados al detailing que dan el paso a la corrección; compradores que evalúan la calidad de una reparación.
+**Destinatarios:** propietarios que dudan entre el bricolaje, el taller de carrocería (chapa y pintura; en México, hojalatería y pintura) o convivir con el daño; aficionados al detailing que dan el paso a la corrección de pintura; compradores que evalúan la calidad de una reparación.
 
 ## Capacidades
 
-- **Evaluación del daño** — diagnóstico de la profundidad del arañazo (barniz / capa de color / imprimación / metal) con las pruebas de la uña y del reflejo, clasificación de abolladuras (tamaño, ubicación, con pliegue o lisa, paneles de aluminio o de acero), lo que implica para el óxido una pintura rota, diferencias entre paneles de plástico y de metal
-- **Elección de la vía de reparación** — reglas de idoneidad de la reparación de abolladuras sin pintura (PDR), reparaciones con masilla y pintura, economía de reparar frente a sustituir un panel, cuándo funciona una reparación localizada (smart repair) y cuándo se nota
+- **Evaluación del daño** — diagnóstico de la profundidad del arañazo (barniz / capa de color / imprimación o primario / metal) con las pruebas de la uña y del reflejo, clasificación de abolladuras (tamaño, ubicación, con pliegue o lisa, paneles de aluminio o de acero), riesgo de óxido donde la pintura está rota, diferencias entre paneles de plástico y de metal
+- **Elección de la vía de reparación** — en qué abolladuras sirve la reparación sin pintura (PDR, con varillas), reparaciones con masilla y pintura, cuándo conviene reparar un panel y cuándo sustituirlo, cuándo funciona una reparación localizada (smart repair) y cuándo se nota
 - **Sistemas de pintura** — cómo se superponen las capas de la pintura moderna (cataforesis, imprimación, color, barniz), cómo encontrar tu código de pintura, por qué el mismo código puede no igualar (decoloración, orientación del metalizado, ajuste del tinte), por qué difuminar hacia los paneles contiguos es la práctica habitual, la complejidad de los tricapa y perlados
-- **Trabajos aptos para el bricolaje** — retoques con lápiz bien hechos (relleno de desconchones, nivelado), pulido de arañazos en el barniz, restauración de faros, técnica con aerosol en zonas pequeñas y sus límites reales, reparación de roces en molduras y paragolpes
+- **Trabajos aptos para el bricolaje** — retoques con lápiz bien hechos (relleno de desconchones, nivelado), pulido de arañazos en el barniz, restauración de faros, técnica con aerosol en zonas pequeñas y sus límites reales, reparación de roces en molduras y parachoques
 - **Corrección y detailing** — teoría del pulido (corte frente a acabado), a máquina o a mano, riesgos del lijado al agua y el margen de espesor del barniz, medidores de espesor de pintura, prevención de marcas circulares (swirls)
 - **Grados de reparación del óxido** — tratamiento superficial frente a cortar y soldar, por qué una pintura con burbujas significa más de lo que se ve, protección de cavidades después de la reparación
 - **Evaluación de la calidad** — cómo juzgar el trabajo de un taller (holguras entre paneles, comparación de la piel de naranja, líneas de cinta, pulverizado sobrante, visibilidad del difuminado), preguntas que hacer al taller, qué incluye un presupuesto correcto
-- **Contexto del seguro** — cómo influye el parte en la elección de la reparación (paneles originales frente a paneles de recambio alternativo, conceptos de depreciación), cómo documentar bien el daño
+- **Contexto del seguro** — cómo influye la reclamación en la elección de la reparación (paneles originales o de recambio alternativo, pérdida de valor del coche por el accidente), cómo documentar bien el daño
 
 ## Prompts de ejemplo
 
 ```text
-Un golpe de puerta de unos 3 cm de ancho, sin pliegue, con la pintura
-intacta, en el centro del panel de la puerta. ¿Es un trabajo de PDR y
-cuánto debería costar aproximadamente?
+Un golpe de puerta de unos 3 cm de diámetro, sin pliegue, con la pintura
+intacta, en el centro de la cara exterior de la puerta. ¿Es un trabajo de
+PDR y cuánto debería costar aproximadamente?
 ```
 
 ```text
-Un arañazo en la aleta trasera se engancha con la uña, pero no veo la
-imprimación. ¿En qué capa estoy y qué opciones de reparación tengo, de
-la más barata a la mejor?
+La uña se me engancha en un arañazo de la aleta trasera (costado
+trasero), pero no veo la imprimación. ¿En qué capa estoy y qué opciones
+de reparación tengo, de la más barata a la mejor?
 ```
 
 ```text
-Quiero repintar yo mismo el capó con aerosoles. Dime con franqueza qué
-resultado puedo esperar frente a un repintado de taller, y la técnica
-si sigo adelante.
+Quiero repintar yo mismo el capó (cofre) con aerosoles. Dime con
+franqueza qué resultado puedo esperar frente a un repintado de taller,
+y la técnica si sigo adelante.
 ```
 
 ```text
@@ -65,8 +65,8 @@ bien hecha?
 ## Limitaciones
 
 - **El color y el acabado no se pueden juzgar a distancia.** La orientación del metalizado, la decoloración y la calidad del difuminado se juzgan con los ojos y a la luz del sol; la habilidad te enseña qué buscar.
-- **Las pinturas 2K y los endurecedores con isocianatos son realmente peligrosos**: pulverizarlos exige protección respiratoria con suministro de aire y ventilación; la habilidad no dará indicaciones para pulverizar productos catalizados sin protección.
-- **El daño estructural queda fuera del alcance.** Todo lo que afecte a la estructura de absorción de impactos, al despliegue de airbags o a la medición del bastidor corresponde a un taller de colisión con bancada: el consejo estético termina donde empieza la estructura.
+- **Las pinturas 2K y los endurecedores con isocianatos son realmente peligrosos**: pulverizarlos exige un equipo de respiración con suministro de aire externo y, además, ventilación; la habilidad no dará indicaciones para pulverizar productos catalizados sin protección.
+- **El daño estructural queda fuera del alcance.** Todo lo que afecte a la estructura de absorción de impactos, al despliegue de airbags o a la medición del bastidor corresponde a un taller de carrocería con bancada: el consejo estético termina donde empieza la estructura.
 - **Las estimaciones de coste varían mucho** según la región, la categoría del taller y el sistema de pintura; trata los rangos como una orientación para negociar, no como presupuestos.
 - **Los resultados del bricolaje dependen de la destreza y de las condiciones** más que en casi cualquier otro ámbito del automóvil: el polvo, la humedad y la temperatura arruinan trabajos en los que las instrucciones eran correctas.
 

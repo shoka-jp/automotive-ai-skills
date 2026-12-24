@@ -50,7 +50,7 @@ For a small documentation fix without installing Git:
 - **Improve existing skills** — better example prompts, clearer workflows, missing capabilities, sharper limitations
 - **Add a new skill** — see the [Skill Authoring Guide](./docs/skill-authoring-guide.md)
 - **Add example conversations** — annotated real-world usage in `examples/`
-- **Translate** — `README.ja.md` tracks the English README; other languages welcome
+- **Translate** — `README.ja.md` tracks the English README; other languages welcome. For Spanish, use the [words for the Spanish texts](./docs/spanish-terms.md)
 - **Report issues** — unclear docs, broken links, structural problems
 
 ## Getting Started

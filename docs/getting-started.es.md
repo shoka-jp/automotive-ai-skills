@@ -44,7 +44,7 @@ Kilometraje: [actual]
 Trabajos recientes: [lo que se haya sustituido o revisado hace poco]
 ```
 
-Cuanto más preciso sea, mejores serán las respuestas. «Mi Civic» y «mi Civic 1.8 CVT de 2015 con 130 000 millas» reciben consejos de calidad muy distinta.
+Cuanto más preciso sea, mejores serán las respuestas. «Mi Civic» y «mi Civic 1.8 CVT de 2015 con 130&nbsp;000 millas» reciben consejos de calidad muy distinta.
 
 ## Paso 3 — Empieza con un prompt de ejemplo
 

@@ -44,7 +44,7 @@ WORDS = {
         'suspended': '{0}から停止中', 'read': 'メーカーのページを確認した日：{0}', 'to': '〜',
     },
     'es': {
-        'head': ['Consulta y teléfono', 'Llamadas / campañas desde', 'Tras la reparación'], 'both': '{0} / {1}',
+        'head': ['Consulta y teléfono', 'Llamadas a revisión / campañas desde', 'Tras la reparación'], 'both': '{0} / {1}',
         'link_en': '{maker} (en inglés)', 'since': '{0}', 'gone': 'nada',
         'over_two_weeks': '{0} (2 semanas o más)', 'about_two_weeks': '{0} (unas 2 semanas)',
         'suspended': 'fuera de servicio desde {0}', 'read': 'Leído en las páginas de los fabricantes: {0}.', 'to': ' a ',
