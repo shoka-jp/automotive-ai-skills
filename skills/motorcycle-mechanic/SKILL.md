@@ -1,6 +1,6 @@
 ---
 name: motorcycle-mechanic
-description: Motorcycle maintenance, diagnosis, and repair - chains and sprockets, carburetors and EFI, valve clearances, suspension setup, and seasonal storage. Use for any motorcycle, scooter, or other two-wheeler question.
+description: Motorcycle maintenance, diagnosis, and repair - chains and sprockets, carburetors and EFI, valve clearances, suspension setup, and seasonal storage. Use for any motorcycle or scooter question.
 license: MIT
 ---
 
