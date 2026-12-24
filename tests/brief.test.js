@@ -919,9 +919,9 @@ test('Honda improvement measures 683 and 661 (brake operating simulator) cover t
   assert.equal(selectReferences(data, { vehicle: '6AA-GB7', year: '2020', market: 'other' }).references.length, 0);
   // A car built before July 2018 can only have 693. The first point has to be right for it as well, because it is the one that everybody sees.
   for (const [lang, name, rest, ...patterns] of [
-    ['en', /改-693 \(filed 2024-06-13\)/, /for other cars or build dates: 改-683, 改-684, 改-661, 改-662\n/, /look for improvement measure 683 .* and for 693\./,
+    ['en', /改-693 \(filed 2024-06-13, only if an affected part was fitted later\)/, /for other cars or build dates: 改-683, 改-684, 改-661, 改-662\n/, /look for improvement measure 683 .* and for 693\./,
       /Of these measures, a car built before July 2018 can only have 693, which is about spare parts fitted later\. If the simulator has been replaced since November 2018, have a dealer check its serial number, even if the lookup shows nothing\./],
-    ['ja', /改-693（2024年6月13日届出）/, /別の車や製造時期が対象）: 改-683, 改-684, 改-661, 改-662\n/, /改善対策683（アコードCV3では684）と693を探す。/,
+    ['ja', /改-693（2024年6月13日届出、該当の部品が後から付いた車だけ）/, /別の車や製造時期が対象）: 改-683, 改-684, 改-661, 改-662\n/, /改善対策683（アコードCV3では684）と693を探す。/,
       /修理は683で、661やソフトの追加ではない。この中で2018年6月までの車に関係するのは693だけ。2018年11月以降にこの部品を替えた車は、検索に出なくても部品の製造番号を販売店で調べてもらう。/]]) {
     const brief = makeBrief(data, { vehicle: 'DAA-GP5', year: '2014', market: 'Japan', task: 'buy', lang }, options);
     for (const text of [brief.text, brief.worksheetText, brief.question]) {
@@ -1375,7 +1375,8 @@ test('recall 5376 (rear spoiler bolts) stays with the BRZ of every year, because
   for (const year of [2012, 2013, 2018]) assert.ok(!attached('DBA-ZN6', year), String(year));
   for (const name of ['CBA-GVB', 'CBA-VAB', 'DBA-VAG', '3BA-VAG', 'WRX', 'Impreza']) assert.equal(resolveProfile(data, name), null, 'must not guess: ' + name);
   const brief = (year, lang) => makeBrief(data, { vehicle: 'BRZ', year, market: 'Japan', task: 'buy', lang }, options).text;
-  for (const text of [/Notice IDs: 5376 \(filed 2023-10-12\)/, /look at the back of the BRZ/, /a BRZ of any year can have one/, /777 dry-carbon spoilers were shipped as parts/,
+  // A BRZ of 2014 can be one of the 141 listed cars, one of 2017 can only have such a part.
+  for (const text of [/Notice IDs: 5376 \(filed 2023-10-12, only if an affected part was fitted later\)/, /look at the back of the BRZ/, /a BRZ of any year can have one/, /777 dry-carbon spoilers were shipped as parts/,
     /yellow paint on the bracket that holds the rear spoiler/]) assert.match(brief('2017', 'en'), text);
   for (const text of [/届出番号: 5376（2023年10月12日届出）/, /どの年に作られたBRZにも付いている可能性がある/, /ボルトを締め直しただけの記録は、証拠にならない/]) assert.match(brief('2014', 'ja'), text);
 });

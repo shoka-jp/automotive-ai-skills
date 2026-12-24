@@ -263,7 +263,7 @@ export const messages = {
     'not-complete': 'This is not a complete list: it contains only the notices this project has reviewed, and the car can have other recalls. Compare it with the official list.',
     overview: 'Recalls and other notices to ask about', 'newest-first': ' (newest first)', 'serious-first': ' (most serious first, then newest)',
     'newest-first-spare': ' (newest first, then parts fitted later)', 'serious-first-spare': ' (most serious first, then newest, then parts fitted later)',
-    'built-up-to': 'for cars built in YEAR or earlier', 'other-notices': 'Other notices in this entry, for other cars or build dates',
+    'built-up-to': 'for cars built in YEAR or earlier', spare: 'only if an affected part was fitted later', 'other-notices': 'Other notices in this entry, for other cars or build dates',
     'year-before': 'If YEAR is the year of registration, the car may have been built in BEFORE. That is why notices for cars built in BEFORE or earlier are listed. Ask when the car was built, or have the chassis number checked.',
     'enter-code': 'If you know the model code, enter it: the checklist can then also have notices for cars built in YEAR or earlier.',
     hybrids: 'hybrids', 'not-hybrids': 'not the hybrids', 'some-codes': 'some model codes',
@@ -295,7 +295,7 @@ export const messages = {
     'not-complete': 'この車のリコールをすべて載せたものではありません。このプロジェクトが確認した届出だけなので、ほかにもリコールがありえます。公式の一覧と見比べてください。',
     overview: '確認したいリコールなど', 'newest-first': '（新しい順）', 'serious-first': '（重大なものが先、同じ程度なら新しい順）',
     'newest-first-spare': '（新しい順、後から付いた部品によるものは最後）', 'serious-first-spare': '（重大なものが先、同じ程度なら新しい順、後から付いた部品によるものはその後）',
-    'built-up-to': 'YEAR年までに製造された車が対象', 'other-notices': 'この資料のほかの届出（別の車や製造時期が対象）',
+    'built-up-to': 'YEAR年までに製造された車が対象', spare: '該当の部品が後から付いた車だけ', 'other-notices': 'この資料のほかの届出（別の車や製造時期が対象）',
     'year-before': 'YEAR年が初度登録年なら、BEFORE年に製造された車かもしれません。そのため、BEFORE年までに製造された車が対象のものも載せています。いつ製造された車かを尋ねるか、車台番号で対象かどうかを確認してもらってください。',
     'enter-code': '型式が分かれば入力してください。YEAR年までに製造された車が対象の届出も載せられる場合があります。',
     hybrids: 'ハイブリッド車', 'not-hybrids': 'ハイブリッド車以外', 'some-codes': '一部の型式',
@@ -326,7 +326,8 @@ export const messages = {
 
 /** The numbers that can apply, with their filing dates: "4594, 4595 (filed 2019-10-31), 3769 (2016-02-19)". For an RX-8
  *  registered in 2009: "5013 (filed 2021-09-24), 3916 (2016-10-27, for cars built in 2008 or earlier)". A last build year that
- *  all numbers share stands once: "4956 (filed 2021-05-27), 4735 (2020-04-16), both for cars built in 2020 or earlier". */
+ *  all numbers share stands once: "4956 (filed 2021-05-27), 4735 (2020-04-16), both for cars built in 2020 or earlier". What only a
+ *  part brings to the car says so: "5434 (filed 2024-01-26, only if an affected part was fitted later)". */
 export function noticeNumbers(entry, lang) {
   const ja = lang === 'ja', groups = [], count = entry.notices.length;
   const shared = count > 1 && entry.notices.every(notice => notice.until) ? entry.notices[0].until : undefined;
@@ -337,7 +338,7 @@ export function noticeNumbers(entry, lang) {
   }
   // Only the first date says what it is.
   return groups.map(({ ids, filed, until }, i) => {
-    const mark = until && !shared ? (ja ? '、' : ', ') + builtUpTo(until, lang) : '';
+    const mark = [until && !shared && builtUpTo(until, lang), entry.spare && messages[lang].spare].filter(Boolean).map(words => (ja ? '、' : ', ') + words).join('');
     return ja ? `${ids.join('・')}（${filed.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, '$1年$2月$3日')}${i ? '' : '届出'}${mark}）`
       : `${ids.join(', ')} (${i ? '' : 'filed '}${filed}${mark})`;
   }).join(ja ? '、' : ', ') + (shared ? (ja ? '、いずれも' : count > 2 ? ', all ' : ', both ') + builtUpTo(shared, lang) : '');

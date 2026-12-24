@@ -248,11 +248,17 @@ test('a notice that only a part fitted later brings to the car stands behind the
   assert.deepEqual([order(2012, ''), order(2016, '')], [behind, first], 'without a code');
   // Another notice of the entry that lists the car keeps the entry where it is.
   for (const year of [2010, 2011]) assert.deepEqual(order(year), ['9002+9001', '9004', 'unnumbered'], String(year));
-  // The heading says it, and the two rows are one span of years.
-  for (const [lang, heading, built] of [['en', ' (most serious first, then newest, then parts fitted later)', 'AA1 (built 2010–2020)'],
-    ['ja', '（重大なものが先、同じ程度なら新しい順、後から付いた部品によるものはその後）', 'AA1（2010〜2020年製）']]) {
-    const { text, worksheetText, question } = makeBrief(source, { vehicle: 'made-up', code: 'AA1', year: '2013', market: 'Japan', lang }, options);
+  // The heading and the notice say it, and the two rows are one span of years.
+  for (const [lang, heading, built, notice, late] of [
+    ['en', ' (most serious first, then newest, then parts fitted later)', 'AA1 (built 2010–2020)', '9002 (filed 2018-05-20, only if an affected part was fitted later)',
+      '9002 (filed 2018-05-20, for cars built in 2020 or earlier, only if an affected part was fitted later)'],
+    ['ja', '（重大なものが先、同じ程度なら新しい順、後から付いた部品によるものはその後）', 'AA1（2010〜2020年製）', '9002（2018年5月20日届出、該当の部品が後から付いた車だけ）',
+      '9002（2018年5月20日届出、2020年までに製造された車が対象、該当の部品が後から付いた車だけ）']]) {
+    const brief = year => makeBrief(source, { vehicle: 'made-up', code: 'AA1', year, market: 'Japan', lang }, options), { text, worksheetText, question } = brief('2013');
     for (const own of [text, worksheetText, question]) assert.ok(own.includes(`### ${messages[lang].overview}${heading}\n`), own);
+    for (const own of [text, worksheetText, question]) assert.ok(own.includes(notice), own);
+    assert.ok(brief('2021').text.includes(late), brief('2021').text);
+    for (const year of ['2011', '2015', '2017', '']) assert.ok(!brief(year).text.includes(messages[lang].spare), year);
     assert.ok(question.split('Title several\n')[1].split('\n####')[0].includes(`${messages[lang].covered}: ${built}\n`), question);
   }
 });
