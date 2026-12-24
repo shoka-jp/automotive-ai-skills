@@ -1032,6 +1032,19 @@ try {
       await page.goto(`${base}cars/${vehicle}${suffix}`);
       await page.screenshot({ path: `browser-artifacts/car-page-${vehicle}-${lang}-390.png`, fullPage: true });
       const cards = await page.locator('.car-notices > li').evaluateAll(list => list.map(li => li.id));
+      // On paper: dark letters also from a dark screen, no menu, and the addresses of the page and of the lookup, because nobody can press there.
+      await page.emulateMedia({ colorScheme: 'dark' });
+      await page.reload();
+      await page.emulateMedia({ media: 'print' });
+      await page.setViewportSize({ width: 718, height: 1000 }); // A4 without its margins
+      assert.deepEqual(await page.locator('body').evaluate(node => [getComputedStyle(node).color, getComputedStyle(node).backgroundColor]), ['rgb(26, 32, 40)', 'rgb(255, 255, 255)']);
+      for (const useless of ['.shell-header', '.doc-langs', 'main .btn', '.shell-footer']) assert.equal(await page.locator(useless).first().isVisible(), false, useless);
+      const added = (selector, part) => page.locator(selector).evaluate((node, part) => getComputedStyle(node, part).content, part);
+      assert.deepEqual([await page.locator('.doc-path').isVisible(), await added('.doc-path', '::before'), await page.locator('.doc-path').textContent()],
+        [true, '"https://shoka-jp.github.io/automotive-ai-skills"', `/cars/${vehicle}${suffix}`]);
+      assert.match(await added('.car-button', '::after'), /https:|attr\(href\)/);
+      await page.emulateMedia({ media: 'screen', colorScheme: 'light' });
+      await page.setViewportSize({ width: 390, height: 844 });
       await page.locator('main .btn-primary').click();
       await page.waitForFunction(() => document.querySelector('#generate') && !document.querySelector('#generate').disabled);
       assert.deepEqual([await page.locator('#vehicle').inputValue(), await page.locator('#market').inputValue()], [vehicle, 'Japan']);

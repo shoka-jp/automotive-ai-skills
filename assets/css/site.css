@@ -28,7 +28,8 @@
   --body: system-ui, -apple-system, "Segoe UI", "Hiragino Kaku Gothic ProN", "Noto Sans JP", Meiryo, sans-serif;
 }
 
-:root[data-theme="dark"] {
+/* Only on a screen: paper is white. */
+@media screen { :root[data-theme="dark"] {
   color-scheme: dark;
   --paper: #12161c;
   --paper-raised: #1a2028;
@@ -48,7 +49,7 @@
   --caution-a: #26190f;
   --caution-b: #1d1410;
   --shadow: rgba(0, 0, 0, 0.55);
-}
+} }
 
 * { box-sizing: border-box; }
 
@@ -585,3 +586,17 @@ a:hover { color: var(--blue-deep); }
 .car-notices h3 { margin: 0 0 0.6rem; font-family: var(--body); font-size: 1.08rem; line-height: 1.45; letter-spacing: 0; }
 .car-notices p { margin: 0.6rem 0 0; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } body { transition: none; } }
+
+/* On paper: no menus, no notice or line of a table cut in two, and the addresses that nobody can press there. */
+@media print {
+  :root { --paper: #fff; --paper-raised: #fff; }
+  body { transition: none; } /* otherwise the paper can get the dark theme on its way out */
+  .shell-header, .docbar .doc-tag, .docbar .doc-langs, .doc .btn, .shell-footer { display: none; }
+  .docbar { border: 0; }
+  .docbar .doc-path::before { content: "https://shoka-jp.github.io/automotive-ai-skills"; }
+  .doc { max-width: none; padding-top: 0.5rem; }
+  .doc h1, .doc h2, .doc h3 { break-after: avoid; }
+  .doc th { background: none; color: var(--ink); }
+  .car-notices > li, .doc tr { break-inside: avoid; }
+  .car-button::after { content: " " attr(href); font-weight: 400; overflow-wrap: anywhere; }
+}
