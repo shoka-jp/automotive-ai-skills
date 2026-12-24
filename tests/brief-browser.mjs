@@ -622,7 +622,7 @@ try {
       // 6. The theme of the site, and nothing too small to read: an iPhone zooms into a field below 16px.
       assert.equal(await visit.locator('html').getAttribute('data-theme'), 'dark');
       for (const theme of ['light', 'dark']) {
-        await visit.locator('.theme-toggle').tap();
+        await visit.getByRole('button', { name: ja ? '明るい画面と暗い画面を切り替える' : 'Switch between light and dark theme' }).tap();
         assert.equal(await visit.locator('html').getAttribute('data-theme'), theme, 'the button of the menu');
       }
       const readable = async () => {
@@ -984,6 +984,7 @@ try {
       const vehicle = link.split('/').pop().replace(suffix, ''), { maker, work, numbers, differ } = carPages.cars[vehicle], words = boxes[lang];
       const box = page.getByRole('region', { name: words.name, exact: true }), steps = box.locator('ol > li');
       assert.equal(await box.count(), 1, 'a screen reader names the box');
+      assert.equal(await box.getByRole('heading', { level: 2, name: words.name, exact: true }).count(), 1, 'whoever goes from heading to heading finds the steps');
       const heads = await text(steps.locator('p:first-child > strong'));
       // First compare the lookup and the records, then call about what is left. Without a repair there are no records to ask for.
       const own = list => list.filter((_, i) => work || i !== list.length - 2);

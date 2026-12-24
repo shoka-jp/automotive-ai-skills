@@ -22,7 +22,7 @@ _data/cars.json from the reviewed entries and profiles; the words are in _data/c
 {%- if lookup.done_en -%}{%- assign done = lookup.done_en | prepend: '“' | append: '”' -%}{%- else -%}{%- assign done = lookup.done | prepend: '<span lang="ja">' | append: '</span>' -%}{%- endif -%}
 {%- endif %}
 <section class="car-box car-lookup" aria-label="{{ steps.title | escape }}">
-<p><strong>{{ steps.title }}</strong></p>
+<h2>{{ steps.title }}</h2>
 <ol class="car-steps">
 <li><p><strong>{{ steps.number }}</strong>{{ gap }}{{ steps.number_text }}</p>
 {%- if steps.number_say %}
@@ -48,7 +48,7 @@ _data/cars.json from the reviewed entries and profiles; the words are in _data/c
 <p><a class="btn btn-primary" href="{{ t.builder | relative_url }}?vehicle={{ page.car }}&amp;task=buy&amp;market=Japan">{{ t.brief }}&nbsp;→</a></p>
 </section>
 <section class="car-box car-official" aria-label="{{ t.official | escape }}">
-  <p><strong>{{ t.official }}</strong></p>
+  <h2>{{ t.official }}</h2>
   <ul>
     {%- for row in car.codes %}
     <li>{% for code in row.codes %}<a class="code" href="{{ cars.official | escape }}{{ code }}">{{ code }}</a> {% endfor %}<span>{% if row.version %}{{ t.versions[row.version] }}{{ t.joiner }}{% endif %}{% include car-years.html years=row.years t=t %}</span></li>

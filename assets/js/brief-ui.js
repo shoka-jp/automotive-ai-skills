@@ -306,7 +306,7 @@ function referenceCard(entry) {
   const sources = element('ul', undefined, 'source-list');
   for (const url of entry.source_urls) {
     const item = element('li');
-    item.append(link(new URL(url).hostname, url));
+    item.append(link(url.replace(/^https?:\/\/(www\.)?/, ''), url)); // several pages of one maker need names of their own
     sources.append(item);
   }
   details.append(sources);
