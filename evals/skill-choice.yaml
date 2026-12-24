@@ -50,8 +50,10 @@
 # A change that makes another message worse or fails b is taken back. A change that does not help gets one
 # more try; after that the old text stays and the finding is written down.
 #
-# WHAT THIS DOES NOT SHOW. In an app each message comes alone and among other skills; here one model decides
-# about 60 at once. Nothing is said about the answer that follows. Four choices for each message are few: `mark`
+# WHAT THIS DOES NOT SHOW. Many messages were chosen because they are easy to confuse or hit a weak point of a
+# description, so the share of good choices is no measure of everyday use; it only compares texts and models.
+# In an app each message comes alone and among other skills; here one model decides about 60 at once. Nothing
+# is said about the answer that follows. Four choices for each message are few: `mark`
 # prints how often the same model chose differently only because the messages stood in another order, and a
 # difference of that size between two texts means nothing.
 schema_version: 1
