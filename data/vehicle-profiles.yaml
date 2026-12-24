@@ -533,7 +533,7 @@ profiles:
   # DBA-ZC6 and 4BA-ZC6 built 2017-07-10 to 2019-08-07, and 64 DBA-ZC6 built
   # 2012-03-13 to 2017-06-19 identified as possibly fitted with an affected
   # replacement pump. Its forerunner 4994 lists DBA-ZC6 built 2018-04-06 to 2018-11-05.
-  # Recall 5376 (no window) lists DBA-ZC6 built 2013-10-17 to 2014-04-10, and 20 DBA-/4BA-ZC6 built 2013-03-25 to
+  # Recall 5376 lists DBA-ZC6 built 2013-10-17 to 2014-04-10, and 20 DBA-/4BA-ZC6 built 2013-03-25 to
   # 2020-07-08 that may have the rear spoiler as a part. Other such spoilers cannot be traced to a car.
   - code: ZC6
     years:
@@ -558,6 +558,10 @@ profiles:
       - {code: ZC6, years: [2012, 2020], spare: true}
       '4994':
       - {code: ZC6, years: [2018, 2018]}
+    # 5376 row: 2013-10-17 to 2014-04-10. A BRZ of any year can have got the spoiler as a part.
+    subaru-brz-zc6-rear-spoiler-bolts:
+    - {code: ZC6, years: [2013, 2014]}
+    - {code: ZC6, years: [2012, 2020], spare: true}
 - id: stepwgn
   label:
     en: Honda Step WGN RK
@@ -1277,10 +1281,14 @@ profiles:
       - {code: RP4, years: [2015, 2018]}
       - {code: RP5, years: [2017, 2018]}
       改-614:
-      - {code: RP1, years: [2015, 2018]}
-      - {code: RP2, years: [2015, 2018]}
-      - {code: RP3, years: [2015, 2018]}
-      - {code: RP4, years: [2015, 2018]}
+      - {code: RP1, years: [2016, 2018]}
+      - {code: RP1, years: [2015, 2018], spare: true}
+      - {code: RP2, years: [2016, 2018]}
+      - {code: RP2, years: [2015, 2018], spare: true}
+      - {code: RP3, years: [2016, 2018]}
+      - {code: RP3, years: [2015, 2018], spare: true}
+      - {code: RP4, years: [2016, 2018]}
+      - {code: RP4, years: [2015, 2018], spare: true}
       - {code: RP5, years: [2017, 2018]}
     # 4755 rows: built 2019-08-22 to 2019-09-13 only.
     honda-rear-seat-belt-retractor:
@@ -1872,6 +1880,10 @@ profiles:
       '5434':
       - {code: SKE, years: [2018, 2019]}
       '4994': []
+    # 5910 row: SKE 2020-06-12 to 2025-06-02. Older cars can have got an affected tensioner as a replacement part (see above).
+    subaru-e-boxer-belt-tensioner:
+    - {code: SKE, years: [2020, 2025]}
+    - {code: SKE, years: [2018, 2025], spare: true}
     # 4612 row: SKE 2018-08-24 to 2018-10-17.
     subaru-forester-ske-xv-gte-pcv-valve:
     - code: SKE
@@ -1916,6 +1928,11 @@ profiles:
       '5434':
       - {code: GTE, years: [2018, 2019]}
       '4994': []
+    # 5910 rows: XV 2020-06-12 to 2022-12-17, Impreza 2020-09-14 to 2023-03-08. Older cars can have got an affected tensioner as a
+    # replacement part (see above).
+    subaru-e-boxer-belt-tensioner:
+    - {code: GTE, years: [2020, 2023]}
+    - {code: GTE, years: [2018, 2023], spare: true}
     # 4612 row: XV GTE 2018-09-12 to 2018-10-16.
     subaru-forester-ske-xv-gte-pcv-valve:
     - code: GTE

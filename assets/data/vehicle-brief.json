@@ -1115,6 +1115,23 @@
               2020
             ]
           }
+        ],
+        "subaru-brz-zc6-rear-spoiler-bolts": [
+          {
+            "code": "ZC6",
+            "years": [
+              2013,
+              2014
+            ]
+          },
+          {
+            "code": "ZC6",
+            "years": [
+              2012,
+              2020
+            ],
+            "spare": true
+          }
         ]
       },
       "notice_windows": {
@@ -2835,7 +2852,22 @@
             {
               "code": "RP1",
               "years": [
+                2016,
+                2018
+              ]
+            },
+            {
+              "code": "RP1",
+              "years": [
                 2015,
+                2018
+              ],
+              "spare": true
+            },
+            {
+              "code": "RP2",
+              "years": [
+                2016,
                 2018
               ]
             },
@@ -2844,12 +2876,28 @@
               "years": [
                 2015,
                 2018
+              ],
+              "spare": true
+            },
+            {
+              "code": "RP3",
+              "years": [
+                2016,
+                2018
               ]
             },
             {
               "code": "RP3",
               "years": [
                 2015,
+                2018
+              ],
+              "spare": true
+            },
+            {
+              "code": "RP4",
+              "years": [
+                2016,
                 2018
               ]
             },
@@ -2858,7 +2906,8 @@
               "years": [
                 2015,
                 2018
-              ]
+              ],
+              "spare": true
             },
             {
               "code": "RP5",
@@ -4182,6 +4231,23 @@
             ]
           }
         ],
+        "subaru-e-boxer-belt-tensioner": [
+          {
+            "code": "SKE",
+            "years": [
+              2020,
+              2025
+            ]
+          },
+          {
+            "code": "SKE",
+            "years": [
+              2018,
+              2025
+            ],
+            "spare": true
+          }
+        ],
         "subaru-forester-ske-xv-gte-pcv-valve": [
           {
             "code": "SKE",
@@ -4257,6 +4323,23 @@
               2018,
               2019
             ]
+          }
+        ],
+        "subaru-e-boxer-belt-tensioner": [
+          {
+            "code": "GTE",
+            "years": [
+              2020,
+              2023
+            ]
+          },
+          {
+            "code": "GTE",
+            "years": [
+              2018,
+              2023
+            ],
+            "spare": true
           }
         ],
         "subaru-forester-ske-xv-gte-pcv-valve": [

@@ -1066,7 +1066,8 @@ test('Subaru recall 5910 (belt tensioner of e-BOXER cars) follows the type codes
   const both = list => list.filter(id => [pump, entry].includes(id));
   for (const code of ['5AA-SKE', '5AA-GTE']) {
     for (const year of [2018, 2019, 2020]) {
-      assert.deepEqual(both(ids(code, year)), [entry, pump], code + '/' + year);
+      // The rows of 5910 begin in June 2020. An older car can only have got an affected tensioner later.
+      assert.deepEqual(both(ids(code, year)), year < 2020 ? [pump, entry] : [entry, pump], code + '/' + year);
       assert.equal(place(select(code, year), pump), rowYears(2018, 2019, year), code + '/' + year);
     }
     assert.deepEqual(both(ids(code, 2021)), [entry], code);
@@ -1132,9 +1133,10 @@ test('Subaru recall 4612 (PCV valve) joins the Forester SKE and XV GTE for 2018 
       assert.equal(place(select(vehicle, year), entry), rowYears(2018, 2018, year), vehicle + '/' + year);
     }
   }
-  // A 2018 car is in all four recalls of its type. Those that can stop the engine come first, the newest of them at the top.
+  // Three recalls list cars of 2018, and 5910 those that may have got an affected tensioner later. The recalls that can stop the engine
+  // come first, the newest of them at the top and 5910 behind them.
   assert.deepEqual(select('5AA-SKE', 2018).references.map(x => x.id).filter(id => id.startsWith('subaru-')),
-    ['subaru-e-boxer-belt-tensioner', 'subaru-low-pressure-fuel-pump', entry, 'subaru-forester-ske-xv-gte-rear-stabilizer-bolts']);
+    ['subaru-low-pressure-fuel-pump', entry, 'subaru-e-boxer-belt-tensioner', 'subaru-forester-ske-xv-gte-rear-stabilizer-bolts']);
   assert.equal(select('5AA-GTE', 2018, 'other').references.length, 0);
   const en = makeBrief(data, { vehicle: '5AA-GTE', year: '2018', market: 'Japan', task: 'buy' }, options);
   for (const text of [/Notice IDs: 4612/, /filed 2019-11-28/, /Enter the chassis number in Subaru's recall lookup and look for recall 4612/,
@@ -1751,7 +1753,7 @@ test('references whose rows cover only some codes or years are left out for the 
   // Valve springs (4361) are 2012-2013 builds; 5434 also covers older cars with a replacement pump, but then it comes last.
   assert.deepEqual(ids({ vehicle: 'DBA-ZN6', year: '2018' }).attached, ['subaru-low-pressure-fuel-pump']);
   assert.deepEqual(ids({ vehicle: 'DBA-ZN6', year: '2012' }).attached, ['toyota-86-subaru-brz-valve-spring', 'subaru-low-pressure-fuel-pump']);
-  assert.deepEqual(ids({ vehicle: 'DBA-ZC6', year: '2012' }).attached, ['subaru-brz-zc6-rear-spoiler-bolts', 'toyota-86-subaru-brz-valve-spring', 'subaru-low-pressure-fuel-pump']);
+  assert.deepEqual(ids({ vehicle: 'DBA-ZC6', year: '2012' }).attached, ['toyota-86-subaru-brz-valve-spring', 'subaru-low-pressure-fuel-pump', 'subaru-brz-zc6-rear-spoiler-bolts']);
   assert.deepEqual(ids({ vehicle: 'DBA-ZC6', year: '2015' }).attached, ['subaru-brz-zc6-rear-spoiler-bolts', 'subaru-low-pressure-fuel-pump']);
   assert.deepEqual(ids({ vehicle: 'DBA-ZC6', year: '2017' }).attached, ['subaru-low-pressure-fuel-pump', 'subaru-brz-zc6-rear-spoiler-bolts']);
   // Spacia MK54S: 5635 and 5491 are 2024 builds only; 5843 runs 2023-2025.
