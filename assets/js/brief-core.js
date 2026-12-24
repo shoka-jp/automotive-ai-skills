@@ -99,14 +99,17 @@ export function selectReferences(data, input) {
 // Do these rows cover the car? An unknown code or year never narrows the selection. Many people enter the year of
 // registration, and a car can be registered in the year after it was built. So rows that ended in the year before
 // count as well, and `until` has that year: the reader must see that the car may have been built too late for them.
+// A row with `spare` is for cars that only come into the notice through one of its parts that was fitted later. If no other row
+// covers the car, the result has `spare` too.
 function matching(windows, code, year) {
-  const covers = extra => windows.some(w => (!code || w.code === code) && (!year || (year >= w.years[0] && year <= w.years[1] + extra)));
-  return covers(0) ? {} : covers(1) ? { until: year - 1 } : null;
+  const covers = (extra, rows = windows) => rows.some(w => (!code || w.code === code) && (!year || (year >= w.years[0] && year <= w.years[1] + extra)));
+  const spare = covers(1, windows.filter(w => !w.spare)) ? {} : { spare: true };
+  return covers(0) ? spare : covers(1) ? { until: year - 1, ...spare } : null;
 }
 
 // What of a reference can apply: its notices, newest first, or null. A reference whose rows cover only some codes or
 // years of the profile lists them in entry_windows; if it has several notices, notice_windows lists those of each one.
-// Without windows it has rows for all production years of the profile.
+// Without windows it has rows for all production years of the profile. It has `spare` if every row that covers the car has.
 function applying(profile, entry, code, year) {
   const all = profile.entry_windows?.[entry.id] ?? profile.variants, each = profile.notice_windows?.[entry.id];
   if (!entry.campaign_ids.length) {
@@ -117,30 +120,36 @@ function applying(profile, entry, code, year) {
     const match = matching(each?.[id] ?? all, code, year);
     return match ? [{ id, filed: entry.filed[id], ...match }] : [];
   });
-  return notices.length ? { notices: notices.sort((a, b) => newestFirst(a.filed, b.filed)) } : null;
+  return notices.length ? { notices: notices.sort((a, b) => newestFirst(a.filed, b.filed)), ...(notices.every(n => n.spare) ? { spare: true } : {}) } : null;
 }
 
 // For which cars of the profile a reference counts, as far as the reader has not said it: the build years, and the codes if it is not for all.
 // With a year these are the codes of that year (as in matching()): recall 5268 covers four codes of the Serena, but two of them only to 2012.
 function carsOf(profile, entry, code, year) {
   const then = ({ years: [first, last] }) => !year || (year >= first && year <= last + 1), variants = profile.variants.filter(then);
-  const rows = (profile.entry_windows?.[entry.id] ?? profile.variants).filter(row => (!code || row.code === code) && then(row)), years = [];
+  const rows = (profile.entry_windows?.[entry.id] ?? profile.variants).filter(row => (!code || row.code === code) && then(row));
+  const all = [...new Set(variants.map(v => v.code))], some = all.filter(own => rows.some(row => row.code === own));
+  const hybrids = all.filter(own => variants.some(v => v.code === own && v.version === 'hybrid')), same = codes => codes.length === some.length && codes.every(own => some.includes(own));
+  const partly = !code && some.length < all.length;
+  return { years: year ? null : builtYears(rows), codes: partly ? some : null, others: partly ? all.filter(own => !some.includes(own)) : null, version: !partly ? null : same(hybrids) ? 'hybrids' : same(all.filter(own => !hybrids.includes(own))) ? 'not-hybrids' : null };
+}
+
+// The build years of these rows. Rows that touch or overlap are one span: one with `spare` can lie over those of the other cars.
+function builtYears(rows) {
+  const years = [];
   for (const [first, last] of rows.map(row => row.years).sort((a, b) => a[0] - b[0])) {
     const before = years[years.length - 1];
     if (before && first <= before[1] + 1) before[1] = Math.max(before[1], last); else years.push([first, last]);
   }
-  const all = [...new Set(variants.map(v => v.code))], some = all.filter(own => rows.some(row => row.code === own));
-  const hybrids = all.filter(own => variants.some(v => v.code === own && v.version === 'hybrid')), same = codes => codes.length === some.length && codes.every(own => some.includes(own));
-  const partly = !code && some.length < all.length;
-  return { years: year ? null : years, codes: partly ? some : null, others: partly ? all.filter(own => !some.includes(own)) : null, version: !partly ? null : same(hybrids) ? 'hybrids' : same(all.filter(own => !hybrids.includes(own))) ? 'not-hybrids' : null };
+  return years;
 }
 
 // ISO dates compare as text. A reference without a notice number has no date and comes last within its severity;
-// equal ones keep the order of the profile.
+// equal ones keep the order of the profile. What only concerns a part fitted later comes behind all of them, because few cars have one.
 const newestFirst = (a = '', b = '') => (a < b) - (a > b);
 const SEVERITIES = ['critical', 'major', 'annoyance'];
 const seriousAndNewFirst = (a, b) => SEVERITIES.indexOf(a.severity) - SEVERITIES.indexOf(b.severity) ||
-  newestFirst(a.notices[0]?.filed, b.notices[0]?.filed);
+  Boolean(a.spare) - Boolean(b.spare) || newestFirst(a.notices[0]?.filed, b.notices[0]?.filed);
 
 // A typed name in one spelling: every hyphen is the same, also ー between Latin letters (NーBOX).
 const plain = words => String(words ?? '').normalize('NFKC').trim().toLowerCase().replace(/[‐-―−]/g, '-').replace(/([a-z])ー(?=[a-z])/g, '$1-');
@@ -253,6 +262,7 @@ export const messages = {
     candidate: 'These are only candidates. The chassis number shows whether a notice covers this car and whether the work is done. In Japan, a recall repair is free.',
     'not-complete': 'This is not a complete list: it contains only the notices this project has reviewed, and the car can have other recalls. Compare it with the official list.',
     overview: 'Recalls and other notices to ask about', 'newest-first': ' (newest first)', 'serious-first': ' (most serious first, then newest)',
+    'newest-first-spare': ' (newest first, then parts fitted later)', 'serious-first-spare': ' (most serious first, then newest, then parts fitted later)',
     'built-up-to': 'for cars built in YEAR or earlier', 'other-notices': 'Other notices in this entry, for other cars or build dates',
     'year-before': 'If YEAR is the year of registration, the car may have been built in BEFORE. That is why notices for cars built in BEFORE or earlier are listed. Ask when the car was built, or have the chassis number checked.',
     'enter-code': 'If you know the model code, enter it: the checklist can then also have notices for cars built in YEAR or earlier.',
@@ -284,6 +294,7 @@ export const messages = {
     candidate: '載せた届出は候補です。この車が対象か、修理が済んだかは、車台番号で確かめてください。リコールの修理は無料です。',
     'not-complete': 'この車のリコールをすべて載せたものではありません。このプロジェクトが確認した届出だけなので、ほかにもリコールがありえます。公式の一覧と見比べてください。',
     overview: '確認したいリコールなど', 'newest-first': '（新しい順）', 'serious-first': '（重大なものが先、同じ程度なら新しい順）',
+    'newest-first-spare': '（新しい順、後から付いた部品によるものは最後）', 'serious-first-spare': '（重大なものが先、同じ程度なら新しい順、後から付いた部品によるものはその後）',
     'built-up-to': 'YEAR年までに製造された車が対象', 'other-notices': 'この資料のほかの届出（別の車や製造時期が対象）',
     'year-before': 'YEAR年が初度登録年なら、BEFORE年に製造された車かもしれません。そのため、BEFORE年までに製造された車が対象のものも載せています。いつ製造された車かを尋ねるか、車台番号で対象かどうかを確認してもらってください。',
     'enter-code': '型式が分かれば入力してください。YEAR年までに製造された車が対象の届出も載せられる場合があります。',
@@ -368,8 +379,11 @@ function codesAndYears(profile, entry, code, lang) {
   const ja = lang === 'ja', and = ja ? '・' : ', ', own = profile.notice_windows?.[entry.id], groups = new Map();
   for (const id of own ? entry.notices.map(notice => notice.id) : ['']) {
     const codes = new Map(), built = new Map();
-    for (const row of (own?.[id] ?? profile.entry_windows?.[entry.id] ?? profile.variants).filter(row => !code || row.code === code)) codes.set(row.code, [...(codes.get(row.code) ?? []), row.years]);
-    for (const [name, spans] of codes) built.set(builtIn(spans, lang), [...(built.get(builtIn(spans, lang)) ?? []), name]);
+    for (const row of (own?.[id] ?? profile.entry_windows?.[entry.id] ?? profile.variants).filter(row => !code || row.code === code)) codes.set(row.code, [...(codes.get(row.code) ?? []), row]);
+    for (const [name, rows] of codes) {
+      const years = builtIn(builtYears(rows), lang);
+      built.set(years, [...(built.get(years) ?? []), name]);
+    }
     const cars = [...built].map(([years, names]) => ja ? `${names.join(and)}（${years}）` : `${names.join(and)} (${years})`).join(ja ? '、' : '; ');
     groups.set(cars, [...(groups.get(cars) ?? []), id]);
   }
@@ -403,7 +417,8 @@ export function whatHappens(title) {
 /** The heading of the overview names the order that is true for this car. Most cars have only equally serious entries. */
 export function overviewTitle(references, lang) {
   const order = new Set(references.map(entry => entry.severity)).size > 1 ? 'serious-first' : 'newest-first';
-  return messages[lang].overview + (references.length > 1 ? messages[lang][order] : '');
+  const behind = references.some((entry, i) => entry.spare && i && !references[i - 1].spare && references[i - 1].severity === entry.severity);
+  return messages[lang].overview + (references.length > 1 ? messages[lang][order + (behind ? '-spare' : '')] : '');
 }
 
 /** A car of the list with its build years, which tell the generations apart: 「ホンダ N-BOX JF3/JF4」（2017〜2023年製）. */

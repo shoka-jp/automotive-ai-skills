@@ -234,6 +234,28 @@ test('the explanation of the references that are not attached tells what was com
     assert.ok(brief.worksheetText.includes(`\n${text}\n- Title plain`), brief.worksheetText);
   }
 });
+test('a notice that only a part fitted later brings to the car stands behind the equally serious ones, and before the less serious ones', () => {
+  // 9002 lists AA1 of 2015 and 2016, but one of its parts can sit in an AA1 of any year. The campaign is less serious here.
+  const windows = { 9001: [rows('AA1', 2010, 2010)], 9002: [rows('AA1', 2015, 2016), { ...rows('AA1', 2010, 2020), spare: true }], 9003: [] };
+  const source = car({ unnumbered: reference('unnumbered', 'major', {}, 'service_campaign') });
+  Object.assign(source.profiles[0], { notice_windows: { several: windows }, entry_windows: { several: [rows('AA1', 2010, 2020)] } });
+  const order = (year, code = 'AA1') => select(code, year, source).references.map(x => (x.notices.map(n => n.id).join('+') || x.id) + (x.spare ? ' part' : ''));
+  const first = ['9002', '9004', 'unnumbered'], behind = ['9004', '9002 part', 'unnumbered'];
+  for (const year of [2012, 2013, 2014, 2018, 2020, 2021]) assert.deepEqual(order(year), behind, String(year));
+  // A car of the listed years, or registered in the year after them, and one of an unknown year keep the order by date.
+  for (const year of [2015, 2016, 2017]) assert.deepEqual(order(year), first, String(year));
+  assert.deepEqual(order(), ['9002+9001', '9004', 'unnumbered']);
+  assert.deepEqual([order(2012, ''), order(2016, '')], [behind, first], 'without a code');
+  // Another notice of the entry that lists the car keeps the entry where it is.
+  for (const year of [2010, 2011]) assert.deepEqual(order(year), ['9002+9001', '9004', 'unnumbered'], String(year));
+  // The heading says it, and the two rows are one span of years.
+  for (const [lang, heading, built] of [['en', ' (most serious first, then newest, then parts fitted later)', 'AA1 (built 2010–2020)'],
+    ['ja', '（重大なものが先、同じ程度なら新しい順、後から付いた部品によるものはその後）', 'AA1（2010〜2020年製）']]) {
+    const { text, worksheetText, question } = makeBrief(source, { vehicle: 'made-up', code: 'AA1', year: '2013', market: 'Japan', lang }, options);
+    for (const own of [text, worksheetText, question]) assert.ok(own.includes(`### ${messages[lang].overview}${heading}\n`), own);
+    assert.ok(question.split('Title several\n')[1].split('\n####')[0].includes(`${messages[lang].covered}: ${built}\n`), question);
+  }
+});
 test('the overview and the section of a reference show the same numbers, and the section names the others', () => {
   for (const [lang, first, line, others] of [
     ['en', ' (newest first)\n1. Recall 9002 (filed 2018-05-20): Title several\n', 'Notice IDs: 9002 (filed 2018-05-20)\n', '9001, 9003\n'],
@@ -252,21 +274,30 @@ test('the overview and the section of a reference show the same numbers, and the
 });
 
 test('the heading of the overview names the order that is true for the car', () => {
-  const [critical, older, major] = [['a', 'critical', '2020-02-02'], ['b', 'critical', '2010-01-01'], ['c', 'major', '2024-04-04']]
-    .map(([id, severity, filed]) => ({ ...reference(id, severity, { 9001: filed }), notices: [{ id: '9001', filed }] }));
-  for (const [lang, plain, newest, serious] of [['en', '', ' (newest first)', ' (most serious first, then newest)'], ['ja', '', '（新しい順）', '（重大なものが先、同じ程度なら新しい順）']]) {
+  const [critical, older, major, part] = [['a', 'critical', '2020-02-02'], ['b', 'critical', '2010-01-01'], ['c', 'major', '2024-04-04'], ['d', 'critical', '2025-05-05']]
+    .map(([id, severity, filed]) => ({ ...reference(id, severity, { 9001: filed }), notices: [{ id: '9001', filed }], ...(id === 'd' ? { spare: true } : {}) }));
+  for (const [lang, plain, newest, serious, later] of [['en', '', ' (newest first)', ' (most serious first, then newest)', ', then parts fitted later)'],
+    ['ja', '', '（新しい順）', '（重大なものが先、同じ程度なら新しい順）', '、後から付いた部品によるもの']]) {
     assert.equal(overviewTitle([critical], lang), messages[lang].overview + plain, 'one line has no order');
     assert.equal(overviewTitle([critical, older], lang), messages[lang].overview + newest);
     assert.equal(overviewTitle([critical, older, major], lang), messages[lang].overview + serious);
+    // Only where a notice about a part stands behind others that are as serious, the heading says so.
+    assert.equal(overviewTitle([part, major], lang), messages[lang].overview + serious);
+    for (const [list, order] of [[[critical, older, part], newest], [[older, part, major], serious]]) {
+      assert.ok(overviewTitle(list, lang).startsWith(messages[lang].overview + order.slice(0, -1) + later), overviewTitle(list, lang));
+    }
   }
   // What the heading says holds for every car and year of the library.
   const severities = ['critical', 'major', 'annoyance'];
   for (const profile of data.profiles) for (const { code, years: [first, last] } of [...profile.variants, { years: [0, 0] }]) for (let year = first; year <= last; year += 1) {
     const { references } = selectReferences(data, { vehicle: profile.id, code, year: year ? String(year) : '', market: 'Japan' });
+    let behind = false;
     references.slice(1).forEach((entry, i) => {
-      const step = severities.indexOf(entry.severity) - severities.indexOf(references[i].severity);
-      assert.ok(step > 0 || (step === 0 && (entry.notices[0]?.filed ?? '') <= (references[i].notices[0]?.filed ?? '')), `${profile.id} ${code} ${year} ${entry.id}`);
+      const step = severities.indexOf(entry.severity) - severities.indexOf(references[i].severity), parts = Boolean(entry.spare) - Boolean(references[i].spare);
+      assert.ok(step > 0 || (step === 0 && (parts > 0 || (parts === 0 && (entry.notices[0]?.filed ?? '') <= (references[i].notices[0]?.filed ?? '')))), `${profile.id} ${code} ${year} ${entry.id}`);
+      behind ||= step === 0 && parts > 0;
     });
+    assert.equal(/parts fitted later/.test(overviewTitle(references, 'en')), behind, `${profile.id} ${code} ${year}`);
   }
 });
 

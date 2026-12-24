@@ -68,14 +68,25 @@ IN_THE_BOX = {
 IN_THE_BOX = {lang: re.compile(f"(?:{'|'.join(sentences)})[.。]") for lang, sentences in IN_THE_BOX.items()}
 
 
+def spans(years):
+    """Years that touch or overlap are one span: a row with `spare` can lie over those of the other cars."""
+    found = []
+    for first, last in sorted(years):
+        if found and first <= found[-1][1] + 1:
+            found[-1] = (found[-1][0], max(found[-1][1], last))
+        else:
+            found.append((first, last))
+    return tuple(found)
+
+
 def by_years(rows, versions=None, split=False):
     """Codes with the same build years stand together: [{'codes': ['JF3', 'JF4'], 'years': [[2017, 2023]]}]. A word such as
     hybrid stands with them if it is true for all of them. With split, each version has a row of its own."""
     versions, years, groups, found = versions or {}, {}, {}, []
     for row in rows:
-        years.setdefault(row['code'], []).append(tuple(row['years']))
+        years.setdefault(row['code'], []).append(row['years'])
     for code, own in years.items():
-        groups.setdefault((tuple(own), versions.get(code) if split else None), []).append(code)
+        groups.setdefault((spans(own), versions.get(code) if split else None), []).append(code)
     for (own, _), codes in groups.items():
         words = {versions.get(code) for code in codes}
         word = words.pop() if len(words) == 1 else None

@@ -7,6 +7,9 @@
 # brief shows only the numbers that can apply to the car. [] means that a notice has no row for
 # this car. Take the windows from the rows of the notices, and make them wider when in doubt:
 # a number left out by mistake is worse than one too many.
+# spare: true (optional) stands on a window for cars that only come into the notice through one of its parts that was fitted later,
+# such as a replaced fuel pump. The windows of the cars that were built with the fault stand beside it. If a car fits only windows
+# with spare, the checklist shows the reference behind the other equally serious ones.
 # In the year after its last build year a reference stays, and the brief says "for cars built in
 # 2008 or earlier". That year is the last one of the window, or of the variant if there is no window.
 # not (optional) has words that make another car of the name: フィットシャトル is no フィット. The checklist tool then does not suggest this
@@ -511,7 +514,8 @@ profiles:
     # every year of the profile. 4994 row: 2018-04-06 to 2018-11-05.
     subaru-low-pressure-fuel-pump:
       '5434':
-      - {code: ZN6, years: [2012, 2019]}
+      - {code: ZN6, years: [2017, 2019]}
+      - {code: ZN6, years: [2012, 2019], spare: true}
       '4994':
       - {code: ZN6, years: [2018, 2018]}
 - id: brz
@@ -550,7 +554,8 @@ profiles:
     # cannot be traced, so its window has every year of the profile. 4994 row: 2018-04-06 to 2018-11-05.
     subaru-low-pressure-fuel-pump:
       '5434':
-      - {code: ZC6, years: [2012, 2020]}
+      - {code: ZC6, years: [2017, 2019]}
+      - {code: ZC6, years: [2012, 2020], spare: true}
       '4994':
       - {code: ZC6, years: [2018, 2018]}
 - id: stepwgn
@@ -826,8 +831,8 @@ profiles:
       - {code: GP5, years: [2018, 2019]}
       - {code: GP6, years: [2018, 2019]}
       改-693:
-      - {code: GP5, years: [2013, 2019]}
-      - {code: GP6, years: [2014, 2019]}
+      - {code: GP5, years: [2013, 2019], spare: true}
+      - {code: GP6, years: [2014, 2019], spare: true}
       改-661:
       - {code: GP5, years: [2018, 2019]}
       - {code: GP6, years: [2018, 2019]}
@@ -940,8 +945,8 @@ profiles:
       - {code: GB7, years: [2018, 2022]}
       - {code: GB8, years: [2018, 2022]}
       改-693:
-      - {code: GB7, years: [2016, 2022]}
-      - {code: GB8, years: [2016, 2022]}
+      - {code: GB7, years: [2016, 2022], spare: true}
+      - {code: GB8, years: [2016, 2022], spare: true}
       改-661:
       - {code: GB7, years: [2018, 2022]}
       - {code: GB8, years: [2018, 2022]}
@@ -1072,8 +1077,8 @@ profiles:
       - {code: RU3, years: [2018, 2021]}
       - {code: RU4, years: [2018, 2021]}
       改-693:
-      - {code: RU3, years: [2013, 2021]}
-      - {code: RU4, years: [2013, 2021]}
+      - {code: RU3, years: [2013, 2021], spare: true}
+      - {code: RU4, years: [2013, 2021], spare: true}
       改-661:
       - {code: RU3, years: [2018, 2021]}
       - {code: RU4, years: [2018, 2021]}
@@ -1326,7 +1331,7 @@ profiles:
       改-683:
       - {code: RP5, years: [2018, 2021]}
       改-693:
-      - {code: RP5, years: [2017, 2021]}
+      - {code: RP5, years: [2017, 2021], spare: true}
       改-661:
       - {code: RP5, years: [2018, 2021]}
       改-684: []
@@ -1536,12 +1541,18 @@ profiles:
     # cars built after that, so 5404 keeps every year of each type.
     toyota-voxy-noah-esquire-80-fuel-pump:
       '5404':
-      - {code: ZRR80G, years: [2013, 2021]}
-      - {code: ZRR80W, years: [2013, 2021]}
-      - {code: ZRR85G, years: [2013, 2021]}
-      - {code: ZRR85W, years: [2013, 2021]}
-      - {code: ZWR80G, years: [2013, 2021]}
-      - {code: ZWR80W, years: [2015, 2021]}
+      - {code: ZRR80G, years: [2017, 2019]}
+      - {code: ZRR80G, years: [2013, 2021], spare: true}
+      - {code: ZRR80W, years: [2017, 2019]}
+      - {code: ZRR80W, years: [2013, 2021], spare: true}
+      - {code: ZRR85G, years: [2017, 2019]}
+      - {code: ZRR85G, years: [2013, 2021], spare: true}
+      - {code: ZRR85W, years: [2017, 2019]}
+      - {code: ZRR85W, years: [2013, 2021], spare: true}
+      - {code: ZWR80G, years: [2018, 2019]}
+      - {code: ZWR80G, years: [2013, 2021], spare: true}
+      - {code: ZWR80W, years: [2018, 2019]}
+      - {code: ZWR80W, years: [2015, 2021], spare: true}
       '4830':
       - {code: ZRR80G, years: [2018, 2018]}
       - {code: ZRR80W, years: [2018, 2018]}

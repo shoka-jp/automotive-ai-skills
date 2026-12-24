@@ -864,7 +864,9 @@ test('Honda improvement measures 683 and 661 (brake operating simulator) cover t
     for (const code of codes) {
       // The older notices of these models have their own tests.
       const others = rows => rows.map(x => x.id).filter(id => !older.includes(id));
-      for (const year of [2017, 2018, 2019]) assert.deepEqual(others(select(code, year).references), [rework, entry, pump], code + '/' + year);
+      // A car of 2017 can only have a spare part of 693, so the recalls that list the car itself come first.
+      for (const year of [2018, 2019]) assert.deepEqual(others(select(code, year).references), [rework, entry, pump], code + '/' + year);
+      assert.deepEqual(others(select(code, 2017).references), [rework, pump, entry], code);
       const [first] = bounds(car, code), three = ['改-693', '改-683', '改-661'];
       for (let year = first - 1; year <= last + 2; year += 1) {
         const pumps = rowYears(2017, 2019, year);
@@ -879,6 +881,8 @@ test('Honda improvement measures 683 and 661 (brake operating simulator) cover t
       assert.equal(select(code, last + 2).status, 'outside-years', code);
     }
   }
+  // Before 2018, 693 stands behind the recalls of the hybrid system, which list these cars, and before the less serious campaign.
+  for (const code of ['DAA-GP5', 'DAA-GP6', 'DAA-RU3', 'DAA-RU4']) assert.deepEqual(ids(code, 2014), ['honda-idcd-dct-judder', entry, 'honda-idcd-first-gear-clutch'], code);
   // The versions without the hybrid system have no row, and their profile years stay as they were.
   for (const code of ['GK3', 'GK4', 'GK5', 'GK6', 'GB5', 'GB6', 'RU1', 'RU2', 'RP1', 'RP2', 'RP3', 'RP4']) {
     for (const year of [undefined, 2018, 2019, 2020]) assert.ok(!ids(code, year).includes(entry), code + '/' + year);
@@ -1467,7 +1471,7 @@ test('the brake actuator campaign of 2025 reaches the hybrids of the Aqua, the 8
     for (const text of [/サービスキャンペーン（リコールではありません）/, /2025年6月20日に始まった「サービスキャンペーン」を探す/, /修理完了の証明ではない/, /警告灯がついていなければ販売店への連絡は要らない/]) assert.match(brief(vehicle, 'ja'), text);
   }
 });
-test('the 80 series has an entry for each of the seven notices that the ministry lists for its codes, newest first, and the campaign last', () => {
+test('the 80 series has an entry for each of the seven notices that the ministry lists for its codes, newest first, then the campaign', () => {
   // Search of 2026-12-23 for each code: 5404, 4966, 4830, 4683, 4625, 4567 and 4185, and no improvement measure. The search has no service campaigns.
   const data = only('toyota-voxy-noah-esquire-80-fuel-pump', 'toyota-aqua-voxy-sienta-hybrid-power-module', 'toyota-voxy-noah-esquire-80-rear-seat-belts',
     'toyota-voxy-noah-esquire-80-hybrid-pump-front-seats', 'toyota-voxy-noah-sienta-prius-airbag-sensors', 'toyota-aqua-nhp10-brake-actuator');
@@ -1477,7 +1481,9 @@ test('the 80 series has an entry for each of the seven notices that the ministry
   assert.deepEqual(ids({ vehicle: 'ZRR80W', year: '2018' }), ['5404+4830', '4567']);
   assert.deepEqual(ids({ vehicle: 'ZWR80G', year: '2018' }), ['5404+4830', '4567', 'service_campaign']);
   assert.deepEqual(ids({ vehicle: 'ZWR80G', year: '2020' }), ['5404', 'service_campaign']);
-  assert.deepEqual(ids({ vehicle: 'ZWR80G', year: '2021' }), ['5404', '4966', 'service_campaign']);
+  // Of 2016 and 2021, 5404 has only cars that may have got an affected replacement pump, so it comes last.
+  assert.deepEqual(ids({ vehicle: 'ZWR80G', year: '2016' }), ['4567', '4185', 'service_campaign', '5404']);
+  assert.deepEqual(ids({ vehicle: 'ZWR80G', year: '2021' }), ['4966', 'service_campaign', '5404']);
 });
 test('the entries for the 80 series, the Sienta, the hybrids and the BRZ say that repairs since April 2026 leave no paint', () => {
   // Since 2026-04-01 the word 実施済 in the maker's lookup is the mark, for older recalls too. Without it, a missing mark looks like an open recall.
@@ -1742,10 +1748,12 @@ test('references whose rows cover only some codes or years are left out for the 
   // 5823 has no Fit GK6 row.
   assert.deepEqual(ids({ vehicle: 'DBA-GK6', year: '2018' }).attached, ['honda-fit-gk-gp-fuel-pump']);
   assert.deepEqual(ids({ vehicle: 'DBA-GK5', year: '2018' }).attached, [rework, 'honda-fit-gk-gp-fuel-pump']);
-  // Valve springs (4361) are 2012-2013 builds; 5434 also covers older cars with a replacement pump.
+  // Valve springs (4361) are 2012-2013 builds; 5434 also covers older cars with a replacement pump, but then it comes last.
   assert.deepEqual(ids({ vehicle: 'DBA-ZN6', year: '2018' }).attached, ['subaru-low-pressure-fuel-pump']);
-  assert.deepEqual(ids({ vehicle: 'DBA-ZC6', year: '2012' }).attached, ['subaru-low-pressure-fuel-pump', 'subaru-brz-zc6-rear-spoiler-bolts', 'toyota-86-subaru-brz-valve-spring']);
-  assert.deepEqual(ids({ vehicle: 'DBA-ZC6', year: '2015' }).attached, ['subaru-low-pressure-fuel-pump', 'subaru-brz-zc6-rear-spoiler-bolts']);
+  assert.deepEqual(ids({ vehicle: 'DBA-ZN6', year: '2012' }).attached, ['toyota-86-subaru-brz-valve-spring', 'subaru-low-pressure-fuel-pump']);
+  assert.deepEqual(ids({ vehicle: 'DBA-ZC6', year: '2012' }).attached, ['subaru-brz-zc6-rear-spoiler-bolts', 'toyota-86-subaru-brz-valve-spring', 'subaru-low-pressure-fuel-pump']);
+  assert.deepEqual(ids({ vehicle: 'DBA-ZC6', year: '2015' }).attached, ['subaru-brz-zc6-rear-spoiler-bolts', 'subaru-low-pressure-fuel-pump']);
+  assert.deepEqual(ids({ vehicle: 'DBA-ZC6', year: '2017' }).attached, ['subaru-low-pressure-fuel-pump', 'subaru-brz-zc6-rear-spoiler-bolts']);
   // Spacia MK54S: 5635 and 5491 are 2024 builds only; 5843 runs 2023-2025.
   assert.deepEqual(ids({ vehicle: '4AA-MK54S', year: '2023' }).attached, ['suzuki-spacia-hustler-crank-pulley-bolt']);
   assert.equal(ids({ vehicle: '4AA-MK54S', year: '2024' }).attached.length, 3);
