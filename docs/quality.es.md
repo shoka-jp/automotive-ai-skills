@@ -59,7 +59,7 @@ Puede haber errores. Cada entrada enlaza sus fuentes e indica la fecha en que se
 4. Se añade un caso de regresión para el error o el límite. Se regenera con `python scripts/build_brief_data.py` y se revisa la lista de comprobación resultante.
 5. Se fusiona tras las comprobaciones y se documenta el cambio. Las fuentes desactualizadas se vuelven a comprobar antes de ampliar la cobertura.
 
-Los datos permanecen en la página del usuario mientras se redacta. No se envían a este proyecto ni se guardan en el almacenamiento del navegador. Compartir un issue o pegar una pregunta en una IA es una acción aparte del usuario y puede poner su contenido a disposición de ese servicio.
+Los datos permanecen en la página del usuario mientras se redacta. No se envían a este proyecto ni se guardan en el almacenamiento del navegador. De una lista terminada, solo el vehículo, el objetivo, el país, el código y el año siguen en la pestaña abierta, para que la lista vuelva a aparecer al recargar la página. Compartir un issue o pegar una pregunta en una IA es una acción aparte del usuario y puede poner su contenido a disposición de ese servicio.
 
 ## Qué construir a continuación
 

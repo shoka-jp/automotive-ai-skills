@@ -117,10 +117,16 @@ function stale() {
   $('empty-text').textContent = t('The inputs have changed. Press “Make my checklist” again.', '入力が変わりました。もう一度「チェックリストを作る」を押してください。');
 }
 
+// What a finished checklist was made from stands in the history of this tab, and nowhere else: a phone often loads the page again when somebody
+// comes back to it, and “Back” from another page does so, too. Of what was written, it only knows that there was something.
+let made;
+const remember = () => history.replaceState({ ...history.state, made }, '');
+addEventListener('popstate', () => { if (data) remember(); }); // an opened card has an entry of its own; without the data the old one is still to be read
+
 // To a field of the form, which on a phone stands far above the checklist.
-function goTo(id) {
+function goTo(id, behavior = 'auto') {
   $(id).focus({ preventScroll: true });
-  $(id).scrollIntoView({ block: 'center' });
+  $(id).scrollIntoView({ block: 'center', behavior });
 }
 
 // One line under the title: what this checklist covers, and the way back to the form.
@@ -251,7 +257,7 @@ function toggle(id, event) {
   if (!isClosed(id)) { closeCard(id); return; }
   fold(id, false);
   // `list`: the list without a card is one step back. The browser keeps this also when the page is loaded again and for “Forward”.
-  if (location.hash) history.replaceState(history.state, '', '#' + id); else history.pushState({ list: true }, '', '#' + id);
+  if (location.hash) history.replaceState(history.state, '', '#' + id); else history.pushState({ ...history.state, list: true }, '', '#' + id);
   // At the lower edge of the screen nobody would see that something has opened.
   if (foldOf(id).getBoundingClientRect().top > innerHeight - 120) lineOf(id).scrollIntoView({ block: 'center' });
 }
@@ -259,7 +265,7 @@ function closeCard(id) {
   fold(id, true);
   toLine(id);
   if (location.hash !== '#' + id) return;
-  if (history.state?.list) history.back(); else history.replaceState(null, '', location.pathname + location.search);
+  if (history.state?.list) history.back(); else history.replaceState(history.state, '', location.pathname + location.search);
 }
 addEventListener('hashchange', event => {
   const left = new URL(event.oldURL).hash.slice(1), id = location.hash.slice(1);
@@ -334,6 +340,9 @@ function generate({ instantly = false } = {}) {
     const omitted = t('[Omitted for sharing]', '【共有用に省略】');
     checklistWithoutNotes = makeBrief(data, { ...values, context: omitted, concern: omitted }, { today }).worksheetText;
     current = brief;
+    const { chosen, vehicle, task, market, code, year, vehicleName, customCode, context, concern } = values;
+    made = sample ? undefined : { vehicle, task, market, code: chosen ? code : '', year, wrote: [context, concern, ...(chosen ? [] : [vehicleName, customCode])].some(text => text.trim()) };
+    remember();
     $('output').value = current.question; // a message for a free AI app; the saved file has everything
     updateChecklist();
     $('workflow-checks').replaceChildren(...current.workflow.checks[lang].map(check => element('li', check)));
@@ -455,10 +464,11 @@ function clear() {
   $('output').value = ''; $('print-output').textContent = ''; $('lookup').replaceChildren(); $('overview').replaceChildren(); $('more-sources').replaceChildren();
   $('checklist-output').value = ''; $('workflow-checks').replaceChildren();
   $('share-value').value = ''; $('share-value').hidden = true; $('result-scope').replaceChildren();
+  made = undefined; remember();
 }
 $('clear-inputs').addEventListener('click', () => {
   clear();
-  say(t('Cleared. Nothing was stored.', '入力を消去しました。どこにも保存していません。'));
+  say(t('Cleared. Nothing is stored.', '入力を消去しました。どこにも残っていません。'));
 });
 for (const button of document.querySelectorAll('[data-demo]')) {
   button.addEventListener('click', () => {
@@ -493,30 +503,38 @@ try {
     $('vehicle').append(group);
   }
   for (const w of data.workflows) $('task').add(new Option(w.label[lang], w.id));
-  const preset = readPreset(data, window.location.search);
-  $('vehicle').value = preset.vehicle;
+  const before = history.state?.made;
+  const preset = readPreset(data, before ? new URLSearchParams(before) : window.location.search);
+  $('vehicle').value = preset.vehicle || before?.vehicle || ''; // “not listed” stays, too
   $('task').value = preset.task;
   $('market').value = preset.market;
-  marketStated = preset.market !== 'unknown';
+  marketStated = Boolean(before) || preset.market !== 'unknown';
   variants();
   assumeMarket();
-  const handed = new URLSearchParams(window.location.hash.slice(1));
+  const handed = new URLSearchParams(before ?? window.location.hash.slice(1));
   if (handed.has('code')) {
     $('code').value = handed.get('code');
     if ($('code').selectedIndex < 0) $('code').selectedIndex = 0;
     if (/^\d{4}$/.test(handed.get('year'))) $('year').value = handed.get('year');
-    history.replaceState(null, '', window.location.pathname + window.location.search);
+    if (!before) history.replaceState(null, '', window.location.pathname + window.location.search);
   }
   $('generate').disabled = false;
   for (const button of document.querySelectorAll('[data-demo]')) button.disabled = false;
   hush();
   say(preset.vehicle ? t('Ready. Press “Make my checklist”.', '準備できました。「チェックリストを作る」を押してください。') : t('Ready. Choose a car.', '準備できました。車種を選んでください。'), { shown: false });
   // The button on the page of a car promises its checklist: here it is. A sample beside one's own car would only confuse.
-  if (preset.vehicle && preset.market === 'Japan') {
+  if (preset.vehicle && (before || preset.market === 'Japan')) {
     $('samples').hidden = true;
     generate({ instantly: true });
     // Somebody comes to a card from another page.
     showCard(location.hash.slice(1));
+  }
+  if (before?.wrote) {
+    scrollBy({ top: 0, behavior: 'instant' }); // the browser is still on its way to where the page stood
+    requestAnimationFrame(() => {
+      if (!current) goTo('vehicleName', 'instant');
+      say(t('The page was loaded again, and what you wrote is gone. Add it again if you need it.', 'ページが読み込み直されたので、書いた内容は消えました。必要なら、もう一度入れてください。'));
+    });
   }
 } catch {
   say(t('The references could not be loaded. Check your connection and reload the page.', '資料を読み込めませんでした。通信を確かめて、ページを再読み込みしてください。'), { seconds: 0, input: false });

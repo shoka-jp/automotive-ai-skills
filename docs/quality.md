@@ -55,7 +55,7 @@ Mistakes are possible. Every entry links its sources and gives the date they wer
 4. Add a regression case for the mistake or boundary. Rebuild with `python scripts/build_brief_data.py` and review the actual checklist.
 5. Merge after checks and document the change. Recheck outdated sources before extending coverage.
 
-Data stays in the user's page while drafting. It is not sent to this project or stored in browser storage. Sharing an issue or pasting a question into an AI is a separate user action and can make its contents available to that service.
+Data stays in the user's page while drafting. It is not sent to this project or stored in browser storage. Of a finished checklist, only the car, the goal, the country, the code and the year stay with the open tab, so that it is there again when the page is reloaded. Sharing an issue or pasting a question into an AI is a separate user action and can make its contents available to that service.
 
 ## What to build next
 

@@ -556,6 +556,46 @@ try {
       await settled();
       assert.ok((await visit.locator('#' + card).boundingBox()).y < 400, 'the card is on the screen');
 
+      // A phone often loads the page again when somebody comes back to it, and “Back” from another page does so, too. The checklist is there as
+      // before, with the code and the year. Of what was written, nothing is kept, and the page says so.
+      await open('');
+      await visit.selectOption('#vehicle', 'voxy-noah-esquire-80');
+      await visit.selectOption('#code', 'ZRR80W');
+      await visit.fill('#year', '2016');
+      await visit.fill('#concern', 'typed by the reader');
+      await make.tap();
+      const kept = async name => {
+        await title.waitFor({ state: 'visible' });
+        assert.deepEqual(await visit.locator('#vehicle, #code, #year, #concern').evaluateAll(fields => fields.map(field => field.value)), ['voxy-noah-esquire-80', 'ZRR80W', '2016', ''], name);
+        assert.equal(await visit.locator('.reference-card').count(), cardsFor('voxy-noah-esquire-80', 'ZRR80W', '2016'), name);
+      };
+      await visit.reload();
+      await kept('loaded again');
+      await says(ja ? /^ページが読み込み直されたので、書いた内容は消えました。/ : /^The page was loaded again, and what you wrote is gone\./, 'what was written');
+      assert.doesNotMatch(await visit.evaluate(() => JSON.stringify([history.state, location.href])), /typed/);
+      await visit.locator('#more-sources > p a').tap();
+      await visit.waitForURL(/\/cars\//);
+      await visit.goBack();
+      await kept('back from another page');
+      await quiet('nothing was written the second time');
+      // An opened card has an entry of its own in the history. What was cleared comes back on neither side of it.
+      await visit.locator('#overview ol > li > a').first().tap();
+      await visit.reload();
+      await kept('with an open card');
+      await visit.locator('#clear-inputs').tap();
+      await visit.goBack();
+      await visit.reload();
+      await visit.waitForFunction(() => !document.querySelector('#generate').disabled);
+      assert.deepEqual([await visit.locator('#vehicle').inputValue(), await title.isVisible()], ['', false], 'cleared');
+      // The name of a car that is not in the list was written, too. The field for it is what one sees then.
+      await visit.selectOption('#vehicle', 'other');
+      await visit.fill('#vehicleName', ja ? 'トヨタ カローラ' : 'Toyota Corolla');
+      await make.tap();
+      await visit.reload();
+      await says(ja ? /書いた内容は消えました。/ : /what you wrote is gone\./, 'the name');
+      assert.equal(await visit.evaluate(() => document.activeElement.id), 'vehicleName');
+      assert.ok(await inView(visit.locator('#vehicleName')));
+
       // A sample says that it is one, on the page and in the copied text, and leads to an empty form.
       await open('');
       await visit.locator('[data-demo=nbox]').tap();
