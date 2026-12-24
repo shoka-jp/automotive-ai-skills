@@ -31,7 +31,7 @@ Common enough that Toyota ran a formal US warranty enhancement (piston replaceme
 ## Fix and cost
 
 - **Repair:** Proper fix is replacement pistons and rings (updated design) — an engine-out-scale job. Band-aids: more frequent oil changes, thicker oil, piston-soak cleaning treatments (mixed results)
-- **Typical cost:** USD 2,000–4,500 / JPY 30–60万円 at independent shops for the piston job (US/Japan estimates); many owners instead monitor and top up
+- **Typical cost:** USD 2,000–4,500 / JPY 300,000–600,000 at independent shops for the piston job (US/Japan estimates); many owners instead monitor and top up
 
 ## Buyer checklist
 

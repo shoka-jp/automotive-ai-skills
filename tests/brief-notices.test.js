@@ -413,8 +413,8 @@ test('the early i-DCD hybrids and the Step WGN get only the numbers that can app
   }
   for (const code of ['RK1', 'RK2', 'RK5', 'RK6']) for (const year of [2009, 2012, 2015, '']) assert.deepEqual(shown(code, year, stay), ['改-558'], code + '/' + year);
   for (const code of ['RP1', 'RP2', 'RP3', 'RP4']) {
-    assert.deepEqual(shown(code, 2015, stay), ['改-558'], code);
-    for (const year of [2016, 2017, 2018, '']) assert.deepEqual(shown(code, year, stay), ['改-614', '改-558'], code + '/' + year);
+    // The rows of 614 begin in November 2016, but one of its spare stays can sit in a car of 2015.
+    for (const year of [2015, 2016, 2017, 2018, '']) assert.deepEqual(shown(code, year, stay), ['改-614', '改-558'], code + '/' + year);
   }
   for (const year of [2017, 2018]) assert.deepEqual(shown('6AA-RP5', year, stay), ['改-614', '改-558'], String(year));
 });

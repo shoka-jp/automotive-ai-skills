@@ -1643,14 +1643,14 @@
           {
             "code": "GP5",
             "years": [
-              2018,
+              2013,
               2019
             ]
           },
           {
             "code": "GP6",
             "years": [
-              2018,
+              2014,
               2019
             ]
           }
@@ -1784,14 +1784,14 @@
             {
               "code": "GP5",
               "years": [
-                2018,
+                2013,
                 2019
               ]
             },
             {
               "code": "GP6",
               "years": [
-                2018,
+                2014,
                 2019
               ]
             }
@@ -1944,14 +1944,14 @@
           {
             "code": "GB7",
             "years": [
-              2018,
+              2016,
               2022
             ]
           },
           {
             "code": "GB8",
             "years": [
-              2018,
+              2016,
               2022
             ]
           }
@@ -2009,14 +2009,14 @@
             {
               "code": "GB7",
               "years": [
-                2018,
+                2016,
                 2022
               ]
             },
             {
               "code": "GB8",
               "years": [
-                2018,
+                2016,
                 2022
               ]
             }
@@ -2195,14 +2195,14 @@
           {
             "code": "RU3",
             "years": [
-              2018,
+              2013,
               2021
             ]
           },
           {
             "code": "RU4",
             "years": [
-              2018,
+              2013,
               2021
             ]
           }
@@ -2328,14 +2328,14 @@
             {
               "code": "RU3",
               "years": [
-                2018,
+                2013,
                 2021
               ]
             },
             {
               "code": "RU4",
               "years": [
-                2018,
+                2013,
                 2021
               ]
             }
@@ -2727,7 +2727,7 @@
           {
             "code": "RP5",
             "years": [
-              2018,
+              2017,
               2021
             ]
           }
@@ -2813,28 +2813,28 @@
             {
               "code": "RP1",
               "years": [
-                2016,
+                2015,
                 2018
               ]
             },
             {
               "code": "RP2",
               "years": [
-                2016,
+                2015,
                 2018
               ]
             },
             {
               "code": "RP3",
               "years": [
-                2016,
+                2015,
                 2018
               ]
             },
             {
               "code": "RP4",
               "years": [
-                2016,
+                2015,
                 2018
               ]
             },
@@ -2861,7 +2861,7 @@
             {
               "code": "RP5",
               "years": [
-                2018,
+                2017,
                 2021
               ]
             }
@@ -5849,7 +5849,7 @@
         "en": {
           "title": "Honda Odyssey, N-BOX JF4, N-WGN JH4 and others — wrong packing fitted during fuel-pump recall work (fuel may leak when the tank is full)",
           "path": "data/known-issues/honda-fuel-pump-wrong-packing.html",
-          "scope": "- **Vehicles:** Recall 5667 lists 12,653 Honda vehicles (8 types, 7 models). Profiled here: N-BOX / N-BOX Custom DBA-JF4 and 6BA-JF4 (2,416) and N-WGN / N-WGN Custom 6BA-JH4 (93). The notice has no JF3, JF5, JF6 or JH1–JH3 row. The other 10,144 rows (Odyssey RC1/RC4, Jade FR4, N-VAN JJ2) are not profiled.\n- **Engines/components:** Fuel system: the packing (gasket) between a low-pressure fuel pump and the fuel tank, fitted during earlier fuel-pump recall work. Not a new pump defect.\n- **Production window:** 2017-07-08 to 2020-02-25 overall. Profiled subranges: N-BOX JF4 2017-07-28 to 2020-02-11 (DBA-JF4 to 2019-09-26, 6BA-JF4 from 2019-10-02); N-WGN JH4 2019-07-04 to 2020-02-25. Honda notes that the ranges include vehicles not subject to the repair.\n- **Markets:** Japan. Honda's remark says these vehicles were filed before as recalls 5395 (2023-10-13) and 5423 (2023-12-08), and are filed again because a wrong part was shipped as a remedy part. This library describes 5423 in separate entries; 5395 is not described.",
+          "scope": "- **Vehicles:** Recall 5667 lists 12,653 Honda vehicles (8 types, 7 models). Profiled here: N-BOX / N-BOX Custom DBA-JF4 and 6BA-JF4 (2,416) and N-WGN / N-WGN Custom 6BA-JH4 (93). The notice has no JF3, JF5, JF6 or JH1–JH3 row. The rows of the other 10,144 vehicles (Odyssey RC1/RC4, Jade FR4, N-VAN JJ2) are not profiled.\n- **Engines/components:** Fuel system: the packing (gasket) between a low-pressure fuel pump and the fuel tank, fitted during earlier fuel-pump recall work. Not a new pump defect.\n- **Production window:** 2017-07-08 to 2020-02-25 overall. Profiled subranges: N-BOX JF4 2017-07-28 to 2020-02-11 (DBA-JF4 to 2019-09-26, 6BA-JF4 from 2019-10-02); N-WGN JH4 2019-07-04 to 2020-02-25. Honda notes that the ranges include vehicles not subject to the repair.\n- **Markets:** Japan. Honda's remark says these vehicles were filed before as recalls 5395 (2023-10-13) and 5423 (2023-12-08), and are filed again because a wrong part was shipped as a remedy part. This library describes 5423 in separate entries; 5395 is not described.",
           "issue": "Fuel may leak when the tank is full. When remedy parts for the earlier low-pressure fuel-pump recalls were packed, some kits contained a packing of the wrong type. On cars where that packing was fitted during the recall work, the seal between the fuel pump and the fuel tank is insufficient. Only cars that already had the earlier fuel-pump recall work can be concerned.",
           "checks": [
             "Enter the chassis number in Honda's recall lookup and look for recall 5667. A repair done since 2026-04-01 is shown there as \"実施済\" (done). A record of the fuel-pump recall 5423 does not rule out 5667, and recall 5823 (a later redo of fuel-pump work) is a separate record again.",
@@ -5895,7 +5895,7 @@
         "en": {
           "title": "Honda N-BOX, Fit, Freed, N-WGN, Vezel, Step WGN and others — redo of faulty fuel-pump recall work (gasoline may leak)",
           "path": "data/known-issues/honda-fuel-pump-recall-rework.html",
-          "scope": "- **Vehicles:** Recall 5823 lists 3,364 Honda vehicles (55 types, 23 models). Profiled here: N-BOX JF3/JF4 (1,328), Fit GK3/GK4/GK5 and GP5/GP6 (362; no GK6 row), Freed / Freed+ GB5–GB8 (335), N-WGN JH1–JH4 (343), Vezel RU1–RU4 (212) and Step WGN RP1–RP5 (192). The other 592 rows (earlier N-BOX JF1/JF2, N-VAN, Shuttle, Odyssey, N-ONE, Grace, Accord, Jade, S660, Clarity, Legend, Civic) are not profiled.\n- **Engines/components:** Fuel system: the lock nut and packing that hold a low-pressure fuel pump fitted by earlier recall work. Not a new pump defect.\n- **Production window:** 2017-05-19 to 2020-06-17 overall. Profiled subranges: N-BOX JF3 2017-07-27 to 2020-02-11, JF4 2017-08-09 to 2019-12-12; Fit 2017-07-12 to 2019-08-30; Freed 2017-07-08 to 2019-09-03; N-WGN JH1/JH2 2017-05-19 to 2019-04-24, JH3/JH4 2019-07-04 to 2020-02-10; Vezel 2017-07-07 to 2019-09-03; Step WGN 2017-07-10 to 2019-09-03. Honda notes that the ranges include vehicles not subject to the repair.\n- **Markets:** Japan. Honda's remark says the matter was filed before as recalls 4751, 5159, 5328, 5423 and 5667, and is filed again because some replacement work was improper. This library describes 5423 and 5667 in separate entries.",
+          "scope": "- **Vehicles:** Recall 5823 lists 3,364 Honda vehicles (55 types, 23 models). Profiled here: N-BOX JF3/JF4 (1,328), Fit GK3/GK4/GK5 and GP5/GP6 (362; no GK6 row), Freed / Freed+ GB5–GB8 (335), N-WGN JH1–JH4 (343), Vezel RU1–RU4 (212) and Step WGN RP1–RP5 (192). The rows of the other 592 vehicles (earlier N-BOX JF1/JF2, N-VAN, Shuttle, Odyssey, N-ONE, Grace, Accord, Jade, S660, Clarity, Legend, Civic) are not profiled.\n- **Engines/components:** Fuel system: the lock nut and packing that hold a low-pressure fuel pump fitted by earlier recall work. Not a new pump defect.\n- **Production window:** 2017-05-19 to 2020-06-17 overall. Profiled subranges: N-BOX JF3 2017-07-27 to 2020-02-11, JF4 2017-08-09 to 2019-12-12; Fit 2017-07-12 to 2019-08-30; Freed 2017-07-08 to 2019-09-03; N-WGN JH1/JH2 2017-05-19 to 2019-04-24, JH3/JH4 2019-07-04 to 2020-02-10; Vezel 2017-07-07 to 2019-09-03; Step WGN 2017-07-10 to 2019-09-03. Honda notes that the ranges include vehicles not subject to the repair.\n- **Markets:** Japan. Honda's remark says the matter was filed before as recalls 4751, 5159, 5328, 5423 and 5667, and is filed again because some replacement work was improper. This library describes 5423 and 5667 in separate entries.",
           "issue": "Gasoline can leak from the mounting of the fuel pump. Some low-pressure fuel pumps replaced as recall work were fitted improperly: the lock nut, a part meant to be replaced, was reused, and the parts were tightened after assembly without the specified tool. Used in this state, the seal can lose its tightness. Only cars that already had earlier fuel-pump recall work are concerned.",
           "checks": [
             "Enter the chassis number in Honda's recall lookup and look for recall 5823. A record of the fuel-pump recall 5423, or of an older one, does not rule out 5823.",
@@ -7616,16 +7616,16 @@
           "scope": "- **Vehicles:** Honda's improvement measure 683 (改善対策 683, filed 2023-12-08) covers 525,568 cars. Among them are the hybrids Fit GP5/GP6, Freed and Freed+ GB7/GB8, Vezel RU3/RU4 and Step WGN RP5. It also lists the Fit GR3/GR4/GR6/GR8, Vezel RV5/RV6, Shuttle, Odyssey, CR-V, Insight, Grace, Jade, Accord CR7, Honda e and Clarity. Measure 684, filed on the same day, is for the Accord CV3 (6,625 cars). Measure 693 (filed 2024-06-13) is for 6,391 spare parts for all these models, and for one Freed+.\n- **Engines/components:** The brake operating simulator, a part of the electric servo brake system, with the pressure sensor inside it.\n- **Production window:** Measure 683: 2018-07-02 to 2022-03-01. Within it, Fit GP5/GP6 2018-07-05 to 2019-09-30, Freed GB7/GB8 2018-07-02 to 2022-02-04, Vezel RU3/RU4 2018-07-02 to 2021-02-15, Step WGN RP5 2018-07-04 to 2021-12-27. Measure 684: 2019-12-18 to 2022-09-15. The spare parts of measure 693 were shipped from 2018-11-08 to 2024-04-26 and may sit in an older car; the one Freed+ was built on 2018-02-14. Honda notes that the chassis ranges of measure 683 include some cars that are not covered.\n- **Markets:** Japan. The versions without the hybrid system have no row: Fit GK3–GK6, Freed GB5/GB6, Vezel RU1/RU2 and Step WGN RP1–RP4.",
           "issue": "The brake pedal may need more force than usual. A warning light then comes on as well, because the car has switched to a safety mode (fail-safe). It does this when a pressure sensor in the brakes reports wrong values. That sensor is inside the brake operating simulator. Oil from the assembly of this part can have got into the sensor, and a resistor there corrodes while the car is in use.\n\nThese notices are improvement measures (改善対策), not recalls. Such a notice is for a fault that the safety standards do not cover but that still has to be put right for safety or for the environment. As with a recall, the repair is free of charge, and the transport ministry tells owners not to skip it.\n\nMeasure 661 (filed 2023-03-31) was the first notice for this part; for the Accord CV3 it was measure 662 (filed 2023-03-31, 7,050 cars). Dealers then checked the sensor and replaced the part only if its reading was outside the limit. Later Honda found another cause and filed measures 683 and 684, under which every covered car gets an improved part. So the check under measure 661 or 662 does not settle the matter. Measure 693 followed because Honda had not picked out everything that belonged in 683 and 684.\n\nHonda says that supplying the improved part takes time. Until then, owners who want it can have software added. The display then shows a message when the car needs an inspection. This is a warning, not a repair.",
           "checks": [
-            "Before any test drive, enter the chassis number in Honda's recall lookup and look for improvement measure 683 (改善対策 683), or 684 on an Accord CV3. A repair done since 2026-04-01 is shown there as \"実施済\" (done). Check the dealer record even if the lookup says \"実施済\" (done): software that only announces an inspection is not the repair. A finished 661 is not enough either: the repair is 683 (684 on an Accord CV3).",
+            "Before any test drive, enter the chassis number in Honda's recall lookup and look for improvement measure 683 (改善対策 683), or 684 on an Accord CV3, and for 693. A repair done since 2026-04-01 is shown there as \"実施済\" (done). Check the dealer record even if the lookup says \"実施済\" (done): the repair is 683, not a finished 661 or added software. Of these measures, a car built before July 2018 can only have 693, which is about spare parts fitted later. If the simulator has been replaced since November 2018, have a dealer check its serial number, even if the lookup shows nothing.",
             "Do not test-drive a car that has a warning light on or asks for an inspection in the display; let a dealer look at it first. If the pedal suddenly needs more force on the road, keep pressing it firmly, stop in a safe place, switch on the hazard lights and do not drive on. This is this project's advice.",
             "Do not stop at \"there are no open recalls\": an improvement measure is not a recall. Honda's lookup covers both.",
             "If the repair is still open, the brake pedal may still come to need more force. Ask a Honda dealer whether the improved part can be fitted before you take the car over; Honda's pages do not say when the parts are ready. Until then, owners who want it can have software added, and the display then shows a message when the car needs an inspection. That is a warning, not a repair.",
-            "Three things do not prove the repair: a record of measure 661, the words \"sensor checked\", and the added software. Measure 661 was the first notice, from March 2023: dealers checked the sensor and replaced the part only if its reading was outside the limit. Ask for a dealer record that names measure 683 (or 684) and says that the brake operating simulator (ブレーキオペレーティングシミュレーター) was replaced. On an Accord CV3, the older measure is 662, not 661.",
+            "Three things do not prove the repair: a record of measure 661, the words \"sensor checked\", and the added software. Measure 661 was the first notice, from March 2023: dealers checked the sensor and replaced the part only if its reading was outside the limit. Ask for a dealer record that names measure 683 (684 on an Accord CV3, 693 for a spare part) and says that the brake operating simulator (ブレーキオペレーティングシミュレーター) was replaced. On an Accord CV3, the older measure is 662, not 661.",
             "For a repair before April 2026, look at the chassis number stamped on the car. Yellow paint above the fourth digit from the end stands for measure 683 or 684. Above the second digit from the end, it only stands for the older measure 661. Above the fifth character from the front, letters included (the first or the second digit after the hyphen), it stands for the fuel pump recall 5423. Honda's pages do not say whether a car that only got the software is marked too, or shown as \"実施済\" (done) in the lookup. So ask for the dealer record even if you see the mark or \"実施済\".",
             "Ask whether the simulator has been replaced since November 2018, also under measure 661. If so, have a dealer check its serial number for measure 693, however old the car is. That measure covers spare parts of this kind that were shipped up to April 2024. Honda does not say whether parts fitted under measure 661 are among them; that they can be is this project's inference from the dates. When Honda filed that notice, it did not know which cars had got these spare parts, so the lookup alone does not settle this. The mark of measure 693 is yellow paint above the second character from the front, which is a letter (the P of GP5).",
             "A chassis number inside a range is not proof that the car is covered."
           ],
-          "advice": "Check the dealer record even if the lookup says \"実施済\" (done): software that only announces an inspection is not the repair. A finished 661 is not enough either: the repair is 683 (684 on an Accord CV3)."
+          "advice": "Check the dealer record even if the lookup says \"実施済\" (done): the repair is 683, not a finished 661 or added software. Of these measures, a car built before July 2018 can only have 693, which is about spare parts fitted later. If the simulator has been replaced since November 2018, have a dealer check its serial number, even if the lookup shows nothing."
         },
         "ja": {
           "title": "ホンダ フィット・フリード・ヴェゼル・ステップワゴンのハイブリッド車ほか — ブレーキオペレーティングシミュレーターの改善対策（ペダルが重くなるおそれ）",
@@ -7633,16 +7633,16 @@
           "scope": "- **車種:** ホンダの改善対策683（2023年12月8日届出）の対象は、525,568台です。ハイブリッド車のフィットGP5/GP6、フリードとフリード+のGB7/GB8、ヴェゼルRU3/RU4、ステップワゴンRP5が含まれます。ほかに、フィットGR3/GR4/GR6/GR8、ヴェゼルRV5/RV6、シャトル、オデッセイ、CR-V、インサイト、グレイス、ジェイド、アコードCR7、Honda e、クラリティも載っています。684（2023年12月8日届出）の対象は、アコードCV3の6,625台です。693（2024年6月13日届出）の対象は、これらの車種の交換修理用部品6,391個と、フリード+1台です。\n- **エンジン/部位:** 電動サーボブレーキシステムの部品「ブレーキオペレーティングシミュレーター」と、その中の圧力センサー。\n- **生産時期:** 683は2018年7月2日〜2022年3月1日です。このうち、フィットGP5/GP6は2018年7月5日〜2019年9月30日、フリードGB7/GB8は2018年7月2日〜2022年2月4日、ヴェゼルRU3/RU4は2018年7月2日〜2021年2月15日、ステップワゴンRP5は2018年7月4日〜2021年12月27日です。684は2019年12月18日〜2022年9月15日です。693の部品は2018年11月8日〜2024年4月26日に出荷され、もっと古い車に付いていることもあります。フリード+の1台は、2018年2月14日に作られた車です。683の車台番号の範囲の一部に対象でない車も含まれることを、ホンダは注記しています。\n- **仕向け:** 日本。ハイブリッドでない型式の行はありません（フィットGK3〜GK6、フリードGB5/GB6、ヴェゼルRU1/RU2、ステップワゴンRP1〜RP4）。",
           "issue": "ブレーキペダルを、いつもより強く踏まなければならなくなることがあります。そのときは警告灯も点きます。車が安全側の制御（フェールセーフ）に切り替わったためです。切り替わるのは、ブレーキの圧力センサーが誤った値を出したときです。このセンサーは、ブレーキオペレーティングシミュレーターの中にあります。部品を組み立てたときの油がセンサーに入り込んでいることがあり、車を使ううちに中の抵抗が腐食します。\n\nこれらの届出は、リコールではなく「改善対策」です。保安基準に定めのない不具合でも、安全や環境のために直す必要があるときに使われます。リコールと同じく修理は無料で、国土交通省は、見送らずに受けるよう車の持ち主に呼びかけています。\n\nこの部品の最初の届出は661（2023年3月31日届出）で、アコードCV3では662（2023年3月31日届出、7,050台）でした。このときは、販売店がセンサーを点検し、値が限度を外れている部品だけを交換しました。その後、ホンダは別の原因を見つけ、683と684を届け出ました。この2件では、対象の全車両に対策品を付けます。つまり、661や662の点検を受けただけでは解決していません。693は、683と684で対象の選び方に漏れがあったために加わりました。\n\n対策品の用意には時間がかかると、ホンダは説明しています。それまでの間、希望者は車にソフトを追加してもらえます。点検が必要になると、車の画面に案内が出るようになります。これは知らせるための機能で、修理ではありません。",
           "checks": [
-            "試乗の前に、ホンダのリコール対象検索に車台番号を入力し、改善対策683（アコードCV3では684）を探す。2026年4月1日以降に行った改善は「実施済」と表示される。「実施済」と出ても、販売店の作業記録を確かめる。点検の案内を出すソフトの追加は、修理ではない。661が済んでいるだけでも足りない。修理は683（アコードCV3では684）である。",
+            "試乗の前に、ホンダのリコール対象検索に車台番号を入力し、改善対策683（アコードCV3では684）と693を探す。2026年4月1日以降に行った改善は「実施済」と表示される。「実施済」と出ても、作業記録を確かめる。修理は683で、661やソフトの追加ではない。この中で2018年6月までの車に関係するのは693だけ。2018年11月以降にこの部品を替えた車は、検索に出なくても部品の製造番号を販売店で調べてもらう。",
             "警告灯が点いている車や、点検を求める案内が画面に出ている車には試乗せず、先に販売店に見てもらう。走行中にペダルが急に重くなったら、しっかり踏み続けて安全な場所に止め、ハザードランプを点け、そのまま走り続けない。これは本プロジェクトの助言である。",
             "「未実施のリコールはない」という答えで終わらせない。改善対策は、リコールではないからである。ホンダの検索は、リコールと改善対策の両方に対応している。",
             "改善が済んでいない車では、ブレーキペダルが重くなる不具合が、これから起こるおそれがある。引き渡しの前に対策品を付けられるかを、ホンダの販売店に聞く。部品がいつ用意できるかは、ホンダのページに書かれていない。それまでの間、希望者は、点検が必要になると画面に案内が出るソフトを追加してもらえる。これは知らせるための機能で、修理ではない。",
-            "次の3つは、改善が済んだ証拠にならない。661の記録、「センサーは点検済み」という説明、追加したソフトである。661は2023年3月の最初の届出で、販売店はセンサーを点検し、値が限度を外れている部品だけを交換した。683（または684）の作業でブレーキオペレーティングシミュレーターを交換したと分かる、販売店の記録を求める。アコードCV3では、前の届出は661ではなく662である。",
+            "次の3つは、改善が済んだ証拠にならない。661の記録、「センサーは点検済み」という説明、追加したソフトである。661は2023年3月の最初の届出で、販売店はセンサーを点検し、値が限度を外れている部品だけを交換した。683（アコードCV3では684、交換用部品なら693）の作業でブレーキオペレーティングシミュレーターを交換したと分かる、販売店の記録を求める。アコードCV3では、前の届出は661ではなく662である。",
             "2026年3月までに行った改善では、車に打刻された車台番号の上に、黄色いペイントの目印が付く。後ろから4番目の数字の上なら、683か684の目印である。後ろから2番目の数字の上なら、前の届出661だけの目印である。前から5桁目（英字も数える。ハイフンの後の1つ目か2つ目の数字）の上なら、燃料ポンプのリコール5423の目印である。ソフトを追加しただけの車にも683の目印が付くのか、検索で「実施済」と出るのかは、ホンダのページに書かれていない。このため、目印や「実施済」の表示があっても、販売店の記録を確かめる。",
             "2018年11月以降にこの部品を交換したことがあるかを聞く。661で交換した場合も含める。交換していれば、車の古さにかかわらず、693に当てはまるかを、販売店に部品の製造番号で調べてもらう。693の対象は、2024年4月までに交換修理用として出荷された、この部品である。661で付けた部品が含まれるかどうかは、ホンダのページに書かれていない。含まれうるというのは、時期の重なりによる本プロジェクトの推測である。届け出たとき、ホンダはこれらの部品がどの車に付いたかをつかんでいなかったので、検索の結果だけで判断しない。693の目印は、前から2桁目の英字（GP5ならP）の上の黄色いペイントである。",
             "車台番号が範囲内でも、対象とは限らない。"
           ],
-          "advice": "「実施済」と出ても、販売店の作業記録を確かめる。点検の案内を出すソフトの追加は、修理ではない。661が済んでいるだけでも足りない。修理は683（アコードCV3では684）である。"
+          "advice": "「実施済」と出ても、作業記録を確かめる。修理は683で、661やソフトの追加ではない。この中で2018年6月までの車に関係するのは693だけ。2018年11月以降にこの部品を替えた車は、検索に出なくても部品の製造番号を販売店で調べてもらう。"
         }
       }
     },

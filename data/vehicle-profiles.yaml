@@ -818,14 +818,16 @@ profiles:
       years:
       - 2017
       - 2019
-    # Improvement measure 683 lists the hybrid codes only, from July 2018.
+    # Improvement measures 683 and 661 list the hybrid codes only, from July 2018. 693 is about 6,391 spare parts, shipped from November 2018
+    # to April 2024. Honda did not know in which cars they are, so 693 has every year of the hybrid codes, here and in freed-gb, vezel-ru
+    # and stepwgn-rp.
     honda-brake-operating-simulator:
       改-683:
       - {code: GP5, years: [2018, 2019]}
       - {code: GP6, years: [2018, 2019]}
       改-693:
-      - {code: GP5, years: [2018, 2019]}
-      - {code: GP6, years: [2018, 2019]}
+      - {code: GP5, years: [2013, 2019]}
+      - {code: GP6, years: [2014, 2019]}
       改-661:
       - {code: GP5, years: [2018, 2019]}
       - {code: GP6, years: [2018, 2019]}
@@ -938,8 +940,8 @@ profiles:
       - {code: GB7, years: [2018, 2022]}
       - {code: GB8, years: [2018, 2022]}
       改-693:
-      - {code: GB7, years: [2018, 2022]}
-      - {code: GB8, years: [2018, 2022]}
+      - {code: GB7, years: [2016, 2022]}
+      - {code: GB8, years: [2016, 2022]}
       改-661:
       - {code: GB7, years: [2018, 2022]}
       - {code: GB8, years: [2018, 2022]}
@@ -1070,8 +1072,8 @@ profiles:
       - {code: RU3, years: [2018, 2021]}
       - {code: RU4, years: [2018, 2021]}
       改-693:
-      - {code: RU3, years: [2018, 2021]}
-      - {code: RU4, years: [2018, 2021]}
+      - {code: RU3, years: [2013, 2021]}
+      - {code: RU4, years: [2013, 2021]}
       改-661:
       - {code: RU3, years: [2018, 2021]}
       - {code: RU4, years: [2018, 2021]}
@@ -1261,6 +1263,7 @@ profiles:
       - 2015
       - 2017
     # 558: RP1 to RP4 built 2015-04-01 to 2018-09-20, RP5 from 2017-09-05. 614: RP1 to RP4 built 2016-11-14 to 2018-08-22, RP5 from 2017-09-05.
+    # 614 also covers 5,331 spare stays, shipped from September 2016 to December 2018. Honda cannot tell which cars have them, so 614 begins in 2015.
     honda-stepwgn-nbox-plus-tailgate-stay:
       改-558:
       - {code: RP1, years: [2015, 2018]}
@@ -1269,10 +1272,10 @@ profiles:
       - {code: RP4, years: [2015, 2018]}
       - {code: RP5, years: [2017, 2018]}
       改-614:
-      - {code: RP1, years: [2016, 2018]}
-      - {code: RP2, years: [2016, 2018]}
-      - {code: RP3, years: [2016, 2018]}
-      - {code: RP4, years: [2016, 2018]}
+      - {code: RP1, years: [2015, 2018]}
+      - {code: RP2, years: [2015, 2018]}
+      - {code: RP3, years: [2015, 2018]}
+      - {code: RP4, years: [2015, 2018]}
       - {code: RP5, years: [2017, 2018]}
     # 4755 rows: built 2019-08-22 to 2019-09-13 only.
     honda-rear-seat-belt-retractor:
@@ -1323,7 +1326,7 @@ profiles:
       改-683:
       - {code: RP5, years: [2018, 2021]}
       改-693:
-      - {code: RP5, years: [2018, 2021]}
+      - {code: RP5, years: [2017, 2021]}
       改-661:
       - {code: RP5, years: [2018, 2021]}
       改-684: []

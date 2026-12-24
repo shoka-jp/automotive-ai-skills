@@ -21,7 +21,7 @@ The oil pump can stop making pressure, and the engine then destroys its bearings
 
 ## Severity
 
-**Critical.** When the drive or pump gear lets go the engine is destroyed in seconds; on current GT-R values the rebuild is a six-figure-yen-times-ten event.
+**Critical.** When the drive or pump gear lets go the engine is destroyed in seconds; on current GT-R values the rebuild costs millions of yen.
 
 ## Frequency (honest assessment)
 
@@ -30,7 +30,7 @@ Strongly use-dependent. Street-driven, rev-disciplined cars often live long live
 ## Fix and cost
 
 - **Repair:** Preventive is the whole game: extended/wide drive collar or splined oil pump drive kit, uprated pump (N1 or aftermarket), baffled sump or extended pickup, oil restrictors and improved head drain-back for track use. After a failure: full engine rebuild, usually with crank replacement
-- **Typical cost:** Preventive pump + drive + sump work JPY 20–50万円 installed at a GT-R specialist (Japan); post-failure rebuild JPY 150–300万円 at current parts prices / USD 15,000–30,000 at US specialists
+- **Typical cost:** Preventive pump + drive + sump work JPY 200,000–500,000 installed at a GT-R specialist (Japan); post-failure rebuild JPY 1,500,000–3,000,000 at current parts prices / USD 15,000–30,000 at US specialists
 
 ## Buyer checklist
 
