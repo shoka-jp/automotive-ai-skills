@@ -71,6 +71,8 @@ def check() -> list[str]:
 
 def make_rooms(folder: Path) -> None:
     """The list and the messages for each run, without the key."""
+    if folder.exists():
+        raise SystemExit(f"{folder} exists already. Choose a new folder.")
     for parent in (folder, *folder.parents):
         for name in (".git", "AGENTS.md", "CLAUDE.md"):
             if (parent / name).exists():
@@ -92,6 +94,9 @@ def misses(room: Path) -> list[tuple[dict, str]]:
 
 
 def report(folder: Path) -> None:
+    waiting = [room for room in ROOMS if not (folder / room / "answers.json").is_file()]
+    if waiting:
+        raise SystemExit(f"{folder}: no answers.json yet in {', '.join(waiting)}")
     found = {room: misses(folder / room) for room in ROOMS}
     for room, missed in found.items():
         print(f"{room}: {len(messages()) - len(missed)} of {len(messages())} choices are good")
@@ -100,7 +105,8 @@ def report(folder: Path) -> None:
         if opened:
             print(f"\n{message['code']}{' DANGER' if message.get('danger') else ''}: {message['text']}\n    needs {message['right']}, got {', '.join(opened)}")
     print()
-    taken = Counter((message["right"], choice) for missed in found.values() for message, choice in missed if choice not in ("none", "no answer"))
+    known = skills()
+    taken = Counter((message["right"], choice) for missed in found.values() for message, choice in missed if choice in known)
     for (right, choice), times in taken.most_common():
         print(f"{choice} was opened {times}x for messages that need {right}{': narrow its description' if times >= 3 else ''}")
 
@@ -117,7 +123,9 @@ def main() -> int:
         report(args.folder)
     else:
         make_rooms(args.folder)
-        print(f"Now start a model for each of the rooms {', '.join(ROOMS)} with the text of {args.folder / 'start.txt'}")
+        print(f"Next, start four runs with the text of {args.folder / 'start.txt'}, each with the letter of its room in place of LETTER:")
+        print("a and b with one model, c and d with another one. When each room has its answers.json:")
+        print(f"    python scripts/skill_choice.py mark {args.folder}")
     return 0
 
 
