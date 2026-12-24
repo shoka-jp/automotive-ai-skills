@@ -146,6 +146,8 @@ def check_entry_windows(profile, index):
             check_form(row, ROW, f'{pid}/{key}: a window')
             check_years(row, f'{pid}/{key}')
             assert any(inside(row, variant) for variant in profile['variants']), f'{pid}/{key}: {row} is outside the profile variants'
+        assert not all(row.get('spare') for row in rows), (
+            f'{pid}/{key}: every window has spare, but the cars that a notice lists need one without it, also if an earlier recall fitted the part')
         windows[key] = rows
 
     def applies(key, code, year):

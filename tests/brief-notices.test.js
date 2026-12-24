@@ -190,6 +190,17 @@ test('a number that only the extra year brings in says up to when its cars were 
   assert.equal(noticeName({ evidence_type: 'warranty_extension', notices: [], until: 2012 }, 'en'), 'Warranty extension (for cars built in 2012 or earlier)');
   assert.equal(noticeName({ evidence_type: 'warranty_extension', notices: [], until: 2012 }, 'ja'), '保証期間延長（2012年までに製造された車が対象）');
 });
+test('a number that only a part fitted later brings in says so, and the other numbers do not', () => {
+  const name = (notices, lang) => noticeName({ evidence_type: 'recall', notices }, lang);
+  const part = { id: '4594', filed: '2019-10-31', spare: true }, other = { id: '4595', filed: '2019-10-31' };
+  assert.equal(name([part], 'en'), 'Recall 4594 (filed 2019-10-31, only if an affected part was fitted later)');
+  // Numbers of the same day do not share the bracket then.
+  assert.equal(name([part, other], 'en'), 'Recalls 4594 (filed 2019-10-31, only if an affected part was fitted later), 4595 (2019-10-31)');
+  assert.equal(name([other, part], 'ja'), 'リコール 4595（2019年10月31日届出）、4594（2019年10月31日、該当の部品が後から付いた車だけ）');
+  // A last build year that all of them share still stands once.
+  assert.equal(name([part, other].map(n => ({ ...n, until: 2021 })), 'en'),
+    'Recalls 4594 (filed 2019-10-31, only if an affected part was fitted later), 4595 (2019-10-31), both for cars built in 2021 or earlier');
+});
 test('the brief says it in the overview and in the section, and explains once why the notice is listed', () => {
   const source = car();
   source.profiles[0].entry_windows.unnumbered = [rows('AA1', 2010, 2016)];
@@ -248,17 +259,19 @@ test('a notice that only a part fitted later brings to the car stands behind the
   assert.deepEqual([order(2012, ''), order(2016, '')], [behind, first], 'without a code');
   // Another notice of the entry that lists the car keeps the entry where it is.
   for (const year of [2010, 2011]) assert.deepEqual(order(year), ['9002+9001', '9004', 'unnumbered'], String(year));
-  // The heading and the notice say it, and the two rows are one span of years.
-  for (const [lang, heading, built, notice, late] of [
-    ['en', ' (most serious first, then newest, then parts fitted later)', 'AA1 (built 2010–2020)', '9002 (filed 2018-05-20, only if an affected part was fitted later)',
-      '9002 (filed 2018-05-20, for cars built in 2020 or earlier, only if an affected part was fitted later)'],
+  // The heading and the notice say it, and the two rows are one span of years. In an entry that stays where it is, the words stand
+  // beside the number that they are about.
+  for (const [lang, heading, built, notice, late, mixed] of [
+    ['en', ' (most serious first, then newest, then notices about parts fitted later)', 'AA1 (built 2010–2020)', '9002 (filed 2018-05-20, only if an affected part was fitted later)',
+      '9002 (filed 2018-05-20, for cars built in 2020 or earlier, only if an affected part was fitted later)', '9002 (filed 2018-05-20, only if an affected part was fitted later), 9001 (2014-01-10)\n'],
     ['ja', '（重大なものが先、同じ程度なら新しい順、後から付いた部品によるものはその後）', 'AA1（2010〜2020年製）', '9002（2018年5月20日届出、該当の部品が後から付いた車だけ）',
-      '9002（2018年5月20日届出、2020年までに製造された車が対象、該当の部品が後から付いた車だけ）']]) {
+      '9002（2018年5月20日届出、2020年までに製造された車が対象、該当の部品が後から付いた車だけ）', '9002（2018年5月20日届出、該当の部品が後から付いた車だけ）、9001（2014年1月10日）\n']]) {
     const brief = year => makeBrief(source, { vehicle: 'made-up', code: 'AA1', year, market: 'Japan', lang }, options), { text, worksheetText, question } = brief('2013');
     for (const own of [text, worksheetText, question]) assert.ok(own.includes(`### ${messages[lang].overview}${heading}\n`), own);
     for (const own of [text, worksheetText, question]) assert.ok(own.includes(notice), own);
     assert.ok(brief('2021').text.includes(late), brief('2021').text);
-    for (const year of ['2011', '2015', '2017', '']) assert.ok(!brief(year).text.includes(messages[lang].spare), year);
+    assert.ok(brief('2010').text.includes(mixed), brief('2010').text);
+    for (const year of ['2015', '2017', '']) assert.ok(!brief(year).text.includes(messages[lang].spare), year);
     assert.ok(question.split('Title several\n')[1].split('\n####')[0].includes(`${messages[lang].covered}: ${built}\n`), question);
   }
 });
@@ -282,7 +295,7 @@ test('the overview and the section of a reference show the same numbers, and the
 test('the heading of the overview names the order that is true for the car', () => {
   const [critical, older, major, part] = [['a', 'critical', '2020-02-02'], ['b', 'critical', '2010-01-01'], ['c', 'major', '2024-04-04'], ['d', 'critical', '2025-05-05']]
     .map(([id, severity, filed]) => ({ ...reference(id, severity, { 9001: filed }), notices: [{ id: '9001', filed }], ...(id === 'd' ? { spare: true } : {}) }));
-  for (const [lang, plain, newest, serious, later] of [['en', '', ' (newest first)', ' (most serious first, then newest)', ', then parts fitted later)'],
+  for (const [lang, plain, newest, serious, later] of [['en', '', ' (newest first)', ' (most serious first, then newest)', ', then notices about parts fitted later)'],
     ['ja', '', '（新しい順）', '（重大なものが先、同じ程度なら新しい順）', '、後から付いた部品によるもの']]) {
     assert.equal(overviewTitle([critical], lang), messages[lang].overview + plain, 'one line has no order');
     assert.equal(overviewTitle([critical, older], lang), messages[lang].overview + newest);
@@ -480,7 +493,7 @@ test('recall 4264 (airbag sensors) is shown for the Sienta only', () => {
   for (const code of ['ZRR80G', 'ZRR80W', 'ZRR85G', 'ZRR85W', 'ZWR80G', 'ZVW50', 'ZVW51', 'ZVW55']) for (const year of [2015, '']) assert.deepEqual(shown(code, year, airbag), ['4185'], code + '/' + year);
 });
 test('a number is left out only with a reason, and never without being named', () => {
-  let left = 0, late = 0, away = 0;
+  let left = 0, late = 0, away = 0, parts = 0;
   // Up to the year after the last production year of the code.
   for (const profile of data.profiles) for (const { code, years: [first, last] } of profile.variants) for (let year = first - 2; year <= last + 3; year += 1) {
     const { status, references, omitted, text } = makeBrief(data, { vehicle: profile.id, code, year: String(year), market: 'Japan' }, options);
@@ -510,6 +523,13 @@ test('a number is left out only with a reason, and never without being named', (
         assert.ok(!row(entry, id, year) && !row(entry, id, year - 1), here + ' ' + id);
         left += 1;
       }
+      // The words about a part stand beside a number if this car is only in rows with `spare`, also where another number of the entry lists it.
+      for (const { id } of entry.notices) {
+        const listed = (profile.notice_windows?.[entry.id]?.[id] ?? profile.entry_windows?.[entry.id] ?? profile.variants)
+          .some(w => !w.spare && w.code === code && w.years[0] <= year && w.years[1] >= year - 1);
+        assert.equal(new RegExp(`${id}[^(]*\\([^)]*only if an affected part was fitted later\\)`).test(noticeName(entry, 'en')), !listed, here + ' ' + id);
+        parts += listed ? 0 : 1;
+      }
       const section = text.split(`### ${entry.localized.en.title}\n`)[1].split('\n### ')[0];
       assert.equal(section.includes(`${messages.en['other-notices']}: ${others.join(', ')}\n`), others.length > 0, here);
       assert.equal(/for cars built in \d+ or earlier/.test(section), entry.notices.some(n => n.until) || Boolean(entry.until), here);
@@ -520,7 +540,7 @@ test('a number is left out only with a reason, and never without being named', (
       away += 1;
     }
   }
-  assert.ok(left > 0 && late > 0 && away > 0);
+  assert.ok(left > 0 && late > 0 && away > 0 && parts > 0);
 });
 test('the data names a filing date for every notice, and the windows of every notice where a reference has several', () => {
   for (const entry of Object.values(data.entries)) {

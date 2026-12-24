@@ -262,7 +262,7 @@ export const messages = {
     candidate: 'These are only candidates. The chassis number shows whether a notice covers this car and whether the work is done. In Japan, a recall repair is free.',
     'not-complete': 'This is not a complete list: it contains only the notices this project has reviewed, and the car can have other recalls. Compare it with the official list.',
     overview: 'Recalls and other notices to ask about', 'newest-first': ' (newest first)', 'serious-first': ' (most serious first, then newest)',
-    'newest-first-spare': ' (newest first, then parts fitted later)', 'serious-first-spare': ' (most serious first, then newest, then parts fitted later)',
+    'newest-first-spare': ' (newest first, then notices about parts fitted later)', 'serious-first-spare': ' (most serious first, then newest, then notices about parts fitted later)',
     'built-up-to': 'for cars built in YEAR or earlier', spare: 'only if an affected part was fitted later', 'other-notices': 'Other notices in this entry, for other cars or build dates',
     'year-before': 'If YEAR is the year of registration, the car may have been built in BEFORE. That is why notices for cars built in BEFORE or earlier are listed. Ask when the car was built, or have the chassis number checked.',
     'enter-code': 'If you know the model code, enter it: the checklist can then also have notices for cars built in YEAR or earlier.',
@@ -331,14 +331,14 @@ export const messages = {
 export function noticeNumbers(entry, lang) {
   const ja = lang === 'ja', groups = [], count = entry.notices.length;
   const shared = count > 1 && entry.notices.every(notice => notice.until) ? entry.notices[0].until : undefined;
-  // Notices of the same day share one bracket, unless only one of them is there for the extra year.
-  for (const { id, filed, until } of entry.notices) {
-    const group = groups.find(g => g.filed === filed && g.until === until);
-    if (group) group.ids.push(id); else groups.push({ ids: [id], filed, until });
+  // Notices of the same day share one bracket, unless only one of them is there for the extra year or for a part.
+  for (const { id, filed, until, spare } of entry.notices) {
+    const group = groups.find(g => g.filed === filed && g.until === until && g.spare === spare);
+    if (group) group.ids.push(id); else groups.push({ ids: [id], filed, until, spare });
   }
   // Only the first date says what it is.
-  return groups.map(({ ids, filed, until }, i) => {
-    const mark = [until && !shared && builtUpTo(until, lang), entry.spare && messages[lang].spare].filter(Boolean).map(words => (ja ? '、' : ', ') + words).join('');
+  return groups.map(({ ids, filed, until, spare }, i) => {
+    const mark = [until && !shared && builtUpTo(until, lang), spare && messages[lang].spare].filter(Boolean).map(words => (ja ? '、' : ', ') + words).join('');
     return ja ? `${ids.join('・')}（${filed.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, '$1年$2月$3日')}${i ? '' : '届出'}${mark}）`
       : `${ids.join(', ')} (${i ? '' : 'filed '}${filed}${mark})`;
   }).join(ja ? '、' : ', ') + (shared ? (ja ? '、いずれも' : count > 2 ? ', all ' : ', both ') + builtUpTo(shared, lang) : '');

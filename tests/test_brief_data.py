@@ -119,6 +119,9 @@ class Windows(unittest.TestCase):
         # The list for all notices of a reference has only codes and years.
         self.assertCountEqual(bundle['entry_windows']['two'], [rows('AA1', 2010, 2015), rows('BB2', 2012, 2015)])
         self.refuses("a window: spare needs true or false, not 'yes'", one=[{**part, 'spare': 'yes'}], two=two)
+        # A recall of the work of an earlier recall is about a part that was fitted later too, but it lists the cars.
+        self.refuses('made-up/one: every window has spare, but the cars that a notice lists need one without it', one=[part], two=two)
+        self.refuses('made-up/two: every window has spare', two={'9002': [part], '9003': [{**rows('BB2', 2012, 2015), 'spare': True}]})
 
 
 class FilingDates(unittest.TestCase):

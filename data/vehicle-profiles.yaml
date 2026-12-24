@@ -8,8 +8,10 @@
 # this car. Take the windows from the rows of the notices, and make them wider when in doubt:
 # a number left out by mistake is worse than one too many.
 # spare: true (optional) stands on a window for cars that only come into the notice through one of its parts that was fitted later,
-# such as a replaced fuel pump. The windows of the cars that were built with the fault stand beside it. If a car fits only windows
-# with spare, the checklist shows the reference behind the other equally serious ones.
+# such as a replaced fuel pump. The windows of the cars that the notice lists stand beside it. If a car fits only windows with spare,
+# the checklist says "only if an affected part was fitted later", and a reference with nothing but such notices for the car stands
+# behind the other equally serious ones. Not for a part that an earlier recall fitted (5823, 5667, 5920): that notice lists the
+# cars themselves.
 # In the year after its last build year a reference stays, and the brief says "for cars built in
 # 2008 or earlier". That year is the last one of the window, or of the variant if there is no window.
 # not (optional) has words that make another car of the name: フィットシャトル is no フィット. The checklist tool then does not suggest this
@@ -948,7 +950,9 @@ profiles:
       改-683:
       - {code: GB7, years: [2018, 2022]}
       - {code: GB8, years: [2018, 2022]}
+      # 693 lists one Freed+ (GB7) built 2018-02-14 itself.
       改-693:
+      - {code: GB7, years: [2018, 2018]}
       - {code: GB7, years: [2016, 2022], spare: true}
       - {code: GB8, years: [2016, 2022], spare: true}
       改-661:

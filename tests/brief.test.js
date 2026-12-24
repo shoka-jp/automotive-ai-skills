@@ -901,13 +901,13 @@ test('Honda improvement measures 683 and 661 (brake operating simulator) cover t
   assert.match(jaEntry.checks[0], /^試乗の前に、ホンダのリコール対象検索に車台番号を入力し、改善対策683/);
   assert.match(jaEntry.checks[1], /^警告灯が点いている車や.*試乗せず/);
   for (const [lang, ...patterns] of [
-    ['en', /Improvement measure — not a recall/, /Notice IDs: 改-693 \(filed 2024-06-13\), 改-683 \(2023-12-08\), 改-661 \(2023-03-31\)/, /On an Accord CV3, the older measure is 662, not 661/,
+    ['en', /Improvement measure — not a recall/, /Notice IDs: 改-693 \(filed 2024-06-13, only if an affected part was fitted later\), 改-683 \(2023-12-08\), 改-661 \(2023-03-31\)/, /On an Accord CV3, the older measure is 662, not 661/,
       /the repair is 683, not a finished 661 or added software/, /do not prove the repair: a record of measure 661, the words "sensor checked", and the added software/,
       /If the repair is still open, the brake pedal may still come to need more force/, /That is a warning, not a repair/,
       /above the fourth digit from the end stands for measure 683 or 684\. Above the second digit from the end, it only stands for the older measure 661/,
       /check its serial number for measure 693, however old the car is/, /this project's inference from the dates/, /yellow paint above the second character from the front, which is a letter/,
       /ask for the dealer record even if you see the mark or "実施済"/],
-    ['ja', /改善対策の届出（リコールではありませんが/, /届出番号: 改-693（2024年6月13日届出）、改-683（2023年12月8日）、改-661（2023年3月31日）/, /アコードCV3では、前の届出は661ではなく662である/,
+    ['ja', /改善対策の届出（リコールではありませんが/, /届出番号: 改-693（2024年6月13日届出、該当の部品が後から付いた車だけ）、改-683（2023年12月8日）、改-661（2023年3月31日）/, /アコードCV3では、前の届出は661ではなく662である/,
       /改善が済んだ証拠にならない。661の記録、「センサーは点検済み」という説明、追加したソフト/,
       /ブレーキペダルが重くなる不具合が、これから起こるおそれがある/, /これは知らせるための機能で、修理ではない/,
       /後ろから4番目の数字の上なら、683か684の目印である。後ろから2番目の数字の上なら、前の届出661だけの目印/,
@@ -917,6 +917,11 @@ test('Honda improvement measures 683 and 661 (brake operating simulator) cover t
     for (const text of [brief.text, brief.worksheetText]) for (const pattern of patterns) assert.match(text, pattern);
   }
   assert.equal(selectReferences(data, { vehicle: '6AA-GB7', year: '2020', market: 'other' }).references.length, 0);
+  // 693 lists one car itself, a Freed+ (GB7) built 2018-02-14. It can have been registered in 2019.
+  for (const [code, years] of [['GB7', [2018, 2019]], ['GB8', []]]) for (const year of [2017, 2018, 2019, 2020]) {
+    const { notices } = select(code, year).references.find(x => x.id === entry);
+    assert.equal(Boolean(notices.find(n => n.id === '改-693').spare), !years.includes(year), code + '/' + year);
+  }
   // A car built before July 2018 can only have 693. The first point has to be right for it as well, because it is the one that everybody sees.
   for (const [lang, name, rest, ...patterns] of [
     ['en', /改-693 \(filed 2024-06-13, only if an affected part was fitted later\)/, /for other cars or build dates: 改-683, 改-684, 改-661, 改-662\n/, /look for improvement measure 683 .* and for 693\./,
@@ -1409,7 +1414,8 @@ test('the fuel pump recalls of the 80 series tell petrol cars from hybrids and n
   for (const text of [/Notice IDs: 5404 \(filed 2023-11-02\), 4830 \(2020-10-28\)\n/, /Other notices in this entry, for other cars or build dates: 4683\n/,
     /A record for 4830 does not show whether 5404 still applies to a petrol car/, /was replaced from June 2017 on, ask for the invoice.+ 23220-37221 and 23220-37200, so look for them on the invoice/,
     /the paint does not tell which of them was done/, /5404 and 4830 name the Noah \(ノア\), but neither the Voxy nor the Esquire/, /can also mean recall 4567/]) assert.match(brief('DBA-ZRR80W', '2018', 'en'), text);
-  for (const text of [/届出番号: 5404（2023年11月2日届出）、4683（2020年3月4日）\n/, /4830の記録があっても5404の対象かどうかは分からない/, /ハイフンの後の1桁目の下/,
+  // The rows of 5404 begin in 2017. A petrol car of 2014 is in 4683, and in 5404 only with a replacement pump.
+  for (const text of [/届出番号: 5404（2023年11月2日届出、該当の部品が後から付いた車だけ）、4683（2020年3月4日）\n/, /4830の記録があっても5404の対象かどうかは分からない/, /ハイフンの後の1桁目の下/,
     /5404と4830の通称名に「ノア」はあるが、「ヴォクシー」も「エスクァイア」も出てこない/, /4567のことかもしれない/]) assert.match(brief('ZRR85G', '2014', 'ja'), text);
 });
 test('Toyota recall 4567 reaches the hybrid 80 series from 2013, and the petrol cars only for the front seats', () => {
