@@ -42,8 +42,8 @@ test('the first step is the lookup of the maker with the chassis number, in the 
 test('the first point says what to look for: every number of the entry, or the day on which a service campaign began', () => {
   const known = new Set(notices.flatMap(([, entry]) => entry.campaign_ids.map(number => number.replace('改-', ''))));
   const listed = text => [...new Set(text.match(/\d+/g))].filter(number => known.has(number)).sort();
-  // These numbers have points of their own.
-  const later = { 'honda-brake-operating-simulator': ['改-661', '改-662', '改-693'] };
+  // The Accord CV3 has no profile, so no card shows its older measure. A later point names it.
+  const later = { 'honda-brake-operating-simulator': ['改-662'] };
   for (const [id, entry] of notices) {
     const { en, ja } = first(entry);
     assert.deepEqual(listed(en), listed(ja), `${id}: the same numbers in both languages`);

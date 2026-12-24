@@ -818,14 +818,16 @@ profiles:
       years:
       - 2017
       - 2019
-    # Improvement measure 683 lists the hybrid codes only, from July 2018.
+    # Improvement measures 683 and 661 list the hybrid codes only, from July 2018. 693 is about 6,391 spare parts, shipped from November 2018
+    # to April 2024. Honda did not know in which cars they are, so 693 has every year of the hybrid codes, here and in freed-gb, vezel-ru
+    # and stepwgn-rp.
     honda-brake-operating-simulator:
       改-683:
       - {code: GP5, years: [2018, 2019]}
       - {code: GP6, years: [2018, 2019]}
       改-693:
-      - {code: GP5, years: [2018, 2019]}
-      - {code: GP6, years: [2018, 2019]}
+      - {code: GP5, years: [2013, 2019]}
+      - {code: GP6, years: [2014, 2019]}
       改-661:
       - {code: GP5, years: [2018, 2019]}
       - {code: GP6, years: [2018, 2019]}
@@ -938,8 +940,8 @@ profiles:
       - {code: GB7, years: [2018, 2022]}
       - {code: GB8, years: [2018, 2022]}
       改-693:
-      - {code: GB7, years: [2018, 2022]}
-      - {code: GB8, years: [2018, 2022]}
+      - {code: GB7, years: [2016, 2022]}
+      - {code: GB8, years: [2016, 2022]}
       改-661:
       - {code: GB7, years: [2018, 2022]}
       - {code: GB8, years: [2018, 2022]}
@@ -1070,8 +1072,8 @@ profiles:
       - {code: RU3, years: [2018, 2021]}
       - {code: RU4, years: [2018, 2021]}
       改-693:
-      - {code: RU3, years: [2018, 2021]}
-      - {code: RU4, years: [2018, 2021]}
+      - {code: RU3, years: [2013, 2021]}
+      - {code: RU4, years: [2013, 2021]}
       改-661:
       - {code: RU3, years: [2018, 2021]}
       - {code: RU4, years: [2018, 2021]}
@@ -1323,7 +1325,7 @@ profiles:
       改-683:
       - {code: RP5, years: [2018, 2021]}
       改-693:
-      - {code: RP5, years: [2018, 2021]}
+      - {code: RP5, years: [2017, 2021]}
       改-661:
       - {code: RP5, years: [2018, 2021]}
       改-684: []

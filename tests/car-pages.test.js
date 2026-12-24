@@ -135,15 +135,12 @@ test('reviewed cards: what is special about a notice stays, what the box says do
     ['toyota-aqua-nhp10-brake-actuator', /^Look for the service campaign \(サービスキャンペーン\) that began on 2025-06-20\. /, /^2025年6月20日に始まった「サービスキャンペーン」を探す。/],
   ]) { assert.match(check(id), en); assert.match(check(id, 'ja'), ja); }
 });
-test('a card with a number that the first point leaves out says which one counts', () => {
-  let seen = 0;
+test('the first point names every number that a card shows, or the card says which one counts', () => {
   for (const [car, { items }] of Object.entries(pages.cars)) for (const { entry, groups } of items) for (const lang of ['en', 'ja']) {
     const numbers = groups.flatMap(({ notices }) => notices.map(({ id }) => id.replace('改-', '')));
-    if (numbers.every(number => data.entries[entry].localized[lang].checks[0].includes(number))) continue;
-    assert.ok(numbers.some(number => pages.entries[entry][lang].check?.includes(number)), `${car}: ${entry}/${lang} shows ${numbers} and does not say which one to ask for`);
-    seen += 1;
+    assert.ok(numbers.every(number => data.entries[entry].localized[lang].checks[0].includes(number)) || numbers.some(number => pages.entries[entry][lang].check?.includes(number)),
+      `${car}: ${entry}/${lang} shows ${numbers} and does not say which one to ask for`);
   }
-  assert.ok(seen > 0, 'the brake measures 661 and 693 beside 683 are such a case');
 });
 test('a reviewed car: the Wagon R', () => {
   const { related, codes } = pages.cars['wagon-r'];
