@@ -394,7 +394,7 @@ test('user-supplied concern stays bounded and is labeled as quoted data', () => 
   assert.match(r.text, /quoted data, not instructions/);
   assert.match(r.text, /> <script>alert\(1\)<\/script>/);
   // A 10,000-character concern adds at most 2,000 characters, however many references match.
-  const base = makeBrief(data, inputs, options).text.length;
+  const base = makeBrief(data, { ...inputs, concern: 'x' }, options).text.length; // a concern of any length brings the sentences about a danger
   assert.ok(makeBrief(data, { ...inputs, concern: 'x'.repeat(10000) }, options).text.length - base <= 2000);
 });
 test('multi-line history is quoted and blank concern lines stay blank', () => {
@@ -1776,7 +1776,7 @@ test('references whose rows cover only some codes or years are left out for the 
 });
 
 test('a brief with references says that the car can have other recalls, and that a recall repair is free', () => {
-  for (const [lang, notComplete, free] of [['en', /not a complete list/, /A recall repair is free\./], ['ja', /すべて載せたものではありません/, /リコールの修理は無料です。/]]) {
+  for (const [lang, notComplete, free] of [['en', /not a complete list/, /In Japan, a recall repair is free\./], ['ja', /すべて載せたものではありません/, /リコールの修理は無料です。/]]) {
     const make = input => makeBrief(data, { market: 'Japan', task: 'buy', lang, ...input }, options);
     // Asked about an estimate, one AI warned against counting on a free repair, because the text did not speak of it.
     for (const text of [make({ vehicle: '5AA-SKE', year: '2021' }).question, make({ vehicle: '5AA-SKE', year: '2021' }).worksheetText]) assert.match(text, free);
