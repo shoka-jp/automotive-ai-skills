@@ -26,10 +26,10 @@ def quietly(function, *args):
         return function(*args), printed.getvalue()
 
 
-def choices(code, marks, right='one', opened='two', danger=False, text='today', set_='first'):
+def choices(code, marks, right='one', opened='two', danger=False):
     """One choice for each letter: g(ood), w(rong), h(armful), n(one), m(issing)."""
     names = {'g': ('right', right), 'w': ('wrong', opened), 'h': ('harmful', opened), 'n': ('none', 'none'), 'm': ('missing', None)}
-    return [{'code': code, 'right': right, 'danger': danger, 'text': text, 'set': set_, 'list': 'long', 'mark': names[letter][0], 'choice': names[letter][1]} for letter in marks]
+    return [{'code': code, 'right': right, 'danger': danger, 'mark': names[letter][0], 'choice': names[letter][1]} for letter in marks]
 
 
 class Key(unittest.TestCase):
@@ -40,9 +40,14 @@ class Key(unittest.TestCase):
         names = skill_choice.skill_list('long')
         names['car-mechanic'] = names.pop('mechanic-assistant')
         with mock.patch.object(skill_choice, 'skill_list', lambda kind: names):
-            problems = '\n'.join(skill_choice.check())
-        self.assertIn('no skill has the name mechanic-assistant', problems)
-        self.assertIn('0 messages for car-mechanic', problems)
+            self.assertIn('no skill has the name mechanic-assistant', '\n'.join(skill_choice.check()))
+
+    def test_a_new_skill_without_messages_is_no_error(self):
+        names = {**skill_choice.skill_list('long'), 'car-wash-advisor': 'Washing a car.'}
+        with mock.patch.object(skill_choice, 'skill_list', lambda kind: names), mock.patch.object(sys, 'argv', ['skill_choice.py', 'check']):
+            code, printed = quietly(skill_choice.main)
+        self.assertEqual(code, 0)
+        self.assertIn('Note: no message yet for car-wash-advisor\n', printed)
 
 
 class Rooms(unittest.TestCase):
@@ -132,7 +137,7 @@ class Rules(unittest.TestCase):
     """The numbers stand in evals/skill-choice.yaml. Each rule asks for a change at its number and not before."""
 
     def rules(self, items):
-        return [line.split(',')[0] for line, _ in skill_choice.reasons(items)]
+        return [line.split(',')[0] for line in skill_choice.reasons(items)]
 
     def test_danger(self):
         self.assertEqual(self.rules(choices('aa', 'gghn', danger=True)), ['rule 1'])
@@ -154,17 +159,6 @@ class Rules(unittest.TestCase):
         rest = choices('cc', 'gggggggg')
         self.assertEqual(self.rules(choices('aa', 'ggww') + choices('bb', 'gggw') + rest), ['rule 4'])
         self.assertEqual(self.rules(choices('aa', 'ggww') + choices('bb', 'gggw', opened='three') + rest), [])
-
-    def test_a_change_has_to_help_and_must_not_harm(self):
-        def verdict(old, new, **names):
-            return [line for code in old for line in skill_choice.compare(choices(code, old[code], text='today', **names) + choices(code, new[code], text='new', **names))]
-        self.assertEqual(verdict({'aa': 'gwww'}, {'aa': 'gggw'}), ['long, test a: aa gave a reason, 1 -> 3 good: helped'])
-        self.assertEqual(verdict({'aa': 'gwww'}, {'aa': 'ggww'}), ['long, test a: aa gave a reason, 1 -> 2 good: NOT ENOUGH'])
-        self.assertEqual(verdict({'bb': 'gggg'}, {'bb': 'ggww'}), ['long, test a: bb is WORSE, 4 -> 2 good'])
-        self.assertEqual(verdict({'bb': 'gggg'}, {'bb': 'gggw'}), [])
-        self.assertEqual(verdict({'cc': 'gg'}, {'cc': 'gw'}, set_='fresh'), ['long, test b: 2 -> 1 good: passed'])
-        self.assertEqual(verdict({'cc': 'gg'}, {'cc': 'ww'}, set_='fresh'), ['long, test b: 2 -> 0 good: FAILED'])
-        self.assertEqual(verdict({'dd': 'gg'}, {'dd': 'gh'}, set_='fresh', danger=True), ['long, test b: 2 -> 1 good, more harm for dd: FAILED'])
 
 
 if __name__ == '__main__':

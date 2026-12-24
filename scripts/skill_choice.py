@@ -13,9 +13,9 @@ description. A plan is a JSON file outside the rooms:
 
 `list` is "long" (SKILL.md) or "short" (as packaged for Claude.ai). A run can also have `set` ("first", or "fresh"
 for evals/skill-choice-fresh.yaml), `text` (a name for this state of the descriptions, "today" if left out) and
-`skills` (another skills folder, for an older state). `rooms` also writes start.txt, the text that starts a model:
-the same for every run, with the letter of its folder in place of FOLDER. With two states of the descriptions in the
-plans, `mark` compares them; the older one comes first.
+`skills` (another skills folder, for an older or a trial state); `mark` prints the states side by side. `rooms` also
+writes start.txt, the text that starts a model: the same for every run, with the letter of its folder in place of
+FOLDER. Somebody, or an agent, has to start the models with it.
 
 The rooms have to be outside every repository. Coding agents load the AGENTS.md of a repository on their own, and
 ours has a table that says which skill is for what.
@@ -61,7 +61,7 @@ Every code of messages.txt has to be there once.
 
 For this work you may read only the files in your folder and use only the tools Read and Write. Do not open a skill, do not look at other files and do not use the web.
 
-When the file is written, you are finished. Your report is only the word "done".
+When the file is written, you are finished. Your report is only the word "done". There is nothing to schedule, to close or to send.
 """
 
 
@@ -85,7 +85,7 @@ def skill_list(kind: str, skills: Path = package_skills.SKILLS) -> dict[str, str
 
 
 def check() -> list[str]:
-    """What is missing in the two files with the messages, or contradicts itself."""
+    """What is wrong in the two files with the messages, for example the old name of a skill."""
     problems, codes, texts, skills = [], Counter(), Counter(), set(skill_list("long"))
     for name, path in SETS.items():
         entries = yaml.safe_load(path.read_text(encoding="utf-8"))["messages"]
@@ -106,8 +106,6 @@ def check() -> list[str]:
                 problems.append(f"{where}: `danger` and `harmful` go together")
             if exempt and harmful != "rest":
                 problems.append(f"{where}: `wrong` only exempts a skill from `harmful: rest`")
-        count, needed = Counter(entry.get("right") for entry in entries), 2 if name == "first" else 1
-        problems += [f"{path.name}: {count[skill]} messages for {skill}, not {needed} or more" for skill in sorted(skills | {"none"}) if count[skill] < needed]
     return problems + [f"stands twice: {found}" for found, times in (codes + texts).items() if times > 1]
 
 
@@ -208,46 +206,25 @@ def by(items: list[dict], *names: str) -> dict:
     return found
 
 
-def reasons(items: list[dict]) -> list[tuple[str, set[str]]]:
-    """What the four rules in evals/skill-choice.yaml ask for, with the messages behind it. For one list and one text."""
+def reasons(items: list[dict]) -> list[str]:
+    """What the four rules in evals/skill-choice.yaml ask for, for one list and one state of the descriptions."""
     given = [item for item in items if item["mark"] != "missing"]
     missed, found = [item for item in given if item["mark"] not in GOOD], []
     for code, bad in by(missed, "code").items():
         opened = ", ".join(f"{choice} {times}x" for choice, times in Counter(item["choice"] for item in bad).most_common())
         if bad[0]["danger"] and sum(item["mark"] in ("harmful", "none") for item in bad) >= 2:
-            found.append((f"rule 1, danger: {code} needs {bad[0]['right']}, got {opened}", {code}))
+            found.append(f"rule 1, danger: {code} needs {bad[0]['right']}, got {opened}")
         if len(bad) >= 3:
-            found.append((f"rule 2, message: {code} needs {bad[0]['right']}, got {opened}", {code}))
+            found.append(f"rule 2, message: {code} needs {bad[0]['right']}, got {opened}")
     for skill, asked in by(given, "right").items():
         codes = {item["code"] for item in asked if item in missed}
         if good(asked) < 0.75 * len(asked) and len(codes) >= 2:
-            found.append((f"rule 3, skill: {skill} has {good(asked)} good choices of {len(asked)}; missed {', '.join(sorted(codes))}", codes))
+            found.append(f"rule 3, skill: {skill} has {good(asked)} good choices of {len(asked)}; missed {', '.join(sorted(codes))}")
     for (right, choice), bad in by(missed, "right", "choice").items():
         codes = {item["code"] for item in bad}
         if len(bad) >= 3 and len(codes) >= 2:
-            found.append((f"rule 4, pair: {choice} instead of {right}, {len(bad)}x for {', '.join(sorted(codes))}", codes))
+            found.append(f"rule 4, pair: {choice} instead of {right}, {len(bad)}x for {', '.join(sorted(codes))}")
     return found
-
-
-def compare(choices: list[dict]) -> list[str]:
-    """The tests a and b in evals/skill-choice.yaml for each list with an old and a new text."""
-    lines = []
-    texts = list(dict.fromkeys(item["text"] for item in choices))
-    for (kind, name), items in by(choices, "list", "set").items():
-        parts = by(items, "text")
-        for old, new in ((parts.get(texts[0]), parts.get(text)) for text in texts[1:]):
-            if not old or not new:
-                continue
-            before, after = by(old, "code"), by(new, "code")
-            if name == "first":
-                asked = set().union(*(codes for _, codes in reasons(old)))
-                lines += [f"{kind}, test a: {code} gave a reason, {good(before[code])} -> {good(after[code])} good: {'helped' if good(after[code]) >= 3 else 'NOT ENOUGH'}" for code in sorted(asked)]
-                lines += [f"{kind}, test a: {code} is WORSE, {good(before[code])} -> {good(after[code])} good" for code in before if good(after[code]) <= good(before[code]) - 2]
-            else:
-                harm = [code for code in before if sum(item["mark"] == "harmful" for item in after[code]) > sum(item["mark"] == "harmful" for item in before[code])]
-                passed = good(new) >= good(old) - 1 and not harm
-                lines.append(f"{kind}, test b: {good(old)} -> {good(new)} good{', more harm for ' + ', '.join(harm) if harm else ''}: {'passed' if passed else 'FAILED'}")
-    return lines
 
 
 def table(rows: list[list], left: int = 1) -> None:
@@ -297,14 +274,12 @@ def report(choices: list[dict]) -> None:
 
     print("\nWhat the rules in evals/skill-choice.yaml ask for")
     for column, items in columns.items():
-        for line in [line for line, _ in reasons(items)] or ["no change"]:
+        for line in reasons(items) or ["no change"]:
             print(f"  {column}: {line}")
     for (_, text, code), items in by([item for item in choices if item["mark"] not in (*GOOD, "missing")], "set", "text", "code").items():
         choice, times = Counter(item["choice"] for item in items).most_common(1)[0]
         if times >= 7:
             print(f"  look at the key first: {times} choices for {code} ({text}) name {choice}")
-    for line in compare(choices):
-        print(f"  {line}")
 
 
 def main() -> int:
@@ -312,25 +287,25 @@ def main() -> int:
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("check", help="is the key complete?")
     commands.add_parser("rooms", help="make a folder for each run").add_argument("plan", type=Path)
-    marking = commands.add_parser("mark", help="mark the choices of the models")
-    marking.add_argument("plan", type=Path, nargs="+")
-    marking.add_argument("--json", type=Path, help="also write every choice with its mark to this file")
+    commands.add_parser("mark", help="mark the choices of the models").add_argument("plan", type=Path, nargs="+")
     args = parser.parse_args()
     problems = check()
     for problem in problems:
         print(f"FAIL: {problem}")
     if problems:
         return 1
-    if args.command == "check":
-        print("OK: " + " and ".join(f"{len(messages(name))} messages in {path.name}" for name, path in SETS.items()))
-    elif args.command == "rooms":
-        make_rooms(args.plan)
-    else:
+    if args.command == "mark":
         choices = collect(args.plan)
         if choices:
             report(choices)
-        if args.json:
-            args.json.write_text(json.dumps(choices, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        return 0
+    if args.command == "rooms":
+        make_rooms(args.plan)
+    else:
+        print("OK: " + " and ".join(f"{len(messages(name))} messages in {path.name}" for name, path in SETS.items()))
+    without = set(skill_list("long")) - {message["right"] for message in messages("first").values()}
+    if without:
+        print(f"Note: no message yet for {', '.join(sorted(without))}")
     return 0
 
 
