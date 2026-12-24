@@ -1263,6 +1263,7 @@ profiles:
       - 2015
       - 2017
     # 558: RP1 to RP4 built 2015-04-01 to 2018-09-20, RP5 from 2017-09-05. 614: RP1 to RP4 built 2016-11-14 to 2018-08-22, RP5 from 2017-09-05.
+    # 614 also covers 5,331 spare stays, shipped from September 2016 to December 2018. Honda cannot tell which cars have them, so 614 begins in 2015.
     honda-stepwgn-nbox-plus-tailgate-stay:
       改-558:
       - {code: RP1, years: [2015, 2018]}
@@ -1271,10 +1272,10 @@ profiles:
       - {code: RP4, years: [2015, 2018]}
       - {code: RP5, years: [2017, 2018]}
       改-614:
-      - {code: RP1, years: [2016, 2018]}
-      - {code: RP2, years: [2016, 2018]}
-      - {code: RP3, years: [2016, 2018]}
-      - {code: RP4, years: [2016, 2018]}
+      - {code: RP1, years: [2015, 2018]}
+      - {code: RP2, years: [2015, 2018]}
+      - {code: RP3, years: [2015, 2018]}
+      - {code: RP4, years: [2015, 2018]}
       - {code: RP5, years: [2017, 2018]}
     # 4755 rows: built 2019-08-22 to 2019-09-13 only.
     honda-rear-seat-belt-retractor:

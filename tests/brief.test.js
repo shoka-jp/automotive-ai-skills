@@ -898,7 +898,7 @@ test('Honda improvement measures 683 and 661 (brake operating simulator) cover t
   assert.match(jaEntry.checks[1], /^警告灯が点いている車や.*試乗せず/);
   for (const [lang, ...patterns] of [
     ['en', /Improvement measure — not a recall/, /Notice IDs: 改-693 \(filed 2024-06-13\), 改-683 \(2023-12-08\), 改-661 \(2023-03-31\)/, /On an Accord CV3, the older measure is 662, not 661/,
-      /a finished 661 or added software is not the repair/, /do not prove the repair: a record of measure 661, the words "sensor checked", and the added software/,
+      /the repair is 683, not a finished 661 or added software/, /do not prove the repair: a record of measure 661, the words "sensor checked", and the added software/,
       /If the repair is still open, the brake pedal may still come to need more force/, /That is a warning, not a repair/,
       /above the fourth digit from the end stands for measure 683 or 684\. Above the second digit from the end, it only stands for the older measure 661/,
       /check its serial number for measure 693, however old the car is/, /this project's inference from the dates/, /yellow paint above the second character from the front, which is a letter/,
@@ -918,7 +918,7 @@ test('Honda improvement measures 683 and 661 (brake operating simulator) cover t
     ['en', /改-693 \(filed 2024-06-13\)/, /for other cars or build dates: 改-683, 改-684, 改-661, 改-662\n/, /look for improvement measure 683 .* and for 693\./,
       /Of these measures, a car built before July 2018 can only have 693, which is about spare parts fitted later\. If the simulator has been replaced since November 2018, have a dealer check its serial number, even if the lookup shows nothing\./],
     ['ja', /改-693（2024年6月13日届出）/, /別の車や製造時期が対象）: 改-683, 改-684, 改-661, 改-662\n/, /改善対策683（アコードCV3では684）と693を探す。/,
-      /2018年6月までに作られた車は、交換用部品の693だけが対象になりうる。2018年11月以降にこの部品を替えた車は、検索に出なくても販売店で製造番号を調べてもらう。/]]) {
+      /修理は683で、661やソフトの追加ではない。この中で2018年6月までの車に関係するのは693だけ。2018年11月以降にこの部品を替えた車は、検索に出なくても部品の製造番号を販売店で調べてもらう。/]]) {
     const brief = makeBrief(data, { vehicle: 'DAA-GP5', year: '2014', market: 'Japan', task: 'buy', lang }, options);
     for (const text of [brief.text, brief.worksheetText, brief.question]) {
       for (const pattern of [name, rest, ...patterns]) assert.match(text, pattern);
