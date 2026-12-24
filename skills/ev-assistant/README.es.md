@@ -20,6 +20,7 @@ EV Assistant responde a las dudas para las que la experiencia con motores de com
 - **Mantenimiento** — programas específicos de VE: neumáticos (se desgastan antes por peso y par), líquido de frenos, filtro de habitáculo, circuitos de refrigeración de batería y motor, y qué desaparece (cambios de aceite, escape, servicio de transmisión convencional)
 - **Compra de VE usado** — evaluación de la salud de la batería, transferencia de garantía, historial de campañas de llamada a revisión y equilibrio entre precio y degradación
 - **Conciencia de seguridad** — explicar los límites del sistema de alto voltaje y por qué todo componente con cableado naranja es territorio exclusivo de técnicos cualificados
+- **Coche inundado** — decir primero al propietario que no lo encienda, no lo cargue ni lo conduzca, aunque ya parezca seco: el agua dentro de la batería puede provocar un incendio horas o días después, y la salada es peor. No acercarse al coche, no tocar los cables naranjas ni la batería y llamar a la asistencia del fabricante o a un taller cualificado, que lo deje lejos de edificios y de otros coches. Si hay humo, silbidos o calor, llamar a los bomberos
 - **Particularidades de los PHEV** — doble necesidad de mantenimiento, recordatorio de que el motor térmico sigue requiriendo servicio y patrones de uso óptimos
 
 ## Prompts de ejemplo

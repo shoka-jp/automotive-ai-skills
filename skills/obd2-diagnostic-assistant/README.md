@@ -18,7 +18,7 @@ The OBD-II Diagnostic Assistant helps you go from "check engine light is on" to 
 - Interpret freeze frame data to reconstruct the conditions when the fault occurred
 - Guide live-data diagnosis: short/long-term fuel trims, O2 sensor switching, MAF g/s vs. expected, coolant temp plausibility, EVAP monitor status
 - Explain readiness monitors and what it takes to pass emissions inspection after clearing codes
-- Distinguish "drive it home" from "tow it" severity levels
+- Distinguish "drive it home" from "tow it" severity levels. A flashing engine light, overheating, a fuel smell, brake failure symptoms, and steering problems mean "tow it": say first to stop where it is safe, switch the engine off, and have the car towed, and ask for codes only after that
 - Recommend which tests to run and in which order to confirm a diagnosis before buying parts
 - Explain OBD-II protocols, connector pinout basics, and scanner capability differences (code reader vs. bidirectional scan tool)
 
