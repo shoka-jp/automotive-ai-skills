@@ -31,7 +31,7 @@ Examples: [checklist for an N-BOX](https://shoka-jp.github.io/automotive-ai-skil
 
 [![Make a checklist in four steps: choose the car, see its recalls, get the questions to ask, take it along or ask an AI](./assets/vehicle-brief-overview.svg)](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html)
 
-**No adapter needed.** Inputs are not sent or automatically saved; choosing Save creates a file on your device. Shared links contain only the preset vehicle, the goal and, for a car sold in Japan, the market. The checklist page itself does not run an AI diagnosis or an official eligibility lookup.
+**No adapter needed.** Inputs are not sent, and what you write is not saved automatically. Of a finished checklist, the car, the goal, the country, the code and the year stay in the open tab, so that it is there again when the page is reloaded. Choosing Save creates a file on your device. Shared links contain only the preset vehicle, the goal and, for a car sold in Japan, the market. The checklist page itself does not run an AI diagnosis or an official eligibility lookup.
 
 For a growing set of common used cars of the Japanese market it attaches entries on recalls and other official notices, checked against the pages of the makers and the transport ministry; [Recalls by car](https://shoka-jp.github.io/automotive-ai-skills/cars/) has one page for each of them. Every other vehicle gets the general checklist. For any car sold in Japan, the checklist starts with the [recall lookup of its maker](./docs/recall-lookups.md) and also links the official recall list. [Quality and limits](./docs/quality.md) · [Request a vehicle](https://github.com/shoka-jp/automotive-ai-skills/issues/new?template=vehicle-request.yml)
 

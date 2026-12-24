@@ -31,7 +31,7 @@ langs: {en: /tools/vehicle-brief.html, ja: /tools/vehicle-brief.ja.html}
         <h1 id="brief-title">Make a checklist</h1>
         <p class="lead">Choose a car and a goal. You get its recalls and what to ask the seller or the workshop, and a question to paste into ChatGPT, Claude or another AI. It works for cars that are not in the list, too.</p>
         <div class="trust-row"><span>Free, no account</span><span>Your input stays on this page</span><span>English and Japanese</span></div>
-        <p id="not-working" class="selection-note">The checklist cannot be made: JavaScript is switched off, the connection broke, or this browser is too old. Reload the page. If that does not help, see <a href="{{ '/cars/' | relative_url }}">Recalls by car</a>: the recalls and what to check, without JavaScript.</p>
+        <p id="not-working" class="selection-note">The checklist cannot be made right now: JavaScript is switched off, the connection broke, or this browser is too old. Reload the page. If that does not help, see <a href="{{ '/cars/' | relative_url }}">Recalls by car</a>: the recalls and what to check, without JavaScript.</p>
       </div>
       <div class="brief-spec"><strong>06</strong>sets of questions<br>for any vehicle</div>
     </section>
@@ -52,7 +52,7 @@ langs: {en: /tools/vehicle-brief.html, ja: /tools/vehicle-brief.ja.html}
           <div class="field"><label for="concern">What needs checking? <span class="optional">optional</span></label><textarea id="concern" name="concern" maxlength="2000" rows="3" placeholder="e.g. The seller says that all recalls are done, but has no record of the work."></textarea></div>
           <button id="generate" class="brief-button primary full" type="submit" disabled>Make my checklist →</button>
           <button id="clear-inputs" class="reset-button" type="button">Clear inputs</button>
-          <p class="privacy-note">Do not enter VIN/chassis numbers, names or contact details. What you write is not sent or saved automatically. The car, the code and the year stay in this tab until you close it. Choosing Save creates a file on your device. Pasting into an AI is your choice.</p>
+          <p class="privacy-note">Do not enter VIN/chassis numbers, names or contact details. What you write is not sent or saved automatically. The car, the code and the year stay in this tab until you close it or press “Clear inputs”. Choosing Save creates a file on your device. Pasting into an AI is your choice.</p>
         </div>
       </form>
       <section class="brief-panel" aria-labelledby="output-title">
@@ -99,8 +99,8 @@ langs: {en: /tools/vehicle-brief.html, ja: /tools/vehicle-brief.ja.html}
             <a id="workflow-link">Read the full workflow →</a>
           </section>
           <div id="more-sources"></div>
-          <details id="checklist-details"><summary>The checklist that is copied or printed</summary><label for="checklist-output" class="small">Checklist</label><textarea id="checklist-output" readonly spellcheck="false"></textarea></details>
-          <details id="prompt-details"><summary>The question for an AI, as it is copied</summary><label for="output" class="small">Question for an AI</label><textarea id="output" readonly spellcheck="false"></textarea></details>
+          <details id="checklist-details"><summary>The checklist that is copied or printed</summary><label for="checklist-output" class="small">Checklist</label><textarea id="checklist-output" form="brief-form" readonly spellcheck="false"></textarea></details>
+          <details id="prompt-details"><summary>The question for an AI, as it is copied</summary><label for="output" class="small">Question for an AI</label><textarea id="output" form="brief-form" readonly spellcheck="false"></textarea></details>
           <pre id="print-output"></pre>
           <div class="after-use"><p>Useful for your next viewing or workshop visit?</p>
             <a target="_blank" rel="noopener noreferrer" href="https://github.com/shoka-jp/automotive-ai-skills">☆ Star on GitHub</a>

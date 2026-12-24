@@ -109,20 +109,39 @@ function assumeMarket() {
 }
 
 function stale() {
+  if (made) keep(false);
   if (!current) return;
   current = null;
   $('result').hidden = true;
   $('empty').hidden = false;
+  changed();
+}
+function changed() {
+  $('empty-text').textContent = t('The inputs have changed. Press “Make my checklist” again.', '入力が変わりました。もう一度「チェックリストを作る」を押してください。');
   // One short line, so that it fits between two fields. The next key belongs to the same change and must not take it away.
   say(t('Inputs changed. Make the checklist again.', '入力が変わりました。もう一度作ってください。'), { input: false });
-  $('empty-text').textContent = t('The inputs have changed. Press “Make my checklist” again.', '入力が変わりました。もう一度「チェックリストを作る」を押してください。');
 }
 
-// What a finished checklist was made from stands in the history of this tab, and nowhere else: a phone often loads the page again when somebody
-// comes back to it, and “Back” from another page does so, too. Of what was written, it only knows that there was something.
+// Once there was a checklist, what is chosen in the form stands in the history of this tab, and nowhere else: a phone often loads the page again
+// when somebody comes back to it, and “Back” from another page does so, too. Of what was written, it only knows that there was something.
+// `finished`: the checklist was made from just that. After a change only the form comes back, never the checklist of another code or car.
 let made;
 const remember = () => history.replaceState({ ...history.state, made }, '');
 addEventListener('popstate', () => { if (data) remember(); }); // an opened card has an entry of its own; without the data the old one is still to be read
+function keep(finished) {
+  const { chosen, vehicle, task, market, code = '', year, vehicleName, customCode, context, concern } = input();
+  const now = sample ? undefined : { vehicle, task, market, stated: marketStated, code: chosen ? code : '', year, finished, wrote: [context, concern, ...(chosen ? [] : [vehicleName, customCode])].some(text => text.trim()) };
+  if (JSON.stringify(now) === JSON.stringify(made)) return; // not with every letter of a note: Safari stops at 100 changes in 30 seconds
+  made = now;
+  remember();
+}
+
+// A message finds its place beside the fields only when the page stands still: loaded again, it goes to where it stood, a moment later and smoothly.
+function atRest(act) {
+  let last, frames = 0;
+  const look = () => { frames = scrollY === last ? frames + 1 : 0; last = scrollY; if (frames < 6) requestAnimationFrame(look); else act(); };
+  look();
+}
 
 // To a field of the form, which on a phone stands far above the checklist.
 function goTo(id, behavior = 'auto') {
@@ -341,9 +360,7 @@ function generate({ instantly = false } = {}) {
     const omitted = t('[Omitted for sharing]', '【共有用に省略】');
     checklistWithoutNotes = makeBrief(data, { ...values, context: omitted, concern: omitted }, { today }).worksheetText;
     current = brief;
-    const { chosen, vehicle, task, market, code, year, vehicleName, customCode, context, concern } = values;
-    made = sample ? undefined : { vehicle, task, market, code: chosen ? code : '', year, wrote: [context, concern, ...(chosen ? [] : [vehicleName, customCode])].some(text => text.trim()) };
-    remember();
+    keep(true);
     $('output').value = current.question; // a message for a free AI app; the saved file has everything
     updateChecklist();
     $('workflow-checks').replaceChildren(...current.workflow.checks[lang].map(check => element('li', check)));
@@ -386,7 +403,7 @@ $('vehicle').addEventListener('change', () => {
   assumeMarket();
   stale();
 });
-$('market').addEventListener('change', () => { marketStated = true; });
+$('market').addEventListener('change', () => { marketStated = true; stale(); });
 $('omit-notes').addEventListener('change', updateChecklist);
 // Without the clipboard the text is selected, and stands in the middle of the screen, to be copied by hand.
 function selectText(details, field) {
@@ -469,7 +486,7 @@ function clear() {
 }
 $('clear-inputs').addEventListener('click', () => {
   clear();
-  say(t('Cleared. Nothing is stored.', '入力を消去しました。どこにも残っていません。'));
+  say(t('Cleared.', '入力を消去しました。')); // an earlier visit of this page in the same tab has an entry of its own
 });
 for (const button of document.querySelectorAll('[data-demo]')) {
   button.addEventListener('click', () => {
@@ -504,12 +521,14 @@ try {
     $('vehicle').append(group);
   }
   for (const w of data.workflows) $('task').add(new Option(w.label[lang], w.id));
-  const before = history.state?.made;
-  const preset = readPreset(data, before ? new URLSearchParams(before) : window.location.search);
+  let before = history.state?.made, preset = readPreset(data, window.location.search);
+  // Whoever opens an address that names a car gets this car, also where the tab still has another one from the same address.
+  if (before && preset.vehicle && preset.vehicle !== before.vehicle && performance.getEntriesByType('navigation')[0]?.type === 'navigate') { before = undefined; remember(); }
+  if (before) preset = readPreset(data, new URLSearchParams(before));
   $('vehicle').value = preset.vehicle || before?.vehicle || ''; // “not listed” stays, too
   $('task').value = preset.task;
   $('market').value = preset.market;
-  marketStated = Boolean(before) || preset.market !== 'unknown';
+  marketStated = before ? before.stated : preset.market !== 'unknown';
   variants();
   assumeMarket();
   const handed = new URLSearchParams(before ?? window.location.hash.slice(1));
@@ -524,19 +543,20 @@ try {
   hush();
   say(preset.vehicle ? t('Ready. Press “Make my checklist”.', '準備できました。「チェックリストを作る」を押してください。') : t('Ready. Choose a car.', '準備できました。車種を選んでください。'), { shown: false });
   // The button on the page of a car promises its checklist: here it is. A sample beside one's own car would only confuse.
-  if (preset.vehicle && (before || preset.market === 'Japan')) {
+  // Loaded again, the page has the checklist again, unless something was changed since or the name of the car is gone.
+  if (before ? before.finished && (preset.vehicle || (before.vehicle === 'other' && !before.wrote)) : preset.vehicle && preset.market === 'Japan') {
     $('samples').hidden = true;
     generate({ instantly: true });
     // Somebody comes to a card from another page.
     showCard(location.hash.slice(1));
-  }
+  } else if (before) keep(false);
   if (before?.wrote) {
     scrollBy({ top: 0, behavior: 'instant' }); // the browser is still on its way to where the page stood
     requestAnimationFrame(() => {
-      if (!current) goTo('vehicleName', 'instant');
-      say(t('The page was loaded again, and what you wrote is gone. Add it again if you need it.', 'ページが読み込み直されたので、書いた内容は消えました。必要なら、もう一度入れてください。'));
+      if (!current && $('vehicle').value === 'other') goTo('vehicleName', 'instant');
+      atRest(() => say(t('The page was loaded again, and what you wrote is gone. Add it again if you need it.', 'ページが読み込み直されたので、書いた内容は消えました。必要なら、もう一度入れてください。')));
     });
-  }
+  } else if (before && !current) atRest(() => { if (!current) changed(); });
 } catch {
   say(t('The references could not be loaded. Check your connection and reload the page.', '資料を読み込めませんでした。通信を確かめて、ページを再読み込みしてください。'), { seconds: 0, input: false });
 }

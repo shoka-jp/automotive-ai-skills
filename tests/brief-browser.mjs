@@ -204,6 +204,8 @@ try {
     assert.equal(await page.evaluate(() => window.injected), undefined);
     assert.equal(requested.filter(x => x.includes('PRIVATE') || x.includes('img')).length, 0);
     assert.equal(await page.evaluate(() => localStorage.length + sessionStorage.length), 0);
+    // A browser saves what stands in a box with its open tabs, on the disk, but not out of a form with autocomplete="off". Both texts have the notes.
+    assert.deepEqual(await page.locator('#checklist-output, #output').evaluateAll(boxes => boxes.map(box => box.form?.autocomplete)), ['off', 'off']);
     await page.selectOption('#market', 'other');
     await page.click('#generate');
     assert.equal(await page.locator('.reference-card').count(), 0);
@@ -587,7 +589,17 @@ try {
       await visit.reload();
       await visit.waitForFunction(() => !document.querySelector('#generate').disabled);
       assert.deepEqual([await visit.locator('#vehicle').inputValue(), await title.isVisible()], ['', false], 'cleared');
+      // After a change the form comes back with it, and not the checklist of the code before: recall 5667 is for the JF4 only.
+      await open('?vehicle=nbox&task=buy&market=Japan');
+      await visit.selectOption('#code', 'JF3');
+      await visit.fill('#year', '2019');
+      await make.tap();
+      await visit.selectOption('#code', 'JF4');
+      await visit.reload();
+      await says(ja ? /^入力が変わりました/ : /^Inputs changed/, 'changed, then loaded again');
+      assert.deepEqual([await visit.inputValue('#code'), await visit.inputValue('#year'), await title.isVisible()], ['JF4', '2019', false]);
       // The name of a car that is not in the list was written, too. The field for it is what one sees then.
+      await open('');
       await visit.selectOption('#vehicle', 'other');
       await visit.fill('#vehicleName', ja ? 'トヨタ カローラ' : 'Toyota Corolla');
       await make.tap();
@@ -595,6 +607,9 @@ try {
       await says(ja ? /書いた内容は消えました。/ : /what you wrote is gone\./, 'the name');
       assert.equal(await visit.evaluate(() => document.activeElement.id), 'vehicleName');
       assert.ok(await inView(visit.locator('#vehicleName')));
+      // Nobody has said where the car was sold, also not before the page was loaded again. So a car of the list gets its recalls.
+      await visit.selectOption('#vehicle', 'nbox');
+      assert.equal(await visit.locator('#market').inputValue(), 'Japan');
 
       // A sample says that it is one, on the page and in the copied text, and leads to an empty form.
       await open('');
@@ -816,6 +831,14 @@ try {
       await shows(single, 0);
       await lines.tap();
       await shows(single);
+      // Another car was chosen on the page of this one. Loaded again, it is still there; whoever opens the address again gets the car of the address.
+      await own.selectOption('#vehicle', car);
+      await own.locator('#generate').tap();
+      for (const [again, vehicle] of [['reload', car], ['goto', single]]) {
+        await own[again](again === 'goto' ? own.url() : undefined);
+        await own.locator('#result').waitFor({ state: 'visible' });
+        assert.equal(await own.inputValue('#vehicle'), vehicle, again);
+      }
       assert.deepEqual(errors, []);
     } finally {
       await phone.close();
@@ -922,6 +945,10 @@ try {
     await page.locator('#result').waitFor({ state: 'visible' });
     await page.locator('#result details').evaluateAll(nodes => nodes.forEach(node => { node.open = true; }));
     await enlarged(`the checklist${suffix}`);
+    await page.setViewportSize({ width: 180, height: 422 });
+    await page.fill('#year', '2019');
+    assert.ok(await page.locator('#year').evaluate(field => field.scrollWidth <= field.clientWidth), 'one can read the year at 200 %, too');
+    await page.setViewportSize({ width: 390, height: 844 });
   }
   // The start pages show what to press on the first phone screen, the landing page in both languages.
   const english = [/^Make a checklist\s→$/, /^See recalls by car \(Japan\)\s→$/], japanese = [/^チェックリストを作る\s→$/, /^車種別のリコールを見る\s→$/];

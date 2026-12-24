@@ -31,7 +31,7 @@ langs: {en: /tools/vehicle-brief.html, ja: /tools/vehicle-brief.ja.html}
         <h1 id="brief-title">チェックリストを作る</h1>
         <p class="lead">車種と目的を選ぶと、その車のリコールと、売主や整備工場に聞くことが1つにまとまります。ChatGPTやClaudeなどに貼り付ける質問文も作れます。一覧にない車でも使えます。</p>
         <div class="trust-row"><span>無料・会員登録なし</span><span>入力はこのページ内だけ</span><span>日本語・英語対応</span></div>
-        <p id="not-working" class="selection-note">今はチェックリストを作れません。JavaScriptが切ってあるか、通信が途切れたか、ブラウザーが古いようです。ページを再読み込みしても変わらないときは、<a href="{{ '/cars/README.ja.html' | relative_url }}">車種別のリコール</a>をご覧ください。リコールと確かめることを、JavaScriptなしで読めます。</p>
+        <p id="not-working" class="selection-note">今はチェックリストを作れません。JavaScriptがオフになっているか、通信が途切れたか、ブラウザーが古いようです。ページを再読み込みしても変わらないときは、<a href="{{ '/cars/README.ja.html' | relative_url }}">車種別のリコール</a>をご覧ください。リコールと確かめることを、JavaScriptなしで読めます。</p>
       </div>
       <div class="brief-spec"><strong>06</strong>目的別の質問<br>どの車でも使えます</div>
     </section>
@@ -52,7 +52,7 @@ langs: {en: /tools/vehicle-brief.html, ja: /tools/vehicle-brief.ja.html}
           <div class="field"><label for="concern">気になっていること <span class="optional">任意</span></label><textarea id="concern" name="concern" maxlength="2000" rows="3" placeholder="例：売主はリコール済みと説明していますが、実施記録がありません。"></textarea></div>
           <button id="generate" class="brief-button primary full" type="submit" disabled>チェックリストを作る →</button>
           <button id="clear-inputs" class="reset-button" type="button">入力を消去</button>
-          <p class="privacy-note">車台番号・氏名・連絡先は入力しないでください。書いた内容を自動で送信・保存することはありません。選んだ車種・型式・年は、このタブを閉じるまで残ります。「保存」を選んだ場合は端末にファイルが作成されます。AIへの貼り付けは自分で選べます。</p>
+          <p class="privacy-note">車台番号・氏名・連絡先は入力しないでください。書いた内容を自動で送信・保存することはありません。選んだ車種・型式・年は、このタブを閉じるか「入力を消去」を押すまで残ります。「保存」を選んだ場合は端末にファイルが作成されます。AIへの貼り付けは自分で選べます。</p>
         </div>
       </form>
       <section class="brief-panel" aria-labelledby="output-title">
@@ -98,8 +98,8 @@ langs: {en: /tools/vehicle-brief.html, ja: /tools/vehicle-brief.ja.html}
             <a id="workflow-link">詳しい確認手順を読む →</a>
           </section>
           <div id="more-sources"></div>
-          <details id="checklist-details"><summary>コピー・印刷するチェックリストの全文</summary><label for="checklist-output" class="small">チェックリスト</label><textarea id="checklist-output" readonly spellcheck="false"></textarea></details>
-          <details id="prompt-details"><summary>コピーするAIへの質問文</summary><label for="output" class="small">AIへの質問文</label><textarea id="output" readonly spellcheck="false"></textarea></details>
+          <details id="checklist-details"><summary>コピー・印刷するチェックリストの全文</summary><label for="checklist-output" class="small">チェックリスト</label><textarea id="checklist-output" form="brief-form" readonly spellcheck="false"></textarea></details>
+          <details id="prompt-details"><summary>コピーするAIへの質問文</summary><label for="output" class="small">AIへの質問文</label><textarea id="output" form="brief-form" readonly spellcheck="false"></textarea></details>
           <pre id="print-output"></pre>
           <div class="after-use"><p>次の現車確認や整備相談に役立ちましたか？</p>
             <a target="_blank" rel="noopener noreferrer" href="https://github.com/shoka-jp/automotive-ai-skills">☆ GitHubでStar</a>

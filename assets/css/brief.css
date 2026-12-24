@@ -30,7 +30,7 @@
 .field ::placeholder { color: var(--grease); opacity: 1; }
 .field textarea { resize: vertical; min-height: 88px; }
 .field small { display: block; margin-top: 5px; color: var(--grease); font-size: 13px; line-height: 1.5; }
-.field-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.field-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(7rem, 100%), 1fr)); gap: 0 12px; }
 .brief-button { border: 1px solid var(--rule-strong); border-radius: 6px; padding: 10px 14px; background: var(--paper-raised); color: var(--ink); font: 600 14px var(--body); cursor: pointer; min-height: 44px; }
 .brief-button:hover { border-color: var(--blue); color: var(--blue); }
 .brief-button.primary { color: #fff; border-color: var(--blue); background: #2456a6; }

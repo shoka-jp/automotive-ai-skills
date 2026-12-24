@@ -141,7 +141,7 @@ test('the page and the copied texts call the thing a checklist, and nothing else
     }
   }
   // Without the front matter keys, comments and addresses, which stay.
-  const visible = html => html.replace(/https?:\S+|\{\{.*?\}\}|^langs:.*$|(?:href|src|id|for|class|aria-labelledby|aria-describedby)="[^"]*"/gm, '');
+  const visible = html => html.replace(/https?:\S+|\{\{.*?\}\}|^langs:.*$|(?:href|src|id|for|form|class|aria-labelledby|aria-describedby)="[^"]*"/gm, '');
   const old = { en: /\bbrief\b|\bbuilder\b|\bpreset\b|vehicle profile/i, ja: /確認メモ|チェックメーカー|車種プロフィール|照会先|仕向け/ };
   const script = read('assets/js/brief-ui.js').match(/\bt\((?:'[^']*'|`[^`]*`), (?:'[^']*'|`[^`]*`)\)/g).join('\n');
   for (const lang of ['en', 'ja']) for (const [where, text] of Object.entries({ page: visible(pages[lang]), script, copied: texts[lang].replace(/https?:\S+/g, '') })) {
