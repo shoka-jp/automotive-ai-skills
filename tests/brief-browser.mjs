@@ -456,6 +456,15 @@ try {
       await offer.tap();
       assert.deepEqual([await visit.locator('#vehicle').inputValue(), await visit.locator('#year').inputValue(), await visit.locator('#market').inputValue()], ['nbox', '2019', 'Japan']);
       assert.equal(await visit.locator('.reference-card').count(), cardsFor('nbox', '', '2019'));
+      // The cars of the list were sold in Japan: whoever has one from elsewhere is not led to it.
+      await visit.selectOption('#vehicle', 'other');
+      await visit.fill('#vehicleName', ja ? 'トヨタ プリウス 2016年' : '2016 Toyota Prius');
+      for (const [market, offered] of [['unknown', 1], ['other', 0]]) {
+        await visit.selectOption('#market', market);
+        await make.tap();
+        assert.equal(await visit.locator('#result-scope.choices button').count(), offered, market);
+        assert.equal((await visit.locator('#output').inputValue()).includes('/cars/prius-50'), offered === 1, market);
+      }
 
       // 3. The button on the page of a car opens the finished checklist, with its title at the top of the screen.
       await visit.goto(base + `cars/voxy-noah-esquire-80${ja ? '.ja' : ''}.html`);
