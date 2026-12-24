@@ -5,6 +5,7 @@ en:
   label: Site
   tag: Doc
   home: /
+  theme: {label: Switch between light and dark theme, dark: Dark, light: Light}
   menu:
   - {text: Make a checklist, url: /tools/vehicle-brief.html}
   - {text: Recalls by car, url: /cars/}
@@ -19,6 +20,7 @@ ja:
   label: サイトメニュー
   tag: 文書
   home: /README.ja.html
+  theme: {label: 明るい画面と暗い画面を切り替える, dark: 暗い画面, light: 明るい画面}
   menu:
   - {text: チェックリストを作る, url: /tools/vehicle-brief.ja.html}
   - {text: 車種別のリコール, url: /cars/README.ja.html}
@@ -32,6 +34,7 @@ es:
   label: Menú del sitio
   tag: Doc
   home: /README.es.html
+  theme: {label: Cambiar entre tema claro y oscuro, dark: Oscuro, light: Claro}
   menu:
   - {text: Guías, url: /docs/README.es.html}
   - {text: Lista de comprobación (EN), url: /tools/vehicle-brief.html, hreflang: en}

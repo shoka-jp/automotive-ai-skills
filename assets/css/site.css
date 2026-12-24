@@ -28,7 +28,8 @@
   --body: system-ui, -apple-system, "Segoe UI", "Hiragino Kaku Gothic ProN", "Noto Sans JP", Meiryo, sans-serif;
 }
 
-:root[data-theme="dark"] {
+/* Only on a screen: paper is white. */
+@media screen { :root[data-theme="dark"] {
   color-scheme: dark;
   --paper: #12161c;
   --paper-raised: #1a2028;
@@ -48,7 +49,7 @@
   --caution-a: #26190f;
   --caution-b: #1d1410;
   --shadow: rgba(0, 0, 0, 0.55);
-}
+} }
 
 * { box-sizing: border-box; }
 
@@ -94,14 +95,14 @@ a:hover { color: var(--blue-deep); }
   text-transform: uppercase;
   color: var(--ink);
   text-decoration: none;
-  white-space: nowrap;
 }
 .wordmark:hover { color: var(--ink); }
 .wordmark .tick { color: var(--orange); }
+/* The lines of the menu stand as close as before, but each link fills its line for the finger. */
 .shell-nav {
   display: flex;
-  gap: 1.1rem;
-  margin-left: auto;
+  gap: 0 1.1rem;
+  margin: -0.4rem 0 -0.4rem auto;
   flex-wrap: wrap;
 }
 .shell-nav a {
@@ -110,11 +111,11 @@ a:hover { color: var(--blue-deep); }
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--ink-soft);
-  text-decoration: none;
-  border-bottom: 1px solid transparent;
-  padding-bottom: 1px;
+  text-decoration: underline transparent;
+  text-underline-offset: 4px;
+  padding: 0.4rem 0;
 }
-.shell-nav a:hover { color: var(--ink); border-bottom-color: var(--orange); }
+.shell-nav a:hover { color: var(--ink); text-decoration-color: var(--orange); }
 
 .theme-toggle {
   font-family: var(--mono);
@@ -124,11 +125,13 @@ a:hover { color: var(--blue-deep); }
   color: var(--ink-soft);
   background: none;
   border: 0;
-  border-bottom: 1px solid transparent;
-  padding: 0 0 1px;
+  text-decoration: underline transparent;
+  text-underline-offset: 4px;
+  line-height: inherit;
+  padding: 0.4rem 0;
   cursor: pointer;
 }
-.theme-toggle:hover { color: var(--ink); border-bottom-color: var(--orange); }
+.theme-toggle:hover { color: var(--ink); text-decoration-color: var(--orange); }
 .theme-toggle .tt-light { display: none; }
 :root[data-theme="dark"] .theme-toggle .tt-dark { display: none; }
 :root[data-theme="dark"] .theme-toggle .tt-light { display: inline; }
@@ -161,7 +164,7 @@ a:hover { color: var(--blue-deep); }
 }
 .docbar .doc-path { overflow-wrap: anywhere; }
 /* The only language switch of a page: names that everybody can read, as large as a finger. */
-.docbar .doc-langs { margin: -0.45rem -0.7rem -0.45rem auto; display: flex; font-family: var(--body); font-size: 0.85rem; letter-spacing: 0; }
+.docbar .doc-langs { margin: -0.45rem -0.7rem -0.45rem auto; display: flex; flex-wrap: wrap; font-family: var(--body); font-size: 0.85rem; letter-spacing: 0; }
 .docbar .doc-langs a {
   min-width: 2.75rem;
   padding: 0.65rem 0.7rem;
@@ -230,7 +233,7 @@ a:hover { color: var(--blue-deep); }
   font-weight: 400;
   font-size: 0.72rem;
   letter-spacing: 0.08em;
-  color: var(--orange);
+  color: var(--orange-text);
   margin-right: 0.65rem;
   vertical-align: 0.4em;
 }
@@ -291,12 +294,14 @@ a:hover { color: var(--blue-deep); }
   color: var(--ink-soft);
 }
 .doc tr:nth-child(even) td { background: var(--paper-raised); }
+/* From five columns on a table scrolls sideways on a phone. Without this a Japanese one had columns of two letters. */
+.doc td:nth-last-child(n+5), .doc td:nth-last-child(n+5) ~ td { min-width: 6.5em; }
 .doc hr { border: 0; border-top: 1px solid var(--rule); margin: 2rem 0; }
 .doc img { max-width: 100%; }
 
 /* ---------- landing page ---------- */
 
-.landing { max-width: 1080px; margin: 0 auto; padding: 0 1.25rem; }
+.landing { max-width: 1080px; margin: 0 auto; padding: 0 1.25rem; overflow-wrap: break-word; }
 
 .hero { padding: 3.2rem 0 2.4rem; border-bottom: 2px solid var(--rule-strong); }
 .hero .eyebrow {
@@ -357,7 +362,7 @@ a:hover { color: var(--blue-deep); }
   color: var(--grease);
 }
 .spec-plate .v { font-size: 1.02rem; font-weight: 600; color: var(--ink); }
-.spec-plate .v.orange { color: var(--orange); }
+.spec-plate .v.orange { color: var(--orange-text); }
 
 .cta-row { display: flex; gap: 0.8rem; flex-wrap: wrap; }
 .btn {
@@ -391,8 +396,8 @@ a:hover { color: var(--blue-deep); }
   font-family: var(--mono);
   font-size: 0.7rem;
   letter-spacing: 0.1em;
-  color: #fff;
-  background: var(--orange);
+  color: var(--paper);
+  background: var(--orange-text);
   padding: 0.15rem 0.5rem;
   margin-right: 0.6rem;
   white-space: nowrap;
@@ -402,8 +407,9 @@ a:hover { color: var(--blue-deep); }
 .landing section { padding: 2.8rem 0 0.4rem; }
 .sec-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: 1rem;
+  gap: 0 1rem;
   border-bottom: 3px solid var(--rule-strong);
   padding-bottom: 0.4rem;
   margin-bottom: 1.4rem;
@@ -424,7 +430,7 @@ a:hover { color: var(--blue-deep); }
 }
 
 /* procedure steps */
-.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.2rem; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 1.2rem; }
 .step { border-left: 3px solid var(--blue); padding-left: 1rem; }
 .step .no {
   font-family: var(--mono);
@@ -440,7 +446,7 @@ a:hover { color: var(--blue-deep); }
 /* skill index cards */
 .skill-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(245px, 100%), 1fr));
   gap: 0;
   border: 2px solid var(--rule-strong);
   background: var(--rule);
@@ -482,7 +488,7 @@ a:hover { color: var(--blue-deep); }
 }
 
 /* resources two-column */
-.res-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.6rem; }
+.res-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 1.6rem; }
 .res-block h3 {
   font-family: var(--mono);
   font-size: 0.75rem;
@@ -520,7 +526,7 @@ a:hover { color: var(--blue-deep); }
   .spec-plate table, .spec-plate tbody { display: block; }
   .spec-plate tr { display: flex; flex-wrap: wrap; }
   .spec-plate td { border-right: 0; border-bottom: 1px solid var(--rule); flex: 1 1 45%; }
-  .shell-nav { gap: 0.8rem; }
+  .shell-nav { gap: 0 0.8rem; }
   /* The address is no help on a phone, and with a long one the bar took 120 px. */
   .docbar .doc-tag, .docbar .doc-path { display: none; }
   .docbar .bar { padding-top: 0; padding-bottom: 0; }
@@ -552,9 +558,12 @@ a:hover { color: var(--blue-deep); }
 .car-box { margin: 0.9rem 0; padding: 0.9rem 1rem 1rem; border: 1px solid var(--rule); background: var(--paper-raised); }
 .car-box p { margin: 0.5rem 0 0; }
 .car-box p:first-child { margin: 0; }
-.car-box > p strong { font-size: 1.05rem; }
+.doc .car-box h2 { margin: 0; padding: 0; border: 0; font: 700 1.05rem/1.55 var(--body); letter-spacing: 0; text-transform: none; counter-increment: none; }
+.doc .car-box h2::before { content: none; }
+.car-box a { display: inline-block; } /* in one piece, as long as it fits */
+.car-box a[href^="tel:"] { padding: 0.25rem 0; }
 .car-box ul { list-style: none; margin: 0.3rem 0 0; padding: 0; }
-.car-button, .car-official .code { display: inline-block; font-weight: 600; padding: 0.3rem 0.6rem; border: 1px solid var(--blue); border-radius: 4px; text-decoration: none; }
+.car-button, .car-official .code { font-weight: 600; padding: 0.3rem 0.6rem; border: 1px solid var(--blue); border-radius: 4px; text-decoration: none; }
 .car-button:hover, .car-official .code:hover { background: var(--card-hover); border-color: var(--orange); }
 .car-steps { margin: 0.5rem 0 0; padding: 0 0 0 1.4rem; }
 .car-steps li { margin: 0 0 0.6rem; }
@@ -570,9 +579,24 @@ a:hover { color: var(--blue-deep); }
 .car-official li span { font-size: 0.95rem; }
 .doc .car-box + h2 { margin: 1.3rem 0 0.5rem; }
 .doc h2 + .car-note { margin: 0 0 0.7rem; }
+.car-list a { display: inline-block; max-width: 100%; margin: -0.45rem 0; padding: 0.45rem 0; } /* fills its line for the finger */
 .car-list span, .car-word { white-space: nowrap; }
 .car-notices { list-style: none; margin: 0; padding: 0; }
 .car-notices > li { margin: 0 0 0.8rem; padding: 0.9rem 1.1rem 1rem; border: 1px solid var(--rule); border-left: 4px solid var(--blue); background: var(--paper-raised); }
 .car-notices h3 { margin: 0 0 0.6rem; font-family: var(--body); font-size: 1.08rem; line-height: 1.45; letter-spacing: 0; }
 .car-notices p { margin: 0.6rem 0 0; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } body { transition: none; } }
+
+/* On paper: no menus, no notice or line of a table cut in two, and the addresses that nobody can press there. */
+@media print {
+  :root { --paper: #fff; --paper-raised: #fff; }
+  body { transition: none; } /* otherwise the paper can get the dark theme on its way out */
+  .shell-header, .docbar .doc-tag, .docbar .doc-langs, .doc .btn, .landing .btn, .shell-footer { display: none; }
+  .docbar { border: 0; }
+  .docbar .doc-path::before { content: "https://shoka-jp.github.io/automotive-ai-skills"; }
+  .doc { max-width: none; padding-top: 0.5rem; }
+  .doc h1, .doc h2, .doc h3 { break-after: avoid; }
+  .doc th { background: none; color: var(--ink); }
+  .car-notices > li, .doc tr { break-inside: avoid; }
+  .car-button::after { content: " " attr(href); font-weight: 400; overflow-wrap: anywhere; }
+}

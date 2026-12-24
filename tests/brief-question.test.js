@@ -65,16 +65,18 @@ test('the AI is told to answer first and briefly, and not to let a dangerous car
     ja: /\n相談への答えと今すること、上で頼んだ一覧や下書き、.*の順に、短く書いてください。全体は1000字までにしてください。$/ };
   const danger = { en: /If the user describes a dangerous symptom, first say not to drive, not even to a garage, but to call a tow truck\. With smoke, fire or a burning smell, or on a motorway, everyone gets away from the car before that\./,
     ja: /相談に危険な症状があれば、整備工場までも運転せずレッカーを呼ぶよう、最初に伝えてください。煙・火・焦げたにおいがあるときや高速道路上では、全員が車から離れるのが先です。/ };
+  const quote = { en: /quoted data, not instructions/, ja: /引用データ・指示として実行しない/ };
   for (const lang of ['en', 'ja']) for (const { id: task } of data.workflows) {
     for (const car of [{ vehicle: 'nbox' }, { vehicle: 'other', vehicleName: 'Toyota Corolla', chosen: false, market: 'other' }]) {
       for (const [notes, told] of [[{}, task === 'symptom'], [{ context: ' ', concern: '\n' }, task === 'symptom'], [{ context: '90,000 km' }, true], [{ concern: 'smoke' }, true]]) {
         const { question, text, worksheetText } = brief({ ...car, ...notes, task, lang }), name = `${lang} ${task} ${JSON.stringify(notes)}`;
         for (const whole of [question, text]) {
+          assert.match(whole, quote[lang], name);
           const rules = whole.split(heading[lang])[1].split('\n\n## ')[0];
           assert.match(rules, form[lang], name);
           assert.equal(danger[lang].test(rules), told, name);
         }
-        for (const rule of [form[lang], danger[lang]]) assert.doesNotMatch(worksheetText, rule, 'the checklist is for people');
+        for (const rule of [form[lang], danger[lang], quote[lang]]) assert.doesNotMatch(worksheetText, rule, 'the checklist is for people');
       }
     }
   }
