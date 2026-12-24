@@ -67,7 +67,8 @@ export function selectReferences(data, input) {
   if (yearText && (!/^\d{4}$/.test(yearText) || !Number.isInteger(year) || year < 1900 || year > 2100)) {
     return { status: 'invalid-year', profile, references: [] };
   }
-  if (!profile) return { status: 'no-profile', profile: null, listed: listedCars(data, input), references: [] };
+  // The list has only cars sold in Japan, so somebody with a car from elsewhere would find no recalls behind the offer.
+  if (!profile) return { status: 'no-profile', profile: null, listed: input.market === 'other' ? [] : listedCars(data, input), references: [] };
   const vehicleVariant = vehicleCode(profile, input);
   const explicitCode = variantCode(profile, input.code) || normalizeCode(input.code);
   if (vehicleVariant && explicitCode && vehicleVariant !== explicitCode) {

@@ -85,6 +85,18 @@ test('the checklist names the car of the list first, with its build years and it
   }
 });
 
+test('a car sold outside Japan is not offered a car of the list, because no recalls would stand behind it', () => {
+  for (const [lang, name] of [['en', '2016 Toyota Prius'], ['ja', 'トヨタ プリウス 2016年']]) {
+    const make = market => makeBrief(data, typed(name, { market, lang }), { today: '2026-12-23' });
+    for (const market of ['Japan', 'unknown']) assert.deepEqual(make(market).listed.map(p => p.id), ['prius-50'], market);
+    const abroad = make('other');
+    assert.deepEqual([abroad.status, abroad.hint, abroad.listed, abroad.notes], ['no-profile', null, [], [messages[lang]['no-profile']]]);
+    for (const text of [abroad.text, abroad.question, abroad.worksheetText]) assert.doesNotMatch(text, /automotive-ai-skills\/cars\//, lang);
+    // The same car, chosen from the list, gets no recalls either.
+    assert.deepEqual(makeBrief(data, { vehicle: 'prius-50', chosen: true, market: 'other', task: 'buy', lang }).references, []);
+  }
+});
+
 test('the list of cars has the makers in the order of the pages by car, and each car once', () => {
   const cars = JSON.parse(read('_data/cars.json'));
   assert.deepEqual(data.makers, cars.makers);
