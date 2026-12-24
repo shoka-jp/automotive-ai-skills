@@ -93,6 +93,9 @@ class CarData(unittest.TestCase):
         # Two production windows of one code stand in one row, and only codes with exactly the same years share it.
         self.assertEqual(cars.by_years([rows('A', 2019, 2020), rows('B', 2019, 2020), rows('A', 2022, 2023), rows('C', 2019, 2020)]),
                          [{'codes': ['A'], 'years': [[2019, 2020], [2022, 2023]]}, {'codes': ['B', 'C'], 'years': [[2019, 2020]]}])
+        # A row for spare parts can lie over the row of the other cars, or beside it: the page shows one span.
+        self.assertEqual(cars.by_years([rows('A', 2017, 2019), {**rows('A', 2012, 2020), 'spare': True}, rows('B', 2018, 2020), {**rows('B', 2012, 2017), 'spare': True}]),
+                         [{'codes': ['A', 'B'], 'years': [[2012, 2020]]}])
 
     def test_notices_for_the_same_codes_and_years_stand_together(self):
         same = bundle()

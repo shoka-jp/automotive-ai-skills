@@ -1043,9 +1043,17 @@
             {
               "code": "ZN6",
               "years": [
-                2012,
+                2017,
                 2019
               ]
+            },
+            {
+              "code": "ZN6",
+              "years": [
+                2012,
+                2019
+              ],
+              "spare": true
             }
           ],
           "4994": [
@@ -1107,6 +1115,23 @@
               2020
             ]
           }
+        ],
+        "subaru-brz-zc6-rear-spoiler-bolts": [
+          {
+            "code": "ZC6",
+            "years": [
+              2013,
+              2014
+            ]
+          },
+          {
+            "code": "ZC6",
+            "years": [
+              2012,
+              2020
+            ],
+            "spare": true
+          }
         ]
       },
       "notice_windows": {
@@ -1115,9 +1140,17 @@
             {
               "code": "ZC6",
               "years": [
+                2017,
+                2019
+              ]
+            },
+            {
+              "code": "ZC6",
+              "years": [
                 2012,
                 2020
-              ]
+              ],
+              "spare": true
             }
           ],
           "4994": [
@@ -1786,14 +1819,16 @@
               "years": [
                 2013,
                 2019
-              ]
+              ],
+              "spare": true
             },
             {
               "code": "GP6",
               "years": [
                 2014,
                 2019
-              ]
+              ],
+              "spare": true
             }
           ],
           "改-661": [
@@ -2009,16 +2044,25 @@
             {
               "code": "GB7",
               "years": [
+                2018,
+                2018
+              ]
+            },
+            {
+              "code": "GB7",
+              "years": [
                 2016,
                 2022
-              ]
+              ],
+              "spare": true
             },
             {
               "code": "GB8",
               "years": [
                 2016,
                 2022
-              ]
+              ],
+              "spare": true
             }
           ],
           "改-661": [
@@ -2330,14 +2374,16 @@
               "years": [
                 2013,
                 2021
-              ]
+              ],
+              "spare": true
             },
             {
               "code": "RU4",
               "years": [
                 2013,
                 2021
-              ]
+              ],
+              "spare": true
             }
           ],
           "改-661": [
@@ -2813,7 +2859,22 @@
             {
               "code": "RP1",
               "years": [
+                2016,
+                2018
+              ]
+            },
+            {
+              "code": "RP1",
+              "years": [
                 2015,
+                2018
+              ],
+              "spare": true
+            },
+            {
+              "code": "RP2",
+              "years": [
+                2016,
                 2018
               ]
             },
@@ -2822,12 +2883,28 @@
               "years": [
                 2015,
                 2018
+              ],
+              "spare": true
+            },
+            {
+              "code": "RP3",
+              "years": [
+                2016,
+                2018
               ]
             },
             {
               "code": "RP3",
               "years": [
                 2015,
+                2018
+              ],
+              "spare": true
+            },
+            {
+              "code": "RP4",
+              "years": [
+                2016,
                 2018
               ]
             },
@@ -2836,7 +2913,8 @@
               "years": [
                 2015,
                 2018
-              ]
+              ],
+              "spare": true
             },
             {
               "code": "RP5",
@@ -2863,7 +2941,8 @@
               "years": [
                 2017,
                 2021
-              ]
+              ],
+              "spare": true
             }
           ],
           "改-661": [
@@ -3460,8 +3539,23 @@
             {
               "code": "ZRR80G",
               "years": [
+                2017,
+                2019
+              ]
+            },
+            {
+              "code": "ZRR80G",
+              "years": [
                 2013,
                 2021
+              ],
+              "spare": true
+            },
+            {
+              "code": "ZRR80W",
+              "years": [
+                2017,
+                2019
               ]
             },
             {
@@ -3469,6 +3563,14 @@
               "years": [
                 2013,
                 2021
+              ],
+              "spare": true
+            },
+            {
+              "code": "ZRR85G",
+              "years": [
+                2017,
+                2019
               ]
             },
             {
@@ -3476,6 +3578,14 @@
               "years": [
                 2013,
                 2021
+              ],
+              "spare": true
+            },
+            {
+              "code": "ZRR85W",
+              "years": [
+                2017,
+                2019
               ]
             },
             {
@@ -3483,6 +3593,14 @@
               "years": [
                 2013,
                 2021
+              ],
+              "spare": true
+            },
+            {
+              "code": "ZWR80G",
+              "years": [
+                2018,
+                2019
               ]
             },
             {
@@ -3490,6 +3608,14 @@
               "years": [
                 2013,
                 2021
+              ],
+              "spare": true
+            },
+            {
+              "code": "ZWR80W",
+              "years": [
+                2018,
+                2019
               ]
             },
             {
@@ -3497,7 +3623,8 @@
               "years": [
                 2015,
                 2021
-              ]
+              ],
+              "spare": true
             }
           ],
           "4830": [
@@ -4111,6 +4238,23 @@
             ]
           }
         ],
+        "subaru-e-boxer-belt-tensioner": [
+          {
+            "code": "SKE",
+            "years": [
+              2020,
+              2025
+            ]
+          },
+          {
+            "code": "SKE",
+            "years": [
+              2018,
+              2025
+            ],
+            "spare": true
+          }
+        ],
         "subaru-forester-ske-xv-gte-pcv-valve": [
           {
             "code": "SKE",
@@ -4186,6 +4330,23 @@
               2018,
               2019
             ]
+          }
+        ],
+        "subaru-e-boxer-belt-tensioner": [
+          {
+            "code": "GTE",
+            "years": [
+              2020,
+              2023
+            ]
+          },
+          {
+            "code": "GTE",
+            "years": [
+              2018,
+              2023
+            ],
+            "spare": true
           }
         ],
         "subaru-forester-ske-xv-gte-pcv-valve": [

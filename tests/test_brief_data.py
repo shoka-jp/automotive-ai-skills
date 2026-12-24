@@ -109,6 +109,20 @@ class Windows(unittest.TestCase):
         plain = {'id': 'plain', 'variants': [], 'entry_ids': ['one']}
         self.assertEqual(builder.bundle_windows(plain), plain, 'nothing to add without windows')
 
+    def test_a_window_for_spare_parts_keeps_its_mark_where_the_checklist_looks_for_it(self):
+        part, two = {**rows('AA1', 2010, 2015), 'spare': True}, {'9002': [rows('AA1', 2012, 2012)], '9003': [rows('BB2', 2012, 2015)]}
+        source = profile(one=[rows('AA1', 2012, 2013), part], two={**two, '9002': [part]})
+        builder.check_entry_windows(source, INDEX)
+        bundle = builder.bundle_windows(source)
+        self.assertEqual(bundle['entry_windows']['one'], [rows('AA1', 2012, 2013), part])
+        self.assertEqual(bundle['notice_windows']['two'], {'9002': [part], '9003': [rows('BB2', 2012, 2015)]})
+        # The list for all notices of a reference has only codes and years.
+        self.assertCountEqual(bundle['entry_windows']['two'], [rows('AA1', 2010, 2015), rows('BB2', 2012, 2015)])
+        self.refuses("a window: spare needs true or false, not 'yes'", one=[{**part, 'spare': 'yes'}], two=two)
+        # A recall of the work of an earlier recall is about a part that was fitted later too, but it lists the cars.
+        self.refuses('made-up/one: every window has spare, but the cars that a notice lists need one without it', one=[part], two=two)
+        self.refuses('made-up/two: every window has spare', two={'9002': [part], '9003': [{**rows('BB2', 2012, 2015), 'spare': True}]})
+
 
 class FilingDates(unittest.TestCase):
     """index.yaml gives the filing date of each notice, as the texts and the stored facts of the sources say."""
@@ -338,6 +352,7 @@ class Mistakes(unittest.TestCase):
                 (profile, lambda row: row.update(entry_ids=[]), 'fit-gk-gp: entry_ids is empty'),
                 (profile, lambda row: row['variants'][1].update(years=['2013', 2016]), "fit-gk-gp: variants 2: years 1 needs a whole number.*, not '2013'"),
                 (profile, lambda row: row['variants'][1].update(code=86), 'fit-gk-gp: variants 2: code needs a text .in quotes .*, not 86'),
+                (profile, lambda row: row['variants'][1].update(spare=True), 'fit-gk-gp: variants 2: spare is not one of the fields code, years, version'),
                 # Without its windows, a recall would count for every code and build year of the car.
                 (profile, lambda row: row.update(entry_window=row.pop('entry_windows')), 'fit-gk-gp: entry_window is not one of the fields .*entry_windows'),
                 (profile, lambda row: row['entry_windows'].update({self.key: [{'code': 'GK3', 'years': [2019]}]}), f'fit-gk-gp/{self.key}: years of GK3 .*first and the last build year, not .2019.'),

@@ -864,7 +864,9 @@ test('Honda improvement measures 683 and 661 (brake operating simulator) cover t
     for (const code of codes) {
       // The older notices of these models have their own tests.
       const others = rows => rows.map(x => x.id).filter(id => !older.includes(id));
-      for (const year of [2017, 2018, 2019]) assert.deepEqual(others(select(code, year).references), [rework, entry, pump], code + '/' + year);
+      // A car of 2017 can only have a spare part of 693, so the recalls that list the car itself come first.
+      for (const year of [2018, 2019]) assert.deepEqual(others(select(code, year).references), [rework, entry, pump], code + '/' + year);
+      assert.deepEqual(others(select(code, 2017).references), [rework, pump, entry], code);
       const [first] = bounds(car, code), three = ['改-693', '改-683', '改-661'];
       for (let year = first - 1; year <= last + 2; year += 1) {
         const pumps = rowYears(2017, 2019, year);
@@ -879,6 +881,8 @@ test('Honda improvement measures 683 and 661 (brake operating simulator) cover t
       assert.equal(select(code, last + 2).status, 'outside-years', code);
     }
   }
+  // Before 2018, 693 stands behind the recalls of the hybrid system, which list these cars, and before the less serious campaign.
+  for (const code of ['DAA-GP5', 'DAA-GP6', 'DAA-RU3', 'DAA-RU4']) assert.deepEqual(ids(code, 2014), ['honda-idcd-dct-judder', entry, 'honda-idcd-first-gear-clutch'], code);
   // The versions without the hybrid system have no row, and their profile years stay as they were.
   for (const code of ['GK3', 'GK4', 'GK5', 'GK6', 'GB5', 'GB6', 'RU1', 'RU2', 'RP1', 'RP2', 'RP3', 'RP4']) {
     for (const year of [undefined, 2018, 2019, 2020]) assert.ok(!ids(code, year).includes(entry), code + '/' + year);
@@ -897,13 +901,13 @@ test('Honda improvement measures 683 and 661 (brake operating simulator) cover t
   assert.match(jaEntry.checks[0], /^試乗の前に、ホンダのリコール対象検索に車台番号を入力し、改善対策683/);
   assert.match(jaEntry.checks[1], /^警告灯が点いている車や.*試乗せず/);
   for (const [lang, ...patterns] of [
-    ['en', /Improvement measure — not a recall/, /Notice IDs: 改-693 \(filed 2024-06-13\), 改-683 \(2023-12-08\), 改-661 \(2023-03-31\)/, /On an Accord CV3, the older measure is 662, not 661/,
+    ['en', /Improvement measure — not a recall/, /Notice IDs: 改-693 \(filed 2024-06-13, only if an affected part was fitted later\), 改-683 \(2023-12-08\), 改-661 \(2023-03-31\)/, /On an Accord CV3, the older measure is 662, not 661/,
       /the repair is 683, not a finished 661 or added software/, /do not prove the repair: a record of measure 661, the words "sensor checked", and the added software/,
       /If the repair is still open, the brake pedal may still come to need more force/, /That is a warning, not a repair/,
       /above the fourth digit from the end stands for measure 683 or 684\. Above the second digit from the end, it only stands for the older measure 661/,
       /check its serial number for measure 693, however old the car is/, /this project's inference from the dates/, /yellow paint above the second character from the front, which is a letter/,
       /ask for the dealer record even if you see the mark or "実施済"/],
-    ['ja', /改善対策の届出（リコールではありませんが/, /届出番号: 改-693（2024年6月13日届出）、改-683（2023年12月8日）、改-661（2023年3月31日）/, /アコードCV3では、前の届出は661ではなく662である/,
+    ['ja', /改善対策の届出（リコールではありませんが/, /届出番号: 改-693（2024年6月13日届出、該当の部品が後から付いた車だけ）、改-683（2023年12月8日）、改-661（2023年3月31日）/, /アコードCV3では、前の届出は661ではなく662である/,
       /改善が済んだ証拠にならない。661の記録、「センサーは点検済み」という説明、追加したソフト/,
       /ブレーキペダルが重くなる不具合が、これから起こるおそれがある/, /これは知らせるための機能で、修理ではない/,
       /後ろから4番目の数字の上なら、683か684の目印である。後ろから2番目の数字の上なら、前の届出661だけの目印/,
@@ -913,11 +917,16 @@ test('Honda improvement measures 683 and 661 (brake operating simulator) cover t
     for (const text of [brief.text, brief.worksheetText]) for (const pattern of patterns) assert.match(text, pattern);
   }
   assert.equal(selectReferences(data, { vehicle: '6AA-GB7', year: '2020', market: 'other' }).references.length, 0);
+  // 693 lists one car itself, a Freed+ (GB7) built 2018-02-14. It can have been registered in 2019.
+  for (const [code, years] of [['GB7', [2018, 2019]], ['GB8', []]]) for (const year of [2017, 2018, 2019, 2020]) {
+    const { notices } = select(code, year).references.find(x => x.id === entry);
+    assert.equal(Boolean(notices.find(n => n.id === '改-693').spare), !years.includes(year), code + '/' + year);
+  }
   // A car built before July 2018 can only have 693. The first point has to be right for it as well, because it is the one that everybody sees.
   for (const [lang, name, rest, ...patterns] of [
-    ['en', /改-693 \(filed 2024-06-13\)/, /for other cars or build dates: 改-683, 改-684, 改-661, 改-662\n/, /look for improvement measure 683 .* and for 693\./,
+    ['en', /改-693 \(filed 2024-06-13, only if an affected part was fitted later\)/, /for other cars or build dates: 改-683, 改-684, 改-661, 改-662\n/, /look for improvement measure 683 .* and for 693\./,
       /Of these measures, a car built before July 2018 can only have 693, which is about spare parts fitted later\. If the simulator has been replaced since November 2018, have a dealer check its serial number, even if the lookup shows nothing\./],
-    ['ja', /改-693（2024年6月13日届出）/, /別の車や製造時期が対象）: 改-683, 改-684, 改-661, 改-662\n/, /改善対策683（アコードCV3では684）と693を探す。/,
+    ['ja', /改-693（2024年6月13日届出、該当の部品が後から付いた車だけ）/, /別の車や製造時期が対象）: 改-683, 改-684, 改-661, 改-662\n/, /改善対策683（アコードCV3では684）と693を探す。/,
       /修理は683で、661やソフトの追加ではない。この中で2018年6月までの車に関係するのは693だけ。2018年11月以降にこの部品を替えた車は、検索に出なくても部品の製造番号を販売店で調べてもらう。/]]) {
     const brief = makeBrief(data, { vehicle: 'DAA-GP5', year: '2014', market: 'Japan', task: 'buy', lang }, options);
     for (const text of [brief.text, brief.worksheetText, brief.question]) {
@@ -1062,7 +1071,8 @@ test('Subaru recall 5910 (belt tensioner of e-BOXER cars) follows the type codes
   const both = list => list.filter(id => [pump, entry].includes(id));
   for (const code of ['5AA-SKE', '5AA-GTE']) {
     for (const year of [2018, 2019, 2020]) {
-      assert.deepEqual(both(ids(code, year)), [entry, pump], code + '/' + year);
+      // The rows of 5910 begin in June 2020. An older car can only have got an affected tensioner later.
+      assert.deepEqual(both(ids(code, year)), year < 2020 ? [pump, entry] : [entry, pump], code + '/' + year);
       assert.equal(place(select(code, year), pump), rowYears(2018, 2019, year), code + '/' + year);
     }
     assert.deepEqual(both(ids(code, 2021)), [entry], code);
@@ -1128,9 +1138,10 @@ test('Subaru recall 4612 (PCV valve) joins the Forester SKE and XV GTE for 2018 
       assert.equal(place(select(vehicle, year), entry), rowYears(2018, 2018, year), vehicle + '/' + year);
     }
   }
-  // A 2018 car is in all four recalls of its type. Those that can stop the engine come first, the newest of them at the top.
+  // Three recalls list cars of 2018, and 5910 those that may have got an affected tensioner later. The recalls that can stop the engine
+  // come first, the newest of them at the top and 5910 behind them.
   assert.deepEqual(select('5AA-SKE', 2018).references.map(x => x.id).filter(id => id.startsWith('subaru-')),
-    ['subaru-e-boxer-belt-tensioner', 'subaru-low-pressure-fuel-pump', entry, 'subaru-forester-ske-xv-gte-rear-stabilizer-bolts']);
+    ['subaru-low-pressure-fuel-pump', entry, 'subaru-e-boxer-belt-tensioner', 'subaru-forester-ske-xv-gte-rear-stabilizer-bolts']);
   assert.equal(select('5AA-GTE', 2018, 'other').references.length, 0);
   const en = makeBrief(data, { vehicle: '5AA-GTE', year: '2018', market: 'Japan', task: 'buy' }, options);
   for (const text of [/Notice IDs: 4612/, /filed 2019-11-28/, /Enter the chassis number in Subaru's recall lookup and look for recall 4612/,
@@ -1369,7 +1380,8 @@ test('recall 5376 (rear spoiler bolts) stays with the BRZ of every year, because
   for (const year of [2012, 2013, 2018]) assert.ok(!attached('DBA-ZN6', year), String(year));
   for (const name of ['CBA-GVB', 'CBA-VAB', 'DBA-VAG', '3BA-VAG', 'WRX', 'Impreza']) assert.equal(resolveProfile(data, name), null, 'must not guess: ' + name);
   const brief = (year, lang) => makeBrief(data, { vehicle: 'BRZ', year, market: 'Japan', task: 'buy', lang }, options).text;
-  for (const text of [/Notice IDs: 5376 \(filed 2023-10-12\)/, /look at the back of the BRZ/, /a BRZ of any year can have one/, /777 dry-carbon spoilers were shipped as parts/,
+  // A BRZ of 2014 can be one of the 141 listed cars, one of 2017 can only have such a part.
+  for (const text of [/Notice IDs: 5376 \(filed 2023-10-12, only if an affected part was fitted later\)/, /look at the back of the BRZ/, /a BRZ of any year can have one/, /777 dry-carbon spoilers were shipped as parts/,
     /yellow paint on the bracket that holds the rear spoiler/]) assert.match(brief('2017', 'en'), text);
   for (const text of [/届出番号: 5376（2023年10月12日届出）/, /どの年に作られたBRZにも付いている可能性がある/, /ボルトを締め直しただけの記録は、証拠にならない/]) assert.match(brief('2014', 'ja'), text);
 });
@@ -1402,7 +1414,8 @@ test('the fuel pump recalls of the 80 series tell petrol cars from hybrids and n
   for (const text of [/Notice IDs: 5404 \(filed 2023-11-02\), 4830 \(2020-10-28\)\n/, /Other notices in this entry, for other cars or build dates: 4683\n/,
     /A record for 4830 does not show whether 5404 still applies to a petrol car/, /was replaced from June 2017 on, ask for the invoice.+ 23220-37221 and 23220-37200, so look for them on the invoice/,
     /the paint does not tell which of them was done/, /5404 and 4830 name the Noah \(ノア\), but neither the Voxy nor the Esquire/, /can also mean recall 4567/]) assert.match(brief('DBA-ZRR80W', '2018', 'en'), text);
-  for (const text of [/届出番号: 5404（2023年11月2日届出）、4683（2020年3月4日）\n/, /4830の記録があっても5404の対象かどうかは分からない/, /ハイフンの後の1桁目の下/,
+  // The rows of 5404 begin in 2017. A petrol car of 2014 is in 4683, and in 5404 only with a replacement pump.
+  for (const text of [/届出番号: 5404（2023年11月2日届出、該当の部品が後から付いた車だけ）、4683（2020年3月4日）\n/, /4830の記録があっても5404の対象かどうかは分からない/, /ハイフンの後の1桁目の下/,
     /5404と4830の通称名に「ノア」はあるが、「ヴォクシー」も「エスクァイア」も出てこない/, /4567のことかもしれない/]) assert.match(brief('ZRR85G', '2014', 'ja'), text);
 });
 test('Toyota recall 4567 reaches the hybrid 80 series from 2013, and the petrol cars only for the front seats', () => {
@@ -1467,7 +1480,7 @@ test('the brake actuator campaign of 2025 reaches the hybrids of the Aqua, the 8
     for (const text of [/サービスキャンペーン（リコールではありません）/, /2025年6月20日に始まった「サービスキャンペーン」を探す/, /修理完了の証明ではない/, /警告灯がついていなければ販売店への連絡は要らない/]) assert.match(brief(vehicle, 'ja'), text);
   }
 });
-test('the 80 series has an entry for each of the seven notices that the ministry lists for its codes, newest first, and the campaign last', () => {
+test('the 80 series has an entry for each of the seven notices that the ministry lists for its codes, newest first, then the campaign', () => {
   // Search of 2026-12-23 for each code: 5404, 4966, 4830, 4683, 4625, 4567 and 4185, and no improvement measure. The search has no service campaigns.
   const data = only('toyota-voxy-noah-esquire-80-fuel-pump', 'toyota-aqua-voxy-sienta-hybrid-power-module', 'toyota-voxy-noah-esquire-80-rear-seat-belts',
     'toyota-voxy-noah-esquire-80-hybrid-pump-front-seats', 'toyota-voxy-noah-sienta-prius-airbag-sensors', 'toyota-aqua-nhp10-brake-actuator');
@@ -1477,7 +1490,9 @@ test('the 80 series has an entry for each of the seven notices that the ministry
   assert.deepEqual(ids({ vehicle: 'ZRR80W', year: '2018' }), ['5404+4830', '4567']);
   assert.deepEqual(ids({ vehicle: 'ZWR80G', year: '2018' }), ['5404+4830', '4567', 'service_campaign']);
   assert.deepEqual(ids({ vehicle: 'ZWR80G', year: '2020' }), ['5404', 'service_campaign']);
-  assert.deepEqual(ids({ vehicle: 'ZWR80G', year: '2021' }), ['5404', '4966', 'service_campaign']);
+  // Of 2016 and 2021, 5404 has only cars that may have got an affected replacement pump, so it comes last.
+  assert.deepEqual(ids({ vehicle: 'ZWR80G', year: '2016' }), ['4567', '4185', 'service_campaign', '5404']);
+  assert.deepEqual(ids({ vehicle: 'ZWR80G', year: '2021' }), ['4966', 'service_campaign', '5404']);
 });
 test('the entries for the 80 series, the Sienta, the hybrids and the BRZ say that repairs since April 2026 leave no paint', () => {
   // Since 2026-04-01 the word 実施済 in the maker's lookup is the mark, for older recalls too. Without it, a missing mark looks like an open recall.
@@ -1742,10 +1757,12 @@ test('references whose rows cover only some codes or years are left out for the 
   // 5823 has no Fit GK6 row.
   assert.deepEqual(ids({ vehicle: 'DBA-GK6', year: '2018' }).attached, ['honda-fit-gk-gp-fuel-pump']);
   assert.deepEqual(ids({ vehicle: 'DBA-GK5', year: '2018' }).attached, [rework, 'honda-fit-gk-gp-fuel-pump']);
-  // Valve springs (4361) are 2012-2013 builds; 5434 also covers older cars with a replacement pump.
+  // Valve springs (4361) are 2012-2013 builds; 5434 also covers older cars with a replacement pump, but then it comes last.
   assert.deepEqual(ids({ vehicle: 'DBA-ZN6', year: '2018' }).attached, ['subaru-low-pressure-fuel-pump']);
-  assert.deepEqual(ids({ vehicle: 'DBA-ZC6', year: '2012' }).attached, ['subaru-low-pressure-fuel-pump', 'subaru-brz-zc6-rear-spoiler-bolts', 'toyota-86-subaru-brz-valve-spring']);
-  assert.deepEqual(ids({ vehicle: 'DBA-ZC6', year: '2015' }).attached, ['subaru-low-pressure-fuel-pump', 'subaru-brz-zc6-rear-spoiler-bolts']);
+  assert.deepEqual(ids({ vehicle: 'DBA-ZN6', year: '2012' }).attached, ['toyota-86-subaru-brz-valve-spring', 'subaru-low-pressure-fuel-pump']);
+  assert.deepEqual(ids({ vehicle: 'DBA-ZC6', year: '2012' }).attached, ['toyota-86-subaru-brz-valve-spring', 'subaru-low-pressure-fuel-pump', 'subaru-brz-zc6-rear-spoiler-bolts']);
+  assert.deepEqual(ids({ vehicle: 'DBA-ZC6', year: '2015' }).attached, ['subaru-brz-zc6-rear-spoiler-bolts', 'subaru-low-pressure-fuel-pump']);
+  assert.deepEqual(ids({ vehicle: 'DBA-ZC6', year: '2017' }).attached, ['subaru-low-pressure-fuel-pump', 'subaru-brz-zc6-rear-spoiler-bolts']);
   // Spacia MK54S: 5635 and 5491 are 2024 builds only; 5843 runs 2023-2025.
   assert.deepEqual(ids({ vehicle: '4AA-MK54S', year: '2023' }).attached, ['suzuki-spacia-hustler-crank-pulley-bolt']);
   assert.equal(ids({ vehicle: '4AA-MK54S', year: '2024' }).attached.length, 3);
