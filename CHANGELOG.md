@@ -174,6 +174,7 @@ invalidates existing links or skill usage patterns.
 - Link the Skill Authoring Guide directly from the Japanese documentation index (`docs/ja/README.md`) and say that it is English only. Before, the index only pointed at the English documentation index for it. The guide itself is unchanged and still has no Japanese version.
 
 ### Fixed
+- Honda fuel pump recalls 5823 and 5667, English entries: the numbers of cars without a profile, 592 and 10,144, are vehicles. The text called them rows of the notice.
 - `scripts/package_skills.py`: `--help` shows the help, and a mistyped option is refused. Before, both made a folder with that name and wrote 20 ZIPs into it. The output folder stays the first argument.
 - Long model codes in a title, such as ZVW50/ZVW51/ZVW55, no longer make a page wider than the screen of a phone.
 - Toyota 86 ZN6: an 86 built in 2014, 2015 or 2016 now gets recall 5434 (low-pressure fuel pump). The profile had a gap for these years, because no row of recalls 4361 and 5434 lists builds between July 2013 and July 2017, and such a car got nothing at all. It was built in those years too, and recall 5434 also covers older cars fitted with a replacement pump. The profile now has one range, 2012 to 2019, like the BRZ, and the recall watch reports a new notice about 86s built in between as a match.
