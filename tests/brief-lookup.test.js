@@ -111,6 +111,10 @@ test('nobody is asked to hand the chassis number to an AI', () => {
       assert.ok(!worksheetText.includes(words), 'an instruction for the assistant does not belong into the checklist');
     }
   }
+  // In Japan only the maker looks up a single car. The ministry's search does not take a chassis number, but NHTSA in the USA does.
+  for (const [lang, authority] of [['en', /page of the maker or the authority/], ['ja', /メーカーや公的機関の検索ページ/]]) {
+    for (const [market, named] of [['Japan', false], ['unknown', false], ['other', true]]) assert.equal(authority.test(brief({ vehicle: 'nbox', market }, lang).text), named, `${lang} ${market}`);
+  }
   // Nothing of the car goes into the address of a lookup.
   const link = typed('ホンダ フィット', 'ja', { customCode: 'GK3', code: 'GK3-1234567', context: 'GK3-1234567' }).lookup.links[0].url;
   assert.equal(link, makers.Honda.url);

@@ -56,6 +56,24 @@ for (const lang of ['en', 'ja']) test(`${lang}: for every car, code and year the
   }
 });
 
+// Two AI models answered eight of these questions. 12 of the 16 answers were longer than about three screens of a phone, and one let a car whose
+// brakes failed now and then go “only short distances”. So the question says what comes first, how long the answer may be, and what a dangerous
+// symptom means.
+test('the AI is told to answer first and briefly, and not to let a dangerous car drive', () => {
+  const heading = { en: '\n## Instructions for the assistant\n', ja: '\n## AIへの依頼\n' };
+  const rules = {
+    en: [/dangerous, say not to drive even a short way but to have the car towed\./, /\nIn the first three lines, answer the concern and say what to do now, any danger first\. .* At most 300 words\.$/],
+    ja: [/危険な症状なら、短い距離でも運転せずレッカーを呼ぶよう伝えてください。/, /\n最初の3行で、相談への答えと今することを書いてください（危険があれば先に）。.*全体は800字までにしてください。$/],
+  };
+  for (const lang of ['en', 'ja']) for (const { id: task } of data.workflows) {
+    for (const car of [{ vehicle: 'nbox' }, { vehicle: 'other', vehicleName: 'Toyota Corolla', chosen: false, market: 'other' }]) {
+      const { question, text, worksheetText } = brief({ ...car, task, lang });
+      for (const whole of [question, text]) for (const rule of rules[lang]) assert.match(whole.split(heading[lang])[1].split('\n\n## ')[0], rule, `${lang} ${task}`);
+      for (const rule of rules[lang]) assert.doesNotMatch(worksheetText, rule, 'the checklist is for people');
+    }
+  }
+});
+
 test('the codes and years stand for the scope, as on the page of the car', () => {
   for (const { id } of data.profiles) for (const lang of ['en', 'ja']) {
     const ja = lang === 'ja', and = ja ? '・' : ', ', { question } = brief({ vehicle: id, lang });
