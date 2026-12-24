@@ -43,7 +43,7 @@
 
 ```text
 試乗中、冷間時だけ2速から3速への変速でためらいがあり、暖まると
-スムーズになりました。2013年式日産車のCVTですが、どの程度警戒すべきですか?
+スムーズになりました。2013年式のアテンザ(6速AT)です。どの程度警戒すべきですか?
 ```
 
 ```text
@@ -61,7 +61,7 @@
 
 車種別の確認には[資料の選び方](../../docs/model-reference-routing.ja.md)に従って、型式・製造年・仕向けに合う資料を参照します。[チェックリストを作るページ](../../tools/vehicle-brief.ja.html)でも質問文を作れます。資料の一致だけで故障・対象・対策完了を断定しません。
 
-**スキル単体で導入した場合：** 上の相対リンク先やデータがなく、Webページを開ける場合は、[車種別のリコール](https://shoka-jp.github.io/automotive-ai-skills/cars/README.ja.html)からその車のページを開き、そこからリンクしている資料の全文を読みます。合わせ方は[オンラインの資料の選び方](https://shoka-jp.github.io/automotive-ai-skills/docs/model-reference-routing.ja.html)にあります。日本で販売された車で、一覧にないものは、[メーカーのリコール対象検索](https://shoka-jp.github.io/automotive-ai-skills/docs/recall-lookups.ja.html)から公式ページへ案内し、車台番号は利用者がそこに入力します。[チェックリストを作るページ](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.ja.html)はブラウザーでしか動かないので、利用者に案内します。型式・製造年・元の仕向けを確認し、資料全文と現在の公式情報を読みます。資料にアクセスできない場合や一致しない場合は車種別根拠が得られないと伝え、一般的な案内にとどめます。一致は診断・リコール対象・対策完了の証明ではありません。
+**スキル単体で導入した場合：** 上の相対リンク先やデータがなく、Webページを開ける場合は、[車種別のリコール](https://shoka-jp.github.io/automotive-ai-skills/cars/README.ja.html)からその車のページを開き、そこからリンクしている資料の全文を読みます。合わせ方は[オンラインの資料の選び方](https://shoka-jp.github.io/automotive-ai-skills/docs/model-reference-routing.ja.html)にあります。日本で販売された車で、一覧にないものは、[メーカーのリコール対象検索](https://shoka-jp.github.io/automotive-ai-skills/docs/recall-lookups.ja.html)から公式ページへ案内し、車台番号は利用者がそこに入力します。[チェックリストを作るページ](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.ja.html)はブラウザーでしか動かないので、利用者に案内します。型式・製造年・元の仕向けを確認し、資料全文と現在の公式情報を読みます。資料にアクセスできない場合や一致しない場合は車種別根拠が得られないと伝え、一般的な案内にとどめます。その場合も、日本で販売された車なら、利用者が自分で調べられるように、車種別のリコールとメーカーのリコール対象検索のリンクを渡します。一致は診断・リコール対象・対策完了の証明ではありません。
 
 1. **売り手に連絡する前:** 出品情報を共有し、既知の問題、適正価格帯、事前に(遠隔で)聞くべき質問を確認します。
 2. **現車確認の前:** 車種特化チェックリストを作成してもらい、印刷またはスマホに保存します。

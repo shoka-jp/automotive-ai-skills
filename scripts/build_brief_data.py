@@ -34,6 +34,7 @@ KINDS = ('recall', 'improvement_measure', 'service_campaign', 'warranty_extensio
 # empty. A misspelled name must not pass: without its entry_windows, a recall would count for every code and build year.
 BOTH = {'en': str, 'ja': str}
 WINDOW = {'code': str, 'years': [int]}
+ROW = {**WINDOW, 'spare?': bool}  # of entry_windows
 FORMS = {
     'known-issues/index.yaml': {'schema_version': int, 'entries': [{
         'id': str, 'title': str, 'make': str, 'platform': str, 'models': str, 'years': (str, int), 'severity': str, 'tags': [str], 'files': BOTH,
@@ -44,7 +45,7 @@ FORMS = {
     'brief-workflows.yaml': {'schema_version': int, 'workflows': [{
         'id': str, 'skill': str, 'label': BOTH, 'request': BOTH, 'checks': {'en': [str], 'ja': [str]}}]},
 }
-NEEDS = {str: 'a text (in quotes if it looks like a number)', int: 'a whole number (without quotes)', list: 'a list', dict: 'fields with names'}
+NEEDS = {str: 'a text (in quotes if it looks like a number)', int: 'a whole number (without quotes)', bool: 'true or false', list: 'a list', dict: 'fields with names'}
 
 
 class Reader(yaml.SafeLoader):
@@ -142,9 +143,11 @@ def check_entry_windows(profile, index):
         assert isinstance(rows, list), f'{pid}/{key}: needs a list of windows, because it has no more than one notice'
         assert rows, f'{pid}/{key}: needs at least one window'
         for row in rows:
-            check_form(row, WINDOW, f'{pid}/{key}: a window')
+            check_form(row, ROW, f'{pid}/{key}: a window')
             check_years(row, f'{pid}/{key}')
             assert any(inside(row, variant) for variant in profile['variants']), f'{pid}/{key}: {row} is outside the profile variants'
+        assert not all(row.get('spare') for row in rows), (
+            f'{pid}/{key}: every window has spare, but the cars that a notice lists need one without it, also if an earlier recall fitted the part')
         windows[key] = rows
 
     def applies(key, code, year):
@@ -178,12 +181,12 @@ def check_heading(heading, makers, name):
 def bundle_windows(profile):
     """In the bundle entry_windows stays a plain list for every reference, as its readers know it.
     For a reference with several notices this list covers all of them, and notice_windows has the
-    windows of each number."""
+    windows of each number, also which of them are there for spare parts."""
     windows, notices = {}, {}
     for key, rows in (profile.get('entry_windows') or {}).items():
         if isinstance(rows, dict):
             notices[key] = {str(number): own for number, own in rows.items()}
-            every = [row for own in rows.values() for row in own]
+            every = [{'code': row['code'], 'years': row['years']} for own in rows.values() for row in own]
             rows = []
             for row in sorted(every, key=lambda r: r['years'][0] - r['years'][1]):  # the longest first
                 if not any(inside(row, longer) for longer in rows):

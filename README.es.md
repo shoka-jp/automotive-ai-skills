@@ -13,63 +13,65 @@ La lista de comprobación sirve para cualquier coche: eliges el vehículo y obti
 
 [English](./README.md) | [日本語](./README.ja.md) | **Español**
 
-**¿Buscas las llamadas a revisión de un coche del mercado japonés?** [Llamadas a revisión por coche (en inglés)](https://shoka-jp.github.io/automotive-ai-skills/cars/): una página para cada coche revisado, con los avisos, los años de fabricación que cubren y lo primero que comprobar antes de comprar.
+**¿Buscas las llamadas a revisión (recall) de un coche del mercado japonés?** [Llamadas a revisión por coche (en inglés)](https://shoka-jp.github.io/automotive-ai-skills/cars/): una página para cada coche revisado, con los avisos, los años de fabricación que cubren y lo primero que hay que comprobar antes de comprar.
 
 ## Descripción general
 
-Una colección de código abierto de **habilidades de IA para diagnóstico, mantenimiento, reparación, personalización y propiedad de vehículos** — tanto para principiantes como para mecánicos experimentados.
+Una colección de código abierto de **habilidades de IA para el diagnóstico, el mantenimiento, la reparación, la personalización y el uso de vehículos**, tanto para principiantes como para mecánicos experimentados.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/shoka-jp/automotive-ai-skills/blob/main/LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](./CONTRIBUTING.md)
 [![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-2.1-4baaaa.svg)](./CODE_OF_CONDUCT.md)
 [![CI](https://github.com/shoka-jp/automotive-ai-skills/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/shoka-jp/automotive-ai-skills/actions/workflows/ci.yml)
 
-Los modelos de lenguaje son genuinamente útiles en el taller — pero solo cuando se les consulta con estructura, contexto y conciencia de sus límites. Este repositorio empaqueta esa estructura como **habilidades**: marcos de prompts, flujos de trabajo y salvaguardas que convierten un asistente de IA de propósito general en un ayudante automotriz especializado.
+Los modelos de lenguaje son realmente útiles en el taller, pero solo cuando se les consulta con estructura, con contexto y sin olvidar sus límites. Este repositorio empaqueta esa estructura como **habilidades**: marcos de prompts, flujos de trabajo y salvaguardas que convierten un asistente de IA de propósito general en un ayudante automotriz especializado.
 
 Cada habilidad define:
 
 - **Qué puede hacer** (capacidades, con limitaciones honestas)
-- **Cómo usarla** (flujo de trabajo recomendado y contexto a proporcionar)
+- **Cómo usarla** (flujo de trabajo recomendado y contexto que hay que dar)
 - **Prompts de ejemplo listos para usar**, que puedes copiar y adaptar
 
 Las habilidades son **independientes de la plataforma**: funcionan con Claude, ChatGPT, modelos locales o cualquier asistente de IA capaz. No requieren instalación ni código. Si estás comparando con otras colecciones de habilidades para automoción, consulta [en qué se diferencia esta](./docs/alternatives.es.md).
 
 ## Habilidades (20)
 
-Las 20 habilidades están **disponibles en español** — sigue los enlaces de la columna derecha.
+Las 20 habilidades están **disponibles en español**: sigue los enlaces de la columna derecha.
 
 | Habilidad | Qué hace | ES |
 |---|---|---|
 | 🔧 [Mechanic Assistant](./skills/mechanic-assistant/) | Procedimientos de reparación, pares de apriete, herramientas | [✔](./skills/mechanic-assistant/README.es.md) |
-| 🔌 [OBD-II Diagnostic Assistant](./skills/obd2-diagnostic-assistant/) | Interpretación de códigos de falla, freeze frame y datos en vivo | [✔](./skills/obd2-diagnostic-assistant/README.es.md) |
+| 🔌 [OBD-II Diagnostic Assistant](./skills/obd2-diagnostic-assistant/) | Interpretación de códigos de avería, datos congelados (freeze frame) y datos en vivo | [✔](./skills/obd2-diagnostic-assistant/README.es.md) |
 | 📅 [Vehicle Maintenance Planner](./skills/vehicle-maintenance-planner/) | Planes de mantenimiento preventivo personalizados | [✔](./skills/vehicle-maintenance-planner/README.es.md) |
 | 🔍 [Used Car Inspector](./skills/used-car-inspector/) | Listas de inspección precompra y apoyo en la negociación | [✔](./skills/used-car-inspector/README.es.md) |
 | 🩺 [Vehicle Troubleshooting](./skills/vehicle-troubleshooting/) | Diagnóstico por síntomas: ruidos, fugas, vibraciones | [✔](./skills/vehicle-troubleshooting/README.es.md) |
 | 🏁 [Vehicle Customization Advisor](./skills/vehicle-customization-advisor/) | Planificación de modificaciones, cálculos de compatibilidad | [✔](./skills/vehicle-customization-advisor/README.es.md) |
 | ⚡ [EV Assistant](./skills/ev-assistant/) | Carga, salud de la batería, autonomía, mantenimiento de VE | [✔](./skills/ev-assistant/README.es.md) |
 | 🏍️ [Motorcycle Mechanic](./skills/motorcycle-mechanic/) | Mantenimiento de motocicletas, carburadores, válvulas | [✔](./skills/motorcycle-mechanic/README.es.md) |
-| 🛢️ [Diesel Specialist](./skills/diesel-specialist/) | Common rail, DPF/EGR/SCR (AdBlue), calentadores | [✔](./skills/diesel-specialist/README.es.md) |
+| 🛢️ [Diesel Specialist](./skills/diesel-specialist/) | Common rail, DPF/EGR/SCR (AdBlue), calentadores (bujías de precalentamiento) | [✔](./skills/diesel-specialist/README.es.md) |
 | 🕰️ [Classic Car Restorer](./skills/classic-car-restorer/) | Encendido por platinos, carburadores, óxido, piezas descatalogadas | [✔](./skills/classic-car-restorer/README.es.md) |
 | 🚛 [Fleet Manager](./skills/fleet-manager/) | Gestión de flotas: calendarios, costes, tiempo de inactividad | [✔](./skills/fleet-manager/README.es.md) |
 | 🛞 [Tire & Wheel Advisor](./skills/tire-wheel-advisor/) | Cálculo de medidas, estrategia estacional, desgaste, TPMS | [✔](./skills/tire-wheel-advisor/README.es.md) |
-| 🚚 [Commercial Vehicle & Truck Assistant](./skills/commercial-vehicle-assistant/) | Frenos neumáticos, inspección previa al viaje, sujeción de carga | [✔](./skills/commercial-vehicle-assistant/README.es.md) |
+| 🚚 [Commercial Vehicle & Truck Assistant](./skills/commercial-vehicle-assistant/) | Frenos neumáticos (de aire), inspección previa al viaje, sujeción de carga | [✔](./skills/commercial-vehicle-assistant/README.es.md) |
 | 🎨 [Body & Paint Assistant](./skills/body-paint-assistant/) | Evaluación de golpes y arañazos, pintura, límites del bricolaje | [✔](./skills/body-paint-assistant/README.es.md) |
-| 🪝 [Towing & Trailer Advisor](./skills/towing-trailer-advisor/) | Enganches, peso en punta, cableado y frenos de remolque | [✔](./skills/towing-trailer-advisor/README.es.md) |
-| 🔊 [Car Audio & Electronics Assistant](./skills/car-audio-electronics/) | Radios, amplificadores, dash cams, disciplina de cableado 12V | [✔](./skills/car-audio-electronics/README.es.md) |
+| 🪝 [Towing & Trailer Advisor](./skills/towing-trailer-advisor/) | Enganches, carga sobre la bola, cableado y frenos de remolque, prevención del serpenteo | [✔](./skills/towing-trailer-advisor/README.es.md) |
+| 🔊 [Car Audio & Electronics Assistant](./skills/car-audio-electronics/) | Radios, amplificadores, dash cams, cableado de 12 V bien hecho, límites del bus CAN | [✔](./skills/car-audio-electronics/README.es.md) |
 | 📝 [Service Intake Assistant](./skills/service-intake-assistant/) | Recepción de síntomas, registro de evidencias y comunicación con el taller | [✔](./skills/service-intake-assistant/README.es.md) |
 | 🧾 [Repair Estimate Reviewer](./skills/repair-estimate-reviewer/) | Comparación del alcance, las evidencias y los cálculos de presupuestos de reparación | [✔](./skills/repair-estimate-reviewer/README.es.md) |
 | 🏷️ [Used Car Listing Assistant](./skills/used-car-listing-assistant/) | Anuncios de vehículos usados con datos documentados, estado y desglose de precio | [✔](./skills/used-car-listing-assistant/README.es.md) |
-| 📣 [Vehicle Recall Checker](./skills/vehicle-recall-checker/) | Consultas oficiales de campañas, aplicabilidad al vehículo y pruebas de reparación | [✔](./skills/vehicle-recall-checker/README.es.md) |
+| 📣 [Vehicle Recall Checker](./skills/vehicle-recall-checker/) | Consultas oficiales de llamadas a revisión, aplicabilidad al vehículo y comprobantes de la reparación | [✔](./skills/vehicle-recall-checker/README.es.md) |
 
 ## Uso
 
 1. **Elige la habilidad** que corresponda a tu situación.
-2. **Lee su flujo de trabajo recomendado** — cada habilidad indica qué contexto reunir (datos del vehículo, síntomas, mediciones).
+2. **Lee su flujo de trabajo recomendado:** cada habilidad indica qué contexto reunir (datos del vehículo, síntomas, mediciones).
 3. **Copia un prompt de ejemplo** y adáptalo con los datos de tu vehículo. Puedes escribir en español: las habilidades definen la *estructura* de la conversación, no el idioma.
-4. **Trabaja de forma iterativa.** Informa los resultados; los flujos están diseñados como conversaciones, no como preguntas únicas.
-5. **Respeta la sección de limitaciones.** Verifica las especificaciones críticas de seguridad contra la documentación de fábrica y deriva los trabajos de alto riesgo a profesionales.
+4. **Trabaja de forma iterativa.** Cuenta lo que encuentras; los flujos están diseñados como conversaciones, no como preguntas únicas.
+5. **Respeta la sección de limitaciones.** Verifica las especificaciones críticas para la seguridad en la documentación de fábrica y deja los trabajos de alto riesgo a profesionales.
 
-Para un asistente dedicado, pega el README de una habilidad en las instrucciones de un Proyecto de Claude o un GPT personalizado — ver [`integrations/`](./integrations/). La guía [Primeros pasos](./docs/getting-started.es.md) explica estos pasos con más detalle, incluida la plantilla de datos del vehículo.
+Para un asistente dedicado, pega el README de una habilidad en las instrucciones de un Proyecto de Claude o un GPT personalizado; consulta [`integrations/`](./integrations/) (en inglés). La guía [Primeros pasos](./docs/getting-started.es.md) explica estos pasos con más detalle, incluida la plantilla de datos del vehículo.
+
+**Claude Code:** el repositorio es un catálogo de plugins. Dentro de Claude Code, escribe `/plugin marketplace add shoka-jp/automotive-ai-skills` y después `/plugin install automotive-ai-skills@automotive-ai-skills`. Se instalan las 20 habilidades y se activan solas cuando haces una pregunta sobre un vehículo.
 
 **Claude.ai y Claude Desktop:** cada [versión publicada](https://github.com/shoka-jp/automotive-ai-skills/releases/latest) desde la v1.6.0 incluye un ZIP por habilidad (por ejemplo `obd2-diagnostic-assistant.zip`) con sus instrucciones y sus guías en inglés, japonés y español. Descárgalo y súbelo en la configuración de Skills de Claude (**Settings → Capabilities**, o **Customize → Skills** en versiones recientes); las Skills necesitan la ejecución de código activada. También puedes generar todos los ZIP con `python scripts/package_skills.py`.
 
@@ -83,23 +85,23 @@ node scripts/vehicle_brief.mjs --vehicle JF3 --market Japan --year 2019 --format
 
 `--omit-notes` sustituye el historial y la consulta por marcas de omisión explícitas; los datos del vehículo se mantienen. Sin `--format`, la salida sigue siendo un prompt para IA. La salida del programa solo se genera en inglés o japonés, y no es una inspección ni una comprobación de si un vehículo está afectado por una llamada a revisión. [Opciones y ejemplos de la CLI](./docs/vehicle-brief-cli.es.md). Es la versión de terminal de la [lista de comprobación](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html) del navegador, disponible en inglés y japonés.
 
-## Leer tu coche real: obd2-mcp 🔌
+## Leer los datos de tu coche: obd2-mcp 🔌
 
-Estas habilidades son la capa de *conocimiento*. El proyecto hermano [**obd2-mcp**](https://github.com/shoka-jp/obd2-mcp) es la capa de *herramientas*: un servidor MCP que permite a la IA leer códigos de falla, datos en vivo y freeze frame de tu coche mediante un adaptador ELM327 económico. Incluye un vehículo simulado, así que puedes probarlo sin hardware.
+Estas habilidades son la capa de *conocimiento*. El proyecto hermano [**obd2-mcp**](https://github.com/shoka-jp/obd2-mcp) es la capa de *herramientas*: un servidor MCP que permite a la IA leer códigos de avería, datos en vivo y datos congelados de tu coche mediante un adaptador ELM327 económico. Incluye un vehículo simulado, así que puedes probarlo sin hardware.
 
 **Claude Desktop:** descarga el archivo `.mcpb` de la [última versión de obd2-mcp](https://github.com/shoka-jp/obd2-mcp/releases/latest) y ábrelo. **Otros clientes MCP:** [elige cómo empezar](https://github.com/shoka-jp/obd2-mcp#choose-how-to-start): registra el paquete publicado con `npx` (sin Git) o compílalo desde el código fuente. Su prompt guiado `check_engine_light` combina bien con el [Asistente de diagnóstico OBD-II](./skills/obd2-diagnostic-assistant/README.es.md), y `used_car_check` con el [Inspector de coches usados](./skills/used-car-inspector/README.es.md).
 
-**Con un coche real:** conecta el adaptador, pon el contacto y pide a Claude que se conecte; no hace falta saber el nombre del puerto. No todos los adaptadores funcionan en un ordenador (los que solo usan Bluetooth LE no), así que consulta antes [qué tipo comprar](https://github.com/shoka-jp/obd2-mcp/blob/main/docs/adapters.es.md) (guía breve en español).
+**Con un coche real:** conecta el adaptador, pon el contacto (encendido en ON) y pide a Claude que se conecte; no hace falta saber el nombre del puerto. No todos los adaptadores funcionan en un ordenador o computadora (los que solo usan Bluetooth LE no), así que consulta antes [qué tipo comprar](https://github.com/shoka-jp/obd2-mcp/blob/main/docs/adapters.es.md) (guía breve en español).
 
 Las guías breves en español de obd2-mcp (vehículo simulado, adaptadores, problemas de conexión y revisión de un coche de segunda mano) están reunidas en su [índice en español](https://github.com/shoka-jp/obd2-mcp/blob/main/docs/README.es.md); el resto de la documentación de obd2-mcp está en inglés y japonés.
 
 ## Aviso de seguridad
 
-Estas habilidades ofrecen información general, **no asesoramiento profesional**. Verifica siempre pares de apriete, capacidades y holguras contra el manual de fábrica. Frenos, dirección, airbags (SRS), sistemas de combustible y sistemas de alto voltaje de VE son territorio profesional en caso de duda. Consulta el [aviso completo](./docs/safety-disclaimer.es.md).
+Estas habilidades ofrecen información general, **no asesoramiento profesional**. Los trabajos en un vehículo afectan a sistemas críticos para la seguridad. Verifica siempre los pares de apriete (torque), las capacidades y las holguras en el manual de fábrica y, en caso de duda, deja los trabajos de frenos, dirección, airbags (SRS), sistema de combustible y alto voltaje a profesionales cualificados. Consulta el [aviso completo](./docs/safety-disclaimer.es.md).
 
 ## Estado de la traducción
 
-Las 20 habilidades están traducidas al español (ver la tabla), además de en **inglés y japonés**. Las páginas de documentación que tienen versión en español están reunidas en el [índice en español](./docs/README.es.md). Las correcciones y mejoras de las traducciones son bienvenidas — consulta [CONTRIBUTING.md](./CONTRIBUTING.md) y abre un issue para coordinar.
+Las 20 habilidades están traducidas al español (ver la tabla), además de en **inglés y japonés**. Las páginas de documentación que tienen versión en español están reunidas en el [índice en español](./docs/README.es.md). El texto en español no ha sido revisado por un hablante nativo. Las correcciones y mejoras de las traducciones son bienvenidas: consulta [CONTRIBUTING.md](./CONTRIBUTING.md) y la [lista de términos](./docs/spanish-terms.md) (en inglés) y abre un issue para coordinar.
 
 ## Apoya el proyecto
 

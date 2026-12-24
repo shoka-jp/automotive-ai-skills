@@ -30,7 +30,7 @@ Genuinely common at high mileage — a defining trait of the SOHC EJ25 era. Many
 ## Fix and cost
 
 - **Repair:** Head gaskets both sides with machined/checked heads and updated (typically MLS) gaskets; timing belt, water pump, and seals done in the same job because the labor overlaps almost entirely
-- **Typical cost:** USD 1,800–3,000 / JPY 25–45万円 at independent Subaru specialists, including the timing-belt-service overlap
+- **Typical cost:** USD 1,800–3,000 / JPY 250,000–450,000 at independent Subaru specialists, including the timing-belt-service overlap
 
 ## Buyer checklist
 

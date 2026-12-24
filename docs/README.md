@@ -10,6 +10,7 @@ Guides for getting the most out of the skills in this repository.
 | [FAQ](./faq.md) / [日本語](./faq.ja.md) / [Español](./faq.es.md) | Common questions about what skills are, how to use them, and contributing |
 | [Safety Disclaimer](./safety-disclaimer.md) / [日本語](./safety-disclaimer.ja.md) / [Español](./safety-disclaimer.es.md) | Read this before acting on any advice produced with these skills |
 | [Skill Authoring Guide](./skill-authoring-guide.md) | Required structure and quality bar for creating or changing skills |
+| [Words for the Spanish texts](./spanish-terms.md) | Car words that readers in Spain and in Latin America understand, for everybody who writes or corrects a Spanish page |
 
 ## 日本語ガイド / Japanese guides
 

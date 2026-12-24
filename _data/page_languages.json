@@ -130,6 +130,7 @@
  "docs/recall-watch": {"en": "/docs/recall-watch.html", "es": "/docs/recall-watch.es.html", "ja": "/docs/recall-watch.ja.html"},
  "docs/safety-disclaimer": {"en": "/docs/safety-disclaimer.html", "es": "/docs/safety-disclaimer.es.html", "ja": "/docs/safety-disclaimer.ja.html"},
  "docs/skill-authoring-guide": {"en": "/docs/skill-authoring-guide.html"},
+ "docs/spanish-terms": {"en": "/docs/spanish-terms.html"},
  "docs/try-obd2-mcp": {"en": "/docs/try-obd2-mcp.html", "es": "/docs/try-obd2-mcp.es.html", "ja": "/docs/try-obd2-mcp.ja.html"},
  "docs/vehicle-brief-cli": {"en": "/docs/vehicle-brief-cli.html", "es": "/docs/vehicle-brief-cli.es.html", "ja": "/docs/vehicle-brief-cli.ja.html"},
  "docs/vehicle-service-sources": {"en": "/docs/vehicle-service-sources.html", "es": "/docs/vehicle-service-sources.es.html"},

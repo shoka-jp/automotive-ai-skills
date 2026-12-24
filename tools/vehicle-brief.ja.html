@@ -20,6 +20,7 @@ langs: {en: /tools/vehicle-brief.html, ja: /tools/vehicle-brief.ja.html}
   <link rel="stylesheet" href="{{ '/assets/css/brief.css' | relative_url }}?v={{ site.github.build_revision | default: 'checklist-privacy-20261108' }}">
   <link rel="icon" type="image/svg+xml" href="{{ '/assets/automotive-ai-skills-logo.svg' | relative_url }}">
   {% include theme-init.html %}
+  <noscript><style>#not-working { animation: none; } main > div[class], #status { display: none; }</style></noscript>
 </head>
 <body>
 {% include site-header.html lang='ja' langs=page.langs %}
@@ -30,6 +31,7 @@ langs: {en: /tools/vehicle-brief.html, ja: /tools/vehicle-brief.ja.html}
         <h1 id="brief-title">チェックリストを作る</h1>
         <p class="lead">車種と目的を選ぶと、その車のリコールと、売主や整備工場に聞くことが1つにまとまります。ChatGPTやClaudeなどに貼り付ける質問文も作れます。一覧にない車でも使えます。</p>
         <div class="trust-row"><span>無料・会員登録なし</span><span>入力はこのページ内だけ</span><span>日本語・英語対応</span></div>
+        <p id="not-working" class="selection-note">今はチェックリストを作れません。JavaScriptがオフになっているか、通信が途切れたか、ブラウザーが古いようです。ページを再読み込みしても変わらないときは、<a href="{{ '/cars/README.ja.html' | relative_url }}">車種別のリコール</a>をご覧ください。リコールと確かめることを、JavaScriptなしで読めます。</p>
       </div>
       <div class="brief-spec"><strong>06</strong>目的別の質問<br>どの車でも使えます</div>
     </section>
@@ -44,13 +46,13 @@ langs: {en: /tools/vehicle-brief.html, ja: /tools/vehicle-brief.ja.html}
           <div class="field-pair">
             <div class="field" id="profile-code"><label for="code">型式 <span class="optional">任意</span></label><select id="code" name="code" aria-describedby="code-hint"></select><small id="code-hint">車検証の「型式」</small></div>
             <div class="field" id="custom-code" hidden><label for="customCode">型式 <span class="optional">任意</span></label><input id="customCode" name="customCode" maxlength="24" autocapitalize="characters" spellcheck="false" placeholder="例：ZVW30" aria-describedby="custom-code-hint"><small id="custom-code-hint">車検証の「型式」</small></div>
-            <div class="field"><label for="year">製造年 <span class="optional">任意</span></label><input id="year" name="year" type="number" inputmode="numeric" min="1900" max="2100" step="1" placeholder="2019" aria-describedby="year-hint"><small id="year-hint">不明なら初度登録年でも可。前の年の製造も考慮します。</small></div>
+            <div class="field"><label for="year">製造年 <span class="optional">任意</span></label><input id="year" name="year" type="number" inputmode="numeric" min="1900" max="2100" step="1" placeholder="例：2019" aria-describedby="year-hint"><small id="year-hint">不明なら初度登録年でも可。前の年の製造も考慮します。</small></div>
           </div>
           <div class="field"><label for="context">エンジン・走行距離・履歴 <span class="optional">任意</span></label><textarea id="context" name="context" maxlength="1000" rows="2" placeholder="分かる範囲だけ記入。不明な情報は空欄で構いません。"></textarea></div>
           <div class="field"><label for="concern">気になっていること <span class="optional">任意</span></label><textarea id="concern" name="concern" maxlength="2000" rows="3" placeholder="例：売主はリコール済みと説明していますが、実施記録がありません。"></textarea></div>
           <button id="generate" class="brief-button primary full" type="submit" disabled>チェックリストを作る →</button>
           <button id="clear-inputs" class="reset-button" type="button">入力を消去</button>
-          <p class="privacy-note">車台番号・氏名・連絡先は入力しないでください。このページは入力内容を自動で送信・保存しません。「保存」を選んだ場合は端末にファイルが作成されます。AIへの貼り付けは自分で選べます。</p>
+          <p class="privacy-note">車台番号・氏名・連絡先は入力しないでください。書いた内容を自動で送信・保存することはありません。選んだ車種・型式・年は、このタブを閉じるか「入力を消去」を押すまで残ります。「保存」を選んだ場合は端末にファイルが作成されます。AIへの貼り付けは自分で選べます。</p>
         </div>
       </form>
       <section class="brief-panel" aria-labelledby="output-title">
@@ -96,8 +98,8 @@ langs: {en: /tools/vehicle-brief.html, ja: /tools/vehicle-brief.ja.html}
             <a id="workflow-link">詳しい確認手順を読む →</a>
           </section>
           <div id="more-sources"></div>
-          <details id="checklist-details"><summary>コピー・印刷するチェックリストの全文</summary><label for="checklist-output" class="small">チェックリスト</label><textarea id="checklist-output" readonly spellcheck="false"></textarea></details>
-          <details id="prompt-details"><summary>コピーするAIへの質問文</summary><label for="output" class="small">AIへの質問文</label><textarea id="output" readonly spellcheck="false"></textarea></details>
+          <details id="checklist-details"><summary>コピー・印刷するチェックリストの全文</summary><label for="checklist-output" class="small">チェックリスト</label><textarea id="checklist-output" form="brief-form" readonly spellcheck="false"></textarea></details>
+          <details id="prompt-details"><summary>コピーするAIへの質問文</summary><label for="output" class="small">AIへの質問文</label><textarea id="output" form="brief-form" readonly spellcheck="false"></textarea></details>
           <pre id="print-output"></pre>
           <div class="after-use"><p>次の現車確認や整備相談に役立ちましたか？</p>
             <a target="_blank" rel="noopener noreferrer" href="https://github.com/shoka-jp/automotive-ai-skills">☆ GitHubでStar</a>
@@ -108,7 +110,6 @@ langs: {en: /tools/vehicle-brief.html, ja: /tools/vehicle-brief.ja.html}
       </section>
     </div>
     <p id="status" role="status" aria-live="polite">資料を読み込んでいます…</p>
-    <noscript><p>このページで作るにはJavaScriptが必要です。下のリンクからスキルと車種別資料を読むこともできます。</p></noscript>
   </main>
   <footer class="brief-footer">
     <a href="{{ '/skills/' | relative_url }}">全20スキル</a>

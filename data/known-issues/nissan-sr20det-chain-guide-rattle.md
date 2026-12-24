@@ -31,7 +31,7 @@ Near-universal on unopened engines at this age — most 150,000 km+ SR20s rattle
 ## Fix and cost
 
 - **Repair:** Replace the tensioner and either replace or (common practice) delete the upper guide; do chain, guides, and tensioner together if the front cover is off. Clean debris from the sump/pickup while there
-- **Typical cost:** Tensioner + upper guide job JPY 3–8万円 at a Japanese shop; full chain kit with front cover off JPY 10–20万円 / USD 800–1,500 US. DIY-friendly for the tensioner/guide on these engines
+- **Typical cost:** Tensioner + upper guide job JPY 30,000–80,000 at a Japanese shop; full chain kit with front cover off JPY 100,000–200,000 / USD 800–1,500 US. DIY-friendly for the tensioner/guide on these engines
 
 ## Buyer checklist
 

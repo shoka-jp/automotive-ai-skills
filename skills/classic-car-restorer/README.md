@@ -53,7 +53,7 @@ options, from interchange research to having parts remade?
 1. **Identify the vehicle and its state.** Year, make, model, engine, how original it is, whether it runs, and how long it has been off the road.
 2. **State your goal.** Concours restoration, reliable driver, sympathetic preservation, or restomod — advice differs radically between them.
 3. **Assess before disassembling.** Ask for an assessment checklist first; cars come apart much faster than they go back together.
-4. **Work in the right order.** Get a sequencing plan: safety systems and structure first, drivetrain second, cosmetics last.
+4. **Work in the right order.** Get a sequencing plan: safety systems and structure first, drivetrain second, cosmetics last. After years off the road, make the first start outdoors with a fire extinguisher at hand, and do not drive until the brakes are checked and the old tires replaced, whatever their tread.
 5. **Document everything.** Photograph before disassembly, bag and label fasteners, keep receipts — the assistant can help you build a documentation habit.
 6. **Verify old specs carefully.** Period manuals contain errors and units differ (BSF/Whitworth, positive ground); cross-check values against marque club knowledge.
 

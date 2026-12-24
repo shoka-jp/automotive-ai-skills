@@ -32,7 +32,7 @@ Not "if" but "when": essentially every 13B-REW needs seals eventually. Stock, we
 ## Fix and cost
 
 - **Repair:** Engine removal and rebuild with new apex/side/coolant seals (and often rotor housings if chrome is worn); refresh the vacuum hoses, cooling system, and ignition while the engine is out. Preventive: premix or reliable oil-metering-pump maintenance, aggressive cooling upgrades, never ignore an overheat
-- **Typical cost:** JPY 60–120万円 for a quality rebuild at a rotary specialist in Japan (parts availability now inflates this); USD 6,000–12,000+ at US rotary shops. A used replacement engine is a lottery — budget as if it will also need seals
+- **Typical cost:** JPY 600,000–1,200,000 for a quality rebuild at a rotary specialist in Japan (parts availability now inflates this); USD 6,000–12,000+ at US rotary shops. A used replacement engine is a lottery — budget as if it will also need seals
 
 ## Buyer checklist
 

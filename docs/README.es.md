@@ -20,7 +20,7 @@ locale: es_ES
 | [Demostración MCP sin coche](./try-obd2-mcp.es.md) | Ejecutar obd2-mcp con datos simulados y ver qué devuelve; incluye un ejemplo para practicar una nota para el taller; la salida del programa está en inglés |
 | [Calidad y límites](./quality.es.md) | Qué se comprueba automáticamente y qué no demuestran esas comprobaciones |
 | [Cómo elegir las referencias por modelo](./model-reference-routing.es.md) | La consulta compartida del navegador y la línea de comandos; los perfiles revisados son de Japón y su contenido está en inglés y japonés |
-| [Llamadas a revisión por coche (en inglés)](../cars/README.md) | Una página para cada coche revisado del mercado japonés: avisos, fechas, años de fabricación y lo primero que comprobar; en inglés y japonés |
+| [Llamadas a revisión por coche (en inglés)](../cars/README.md) | Una página para cada coche revisado del mercado japonés: avisos, fechas, años de fabricación y lo primero que hay que comprobar; en inglés y japonés |
 | [Lista de comprobación desde la línea de comandos](./vehicle-brief-cli.es.md) | Generar con Node.js una lista de comprobación o un prompt para un vehículo concreto; la salida del programa está en inglés o japonés |
 | [Vigilancia semanal de llamadas a revisión](./recall-watch.es.md) | Automatización de mantenimiento de este repositorio: lee los avisos nuevos del ministerio japonés (MLIT) y abre issues para que los revise una persona. No comprueba tu vehículo; para eso consulta al fabricante o la fuente oficial de tu país |
 | [Fuentes de verificación para taller y venta](./vehicle-service-sources.es.md) | Fuentes primarias de Estados Unidos y Japón para comprobar llamadas a revisión, presupuestos y publicidad de vehículos usados, con los límites de cada una; las páginas enlazadas están en inglés o japonés |
@@ -31,13 +31,13 @@ locale: es_ES
 
 Las 20 habilidades tienen una guía en español, `README.es.md`, en su carpeta. La tabla del [README en español](../README.es.md) las enlaza todas. Si no sabes por cuál empezar, el [paso 1 de Primeros pasos](./getting-started.es.md) indica los puntos de entrada más habituales.
 
-## Leer tu coche real
+## Leer los datos de tu coche
 
 El servidor complementario obd2-mcp tiene su propio [índice en español](https://github.com/shoka-jp/obd2-mcp/blob/main/docs/README.es.md) con guías breves (vehículo simulado, adaptadores, problemas de conexión y revisión de un coche de segunda mano).
 
 ## Solo en inglés o japonés
 
-El resto de la documentación no está traducido al español: la [guía de redacción de habilidades](./skill-authoring-guide.md), las [conversaciones de ejemplo](../examples/README.md), las [integraciones](../integrations/README.md), la [base de problemas conocidos](../data/known-issues/README.md), la [lista de comprobación](../tools/vehicle-brief.html) y las [guías para Japón](./ja/README.md) (en japonés).
+El resto de la documentación no está traducido al español: la [guía de redacción de habilidades](./skill-authoring-guide.md), la [lista de términos para los textos en español](./spanish-terms.md), las [conversaciones de ejemplo](../examples/README.md), las [integraciones](../integrations/README.md), la [base de problemas conocidos](../data/known-issues/README.md), la [lista de comprobación](../tools/vehicle-brief.html) y las [guías para Japón](./ja/README.md) (en japonés).
 
 ## Antes de actuar
 

@@ -37,6 +37,9 @@ page.on('pageerror', e => errors.push(e.message));
 const returned = (own, line) => own.waitForFunction(at => document.activeElement === [...document.querySelectorAll('#overview ol > li > a')].at(at), line, { timeout: 5000 });
 // site.css scrolls smoothly. The next step comes when the page stands still, as with a person.
 const still = own => own.evaluate(() => new Promise(done => { let last = -1, same = 0; const look = () => { same = scrollY === last ? same + 1 : 0; last = scrollY; if (same > 5) done(); else requestAnimationFrame(look); }; look(); }));
+// This goes for every tap. Playwright scrolls to its target and taps while a slow machine still moves the page: the click then hits what comes by.
+const touch = Object.getPrototypeOf(page.locator('html')), { tap } = touch;
+touch.tap = async function (options) { await this.scrollIntoViewIfNeeded(); await still(this.page()); await tap.call(this, options); };
 const versionedAssets = new Set(['brief-ui.js', 'brief-core.js', 'vehicle-brief.json', 'brief.css']);
 const loadedVersions = new Map();
 // Simulate old unversioned responses still being cached after a deployment.
@@ -201,6 +204,8 @@ try {
     assert.equal(await page.evaluate(() => window.injected), undefined);
     assert.equal(requested.filter(x => x.includes('PRIVATE') || x.includes('img')).length, 0);
     assert.equal(await page.evaluate(() => localStorage.length + sessionStorage.length), 0);
+    // A browser saves what stands in a box with its open tabs, on the disk, but not out of a form with autocomplete="off". Both texts have the notes.
+    assert.deepEqual(await page.locator('#checklist-output, #output').evaluateAll(boxes => boxes.map(box => box.form?.autocomplete)), ['off', 'off']);
     await page.selectOption('#market', 'other');
     await page.click('#generate');
     assert.equal(await page.locator('.reference-card').count(), 0);
@@ -419,7 +424,7 @@ try {
       await menu.tap();
       await visit.locator('#result').waitFor({ state: 'visible' });
       assert.deepEqual(await visit.evaluate(() => [window.stays, document.getElementById('concern').value]), [true, 'typed by the reader']);
-      await visit.tap('#clear-inputs');
+      await visit.locator('#clear-inputs').tap();
       await menu.tap();
       assert.deepEqual(await visit.evaluate(() => [window.stays, document.activeElement.id, document.getElementById('result').hidden]), [true, 'vehicle', true]);
       await visit.selectOption('#vehicle', 'prius-50');
@@ -431,7 +436,7 @@ try {
       await visit.selectOption('#market', 'unknown');
       await visit.selectOption('#vehicle', 'prius-50');
       assert.equal(await visit.locator('#market').inputValue(), 'unknown', '"not sure" is an answer, too');
-      await visit.tap('#clear-inputs');
+      await visit.locator('#clear-inputs').tap();
       await visit.selectOption('#vehicle', 'nbox');
       assert.equal(await visit.locator('#market').inputValue(), 'Japan', 'an empty form starts again');
       await open('?vehicle=nbox&task=buy&market=other');
@@ -456,6 +461,15 @@ try {
       await offer.tap();
       assert.deepEqual([await visit.locator('#vehicle').inputValue(), await visit.locator('#year').inputValue(), await visit.locator('#market').inputValue()], ['nbox', '2019', 'Japan']);
       assert.equal(await visit.locator('.reference-card').count(), cardsFor('nbox', '', '2019'));
+      // The cars of the list were sold in Japan: whoever has one from elsewhere is not led to it.
+      await visit.selectOption('#vehicle', 'other');
+      await visit.fill('#vehicleName', ja ? 'トヨタ プリウス 2016年' : '2016 Toyota Prius');
+      for (const [market, offered] of [['unknown', 1], ['other', 0]]) {
+        await visit.selectOption('#market', market);
+        await make.tap();
+        assert.equal(await visit.locator('#result-scope.choices button').count(), offered, market);
+        assert.equal((await visit.locator('#output').inputValue()).includes('/cars/prius-50'), offered === 1, market);
+      }
 
       // 3. The button on the page of a car opens the finished checklist, with its title at the top of the screen.
       await visit.goto(base + `cars/voxy-noah-esquire-80${ja ? '.ja' : ''}.html`);
@@ -508,7 +522,7 @@ try {
       await quiet('the new checklist is its own sign');
       const again = await visit.locator('#empty-text').textContent();
       assert.match(again, ja ? /^入力が変わりました。/ : /^The inputs have changed\./, 'the place of the checklist says it too');
-      await visit.tap('#clear-inputs');
+      await visit.locator('#clear-inputs').tap();
       assert.notEqual(await visit.locator('#empty-text').textContent(), again);
       await open('?vehicle=voxy-noah-esquire-80&task=buy&market=Japan');
       await visit.selectOption('#code', 'ZWR80G');
@@ -544,6 +558,59 @@ try {
       await settled();
       assert.ok((await visit.locator('#' + card).boundingBox()).y < 400, 'the card is on the screen');
 
+      // A phone often loads the page again when somebody comes back to it, and “Back” from another page does so, too. The checklist is there as
+      // before, with the code and the year. Of what was written, nothing is kept, and the page says so.
+      await open('');
+      await visit.selectOption('#vehicle', 'voxy-noah-esquire-80');
+      await visit.selectOption('#code', 'ZRR80W');
+      await visit.fill('#year', '2016');
+      await visit.fill('#concern', 'typed by the reader');
+      await make.tap();
+      const kept = async name => {
+        await title.waitFor({ state: 'visible' });
+        assert.deepEqual(await visit.locator('#vehicle, #code, #year, #concern').evaluateAll(fields => fields.map(field => field.value)), ['voxy-noah-esquire-80', 'ZRR80W', '2016', ''], name);
+        assert.equal(await visit.locator('.reference-card').count(), cardsFor('voxy-noah-esquire-80', 'ZRR80W', '2016'), name);
+      };
+      await visit.reload();
+      await kept('loaded again');
+      await says(ja ? /^ページが読み込み直されたので、書いた内容は消えました。/ : /^The page was loaded again, and what you wrote is gone\./, 'what was written');
+      assert.doesNotMatch(await visit.evaluate(() => JSON.stringify([history.state, location.href])), /typed/);
+      await visit.locator('#more-sources > p a').tap();
+      await visit.waitForURL(/\/cars\//);
+      await visit.goBack();
+      await kept('back from another page');
+      await quiet('nothing was written the second time');
+      // An opened card has an entry of its own in the history. What was cleared comes back on neither side of it.
+      await visit.locator('#overview ol > li > a').first().tap();
+      await visit.reload();
+      await kept('with an open card');
+      await visit.locator('#clear-inputs').tap();
+      await visit.goBack();
+      await visit.reload();
+      await visit.waitForFunction(() => !document.querySelector('#generate').disabled);
+      assert.deepEqual([await visit.locator('#vehicle').inputValue(), await title.isVisible()], ['', false], 'cleared');
+      // After a change the form comes back with it, and not the checklist of the code before: recall 5667 is for the JF4 only.
+      await open('?vehicle=nbox&task=buy&market=Japan');
+      await visit.selectOption('#code', 'JF3');
+      await visit.fill('#year', '2019');
+      await make.tap();
+      await visit.selectOption('#code', 'JF4');
+      await visit.reload();
+      await says(ja ? /^入力が変わりました/ : /^Inputs changed/, 'changed, then loaded again');
+      assert.deepEqual([await visit.inputValue('#code'), await visit.inputValue('#year'), await title.isVisible()], ['JF4', '2019', false]);
+      // The name of a car that is not in the list was written, too. The field for it is what one sees then.
+      await open('');
+      await visit.selectOption('#vehicle', 'other');
+      await visit.fill('#vehicleName', ja ? 'トヨタ カローラ' : 'Toyota Corolla');
+      await make.tap();
+      await visit.reload();
+      await says(ja ? /書いた内容は消えました。/ : /what you wrote is gone\./, 'the name');
+      assert.equal(await visit.evaluate(() => document.activeElement.id), 'vehicleName');
+      assert.ok(await inView(visit.locator('#vehicleName')));
+      // Nobody has said where the car was sold, also not before the page was loaded again. So a car of the list gets its recalls.
+      await visit.selectOption('#vehicle', 'nbox');
+      assert.equal(await visit.locator('#market').inputValue(), 'Japan');
+
       // A sample says that it is one, on the page and in the copied text, and leads to an empty form.
       await open('');
       await visit.locator('[data-demo=nbox]').tap();
@@ -570,7 +637,7 @@ try {
       // 6. The theme of the site, and nothing too small to read: an iPhone zooms into a field below 16px.
       assert.equal(await visit.locator('html').getAttribute('data-theme'), 'dark');
       for (const theme of ['light', 'dark']) {
-        await visit.locator('.theme-toggle').tap();
+        await visit.getByRole('button', { name: ja ? '明るい画面と暗い画面を切り替える' : 'Switch between light and dark theme' }).tap();
         assert.equal(await visit.locator('html').getAttribute('data-theme'), theme, 'the button of the menu');
       }
       const readable = async () => {
@@ -605,6 +672,15 @@ try {
       await says(ja ? /^資料を読み込めませんでした。/ : /^The references could not be loaded\./, 'not loaded');
       await visit.clock.fastForward(60000);
       await says(ja ? /^資料を読み込めませんでした。/ : /^The references could not be loaded\./, 'still not loaded');
+      // Without one of the scripts, or in a browser that is too old for them, the page itself says after ten seconds what to do.
+      const lost = await phone.newPage(), notWorking = lost.locator('#not-working');
+      await lost.route('**/brief-core.js*', route => route.abort());
+      await lost.goto(base + `tools/vehicle-brief${ja ? '.ja' : ''}.html`);
+      assert.equal(await notWorking.isVisible(), false, 'not yet');
+      await lost.evaluate(() => document.getAnimations().forEach(animation => animation.finish()));
+      assert.ok(await notWorking.isVisible() && await inView(notWorking), 'on the first screen');
+      await lost.close();
+      assert.equal(await visit.locator('#not-working').count(), 0);
       assert.deepEqual(errors, []);
     } finally {
       await phone.close();
@@ -659,6 +735,7 @@ try {
       if (!ja) assert.deepEqual(await own.locator('.fold').evaluateAll(list => list.map(box => [box.hidden, getComputedStyle(box).display])), all.map(() => ['until-found', 'block']), 'the search of the browser finds the text');
       // A line opens its card below it, and nothing above moves. “Back” closes it.
       await lines.nth(1).scrollIntoViewIfNeeded();
+      await still(own);
       const { y } = await lines.nth(1).boundingBox();
       await lines.nth(1).tap();
       await atLine(1, 1);
@@ -754,6 +831,14 @@ try {
       await shows(single, 0);
       await lines.tap();
       await shows(single);
+      // Another car was chosen on the page of this one. Loaded again, it is still there; whoever opens the address again gets the car of the address.
+      await own.selectOption('#vehicle', car);
+      await own.locator('#generate').tap();
+      for (const [again, vehicle] of [['reload', car], ['goto', single]]) {
+        await own[again](again === 'goto' ? own.url() : undefined);
+        await own.locator('#result').waitFor({ state: 'visible' });
+        assert.equal(await own.inputValue('#vehicle'), vehicle, again);
+      }
       assert.deepEqual(errors, []);
     } finally {
       await phone.close();
@@ -841,11 +926,30 @@ try {
       await staticPage.locator('#sample-handover').fill('Editable without JavaScript');
       assert.equal(await staticPage.locator('#sample-handover').inputValue(), 'Editable without JavaScript');
       assert.equal(await staticPage.locator('#copy-handover').isVisible(), false);
+      // The checklist needs it. The page says so on the first screen of a phone and leads to the recalls, which do not.
+      await staticPage.setViewportSize({ width: 390, height: 844 });
+      await staticPage.goto(base + preview.replace('obd2-preview', 'vehicle-brief'));
+      const { y, height } = await staticPage.locator('#not-working').boundingBox();
+      assert.ok(y + height <= 844, `the message ends at ${y + height} px`);
+      assert.equal(await staticPage.locator('#brief-form').isVisible(), false, 'no form that cannot be used');
+      assert.equal(await staticPage.locator('#not-working a').getAttribute('href'), `/automotive-ai-skills/cars/${lang === 'ja' ? 'README.ja.html' : ''}`);
     } finally { await noScript.close(); }
   }
   // The pages of the cars, as a buyer uses them on a phone: from the landing page to the list, to a car, to its checklist and back.
   await page.setViewportSize({ width: 390, height: 844 });
   const fits = () => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
+  // Whoever has set a phone of 360 px to 200 % has room for 180 px: nothing may stick out at the side there.
+  const enlarged = async name => { await page.setViewportSize({ width: 180, height: 422 }); assert.ok(await fits(), `${name} at 200 %`); await page.setViewportSize({ width: 390, height: 844 }); };
+  for (const suffix of ['.ja', '']) {
+    await page.goto(base + `tools/vehicle-brief${suffix}.html?vehicle=fit-gk-gp&task=buy&market=Japan`);
+    await page.locator('#result').waitFor({ state: 'visible' });
+    await page.locator('#result details').evaluateAll(nodes => nodes.forEach(node => { node.open = true; }));
+    await enlarged(`the checklist${suffix}`);
+    await page.setViewportSize({ width: 180, height: 422 });
+    await page.fill('#year', '2019');
+    assert.ok(await page.locator('#year').evaluate(field => field.scrollWidth <= field.clientWidth), 'one can read the year at 200 %, too');
+    await page.setViewportSize({ width: 390, height: 844 });
+  }
   // The start pages show what to press on the first phone screen, the landing page in both languages.
   const english = [/^Make a checklist\s→$/, /^See recalls by car \(Japan\)\s→$/], japanese = [/^チェックリストを作る\s→$/, /^車種別のリコールを見る\s→$/];
   for (const [start, names] of [['README.ja.html', japanese], ['README.html', english], ['', [...english, ...japanese]]]) {
@@ -855,20 +959,21 @@ try {
       const { y, height } = await page.getByRole('link', { name }).boundingBox();
       assert.ok(y + height <= 844, `${start || 'index.html'}: ${name} ends at ${y + height} px, below the first phone screen`);
     }
+    await enlarged(start || 'index.html');
   }
   // The landing page has a header of its own, but the menu of the other pages.
   assert.equal(await page.locator('.shell-nav').getByRole('link', { name: 'Make a checklist', exact: true }).count(), 1);
   await page.getByRole('link', { name: japanese[1] }).click();
   await page.waitForURL(base + 'cars/README.ja.html');
-  // The contrast of small text against what is behind it (WCAG AA needs 4.5).
-  const contrast = locator => locator.first().evaluate(node => {
-    let behind = node;
+  // The contrast of small text against what is behind it (WCAG AA needs 4.5), or of an edge (3).
+  const contrast = (locator, edge) => locator.first().evaluate((node, edge) => {
+    let behind = edge ? node.parentElement : node;
     while (behind.parentElement && getComputedStyle(behind).backgroundColor === 'rgba(0, 0, 0, 0)') behind = behind.parentElement;
     const light = color => color.match(/[\d.]+/g).slice(0, 3).map(v => v / 255).map(v => v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)
       .reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
-    const [high, low] = [getComputedStyle(node).color, getComputedStyle(behind).backgroundColor].map(light).sort((a, b) => b - a);
+    const [high, low] = [getComputedStyle(node)[edge ? 'borderTopColor' : 'color'], getComputedStyle(behind).backgroundColor].map(light).sort((a, b) => b - a);
     return (high + 0.05) / (low + 0.05);
-  });
+  }, edge);
   const text = locator => locator.evaluateAll(nodes => nodes.map(node => node.textContent.replace(/\s+/g, ' ').trim()));
   // The box at the top of the page of a car: the steps in the order in which one does them, and what to show the seller.
   const boxes = {
@@ -900,6 +1005,8 @@ try {
     assert.equal(await columns(), 1, index);
     assert.ok(await fits(), index);
     assert.ok(await contrast(page.locator('.car-list h3')) >= 4.5, 'the names of the makers are easy to read');
+    assert.deepEqual(await page.locator('.shell-nav > *, .car-list a').evaluateAll(list => list.filter(node => node.getBoundingClientRect().height < 30).map(node => node.textContent)), [], `${index}: large enough for a finger`);
+    await enlarged(index);
     const [shown, addresses] = await list(), links = addresses.map(link => link.replace('https://shoka-jp.github.io/automotive-ai-skills/', base));
     if (lang === 'en') assert.deepEqual(shown, landing);
     assert.deepEqual(links, pages.map(link => link.replace(/\.html$/, suffix)), index);
@@ -908,13 +1015,14 @@ try {
       assert.equal(await page.locator('html').getAttribute('lang'), lang);
       assert.ok(await page.locator('.car-notices > li').count(), link);
       assert.equal(await page.locator('h1').evaluate(node => getComputedStyle(node).textTransform), 'none', 'eK and i-DCD keep their letters');
-      for (const width of [360, 390]) {
+      for (const width of [180, 360, 390]) {
         await page.setViewportSize({ width, height: 844 });
         assert.ok(await fits(), `${link} at ${width} px`);
       }
       const vehicle = link.split('/').pop().replace(suffix, ''), { maker, work, numbers, differ } = carPages.cars[vehicle], words = boxes[lang];
       const box = page.getByRole('region', { name: words.name, exact: true }), steps = box.locator('ol > li');
       assert.equal(await box.count(), 1, 'a screen reader names the box');
+      assert.equal(await box.getByRole('heading', { level: 2, name: words.name, exact: true }).count(), 1, 'whoever goes from heading to heading finds the steps');
       const heads = await text(steps.locator('p:first-child > strong'));
       // First compare the lookup and the records, then call about what is left. Without a repair there are no records to ask for.
       const own = list => list.filter((_, i) => work || i !== list.length - 2);
@@ -951,6 +1059,19 @@ try {
       await page.goto(`${base}cars/${vehicle}${suffix}`);
       await page.screenshot({ path: `browser-artifacts/car-page-${vehicle}-${lang}-390.png`, fullPage: true });
       const cards = await page.locator('.car-notices > li').evaluateAll(list => list.map(li => li.id));
+      // On paper: dark letters also from a dark screen, no menu, and the addresses of the page and of the lookup, because nobody can press there.
+      await page.emulateMedia({ colorScheme: 'dark' });
+      await page.reload();
+      await page.emulateMedia({ media: 'print' });
+      await page.setViewportSize({ width: 718, height: 1000 }); // A4 without its margins
+      assert.deepEqual(await page.locator('body').evaluate(node => [getComputedStyle(node).color, getComputedStyle(node).backgroundColor]), ['rgb(26, 32, 40)', 'rgb(255, 255, 255)']);
+      for (const useless of ['.shell-header', '.doc-langs', 'main .btn', '.shell-footer']) assert.equal(await page.locator(useless).first().isVisible(), false, useless);
+      const added = (selector, part) => page.locator(selector).evaluate((node, part) => getComputedStyle(node, part).content, part);
+      assert.deepEqual([await page.locator('.doc-path').isVisible(), await added('.doc-path', '::before'), await page.locator('.doc-path').textContent()],
+        [true, '"https://shoka-jp.github.io/automotive-ai-skills"', `/cars/${vehicle}${suffix}`]);
+      assert.match(await added('.car-button', '::after'), /https:|attr\(href\)/);
+      await page.emulateMedia({ media: 'screen', colorScheme: 'light' });
+      await page.setViewportSize({ width: 390, height: 844 });
       await page.locator('main .btn-primary').click();
       await page.waitForFunction(() => document.querySelector('#generate') && !document.querySelector('#generate').disabled);
       assert.deepEqual([await page.locator('#vehicle').inputValue(), await page.locator('#market').inputValue()], [vehicle, 'Japan']);
@@ -963,6 +1084,20 @@ try {
       await page.waitForURL(`${base}cars/${vehicle}${suffix}`);
     }
   }
+  // In the sun: one sees where the fields and the buttons of the form are, in both themes.
+  for (const colorScheme of ['dark', 'light']) {
+    await page.emulateMedia({ colorScheme });
+    await page.goto(base + 'tools/vehicle-brief.ja.html');
+    for (const id of ['#vehicle', '#year', '#concern', '#generate']) assert.ok(await contrast(page.locator(id), true) >= 3, `${id}, ${colorScheme}`);
+  }
+  // Two fonts come from another company. A page must not stay white until that answers.
+  const patient = await browser.newContext(), first = await patient.newPage();
+  await patient.route('https://fonts.googleapis.com/**', () => {}); // no answer
+  for (const path of ['', 'cars/fit-gk-gp.ja.html']) {
+    await first.goto(base + path, { waitUntil: 'commit' });
+    await first.waitForFunction(() => performance.getEntriesByName('first-contentful-paint').length, null, { timeout: 5000 });
+  }
+  await patient.close();
   // An example question for an AI wraps on a phone, and one line above the questions tells what they are.
   for (const [path, line] of [
     ['data/known-issues/honda-nbox-jf3-jf4-fuel-pump.html', 'Example question for an AI (change it to fit your car):'],

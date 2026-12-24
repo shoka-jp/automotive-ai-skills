@@ -10,7 +10,10 @@ Checks:
   2. index.yaml rows carry the required fields with a valid severity, and `filed`
      has the filing date of each notice number: the one that the entry states
      beside the number in both languages, and that data/known-issues/source-facts.json
-     has for a source with exactly this notice; the entry of a notice has the same
+     has for a source with exactly this notice; both language files of an entry have the same
+     links, whole dates, model codes and numbers from 100 on, as many points, table rows and
+     boxes in each section, and `last_verified` as the day on which the sources were checked;
+     the entry of a notice has the same
      title in its heading and in index.yaml; an entry without checked sources has its row
      in the table of community entries of README.md and README.ja.md, which is written by hand
   3. every skill folder has README.md / README.ja.md / SKILL.md / skill.yaml,
@@ -40,7 +43,9 @@ Exit code 0 = all checks pass; 1 = at least one failure (each printed, and shown
 the pull request in GitHub Actions).
 """
 
+import calendar
 import datetime
+import itertools
 import json
 import re
 import subprocess
@@ -122,6 +127,77 @@ def notice_date_problems(row: dict, texts: dict[str, str], facts: dict) -> list[
     return problems
 
 
+# What the two language files of an entry must share. These ways to write it count as the same: 2019-08-21, 21 August 2019 and
+# 「2019年8月21日」; 571,000 and 「57万1千」. A range of codes needs a range in the other language, and a list needs a list.
+# "360-degree" is a word and not a number. Years, numbers below 100, "12V" and "4WD" are left out as well: one language often
+# leaves them to the context or writes them in words.
+LINK = r"https?://[^\s)<>|]+"
+JAPANESE_DAY = r"(?:(\d{4})年)?(?:(\d{1,2})月|(?<=日[〜～]))(\d{1,2})日(以降|まで)?"
+ENGLISH_DAY = rf"(\d{{1,2}}) ({'|'.join(calendar.month_name[1:])}) (\d{{4}})"
+DAY = r"\d{4}-\d\d-\d\d(?:以降|まで)?"
+TEN_THOUSANDS = r"(\d[\d,]*(?:\.\d+)?)(?:[〜～](\d[\d,]*(?:\.\d+)?))?万(?:(\d)千)?"
+NUMBER_OR_CODE = r"(?<![\dA-Za-z.,])(?:\d{1,3}(?:,\d{3})+|[\dA-Z]*\d[\dA-Z]*|[A-Z]{2,3}(?=-))(?!\d|-[a-z])"
+NOT_COMPARED = r"(?:19|20)\d\d|\d+(?:[A-Z]|WD)|\d\d?|[A-Z]\d"
+
+
+def shared_facts(text: str, lang: str) -> set[str]:
+    """The links, whole dates, model codes and numbers from 100 on of a text, written in the same way for both languages."""
+    facts = set(re.findall(LINK, text))
+    text = re.sub(rf"{LINK}|\]\([^)]*\)", " ", text)
+    year = month = "0"
+
+    def day(match: re.Match) -> str:  # 「2019年8月21日〜9月9日」 and 「9月2日〜4日」 leave out what stays the same.
+        nonlocal year, month
+        year, month = match[1] or year, match[2] or month
+        return f" {year}-{int(month):02d}-{int(match[3]):02d}{match[4] or ''} "
+
+    def in_digits(match: re.Match) -> str:  # 「57万1千台」 is 571,000 and 「3〜8万円」 30,000 to 80,000.
+        numbers = [float(n.replace(",", "")) for n in match.group(1, 2) if n]
+        return " ".join(f"{round(n * 10_000) + int(match[3] or 0) * 1_000:,}" for n in numbers) + " "
+
+    if lang == "ja":
+        text = re.sub(TEN_THOUSANDS, in_digits, re.sub(JAPANESE_DAY, day, text))
+    else:
+        text = re.sub(ENGLISH_DAY, lambda m: f"{m[3]}-{list(calendar.month_name).index(m[2]):02d}-{int(m[1]):02d}", text)
+    facts.update(re.findall(DAY, text))
+    words = re.findall(NUMBER_OR_CODE, re.sub(DAY, " ", text))
+    return facts | {word for word in words if not re.fullmatch(NOT_COMPARED, word)}
+
+
+def shape(text: str) -> list[tuple[str, str]]:
+    """The heading of each section, and how many points, table rows and lines that begin or end a box follow it."""
+    def count(mark: str, part: str) -> int:
+        return len(re.findall(mark, part, re.MULTILINE))
+    return [(part.split("\n")[0], f"{count('^- ', part)} points, {count('^[|]', part)} table rows, {count('^```', part)} box lines")
+            for part in text.split("\n## ")]
+
+
+def language_problems(row: dict, texts: dict[str, str]) -> list[str]:
+    """Compare the two language files of an entry: a wrong digit in one of them shows as something that only one has."""
+    if set(texts) != {"en", "ja"}:
+        return []
+    names = {"en": "the English text", "ja": "the Japanese text", **(row.get("files") or {})}
+    english, japanese = (shared_facts(texts[lang], lang) for lang in ("en", "ja"))
+    # 「2020年12月23日以降」 can be "after 2020-12-22" in English, and 「2026年3月31日まで」 "before 2026-04-01".
+    for fact in [fact for fact in japanese if fact.endswith(("以降", "まで"))]:
+        japanese.remove(fact)
+        date, step = fact[:10], datetime.timedelta(-1 if fact.endswith("以降") else 1)
+        next_to_it = str(datetime.date.fromisoformat(date) + step) if is_iso_date(date) else date
+        japanese.add(next_to_it if date not in english and next_to_it in english else date)
+    problems = [f"{names[lang]} has {', '.join(sorted(facts))}, {names[second]} does not. Write it like 12,345, 2019-08-21 or "
+                "2019年8月21日. If you cannot write the other language, say so in the pull request."
+                for lang, second, facts in (("en", "ja", english - japanese), ("ja", "en", japanese - english)) if facts]
+    for (heading, here), (_, there) in itertools.zip_longest(shape(texts["en"]), shape(texts["ja"]), fillvalue=("the end", "no section")):
+        if here != there:
+            problems.append(f"the two language files differ at '{heading}': {here} in {names['en']}, {there} in {names['ja']}")
+            break
+    checked = row.get("last_verified")
+    for lang, words in (("en", "Sources checked"), ("ja", "出典確認日")):
+        if checked and f"{words}: {checked}" not in texts[lang]:
+            problems.append(f"last_verified is {checked}, but {names[lang]} does not say '{words}: {checked}'")
+    return problems
+
+
 def check_known_issues_index() -> None:
     ki_dir = ROOT / "data" / "known-issues"
     index_path = ki_dir / "index.yaml"
@@ -167,7 +243,7 @@ def check_known_issues_index() -> None:
             heading = texts[lang].split("\n")[0].removeprefix("# ")
             if lang == "en" and row.get("evidence_type") not in (None, "manufacturer_specification") and row.get("title") != heading:
                 fail(f"index.yaml [{row_id}]: title differs from the heading of {rel}: '{heading}'")
-        for problem in notice_date_problems(row, texts, facts):
+        for problem in notice_date_problems(row, texts, facts) + language_problems(row, texts):
             fail(f"index.yaml [{row_id}]: {problem}")
 
     on_disk = {

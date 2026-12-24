@@ -109,6 +109,20 @@ class Windows(unittest.TestCase):
         plain = {'id': 'plain', 'variants': [], 'entry_ids': ['one']}
         self.assertEqual(builder.bundle_windows(plain), plain, 'nothing to add without windows')
 
+    def test_a_window_for_spare_parts_keeps_its_mark_where_the_checklist_looks_for_it(self):
+        part, two = {**rows('AA1', 2010, 2015), 'spare': True}, {'9002': [rows('AA1', 2012, 2012)], '9003': [rows('BB2', 2012, 2015)]}
+        source = profile(one=[rows('AA1', 2012, 2013), part], two={**two, '9002': [part]})
+        builder.check_entry_windows(source, INDEX)
+        bundle = builder.bundle_windows(source)
+        self.assertEqual(bundle['entry_windows']['one'], [rows('AA1', 2012, 2013), part])
+        self.assertEqual(bundle['notice_windows']['two'], {'9002': [part], '9003': [rows('BB2', 2012, 2015)]})
+        # The list for all notices of a reference has only codes and years.
+        self.assertCountEqual(bundle['entry_windows']['two'], [rows('AA1', 2010, 2015), rows('BB2', 2012, 2015)])
+        self.refuses("a window: spare needs true or false, not 'yes'", one=[{**part, 'spare': 'yes'}], two=two)
+        # A recall of the work of an earlier recall is about a part that was fitted later too, but it lists the cars.
+        self.refuses('made-up/one: every window has spare, but the cars that a notice lists need one without it', one=[part], two=two)
+        self.refuses('made-up/two: every window has spare', two={'9002': [part], '9003': [{**rows('BB2', 2012, 2015), 'spare': True}]})
+
 
 class FilingDates(unittest.TestCase):
     """index.yaml gives the filing date of each notice, as the texts and the stored facts of the sources say."""
@@ -200,7 +214,7 @@ class FilingDates(unittest.TestCase):
     def test_the_repository_check_reports_these_problems(self):
         fields = dict.fromkeys(validate_repo.REQUIRED_INDEX_FIELDS, 'x')
         entry = {**fields, **self.row, 'severity': 'major', 'files': {'en': 'two.md', 'ja': 'two.ja.md'}}
-        for date, expected in (('2016-03-03', 0), ('2016-03-05', 3)):
+        for date, more, expected in (('2016-03-03', '', 0), ('2016-03-05', '', 3), ('2016-03-03', ' Recall 19002.', 1)):
             with tempfile.TemporaryDirectory() as folder, mock.patch.object(validate_repo, 'ERRORS', []) as errors, \
                     mock.patch.object(validate_repo, 'ROOT', Path(folder)):
                 issues = Path(folder) / 'data/known-issues'
@@ -208,11 +222,69 @@ class FilingDates(unittest.TestCase):
                 (issues / 'index.yaml').write_text(yaml.safe_dump({'entries': [{**entry, 'filed': {**self.row['filed'], '9002': date}}]}, allow_unicode=True), encoding='utf-8')
                 (issues / 'source-facts.json').write_text(json.dumps(self.facts), encoding='utf-8')
                 for lang, name in entry['files'].items():
-                    (issues / name).write_text(self.texts[lang], encoding='utf-8')
+                    (issues / name).write_text(self.texts[lang] + (more if lang == 'en' else ''), encoding='utf-8')
                     (issues / validate_repo.build_entry_lists.LISTS[lang]).write_text(f'[two](./{name})', encoding='utf-8')
                 validate_repo.check_known_issues_index()
                 self.assertEqual(len(errors), expected, errors)
                 self.assertTrue(all('[two]' in error and '9002' in error for error in errors), errors)
+
+
+class BothLanguages(unittest.TestCase):
+    """The two language files of an entry may differ in their words, but not in links, dates, codes, numbers and points."""
+    texts = {'en': 'Recall 9002 covers 12,345 cars, 678 of them DBA-AA12 (AA12-1000001 to AA12-1002345), built 2019-08-21 to 2019-09-09. See '
+                   '[the notice](https://www.example.com/9002.html).\n\nSources checked: 2026-12-23.',
+             'ja': 'リコール9002の対象は12,345台で、うちDBA-AA12が678台（AA12-1000001〜AA12-1002345）、2019年8月21日〜9月9日製です。'
+                   '[届出](https://www.example.com/9002.html)を参照。\n\n出典確認日: 2026-12-23。'}
+
+    def problems(self, texts=None, **row):
+        return validate_repo.language_problems(row, {**self.texts, **(texts or {})})
+
+    def test_the_wordings_of_the_two_languages_count_as_the_same(self):
+        self.assertEqual(self.problems(last_verified='2026-12-23'), [])
+        self.assertEqual(self.problems(last_verified=datetime.date(2026, 12, 23)), [], 'YAML makes a date of it without quotes')
+        for english, japanese in [
+                ('built 2019-09-02 to 2019-09-04', '2019年9月2日〜4日製'), ('those built up to 3 September 2018', '2018年9月3日までに作られた車'),
+                ('built up to 2018-05-16, and no row goes beyond 2018-05-16', '2018年5月16日まで。2018年5月17日以降の行はありません'),
+                ('a repair before 2026-04-01', '2026年3月31日までの改善'), ('no row after 2018-05-16', '2018年5月17日以降の行はありません'),
+                ('built 2019-08-21 to 2019-09-09', '2019年8月21日～9月9日製'), ('built 2019-09-02 to 2019-09-04', '2019年9月2日～4日製'), ('JPY 30,000–80,000', '3～8万円'),
+                ('about 571,000 cars', '約57万1千台'), ('JPY 30,000–80,000', '3〜8万円'), ('JPY 12,000,000', '1,200万円'), ('15,000 km', '1.5万km'),
+                ('DBA-GH5FP, GH5FS and GH5FW', 'DBA-のGH5FP・GH5FS・GH5FW'), ('the 360-degree view monitor', '全方位モニター'),
+                ('the 12 V battery of a car with four-wheel drive, built in 2019', '4WD車の12Vバッテリー'), ('five of the 23 models', '23車種のうち5車種'),
+                ('filed 2018-05-16; the work takes 3 to 5 days', '2018年5月16日届出。作業は3〜5日かかる')]:
+            self.assertEqual(validate_repo.language_problems({}, {'en': english, 'ja': japanese}), [], japanese)
+
+    def test_a_wrong_digit_in_one_language_is_named(self):
+        names = {'en': 'the English text', 'ja': 'the Japanese text'}
+        for lang, right, wrong in [
+                ('en', '12,345', '12,354'), ('ja', '12,345', '12,354'), ('en', '678', '687'), ('ja', '9002の対象', '9020の対象'),
+                ('en', '2019-09-09', '2019-09-19'), ('ja', '9月9日', '9月19日'), ('ja', '2019年', '2018年'), ('en', 'DBA-', 'CBA-'),
+                ('ja', 'DBA-AA12', 'DBA-AA21'), ('en', '1002345', '1002354'), ('ja', '9002.html', '9003.html')]:
+            self.assertIn(right, self.texts[lang])
+            found = self.problems({lang: self.texts[lang].replace(right, wrong)})
+            self.assertTrue(any(problem.startswith(f'{names[lang]} has ') for problem in found), (lang, wrong, found))
+        self.assertIn('2019-09-19', '\n'.join(self.problems({'ja': self.texts['ja'].replace('9月9日', '9月19日')})))
+        # A day that is left open must fit as well: 「17日以降」 is "after the 16th", and not "after the 14th".
+        self.assertTrue(validate_repo.language_problems({}, {'en': 'no row goes beyond 2018-05-14', 'ja': '2018年5月17日以降の行はありません'}))
+        # The message names the files and says how to write it, and what to do without the other language.
+        found = self.problems({'en': self.texts['en'].replace('678', '687')}, files={'en': 'two.md', 'ja': 'two.ja.md'})
+        self.assertRegex(found[0], r'^two\.md has 687, two\.ja\.md does not\. Write it like 12,345, .*2019年8月21日\. If you cannot write the other language, say so')
+        self.assertRegex(found[1], r'^two\.ja\.md has 678, two\.md does not\.')
+
+    def test_a_point_a_table_row_or_a_section_that_only_one_language_has_is_named(self):
+        def problems(english, japanese):
+            return validate_repo.language_problems({'files': {'en': 'two.md', 'ja': 'two.ja.md'}}, {'en': english, 'ja': japanese})
+        english = '# Two\n\n## Scope\n\n- a\n- b\n\n| c | d |\n|---|---|\n\n## Sources\n\n```text\ne\n```'
+        japanese = english.replace('Scope', '対象範囲').replace('Sources', '情報源')
+        self.assertEqual(problems(english, japanese), [])
+        self.assertEqual(problems(english, japanese.replace('- b\n', '')),
+                         ["the two language files differ at 'Scope': 2 points, 2 table rows, 0 box lines in two.md, 1 points, 2 table rows, 0 box lines in two.ja.md"])
+        self.assertIn("at 'Scope'", problems(english.replace('| c | d |\n', '| c | d |\n| e | f |\n'), japanese)[0])
+        self.assertIn("at 'Sources'", problems(english, japanese.replace('```text\ne\n```', 'e'))[0])
+        self.assertIn('no section in two.ja.md', problems(english, japanese.split('\n\n## 情報源')[0])[0])
+
+    def test_the_day_of_the_source_check_stands_in_both_texts(self):
+        found = self.problems(last_verified='2026-12-24')
+        self.assertEqual([problem.split("'")[1] for problem in found], ['Sources checked: 2026-12-24', '出典確認日: 2026-12-24'])
 
 
 class Mistakes(unittest.TestCase):
@@ -280,6 +352,7 @@ class Mistakes(unittest.TestCase):
                 (profile, lambda row: row.update(entry_ids=[]), 'fit-gk-gp: entry_ids is empty'),
                 (profile, lambda row: row['variants'][1].update(years=['2013', 2016]), "fit-gk-gp: variants 2: years 1 needs a whole number.*, not '2013'"),
                 (profile, lambda row: row['variants'][1].update(code=86), 'fit-gk-gp: variants 2: code needs a text .in quotes .*, not 86'),
+                (profile, lambda row: row['variants'][1].update(spare=True), 'fit-gk-gp: variants 2: spare is not one of the fields code, years, version'),
                 # Without its windows, a recall would count for every code and build year of the car.
                 (profile, lambda row: row.update(entry_window=row.pop('entry_windows')), 'fit-gk-gp: entry_window is not one of the fields .*entry_windows'),
                 (profile, lambda row: row['entry_windows'].update({self.key: [{'code': 'GK3', 'years': [2019]}]}), f'fit-gk-gp/{self.key}: years of GK3 .*first and the last build year, not .2019.'),

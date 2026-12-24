@@ -31,7 +31,7 @@ Common enough to be the defining known issue of early N20s, but not universal �
 ## Fix and cost
 
 - **Repair:** Preventive replacement of the timing chain, guides, oil pump drive chain module, and related tensioners — proper kits address all of it in one job
-- **Typical cost:** Roughly USD 1,500–3,000 / JPY 20–40万円 at an independent shop (US/Japan estimates; parts plus significant labor). Catastrophic failure: engine replacement, usually uneconomical
+- **Typical cost:** Roughly USD 1,500–3,000 / JPY 200,000–400,000 at an independent shop (US/Japan estimates; parts plus significant labor). Catastrophic failure: engine replacement, usually uneconomical
 
 ## Buyer checklist
 
