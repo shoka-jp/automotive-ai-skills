@@ -89,6 +89,8 @@ test('a car sold outside Japan is not offered a car of the list, because no reca
   for (const [lang, name] of [['en', '2016 Toyota Prius'], ['ja', 'トヨタ プリウス 2016年']]) {
     const make = market => makeBrief(data, typed(name, { market, lang }), { today: '2026-12-23' });
     for (const market of ['Japan', 'unknown']) assert.deepEqual(make(market).listed.map(p => p.id), ['prius-50'], market);
+    // "Not sure" is what the form begins with, so the offer itself has to say which cars it is for.
+    assert.match(make('unknown').hint, /was sold in Japan|日本で売られた/, lang);
     const abroad = make('other');
     assert.deepEqual([abroad.status, abroad.hint, abroad.listed, abroad.notes], ['no-profile', null, [], [messages[lang]['no-profile']]]);
     for (const text of [abroad.text, abroad.question, abroad.worksheetText]) assert.doesNotMatch(text, /automotive-ai-skills\/cars\//, lang);

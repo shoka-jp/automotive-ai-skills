@@ -134,7 +134,7 @@ function scope(result, values) {
     return;
   }
   if (result.hint) {
-    show(t('This car may be in the list. If it is yours, choose it to get its recalls:', 'この車は一覧にあるかもしれません。その車なら、選ぶとリコールなどが載ります：'),
+    show(t('This car may be in the list. If it is yours and was sold in Japan, choose it to get its recalls:', 'この車は一覧にあるかもしれません。日本で売られたその車なら、選ぶとリコールなどが載ります：'),
       ...result.listed.map(car => button(listedName(car, lang), () => choose(car, values))));
     return;
   }

@@ -62,8 +62,8 @@ for (const lang of ['en', 'ja']) test(`${lang}: for every car, code and year the
 test('the AI is told to answer first and briefly, and not to let a dangerous car drive', () => {
   const heading = { en: '\n## Instructions for the assistant\n', ja: '\n## AIへの依頼\n' };
   const rules = {
-    en: [/If the user describes a dangerous symptom, first say not to drive, not even to a garage, but to call a tow truck\./, /\nBriefly, in this order: the answer to the concern and what to do now; .* At most 350 words\.$/],
-    ja: [/相談に危険な症状があれば、整備工場までも運転せずレッカーを呼ぶよう、最初に伝えてください。/, /\n相談への答えと今すること、.*の順に、短く書いてください。全体は1000字までにしてください。$/],
+    en: [/If the user describes a dangerous symptom, first say not to drive, not even to a garage, but to call a tow truck\. With smoke, fire or a burning smell, or on a motorway, everyone gets away from the car before that\./, /\nBriefly, in this order: the answer to the concern and what to do now; .* At most 350 words\.$/],
+    ja: [/相談に危険な症状があれば、整備工場までも運転せずレッカーを呼ぶよう、最初に伝えてください。煙・火・焦げたにおいがあるときや高速道路上では、全員が車から離れるのが先です。/, /\n相談への答えと今すること、.*の順に、短く書いてください。全体は1000字までにしてください。$/],
   };
   for (const lang of ['en', 'ja']) for (const { id: task } of data.workflows) {
     for (const car of [{ vehicle: 'nbox' }, { vehicle: 'other', vehicleName: 'Toyota Corolla', chosen: false, market: 'other' }]) {
