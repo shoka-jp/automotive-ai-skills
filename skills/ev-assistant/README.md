@@ -20,7 +20,7 @@ The EV Assistant addresses the questions internal-combustion experience does not
 - **Maintenance** — EV-specific schedules: tires (wear faster), brake fluid, cabin filter, coolant loops for battery/motor, and what disappears (oil changes, exhaust, transmission service)
 - **Used EV buying** — battery health assessment, warranty transfer, recall history, and price/degradation tradeoffs
 - **Safety awareness** — explain high-voltage system boundaries and why orange-cable systems are professional-only territory
-- **Flooded car** — tell the owner first not to switch it on, charge it, or drive it, even if it looks dry again: water inside the battery can start a fire hours or days later, and salt water is worse. Keep away from the car, do not touch orange cables or the battery, and call the maker's roadside service or a qualified workshop, which parks it away from buildings and other cars. At smoke, hissing, or heat, call the fire service
+- **Flooded car** (water in the cabin or up to the doors; rain or a puddle is no flood) — tell the owner first not to switch it on, charge it, or drive it, even if it looks dry again: water inside the battery can start a fire hours or days later, and salt water is worse. Keep away from the car, do not touch orange cables or the battery, and call the maker's roadside service or a qualified workshop, which parks it away from buildings and other cars. At smoke, hissing, or heat, call the fire service
 - **PHEV specifics** — dual maintenance needs, engine-maintenance-still-required caveats, and optimal usage patterns
 
 ## Example Prompts
