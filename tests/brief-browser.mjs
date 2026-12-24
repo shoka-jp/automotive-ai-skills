@@ -938,15 +938,15 @@ try {
   assert.equal(await page.locator('.shell-nav').getByRole('link', { name: 'Make a checklist', exact: true }).count(), 1);
   await page.getByRole('link', { name: japanese[1] }).click();
   await page.waitForURL(base + 'cars/README.ja.html');
-  // The contrast of small text against what is behind it (WCAG AA needs 4.5).
-  const contrast = locator => locator.first().evaluate(node => {
-    let behind = node;
+  // The contrast of small text against what is behind it (WCAG AA needs 4.5), or of an edge (3).
+  const contrast = (locator, edge) => locator.first().evaluate((node, edge) => {
+    let behind = edge ? node.parentElement : node;
     while (behind.parentElement && getComputedStyle(behind).backgroundColor === 'rgba(0, 0, 0, 0)') behind = behind.parentElement;
     const light = color => color.match(/[\d.]+/g).slice(0, 3).map(v => v / 255).map(v => v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)
       .reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
-    const [high, low] = [getComputedStyle(node).color, getComputedStyle(behind).backgroundColor].map(light).sort((a, b) => b - a);
+    const [high, low] = [getComputedStyle(node)[edge ? 'borderTopColor' : 'color'], getComputedStyle(behind).backgroundColor].map(light).sort((a, b) => b - a);
     return (high + 0.05) / (low + 0.05);
-  });
+  }, edge);
   const text = locator => locator.evaluateAll(nodes => nodes.map(node => node.textContent.replace(/\s+/g, ' ').trim()));
   // The box at the top of the page of a car: the steps in the order in which one does them, and what to show the seller.
   const boxes = {
@@ -978,6 +978,7 @@ try {
     assert.equal(await columns(), 1, index);
     assert.ok(await fits(), index);
     assert.ok(await contrast(page.locator('.car-list h3')) >= 4.5, 'the names of the makers are easy to read');
+    assert.deepEqual(await page.locator('.shell-nav > *, .car-list a').evaluateAll(list => list.filter(node => node.getBoundingClientRect().height < 30).map(node => node.textContent)), [], `${index}: large enough for a finger`);
     await enlarged(index);
     const [shown, addresses] = await list(), links = addresses.map(link => link.replace('https://shoka-jp.github.io/automotive-ai-skills/', base));
     if (lang === 'en') assert.deepEqual(shown, landing);
@@ -1042,6 +1043,12 @@ try {
       await back.click();
       await page.waitForURL(`${base}cars/${vehicle}${suffix}`);
     }
+  }
+  // In the sun: one sees where the fields and the buttons of the form are, in both themes.
+  for (const colorScheme of ['dark', 'light']) {
+    await page.emulateMedia({ colorScheme });
+    await page.goto(base + 'tools/vehicle-brief.ja.html');
+    for (const id of ['#vehicle', '#year', '#concern', '#generate']) assert.ok(await contrast(page.locator(id), true) >= 3, `${id}, ${colorScheme}`);
   }
   // Two fonts come from another company. A page must not stay white until that answers.
   const patient = await browser.newContext(), first = await patient.newPage();

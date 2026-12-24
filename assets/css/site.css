@@ -97,10 +97,11 @@ a:hover { color: var(--blue-deep); }
 }
 .wordmark:hover { color: var(--ink); }
 .wordmark .tick { color: var(--orange); }
+/* The lines of the menu stand as close as before, but each link fills its line for the finger. */
 .shell-nav {
   display: flex;
-  gap: 1.1rem;
-  margin-left: auto;
+  gap: 0 1.1rem;
+  margin: -0.4rem 0 -0.4rem auto;
   flex-wrap: wrap;
 }
 .shell-nav a {
@@ -109,11 +110,11 @@ a:hover { color: var(--blue-deep); }
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--ink-soft);
-  text-decoration: none;
-  border-bottom: 1px solid transparent;
-  padding-bottom: 1px;
+  text-decoration: underline transparent;
+  text-underline-offset: 4px;
+  padding: 0.4rem 0;
 }
-.shell-nav a:hover { color: var(--ink); border-bottom-color: var(--orange); }
+.shell-nav a:hover { color: var(--ink); text-decoration-color: var(--orange); }
 
 .theme-toggle {
   font-family: var(--mono);
@@ -123,11 +124,13 @@ a:hover { color: var(--blue-deep); }
   color: var(--ink-soft);
   background: none;
   border: 0;
-  border-bottom: 1px solid transparent;
-  padding: 0 0 1px;
+  text-decoration: underline transparent;
+  text-underline-offset: 4px;
+  line-height: inherit;
+  padding: 0.4rem 0;
   cursor: pointer;
 }
-.theme-toggle:hover { color: var(--ink); border-bottom-color: var(--orange); }
+.theme-toggle:hover { color: var(--ink); text-decoration-color: var(--orange); }
 .theme-toggle .tt-light { display: none; }
 :root[data-theme="dark"] .theme-toggle .tt-dark { display: none; }
 :root[data-theme="dark"] .theme-toggle .tt-light { display: inline; }
@@ -229,7 +232,7 @@ a:hover { color: var(--blue-deep); }
   font-weight: 400;
   font-size: 0.72rem;
   letter-spacing: 0.08em;
-  color: var(--orange);
+  color: var(--orange-text);
   margin-right: 0.65rem;
   vertical-align: 0.4em;
 }
@@ -358,7 +361,7 @@ a:hover { color: var(--blue-deep); }
   color: var(--grease);
 }
 .spec-plate .v { font-size: 1.02rem; font-weight: 600; color: var(--ink); }
-.spec-plate .v.orange { color: var(--orange); }
+.spec-plate .v.orange { color: var(--orange-text); }
 
 .cta-row { display: flex; gap: 0.8rem; flex-wrap: wrap; }
 .btn {
@@ -392,8 +395,8 @@ a:hover { color: var(--blue-deep); }
   font-family: var(--mono);
   font-size: 0.7rem;
   letter-spacing: 0.1em;
-  color: #fff;
-  background: var(--orange);
+  color: var(--paper);
+  background: var(--orange-text);
   padding: 0.15rem 0.5rem;
   margin-right: 0.6rem;
   white-space: nowrap;
@@ -522,7 +525,7 @@ a:hover { color: var(--blue-deep); }
   .spec-plate table, .spec-plate tbody { display: block; }
   .spec-plate tr { display: flex; flex-wrap: wrap; }
   .spec-plate td { border-right: 0; border-bottom: 1px solid var(--rule); flex: 1 1 45%; }
-  .shell-nav { gap: 0.8rem; }
+  .shell-nav { gap: 0 0.8rem; }
   /* The address is no help on a phone, and with a long one the bar took 120 px. */
   .docbar .doc-tag, .docbar .doc-path { display: none; }
   .docbar .bar { padding-top: 0; padding-bottom: 0; }
@@ -575,6 +578,7 @@ a:hover { color: var(--blue-deep); }
 .car-official li span { font-size: 0.95rem; }
 .doc .car-box + h2 { margin: 1.3rem 0 0.5rem; }
 .doc h2 + .car-note { margin: 0 0 0.7rem; }
+.car-list a { display: inline-block; max-width: 100%; margin: -0.45rem 0; padding: 0.45rem 0; } /* fills its line for the finger */
 .car-list span, .car-word { white-space: nowrap; }
 .car-notices { list-style: none; margin: 0; padding: 0; }
 .car-notices > li { margin: 0 0 0.8rem; padding: 0.9rem 1.1rem 1rem; border: 1px solid var(--rule); border-left: 4px solid var(--blue); background: var(--paper-raised); }
