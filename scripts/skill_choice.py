@@ -113,7 +113,11 @@ def main() -> int:
     if problems := check():
         print("\n".join(problems))
         return 1
-    (make_rooms if args.command == "rooms" else report)(args.folder)
+    if args.command == "mark":
+        report(args.folder)
+    else:
+        make_rooms(args.folder)
+        print(f"Now start a model for each of the rooms {', '.join(ROOMS)} with the text of {args.folder / 'start.txt'}")
     return 0
 
 
