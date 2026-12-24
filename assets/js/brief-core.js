@@ -475,7 +475,7 @@ export function makeBrief(data, input, options = {}) {
     // In Japan the ministry's search goes by car, model code or date, not by chassis number. NHTSA in the USA has a lookup for the single car.
     ...(official ? [messages[lang]['no-vin-ai'], messages[lang]['official-ai']] : [messages[lang]['no-vin-ai-abroad']]),
     // Many people read the answer on a phone. Whoever wants more asks for it.
-    ja ? '相談（なければ目的）への答えと今すること、上で頼んだ一覧や下書き、確認できたこと、足りない情報の順に、短く書いてください。全体は1000字までにしてください。' : 'Briefly, in this order: the answer to the concern (without one, to the goal) and what to do now; the list or draft asked for above; known facts; what is missing. At most 350 words.',
+    ja ? '相談への答えと今すること、上で頼んだ一覧や下書き、確認できたこと、足りない情報の順に、短く書いてください。全体は1000字までにしてください。' : 'Briefly, in this order: the answer to the concern and what to do now; the list or draft asked for above; known facts; what is missing. At most 350 words.',
   ];
   // A reader could take the attached notices, or none for this year, for all there are.
   const partial = result.status === 'candidate' || result.status === 'outside-years';

@@ -61,8 +61,8 @@ for (const lang of ['en', 'ja']) test(`${lang}: for every car, code and year the
 // symptom means. Only to somebody who can have told of one: otherwise the AIs warned of smoke or bad brakes of their own.
 test('the AI is told to answer first and briefly, and not to let a dangerous car drive', () => {
   const heading = { en: '\n## Instructions for the assistant\n', ja: '\n## AIへの依頼\n' };
-  const form = { en: /\nBriefly, in this order: the answer to the concern \(without one, to the goal\) and what to do now; the list or draft asked for above; .* At most 350 words\.$/,
-    ja: /\n相談（なければ目的）への答えと今すること、上で頼んだ一覧や下書き、.*の順に、短く書いてください。全体は1000字までにしてください。$/ };
+  const form = { en: /\nBriefly, in this order: the answer to the concern and what to do now; the list or draft asked for above; .* At most 350 words\.$/,
+    ja: /\n相談への答えと今すること、上で頼んだ一覧や下書き、.*の順に、短く書いてください。全体は1000字までにしてください。$/ };
   const danger = { en: /If the user describes a dangerous symptom, first say not to drive, not even to a garage, but to call a tow truck\. With smoke, fire or a burning smell, or on a motorway, everyone gets away from the car before that\./,
     ja: /相談に危険な症状があれば、整備工場までも運転せずレッカーを呼ぶよう、最初に伝えてください。煙・火・焦げたにおいがあるときや高速道路上では、全員が車から離れるのが先です。/ };
   for (const lang of ['en', 'ja']) for (const { id: task } of data.workflows) {
