@@ -64,7 +64,7 @@ I safely change myself, and where does CAN-bus make this complicated?
 - **CAN-bus and module-level integration has hard limits** — some functions (factory screens, digital amps, virtual cockpits) integrate only via dedicated interface hardware or not at all; the skill says so rather than pretending.
 - **Anti-theft systems are a boundary.** The skill covers adding security, not bypassing immobilizers, defeating alarms, or key cloning — such requests are declined.
 - **Airbag (SRS) wiring is untouchable.** Yellow connectors and harnesses are off-limits; work near them (dash disassembly) follows battery-disconnect and wait-time rules.
-- **Sound quality judgments are subjective and room-dependent** — the skill optimizes the engineering; final tuning is your ears' job.
+- **Sound quality judgments are subjective and depend on the cabin** — the skill optimizes the engineering; final tuning is your ears' job.
 - **High-power systems interact with the charging system** — big amp installs may need alternator and battery consideration the skill will flag but a specialist should size.
 
 ## Related Skills

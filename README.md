@@ -169,7 +169,7 @@ git clone https://github.com/shoka-jp/automotive-ai-skills.git
 
 > **You:** My 2015 Honda Civic shows code P0420. Does this always mean the catalytic converter is bad? What should I test before replacing it?
 >
-> **Assistant:** Not necessarily — P0420 means the catalyst *efficiency test* failed, and the converter is only one possible cause. Before spending $1,000+ on a converter, check: (1) the downstream O2 sensor's response, (2) exhaust leaks ahead of the sensor, (3) stored misfire or fuel-trim codes that could damage the readings... *(continues with a test sequence)*
+> **Assistant:** Not necessarily — P0420 means the catalyst *efficiency test* failed, and the converter is only one possible cause. Before spending $1,000+ on a converter, check: (1) the downstream O2 sensor's response, (2) exhaust leaks ahead of the sensor, (3) stored misfire or fuel-trim codes, because these faults distort the readings... *(continues with a test sequence)*
 
 More in [`examples/`](./examples/).
 

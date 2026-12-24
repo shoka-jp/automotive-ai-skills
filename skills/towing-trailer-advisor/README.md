@@ -12,7 +12,7 @@ Towing is where small mistakes compound at highway speed: a hitch class mismatch
 
 ## Capabilities
 
-- **Capacity math** — reading tow ratings correctly (GVM, GCM, braked vs. unbraked limits, payload including tongue weight), why the weakest link in the chain sets the limit, margin philosophy for real-world towing
+- **Capacity math** — reading tow ratings correctly (maximum weight of the vehicle: GVM or GVWR; of vehicle and trailer together: GCM or GCWR; braked vs. unbraked limits, payload including tongue weight), why the weakest link in the chain sets the limit, margin philosophy for real-world towing
 - **Hitches & couplings** — hitch classes and receiver sizes, weight-carrying vs. weight-distributing hitches, when a WDH is needed, fifth-wheel/gooseneck basics, coupler adjustment and safety chain crossing
 - **Loading** — tongue weight and how to measure it (about 10–15% of the loaded trailer in North America, usually 5–7% for European caravans, never above the limit of the car, hitch, or trailer), the 60/40 forward bias principle, securing cargo on the trailer, water and gear placement in campers, consequences of tail-heavy loading
 - **Wiring & brakes** — 4-pin vs. 7-pin functions, diagnosing light faults (grounds first!), electric brake controllers (proportional vs. time-delay, gain setting procedure), breakaway systems and their batteries, surge brakes on boat trailers

@@ -43,7 +43,7 @@ la calidad de la reparación y qué debo buscar?
 
 ```text
 En la prueba, la transmisión dudó al pasar de 2.ª a 3.ª en frío y luego
-se suavizó. ¿Cuánto debería preocuparme en un Nissan Altima de 2013?
+se suavizó. ¿Cuánto debería preocuparme en un Toyota Camry de 2013?
 ```
 
 ```text
