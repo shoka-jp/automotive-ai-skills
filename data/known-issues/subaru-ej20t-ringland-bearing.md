@@ -30,7 +30,7 @@ Strongly condition-dependent. Bone-stock, well-maintained JDM EJ207 cars driven 
 ## Fix and cost
 
 - **Repair:** Engine rebuild with forged pistons (and often a shortblock exchange); bearing failures usually also need a crank. Preventive: conservative professional tune with knock margin, quality fuel only, frequent quality oil changes, baffled sump/uprated pickup before track use
-- **Typical cost:** JPY 50–100万円 for a rebuild at a Japanese tuner/specialist; USD 5,000–9,000 for a quality forged rebuild in the US; a new OEM-style shortblock swap somewhat less but retains stock-piston limits
+- **Typical cost:** JPY 500,000–1,000,000 for a rebuild at a Japanese tuner/specialist; USD 5,000–9,000 for a quality forged rebuild in the US; a new OEM-style shortblock swap somewhat less but retains stock-piston limits
 
 ## Buyer checklist
 

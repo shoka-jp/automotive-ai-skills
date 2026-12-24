@@ -32,7 +32,7 @@ EGR/intake clogging is essentially universal with mileage on this engine; progre
 ## Fix and cost
 
 - **Repair:** Head gasket replacement with head inspection/resurface, plus full EGR circuit and intake manifold cleaning (skipping the cleaning invites a repeat). Alternatives: used or rebuilt engine swap. Preventive: EGR cooler/valve and intake port cleaning around every 80,000–100,000 km
-- **Typical cost:** Head gasket job JPY 15–30万円 (Japan independents/hybrid specialists) / USD 1,500–3,000 (US); used engine swap similar or slightly more. Preventive EGR cleaning JPY 3–8万円 / USD 300–800
+- **Typical cost:** Head gasket job JPY 150,000–300,000 (Japan independents/hybrid specialists) / USD 1,500–3,000 (US); used engine swap similar or slightly more. Preventive EGR cleaning JPY 30,000–80,000 / USD 300–800
 
 ## Buyer checklist
 

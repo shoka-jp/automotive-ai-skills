@@ -32,7 +32,7 @@ Failure rates high enough that Nissan doubled the powertrain warranty for CVT on
 ## Fix and cost
 
 - **Repair:** Valve-body or torque-converter replacement fixes some judder cases; worn belt/pulleys mean a remanufactured or new unit. Preventive: CVT fluid exchange (genuine NS-2/NS-3) every 40,000–60,000 km, and an auxiliary cooler for hot climates or towing
-- **Typical cost:** Remanufactured unit installed: USD 3,500–5,500 (US independent shops) / JPY 30–70万円 (Japan, reman vs. new); valve body alone USD 800–1,500. Fluid exchange JPY 2–4万円 / USD 200–400
+- **Typical cost:** Remanufactured unit installed: USD 3,500–5,500 (US independent shops) / JPY 300,000–700,000 (Japan, reman vs. new); valve body alone USD 800–1,500. Fluid exchange JPY 20,000–40,000 / USD 200–400
 
 ## Buyer checklist
 
@@ -41,7 +41,7 @@ Failure rates high enough that Nissan doubled the powertrain warranty for CVT on
 - Ask for CVT fluid service records; "lifetime fluid, never changed" on a 100,000 km car is a risk marker
 - Have a dealer or capable shop read the CVT fluid deterioration counter before purchase
 - On 2003–2010 US cars, check whether a replacement unit was already fitted under the extended warranty (a documented replacement is a plus)
-- Budget assumption: an unverified high-mileage example may need a JPY 30万円+ / USD 4,000+ transmission within your ownership
+- Budget assumption: an unverified high-mileage example may need a JPY 300,000+ / USD 4,000+ transmission within your ownership
 
 ## Sources
 

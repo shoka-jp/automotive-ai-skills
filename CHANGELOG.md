@@ -174,6 +174,7 @@ invalidates existing links or skill usage patterns.
 - Link the Skill Authoring Guide directly from the Japanese documentation index (`docs/ja/README.md`) and say that it is English only. Before, the index only pointed at the English documentation index for it. The guide itself is unchanged and still has no Japanese version.
 
 ### Fixed
+- Community entries: the English texts now write prices in yen in digits, for example JPY 150,000–300,000. They had “JPY 15–30万円”, which nobody can read without Japanese; the amounts are the same. The Japanese entries on the Nissan/Jatco CVT and the ZVW30 Prius now also have the three US prices that only the English ones had.
 - Honda fuel pump recalls 5823 and 5667, English entries: the numbers of cars without a profile, 592 and 10,144, are vehicles. The text called them rows of the notice.
 - `scripts/package_skills.py`: `--help` shows the help, and a mistyped option is refused. Before, both made a folder with that name and wrote 20 ZIPs into it. The output folder stays the first argument.
 - Long model codes in a title, such as ZVW50/ZVW51/ZVW55, no longer make a page wider than the screen of a phone.
