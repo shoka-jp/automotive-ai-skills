@@ -57,13 +57,13 @@ for (const lang of ['en', 'ja']) test(`${lang}: for every car, code and year the
 });
 
 // Two AI models answered eight of these questions. 12 of the 16 answers were longer than about three screens of a phone, and one let a car whose
-// brakes failed now and then go “only short distances”. So the question says what comes first, how long the answer may be, and what a dangerous
-// symptom means.
+// brakes failed now and then go “only short distances”. So the question says what comes first and how long the answer may be, and what a dangerous
+// symptom means. Only one that the reader has: “if a symptom is dangerous” made most answers warn of smoke or bad brakes that nobody had told of.
 test('the AI is told to answer first and briefly, and not to let a dangerous car drive', () => {
   const heading = { en: '\n## Instructions for the assistant\n', ja: '\n## AIへの依頼\n' };
   const rules = {
-    en: [/dangerous, say not to drive even a short way but to have the car towed\./, /\nIn the first three lines, answer the concern and say what to do now, any danger first\. .* At most 300 words\.$/],
-    ja: [/危険な症状なら、短い距離でも運転せずレッカーを呼ぶよう伝えてください。/, /\n最初の3行で、相談への答えと今することを書いてください（危険があれば先に）。.*全体は800字までにしてください。$/],
+    en: [/If the user describes a dangerous symptom, first say not to drive, not even to a garage, but to call a tow truck\./, /\nBriefly, in this order: the answer to the concern and what to do now; .* At most 350 words\.$/],
+    ja: [/相談に危険な症状があれば、整備工場までも運転せずレッカーを呼ぶよう、最初に伝えてください。/, /\n相談への答えと今すること、.*の順に、短く書いてください。全体は1000字までにしてください。$/],
   };
   for (const lang of ['en', 'ja']) for (const { id: task } of data.workflows) {
     for (const car of [{ vehicle: 'nbox' }, { vehicle: 'other', vehicleName: 'Toyota Corolla', chosen: false, market: 'other' }]) {

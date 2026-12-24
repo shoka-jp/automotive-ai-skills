@@ -1775,9 +1775,11 @@ test('references whose rows cover only some codes or years are left out for the 
   assert.match(cli, /### Not attached[\s\S]*\(notice 5823\)/);
 });
 
-test('a brief with references says that the car can have other recalls', () => {
-  for (const [lang, notComplete] of [['en', /not a complete list/], ['ja', /すべて載せたものではありません/]]) {
+test('a brief with references says that the car can have other recalls, and that a recall repair is free', () => {
+  for (const [lang, notComplete, free] of [['en', /not a complete list/, /A recall repair is free\./], ['ja', /すべて載せたものではありません/, /リコールの修理は無料です。/]]) {
     const make = input => makeBrief(data, { market: 'Japan', task: 'buy', lang, ...input }, options);
+    // Asked about an estimate, one AI warned against counting on a free repair, because the text did not speak of it.
+    for (const text of [make({ vehicle: '5AA-SKE', year: '2021' }).question, make({ vehicle: '5AA-SKE', year: '2021' }).worksheetText]) assert.match(text, free);
     for (const input of [{ vehicle: '5AA-SKE', year: '2021' }, { vehicle: '6BA-JF6', year: '2025' }]) { // one match, one year outside the profile
       for (const text of [make(input).text, make(input).worksheetText]) assert.match(text, notComplete);
     }
