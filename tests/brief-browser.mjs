@@ -37,6 +37,9 @@ page.on('pageerror', e => errors.push(e.message));
 const returned = (own, line) => own.waitForFunction(at => document.activeElement === [...document.querySelectorAll('#overview ol > li > a')].at(at), line, { timeout: 5000 });
 // site.css scrolls smoothly. The next step comes when the page stands still, as with a person.
 const still = own => own.evaluate(() => new Promise(done => { let last = -1, same = 0; const look = () => { same = scrollY === last ? same + 1 : 0; last = scrollY; if (same > 5) done(); else requestAnimationFrame(look); }; look(); }));
+// This goes for every tap. Playwright scrolls to its target and taps while a slow machine still moves the page: the click then hits what comes by.
+const touch = Object.getPrototypeOf(page.locator('html')), { tap } = touch;
+touch.tap = async function (options) { await this.scrollIntoViewIfNeeded(); await still(this.page()); await tap.call(this, options); };
 const versionedAssets = new Set(['brief-ui.js', 'brief-core.js', 'vehicle-brief.json', 'brief.css']);
 const loadedVersions = new Map();
 // Simulate old unversioned responses still being cached after a deployment.
@@ -419,7 +422,7 @@ try {
       await menu.tap();
       await visit.locator('#result').waitFor({ state: 'visible' });
       assert.deepEqual(await visit.evaluate(() => [window.stays, document.getElementById('concern').value]), [true, 'typed by the reader']);
-      await visit.tap('#clear-inputs');
+      await visit.locator('#clear-inputs').tap();
       await menu.tap();
       assert.deepEqual(await visit.evaluate(() => [window.stays, document.activeElement.id, document.getElementById('result').hidden]), [true, 'vehicle', true]);
       await visit.selectOption('#vehicle', 'prius-50');
@@ -431,7 +434,7 @@ try {
       await visit.selectOption('#market', 'unknown');
       await visit.selectOption('#vehicle', 'prius-50');
       assert.equal(await visit.locator('#market').inputValue(), 'unknown', '"not sure" is an answer, too');
-      await visit.tap('#clear-inputs');
+      await visit.locator('#clear-inputs').tap();
       await visit.selectOption('#vehicle', 'nbox');
       assert.equal(await visit.locator('#market').inputValue(), 'Japan', 'an empty form starts again');
       await open('?vehicle=nbox&task=buy&market=other');
@@ -517,7 +520,7 @@ try {
       await quiet('the new checklist is its own sign');
       const again = await visit.locator('#empty-text').textContent();
       assert.match(again, ja ? /^入力が変わりました。/ : /^The inputs have changed\./, 'the place of the checklist says it too');
-      await visit.tap('#clear-inputs');
+      await visit.locator('#clear-inputs').tap();
       assert.notEqual(await visit.locator('#empty-text').textContent(), again);
       await open('?vehicle=voxy-noah-esquire-80&task=buy&market=Japan');
       await visit.selectOption('#code', 'ZWR80G');
@@ -668,6 +671,7 @@ try {
       if (!ja) assert.deepEqual(await own.locator('.fold').evaluateAll(list => list.map(box => [box.hidden, getComputedStyle(box).display])), all.map(() => ['until-found', 'block']), 'the search of the browser finds the text');
       // A line opens its card below it, and nothing above moves. “Back” closes it.
       await lines.nth(1).scrollIntoViewIfNeeded();
+      await still(own);
       const { y } = await lines.nth(1).boundingBox();
       await lines.nth(1).tap();
       await atLine(1, 1);
