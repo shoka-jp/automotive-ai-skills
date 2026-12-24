@@ -57,7 +57,7 @@ hasta mandarlas fabricar de nuevo?
 1. **Identifica el vehículo y su estado.** Año, marca, modelo, motor, hasta qué punto es original, si arranca y cuánto tiempo lleva sin circular.
 2. **Expón tu objetivo.** Restauración de concurso, coche fiable para el uso habitual, preservación respetuosa o restomod: los consejos cambian radicalmente de uno a otro.
 3. **Evalúa antes de desmontar.** Pide primero una lista de evaluación; los coches se desmontan mucho más rápido de lo que se vuelven a montar.
-4. **Trabaja en el orden correcto.** Pide un plan de secuencia: primero los sistemas de seguridad y la estructura, después el tren motriz y por último la estética.
+4. **Trabaja en el orden correcto.** Pide un plan de secuencia: primero los sistemas de seguridad y la estructura, después el tren motriz y por último la estética. Tras años sin circular, haz el primer arranque al aire libre con un extintor a mano, y no conduzcas hasta revisar los frenos y cambiar los neumáticos viejos, aunque tengan dibujo.
 5. **Documéntalo todo.** Fotografía antes de desmontar, embolsa y etiqueta la tornillería, guarda los recibos: el asistente puede ayudarte a crear el hábito de documentar.
 6. **Verifica con cuidado las especificaciones antiguas.** Los manuales de época contienen errores y las unidades difieren (BSF/Whitworth, positivo a masa); contrasta los valores con el conocimiento de los clubes de la marca.
 
