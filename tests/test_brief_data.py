@@ -200,7 +200,7 @@ class FilingDates(unittest.TestCase):
     def test_the_repository_check_reports_these_problems(self):
         fields = dict.fromkeys(validate_repo.REQUIRED_INDEX_FIELDS, 'x')
         entry = {**fields, **self.row, 'severity': 'major', 'files': {'en': 'two.md', 'ja': 'two.ja.md'}}
-        for date, expected in (('2016-03-03', 0), ('2016-03-05', 3)):
+        for date, more, expected in (('2016-03-03', '', 0), ('2016-03-05', '', 3), ('2016-03-03', ' Recall 19002.', 1)):
             with tempfile.TemporaryDirectory() as folder, mock.patch.object(validate_repo, 'ERRORS', []) as errors, \
                     mock.patch.object(validate_repo, 'ROOT', Path(folder)):
                 issues = Path(folder) / 'data/known-issues'
@@ -208,11 +208,51 @@ class FilingDates(unittest.TestCase):
                 (issues / 'index.yaml').write_text(yaml.safe_dump({'entries': [{**entry, 'filed': {**self.row['filed'], '9002': date}}]}, allow_unicode=True), encoding='utf-8')
                 (issues / 'source-facts.json').write_text(json.dumps(self.facts), encoding='utf-8')
                 for lang, name in entry['files'].items():
-                    (issues / name).write_text(self.texts[lang], encoding='utf-8')
+                    (issues / name).write_text(self.texts[lang] + (more if lang == 'en' else ''), encoding='utf-8')
                     (issues / validate_repo.build_entry_lists.LISTS[lang]).write_text(f'[two](./{name})', encoding='utf-8')
                 validate_repo.check_known_issues_index()
                 self.assertEqual(len(errors), expected, errors)
                 self.assertTrue(all('[two]' in error and '9002' in error for error in errors), errors)
+
+
+class BothLanguages(unittest.TestCase):
+    """The two language files of an entry may differ in their words, but not in links, dates, codes and numbers."""
+    texts = {'en': 'Recall 9002 covers 12,345 cars, 678 of them DBA-AA12 (AA12-1000001 to AA12-1002345), built 2019-08-21 to 2019-09-09. See '
+                   '[the notice](https://www.example.com/9002.html).\n\nSources checked: 2026-12-23.',
+             'ja': 'リコール9002の対象は12,345台で、うちDBA-AA12が678台（AA12-1000001〜AA12-1002345）、2019年8月21日〜9月9日製です。'
+                   '[届出](https://www.example.com/9002.html)を参照。\n\n出典確認日: 2026-12-23。'}
+
+    def problems(self, texts=None, **row):
+        return validate_repo.language_problems(row, {**self.texts, **(texts or {})})
+
+    def test_the_wordings_of_the_two_languages_count_as_the_same(self):
+        self.assertEqual(self.problems(last_verified='2026-12-23'), [])
+        self.assertEqual(self.problems(last_verified=datetime.date(2026, 12, 23)), [], 'YAML makes a date of it without quotes')
+        for english, japanese in [
+                ('built 2019-09-02 to 2019-09-04', '2019年9月2日〜4日製'), ('those built up to 3 September 2018', '2018年9月3日までに作られた車'),
+                ('built up to 2018-05-16, and no row goes beyond 2018-05-16', '2018年5月16日まで。2018年5月17日以降の行はありません'),
+                ('a repair before April 2026 (since 2026-04-01 ...)', '2026年3月31日までの改善（2026年4月1日以降は…）'),
+                ('about 571,000 cars', '約57万1千台'), ('JPY 30,000–80,000', '3〜8万円'), ('JPY 12,000,000', '1,200万円'), ('15,000 km', '1.5万km'),
+                ('DBA-GH5FP, GH5FS and GH5FW', 'DBA-のGH5FP・GH5FS・GH5FW'), ('the 360-degree view monitor', '全方位モニター'),
+                ('the 12 V battery of a car with four-wheel drive, built in 2019', '4WD車の12Vバッテリー'), ('five of the 23 models', '23車種のうち5車種'),
+                ('filed 2018-05-16; the work takes 3 to 5 days', '2018年5月16日届出。作業は3〜5日かかる')]:
+            self.assertEqual(validate_repo.language_problems({}, {'en': english, 'ja': japanese}), [], japanese)
+
+    def test_a_wrong_digit_in_one_language_is_named(self):
+        for lang, right, wrong in [
+                ('en', '12,345', '12,354'), ('ja', '12,345', '12,354'), ('en', '678', '687'), ('ja', '9002の対象', '9020の対象'),
+                ('en', '2019-09-09', '2019-09-19'), ('ja', '9月9日', '9月19日'), ('ja', '2019年', '2018年'), ('en', 'DBA-', 'CBA-'),
+                ('ja', 'DBA-AA12', 'DBA-AA21'), ('en', '1002345', '1002354'), ('ja', '9002.html', '9003.html')]:
+            self.assertIn(right, self.texts[lang])
+            found = self.problems({lang: self.texts[lang].replace(right, wrong)})
+            self.assertTrue(any(problem.startswith(f'only the {lang} text has ') for problem in found), (lang, wrong, found))
+        self.assertIn('2019-09-19', '\n'.join(self.problems({'ja': self.texts['ja'].replace('9月9日', '9月19日')})))
+        # A day that is left open must fit as well: 「17日以降」 is "after the 16th", and not "after the 14th".
+        self.assertTrue(validate_repo.language_problems({}, {'en': 'no row goes beyond 2018-05-14', 'ja': '2018年5月17日以降の行はありません'}))
+
+    def test_the_day_of_the_source_check_stands_in_both_texts(self):
+        found = self.problems(last_verified='2026-12-24')
+        self.assertEqual([problem.split("'")[1] for problem in found], ['Sources checked: 2026-12-24', '出典確認日: 2026-12-24'])
 
 
 class Mistakes(unittest.TestCase):
