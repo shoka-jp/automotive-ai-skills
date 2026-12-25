@@ -16,6 +16,7 @@ $('reload').addEventListener('click', () => location.reload());
 let obd, say;
 let turn = 0; // the latest choice counts: whoever goes back while a car is being read does not get its result
 let chosen; // the button that began the reading, to come back to it
+let pass; // what can be sent, saved or printed: { title, text, name }
 // When somebody has answered that nothing is dangerous. The answer holds until the car has been read, for another try after a failure, and not
 // for long: whoever comes back after a drive, or has pressed the wrong button, is asked again.
 let safe = -Infinity;
@@ -77,11 +78,11 @@ function cards(text, mark) {
   return [make('h3', {}, title, ...label()), make('div', { className: 'small' }, ...lines(above)),
     ...parts.map(({ title, lines: own }, i) => make('details', { className: 'part', open: !i || own.length < 6 || lacks(own) },
       make('summary', {}, make('h4', {}, title), ...label()), ...lines(own))),
-    make('div', { className: 'small' }, ...lines(below))];
+    make('div', { className: 'small' }, ...lines(below), make('p', { className: 'address' }, $('page-address').textContent))];
 }
 /** Nothing of the car before may be left on the page. */
 function clear() {
-  for (const node of [...['report', 'copy-status', 'result-car', 'moving', 'gap', 'fits', 'count'].map($), ...all('#said p')]) node.replaceChildren();
+  for (const node of [...['report', 'copy-status', 'pass-status', 'result-car', 'moving', 'gap', 'fits', 'count'].map($), ...all('#said p')]) node.replaceChildren();
   $('copied').value = '';
 }
 
@@ -107,6 +108,11 @@ function result(report, name, learn = '') {
   $('report').replaceChildren(...cards(text, mark));
   $('copied').value = say.textForAI(text, t, { mark, gap });
   $('copy-see').open = false;
+  const at = Date.parse(report.started_at), first = practice ? [mark, name] : [say.fill(t.pass_title, { TIME: new Date(at).toLocaleString(lang, { dateStyle: 'long', timeStyle: 'short' }) })];
+  pass = { title: first[0], text: say.textToPass(text, t, { first, gap, three: said.three, address: $('page-address').textContent }), name: say.fileName(at, practice) };
+  // Whoever has a phone that can send does not look for a file. At a computer, somebody attaches it to a mail.
+  $('share').hidden = !navigator.share || !navigator.canShare?.({ title: pass.title, text: pass.text });
+  $('save').hidden = !$('share').hidden && matchMedia('(pointer: coarse)').matches;
   $('status').textContent = moving;
   show('result', 'result-title');
 }
@@ -224,7 +230,7 @@ async function readOwn(port) {
     const { report, problem } = await obd.readCar(transport, { signal, progress: (...step) => { if (own === turn) { part(...step); news(t.still); } } });
     if (!report) throw new Error(problem.error);
     if (own !== turn) return;
-    const last = { at: Date.now(), report };
+    const last = { at: Date.parse(report.started_at), report };
     keep(last);
     ownResult(last); // before leave(): when it cannot be shown, that is a failure like any other
     history.pushState(null, '', RESULT);
@@ -320,12 +326,31 @@ try {
       tell('address-status', t.address_copied);
     } catch { tell('address-status', t.address_not_copied); } // the browser inside an app may not even have a clipboard
   });
+  // The page itself sends nothing: the phone asks its owner to whom.
+  on('share', async () => {
+    try { await navigator.share({ title: pass.title, text: pass.text }); } catch (error) {
+      if (['AbortError', 'InvalidStateError'].includes(error.name)) return; // the owner has changed their mind, or is still choosing
+      console.error(error);
+      $('save').hidden = false;
+      tell('pass-status', t.not_shared);
+    }
+  });
+  on('print', () => print());
+  on('save', () => {
+    const name = `${pass.name}.txt`, link = make('a', { href: URL.createObjectURL(new Blob([say.forFile(pass.text)], { type: 'text/plain;charset=utf-8' })), download: name });
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+    tell('pass-status', say.fill(t.saved, { NAME: name }));
+  });
   addEventListener('popstate', follow);
   addEventListener('pagehide', () => { if (running) stop(); });
-  // On paper nothing is folded.
+  // On paper nothing is folded. The title of the page is the name of a PDF, and stands on the edge of each sheet.
   let folded = [];
-  addEventListener('beforeprint', () => { folded = all('#report details:not([open])'); for (const part of folded) part.open = true; });
-  addEventListener('afterprint', () => { for (const part of folded) part.open = false; });
+  const { title } = document;
+  addEventListener('beforeprint', () => { folded = all('#report details:not([open])'); for (const part of folded) part.open = true; if (!$('result').hidden) document.title = pass.name; });
+  addEventListener('afterprint', () => { for (const part of folded) part.open = false; document.title = title; });
   if (location.hash) follow(); else start();
 } catch (error) {
   // The files of an older page are gone after a new deployment, the connection broke, or the browser does not understand them.

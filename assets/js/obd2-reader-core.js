@@ -3,7 +3,7 @@
  * `t` holds the words of one language: "script" in _data/obd2_reader.yml.
  */
 
-export const fill = (text, values) => text.replace(/NUMBER|ALL|PART|LIST|TIME/g, name => values[name]);
+export const fill = (text, values) => text.replace(/NUMBER|ALL|PART|LIST|TIME|NAME/g, name => values[name]);
 export const stepText = (t, number, all, name) => fill(t.step, { NUMBER: number, ALL: all, PART: t.parts[name] });
 
 /**
@@ -70,6 +70,22 @@ export function plainWords(report, t) {
 export function textForAI(text, t, { mark, gap }) {
   return [[mark, gap].filter(Boolean).join('\n'), t.question, mark && t.question_practice, '----', text.trim()].filter(Boolean).join('\n\n') + '\n';
 }
+
+/**
+ * What a workshop, the family or a file gets: first the mark of a practice car or the time of the reading, then what is missing, the three
+ * statements, the report as it is, and where it was read. The question for an AI and the advice to the owner stay on the screen.
+ */
+export function textToPass(text, t, { first, gap, three, address }) {
+  const said = three.map(({ main, more }) => `- ${[main, more].filter(Boolean).join(t.space)}`).join('\n');
+  return [[...first, gap].filter(Boolean).join('\n'), said, text.trim(), t.made_with + t.space + address].join('\n\n') + '\n';
+}
+/** Letters, digits and hyphens only: the time of the reading, and nothing about the car. */
+export function fileName(at, practice) {
+  const day = new Date(at), [month, date, hours, minutes] = [day.getMonth() + 1, day.getDate(), day.getHours(), day.getMinutes()].map(number => String(number).padStart(2, '0'));
+  return `car-reading-${practice ? 'practice-' : ''}${day.getFullYear()}-${month}-${date}-${hours}${minutes}`;
+}
+/** Older editors of Windows take Japanese without the mark at the beginning for another encoding, and show lines without \r as a single one. */
+export const forFile = text => '\ufeff' + text.replaceAll('\n', '\r\n');
 
 /** The report text, cut at its headings. Every line is in one of the three: above the first heading, in a part, below the line at the end. */
 export function cut(text) {

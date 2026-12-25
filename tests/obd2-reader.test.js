@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
-import { blocks, cut, fitsText, gapText, movingText, plainWords, stepText, textForAI } from '../assets/js/obd2-reader-core.js';
+import { blocks, cut, fileName, fitsText, forFile, gapText, movingText, plainWords, stepText, textForAI, textToPass } from '../assets/js/obd2-reader-core.js';
 
 const root = new URL('../', import.meta.url), { folder } = JSON.parse(readFileSync(new URL('_data/obd2_mcp.json', root), 'utf8'));
 const { MockTransport, MOCK_SCENARIOS, partsOf, readCar, renderReport } = await import(new URL(`assets/obd2-mcp/${folder}/browser.js`, root));
@@ -214,6 +214,31 @@ test('the cards hold every line of the report, and the copied text is the marks,
   // Several control modules stand one level deeper in the list.
   assert.deepEqual(blocks(['- What each control module said:', '  - 7E8 (usually the engine): light on', '  - 7E9: no answer', '- Next']), [{ list: [
     { text: 'What each control module said:', items: [{ text: '7E8 (usually the engine): light on', items: [] }, { text: '7E9: no answer', items: [] }] }, { text: 'Next', items: [] }] }]);
+});
+test('what goes to a workshop, the family or a file: the mark or the time first, then what is missing, the three statements and the report', async () => {
+  const address = 'https://example.org/tools/obd2-reader.html', { report: own } = await readCar(new MockTransport('catalyst'));
+  for (const lang of langs) {
+    const t = words[lang].script, pass = (report, first, gap = '') => textToPass(renderReport(report, lang), t, { first, gap, three: plainWords(report, t).three, address });
+    const time = t.pass_title.replace('TIME', '2026-12-26 0:16');
+    for (const [report, first, gap] of [[readings.cleared, [words[lang].mark, words[lang].cars.cleared.name], ''], [own, [time], ''], [own, [time], 'GAP']]) {
+      const text = pass(report, first, gap), lines = text.split('\n'), three = plainWords(report, t).three, start = first.length + (gap ? 1 : 0);
+      assert.deepEqual(lines.slice(0, start), [...first, ...(gap ? [gap] : [])], 'the mark or the time, and what is missing, before any value');
+      three.forEach(({ main, more }, i) => assert.equal(lines[start + 1 + i], `- ${main}${more && t.space + more}`));
+      assert.ok(text.endsWith(`\n\n${renderReport(report, lang).trim()}\n\n${t.made_with}${t.space}${address}\n`), 'the report as it is, and where it was read');
+      // A workshop reads this. The question for an AI and the advice to the owner stay on the screen, and nothing names the car or its place.
+      assert.doesNotMatch(text, lang === 'en' ? /\bAI\b|unplug|dashboard|drive off|ChatGPT/ : /AI|抜いて|メーター|走る前|ChatGPT/);
+      for (const left of [t.question.split('\n')[0], t.question_practice, t.fits]) assert.ok(!text.includes(left), left);
+      assert.match(text, lang === 'en' ? /These are readings, not a diagnosis/ : /これは読み取り結果であり、診断ではありません/);
+      assert.doesNotMatch(text, /\b[A-HJ-NPR-Z0-9]{17}\b|\b[A-Z]{1,5}\d{0,3}[A-Z]?-\d{6,7}\b/, 'no number of a car');
+    }
+  }
+  // The name of the file has only letters, digits and hyphens, with the time of the reading, and "practice" for a practice car.
+  const at = new Date(2026, 0, 2, 3, 4).getTime();
+  assert.deepEqual([fileName(at, false), fileName(at, true)], ['car-reading-2026-01-02-0304', 'car-reading-practice-2026-01-02-0304']);
+  // Older editors of Windows need the mark at the beginning to read Japanese, and both characters at the end of a line.
+  const file = new TextEncoder().encode(forFile('車\nP0420\n'));
+  assert.deepEqual([...file.slice(0, 3)], [0xef, 0xbb, 0xbf]);
+  assert.equal(new TextDecoder().decode(file), '車\r\nP0420\r\n');
 });
 test('the scripts of the page write what a car says as text, send nothing and clear nothing; only a tab keeps the last result', () => {
   for (const name of ['obd2-reader.js', 'obd2-reader-core.js']) {

@@ -88,6 +88,24 @@ try {
       assert.equal(await page.evaluate(() => navigator.clipboard.readText()), copied);
       assert.ok(copied.startsWith(`${t.mark}\n\n`) && copied.includes('P0420'));
       assert.equal(await page.locator('#copy-see').evaluate(node => node.open), false);
+      // For a workshop or to keep: this browser cannot send, so there is no button for it. The file has the mark in it and in its name, not the
+      // question for an AI, and Windows can read it.
+      assert.deepEqual(await page.locator('#pass button').evaluateAll(list => list.filter(node => node.getClientRects().length).map(node => node.id)), ['print', 'save']);
+      await page.evaluate(() => { const { revokeObjectURL } = URL; window.released = []; URL.revokeObjectURL = url => { released.push(url); revokeObjectURL.call(URL, url); }; });
+      const saving = page.waitForEvent('download');
+      await press(page, '#save');
+      const file = await saving, name = file.suggestedFilename(), bytes = await readFile(await file.path()), saved = bytes.toString('utf8');
+      assert.match(name, /^car-reading-practice-\d{4}-\d\d-\d\d-\d{4}\.txt$/);
+      assert.ok((await page.locator('#pass-status').textContent()).includes(name));
+      assert.deepEqual([...bytes.subarray(0, 3)], [0xef, 0xbb, 0xbf]);
+      assert.ok(saved.startsWith(`\ufeff${t.mark}\r\n`) && !/[^\r]\n/.test(saved) && !saved.includes(copied.split('\n')[2]), saved.slice(0, 200));
+      assert.ok(saved.replaceAll('\r\n', '\n').includes(report) && saved.trimEnd().endsWith(new URL(address(lang)).pathname), 'the whole report, and where it was read');
+      await page.waitForFunction(() => released.length === 1); // the address of the file is given back
+      // One button prints. The name of a PDF, which stands on the edge of every sheet, says "practice", too.
+      await page.evaluate(() => addEventListener('beforeprint', () => { window.printed = [document.title, document.querySelectorAll('#report details:not([open])').length]; }));
+      const title = await page.title();
+      await press(page, '#print');
+      assert.deepEqual([await page.evaluate(() => printed), await page.title()], [[name.replace('.txt', ''), 0], title]);
       // Another car: nothing of the one before is left.
       for (const { id, name, lit, learn } of cars) {
         await press(page, page.getByRole('button', { name: t.another, exact: true }));
@@ -221,7 +239,11 @@ try {
       assert.deepEqual(await page.locator('#report details').evaluateAll(list => list.map(card => card.open)), [true, true, true, true]);
       assert.deepEqual(await page.locator('#report .tag').evaluateAll(list => list.map(tag => { const { content } = getComputedStyle(tag, '::after'); return content.startsWith('attr(') ? tag.dataset.mark : JSON.parse(content); })), Array(5).fill(t.mark));
       assert.equal(await page.locator('#mark').isVisible(), true);
-      for (const useless of ['.shell-header', '#start', '#copy', '#another', '.shell-footer']) assert.equal(await page.locator(useless).isVisible(), false, useless);
+      for (const useless of ['.shell-header', '#start', '#copy', '#pass', '#another', '.shell-footer']) assert.equal(await page.locator(useless).isVisible(), false, useless);
+      // Every sheet has a card, and so the mark: no card breaks, and the last lines, with the address of the page, stay with the last card.
+      const last = page.locator('#report > :last-child');
+      assert.ok((await last.innerText()).trim().endsWith(new URL(address(lang)).pathname));
+      assert.deepEqual([await last.evaluate(node => getComputedStyle(node).breakBefore), ...await page.locator('#report details').evaluateAll(list => list.map(card => getComputedStyle(card).breakInside))], Array(5).fill('avoid'));
       await page.evaluate(() => dispatchEvent(new Event('afterprint')));
       assert.deepEqual(await page.locator('#report details').evaluateAll(list => list.map(card => card.open)), [true, false, false, true]);
       await context.close();
