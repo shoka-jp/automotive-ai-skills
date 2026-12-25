@@ -28,7 +28,7 @@ function trouble(text) {
   show('start');
   $('trouble-text').textContent = text;
   $('trouble').hidden = false;
-  $('trouble').scrollIntoView({ block: 'nearest', behavior: 'instant' });
+  $('trouble').focus(); // the heading that had the reading position is gone
 }
 
 const make = (tag, props = {}, ...inside) => { const node = Object.assign(document.createElement(tag), props); node.append(...inside); return node; };

@@ -20,8 +20,8 @@ en:
   start_note: Its warning light is on. More cars are below.
   own: And my own car?
   own_text: >-
-    Not yet. For now, this page reads practice cars only, on any phone. We are building the part for your own car: it will work in Chrome on
-    Android and in Chrome or Edge on a computer, but not on an iPhone.
+    Not yet. For now, this page reads practice cars only, on any phone. Your own car comes next: in Chrome on Android and in Chrome or Edge
+    on a computer, but not on an iPhone.
   own_adapter: Your own car will also need an adapter that plugs into it. Please do not buy one for this page yet.
   choose: Choose a practice car
   choose_text: They are all made up, and each one shows something different. Press one to read it.
@@ -117,7 +117,7 @@ ja:
   start_note: 警告灯がついた車です。ほかの車は下で選べます。
   own: 自分の車は？
   own_text: >-
-    準備中です。今読めるのは練習用の車だけで、どのスマートフォンでも使えます。自分の車は、AndroidのChromeと、パソコンのChromeかEdgeで読めるようにします。iPhoneでは読めません。
+    準備中です。今は練習用の車だけで、どのスマートフォンでも使えます。自分の車は、AndroidのChromeと、パソコンのChromeかEdgeで読めるようにします。iPhoneでは読めません。
   own_adapter: 自分の車を読むには、車に挿すアダプタも必要です。このページのために買うのは、まだ待ってください。
   choose: 練習用の車を選ぶ
   choose_text: どれも架空の車で、それぞれ別のことが分かります。押すと読み取ります。

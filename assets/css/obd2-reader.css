@@ -1,8 +1,9 @@
 /* The page that reads a car (_includes/obd2-reader.html). The colours of both themes are in site.css; no web fonts. Whatever one presses is
    at least 48 px high, for a finger in a glove. */
 [hidden] { display: none !important; }
+/* The first screen of a small phone (360 x 640) shows the title, the button and where a real car will work. */
 .reader { padding-bottom: 0; }
-.doc.reader h1 { font-size: clamp(1.55rem, 5vw, 2.3rem); text-transform: none; line-height: 1.25; margin-bottom: 0.9rem; }
+.doc.reader h1 { font-size: clamp(1.55rem, 5vw, 2.3rem); text-transform: none; line-height: 1.25; margin-bottom: 0.7rem; }
 /* Japanese breaks between phrases, where the browser knows them. Headings and names break only where the text says so, or if they do not fit. */
 .reader:lang(ja) { word-break: auto-phrase; }
 .reader:lang(ja) :is(h1, h2, .cars strong, .btn) { word-break: keep-all; overflow-wrap: anywhere; }
@@ -11,7 +12,7 @@
 .doc.reader h2 { margin: 0; padding: 0; border: 0; font: 700 1.25rem/1.4 var(--body); letter-spacing: 0; text-transform: none; scroll-margin-top: 0.8rem; }
 .doc.reader h2::before { content: none; }
 .doc.reader h3, .doc.reader h4 { font-family: var(--body); line-height: 1.45; letter-spacing: 0; }
-.reader h2:focus { outline: none; } /* it only takes the reading position, there is nothing to press */
+.reader h2:focus, #trouble:focus { outline: none; } /* it only takes the reading position, there is nothing to press */
 .reader .small { font-size: 0.875rem; line-height: 1.55; }
 .reader p { margin: 0.6rem 0 0; }
 .reader .lead { margin: 0; }
@@ -25,7 +26,7 @@
 .go .btn { display: flex; align-items: center; justify-content: center; gap: 0.9rem; padding: 0.5rem 1rem; font-size: 1.125rem; }
 
 .reader section { margin: 1.4rem 0 0; }
-#own { padding: 0.8rem 1rem 1rem; border: 1px solid var(--rule); border-left: 4px solid var(--blue); background: var(--paper-raised); }
+.reader #own { margin-top: 0.9rem; padding: 0.6rem 1rem 0.8rem; border: 1px solid var(--rule); border-left: 4px solid var(--blue); background: var(--paper-raised); }
 #own p { font-size: 0.875rem; line-height: 1.55; }
 .doc.reader #own h2 { font-size: 1rem; }
 #own p:first-of-type { margin-top: 0.2rem; }
@@ -97,7 +98,7 @@
 .reader .foot { margin-top: 2.2rem; line-height: 2; color: var(--grease); }
 .address { display: none; }
 
-@media (max-width: 560px) { .reader .btn { width: 100%; } }
+@media (max-width: 560px) { .doc.reader { padding-top: 1rem; } .reader .btn { width: 100%; } }
 /* A phone with the text at 200 %: the sign stands above its text and not beside it. */
 @media (max-width: 18em) { .said li, .cars button { grid-template-columns: minmax(0, 1fr); } .go .sign { display: none; } .doc.reader :is(th, td) { padding: 0.45rem 0.2rem; } .part { padding: 0 0.6rem; } }
 @media (forced-colors: active) { .mark { background: none; } .lamp.lit svg { filter: none; } }

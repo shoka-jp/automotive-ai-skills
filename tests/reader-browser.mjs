@@ -78,10 +78,11 @@ try {
       const { context, page, asked, errors, start, result } = await visit(lang);
       await ready(page);
       await page.screenshot({ path: `browser-artifacts/reader-start-${lang}.png` });
-      // The first screen of a small phone: what this is, the button, and where a real car will work.
-      for (const selector of ['h1', '.go button', '#own p:first-of-type']) {
+      // The first screen of a small phone: what this is, the button, and where a real car will work. With the fonts of a phone this text
+      // ends on it, with a line to spare; a computer that has only wide fonts needs up to three lines more.
+      for (const [selector, end] of [['h1', 640], ['.go button', 640], ['#own h2', 640], ['#own p:first-of-type', 640 + 66]]) {
         const { y, height } = await page.locator(selector).boundingBox();
-        assert.ok(y + height <= 640, `${lang}: ${selector} ends at ${y + height} px`);
+        assert.ok(y + height <= end, `${lang}: ${selector} ends at ${y + height} px`);
       }
       for (const name of ['Android', 'Chrome', 'Edge', 'iPhone']) assert.ok((await page.locator('#own p').first().textContent()).includes(name), name);
       assert.equal(await page.locator('#own button').count(), 0, 'no button for something that does not work yet');
@@ -162,6 +163,7 @@ try {
       // Nothing could be read: no result, and no values of the car before.
       await broken(page, 'catalyst', '0101');
       await shown(page, 'trouble');
+      assert.equal(await focused(page), 'trouble');
       assert.doesNotMatch(await page.locator('#trouble').textContent(), /Claude|server|port\b/);
       assert.deepEqual([await page.locator('#result').isVisible(), await page.locator('#report').textContent(), await page.locator('#copied').inputValue()], [false, '', '']);
       assert.equal(errors.length, 1, 'the reason is in the console');

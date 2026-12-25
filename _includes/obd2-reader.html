@@ -37,7 +37,7 @@ known about the copied reading code in _data/obd2_mcp.json. assets/js/obd2-reade
   <div id="start">
     <p class="lead">{{ t.lead }}</p>
     {%- comment -%} Without a script this box shows at once, and after 10 seconds when the script does not come. The script hides it and has other uses for it. {%- endcomment %}
-    <div id="trouble" class="note late" role="alert">
+    <div id="trouble" class="note late" role="alert" tabindex="-1">
       <p id="trouble-text">{{ t.not_working }}</p>
       <button id="reload" class="btn" type="button" hidden>{{ t.reload }}</button>
       <p>{{ t.works }}</p>
