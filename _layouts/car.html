@@ -52,6 +52,9 @@ _data/cars.json from the reviewed entries and profiles; the words are in _data/c
 <p class="car-codes">{{ t.brief_code }}<br>
 {%- for code in codes %} <a class="code" href="{{ t.builder | relative_url }}?vehicle={{ page.car }}&amp;task=buy&amp;market=Japan#code={{ code }}">{{ code }}</a>{% endfor %}</p>
 {%- endif %}
+{%- if steps.abroad %}
+<p class="car-abroad">{{ steps.abroad_text }} <a href="{{ steps.abroad_url | relative_url }}">{{ steps.abroad }}&nbsp;→</a></p>
+{%- endif %}
 </section>
 <section class="car-box car-official" aria-label="{{ t.official | escape }}">
   <h2>{{ t.official }}</h2>

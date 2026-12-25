@@ -10,6 +10,7 @@
 # look_number for a single one); if there are more than six, look stands there instead. differ follows if they are for different codes or
 # years. brief_code introduces the same checklist for one model code; a car with a single code has no such line. On the English pages the sentences
 # for the seller (*_say) are in Japanese, to be shown on the phone. paper leads from the last step to docs/before-you-sign*.md.
+# abroad stands below the steps of the English pages and leads to docs/car-from-japan-abroad.md, for owners in other countries.
 en:
   index: Recalls by car
   index_url: /cars/
@@ -69,6 +70,9 @@ en:
     paper_text: Have this promise written down.
     paper: What to get in writing before you sign
     paper_url: /docs/before-you-sign.html
+    abroad_text: The car is outside Japan?
+    abroad: Check its recalls from abroad
+    abroad_url: /docs/car-from-japan-abroad.html
   brief: Make a checklist for this car
   brief_code: "If you know the model code (<span lang=\"ja\">型式</span> on the registration certificate), make the checklist for this code only:"
   official: List of Japan's transport ministry
