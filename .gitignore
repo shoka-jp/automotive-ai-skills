@@ -40,3 +40,5 @@ _site/
 # Backup files
 *.bak
 *.orig
+# Pictures of the browser tests
+browser-artifacts/

@@ -131,13 +131,13 @@ export function formFields(found, adapter, { version, system, device: { usbVendo
 /**
  * The address of the form with these fields and the table in it. GitHub takes about 8,000 characters (from memory). Whoever is not signed in
  * comes by way of another address that holds this one, with every special character written out once more, so that length counts. When it is
- * too long, the table stays here (`whole` is false), and the owner copies it.
+ * too long, the table stays here (`whole` is false), and the owner copies it. After a reading there is no table.
  */
 export function formAddress(form, fields, table, most = 8000) {
   const few = new URL(form);
   for (const [field, value] of fields) few.searchParams.set(field, value);
   const all = new URL(few);
-  all.searchParams.set('check', table);
+  if (table) all.searchParams.set('check', table);
   const whole = encodeURIComponent(all.href).length <= most;
   return { address: (whole ? all : few).href, whole };
 }

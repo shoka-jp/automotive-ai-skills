@@ -50,6 +50,8 @@ export const fits = page => page.evaluate(() => document.documentElement.scrollW
 export const plain = text => text.replace(/\s+/g, ' ').trim();
 /** A tap of its own. The page takes two taps at one place within half a second for one, so this finger was elsewhere in between. */
 export const press = async (page, target) => { await page.touchscreen.tap(1, 1); await (typeof target === 'string' ? page.locator(target) : target).tap(); };
+/** Where a link to the form for real adapters and cars leads, and what it fills in there. */
+export const form = async (page, link = '#form') => { const to = new URL(await page.locator(link).getAttribute('href')); return { place: to.origin + to.pathname, ...Object.fromEntries(to.searchParams) }; };
 /** Everything that a screen reader is given to read out. */
 export const listen = page => page.evaluate(() => {
   const node = document.getElementById('status');
