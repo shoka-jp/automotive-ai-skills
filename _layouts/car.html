@@ -43,7 +43,8 @@ _data/cars.json from the reviewed entries and profiles; the words are in _data/c
 <li><p><strong>{{ steps.open | replace: 'MAKER', car.maker[lang] }}</strong>{{ gap }}{{ steps.open_text }}</p>
 {%- if steps.open_say %}
 <p class="car-say" lang="ja">{{ steps.open_say }}</p>
-{%- endif %}</li>
+{%- endif %}
+<p>{{ steps.paper_text }}{{ gap }}<a href="{{ steps.paper_url | relative_url }}">{{ steps.paper }}&nbsp;→</a></p></li>
 </ol>
 <p><a class="btn btn-primary" href="{{ t.builder | relative_url }}?vehicle={{ page.car }}&amp;task=buy&amp;market=Japan">{{ t.brief }}&nbsp;→</a></p>
 {%- assign codes = '' | split: '' -%}{%- for row in car.codes -%}{%- assign codes = codes | concat: row.codes -%}{%- endfor -%}{%- assign codes = codes | uniq %}

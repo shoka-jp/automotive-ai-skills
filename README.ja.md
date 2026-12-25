@@ -11,6 +11,8 @@
 
 どの車でも作れます。持っている車の症状・整備・見積もり・リコールの相談にも使えます。
 
+契約が近い方は、[サインの前に書いてもらうこと](./docs/before-you-sign.ja.md)もどうぞ。店に車を売るときにも使えます。
+
 故障診断・整備・修理・カスタムなどを助ける[20のAIスキル](#スキル一覧)もあります。ClaudeやCodex、Cursor、Copilot、Gemini CLIに[インストール](#インストール)できます。
 
 [English](./README.md) | **日本語** | [Español](./README.es.md)
@@ -90,6 +92,7 @@
 ## 日本のユーザー向けコンテンツ
 
 - 🚗 [車種別のリコールと購入前の確認点](https://shoka-jp.github.io/automotive-ai-skills/cars/README.ja.html) — 日本仕様の車のリコールなどを1車種1ページで。対象の製造年と、購入前に最初に確かめることも載せています。
+- ✍️ [サインの前に書いてもらうこと](./docs/before-you-sign.ja.md) — 中古車を買うとき、店に車を売るときに読み上げる質問と、注文書や契約書に入れてもらう一文。困ったときの相談先も載せています。
 - 📗 [日本のユーザー向けガイド](./docs/ja/japan-guide.md) — 米国向け記述の読み替え表、軽自動車・国内中古車市場での使い方、用語対訳
 - ✅ [車検前セルフチェックリスト](./docs/ja/shaken-checklist.md) — 車検（継続検査）前の点検項目と、AIスキルとの組み合わせ方
 - 💬 会話例の日本語版 — [P0420の診断](./examples/obd2-p0420-diagnosis.ja.md) / [中古車チェック](./examples/used-car-inspection.ja.md) / [キャッチアップ整備計画](./examples/maintenance-catchup-plan.ja.md)

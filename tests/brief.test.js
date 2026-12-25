@@ -246,6 +246,23 @@ test('all six goals provide a human checklist with or without model references',
     }
   }
 });
+test('who buys or sells finds out what to get in writing, in every text and with the guide', () => {
+  const asks = { buy: { en: [/total price/, /is it a contract already\? What does it cost to cancel/, /deposit/, /warranty/, /only spoken/], ja: [/支払総額/, /もう契約ですか？その後にやめると、いくらかかりますか/, /申込金/, /保証/, /口で聞いた約束/] },
+    sell: { en: [/Selling to a dealer\?/, /on the phone or online/, /What does it cost to cancel/, /price still go down/, /When is the money paid/, /registers the new owner/], ja: [/店に売るとき/, /電話やネットでも/, /やめるといくらかかりますか/, /減額/, /お金はいつ/, /名義変更/] } };
+  for (const { id: task, guide } of data.workflows) for (const lang of ['en', 'ja']) for (const market of ['Japan', 'other']) {
+    const { question, text, worksheetText } = makeBrief(data, { ...inputs, task, lang, market }, options);
+    assert.equal(Boolean(guide), task in asks, task);
+    for (const output of [question, text, worksheetText]) {
+      const line = `\n${guide?.[lang].title}: https://shoka-jp.github.io/automotive-ai-skills/docs/before-you-sign${lang === 'ja' ? '.ja' : ''}.html\n`;
+      assert.equal(output.includes(line), task in asks, `${task} ${lang}`);
+      for (const pattern of asks[task]?.[lang] ?? []) assert.match(output, pattern);
+    }
+    // Who writes about a contract gets an AI that leaves the law to the hotline. The checklist is for people, and without a concern there is nothing to say.
+    const told = makeBrief(data, { ...inputs, task, lang, market, concern: '30 %' }, options), rule = /(?:do not judge what the law says|法律上どうなるかは判断しないでください).*188/;
+    for (const output of [told.question, told.text]) assert.equal(rule.test(output), task in asks, `${task} ${lang}`);
+    for (const output of [told.worksheetText, question, text]) assert.doesNotMatch(output, rule, `${task} ${lang}`);
+  }
+});
 // The checklist is read on a phone or printed, so it carries only what is needed on the spot. The scope and the problem,
 // almost half of the text before, are behind the link to the full entry; the assistant still gets them.
 test('human checklists keep the points to check, the review date and all links, and leave the scope to the full entry', () => {

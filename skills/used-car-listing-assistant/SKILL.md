@@ -3,7 +3,7 @@ name: used-car-listing-assistant
 description: Draft used-vehicle listings from documented specifications, condition disclosures, and an
   explicit price breakdown without unsupported claims. Use when writing a used-car advertisement, preparing
   or revising a vehicle listing or buyer FAQ, checking condition or mileage claims, incorporating new defect
-  reports, or organizing sales photos and price disclosures.
+  reports, organizing sales photos and price disclosures, or selling a car to a dealer.
 license: MIT
 ---
 

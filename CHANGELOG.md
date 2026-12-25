@@ -9,8 +9,15 @@ invalidates existing links or skill usage patterns.
 
 ## [Unreleased]
 
+### Added
+- A guide for people who are about to sign for a used car in Japan, or to sell theirs to a dealer: [What to get in writing before you sign](docs/before-you-sign.md) ([日本語](docs/before-you-sign.ja.md)). It has eight short questions for buyers and five for sellers to read out, and for each of them a sentence for the order form or contract: the total price, when the contract begins, the cancellation fee as a sum, the deposit, repairs, warranty, accident history and mileage, handover and spoken promises; for sellers also later price cuts, the payment and the change of the owner. Below stands what to do if there is trouble already: keep the papers and messages, and call the consumer hotline 188. The guide is no legal advice and says nothing about the law. It names consultations with their sources, such as a buyer who paid 10,000 yen, cancelled on the same day and was asked for 30% of the price. The points have the same numbers in both languages, so that a reader of the English page can show the Japanese one to the dealer. The English and Japanese README, the landing page, the indexes of the documentation and `llms.txt` lead to it.
+- Answer review cases: two more short questions, about an order form that was signed this morning and a dealer who wants a yes on the phone. The AI must not judge the law in either of them.
+
 ### Changed
 - The page of a car leads to the checklist for one model code (型式) with one tap: with the code from the registration certificate, only the notices for that code are left. The titles of the pages now say “used car” (中古車), the words that people search for.
+- Checklist tool (browser page, copied, saved and printed checklist, question for an AI, CLI): whoever buys a used car now gets two concrete questions about the paper before signing instead of a general one about price, warranty and conditions, and whoever sells a car gets one about selling to a dealer. A link below the questions leads to the new guide. The goal “Prepare an honest listing” (「販売説明を作る」) is now called “Sell a car (honest listing)” (「車を売る（販売説明を作る）」), so that somebody who sells to a dealer finds it too. If the reader has written down a concern about a contract, the question for the AI tells it to ask what the paper says, not to judge the law, and to name the hotline 188.
+- Used Car Inspector and Used Car Listing Assistant (English, Japanese, Spanish): before the user signs, or says yes to a dealer, the skill offers the list of the guide, asks for the cancellation terms and leaves the law to those who know it. The description of the Used Car Listing Assistant now names selling to a dealer, so that an AI app can open it for that.
+- Pages of the cars: the last step, where the buyer asks the seller to have a recall repaired first, now says to have this promise written down, with a link to the guide.
 
 ## [1.7.0] - 2026-12-25
 
