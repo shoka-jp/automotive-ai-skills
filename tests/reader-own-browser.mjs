@@ -20,8 +20,14 @@ const texts = {
 const HARMLESS = /^(?:AT[A-Z0-9@ ]+|01[0-9A-F]{2}|02[0-9A-F]{4}|03|07|0A)\d?$/;
 const OUR_WORDS = /Claude|\b(?:tools?|servers?|terminals?|ports?)\b|サーバー|ターミナル|ツール|(?<![レサ])ポート/i;
 
-/** The dialog of the browser gives the adapter that plug() has put behind it, but only right after a tap, like the real one. */
+/**
+ * The dialog of the browser gives the adapter that plug() has put behind it, but only right after a tap, like the real one. And the phone can
+ * send texts: `sent` has them, `refuse` is the error that comes instead, `cannot` a phone that does not take such a text.
+ */
 const dialog = page => page.addInitScript(() => {
+  window.sent = [];
+  Object.defineProperty(Navigator.prototype, 'canShare', { configurable: true, value: () => !window.cannot });
+  Object.defineProperty(Navigator.prototype, 'share', { configurable: true, value: async data => { if (window.refuse) throw new DOMException('no', window.refuse); sent.push(data); } });
   window.dialogs = 0;
   window.locks = [];
   Object.defineProperty(Navigator.prototype, 'serial', { configurable: true, value: { requestPort: async () => {
@@ -124,6 +130,19 @@ try {
       const report = await page.locator('#copied').inputValue();
       assert.ok(report.includes('P0420') && !/Practice|練習用|made up|架空/.test(report));
       assert.deepEqual(await small(page), []);
+      // On a phone that can send: two buttons for the workshop. What goes out begins with the time and has neither the question for an AI nor
+      // the advice to the owner. Whoever changes their mind in the dialog of the phone sees no error.
+      const passing = () => page.locator('#pass button').evaluateAll(list => list.filter(node => node.getClientRects().length).map(node => node.id));
+      assert.deepEqual(await passing(), ['share', 'print']);
+      await press(page, '#share');
+      await page.waitForFunction(() => sent.length);
+      const [{ title, text: message }] = await page.evaluate(() => sent);
+      assert.ok(title.includes(String(new Date().getFullYear())) && message.startsWith(`${title}\n\n- `) && message.includes('P0420') && message.trimEnd().endsWith(new URL(address(lang)).pathname), message);
+      for (const left of [t.unplug, t.compare, report.split('\n')[0]]) assert.ok(!message.includes(left), left);
+      await page.evaluate(() => { window.refuse = 'AbortError'; });
+      await press(page, '#share');
+      await page.waitForTimeout(50);
+      assert.deepEqual([await text(page, 'pass-status'), await passing()], ['', ['share', 'print']]);
       // Loading the page again, as after a locked phone: the same result, without a dialog. The address says nothing about the car.
       assert.deepEqual(await kept(page), [1, 0, '']);
       assert.equal(page.url(), `${address(lang)}#my-result`);
@@ -207,6 +226,18 @@ try {
       assert.equal(await text(page, 'gap'), t.gap);
       assert.ok((await page.locator('#copied').inputValue()).startsWith(t.gap));
       assert.equal(await visible(page, 'fits'), false, 'without a value there is nothing to compare');
+      // Whoever gets it reads what is missing before any value. When sending fails, the file takes its place.
+      await press(page, '#share');
+      await page.waitForFunction(() => sent.length);
+      assert.equal((await page.evaluate(() => sent[0].text)).split('\n')[1], t.gap);
+      await page.evaluate(() => { window.refuse = 'NotAllowedError'; });
+      await press(page, '#share');
+      await shown(page, 'save');
+      assert.ok(await text(page, 'pass-status'));
+      const saving = page.waitForEvent('download');
+      await press(page, '#save');
+      assert.match((await saving).suggestedFilename(), /^car-reading-\d{4}-\d\d-\d\d-\d{4}\.txt$/);
+      await page.evaluate(() => { window.cannot = true; });
       await page.screenshot({ path: `browser-artifacts/reader-lost-${lang}.png` });
       // Another car, and it fails: nothing of the one before is left. The answer still holds for the next try.
       await comeToTheButton(page, '#again');
@@ -235,6 +266,7 @@ try {
       await shown(page, 'result');
       assert.deepEqual([await visible(page, 'gap'), await text(page, 'count')], [false, '0']);
       assert.ok((await text(page, 'said')).includes(t.lamp));
+      assert.deepEqual([await visible(page, 'share'), await visible(page, 'save'), await text(page, 'pass-status')], [false, true, ''], 'a phone that does not take the text has no button for it');
       // Whoever reads while driving has to see that first.
       await plug(page, { car: 'healthy', says: { '010D': '410D20' } });
       await comeToTheButton(page, '#again');
@@ -323,9 +355,15 @@ try {
       await page.emulateMedia({ forcedColors: 'active' });
       for (const selector of ['.unplug', '#again', '#delete']) assert.ok(await page.locator(selector).first().evaluate(node => parseFloat(getComputedStyle(node).borderTopWidth) > 0), `${selector} has an edge without colours`);
       await page.emulateMedia({ forcedColors: 'none', media: 'print' });
-      for (const useless of ['now', 'copy', 'again', 'delete', 'mark']) assert.equal(await visible(page, useless), false, `${useless} is not for paper`);
+      for (const useless of ['now', 'copy', 'pass', 'again', 'delete', 'mark']) assert.equal(await visible(page, useless), false, `${useless} is not for paper`);
       await context.close();
     }
+  }
+  { // At a computer that can send, there is the file as well, to attach it to a mail.
+    const { context, page } = await visit('en', { prepare: dialog, hash: '#healthy', viewport: { width: 1200, height: 800 }, isMobile: false, hasTouch: false });
+    await shown(page, 'result');
+    assert.deepEqual([await visible(page, 'share'), await visible(page, 'print'), await visible(page, 'save')], [true, true, true]);
+    await context.close();
   }
   { // The browser's own dialog, closed without a choice: the browser of this test does that by itself.
     const { context, page, errors } = await visit('en');

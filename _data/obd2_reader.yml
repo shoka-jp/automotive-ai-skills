@@ -16,7 +16,7 @@ cars:
 
 en:
   title: Read a car's trouble codes in your browser
-  lead: No app, no account. The page does not send what it reads to anybody.
+  lead: No app, no account. The result stays on this device unless you send it.
   start: Read a practice car
   start_note: No adapter needed. More cars are below.
   own_start: Read my own car
@@ -140,8 +140,13 @@ en:
   copy: Copy the text to ask an AI
   copy_text: It holds a question and the whole report. Paste it into ChatGPT, Claude or another AI app.
   copy_see: See the text that is copied
+  pass: For the workshop, or to keep
+  share: Send it
+  print: Print
+  save: Save as a file
+  pass_text: This holds the date, the three statements above and the whole report, without the question for an AI.
   another: Read another practice car
-  again: Read my car again
+  again: Read again
   show: Show it
   delete_it: Delete it
   delete: Delete the result
@@ -205,6 +210,10 @@ en:
     space: " "
     address_copied: Copied. Paste it into the address bar of a browser that can do it.
     address_not_copied: This browser did not copy it. Press and hold the address below.
+    pass_title: Trouble codes read from a car (TIME)
+    made_with: "Read with this page:"
+    not_shared: That did not work. Save it as a file, and send that instead.
+    saved: The file is called NAME. Look for it in your downloads.
     copied: Copied. Now paste it into your AI app.
     not_copied: This browser did not copy it. The text is selected below, so you can copy it yourself.
     question: |-
@@ -218,7 +227,7 @@ en:
 
 ja:
   title: 車の故障コードを<wbr>ブラウザーで見る
-  lead: アプリも会員登録もいりません。読み取った内容は、どこにも送りません。
+  lead: アプリも登録もいりません。結果は、自分で送らないかぎり外に出ません。
   start: 練習用の車で試す
   start_note: アダプタは不要です。ほかの車は下にあります。
   own_start: 自分の車で読み取る
@@ -325,6 +334,11 @@ ja:
   copy: AIに聞く文章をコピー
   copy_text: 質問と、レポートの全文が入ります。ChatGPTやClaudeなどのAIアプリに貼り付けてください。
   copy_see: コピーされる文章を見る
+  pass: 整備工場に見せる、残しておく
+  share: メールなどで送る
+  print: 印刷
+  save: ファイルに保存
+  pass_text: 日時、上の3つの文、レポートの全文が入ります。AIへの質問は入りません。
   another: 別の練習用の車で試す
   again: もう一度読み取る
   show: 見る
@@ -387,6 +401,10 @@ ja:
     space: ""
     address_copied: コピーしました。使えるブラウザーで、アドレスの欄に貼り付けてください。
     address_not_copied: このブラウザーではコピーできませんでした。下のアドレスを長押ししてください。
+    pass_title: 車の故障コードの読み取り結果（TIME）
+    made_with: 読み取ったページ：
+    not_shared: 送れませんでした。かわりに、ファイルに保存して送ってください。
+    saved: ファイル名は NAME です。「ダウンロード」の中を見てください。
     copied: コピーしました。AIアプリに貼り付けてください。
     not_copied: このブラウザーではコピーできませんでした。下の文章を選んであるので、端末の操作でコピーしてください。
     question: |-

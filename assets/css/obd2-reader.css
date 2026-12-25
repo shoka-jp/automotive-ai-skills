@@ -118,8 +118,11 @@
 .actions details { width: 100%; }
 .actions summary { width: fit-content; padding: 0.7rem 0; color: var(--blue); font-size: 0.875rem; cursor: pointer; }
 .actions textarea { width: 100%; padding: 0.7rem; border: 1px solid var(--grease); background: var(--paper); color: var(--ink); font: 1rem/1.5 var(--body); resize: vertical; }
-#copy-status { font-weight: 600; color: var(--ink); }
-#copy-status:empty { display: none; }
+#copy-status, #pass-status { font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+#copy-status:empty, #pass-status:empty { display: none; }
+.actions .two { width: 100%; max-width: 34rem; }
+#pass { width: 100%; margin: 0.8rem 0; padding: 0.9rem 0; border: solid var(--rule); border-width: 1px 0; }
+.doc.reader #pass h3 { margin: 0; font-size: 1rem; }
 #another, #own-actions { margin-top: 0.4rem; }
 #own-actions { display: grid; justify-items: start; gap: 0.6rem; width: 100%; }
 .reader #learn { margin-top: 1.4rem; font-size: 0.9375rem; line-height: 1.6; }
@@ -145,7 +148,7 @@
 @media (max-width: 18em) { .said li, .cars button { grid-template-columns: minmax(0, 1fr); } .go .sign { display: none; } .doc.reader :is(th, td) { padding: 0.45rem 0.2rem; } .part { padding: 0 0.6rem; } }
 @media (forced-colors: active) { .mark { background: none; } .lamp.lit svg { filter: none; } }
 @media print {
-  #reading, #now, .actions, .reader .foot { display: none; }
+  #reading, #now, #moving, .actions, .reader .foot { display: none; }
   .address { display: block; font-size: 0.8rem; }
   .doc.reader h1 { margin: 0; padding: 0; border: 0; font-size: 1.1rem; }
   .reader section { margin-top: 0.6rem; }
@@ -158,6 +161,7 @@
   .tag { border: 0; padding: 0; font-size: 0; }
   .tag::after { content: attr(data-mark); font-size: 0.8rem; }
   .part li { margin-top: 0; }
+  #report > :last-child { break-before: avoid; break-inside: avoid; } /* the last lines alone would be a sheet without the mark */
   .doc.reader table { margin: 0; font-size: 0.85rem; }
   .doc.reader :is(th, td) { padding: 0.12rem 0.4rem; }
 }

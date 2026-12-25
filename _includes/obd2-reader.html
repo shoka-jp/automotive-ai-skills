@@ -161,10 +161,15 @@ start, prepare (before a real car is connected), reading, result.
       <p id="copy-text" class="small">{{ t.copy_text }}</p>
       <p id="copy-status"></p>
       <details id="copy-see"><summary>{{ t.copy_see }}</summary><textarea id="copied" rows="14" readonly aria-label="{{ t.copy_see }}"></textarea></details>
+      <div id="pass" role="group" aria-labelledby="pass-title">
+        <h3 id="pass-title">{{ t.pass }}</h3>
+        <p class="two"><button id="share" class="btn" type="button" aria-describedby="pass-text">{{ t.share }}</button> <button id="print" class="btn" type="button" aria-describedby="pass-text">{{ t.print }}</button> <button id="save" class="btn" type="button" aria-describedby="pass-text">{{ t.save }}</button></p>
+        <p id="pass-status"></p>
+        <p id="pass-text" class="small">{{ t.pass_text }}</p>
+      </div>
       <button id="another" class="btn" type="button">{{ t.another }}</button>
       <div id="own-actions" hidden>
-        <button id="again" class="btn" type="button">{{ t.again }}</button>
-        <button id="delete" class="btn" type="button">{{ t.delete }}</button>
+        <p class="two"><button id="again" class="btn" type="button">{{ t.again }}</button> <button id="delete" class="btn" type="button">{{ t.delete }}</button></p>
         <p class="small"><a href="{{ issue }}">{{ t.tell }}</a></p>
       </div>
     </div>
@@ -174,7 +179,6 @@ start, prepare (before a real car is connected), reading, result.
 
   <p class="small foot">{{ t.code }}{{ t.script.space }}<a href="https://github.com/shoka-jp/obd2-mcp/tree/{{ code.commit }}">{{ t.code_version | replace: 'VERSION', code.version | replace: 'COMMIT', commit }}</a> · <a href="{{ folder | append: 'LICENSE.txt' | relative_url }}">{{ t.code_license }}</a><br>
     <a href="{{ issue }}">{{ t.feedback }}</a></p>
-  <p class="address">{{ page.url | absolute_url }}</p>
 </main>
 <footer class="shell-footer">
   <div class="bar">
