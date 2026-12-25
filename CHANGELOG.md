@@ -9,6 +9,10 @@ invalidates existing links or skill usage patterns.
 
 ## [Unreleased]
 
+### Changed
+- Claude Code: one command installs the plugin, `/plugin install automotive-ai-skills --marketplace shoka-jp/automotive-ai-skills` (Claude Code 2.1.275 or later). The two commands of older versions still work and stand below it.
+- The plugin has a picture (`.claude-plugin/icon.png`), which the plugin directory of Claude asks for. `claude plugin validate --profile directory --strict .` finds nothing more to report.
+
 ## [1.7.0] - 2026-12-25
 
 One page for each of 35 cars sold in Japan with the recalls this project has checked, a checklist tool that fits a phone, the recall lookups of 15 makers, and all 20 skills in Spanish as well.

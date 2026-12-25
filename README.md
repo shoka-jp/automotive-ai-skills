@@ -96,12 +96,13 @@ No installation is required to read and use the skills — browse [`skills/`](./
 
 ### Claude Code (plugin — recommended)
 
-The repository is a Claude Code plugin marketplace. Inside Claude Code:
+Inside Claude Code (2.1.275 or later):
 
 ```text
-/plugin marketplace add shoka-jp/automotive-ai-skills
-/plugin install automotive-ai-skills@automotive-ai-skills
+/plugin install automotive-ai-skills --marketplace shoka-jp/automotive-ai-skills
 ```
+
+With an older version, run `/plugin marketplace add shoka-jp/automotive-ai-skills` and then `/plugin install automotive-ai-skills@automotive-ai-skills`.
 
 All 20 skills install as native skills (`SKILL.md` in each skill folder) and trigger automatically when you ask automotive questions.
 
