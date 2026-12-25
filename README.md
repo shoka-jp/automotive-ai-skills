@@ -118,13 +118,13 @@ All 20 skills install as native skills (`SKILL.md` in each skill folder) and tri
 2. Enter `shoka-jp/automotive-ai-skills` (or the full address, `https://github.com/shoka-jp/automotive-ai-skills`), and add the plugin **automotive-ai-skills**.
 3. Ask a question about a car. Claude uses the skill that fits, in chats on your phone, too. You can also type `/` and pick one.
 
-These steps follow [Anthropic's description of the page](https://claude.com/docs/plugins/share) from December 2026; we have not tried them in the app yet. If something looks different, please [tell us](https://github.com/shoka-jp/automotive-ai-skills/issues/new/choose). On Team and Enterprise plans, usually only an owner can add a marketplace. Skills need code execution to be turned on (**Settings → Capabilities**).
+These steps follow what Anthropic had written about [the new Plugins page](https://claude.com/changelog/plugins-page-on-enterprise-plans) by December 2026; we have not tried them in the app yet. If something looks different, please [tell us](https://github.com/shoka-jp/automotive-ai-skills/issues/new/choose). On Team and Enterprise plans, usually only an owner of the organization can add a marketplace. Skills need code execution to be turned on (**Settings → Capabilities**).
 
 **Or only the skills you want:** each [release](https://github.com/shoka-jp/automotive-ai-skills/releases/latest) from v1.6.0 has one ZIP per skill (for example `obd2-diagnostic-assistant.zip`), with its instructions and its English, Japanese and Spanish guides. Download it and choose **Plugins → Add → Upload plugin**. If your sidebar still says **Customize**, it is **Customize → Skills**.
 
-Three to start with: `vehicle-troubleshooting` (something is wrong), `used-car-inspector` (buying a car) and `vehicle-recall-checker` (is there a recall?). For a warning light or a code, add `obd2-diagnostic-assistant`.
+Three to start with: `vehicle-troubleshooting` (something is wrong), `repair-estimate-reviewer` (you have an estimate) and `vehicle-recall-checker` (is there a recall?). For buying a used car, add `used-car-inspector`; for a warning light or a code, `obd2-diagnostic-assistant`.
 
-To build every ZIP yourself: `python scripts/package_skills.py` (Python 3 with PyYAML) writes them to `dist/claude-ai/`. Claude.ai allows descriptions of at most 200 characters, so the packaged `SKILL.md` uses the shorter `claude_ai_description` from `skill.yaml` where needed.
+To build every ZIP yourself: `python scripts/package_skills.py` (Python 3 with PyYAML) writes them to `dist/claude-ai/`. The packaged `SKILL.md` has a description of at most 200 characters: the shorter `claude_ai_description` from `skill.yaml` where needed.
 
 ### Codex, Cursor, GitHub Copilot, Gemini CLI and other agents
 

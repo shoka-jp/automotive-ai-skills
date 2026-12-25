@@ -128,13 +128,13 @@ Claude Code(2.1.275以降。Gitも必要です)の中で:
 2. `shoka-jp/automotive-ai-skills`(または完全なアドレス `https://github.com/shoka-jp/automotive-ai-skills`)を入力し、プラグイン **automotive-ai-skills** を追加します。
 3. 車について質問します。合う場面でClaudeがスキルを使います。スマートフォンの会話でも使えます。`/` を入力して自分で選ぶこともできます。
 
-手順は2026年12月の[Anthropicの説明](https://claude.com/docs/plugins/share)(英語)に沿ったもので、アプリではまだ試していません。ボタンの名前は英語の画面のものです。違うところがあれば[教えてください](https://github.com/shoka-jp/automotive-ai-skills/issues/new/choose)。TeamとEnterpriseでは、マーケットプレイスを追加できるのは、ふつう所有者だけです。スキルを使うには、コード実行をオンにしておく必要があります(**設定 → 機能**)。
+手順は、[新しいPluginsのページ](https://claude.com/changelog/plugins-page-on-enterprise-plans)(英語)についてAnthropicが2026年12月までに出した説明に沿ったもので、アプリではまだ試していません。ボタンの名前は英語の画面のものです。違うところがあれば[教えてください](https://github.com/shoka-jp/automotive-ai-skills/issues/new/choose)。TeamとEnterpriseでは、マーケットプレイスを追加できるのは、ふつう、組織のオーナー(管理者)だけです。スキルを使うには、コード実行をオンにしておく必要があります(**設定 → 機能**)。
 
 **使いたいスキルだけを入れる方法：** v1.6.0以降の各[リリース](https://github.com/shoka-jp/automotive-ai-skills/releases/latest)には、スキルごとのZIP(例：`obd2-diagnostic-assistant.zip`)があります。スキルの指示と、英語・日本語・スペイン語のガイドが入っています。ダウンロードして、**Plugins → Add → Upload plugin**(アップロード)で指定します。サイドバーに**カスタマイズ**と出ている場合は、**カスタマイズ → スキル**です。
 
-最初の3つ：`vehicle-troubleshooting`(車の調子がおかしい)、`used-car-inspector`(中古車を買う)、`vehicle-recall-checker`(リコールを調べる)。警告灯や故障コードなら、`obd2-diagnostic-assistant` も入れます。
+最初の3つ：`vehicle-troubleshooting`(車の調子がおかしい)、`repair-estimate-reviewer`(修理や車検の見積もりをもらった)、`vehicle-recall-checker`(リコールを調べる)。中古車を買うなら `used-car-inspector`、警告灯や故障コードなら `obd2-diagnostic-assistant` も入れます。
 
-ZIPを自分で作る場合は `python scripts/package_skills.py`(Python 3とPyYAML)を実行すると `dist/claude-ai/` に出力されます。Claude.aiでは説明文が200文字までのため、必要なスキルでは `skill.yaml` の短い `claude_ai_description` を使います。
+ZIPを自分で作る場合は `python scripts/package_skills.py`(Python 3とPyYAML)を実行すると `dist/claude-ai/` に出力されます。ZIPの中の `SKILL.md` の説明文は200文字以内です。元の説明文が長いスキルでは、`skill.yaml` の短い `claude_ai_description` を使います。
 
 ### Codex・Cursor・GitHub Copilot・Gemini CLIなどのエージェント
 
