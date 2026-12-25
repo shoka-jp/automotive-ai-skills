@@ -11,7 +11,7 @@ const yaml = ['python3', 'python'].map(python => spawnSync(python, ['-c', toJSON
 assert.equal(yaml.status, 0, yaml.stderr);
 const words = JSON.parse(yaml.stdout), { cars } = JSON.parse(read('_data/cars.json'));
 const parts = words.steps.flatMap(step => step.parts || []), LANGS = ['ja', 'en'];
-const DO_NOT_DRIVE = { ja: '工場まで運転しないで、電話してください。', en: 'Do not drive to the workshop. Call.' };
+const DO_NOT_DRIVE = { ja: '工場までも運転しないで、電話してください。', en: 'Do not drive, not even to the workshop. Call.' };
 const HELP = { ja: 'https://shoka-jp.github.io/automotive-ai-skills/docs/car-stopped.ja.html', en: 'https://shoka-jp.github.io/automotive-ai-skills/docs/car-stopped.html' };
 const text = (answers, lang = 'ja') => cardText(makeCard(words, answers), lang, HELP[lang]);
 const line = (answers, id) => makeCard(words, answers).lines.find(line => line.id === id)?.text;
@@ -24,16 +24,16 @@ const EXAMPLES = {
   'a noise when braking downhill in the cold': [{
     car: cars['fit-gk-gp'].label, day: '2026-12-25', typed: { code: '2014' },
     picked: { strange: ['noise'], sound: ['squeal'], where: ['front', 'left'], light: ['none'], since: ['weeks'], often: ['same'], when: ['braking', 'downhill', 'chilly'], work: ['tires', 'after'], ask: ['safe'] },
-  }, `工場まで運転しないで、電話してください。（ブレーキ）
+  }, `工場までも運転しないで、電話してください。（ブレーキ）
 ${HELP.ja}
 症状カード（2026年12月25日記入）
 車：ホンダ フィット GK3〜GK6／GP5〜GP6（2014）
 症状：音がする、キーキー、前、左
 いつから：数週間前から
-頻度：同じ場面で毎回
+頻度：同じ条件で毎回
 どんなとき：ブレーキを踏むとき、下り坂、寒い日
 警告灯：ついていない
-最近の作業：タイヤ交換、作業後に始まった
+最近の作業：タイヤ交換、症状はこの作業の後から
 聞きたいこと：このまま運転しても安全ですか。`],
   'a battery that is dead on Mondays': [{
     car: cars['wagon-r'].label, day: '2026-12-25', typed: { code: '2010', strange: '月曜の朝が多い', work: '11月', guess: 'ドライブレコーダー' },
@@ -42,7 +42,7 @@ ${HELP.ja}
 車：スズキ ワゴンR MH23S（2010）
 症状：エンジンがかからない、カチカチ鳴るだけ、「月曜の朝が多い」
 いつから：数週間前から
-頻度：同じ場面で毎回
+頻度：同じ条件で毎回
 どんなとき：数日停めたあと
 警告灯：ついていない
 最近の作業：バッテリー交換、ジャンプスタート、「11月」
@@ -52,16 +52,16 @@ ${HELP.ja}
   'a red battery light since yesterday': [{
     car: cars['dayz-b43w'].label, day: '2026-12-25', typed: { code: '2020' },
     picked: { light: ['battery'], since: ['yesterday'], often: ['always'], work: ['none'], ask: ['safe', 'recall'] },
-  }, `工場まで運転しないで、電話してください。（赤い警告灯）
+  }, `工場までも運転しないで、電話してください。（赤い警告灯）
 ${HELP.ja}
 症状カード（2026年12月25日記入）
 車：日産 デイズ B43W/B46W（2020）
-症状：警告灯
+症状：警告灯がついている
 いつから：昨日から
 頻度：いつも
 どんなとき：不明
 警告灯：赤いバッテリー
-最近の作業：知る限りない
+最近の作業：知る限り、なし
 聞きたいこと：このまま運転しても安全ですか。リコールも調べてください。`],
 };
 
@@ -82,17 +82,52 @@ test('every word is there in both languages, and eight questions are asked, the 
   assert.deepEqual(own.needs, work.options.map(option => option.id).filter(id => !['after', 'none'].includes(id)));
 });
 
+// Whoever reads no Japanese cannot see that a line of their card is wrong. So every pair stands here once more, beside its other language:
+// after a change, read both sides aloud before you copy it here.
+const PAIRS = `strange: 症状 = Symptom | どんな症状ですか = What is strange?
+strange strange: 音がする = A noise | ふるえる = It shakes | エンジンがかからない = The engine does not start | エンストする = The engine stalls [エンスト = the engine stalls] | ブレーキの異常 = Brakes feel wrong [ブレーキ = brakes] | ハンドルの異常 = Steering feels wrong [ハンドル = steering] | 加速が悪い = Poor acceleration | 変速がおかしい = Gear changes feel wrong | 煙・焦げくさい = Smoke or a burning smell [煙・焦げたにおい = smoke or a burning smell] | ガソリンくさい = A smell of fuel [ガソリンのにおい = a smell of fuel] | オーバーヒート = Overheating [オーバーヒート = overheating] | 液がもれる = Something leaks | エアコンの不調 = Air conditioner or heater | ライト・窓など = Headlights, windows etc. | 警告灯がついている = A warning light is on | タイヤのパンク・傷み = A flat or damaged tire [タイヤ = tires]
+strange sound (どんな音ですか = What kind of noise?): キーキー = Squealing | ゴーゴー = Roaring or humming | ガリガリ = Grinding | カタカタ・ゴトゴト = Rattling or knocking | カチカチ = Clicking | シューシュー = Hissing
+strange starter (かけようとすると = When you try to start it): 何も反応がない = Nothing happens | カチカチ鳴るだけ = It only clicks | セルの回りが弱い = It turns slowly | セルは回る（キュルキュル） = It turns but does not start | 何度かやるとかかる = It starts after some tries
+strange where (場所は（運転席から見て） = Where, seen from the driver’s seat?): 前 = Front | 左 = Left | 右 = Right | 後ろ = Rear | 車の下 = Under the car | 車の中 = Inside the car
+light: 警告灯 = Light | エンジンをかけても消えない警告灯は = Which warning light stays on after the engine has started?
+light light: ついていない = None | 黄色いエンジン = Yellow engine | 黄色（ほか） = Yellow (another one) | 赤いバッテリー = Red battery [赤い警告灯 = a red warning light] | 赤い温度計 = Red thermometer [赤い警告灯 = a red warning light] | 赤い油さし = Red oil can [赤い警告灯 = a red warning light] | 赤い（！） = Red (!) [赤い警告灯 = a red warning light] | 赤（ほか・不明） = Red (another one or not sure) [赤い警告灯 = a red warning light] | 点滅している = It flashes [点滅する警告灯 = a flashing light]
+since: いつから = Since when | いつからですか = Since when?
+since since: 今日から = Today | 昨日から = Yesterday | 数日前から = A few days ago | 数週間前から = A few weeks ago | 1か月以上前から = More than a month ago | 分からない = I do not know
+often: 頻度 = How often | どのくらい起きますか = How often does it happen?
+often often: いつも = All the time | 同じ条件で毎回 = Always in the same situation | ときどき = Now and then | だんだん増えている = More and more often | 1回だけ = Only once | 分からない = I do not know
+when: どんなとき = When | どんなときに起きますか = When does it happen?
+when when: エンジンが冷えているとき = Engine cold, just started | エンジンが温まってから = Engine warm, after a while | 停車中 = Standing still | 40km/hまで = Up to 40 km/h | 40〜80km/h = 40 to 80 km/h | 80km/h以上 = 80 km/h or more | 加速するとき = Speeding up | ブレーキを踏むとき = Braking [ブレーキ = brakes] | 曲がるとき = In a turn | 段差を越えるとき = Over bumps | 上り坂 = Uphill | 下り坂 = Downhill | 雨の日 = Rain | 給油のあと = After refueling | 寒い日 = Cold weather | 暑い日 = Hot weather | 数日停めたあと = After standing for days
+work: 最近の作業 = Recent work | 最近、車にした作業は = What was done to the car last?
+work work: バッテリー交換 = New battery | ジャンプスタート = Jump start | 故障コード消去 = Trouble codes cleared | オイル交換 = Oil change | タイヤ交換 = Tires changed | 車検・点検 = Shaken or service | 事故の修理 = Repair after an accident | ほかの作業 = Something else | 症状はこの作業の後から = It began after this | 知る限り、なし = Nothing that I know of
+car: 車 = Car | どの車ですか = Which car is it?
+ask: 聞きたいこと = Questions | 工場に聞きたいことは = What do you want to know?
+ask ask: このまま運転しても安全ですか。 = Is it safe to drive as it is? | 作業の前に、合計の金額を教えてください。 = Please tell me the total before you begin any work. | 何日かかりますか。 = How many days will it take? | リコールも調べてください。 = Please check for recalls, too. | 答えを紙に書いてください。 = Please write your answers down.
+card: 症状カード = Symptom card | DAY記入 = filled in on DAY | 工場までも運転しないで、電話してください。 = Do not drive, not even to the workshop. Call. | 不明 = not known | 警告灯がついている = A warning light is on | 「」の中は、本人が書いたままの言葉です。 = Words in 「」 are the owner’s own, as typed.
+together: タイヤ交換のあと = after a tire change
+paper: ★に印をつけたら、工場までも運転しないで、電話してください。 = If you tick anything with a ★, do not drive, not even to the workshop. Call. | 分かるものに印をつけます。印のない質問は「不明」です。「ない」という意味ではありません。 = Tick what you know. No tick means “not known”, not “no”. | 記入日 = Date | 車（メーカー、車種、年式、走行距離） = Car (maker, model, year, mileage)`;
+test('each Japanese line says what its English one says', () => {
+  const pair = ({ ja, en }) => `${ja} = ${en}`, reason = option => pair(option) + (option.danger ? ` [${pair(option.danger)}]` : '');
+  const rows = words.steps.flatMap(({ id, name, ask, parts = [] }) => [`${id}: ${pair(name)} | ${pair(ask)}`,
+    ...parts.map(part => `${id} ${part.id}${part.name ? ` (${pair(part.name)})` : ''}: ${part.options.map(reason).join(' | ')}`)]);
+  rows.push(`card: ${Object.values(words.card).map(pair).join(' | ')}`, `together: ${words.together.map(({ danger }) => pair(danger)).join(' | ')}`,
+    `paper: ${['danger', 'how', 'day', 'car'].map(id => pair(words.paper[id])).join(' | ')}`);
+  assert.deepEqual(rows, PAIRS.split('\n'));
+  // The number behind the word, too: somebody taps it beside a burning car.
+  for (const lang of LANGS) assert.deepEqual(words.page[lang].now.match(/href="[^"]*"|119/g), ['href="tel:119"', '119'], lang);
+});
+
 test('whoever taps something dangerous reads first: do not drive there, call', () => {
-  const dangers = { strange: ['stall', 'brakes', 'steering', 'smoke', 'fuel', 'heat'], light: ['battery', 'heat', 'oil', 'brakes', 'red', 'flashes'], when: ['braking'] };
+  const dangers = { strange: ['stall', 'brakes', 'steering', 'smoke', 'fuel', 'heat', 'tires'], light: ['battery', 'heat', 'oil', 'brakes', 'red', 'flashes'], when: ['braking'] };
   const harmless = Object.fromEntries(parts.map(part => [part.id, part.options.filter(option => !option.danger && !option.alone).map(option => option.id)]));
   assert.deepEqual(Object.fromEntries(parts.map(part => [part.id, part.options.filter(option => option.danger).map(option => option.id)]).filter(([, ids]) => ids.length)), dangers);
   for (const lang of LANGS) {
     assert.equal(words.card.danger[lang], DO_NOT_DRIVE[lang]);
-    assert.ok(!text({ picked: harmless }, lang).includes(DO_NOT_DRIVE[lang]), 'no alarm without a reason');
+    const calm = { ...harmless, work: harmless.work.filter(id => id !== 'after') }; // see the test about the tire change
+    assert.ok(!text({ picked: calm }, lang).includes(DO_NOT_DRIVE[lang]), 'no alarm without a reason');
     for (const [part, ids] of Object.entries(dangers)) for (const id of ids) {
       const why = parts.find(({ id }) => id === part).options.find(option => option.id === id).danger;
       // Alone, or as the last of many answers.
-      for (const picked of [{ [part]: [id] }, { ...harmless, [part]: [...harmless[part], id] }]) {
+      for (const picked of [{ [part]: [id] }, { ...calm, [part]: [...calm[part], id] }]) {
         const lines = text({ picked, typed: { strange: 'x', guess: 'y' }, car: cars.nbox.label }, lang).split('\n');
         assert.equal(lines[0], `${DO_NOT_DRIVE.ja}（${why.ja}）`);
         assert.equal(lines[lang === 'ja' ? 1 : 2], HELP[lang]);
@@ -100,7 +135,16 @@ test('whoever taps something dangerous reads first: do not drive there, call', (
       }
     }
   }
-  assert.match(text({ picked: { strange: ['brakes', 'fuel'], light: ['battery', 'oil'], when: ['braking'] } }), /^工場まで運転しないで、電話してください。（ブレーキ、ガソリンのにおい、赤い警告灯）\n/, 'each reason once');
+  assert.match(text({ picked: { strange: ['brakes', 'fuel'], light: ['battery', 'oil'], when: ['braking'] } }), /^工場までも運転しないで、電話してください。（ブレーキ、ガソリンのにおい、赤い警告灯）\n/, 'each reason once');
+});
+
+test('a noise or shaking since a tire change can be a loose wheel', () => {
+  const danger = (...ids) => makeCard(words, { picked: ids.reduce((all, id) => { const [part, option] = id.split(' '); (all[part] ||= []).push(option); return all; }, {}) }).danger?.en;
+  for (const what of ['strange noise', 'strange shake']) assert.equal(danger(what, 'work tires', 'work after'), `${DO_NOT_DRIVE.en} (after a tire change)`);
+  for (const calm of [['strange noise', 'work tires'], ['strange shake', 'work after'], ['strange shake', 'work oil', 'work after'], ['strange air', 'work tires', 'work after']]) assert.equal(danger(...calm), undefined, calm.join());
+  for (const { all, any } of words.together) for (const id of [...all, ...any]) assert.ok(parts.some(part => part.options.some(option => `${part.id} ${option.id}` === id)), id);
+  // On paper nobody adds up answers: there it stands below the question.
+  assert.deepEqual(words.steps.find(step => step.id === 'work').star, { ja: 'タイヤ交換のあとから音やふるえがあれば、★と同じです。', en: 'A noise or shaking since a tire change counts as a ★.' });
 });
 
 test('whoever writes it instead of tapping it is warned, too', () => {
@@ -108,12 +152,31 @@ test('whoever writes it instead of tapping it is warned, too', () => {
   for (const [text, why] of [['ブレーキを踏むとキーキー鳴る', 'ブレーキ'], ['ﾌﾞﾚｰｷが甘い', 'ブレーキ'], ['Squeaks when I BRAKE', 'ブレーキ'], ['ハンドルが重い', 'ハンドル'], ['煙が出た', '煙・焦げたにおい'], ['車内がガソリンくさい', 'ガソリンのにおい'],
     ['it smells of fuel', 'ガソリンのにおい'], ['overheats on hills', 'オーバーヒート'], ['a red light came on, now it is flashing', '赤い警告灯、点滅する警告灯'], ['信号でエンスト', 'エンスト'], ['It stalled twice', 'エンスト'], ['焦げたにおいがする', '煙・焦げたにおい'], ['weak handbrake', 'ブレーキ']]) assert.equal(written(text), why, text);
   assert.match(makeCard(words, { typed: { guess: 'brake pads' } }).danger.ja, /（ブレーキ）$/);
+  // The usual words, also with a common slip or the curly apostrophe of a phone.
+  for (const [why, texts] of Object.entries({
+    ブレーキ: ['ペダルがふかふかする', 'ペダルが奥まで入る', '止まりにくい', 'my breaks are soft', 'the break pedal goes soft', 'the pedal goes to the floor', 'the car won’t stop'],
+    ハンドル: ['パワステが重い', 'hard to steer'],
+    'ガソリンのにおい': ['ガソリンの臭いがする', 'ガソリンみたいな匂い', 'ガソリンが漏れている', '軽油くさい', 'it smells like gas', 'I can smell petrol', 'leaking fuel', 'gas leak'],
+    '煙・焦げたにおい': ['火が出た', '焦げたような臭い', 'ゴムの焼ける匂い', 'the engine caught fire', 'smells burned'],
+    エンスト: ['エンジンが止まる', '走行中にエンジンが急に止まった', 'engine dies at traffic lights'],
+    オーバーヒート: ['水温が上がる', 'steam from the hood', 'it runs hot'],
+    '赤い警告灯': ['バッテリーのランプがついた', 'battery light is on', 'oil light came on', 'a red warning light', '赤いマーク'],
+    タイヤ: ['パンクした', 'タイヤの空気が抜ける', 'flat tire', 'the wheel is loose'],
+  })) for (const text of texts) assert.equal(written(text), why, text);
+  // Each word does it alone, and each pair of the two lists.
+  for (const { danger, words: one = [], both = [] } of parts.flatMap(part => part.options)) {
+    for (const text of [...one, ...(both.length ? both[0].flatMap(a => both[1].map(b => `${b} ${a}`)) : [])]) assert.ok(written(text)?.includes(danger.ja), text);
+  }
+  // The question at the end counts as well, and what was done to the car does not.
+  assert.match(makeCard(words, { typed: { ask: 'Why does the brake pedal go soft?' } }).danger.ja, /（ブレーキ）$/);
+  assert.equal(makeCard(words, { typed: { work: 'ブレーキパッド交換、11月' } }).danger, null);
   // Everyday words that sound alike are no alarm.
-  for (const text of ['ガソリンを入れたあと', '燃費が悪い', 'fuel gauge does not move', '左の前からカタカタ', '赤い車です', 'rattles on bumps', 'since I installed a dash cam', 'it shakes at a red light', '赤信号でふるえる', 'こげ茶色の液がもれる']) assert.equal(written(text), undefined, text);
+  for (const text of ['ガソリンを入れたあと', '燃費が悪い', 'fuel gauge does not move', '左の前からカタカタ', '赤い車です', 'rattles on bumps', 'since I installed a dash cam', 'it shakes at a red light', '赤信号でふるえる', 'こげ茶色の液がもれる', '炎天下に停めたあと', 'エンジンが止まらない', 'エアコンが臭い', 'gasket leaks oil', 'the radio cuts out', 'battery died', 'headlight burned out']) assert.equal(written(text), undefined, text);
   // Whatever may be going on right now needs more than a call.
   assert.deepEqual([['煙'], ['ガソリン臭い'], ['ブレーキ']].map(([text]) => makeCard(words, { typed: { strange: text } }).now), [true, true, false]);
   assert.deepEqual(parts.flatMap(part => part.options.filter(option => option.now).map(option => option.id)), ['smoke', 'fuel']);
-  for (const { danger, words: list } of parts.flatMap(part => part.options)) assert.ok(!list || danger && list.every(word => word === word.toLowerCase() && !/[\\^$.*+?()[\]{}|]/.test(word)), 'plain words in small letters');
+  for (const { danger, words: one = [], both = [] } of parts.flatMap(part => part.options)) assert.ok(danger || !one.length && !both.length);
+  for (const { words: one = [], both = [] } of parts.flatMap(part => part.options)) assert.ok([one, ...both].flat().every(word => word === word.toLowerCase() && !/[\\^$.*+?()[\]{}|]/.test(word)), 'plain words in small letters');
 });
 
 test('the words about a danger are those of the other pages', () => {
@@ -128,6 +191,12 @@ test('the words about a danger are those of the other pages', () => {
   // A light has the same words as on the pages of the cars, to which the line below the card leads.
   const lights = read('data/warning-lights.yaml');
   for (const id of ['battery', 'heat', 'engine']) for (const lang of LANGS) assert.ok(lights.includes(parts.find(part => part.id === 'light').options.find(option => option.id === id)[lang].replace(/^[A-Z]/, letter => letter.toLowerCase())), `${id}, ${lang}`);
+  // On paper there is no link: the numbers stand there, and they are those of that page, in its order.
+  for (const [lang, file] of [['ja', 'docs/car-stopped.ja.md'], ['en', 'docs/car-stopped.md']]) {
+    const numbers = words.paper.whom[lang].match(/0\d+(?:-\d+)+|119/g), page = read(file);
+    assert.deepEqual(numbers, ['0570-00-8139', '119']);
+    assert.ok(numbers.every(number => page.includes(`[${number}`)), file);
+  }
   // The link of the warning leads to the order of the calls.
   for (const [file, heading] of [['docs/car-stopped.ja.md', '## 電話する順番\n'], ['docs/car-stopped.md', '## Whom to call\n']]) assert.ok(read(file).includes(heading), file);
 });
@@ -144,7 +213,7 @@ test('a question without an answer is "not known", never "no"', () => {
     assert.ok(lines.filter(({ text }) => text.ja === '不明').length >= 5, option.ja);
   }
   // Only whoever taps "none" has said so.
-  assert.deepEqual([line({ picked: { light: ['none'] } }, 'light'), line({ picked: { work: ['none'] } }, 'work')], [{ ja: 'ついていない', en: 'None' }, { ja: '知る限りない', en: 'Nothing that I know of' }]);
+  assert.deepEqual([line({ picked: { light: ['none'] } }, 'light'), line({ picked: { work: ['none'] } }, 'work')], [{ ja: 'ついていない', en: 'None' }, { ja: '知る限り、なし', en: 'Nothing that I know of' }]);
   assert.deepEqual(line({ picked: { light: ['none'] } }, 'strange'), { ja: '不明', en: 'not known' });
 });
 
@@ -159,7 +228,7 @@ test('the lines stand in one order, and a guess stands at the end and is left ou
 
 test('one tap for each work that a mechanic has to know of', () => {
   assert.deepEqual(parts.find(part => part.id === 'work').options.map(({ ja, en }) => `${ja} / ${en}`), ['バッテリー交換 / New battery', 'ジャンプスタート / Jump start', '故障コード消去 / Trouble codes cleared', 'オイル交換 / Oil change',
-    'タイヤ交換 / Tires changed', '車検・点検 / Shaken or service', '事故の修理 / Repair after an accident', 'ほかの作業 / Something else', '作業後に始まった / It began after this', '知る限りない / Nothing that I know of']);
+    'タイヤ交換 / Tires changed', '車検・点検 / Shaken or service', '事故の修理 / Repair after an accident', 'ほかの作業 / Something else', '症状はこの作業の後から / It began after this', '知る限り、なし / Nothing that I know of']);
   assert.equal(parts.find(part => part.id === 'ask').options[0].ja, 'このまま運転しても安全ですか。');
 });
 
@@ -175,7 +244,18 @@ test('typed words stay as they are and are marked; a chassis number does not get
   assert.equal(line({ typed: { code: 'JF3' } }, 'car').ja, 'JF3');
   // The number stands beside the code on the certificate. These numbers are made up.
   for (const [whole, code] of [['JF3-1234567', 'JF3'], ['ＪＦ３－１２３４５６７', 'JF3'], ['DBA-JF3-1234567', 'DBA-JF3'], ['mh23s - 123456', 'mh23s'], ['ABCDE12345F678901', ''], ['2019 ZVW50-1234567 です', '2019 ZVW50 です']]) assert.equal(tidy(whole), code);
-  for (const text of ['85000 km', '80-100 km/h', '2019-04', 'ＪＦ３', 'P0420, P0171', '8時～9時']) assert.equal(tidy(text), text);
+  // With another dash, or without any: then nobody can tell where the code ends.
+  for (const [whole, code] of [['JF3–1234567', 'JF3'], ['JF3―1234567', 'JF3'], ['JF31234567', ''], ['MH23S123456 です', 'です']]) assert.equal(tidy(whole), code);
+  // How far it has been driven stands beside the year.
+  for (const [km, there] of [['82000', '82000km'], ['82,000', '82,000km'], ['８２０００', '82000km'], ['82000 km', '82000 km'], ['約8万', '「約8万」']]) assert.equal(line({ car: cars.nbox.label, typed: { code: '2019', km } }, 'car').ja, `ホンダ N-BOX JF3/JF4（2019、${there}）`);
+  assert.deepEqual(line({ typed: { km: '82000' } }, 'car'), { ja: '82000km', en: '82000km' });
+  for (const text of ['85000 km', 'GP5 120000 km', '80-100 km/h', '2019-04', 'ＪＦ３', 'P0420, P0171', '8時～9時']) assert.equal(tidy(text), text);
+});
+
+test('whatever somebody types gets onto its own line of the card', () => {
+  const typed = { strange: 'a whine', work: 'in May', ask: 'how long?', guess: 'belt', car: 'Alto', code: 'HA36S', km: '82000' };
+  const { lines } = makeCard(words, { typed });
+  for (const [id, text] of Object.entries({ strange: '「a whine」', work: '「in May」', ask: '「how long?」', guess: '「belt」', car: '「Alto」（HA36S、82000km）' })) assert.equal(lines.find(line => line.id === id).text.ja, text);
 });
 
 test('half a page: the three examples take at most twelve lines', () => {
@@ -187,15 +267,15 @@ test('half a page: the three examples take at most twelve lines', () => {
     assert.deepEqual(lines.filter((_, i) => i % 2 === 0), card.split('\n').filter(line => !line.startsWith('https:')), name);
     assert.ok(lines.filter((_, i) => i % 2).every(line => !/[ぁ-んァ-ヶ一-龠]/.test(line.replace(/「[^」]*」/g, ''))), name);
   }
-  assert.equal(text(EXAMPLES['a red battery light since yesterday'][0], 'en'), `工場まで運転しないで、電話してください。（赤い警告灯）
-Do not drive to the workshop. Call. (a red warning light)
+  assert.equal(text(EXAMPLES['a red battery light since yesterday'][0], 'en'), `工場までも運転しないで、電話してください。（赤い警告灯）
+Do not drive, not even to the workshop. Call. (a red warning light)
 ${HELP.en}
 症状カード（2026年12月25日記入）
 Symptom card (filled in on 2026-12-25)
 車：日産 デイズ B43W/B46W（2020）
 Car: Nissan Dayz B43W/B46W (2020)
-症状：警告灯
-Symptom: A warning light
+症状：警告灯がついている
+Symptom: A warning light is on
 いつから：昨日から
 Since when: Yesterday
 頻度：いつも
@@ -204,7 +284,7 @@ How often: All the time
 When: not known
 警告灯：赤いバッテリー
 Light: Red battery
-最近の作業：知る限りない
+最近の作業：知る限り、なし
 Recent work: Nothing that I know of
 聞きたいこと：このまま運転しても安全ですか。リコールも調べてください。
 Questions: Is it safe to drive as it is? Please check for recalls, too.`);

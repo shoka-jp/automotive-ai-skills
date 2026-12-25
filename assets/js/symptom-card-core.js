@@ -11,9 +11,13 @@ const list = (lang, items) => items.reduce((all, item) => all + (/[。.?]$/.test
 
 const brackets = (lang, text, more) => (more ? (lang === 'ja' ? `${text}（${more}）` : `${text} (${more})`) : text);
 
-/** What somebody typed, in one line. The number of the car stands beside its code on the certificate: of a chassis number only the code stays. */
+/**
+ * What somebody typed, in one line. The number of the car stands beside its code on the certificate: of a chassis number only the code stays.
+ * Written as one word, nobody can tell where the code ends: then nothing of it stays.
+ */
 export function tidy(text = '') {
-  const cut = plain => plain.replace(/\b([A-Z0-9]{2,7})\s?[-‐−ー]\s?\d{6,7}\b/gi, '$1').replace(/\b(?=[A-Z]*\d)[A-HJ-NPR-Z0-9]{17}\b/gi, '');
+  const cut = plain => plain.replace(/\b([A-Z0-9]{2,7})\s?[-‐‑‒–—―−ー_・]\s?\d{6,8}\b/gi, '$1')
+    .replace(/\b(?=[A-Z0-9]*[A-Z])[A-Z0-9]{2,7}\d{6,7}\b/gi, '').replace(/\b(?=[A-Z]*\d)[A-HJ-NPR-Z0-9]{17}\b/gi, '');
   const plain = text.normalize('NFKC');
   return (cut(plain) === plain ? text : cut(plain)).replace(/\s+/g, ' ').trim();
 }
@@ -36,7 +40,9 @@ export function makeCard(words, { picked = {}, typed = {}, car = null, day = '' 
   const text = id => {
     if (id === 'car') {
       const name = car || (own.car && both(() => quote(own.car))), code = own.code && (isCode(own.code) ? own.code : quote(own.code));
-      return name ? both(lang => brackets(lang, name[lang], code)) : code && both(() => code);
+      const km = own.km?.normalize('NFKC'), driven = km && (/^[\d.,]+$/.test(km) ? `${km}km` : isCode(km) ? km : quote(own.km));
+      const more = lang => [code, driven].filter(Boolean).join(lang === 'ja' ? '、' : ', ');
+      return name ? both(lang => brackets(lang, name[lang], more(lang))) : more('ja') && both(more);
     }
     const said = answers(id), extra = own[id] ? [quote(own[id])] : [];
     // Somebody who tapped only a light has told what is strange.
@@ -48,9 +54,13 @@ export function makeCard(words, { picked = {}, typed = {}, car = null, day = '' 
   if (own.guess) lines.push({ id: 'guess', name: words.guess.name, text: both(() => quote(own.guess)) });
 
   // Whoever writes of the brakes instead of tapping them drives there with a neat card all the same. A word too many costs only a call.
-  const written = `${own.strange || ''} ${own.guess || ''}`.normalize('NFKC').toLowerCase();
-  const says = word => new RegExp(/^\w/.test(word) ? `\\b${word}` : word).test(written); // "installed" does not say "stall"
-  const dangers = asked.flatMap(step => step.parts.flatMap(part => part.options)).filter(option => option.danger && (all.includes(option) || option.words?.some(says)));
+  // What was done to the car is left out: new brake pads are no danger. The apostrophe of a phone is a curly one.
+  const written = [own.strange, own.ask, own.guess].join(' ').normalize('NFKC').replace(/[‘’]/g, "'").toLowerCase();
+  const says = word => new RegExp(/^\w/.test(word) ? `\\b${word}${word.length < 4 ? '\\b' : ''}` : word).test(written); // "installed" does not say "stall", nor "gasket" "gas"
+  const tells = option => option.words?.some(says) || option.both?.every(list => list.some(says));
+  const has = answer => { const [part, id] = answer.split(' '); return picked[part]?.includes(id); };
+  const alone = asked.flatMap(step => step.parts.flatMap(part => part.options)).filter(option => option.danger && (all.includes(option) || tells(option)));
+  const dangers = alone.length ? alone : words.together.filter(pair => pair.all.every(has) && pair.any.some(has)); // one reason less on a small screen
   return {
     danger: dangers.length ? both(lang => brackets(lang, words.card.danger[lang], [...new Set(dangers.map(answer => answer.danger[lang]))].join(lang === 'ja' ? '、' : ', '))) : null,
     now: dangers.some(answer => answer.now),

@@ -25,7 +25,7 @@ const base = `http://127.0.0.1:${server.address().port}/automotive-ai-skills/`, 
 const suffix = lang => (lang === 'ja' ? '.ja.html' : '.html'), address = lang => `${base}tools/symptom-card${suffix(lang)}`;
 const browser = await chromium.launch({ headless: true });
 
-const DANGER = { ja: '工場まで運転しないで、電話してください。', en: 'Do not drive to the workshop. Call.' };
+const DANGER = { ja: '工場までも運転しないで、電話してください。', en: 'Do not drive, not even to the workshop. Call.' };
 const CALLS = { ja: '/automotive-ai-skills/docs/car-stopped.ja.html#電話する順番', en: '/automotive-ai-skills/docs/car-stopped.html#whom-to-call' };
 const NOW = { ja: /エンジンを切り、全員が車から離れます。火を近づけないでください。.*119番/, en: /engine off, everybody away from the car, no flames\. .*119/ };
 // The three cards of the pull request that brought this page.
@@ -101,10 +101,10 @@ try {
       await withFonts(page, async font => assert.equal(await sheets(page), 1, `${lang}: the empty form is one sheet with ${font}`));
       assert.deepEqual(await stored(page), [[], [], '', '']);
       // On paper there is a box for every answer, a star where the page would warn, and what a star means stands above them.
-      const marks = await page.locator('#paper').evaluate(node => ({ boxes: node.querySelectorAll('li > i').length, stars: [...node.querySelectorAll('li')].filter(li => li.textContent.includes('★')).length, lines: node.querySelectorAll('.line > i').length, star: node.querySelector('.star').textContent }));
+      const marks = await page.locator('#paper').evaluate(node => ({ boxes: node.querySelectorAll('li > i').length, stars: [...node.querySelectorAll('li')].filter(li => li.textContent.includes('★')).length, lines: node.querySelectorAll('.line > i').length, star: node.querySelector('.star').textContent, sheet: node.textContent }));
       const answers = await page.locator('#words').evaluate(node => JSON.parse(node.textContent).steps.flatMap(step => (step.parts || []).flatMap(part => part.options)).filter(option => !option.unknown));
       assert.deepEqual([marks.boxes, marks.stars, marks.lines], [answers.length, answers.filter(option => option.danger).length, 6]);
-      assert.ok(marks.stars === 13 && marks.star.includes('★に印をつけたら、工場まで運転しないで、電話してください。'));
+      assert.ok(marks.stars === 14 && marks.star.includes('★に印をつけたら、工場までも運転しないで、電話してください。') && marks.sheet.includes('タイヤ交換のあとから音やふるえがあれば、★と同じです。'));
 
       // Everything that one presses is large enough for a thumb and has a name; the questions that wait for an answer are open here.
       await tap(page, 'strange noise', 'strange start', 'work other');
@@ -118,6 +118,7 @@ try {
       assert.deepEqual(await page.locator('[aria-describedby]').evaluateAll(list => list.map(node => document.getElementById(node.getAttribute('aria-describedby')).textContent.length > 20)), [true, true]);
       assert.equal(await page.getByRole('radio', { name: lang === 'ja' ? '昨日から' : 'Yesterday', exact: true }).count(), 1);
       assert.ok(await fits(page));
+      assert.deepEqual(await page.locator('#card, #card #empty, #status').evaluateAll(list => list.map(node => node.lang || node.getAttribute('role'))), ['ja', lang, 'status'], 'a screen reader reads each language with its own voice, and the message');
       assert.equal(await page.locator('#card').evaluate(node => node.translate), false, 'a browser that translates the page leaves the Japanese for the workshop alone');
 
       // "None" goes with nothing else, in both directions, and an answer to a question that is gone does not stay on the card.
@@ -143,6 +144,8 @@ try {
         assert.ok(existsSync(resolve(root, `cars/${id}${suffix(lang)}`)), id);
       }
       assert.ok(plain(await page.locator('#card .car').textContent()).includes(cars.at(-1)[1].ja));
+      await page.selectOption('[name=car]', 'other');
+      assert.equal(await link.getAttribute('href'), lookups, 'not the page of the car that was chosen before');
       assert.ok((await page.locator('#recall').boundingBox()).y > (await box(page, '#card')).end - 1, 'below the card, not on it');
       assert.ok(existsSync(resolve(root, `docs/recall-lookups${suffix(lang)}`)));
 
@@ -176,6 +179,14 @@ try {
         assert.equal(await page.locator('#danger').textContent(), '', `${danger} was a slip`);
         assert.equal(await page.locator('#alarm').isVisible(), false);
       }
+      // A noise since a tire change can be a loose wheel, and the last question is the last place to write of the brakes.
+      await tap(page, 'work tires', 'work after');
+      assert.equal(await page.locator('#danger strong').textContent(), DANGER[lang]);
+      await tap(page, 'work tires');
+      assert.equal(await page.locator('#danger').textContent(), '');
+      await page.fill('[name=own-ask]', lang === 'ja' ? 'ブレーキがふかふかするのはなぜですか' : 'Why does the brake pedal go soft?');
+      assert.equal(await page.locator('#danger strong').textContent(), DANGER[lang]);
+      await page.fill('[name=own-ask]', '');
       // Somebody writes it instead of tapping it: the warning comes while they write, and the field stays where it is.
       const field = page.locator('[name=own-strange]');
       await field.scrollIntoViewIfNeeded();
@@ -219,6 +230,13 @@ try {
           assert.equal(await sheets(page), 1, `${lang}: ${name} with ${font}`);
         });
         assert.deepEqual(await onPaper(page), ['card']);
+        if (name !== 'mondays') { // On paper no link works: there it says whom to call.
+          await page.emulateMedia({ media: 'print' });
+          const whom = page.locator('#alarm .for-paper');
+          const said = await whom.textContent();
+          assert.ok(await whom.isVisible() && ['0570-00-8139', '119', `docs/car-stopped${suffix(lang)}`].every(part => said.includes(part)), said);
+          await page.emulateMedia({ media: null });
+        }
         // Its text and the lines on the screen are the same.
         const text = (await page.locator('#copied').inputValue()).split('\n').filter(line => !line.startsWith(site));
         assert.equal(text.length, (lang === 'ja' ? 1 : 2) * (await page.locator('#card dl > div').count() + 1 + (name === 'mondays') + (name !== 'mondays')));
@@ -287,6 +305,7 @@ try {
       await page.locator('#copy').tap();
       await page.waitForFunction(() => document.activeElement.id === 'copied');
       assert.deepEqual(await page.locator('#copied').evaluate(field => [field.selectionStart, field.selectionEnd === field.value.length, field.value.length > 100]), [0, true, true]);
+      assert.equal(await page.locator('#status').textContent(), await page.locator('#words').evaluate((node, lang) => JSON.parse(node.textContent).page[lang].not_copied, lang), 'it does not say that it has copied');
       await context.close();
       const without = await visit(lang, { prepare: page => page.addInitScript(() => { Object.defineProperty(navigator, 'share', { value: undefined }); window.print = undefined; }) });
       await tap(without.page, 'strange noise');
@@ -338,7 +357,7 @@ try {
       await jump(page, 1500);
       assert.ok((await box(page, '#danger')).end < 0);
       await page.selectOption('[name=car]', 'other');
-      for (const name of ['strange', 'car', 'code', 'work', 'ask', 'guess']) await page.fill(`[name=own-${name}]`, 'W'.repeat(200).slice(0, await page.locator(`[name=own-${name}]`).evaluate(field => field.maxLength)));
+      for (const name of ['strange', 'car', 'code', 'km', 'work', 'ask', 'guess']) await page.fill(`[name=own-${name}]`, 'W'.repeat(200).slice(0, await page.locator(`[name=own-${name}]`).evaluate(field => field.maxLength)));
       await page.locator('#steps input[type=checkbox]:not([data-alone])').evaluateAll(list => list.forEach(node => { node.checked = true; node.dispatchEvent(new Event('input', { bubbles: true })); }));
       await everywhere('a card with everything');
       await page.setViewportSize({ width: 360, height: 640 });

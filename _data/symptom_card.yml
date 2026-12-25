@@ -3,12 +3,14 @@
 # from "steps", so a new answer is one line here. It says what somebody saw or heard, never a cause, a price or the law.
 #   danger   whoever taps this answer reads first of all: do not drive there, call. The word says why. On paper it has a ★
 #   words    the same for somebody who writes one of these words, or its beginning, instead of tapping. In small letters here
+#   both     two lists: the same for somebody who writes a word of each, in any order, such as "gas" and "smell". Up to three letters count only whole
 #   now      it may still be going on: the warning at the top then also says to get away from the car
 #   alone    goes with no other answer of its question
 #   unknown  the same as no answer: the card then says "not known", never "no"
 #   needs    the question shows only after one of these answers. On paper it always stands there
 #   one      only one answer is possible
 #   color    of the light, as a small square on its button
+#   star     of a question: a sentence that stands only on paper
 #   short, wide   three answers beside each other on a phone, or only one
 # The id of an answer is unique in its step.
 
@@ -22,19 +24,28 @@ steps:
     - {id: noise, ja: 音がする, en: A noise}
     - {id: shake, ja: ふるえる, en: It shakes}
     - {id: start, ja: エンジンがかからない, en: The engine does not start}
-    - {id: stall, ja: エンストする, en: The engine stalls, danger: {ja: エンスト, en: the engine stalls}, words: [エンスト, stall]}
-    - {id: brakes, ja: ブレーキの異常, en: Brakes feel wrong, danger: {ja: ブレーキ, en: brakes}, words: [ブレーキ, brake, handbrake]}
-    - {id: steering, ja: ハンドルの異常, en: Steering feels wrong, danger: {ja: ハンドル, en: steering}, words: [ハンドル, ステアリング, steering]}
+    - {id: stall, ja: エンストする, en: The engine stalls, danger: {ja: エンスト, en: the engine stalls},
+       words: [エンスト, エンジンが止まる, エンジンが止まった, エンジンが止まって, エンジンが止まり, エンジンが急に止, エンジンが突然止, エンジンが切れ, エンジンが落ち, stall, engine dies, engine died, engine just dies, engine stops, engine stopped, engine cuts, engine shuts, engine quits, car cuts out, it cuts out, car cut out, it cut out]}
+    - {id: brakes, ja: ブレーキの異常, en: Brakes feel wrong, danger: {ja: ブレーキ, en: brakes},
+       words: [ブレーキ, 車が止まらない, 止まりにく, brake, handbrake, break pedal, my breaks, the breaks, breaks are, breaks feel, breaks squ, car won't stop, car wont stop, hard to stop],
+       both: [[ペダル, pedal], [ふか, ふわ, ぶよ, スカ, すか, 柔, やわ, 奥, 床, 沈, soft, spong, floor, sink, sank]]}
+    - {id: steering, ja: ハンドルの異常, en: Steering feels wrong, danger: {ja: ハンドル, en: steering}, words: [ハンドル, ステアリング, パワステ, steering, stearing, to steer]}
     - {id: power, ja: 加速が悪い, en: Poor acceleration}
     - {id: gears, ja: 変速がおかしい, en: Gear changes feel wrong}
     - {id: smoke, ja: 煙・焦げくさい, en: Smoke or a burning smell, danger: {ja: 煙・焦げたにおい, en: smoke or a burning smell}, now: true,
-       words: [煙, けむり, 焦げくさ, 焦げ臭, 焦げたにお, 焦げた臭, 焦げた匂, こげくさ, こげ臭, こげたにお, smoke, smoking, burning, burnt]}
+       words: [煙, けむり, ケムリ, 火が出, 火が見, から火, 炎が, 燃え, 発火, 火花, smoke, smoking, burning, burnt, on fire, caught fire, catches fire, flame],
+       both: [[焦げ, 焦が, こげ, コゲ, 焼け, burn], [臭, 匂, にお, ニオ, くさ, smell, odor, odour, stink]]}
     - {id: fuel, ja: ガソリンくさい, en: A smell of fuel, danger: {ja: ガソリンのにおい, en: a smell of fuel}, now: true,
-       words: [ガソリンくさ, ガソリン臭, ガソリンのにお, ガソリンの匂, ガソリン漏れ, ガソリンもれ, 燃料漏れ, 燃料もれ, smell of fuel, smells of fuel, fuel smell, fuel leak, smell of gas, smells of gas, gas smell, smell of petrol, petrol smell]}
-    - {id: heat, ja: オーバーヒート, en: Overheating, danger: {ja: オーバーヒート, en: overheating}, words: [オーバーヒート, overheat]}
+       both: [[ガソリン, 燃料, 軽油, gas, gasoline, petrol, fuel, diesel], [臭, 匂, にお, ニオ, くさ, 漏, もれ, smell, odor, odour, stink, fumes, leak, drip]]}
+    - {id: heat, ja: オーバーヒート, en: Overheating, danger: {ja: オーバーヒート, en: overheating},
+       words: [オーバーヒート, オーバヒート, 水温が上, 水温が高, 水温計が赤, overheat, over heat, over-heat, running hot, runs hot, engine too hot, engine is too hot, boiling over, in the red],
+       both: [[湯気, 蒸気, steam], [エンジン, ボンネット, engine, hood, bonnet]]}
     - {id: leak, ja: 液がもれる, en: Something leaks}
     - {id: air, ja: エアコンの不調, en: Air conditioner or heater}
-    - {id: electric, ja: ライト・窓など, en: Lights or windows}
+    - {id: electric, ja: ライト・窓など, en: 'Headlights, windows etc.'}
+    - {id: light, ja: 警告灯がついている, en: A warning light is on}
+    - {id: tires, ja: タイヤのパンク・傷み, en: A flat or damaged tire, danger: {ja: タイヤ, en: tires},
+       words: [パンク, バースト, タイヤの空気が抜, タイヤの空気が減, ナットがゆる, ナットが緩, flat tire, flat tyre, tire is flat, tyre is flat, puncture, blowout, loose wheel, wheel is loose, lug nut, wheel nut]}
   - id: sound
     name: {ja: どんな音ですか, en: 'What kind of noise?'}
     needs: [noise]
@@ -51,8 +62,8 @@ steps:
     options:
     - {id: nothing, ja: 何も反応がない, en: Nothing happens}
     - {id: clicks, ja: カチカチ鳴るだけ, en: It only clicks}
-    - {id: slow, ja: 弱々しく回る, en: It turns slowly}
-    - {id: turns, ja: 回るが、かからない, en: It turns but does not start}
+    - {id: slow, ja: セルの回りが弱い, en: It turns slowly}
+    - {id: turns, ja: セルは回る（キュルキュル）, en: It turns but does not start}
     - {id: later, ja: 何度かやるとかかる, en: It starts after some tries}
   - id: where
     name: {ja: 場所は（運転席から見て）, en: 'Where, seen from the driver’s seat?'}
@@ -84,8 +95,9 @@ steps:
     - {id: heat, ja: 赤い温度計, en: Red thermometer, color: red, danger: {ja: 赤い警告灯, en: a red warning light}}
     - {id: oil, ja: 赤い油さし, en: Red oil can, color: red, danger: {ja: 赤い警告灯, en: a red warning light}}
     - {id: brakes, ja: 赤い（！）, en: Red (!), color: red, danger: {ja: 赤い警告灯, en: a red warning light}}
-    - {id: red, ja: 赤（ほか・不明）, en: Red (another one or not sure), color: red, danger: {ja: 赤い警告灯, en: a red warning light}, words: [赤い警告灯, 赤いランプ, red warning, red lamp, red light came, red light is on]}
-    - {id: flashes, ja: 点滅している, en: It flashes, danger: {ja: 点滅する警告灯, en: a flashing light}, words: [点滅, flashing, blinking]}
+    - {id: red, ja: 赤（ほか・不明）, en: Red (another one or not sure), color: red, danger: {ja: 赤い警告灯, en: a red warning light},
+       words: [赤い警告灯, 赤いランプ, 赤いマーク, 赤ランプ, 充電警告灯, 油圧警告灯, 水温警告灯, バッテリーランプ, バッテリーのランプ, バッテリー警告灯, オイルランプ, オイルのランプ, red warning, red lamp, red symbol, red light came, red light is on, red light on the dash, red light on my dash, battery light, battery warning, oil light, oil warning, oil pressure light]}
+    - {id: flashes, ja: 点滅している, en: It flashes, danger: {ja: 点滅する警告灯, en: a flashing light}, words: [点滅, flashing, flashes, blinking, blinks]}
 
 - id: since
   name: {ja: いつから, en: Since when}
@@ -98,7 +110,7 @@ steps:
     - {id: yesterday, ja: 昨日から, en: Yesterday}
     - {id: days, ja: 数日前から, en: A few days ago}
     - {id: weeks, ja: 数週間前から, en: A few weeks ago}
-    - {id: longer, ja: もっと前から, en: Longer ago}
+    - {id: longer, ja: 1か月以上前から, en: More than a month ago}
     - {id: unknown, ja: 分からない, en: I do not know, unknown: true}
 
 - id: often
@@ -109,7 +121,7 @@ steps:
     one: true
     options:
     - {id: always, ja: いつも, en: All the time}
-    - {id: same, ja: 同じ場面で毎回, en: Always in the same situation}
+    - {id: same, ja: 同じ条件で毎回, en: Always in the same situation}
     - {id: sometimes, ja: ときどき, en: Now and then}
     - {id: more, ja: だんだん増えている, en: More and more often}
     - {id: once, ja: 1回だけ, en: Only once}
@@ -142,6 +154,7 @@ steps:
 - id: work
   name: {ja: 最近の作業, en: Recent work}
   ask: {ja: 最近、車にした作業は, en: 'What was done to the car last?'}
+  star: {ja: タイヤ交換のあとから音やふるえがあれば、★と同じです。, en: A noise or shaking since a tire change counts as a ★.}
   parts:
   - id: work
     options:
@@ -153,8 +166,8 @@ steps:
     - {id: service, ja: 車検・点検, en: Shaken or service}
     - {id: accident, ja: 事故の修理, en: Repair after an accident}
     - {id: other, ja: ほかの作業, en: Something else}
-    - {id: after, ja: 作業後に始まった, en: It began after this}
-    - {id: none, ja: 知る限りない, en: Nothing that I know of, alone: true}
+    - {id: after, ja: 症状はこの作業の後から, en: It began after this}
+    - {id: none, ja: 知る限り、なし, en: Nothing that I know of, alone: true}
   own:
     name: {ja: いつごろ、くわしく, en: 'When was it, and what exactly?'}
     needs: [battery, jump, codes, oil, tires, service, accident, other]
@@ -180,7 +193,12 @@ steps:
     name: {ja: ほかに聞きたいこと, en: Another question}
     length: 60
 
-# The seventh question has a list of the cars with a page of their own (_data/cars.json) and three fields.
+# A danger only together: a noise or shaking that began after a tire change can be a loose wheel. "all" of these answers and "any" of those,
+# each as "question answer". On paper nobody adds up answers: there, "star" says it below the question.
+together:
+- {all: [work tires, work after], any: [strange noise, strange shake], danger: {ja: タイヤ交換のあと, en: after a tire change}}
+
+# The seventh question has a list of the cars with a page of their own (_data/cars.json) and four fields.
 car:
   choose: {ja: 車を選ぶ, en: Choose the car}
   first: {ja: 選んでください, en: Choose}
@@ -188,6 +206,7 @@ car:
   typed: {ja: メーカーと車種, en: Maker and model}
   code: {ja: 年式か型式, en: Year or model code}
   code_hint: {ja: 車検証の「初度登録年月」か「型式」, en: 'On the registration certificate: 初度登録年月 or 型式'}
+  km: {ja: 走行距離（km）, en: Mileage (km)}
   private: {ja: 車台番号、ナンバー、名前、電話番号は書かないでください。, en: 'Leave out the chassis number, the license plate, names and phone numbers.'}
 
 # At the end and apart from everything else, because it is no observation.
@@ -199,18 +218,19 @@ guess:
 card:
   title: {ja: 症状カード, en: Symptom card}
   day: {ja: DAY記入, en: filled in on DAY}
-  danger: {ja: 工場まで運転しないで、電話してください。, en: Do not drive to the workshop. Call.}
+  danger: {ja: 工場までも運転しないで、電話してください。, en: 'Do not drive, not even to the workshop. Call.'}
   unknown: {ja: 不明, en: not known}
-  light: {ja: 警告灯, en: A warning light}
+  light: {ja: 警告灯がついている, en: A warning light is on}
   typed: {ja: 「」の中は、本人が書いたままの言葉です。, en: 'Words in 「」 are the owner’s own, as typed.'}
 
 # The form for a pen. It is there without JavaScript, too.
 paper:
   title: {ja: 症状カード（手書き用）, en: Symptom card (by hand)}
-  danger: {ja: ★に印をつけたら、工場まで運転しないで、電話してください。, en: 'If you tick anything with a ★, do not drive to the workshop. Call.'}
+  danger: {ja: ★に印をつけたら、工場までも運転しないで、電話してください。, en: 'If you tick anything with a ★, do not drive, not even to the workshop. Call.'}
+  whom: {ja: 保険のロードサービス、次にJAF（0570-00-8139）。煙、火、燃料の漏れは119番。, en: 'The road service of your insurance, then JAF (0570-00-8139). Smoke, fire, leaking fuel: 119.'}
   how: {ja: 分かるものに印をつけます。印のない質問は「不明」です。「ない」という意味ではありません。, en: 'Tick what you know. No tick means “not known”, not “no”.'}
   day: {ja: 記入日, en: Date}
-  car: {ja: 車（メーカー、車種、年式）, en: 'Car (maker, model, year)'}
+  car: {ja: 車（メーカー、車種、年式、走行距離）, en: 'Car (maker, model, year, mileage)'}
   lines:
   - {ja: 自分の言葉で、くわしく, en: In your own words}
   - {ja: ほかの作業・ほかに聞きたいこと, en: 'Other work, another question'}
