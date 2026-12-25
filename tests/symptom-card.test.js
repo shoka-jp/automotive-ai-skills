@@ -60,7 +60,7 @@ ${HELP.ja}
 いつから：昨日から
 頻度：いつも
 どんなとき：不明
-警告灯：赤い電池
+警告灯：赤いバッテリー
 最近の作業：知る限りない
 聞きたいこと：このまま運転しても安全ですか。リコールも調べてください。`],
 };
@@ -106,14 +106,14 @@ test('whoever taps something dangerous reads first: do not drive there, call', (
 test('whoever writes it instead of tapping it is warned, too', () => {
   const written = text => makeCard(words, { typed: { strange: text } }).danger?.ja.match(/（(.*)）/)[1];
   for (const [text, why] of [['ブレーキを踏むとキーキー鳴る', 'ブレーキ'], ['ﾌﾞﾚｰｷが甘い', 'ブレーキ'], ['Squeaks when I BRAKE', 'ブレーキ'], ['ハンドルが重い', 'ハンドル'], ['煙が出た', '煙・焦げたにおい'], ['車内がガソリンくさい', 'ガソリンのにおい'],
-    ['it smells of fuel', 'ガソリンのにおい'], ['overheats on hills', 'オーバーヒート'], ['a red light came on, now it is flashing', '赤い警告灯、点滅する警告灯'], ['信号でエンスト', 'エンスト']]) assert.equal(written(text), why, text);
+    ['it smells of fuel', 'ガソリンのにおい'], ['overheats on hills', 'オーバーヒート'], ['a red light came on, now it is flashing', '赤い警告灯、点滅する警告灯'], ['信号でエンスト', 'エンスト'], ['It stalled twice', 'エンスト'], ['焦げたにおいがする', '煙・焦げたにおい'], ['weak handbrake', 'ブレーキ']]) assert.equal(written(text), why, text);
   assert.match(makeCard(words, { typed: { guess: 'brake pads' } }).danger.ja, /（ブレーキ）$/);
   // Everyday words that sound alike are no alarm.
-  for (const text of ['ガソリンを入れたあと', '燃費が悪い', 'fuel gauge does not move', '左の前からカタカタ', '赤い車です', 'rattles on bumps']) assert.equal(written(text), undefined, text);
+  for (const text of ['ガソリンを入れたあと', '燃費が悪い', 'fuel gauge does not move', '左の前からカタカタ', '赤い車です', 'rattles on bumps', 'since I installed a dash cam', 'it shakes at a red light', '赤信号でふるえる', 'こげ茶色の液がもれる']) assert.equal(written(text), undefined, text);
   // Whatever may be going on right now needs more than a call.
   assert.deepEqual([['煙'], ['ガソリン臭い'], ['ブレーキ']].map(([text]) => makeCard(words, { typed: { strange: text } }).now), [true, true, false]);
   assert.deepEqual(parts.flatMap(part => part.options.filter(option => option.now).map(option => option.id)), ['smoke', 'fuel']);
-  for (const { danger, words: list } of parts.flatMap(part => part.options)) assert.ok(!list || danger && list.every(word => word === word.toLowerCase()), 'words are compared in small letters');
+  for (const { danger, words: list } of parts.flatMap(part => part.options)) assert.ok(!list || danger && list.every(word => word === word.toLowerCase() && !/[\\^$.*+?()[\]{}|]/.test(word)), 'plain words in small letters');
 });
 
 test('the words about a danger are those of the other pages', () => {
@@ -125,6 +125,9 @@ test('the words about a danger are those of the other pages', () => {
   }
   // The list of the OBD-II skill. When it grows, the card needs an answer for the new sign.
   assert.match(read('skills/obd2-diagnostic-assistant/README.md'), /A flashing engine light, a red oil pressure light, overheating, smoke that does not come from the exhaust, a fuel smell, and loss of braking or steering mean "tow it"/);
+  // A light has the same words as on the pages of the cars, to which the line below the card leads.
+  const lights = read('data/warning-lights.yaml');
+  for (const id of ['battery', 'heat', 'engine']) for (const lang of LANGS) assert.ok(lights.includes(parts.find(part => part.id === 'light').options.find(option => option.id === id)[lang].replace(/^[A-Z]/, letter => letter.toLowerCase())), `${id}, ${lang}`);
   // The link of the warning leads to the order of the calls.
   for (const [file, heading] of [['docs/car-stopped.ja.md', '## 電話する順番\n'], ['docs/car-stopped.md', '## Whom to call\n']]) assert.ok(read(file).includes(heading), file);
 });
@@ -199,7 +202,7 @@ Since when: Yesterday
 How often: All the time
 どんなとき：不明
 When: not known
-警告灯：赤い電池
+警告灯：赤いバッテリー
 Light: Red battery
 最近の作業：知る限りない
 Recent work: Nothing that I know of

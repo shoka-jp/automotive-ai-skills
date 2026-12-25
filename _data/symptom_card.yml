@@ -2,7 +2,7 @@
 # Japanese, with the English below each line. The buttons, the card (assets/js/symptom-card-core.js) and the form for a pen are all made
 # from "steps", so a new answer is one line here. It says what somebody saw or heard, never a cause, a price or the law.
 #   danger   whoever taps this answer reads first of all: do not drive there, call. The word says why. On paper it has a ★
-#   words    the same for somebody who writes one of these words instead of tapping, in capital or small letters
+#   words    the same for somebody who writes one of these words, or its beginning, instead of tapping. In small letters here
 #   now      it may still be going on: the warning at the top then also says to get away from the car
 #   alone    goes with no other answer of its question
 #   unknown  the same as no answer: the card then says "not known", never "no"
@@ -23,11 +23,12 @@ steps:
     - {id: shake, ja: ふるえる, en: It shakes}
     - {id: start, ja: エンジンがかからない, en: The engine does not start}
     - {id: stall, ja: エンストする, en: The engine stalls, danger: {ja: エンスト, en: the engine stalls}, words: [エンスト, stall]}
-    - {id: brakes, ja: ブレーキの異常, en: Brakes feel wrong, danger: {ja: ブレーキ, en: brakes}, words: [ブレーキ, brake]}
+    - {id: brakes, ja: ブレーキの異常, en: Brakes feel wrong, danger: {ja: ブレーキ, en: brakes}, words: [ブレーキ, brake, handbrake]}
     - {id: steering, ja: ハンドルの異常, en: Steering feels wrong, danger: {ja: ハンドル, en: steering}, words: [ハンドル, ステアリング, steering]}
     - {id: power, ja: 加速が悪い, en: Poor acceleration}
     - {id: gears, ja: 変速がおかしい, en: Gear changes feel wrong}
-    - {id: smoke, ja: 煙・焦げくさい, en: Smoke or a burning smell, danger: {ja: 煙・焦げたにおい, en: smoke or a burning smell}, words: [煙, けむり, 焦げ, こげ, smoke, burning, burnt], now: true}
+    - {id: smoke, ja: 煙・焦げくさい, en: Smoke or a burning smell, danger: {ja: 煙・焦げたにおい, en: smoke or a burning smell}, now: true,
+       words: [煙, けむり, 焦げくさ, 焦げ臭, 焦げたにお, 焦げた臭, 焦げた匂, こげくさ, こげ臭, こげたにお, smoke, smoking, burning, burnt]}
     - {id: fuel, ja: ガソリンくさい, en: A smell of fuel, danger: {ja: ガソリンのにおい, en: a smell of fuel}, now: true,
        words: [ガソリンくさ, ガソリン臭, ガソリンのにお, ガソリンの匂, ガソリン漏れ, ガソリンもれ, 燃料漏れ, 燃料もれ, smell of fuel, smells of fuel, fuel smell, fuel leak, smell of gas, smells of gas, gas smell, smell of petrol, petrol smell]}
     - {id: heat, ja: オーバーヒート, en: Overheating, danger: {ja: オーバーヒート, en: overheating}, words: [オーバーヒート, overheat]}
@@ -79,11 +80,11 @@ steps:
     - {id: none, ja: ついていない, en: None, alone: true}
     - {id: engine, ja: 黄色いエンジン, en: Yellow engine, color: yellow}
     - {id: yellow, ja: 黄色（ほか）, en: Yellow (another one), color: yellow}
-    - {id: battery, ja: 赤い電池, en: Red battery, color: red, danger: {ja: 赤い警告灯, en: a red warning light}}
+    - {id: battery, ja: 赤いバッテリー, en: Red battery, color: red, danger: {ja: 赤い警告灯, en: a red warning light}}
     - {id: heat, ja: 赤い温度計, en: Red thermometer, color: red, danger: {ja: 赤い警告灯, en: a red warning light}}
     - {id: oil, ja: 赤い油さし, en: Red oil can, color: red, danger: {ja: 赤い警告灯, en: a red warning light}}
     - {id: brakes, ja: 赤い（！）, en: Red (!), color: red, danger: {ja: 赤い警告灯, en: a red warning light}}
-    - {id: red, ja: 赤（ほか・不明）, en: Red (another one or not sure), color: red, danger: {ja: 赤い警告灯, en: a red warning light}, words: [赤い警告灯, 赤いランプ, red light, red warning]}
+    - {id: red, ja: 赤（ほか・不明）, en: Red (another one or not sure), color: red, danger: {ja: 赤い警告灯, en: a red warning light}, words: [赤い警告灯, 赤いランプ, red warning, red lamp, red light came, red light is on]}
     - {id: flashes, ja: 点滅している, en: It flashes, danger: {ja: 点滅する警告灯, en: a flashing light}, words: [点滅, flashing, blinking]}
 
 - id: since

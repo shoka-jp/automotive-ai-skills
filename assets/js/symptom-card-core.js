@@ -49,7 +49,8 @@ export function makeCard(words, { picked = {}, typed = {}, car = null, day = '' 
 
   // Whoever writes of the brakes instead of tapping them drives there with a neat card all the same. A word too many costs only a call.
   const written = `${own.strange || ''} ${own.guess || ''}`.normalize('NFKC').toLowerCase();
-  const dangers = asked.flatMap(step => step.parts.flatMap(part => part.options)).filter(option => option.danger && (all.includes(option) || option.words?.some(word => written.includes(word))));
+  const says = word => new RegExp(/^\w/.test(word) ? `\\b${word}` : word).test(written); // "installed" does not say "stall"
+  const dangers = asked.flatMap(step => step.parts.flatMap(part => part.options)).filter(option => option.danger && (all.includes(option) || option.words?.some(says)));
   return {
     danger: dangers.length ? both(lang => brackets(lang, words.card.danger[lang], [...new Set(dangers.map(answer => answer.danger[lang]))].join(lang === 'ja' ? '、' : ', '))) : null,
     now: dangers.some(answer => answer.now),
