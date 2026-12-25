@@ -388,10 +388,10 @@ test('whatever somebody types gets onto its own line of the card', () => {
   for (const [id, text] of Object.entries({ strange: '「a whine」', work: '「in May」', ask: '「how long?」', guess: '「belt」', car: '「Alto」（HA36S、82000km）' })) assert.equal(lines.find(line => line.id === id).text.ja, text);
 });
 
-test('whoever wants to ask an AI finds the field of the checklist by its name', () => {
+test('whoever wants to ask an AI finds the field of the checklist and the button by their names', () => {
   for (const [lang, file, open, close] of [['ja', 'tools/vehicle-brief.ja.html', '「', '」'], ['en', 'tools/vehicle-brief.html', '“', '”']]) {
-    const [, label] = /<label for="concern">([^<]+?) </.exec(read(file));
-    assert.ok(words.page[lang].for_ai.includes(open + label + close), `${file}: ${label}`);
+    const [, label] = /<label for="concern">([^<]+?) </.exec(read(file)), [, press] = /<button id="generate"[^>]*>([^<]+?) →</.exec(read(file));
+    for (const name of [label, press]) assert.ok(words.page[lang].for_ai.includes(open + name + close), `${file}: ${name}`);
   }
 });
 test('half a page: the examples take at most twelve lines', () => {

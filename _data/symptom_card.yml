@@ -288,7 +288,7 @@ page:
     share: 共有
     print: 印刷
     see: コピーされる文章を見る
-    for_ai: AIに聞くときは、コピーして、チェックリストの「気になっていること」に貼り付けてください。質問文ができます。一覧にある車なら、リコールも入ります。
+    for_ai: AIに聞くときは、コピーして、チェックリストの上にある「気になっていること」に貼り付け、「チェックリストを作る」を押してください。質問文ができます。一覧にある車なら、リコールも入ります。
     checklist: チェックリストを開く
     copied: コピーしました。メッセージやAIアプリに貼り付けられます。
     not_copied: このブラウザーではコピーできませんでした。下の文章を選んであるので、端末の操作でコピーしてください。
@@ -318,7 +318,7 @@ page:
     share: Share
     print: Print
     see: See the text that is copied
-    for_ai: 'To ask an AI, copy the card and paste it under “What needs checking?” in the checklist. That makes a question, with the recalls if the car is in the list.'
+    for_ai: 'To ask an AI, copy the card, paste it under “What needs checking?” above the checklist, and press “Make my checklist”. That makes a question, with the recalls if the car is in the list.'
     checklist: Open the checklist
     copied: Copied. You can paste it into a message or an AI app.
     not_copied: This browser did not copy it. The text is selected below, so you can copy it yourself.

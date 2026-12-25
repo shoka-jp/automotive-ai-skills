@@ -34,8 +34,9 @@ html { overflow-anchor: none; } /* the script keeps the tapped answer in its pla
 :is(#danger, #alarm) p:last-child a { display: flex; align-items: center; min-height: 2.75rem; }
 #danger :focus-visible { outline-color: currentColor; }
 .at-card #danger { visibility: hidden; }
-/* --warning is its height, from the script: it depends on the words, the font and the width. Whoever moves with the keyboard must not end up below it. */
-.alarm { scroll-padding-top: calc(var(--warning, 10rem) + 0.5rem); }
+/* --warning is its height, from the script: it depends on the words, the font and the width. Whoever moves with the keyboard must not end up below it,
+   and the edge of the button with its ring begins up to 1.2rem above the box that has the focus. */
+.alarm { scroll-padding-top: calc(var(--warning, 10rem) + 1.5rem); }
 /* With letters twice as large it would cover most of a phone: there the script brings the page up to it once. */
 @media (max-width: 18rem), (max-height: 20rem) { #danger:not(:empty) { position: static; } .alarm { scroll-padding-top: 0; } }
 
@@ -70,7 +71,7 @@ html { overflow-anchor: none; } /* the script keeps the tapped answer in its pla
 .filled #empty, html:not(.filled) :is(#lines, #recall, .filled-only), html:not(.alarm) #by-phone { display: none; }
 /* The card fits on the screen of a small phone, for the counter and for one screenshot. The link above brings its first line to the upper edge. */
 #card { margin-top: 0.6rem; border: 2px solid var(--rule-strong); background: var(--paper-raised); box-shadow: 4px 4px 0 var(--shadow); color: var(--ink); overflow-wrap: anywhere; scroll-margin-top: 0.5rem; }
-.alarm #card { scroll-margin-top: calc(-1 * var(--warning, 10rem)); }
+.alarm #card { scroll-margin-top: calc(-1 * var(--warning, 10rem) - 1rem); }
 @media (max-width: 18rem), (max-height: 20rem) { .alarm #card { scroll-margin-top: 0.5rem; } }
 #card p, #card dd { margin: 0; color: inherit; }
 #alarm { padding: 0.5rem 0.75rem 0; background: var(--orange-text); color: var(--paper); line-height: 1.4; }

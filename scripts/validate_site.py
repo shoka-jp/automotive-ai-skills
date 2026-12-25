@@ -290,7 +290,7 @@ def check_site(root):
     # Multiple reachable URLs may deliberately share a directory canonical.
     # Count one description per canonical page, not compatibility aliases.
     snippets = [p.meta.get('description') for path, p in pages.items()
-                if path.startswith(('skills/', 'examples/', 'data/known-issues/', 'cars/'))
+                if path.startswith(('skills/', 'examples/', 'data/known-issues/', 'cars/', 'docs/', 'integrations/', 'tools/', 'CONTRIBUTING'))
                 and not path.endswith('/README.html')
                 and 'noindex' not in p.meta.get('robots', '')]
     everywhere = Counter(p.meta.get('description') for path, p in pages.items() if not path.endswith('/README.html'))
