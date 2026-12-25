@@ -31,7 +31,7 @@ It means: “Please show me the result of the maker's recall lookup for this car
    A repair before April 2026 may not show 実施済. A car that was repaired up to October 2020 also got a sticker with the number of the recall, usually in the frame of the driver's door. “Nothing found” is no proof that there is no recall. [How to read the answer](./recall-lookups.md#how-to-read-the-answer) has the details.
 4. **See what the recall is about:** the [pages by car](../cars/README.md) explain the notices for common models in plain English, with model codes and build years.
 
-Keep the chassis number out of AI chats, adverts and public posts.
+Keep the chassis number out of AI chats, listings and public posts.
 
 ## Airbags first
 
