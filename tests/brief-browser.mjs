@@ -486,6 +486,16 @@ try {
       assert.ok(y >= 0 && y < 60, `the title stands at ${y}px`);
       assert.equal(await visit.locator('#samples').isVisible(), false, 'no sample beside the car of the reader');
       for (const node of [visit.locator('#lookup a').first(), visit.locator('#copy-checklist'), copy]) assert.ok(await inView(node), 'the first screen has the lookup and both copy buttons');
+      // The link for one model code opens the shorter list for this code, and the address does not keep it.
+      const all = await visit.locator('#overview li').count();
+      await visit.goto(base + `cars/voxy-noah-esquire-80${ja ? '.ja' : ''}.html`);
+      await visit.locator('.car-codes a', { hasText: 'ZWR80W' }).tap();
+      await title.waitFor({ state: 'visible' });
+      assert.deepEqual([await visit.locator('#code').inputValue(), new URL(visit.url()).hash], ['ZWR80W', '']);
+      const own = await visit.locator('#overview li').count();
+      assert.ok(own > 0 && own < all, `${own} of ${all} notices for this code`);
+      await visit.goto(new URL(checklistLink, base + 'cars/').href);
+      await title.waitFor({ state: 'visible' });
       // The other language has the same checklist at once, without what was typed.
       await visit.fill('#concern', 'typed by the reader');
       await visit.locator('.doc-langs a:not([aria-current])').press('Enter');
@@ -1051,6 +1061,10 @@ try {
       const button = await steps.nth(1).locator('.car-button').boundingBox();
       assert.ok(button.y + button.height <= 844, `${link}: the lookup is on the first screen of a phone`);
       assert.equal(await box.locator(':scope > ol + p > .btn-primary').count(), 1, 'the checklist comes after the steps');
+      // Below it the same checklist for one model code, unless the car has only one.
+      const codes = [...new Set(carPages.cars[vehicle].codes.flatMap(row => row.codes))];
+      assert.deepEqual(await box.locator('.car-codes a').evaluateAll(list => list.map(a => [a.textContent, a.getAttribute('href').split('/').pop()])),
+        codes.length > 1 ? codes.map(code => [code, `vehicle-brief${suffix}?vehicle=${vehicle}&task=buy&market=Japan#code=${code}`]) : [], link);
       assert.deepEqual(await page.locator('.car-lookup, .car-notices').evaluateAll(nodes => nodes.map(node => node.className.split(' ').pop())), ['car-lookup', 'car-notices'], 'the lookup comes first');
       // A card has the line "What to check" only if its notice needs more than the box at the top, and always the link to the entry.
       const [first, full] = lang === 'ja' ? ['確かめること：', '資料の全文 →'] : ['What to check: ', 'Full reference →'];
