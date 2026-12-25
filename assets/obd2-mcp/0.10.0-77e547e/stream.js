@@ -76,7 +76,7 @@ export class StreamTransport {
     sendRaw(cmd, timeoutMs = DEFAULT_TIMEOUT) {
         const run = async () => {
             if (this.unusable)
-                throw new Error(`Adapter connection is unusable; reconnect (the reconnect tool) or restart the server: ${this.unusable.message}`);
+                throw new Error(`Adapter connection is unusable: ${this.unusable.message}`); // what to do about it stands in hints.ts
             if (cmd !== "ATZ" && this.afterReset) {
                 this.afterReset = false;
                 // The name may have answered an earlier ATZ than the last one, so another can follow. And characters of an ATZ

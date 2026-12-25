@@ -3,10 +3,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
-import { blocks, cut, gapText, partsOf, plainWords, stepText, textForAI } from '../assets/js/obd2-reader-core.js';
+import { blocks, cut, gapText, plainWords, stepText, textForAI } from '../assets/js/obd2-reader-core.js';
 
 const root = new URL('../', import.meta.url), { folder } = JSON.parse(readFileSync(new URL('_data/obd2_mcp.json', root), 'utf8'));
-const { MockTransport, MOCK_SCENARIOS, readCar, renderReport } = await import(new URL(`assets/obd2-mcp/${folder}/browser.js`, root));
+const { MockTransport, MOCK_SCENARIOS, partsOf, readCar, renderReport } = await import(new URL(`assets/obd2-mcp/${folder}/browser.js`, root));
 const toJSON = 'import json, sys, yaml; print(json.dumps(yaml.safe_load(open(sys.argv[1], encoding="utf-8"))))';
 const yaml = ['python3', 'python'].map(python => spawnSync(python, ['-c', toJSON, '_data/obd2_reader.yml'], { cwd: root, encoding: 'utf8' })).find(run => !run.error);
 assert.equal(yaml.status, 0, yaml.stderr);
@@ -94,15 +94,14 @@ test('a connection that breaks, at whatever request: when the report lacks somet
       car.sendRaw = command => (++sent > last ? Promise.reject(new Error('Serial adapter connection closed: The device has been lost')) : sendRaw.call(car, command));
       const { report, problem } = await readCar(car, { mock: true });
       if (problem) { assert.ok(!report); continue; }
-      const text = renderReport(report, 'en'), parts = partsOf(report), read = parts.filter(part => part === 'read').length, [en, ja] = langs.map(lang => gapText(report, words[lang].script));
+      const text = renderReport(report, 'en'), parts = partsOf(report), read = parts.filter(part => part === 'read').length, [en, ja] = langs.map(lang => gapText(report, parts, words[lang].script));
       assert.equal(parts.length, 5);
       if (parts.includes('failed')) {
         assert.equal(en, `The connection broke. Only ${read} of 5 parts were read; the others are not “all right”.`, `${id}, after ${last} requests`);
         assert.equal(ja, `途中で切れました。5つのうち${read}つしか読めていません。読めなかった所は「異常なし」ではありません。`);
         seen.add(read);
-        // From the version after 0.10.0 on, the report says it, too. The two numbers stand on one screen.
-        const own = /^> \*\*Only (\d) of the (\d) parts/m.exec(text);
-        if (own) assert.deepEqual(own.slice(1), [String(read), '5'], `${id}, after ${last} requests`);
+        // The report says it, too, and the two numbers stand on one screen.
+        assert.deepEqual(/^> \*\*Only (\d) of the (\d) parts/m.exec(text)?.slice(1), [String(read), '5'], `${id}, after ${last} requests`);
       } else if (plain(text) !== whole) {
         assert.equal(en, 'The connection broke. Some values were not read; they are not “all right”.', `${id}, after ${last} requests`);
         assert.equal(ja, '途中で切れました。読めていない値があります。読めなかった所は「異常なし」ではありません。');
@@ -111,8 +110,9 @@ test('a connection that breaks, at whatever request: when the report lacks somet
     assert.deepEqual([...seen].sort(), id === 'healthy' ? [1, 2, 3] : [1, 2, 3, 4], `${id}: a car without a freeze frame has one part less`);
   }
   // A part that fails while the connection holds: the first sentence would be wrong.
-  assert.equal(gapText(withCodes({ error: 'Incomplete response to "03"' }), words.en.script), 'Only 3 of 5 parts were read; the others are not “all right”.');
-  for (const id of MOCK_SCENARIOS) assert.equal(gapText(readings[id], words.en.script), '', `${id}: what a car does not have is not missing`);
+  const cut = withCodes({ error: 'Incomplete response to "03"' });
+  assert.equal(gapText(cut, partsOf(cut), words.en.script), 'Only 3 of 5 parts were read; the others are not “all right”.');
+  for (const id of MOCK_SCENARIOS) assert.equal(gapText(readings[id], partsOf(readings[id]), words.en.script), '', `${id}: what a car does not have is not missing`);
 });
 test('the cards hold every line of the report, and the copied text is the marks, the question and the report as it is', () => {
   for (const id of MOCK_SCENARIOS) for (const lang of langs) {

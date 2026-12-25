@@ -3,35 +3,15 @@
  * `t` holds the words of one language: "script" in _data/obd2_reader.yml.
  */
 
-// What the errors of obd2-mcp say when the adapter has stopped answering. A car that has no such value sounds different ("No data").
-const LOST = /connection (?:is unusable|closed)|Timeout waiting|Bluetooth LE adapter/i;
-
-/** Every error text in a part of the report, however deep it stands. */
-function* errorsIn(value, name = '') {
-  if (typeof value === 'string') { if (name.includes('error')) yield value; }
-  else if (value) for (const [key, inner] of Object.entries(value)) yield* errorsIn(inner, name.includes('error') ? name : key);
-}
-
-/**
- * What became of each part of the report: "read", "failed", or "silent", because many cars never answer for permanent codes or a freeze
- * frame. The report of obd2-mcp counts in the same way (partsOf in its report-text.ts): two numbers on one screen have to agree.
- */
-export function partsOf({ sections }) {
-  return Object.entries(sections).map(([name, { is_error, data }]) => {
-    if (is_error) return 'failed';
-    if (name === 'read_permanent_dtcs') return data.permanent_dtcs || data.modules ? 'read' : 'silent';
-    if (name === 'read_freeze_frame') return data.freeze_frame || String(data.note).startsWith('No freeze frame stored') ? 'read' : 'silent';
-    if (name === 'read_live_data') return Object.values(data.live_data ?? {}).some(sensor => 'value' in sensor) ? 'read' : 'failed';
-    return 'read';
-  });
-}
-
 const fill = (text, values) => text.replace(/NUMBER|ALL|PART|LIST/g, name => values[name]);
 export const stepText = (t, number, all, name) => fill(t.step, { NUMBER: number, ALL: all, PART: t.parts[name] });
 
-/** The sentence that has to stand above every value when something is missing, or nothing. */
-export function gapText(report, t) {
-  const parts = partsOf(report), failed = parts.includes('failed'), broke = [...errorsIn(report.sections)].some(text => LOST.test(text));
+/**
+ * The sentence that has to stand above every value when something is missing, or nothing. `parts` says what became of each part of the report,
+ * as obd2-mcp counts them (its partsOf), because the report has the same number in it. Each part says itself whether the connection broke.
+ */
+export function gapText(report, parts, t) {
+  const failed = parts.includes('failed'), broke = Object.values(report.sections).some(({ data }) => data.reason === 'lost');
   if (!failed && !broke) return '';
   return [broke && t.broke, failed ? fill(t.missing, { NUMBER: parts.filter(part => part === 'read').length, ALL: parts.length }) : t.missing_values].filter(Boolean).join(t.space);
 }

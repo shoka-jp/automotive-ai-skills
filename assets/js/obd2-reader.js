@@ -53,7 +53,7 @@ function cards(text, mark) {
 
 /** The result of a reading. `mark` stands on everything that comes from a practice car. Exported for the tests, like read(). */
 export function result(report, { name = '', practice = false } = {}) {
-  const text = obd.renderReport(report, lang), gap = say.gapText(report, t), said = say.plainWords(report, t), mark = practice ? $('mark').textContent : '';
+  const text = obd.renderReport(report, lang), gap = say.gapText(report, obd.partsOf(report), t), said = say.plainWords(report, t), mark = practice ? $('mark').textContent : '';
   $('result-car').textContent = name;
   $('mark').hidden = !practice;
   $('gap').hidden = !gap;
