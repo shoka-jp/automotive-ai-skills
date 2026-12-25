@@ -2,6 +2,6 @@
 # Made by scripts/build_brief_data.py. Do not edit.
 layout: "car"
 car: "spacia-mk94s"
-title: "Suzuki Spacia MK94S: recalls and checks before buying"
+title: "Suzuki Spacia MK94S: recalls and used-car checks"
 description: "Suzuki Spacia MK94S for the Japanese market, built 2024: recalls 5635 and 5491. What can happen, which codes and years, what to check before buying, and the official list."
 ---

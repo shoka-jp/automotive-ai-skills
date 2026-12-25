@@ -240,6 +240,9 @@ a:hover { color: var(--blue-deep); }
 .doc h3 { font-size: 1.15rem; margin: 1.8rem 0 0.5rem; }
 .doc p, .doc li { color: var(--ink-soft); }
 .doc li::marker { color: var(--orange); }
+/* A question in bold, and below it the sentence for the paper (docs/before-you-sign.md): one can tell the points apart. */
+.doc ol:has(> li > strong + br) { padding-left: 1.6rem; }
+.doc li:has(> strong + br) { margin-bottom: 0.6rem; }
 .doc strong { color: var(--ink); }
 .doc blockquote {
   margin: 1.2rem 0;
@@ -563,8 +566,8 @@ a:hover { color: var(--blue-deep); }
 .car-box a { display: inline-block; } /* in one piece, as long as it fits */
 .car-box a[href^="tel:"] { padding: 0.25rem 0; }
 .car-box ul { list-style: none; margin: 0.3rem 0 0; padding: 0; }
-.car-button, .car-official .code { font-weight: 600; padding: 0.3rem 0.6rem; border: 1px solid var(--blue); border-radius: 4px; text-decoration: none; }
-.car-button:hover, .car-official .code:hover { background: var(--card-hover); border-color: var(--orange); }
+.car-button, .car-official .code, .car-codes .code { font-weight: 600; padding: 0.3rem 0.6rem; border: 1px solid var(--blue); border-radius: 4px; text-decoration: none; }
+.car-button:hover, .car-official .code:hover, .car-codes .code:hover { background: var(--card-hover); border-color: var(--orange); }
 .car-steps { margin: 0.5rem 0 0; padding: 0 0 0 1.4rem; }
 .car-steps li { margin: 0 0 0.6rem; }
 .car-steps li p { margin: 0.35rem 0 0; }
@@ -573,7 +576,8 @@ a:hover { color: var(--blue-deep); }
 .car-steps .car-numbers { display: block; } /* to be compared with the answer of the lookup */
 .doc .car-steps .car-say { padding-left: 0.7rem; border-left: 3px solid var(--blue); font-size: 1.15rem; font-weight: 700; color: var(--ink); } /* to be shown to the seller */
 .car-box span[lang] { white-space: nowrap; }
-.car-official .code { font-family: var(--mono); }
+.car-official .code, .car-codes .code { font-family: var(--mono); }
+.car-codes .code { margin: 0.35rem 0.25rem 0 0; }
 .car-official ul { margin: 0.6rem 0 0; }
 .car-official li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 0 0 0.5rem; }
 .car-official li span { font-size: 0.95rem; }

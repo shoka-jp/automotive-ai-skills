@@ -20,6 +20,7 @@ Esta habilidad ayuda a los vendedores una vez reunida la información del vehíc
 - Elaborar una lista de comprobación previa a la publicación con las afirmaciones sin resolver y la revisión humana necesaria.
 - Distinguir una fotografía del cuentakilómetros de un historial de kilometraje verificado, y un subtotal de importes conocidos de un total a pagar confirmado.
 - Revisar todas las secciones afectadas del anuncio cuando nuevos registros o defectos comunicados cambien las evidencias, conservando la fuente y la fecha.
+- Para quien vende su coche a un concesionario: repasar [qué preguntar antes de decir que sí](../../docs/before-you-sign.md#selling-to-a-dealer) (en inglés y japonés), también por teléfono o por internet, y qué conviene tener por escrito.
 
 ## Prompts de ejemplo
 
@@ -65,6 +66,7 @@ Para comprobaciones específicas de un modelo, sigue la [guía de selección de 
 4. **Comprueba el total.** Muestra el precio del vehículo y los cargos obligatorios indicados por separado de los elementos realmente opcionales. Aplica el tratamiento fiscal indicado sin contar nada dos veces. Si se desconoce un cargo obligatorio, el total final a pagar queda sin confirmar. Para Japón, verifica las directrices vigentes de la AFTC y si son aplicables; no des por hecho que las normas de un mercado valen en otro.
 5. **Redacta el anuncio.** Devuelve un título objetivo, una descripción breve, una tabla de especificaciones y estado, los defectos conocidos declarados de forma visible, el desglose del precio, la lista de fotografías y las preguntas frecuentes para compradores. Evita los superlativos sin respaldo, la urgencia y las promesas de certificación o de garantía.
 6. **Revisa antes de publicar.** Coteja cada afirmación con su fuente y con los requisitos locales y de la plataforma vigentes. Elimina del material público los datos privados del propietario y los identificadores de documentos innecesarios. Conserva las declaraciones públicas obligatorias. Publicar sigue siendo una acción aparte que requiere la instrucción del vendedor.
+7. **Si el coche se vende a un concesionario.** Antes de que el usuario diga que sí, también por teléfono o por internet, ofrécele la lista [Selling to a dealer](https://shoka-jp.github.io/automotive-ai-skills/docs/before-you-sign.html#selling-to-a-dealer) (en inglés y japonés): cuándo empieza el contrato, importe de los gastos de cancelación, si el precio aún puede bajar y cuándo, cuándo se paga, quién hace el cambio de titular y cuándo llega el justificante. Pregunta qué dice el documento o el mensaje sobre la cancelación y no juzgues lo que dice la ley. Si ya hay un problema, dile que guarde los documentos y los mensajes y que, en Japón, llame a la línea de atención al consumidor 188 antes de pagar nada.
 
 ### Revisar las afirmaciones cuando cambian las evidencias
 

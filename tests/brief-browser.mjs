@@ -122,7 +122,7 @@ try {
     assert.ok((await page.locator('#output').inputValue()).includes('5823'));
     assert.match(await page.locator('#output').inputValue(), lang === 'ja' ? /^- リコール 5667（/m : /^- Recall 5667 \(/m);
     assert.match(await page.locator('#reference-count').textContent(), lang === 'ja' ? /別の型式・年の1件/ : /1 for other codes or years/);
-    assert.equal(await page.locator('#workflow-checks li').count(), 4);
+    assert.deepEqual(await page.locator('#workflow-checks li').allTextContents(), data.workflows.find(({ id }) => id === 'buy').checks[lang]);
     await page.click('#copy-checklist');
     const checklist = await page.locator('#checklist-output').inputValue();
     assert.equal(await page.evaluate(() => navigator.clipboard.readText()), checklist);
@@ -245,7 +245,11 @@ try {
       await page.click('#generate');
       assert.equal(await page.locator('.reference-card').count(), 0);
       assert.equal(await page.locator('#workflow-checks').isVisible(), true);
-      assert.equal(await page.locator('#workflow-checks li').count(), task === 'recall' ? 5 : 4);
+      const { checks, guide } = data.workflows.find(({ id }) => id === task);
+      assert.equal(await page.locator('#workflow-checks li').count(), checks[lang].length);
+      // Whoever buys or sells finds what to get in writing right below the questions.
+      assert.equal(await page.locator('#guide-link').isVisible(), Boolean(guide), task);
+      if (guide) assert.deepEqual(await page.locator('#workflow-checks + a').evaluate(a => [a.textContent, a.getAttribute('href')]), [guide[lang].title + ' →', '../' + guide[lang].path]);
       questionSets.add(await page.locator('#workflow-checks').textContent());
       await page.click('#copy-checklist');
       const plain = await page.evaluate(() => navigator.clipboard.readText());
@@ -482,6 +486,16 @@ try {
       assert.ok(y >= 0 && y < 60, `the title stands at ${y}px`);
       assert.equal(await visit.locator('#samples').isVisible(), false, 'no sample beside the car of the reader');
       for (const node of [visit.locator('#lookup a').first(), visit.locator('#copy-checklist'), copy]) assert.ok(await inView(node), 'the first screen has the lookup and both copy buttons');
+      // The link for one model code opens the shorter list for this code, and the address does not keep it.
+      const all = await visit.locator('#overview li').count();
+      await visit.goto(base + `cars/voxy-noah-esquire-80${ja ? '.ja' : ''}.html`);
+      await visit.locator('.car-codes a', { hasText: 'ZWR80W' }).tap();
+      await title.waitFor({ state: 'visible' });
+      assert.deepEqual([await visit.locator('#code').inputValue(), new URL(visit.url()).hash], ['ZWR80W', '']);
+      const own = await visit.locator('#overview li').count();
+      assert.ok(own > 0 && own < all, `${own} of ${all} notices for this code`);
+      await visit.goto(new URL(checklistLink, base + 'cars/').href);
+      await title.waitFor({ state: 'visible' });
       // The other language has the same checklist at once, without what was typed.
       await visit.fill('#concern', 'typed by the reader');
       await visit.locator('.doc-langs a:not([aria-current])').press('Enter');
@@ -1029,6 +1043,7 @@ try {
       assert.equal(heads.length, own(words.steps).length, link);
       own(words.steps).forEach((step, i) => assert.match(heads[i], new RegExp(step.source.replace('MAKER', maker[lang])), link));
       assert.deepEqual(await text(box.locator('.car-say[lang=ja]')), own(words.say), 'sentences in Japanese to show to the seller');
+      assert.deepEqual(await steps.last().locator('p:last-child > a').evaluateAll(links => links.map(a => a.getAttribute('href'))), [`/automotive-ai-skills/docs/before-you-sign${lang === 'ja' ? '.ja' : ''}.html`], `${link}: the promise of the seller belongs on paper`);
       // The cards leave out what the box says for every notice (IN_THE_BOX in scripts/build_car_pages.py), so every box has to say it.
       const [said] = await text(box), { delay, done: word, done_en: english } = makers[maker.en], done = lang === 'en' && english ? `“${english}”` : word; // the word on the linked page
       for (const sentence of [words.look(numbers), ...words.says]) assert.ok(said.includes(sentence.replace('DONE', done)), `${link}: the box does not say “${sentence}”`);
@@ -1046,6 +1061,10 @@ try {
       const button = await steps.nth(1).locator('.car-button').boundingBox();
       assert.ok(button.y + button.height <= 844, `${link}: the lookup is on the first screen of a phone`);
       assert.equal(await box.locator(':scope > ol + p > .btn-primary').count(), 1, 'the checklist comes after the steps');
+      // Below it the same checklist for one model code, unless the car has only one.
+      const codes = [...new Set(carPages.cars[vehicle].codes.flatMap(row => row.codes))];
+      assert.deepEqual(await box.locator('.car-codes a').evaluateAll(list => list.map(a => [a.textContent, a.getAttribute('href').split('/').pop()])),
+        codes.length > 1 ? codes.map(code => [code, `vehicle-brief${suffix}?vehicle=${vehicle}&task=buy&market=Japan#code=${code}`]) : [], link);
       assert.deepEqual(await page.locator('.car-lookup, .car-notices').evaluateAll(nodes => nodes.map(node => node.className.split(' ').pop())), ['car-lookup', 'car-notices'], 'the lookup comes first');
       // A card has the line "What to check" only if its notice needs more than the box at the top, and always the link to the entry.
       const [first, full] = lang === 'ja' ? ['確かめること：', '資料の全文 →'] : ['What to check: ', 'Full reference →'];
@@ -1134,6 +1153,20 @@ try {
       return [texts.length, texts.filter(text => { const { x, width } = text.getBBox(), button = text.matches('.label') && text.previousElementSibling.getBBox();
         return button ? x < button.x + 5 || x + width > button.x + button.width - 5 : x + width * 1.08 > 322; }).map(text => text.textContent)]; });
     assert.deepEqual(tight, [10, []], suffix);
+  }
+  // What to get in writing before one signs: the way from the checklist, and back to it. One can tell the points apart.
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const [lang, suffix] of [['ja', '.ja'], ['en', '']]) {
+    await page.goto(`${base}tools/vehicle-brief${suffix}.html?vehicle=nbox&task=buy&market=Japan`);
+    await page.locator('#guide-link').click();
+    await page.waitForURL(`${base}docs/before-you-sign${suffix}.html`);
+    assert.equal(await page.locator('h1').textContent(), data.workflows.find(({ id }) => id === 'buy').guide[lang].title);
+    assert.ok(await fits(), lang);
+    const apart = await page.locator('main ol').first().locator('li').evaluateAll(points => points.slice(1).map((point, i) => point.getBoundingClientRect().top - points[i].getBoundingClientRect().bottom));
+    assert.ok(apart.length && apart.every(gap => gap >= 8), String(apart));
+    await enlarged(`what to get in writing, ${lang}`);
+    await page.goBack();
+    await page.locator('#guide-link').waitFor({ state: 'visible' });
   }
   // The lookups of the makers: a small phone shows the whole table, and no phone number breaks.
   await page.setViewportSize({ width: 360, height: 640 });
