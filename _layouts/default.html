@@ -65,7 +65,7 @@
     {%- assign body = body | remove: '<p>Example prompt for an evidence-based check:</p>' | remove: '<p>AIに渡す例（対象・完了を断定しないための質問）:</p>'
       | replace_first: '<div class="language-text highlighter-rouge">', first_question -%}
   {%- endif %}
-  <main class="doc{% if page.path contains 'cars/' or page.path contains 'data/known-issues/' %} names{% endif %}{% unless content contains '├──' %} wrap-text{% endunless %}">
+  <main class="doc{% if page.path contains 'cars/' or page.path contains 'data/known-issues/' %} names{% endif %}{% if page.urgent %} urgent{% endif %}{% unless content contains '├──' %} wrap-text{% endunless %}">
     {%- if entry_cars %}
     {%- assign t = site.data.car_texts[pagelang] %}
     {%- capture below_heading %}</h1>

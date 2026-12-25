@@ -25,6 +25,7 @@ workflows:
     - サインしたら、もう契約ですか？その後にやめると、いくらかかりますか？その金額、申込金が戻るかどうか、口で聞いた約束も書いてもらってください。
 - id: symptom
   skill: vehicle-troubleshooting
+  guide: docs/car-stopped
   label:
     en: Explain a symptom
     ja: 症状を整理する
@@ -107,7 +108,7 @@ workflows:
     - 承諾済み・提案のみ・実施済みの作業はどれですか？判断の前に、未解決の作業範囲と安全上の疑問を工場に確認してください。
 - id: sell
   skill: used-car-listing-assistant
-  guide: docs/before-you-sign
+  guide: docs/before-you-sign#selling
   label:
     en: Sell a car (honest listing)
     ja: 車を売る（販売説明を作る）

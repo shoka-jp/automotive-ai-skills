@@ -29,6 +29,7 @@
 
 ## どのスキルを使えばよいですか？
 
+- **「車が動かない」「雪で動けない」** → まず[電話する順番と、来てもらう前に聞くこと](../docs/car-stopped.ja.md)、それから[症状別トラブルシュート](./vehicle-troubleshooting/README.ja.md)
 - **「警告灯がついた」「故障コードが出た」** → [OBD-II診断](./obd2-diagnostic-assistant/README.ja.md)
 - **「異音・におい・漏れ・振動がある」** → [症状別トラブルシュート](./vehicle-troubleshooting/README.ja.md)
 - **「悪い場所は分かっている。直し方を知りたい」** → [整備士アシスタント](./mechanic-assistant/README.ja.md)（二輪車は[バイク整備](./motorcycle-mechanic/README.ja.md)）

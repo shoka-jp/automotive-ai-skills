@@ -250,9 +250,9 @@ try {
       assert.equal(await page.locator('#workflow-checks').isVisible(), true);
       const { checks, guide } = data.workflows.find(({ id }) => id === task);
       assert.equal(await page.locator('#workflow-checks li').count(), checks[lang].length);
-      // Whoever buys or sells finds what to get in writing right below the questions.
+      // Whoever buys or sells finds what to get in writing right below the questions, and whose car does not go on finds whom to call before everything else.
       assert.equal(await page.locator('#guide-link').isVisible(), Boolean(guide), task);
-      if (guide) assert.deepEqual(await page.locator('#workflow-checks + a').evaluate(a => [a.textContent, a.getAttribute('href')]), [guide[lang].title + ' →', '../' + guide[lang].path]);
+      if (guide) assert.deepEqual(await page.locator(task === 'symptom' ? '#guide-link:has(+ #lookup)' : '#workflow-checks + #guide-link').evaluate(a => [a.textContent, a.getAttribute('href')]), [guide[lang].title + ' →', '../' + guide[lang].path]);
       questionSets.add(await page.locator('#workflow-checks').textContent());
       await page.click('#copy-checklist');
       const plain = await page.evaluate(() => navigator.clipboard.readText());
@@ -984,6 +984,13 @@ try {
       const { y, height } = await page.getByRole('link', { name }).boundingBox();
       assert.ok(y + height <= 844, `${start || 'index.html'}: ${name} ends at ${y + height} px, below the first phone screen`);
     }
+    // Whose car does not go on right now finds the way there, too.
+    const now = await page.locator('main p > a[href*="car-stopped"], .hero .now a').all();
+    assert.equal(now.length, start ? 1 : 2, start);
+    for (const line of now) {
+      const { y, height } = await line.boundingBox();
+      assert.ok(y + height <= 844, `${start || 'index.html'}: ${await line.textContent()} ends at ${y + height} px, below the first phone screen`);
+    }
     await enlarged(start || 'index.html');
   }
   // The landing page has a header of its own, but the menu of the other pages.
@@ -1180,7 +1187,37 @@ try {
     await enlarged(`what to get in writing, ${lang}`);
     await page.goBack();
     await page.locator('#guide-link').waitFor({ state: 'visible' });
+    // Whoever sells a car lands at the questions for sellers, not at those for buyers.
+    await page.goto(`${base}tools/vehicle-brief${suffix}.html?vehicle=nbox&task=sell&market=Japan`);
+    await page.locator('#guide-link').click();
+    await page.waitForURL(`${base}docs/before-you-sign${suffix}.html#selling`);
+    await still(page);
+    const { y } = await page.getByRole('heading', { level: 2, name: data.workflows.find(({ id }) => id === 'sell').guide[lang].title, exact: true }).boundingBox();
+    assert.ok(y >= 0 && y < 200, `${lang}: the part for sellers begins at ${y} px`);
   }
+  // Beside a car that does not go on, with a small phone and without JavaScript: “everybody out” and the call to 110 stand on the first screen.
+  const roadside = await browser.newContext({ viewport: { width: 360, height: 640 }, javaScriptEnabled: false });
+  try {
+    const help = await roadside.newPage();
+    for (const suffix of ['.ja', '']) {
+      await help.goto(`${base}docs/car-stopped${suffix}.html`);
+      const [, out, call] = await help.locator('main ol').first().locator('li').all(), number = call.locator('a[href="tel:110"]');
+      for (const step of [out, call]) {
+        const { y, height } = await step.boundingBox();
+        assert.ok(y + height <= 640, `car-stopped${suffix}: “${await step.textContent()}” ends at ${y + height} px`);
+      }
+      assert.ok((await number.boundingBox()).height >= 30, 'large enough for a cold finger');
+      // The jumps at the top, and every other link to a part of the page, lead to a heading.
+      const jumps = await help.locator('main a[href^="#"]').evaluateAll(links => links.map(a => document.getElementById(decodeURIComponent(a.hash.slice(1)))?.tagName));
+      assert.ok(jumps.length > 4 && jumps.every(tag => tag === 'H2'), String(jumps));
+      for (const width of [360, 180]) {
+        await help.setViewportSize({ width, height: 640 });
+        assert.ok(await help.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `car-stopped${suffix} at ${width} px`);
+      }
+      await help.setViewportSize({ width: 360, height: 640 });
+      await help.screenshot({ path: `browser-artifacts/car-stopped${suffix}-360.png` });
+    }
+  } finally { await roadside.close(); }
   // The lookups of the makers: a small phone shows the whole table, and no phone number breaks.
   await page.setViewportSize({ width: 360, height: 640 });
   for (const suffix of ['', '.ja', '.es']) {

@@ -244,6 +244,20 @@ a:hover { color: var(--blue-deep); }
 .doc ol:has(> li > strong + br) { padding-left: 1.6rem; }
 .doc li:has(> strong + br) { margin-bottom: 0.6rem; }
 .doc strong { color: var(--ink); }
+/* For somebody beside a car that does not go on (`urgent: true` in docs/car-stopped*.md): the title and the jumps are small, so that the first
+   steps stand on the first screen of a small phone. Numbers before the headings would look like steps. */
+.doc.urgent { padding-top: 0.8rem; }
+.doc.urgent h1, .doc.urgent h2 { text-transform: none; }
+.doc.urgent h1 { font-size: 1.45rem; margin-bottom: 0.3rem; padding-bottom: 0.3rem; }
+.doc.urgent h1 + p { margin: 0; }
+.doc.urgent h1 + p a { display: inline-block; padding: 0.3rem 0; }
+.doc.urgent h2 { font-size: 1.25rem; margin: 1.5rem 0 0.5rem; padding-top: 0.6rem; }
+.doc.urgent h1 + p + h2 { margin: 0.4rem 0; padding-top: 0.5rem; }
+.doc.urgent h2::before { content: none; }
+.doc.urgent ol, .doc.urgent ul { margin: 0.5rem 0; padding-left: 1.5rem; }
+.doc.urgent li { margin-bottom: 0.4rem; }
+.doc.urgent p, .doc.urgent li { color: var(--ink); }
+.doc.urgent a[href^="tel:"] { padding: 0.5rem 0.15rem; font-weight: 700; }
 .doc blockquote {
   margin: 1.2rem 0;
   padding: 0.6rem 1rem;
@@ -331,6 +345,9 @@ a:hover { color: var(--blue-deep); }
   color: var(--ink-soft);
   margin: 0 0 1.6rem;
 }
+/* For somebody whose car does not go on right now. */
+.hero .now { margin: 0 0 1rem; }
+.hero .now a { display: inline-block; margin-right: 1.2rem; padding: 0.25rem 0; font-weight: 600; }
 .hero .lang-row {
   font-family: var(--mono);
   font-size: 0.78rem;
@@ -604,4 +621,14 @@ a:hover { color: var(--blue-deep); }
   .doc th { background: none; color: var(--ink); }
   .car-notices > li, .doc tr { break-inside: avoid; }
   .car-button::after { content: " " attr(href); font-weight: 400; overflow-wrap: anywhere; }
+  /* One sheet for the glove box, with lines for a pen: all of the Japanese page, and of the English one all but the sources. */
+  .doc.urgent { columns: 2; column-gap: 1.3rem; padding: 0; font-size: 0.72rem; line-height: 1.36; }
+  .doc.urgent h1 { column-span: all; margin: 0 0 0.3rem; padding-bottom: 0.15rem; font-size: 1.15rem; }
+  .doc.urgent h1 + p { display: none; }
+  .doc.urgent h2 { margin: 0.5rem 0 0.15rem; padding-top: 0.2rem; font-size: 0.86rem; }
+  .doc.urgent h1 + p + h2 { margin-top: 0; }
+  .doc.urgent p { margin: 0.25rem 0; }
+  .doc.urgent ol, .doc.urgent ul { margin: 0.2rem 0; padding-left: 1.1rem; }
+  .doc.urgent li { margin-bottom: 0.08rem; break-inside: avoid; }
+  #before-a-trip + p + ul > li, #出かける前に + p + ul > li { padding-top: 0.35rem; }
 }

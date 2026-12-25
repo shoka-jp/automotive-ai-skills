@@ -9,8 +9,20 @@ invalidates existing links or skill usage patterns.
 
 ## [Unreleased]
 
+### Added
+- A page for somebody whose car has just stopped in Japan: [Car broke down in Japan?](docs/car-stopped.md) / [車が動かなくなったら](docs/car-stopped.ja.md). On an expressway everybody gets out and behind the guard rail first, then calls 110, #9910 or uses the roadside phone, and only then the insurer and JAF; on a small phone these steps stand on the first screen. Below: other roads, railway crossings, smoke and fuel; whom to call in which order; four questions about the price to ask before anybody sets out, on the English page in Japanese, Latin letters and English; what to do in snow, where exhaust gas can kill without any smell; trouble with the bill (188, 110); and a form for the glove box. Printed, it is one sheet. The sources stand at the end, with a line about what has none yet. The start pages, the indexes, `llms.txt` and the checklist for the goal “Explain a symptom” lead to it.
+- A rule for a car stuck in snow in Vehicle Troubleshooting, EV Assistant and Commercial Vehicle & Truck Assistant (English, Japanese, Spanish) and in the combined system prompt: switch the engine off, a window open a little is not enough, what headache or sleepiness means, a hybrid starts its engine by itself, a purely electric car makes no exhaust gas, and no time that would be safe. The Spanish sentences have not been reviewed by a native speaker.
+- A rule for a road service's bill far above its advert in Vehicle Troubleshooting and Repair Estimate Reviewer (English, Japanese, Spanish): keep the papers and a picture of the advert, sign nothing more, ask the consumer office before paying (188 in Japan), call the police first when threatened, and leave the law alone.
+- Answer review cases: seven more short questions about snow, a dead battery far from home, a rental car on an expressway and a bill at midnight. The test of which skill an AI app opens has five more messages about these cases; no model has chosen for them yet.
+
 ### Changed
+- Whoever is told to call a tow truck now also hears whom to call and to ask for the total price before anybody sets out: in the question that the checklist tool makes for an AI, in OBD-II Diagnostic Assistant, Service Intake Assistant and Vehicle Troubleshooting (English, Japanese, Spanish) and in the combined system prompt. The road service of the car insurance comes before a firm from a web advert. The numbers of Japan (110, 119, JAF, 188) are named for Japan only.
+- Danger comes before questions about the car: the operating rules of Vehicle Troubleshooting, EV Assistant, Commercial Vehicle & Truck Assistant and OBD-II Diagnostic Assistant, `AGENTS.md`, the combined system prompt and the Claude Project template say so in their first lines. Until now the first rule was to ask for the year, model and mileage.
+- The description of Vehicle Troubleshooting names a car that broke down on a trip or is stuck in snow, so that an AI app can open the skill for it.
 - obd2-mcp v0.10.0 is out: the car-free demo command (English, Japanese and Spanish) uses it, and the OBD-II Diagnostic Assistant guide recommends it for a real car (earlier versions usually showed an error instead of the codes on cars with CAN that have three or more of them) and names `obd2-mcp --report` for places without internet. The Used Car Inspector and Service Intake Assistant guides ask for v0.10.0, too. The READMEs and the demo guide give the one command that installs it in Claude Code, `llms.txt` names the plugin, and the READMEs say that a Bluetooth LE-only adapter works neither with the Claude Desktop extension nor with the Claude Code plugin. The Spanish sentences have not been reviewed by a native speaker.
+
+### Fixed
+- Checklist tool: the link below the questions for “Sell a car” opened the questions for buyers. It now leads to the part for people who sell to a dealer, in the page, in the copied and saved texts and in the CLI.
 
 ## [1.7.0] - 2026-12-25
 

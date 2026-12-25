@@ -38,7 +38,7 @@ El servidor complementario obd2-mcp tiene su propio [índice en español](https:
 
 ## Solo en inglés o japonés
 
-El resto de la documentación no está traducido al español: la [guía de redacción de habilidades](./skill-authoring-guide.md), la [lista de términos para los textos en español](./spanish-terms.md), la [lista de lo que conviene tener por escrito antes de firmar la compra o la venta de un coche en Japón](./before-you-sign.md), las [conversaciones de ejemplo](../examples/README.md), las [integraciones](../integrations/README.md), la [base de problemas conocidos](../data/known-issues/README.md), la [lista de comprobación](../tools/vehicle-brief.html) y las [guías para Japón](./ja/README.md) (en japonés).
+El resto de la documentación no está traducido al español: la [guía de redacción de habilidades](./skill-authoring-guide.md), la [lista de términos para los textos en español](./spanish-terms.md), la página sobre [qué hacer si el coche se avería en Japón](./car-stopped.md) (a quién llamar, qué preguntar antes y la nieve), la [lista de lo que conviene tener por escrito antes de firmar la compra o la venta de un coche en Japón](./before-you-sign.md), las [conversaciones de ejemplo](../examples/README.md), las [integraciones](../integrations/README.md), la [base de problemas conocidos](../data/known-issues/README.md), la [lista de comprobación](../tools/vehicle-brief.html) y las [guías para Japón](./ja/README.md) (en japonés).
 
 ## Antes de actuar
 

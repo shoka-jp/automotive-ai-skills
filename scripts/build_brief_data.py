@@ -178,15 +178,17 @@ def check_heading(heading, makers, name):
     assert '|' not in heading, f'{name}: the heading has a |, which would split its row in the tables'
 
 
-def guide(page, name):
-    """The title and the address of the guide of a goal, for the link below its questions."""
+def guide(address, name):
+    """The title and the address of the guide of a goal, for the link below its questions. `docs/page#part` leads to the heading
+    below <a id="part"></a>, a name that the page has in both languages, and takes this heading as the title."""
+    page, _, part = address.partition('#')
     found = {}
     for lang, suffix in (('en', ''), ('ja', '.ja')):
         path = ROOT / f'{page}{suffix}.md'
         assert path.is_file(), f'{name}: {page}{suffix}.md does not exist'
-        title = re.search(r'^# (.+)', path.read_text(encoding='utf-8'), re.M)
-        assert title, f'{page}{suffix}.md: the title is missing'
-        found[lang] = {'title': title[1], 'path': f'{page}{suffix}.html'}
+        title = re.search(rf'^<a id="{re.escape(part)}"></a>\n+## (.+)' if part else r'^# (.+)', path.read_text(encoding='utf-8'), re.M)
+        assert title, f'{name}: {page}{suffix}.md has no heading below <a id="{part}"></a>' if part else f'{page}{suffix}.md: the title is missing'
+        found[lang] = {'title': title[1], 'path': f'{page}{suffix}.html' + (f'#{part}' if part else '')}
     return found
 
 

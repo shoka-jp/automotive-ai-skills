@@ -29,6 +29,7 @@ Each skill is a self-contained folder with a `README.md` describing what it does
 
 ## Which skill do I need?
 
+- **"My car does not go on / I am stuck in snow"** → in Japan first [whom to call and what to ask](../docs/car-stopped.md), then Vehicle Troubleshooting
 - **"A light is on / I have a code"** → OBD-II Diagnostic Assistant
 - **"It makes a noise / smells / leaks / shakes"** → Vehicle Troubleshooting
 - **"I know what's broken, help me fix it"** → Mechanic Assistant (or Motorcycle Mechanic)

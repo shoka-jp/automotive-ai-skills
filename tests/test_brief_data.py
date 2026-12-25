@@ -343,6 +343,7 @@ class Mistakes(unittest.TestCase):
                 (workflow, lambda row: row.update(skill='no-such-skill'), 'buy: skills/no-such-skill/README.md does not exist'),
                 (workflow, lambda row: row['checks']['ja'].pop(), 'buy: needs as many questions in Japanese as in English'),
                 (workflow, lambda row: row.update(guide='docs/no-such-guide'), 'buy: docs/no-such-guide.md does not exist'),
+                (workflow, lambda row: row.update(guide='docs/before-you-sign#no-such-part'), 'buy: docs/before-you-sign.md has no heading below <a id="no-such-part"></a>'),
                 (entry, lambda row: row['source_urls'].append('https://example.com/x'), self.key + r'\.md: missing source https://example\.com/x'),
                 (entry, lambda row: row.update(make='Honda / Toyota'), self.key + r'\.md: the heading does not name Toyota'),
                 (entry, lambda row: row.update(evidence_type='rumour'), self.key + ': evidence_type is one of recall, improvement_measure, .*'),
