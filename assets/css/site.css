@@ -257,7 +257,8 @@ a:hover { color: var(--blue-deep); }
 .doc.urgent ol, .doc.urgent ul { margin: 0.5rem 0; padding-left: 1.5rem; }
 .doc.urgent li { margin-bottom: 0.4rem; }
 .doc.urgent p, .doc.urgent li { color: var(--ink); }
-.doc.urgent a[href^="tel:"] { padding: 0.5rem 0.6rem; margin: 0 -0.45rem; font-weight: 700; }
+/* Wide enough for a cold finger, but not wider than the screen when the letters are twice as large. */
+.doc.urgent a[href^="tel:"] { padding: 0.5rem min(0.6rem, 4vw - 5px); margin: 0 max(-0.45rem, 5px - 4vw); font-weight: 700; }
 /* The menu would take a fifth of a small screen, and two whole screens with large letters. The name of the site still leads to it. */
 @media screen and (max-width: 640px) { body:has(> main.urgent) .shell-nav { display: none; } }
 .doc blockquote {
