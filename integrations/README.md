@@ -5,6 +5,7 @@ Ready-to-use templates for wiring these skills into AI platforms.
 | File | Use with | What it gives you |
 |---|---|---|
 | [Claude Code plugin](https://github.com/shoka-jp/automotive-ai-skills/tree/main/.claude-plugin) | Claude Code | `/plugin install automotive-ai-skills --marketplace shoka-jp/automotive-ai-skills` → all 20 skills install natively (`SKILL.md` per skill) and auto-trigger |
+| [The same plugin in the Claude app](https://github.com/shoka-jp/automotive-ai-skills#claude-app-claudeai-and-claude-desktop) | claude.ai, Claude Desktop | **Plugins → Add → Add marketplace** with `shoka-jp/automotive-ai-skills`: all 20 skills at once, also in chats on the phone |
 | [Agent Skills CLI](https://github.com/vercel-labs/skills) | Codex, Cursor, GitHub Copilot, Gemini CLI, OpenCode and other agents | `npx skills add shoka-jp/automotive-ai-skills` installs any or all of the 20 skills for the agents on your computer |
 | [codex.md](./codex.md) | OpenAI Codex | Native skills in `~/.agents/skills`, `AGENTS.md` auto-load in-repo, or custom prompts |
 | [claude-project-template.md](./claude-project-template.md) | Claude Projects, Custom GPTs, or any system-prompt slot | A single-skill dedicated assistant, step by step |
