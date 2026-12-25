@@ -1,6 +1,7 @@
 # The words of the page that reads a car (_includes/obd2-reader.html), by language. Both languages say the same: tests/obd2-reader.test.js
 # compares their fields. The text of the report itself comes from obd2-mcp. What stands under "script" goes to assets/js/obd2-reader.js.
 # "stop_first" and the first point of "question" name the same signs, and what "learn" quotes stands in the report of that car: the test compares both.
+# "parts" and "checks" are the names that obd2-mcp gives to the parts of a reading and to the steps of its check, "sent" the fields of its form.
 
 # The practice cars of obd2-mcp in the order of the page, and whether the warning light of each one is on. The test stops when obd2-mcp
 # has another one, or when a light is wrong. The id is part of a public address (tools/obd2-reader.html#cleared), so keep it.
@@ -36,9 +37,9 @@ en:
   - name: Browser
     text: Chrome on an Android phone, Chrome or Edge on a computer. No browser on an iPhone or iPad can do it, and none inside an app such as LINE.
   - name: Adapters that fit
-    text: those for “ELM327”, with a USB cable (on a computer) or with Bluetooth that you first pair in the settings.
-  - name: Not yet
-    text: the small Bluetooth adapters sold for iPhones, which need no pairing (Bluetooth LE).
+    text: >-
+      those for “ELM327”, with a USB cable (on a computer) or with Bluetooth. Among them are the small ones sold for iPhones (Bluetooth LE),
+      but an iPhone cannot use them here.
   - name: Not here
     text: WiFi adapters. A page in a browser cannot reach them.
   question: "Before you connect: is any of this true right now?"
@@ -71,9 +72,7 @@ en:
   danger_where: These numbers are for Japan. In another country, call the emergency number there.
   danger_back: Back to the question
   steps: Four steps before you connect
-  steps_fit: >-
-    This works with a USB adapter on a computer, or with a Bluetooth one that you pair first. WiFi ones and the small Bluetooth ones for
-    iPhones (LE) do not work here.
+  steps_fit: You need an adapter for “ELM327”, with a USB cable (on a computer) or with Bluetooth. WiFi ones do not work here.
   four:
   - name: Park the car.
     text: In a safe place, in P, with the parking brake on. Never use this while driving.
@@ -84,11 +83,22 @@ en:
     text: >-
       The engine can stay off. With a start button: press it without touching the brake until the warning lights come on. Run the engine only
       outdoors. In a garage, its exhaust gas can kill. A hybrid with READY lit starts its engine by itself.
-  - name: Connect the adapter to this device.
-    text: >-
-      USB: plug in the cable. Bluetooth: pair it in the settings of this device first (the PIN is often 1234 or 0000). Close other apps that
-      use the adapter.
+  - name: Choose your adapter.
+    text: Close other apps that use it. Then say below which one you have.
   socket: "The socket: 16 holes in two rows"
+  which: Which adapter do you have?
+  ways:
+    usb:
+      name: One with a cable (USB)
+      text: Plug its cable into this computer.
+    paired:
+      name: One that needs a number for pairing
+      text: First pair it in the settings of this device. The number is often 1234 or 0000.
+    near:
+      name: One that has never asked for pairing, or you do not know
+      text: >-
+        Many of the small ones sold for iPhones are like that (Bluetooth LE). Switch Bluetooth on, but do not pair it in the settings. The
+        first connection may fail. Then try once more.
   experiment: An experiment.
   experiment_text: Nobody has tried this with a real adapter yet. Please tell us afterwards how it went.
   problem_note: That alone says nothing about your car.
@@ -96,6 +106,8 @@ en:
   connect_note: >-
     Your browser shows a list. Adapters are often called OBDII or V-LINK, on a computer sometimes only COM and a number. Yours is not there?
     Close the list, and you see here what to do next.
+  find_out: Find out whether it is the adapter or the car
+  find_out_note: This asks both of them, one thing after the other. It takes a little longer than reading.
   tell: Whether it worked or not, tell us on GitHub (public, needs an account)
   choose: Choose a practice car
   choose_text: They are all made up, and each one shows something different. Press one to read it.
@@ -128,6 +140,7 @@ en:
       learn: “Not available” and “Not read” do not mean normal. See where they stand in the report.
   reading: Reading the practice car
   reading_own: Reading your car
+  reading_check: Checking the adapter and the car
   leave_in: Until it is done, leave the adapter in, keep this page open and the screen on.
   stop: Stop
   result: What was read
@@ -150,6 +163,28 @@ en:
   show: Show it
   delete_it: Delete it
   delete: Delete the result
+  verdict: Is it the adapter or the car?
+  check_again: Check again
+  check_other: Check another adapter
+  read_now: Read the car
+  report_it: Send us this
+  report_text: >-
+    It shows which adapters work with which cars, and a result that did not work helps, too. It becomes a public report on GitHub, and you
+    need an account there. Without one, we cannot receive it.
+  sent_see: See what is sent
+  sent_note: No chassis number and nothing about you. It says how many trouble codes there are, but not which.
+  table_copy: Copy the table
+  form_note: >-
+    The link takes what stands under “See what is sent” to GitHub inside its address. It is public only after you have sent the form there.
+    Before that, you can change it. The recording does not go with the link. The form still asks which car it is, and what worked. If it
+    opens empty, copy the table above and paste it there.
+  form: Open the filled-in form on GitHub
+  record: Add the recording, if something could not be read
+  record_text: >-
+    It holds each answer of the adapter and the car: trouble codes, values, and names and software numbers of the control modules, but no
+    chassis number. With it, we can look into the problem without your car. Save it before you open the form, and add the file there. It is
+    then public, too.
+  record_save: Save the recording
   code: The part that reads the car is
   code_version: obd2-mcp VERSION (commit COMMIT)
   code_license: MIT License
@@ -166,10 +201,28 @@ en:
     still_connecting: Still connecting (NUMBER s).
     still: Still working (NUMBER s). An older car can take one or two minutes.
     stopped: You stopped the reading, so there is no result. You can start again at any time.
-    not_chosen: >-
-      No adapter was chosen. Connect again and choose yours: it is often called OBDII or V-LINK. If it is not in the list, plug it in and
-      switch the ignition on. With Bluetooth, pair it in the settings first. WiFi adapters and the small Bluetooth ones for iPhones (LE) do
-      not work here.
+    not_chosen:
+      usb: >-
+        No adapter was chosen. Connect again and choose yours. With a cable, the list often shows only COM and a number, or USB. If it is not
+        in the list, pull the cable out of the computer and plug it in again.
+      paired: >-
+        No adapter was chosen. Connect again and choose yours: it is often called OBDII or V-LINK. If it is not in the list, plug it in, switch
+        the ignition on, and pair it in the settings of this device. If the settings do not find it either, choose “One that has never asked
+        for pairing” above.
+      paired_only: >-
+        No adapter was chosen. Connect again and choose yours: it is often called OBDII or V-LINK. If it is not in the list, plug it in, switch
+        the ignition on, and pair it in the settings of this device. If the settings do not find it either, it may be of the other kind
+        (Bluetooth LE), and this browser cannot reach such an adapter. Use Chrome on an Android phone.
+      near: >-
+        No adapter was chosen. If yours was not in the list, plug it in, switch the ignition on, and connect again: this time, the list shows
+        all devices nearby. Adapters are often called OBDII or V-LINK. If the browser asks to use Bluetooth or the location, allow it, or the
+        list stays empty.
+      near_all: >-
+        No adapter was chosen. If yours is not in the long list either, it probably needs a number: pair it in the settings of this device, and
+        then choose “One that needs a number for pairing” above. One that makes a WiFi network of its own cannot be used here.
+      near_only: >-
+        No adapter was chosen. If yours is not in the long list either, it probably needs a number for pairing, and this browser cannot reach
+        such an adapter. Update Chrome, or use Chrome or Edge on a computer. One that makes a WiFi network of its own cannot be used here.
     your_car: Your car (TIME)
     kept: The result of your car (TIME) is still in this tab.
     deleted: The result is deleted.
@@ -185,6 +238,29 @@ en:
       read_freeze_frame: the moment the code was stored
       read_live_data: values right now
       read_readiness: the car's own self-tests
+    checks:
+      connection_status: whether the adapter answers
+      read_supported_pids: whether the car answers
+      read_live_data: values right now
+      read_dtcs: trouble codes
+      read_permanent_dtcs: codes that stay after clearing
+      read_freeze_frame: the moment the code was stored
+      read_readiness: the car's own self-tests
+      read_ecu_info: the control modules
+      read_monitor_tests: results of the self-tests
+    lacking: "Missing, at least in part: LIST."
+    lacking_extra: The report does not need that, so you can read the car now.
+    sent:
+      result: "Result:"
+      version: "Version:"
+      install: "How it was run:"
+      os: "System:"
+      connection: "Connection:"
+      adapter: "Adapter:"
+      check: "Output of obd2-mcp --check:"
+    table_copied: Copied. Paste it into the field “Output of obd2-mcp --check” on GitHub.
+    table_selected: This browser did not copy it. The table is selected, so you can copy it yourself.
+    table_apart: The table is too long for the address. Copy it here, and paste it into the field “Output of obd2-mcp --check” on GitHub.
     broke: The connection broke.
     missing: Only NUMBER of ALL parts were read; the others are not “all right”.
     missing_values: Some values were not read; they are not “all right”.
@@ -245,9 +321,7 @@ ja:
   - name: ブラウザー
     text: AndroidのスマートフォンはChrome、パソコンはChromeかEdgeです。iPhoneとiPad、LINEなどのアプリの中では、つながりません。
   - name: 使えるアダプタ
-    text: 「ELM327」対応で、USBのもの（パソコン用）か、先に設定でペアリングするBluetoothのものです。
-  - name: まだ使えないもの
-    text: iPhone用に売られている、ペアリングのいらない小さなBluetoothのもの（Bluetooth LE）です。
+    text: 「ELM327」対応で、USBのもの（パソコン用）か、Bluetoothのものです。iPhone用に売られている小さなもの（Bluetooth LE）も使えますが、iPhoneからはつながりません。
   - name: 使えないもの
     text: WiFiのものです。ブラウザーのページからは、つなげません。
   question: つなぐ前に：今、当てはまるものはありますか
@@ -276,22 +350,35 @@ ja:
   danger_where: 日本での番号です。
   danger_back: 質問に戻る
   steps: つなぐ前にすること、4つ
-  steps_fit: 使えるのは、USB（パソコン用）か、先にペアリングするBluetoothのアダプタです。WiFiのものと、iPhone用の小さなBluetooth（LE）は、ここでは使えません。
+  steps_fit: 使えるのは、「ELM327」対応の、USB（パソコン用）かBluetoothのアダプタです。WiFiのものは、ここでは使えません。
   four:
   - name: 車を止めます。
     text: 安全な場所で、シフトをPに入れ、パーキングブレーキをかけます。走りながら使わないでください。
   - name: アダプタを挿します。
-    text: 差し込み口は、多くの車で、運転席の足もと、ハンドルの下にあります。アダプタやコードが、ペダルのじゃまにならないようにしてください。
+    text: 差し込み口は、多くの車で、運転席の足もと、ハンドルの下にあります。アダプタやケーブルが、ペダルのじゃまにならないようにしてください。
   - name: イグニッションをONにします。
     text: エンジンは止めたままで読めます。スタートボタンの車は、ブレーキを踏まずに、警告灯がつくまでボタンを押します。エンジンをかけるのは、屋外だけにしてください。車庫の中では、排気ガスが命にかかわります。ハイブリッド車は、READYが点灯していると、エンジンが自動でかかります。
-  - name: アダプタを、この端末につなぎます。
-    text: USBは、コードを挿します。Bluetoothは、先に端末の設定でペアリングします（PINは1234か0000が多いです）。アダプタを使うほかのアプリは、閉じてください。
+  - name: アダプタを選びます。
+    text: アダプタを使うほかのアプリは、閉じてください。それから、どのアダプタかを下で選びます。
   socket: 差し込み口：穴が16個、2列に並んでいます
+  which: どのアダプタですか
+  ways:
+    usb:
+      name: ケーブルでつなぐもの（USB）
+      text: ケーブルを、このパソコンに挿してください。
+    paired:
+      name: ペアリングで番号を入れるもの
+      text: 先に、この端末の設定でペアリングしてください。番号は1234か0000が多いです。
+    near:
+      name: ペアリングを求められたことがないもの、分からないもの
+      text: iPhone用に売られている小さなものに多いタイプです（Bluetooth LE）。BluetoothをONにしてください。設定ではペアリングしないでください。最初の1回は、つながらないことがあります。そのときは、もう一度試してください。
   experiment: 実験中です。
   experiment_text: 本物のアダプタでは、まだだれも試していません。読めたかどうか、あとで教えてください。
   problem_note: これだけでは、車の故障かどうかは分かりません。
   connect: アダプタを選んで読む
   connect_note: ブラウザーの一覧が開きます。名前は「OBDII」や「V-LINK」が多く、パソコンでは「COM」と数字だけのこともあります。一覧にないときは閉じてください。次にすることを、ここに表示します。
+  find_out: アダプタと車の、どちらが原因か調べる
+  find_out_note: アダプタと車に、順番にたずねます。読み取りより少し長くかかります。
   tell: 読めても、読めなくても、GitHubで教えてください（公開されます。アカウントが必要です）
   choose: 練習用の車を選ぶ
   choose_text: どれも架空の車で、それぞれ別のことが分かります。押すと読み取りが始まります。
@@ -322,6 +409,7 @@ ja:
       learn: 「取得できず」と「読み取れず」は、正常という意味ではありません。レポートのどこにあるか、見てみてください。
   reading: 練習用の車を読み取っています
   reading_own: あなたの車を読み取っています
+  reading_check: アダプタと車を調べています
   leave_in: 終わるまで、アダプタを抜かず、このページを開いたまま、画面を消さないでください。
   stop: 中止
   result: 読み取り結果
@@ -344,6 +432,20 @@ ja:
   show: 見る
   delete_it: 消す
   delete: 結果を消す
+  verdict: アダプタと車の、どちらが原因か
+  check_again: もう一度調べる
+  check_other: 別のアダプタで調べる
+  read_now: 車を読み取る
+  report_it: この結果を知らせる
+  report_text: どのアダプタがどの車で使えるかを知る手がかりになります。うまくいかなかった結果も役立ちます。GitHubで公開され、だれでも読めます。GitHubのアカウントが必要です。アカウントがないと、受け取れません。
+  sent_see: 送る内容を見る
+  sent_note: 車台番号や、あなたの情報は入りません。故障コードは件数だけで、どのコードかは入りません。
+  table_copy: 表をコピー
+  form_note: リンクを開くと、「送る内容を見る」の中身が、アドレスに入ってGitHubに渡ります。公開されるのは、GitHubの画面で送信したあとです。その前に、内容を直せます。記録のファイルは、リンクでは渡りません。車種と、動いたことは、フォームに書き足してください。フォームが空のまま開いたら、上の表をコピーして貼り付けてください。
+  form: 記入済みのフォームをGitHubで開く
+  record: 読めなかったものがあれば、記録も付ける
+  record_text: アダプタと車の返事が、すべて入っています。故障コード、センサーの値、制御ユニットの名前とソフトウェアの番号です。車台番号は入りません。これがあれば、あなたの車がなくても原因を調べられます。フォームを開く前に保存して、そのファイルをフォームに付けてください。付けると、これも公開されます。
+  record_save: 記録をファイルに保存
   code: 読み取りに使っているプログラム：
   code_version: obd2-mcp VERSION（コミット COMMIT）
   code_license: MITライセンス
@@ -360,7 +462,13 @@ ja:
     still_connecting: まだつないでいます（NUMBER秒）。
     still: まだ読み取っています（NUMBER秒）。古い車は、1〜2分かかることがあります。
     stopped: 読み取りを中止したので、結果はありません。いつでもやり直せます。
-    not_chosen: アダプタが選ばれませんでした。もう一度つないで、アダプタを選んでください。名前は「OBDII」や「V-LINK」が多いです。一覧にないときは、アダプタを挿して、イグニッションをONにしてください。Bluetoothのものは、先に設定でペアリングします。WiFiのものと、iPhone用の小さなBluetooth（LE）は、ここでは使えません。
+    not_chosen:
+      usb: アダプタが選ばれませんでした。もう一度つないで、アダプタを選んでください。ケーブルでつなぐものは、一覧に「COM」と数字や「USB」とだけ出ることが多いです。一覧にないときは、コードをパソコンから抜いて、挿し直してください。
+      paired: アダプタが選ばれませんでした。もう一度つないで、アダプタを選んでください。名前は「OBDII」や「V-LINK」が多いです。一覧にないときは、アダプタを挿し、イグニッションをONにして、端末の設定でペアリングしてください。設定でも見つからないときは、上で「ペアリングを求められたことがないもの」を選んでください。
+      paired_only: アダプタが選ばれませんでした。もう一度つないで、アダプタを選んでください。名前は「OBDII」や「V-LINK」が多いです。一覧にないときは、アダプタを挿し、イグニッションをONにして、端末の設定でペアリングしてください。設定でも見つからないときは、もう一つの種類（Bluetooth LE）かもしれません。このブラウザーは、そのアダプタにはつながりません。AndroidのスマートフォンのChromeを使ってください。
+      near: アダプタが選ばれませんでした。一覧になかったときは、アダプタを挿し、イグニッションをONにして、もう一度つないでください。次は、近くの機器がすべて出ます。アダプタの名前は「OBDII」や「V-LINK」が多いです。ブラウザーがBluetoothや位置情報の許可を求めたら、許可してください。許可がないと、一覧は空のままです。
+      near_all: アダプタが選ばれませんでした。長い一覧にもないときは、番号の要るアダプタかもしれません。端末の設定でペアリングしてから、上で「ペアリングで番号を入れるもの」を選んでください。WiFiの電波を出すアダプタは、ここでは使えません。
+      near_only: アダプタが選ばれませんでした。長い一覧にもないときは、番号を入れてペアリングするアダプタかもしれません。このブラウザーは、そのアダプタにはつながりません。Chromeを更新するか、パソコンのChromeかEdgeを使ってください。WiFiの電波を出すアダプタは、ここでは使えません。
     your_car: あなたの車（TIME）
     kept: あなたの車の結果（TIME）が、このタブに残っています。
     deleted: 結果を消しました。
@@ -376,6 +484,29 @@ ja:
       read_freeze_frame: コードが出たときの様子
       read_live_data: 今の値
       read_readiness: 車が自分でする検査
+    checks:
+      connection_status: アダプタの返事
+      read_supported_pids: 車の返事
+      read_live_data: 今の値
+      read_dtcs: 故障コード
+      read_permanent_dtcs: 消しても残るコード
+      read_freeze_frame: コードが出たときの様子
+      read_readiness: 車が自分でする検査
+      read_ecu_info: 制御ユニット
+      read_monitor_tests: 車が自分でした検査の結果
+    lacking: 読めなかったもの（一部だけのこともあります）：LIST。
+    lacking_extra: レポートには使わない項目なので、このまま車を読み取れます。
+    sent:
+      result: 結果：
+      version: バージョン：
+      install: 使い方：
+      os: OS：
+      connection: 接続方法：
+      adapter: アダプタ：
+      check: obd2-mcp --check の出力：
+    table_copied: コピーしました。GitHubのフォームの「obd2-mcp --check の出力」の欄に貼り付けてください。
+    table_selected: このブラウザーではコピーできませんでした。表を選んであるので、端末の操作でコピーしてください。
+    table_apart: 表が長くて、アドレスに入りません。ここでコピーして、GitHubのフォームの「obd2-mcp --check の出力」の欄に貼り付けてください。
     broke: 途中で接続が切れました。
     missing: ALLつのうちNUMBERつしか読めていません。読めなかった所は「異常なし」ではありません。
     missing_values: 読めていない値があります。読めなかった所は「異常なし」ではありません。

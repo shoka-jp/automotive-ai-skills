@@ -7,7 +7,8 @@
 It takes dist/browser.js and every file that this one imports, byte for byte, and the licence. They go to
 assets/obd2-mcp/<version>-<commit>/, and the list with the checksums to _data/obd2_mcp.json, which the page and
 tests/obd2-code.test.js read. The older copy goes: a page never mixes two versions, because the version is in the address.
-The made-up adapter of its tests comes along to tests/fixtures/obd2/, for tests/reader-own-browser.mjs. It is not on the site.
+Two more files come along to tests/fixtures/obd2/ and are not on the site: the made-up adapters of its tests, for
+tests/reader-own-browser.mjs, and the form for reports on real cars, because the page fills it in with the words of its choices.
 """
 import hashlib
 import json
@@ -18,7 +19,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA, FOLDER, FAKES = ROOT / '_data/obd2_mcp.json', ROOT / 'assets/obd2-mcp', ROOT / 'tests/fixtures/obd2/web-fakes.mjs'
+DATA, FOLDER, FIXTURES = ROOT / '_data/obd2_mcp.json', ROOT / 'assets/obd2-mcp', ROOT / 'tests/fixtures/obd2'
+FOR_TESTS = {'fakes': 'test/web-fakes.mjs', 'form': '.github/ISSUE_TEMPLATE/hardware-report.yml'}
 IMPORT = re.compile(r'''^\s*(?:import|export)\s(?:[^"';]*?\sfrom\s+)?["']([^"']+)["']''', re.M)
 
 
@@ -51,18 +53,19 @@ def commit_of(source):
 def main(source):
     version, commit = json.loads((source / 'package.json').read_text(encoding='utf-8'))['version'], commit_of(source)
     files = {**reached(source / 'dist/browser.js'), 'LICENSE.txt': (source / 'LICENSE').read_bytes()}
-    fakes = (source / 'test' / FAKES.name).read_bytes()
+    for_tests = {name: (source / path).read_bytes() for name, path in FOR_TESTS.items()}
     folder = FOLDER / f'{version}-{commit[:7]}'
     shutil.rmtree(FOLDER, ignore_errors=True)
     folder.mkdir(parents=True)
     for name, content in files.items():
         (folder / name).write_bytes(content)
-    FAKES.parent.mkdir(parents=True, exist_ok=True)
-    FAKES.write_bytes(fakes)
+    FIXTURES.mkdir(parents=True, exist_ok=True)
+    for name, content in for_tests.items():
+        (FIXTURES / Path(FOR_TESTS[name]).name).write_bytes(content)
     data = {'about': 'Made by scripts/copy_obd2_mcp.py from https://github.com/shoka-jp/obd2-mcp (MIT License). Do not edit.',
             'version': version, 'commit': commit, 'folder': folder.name,
             'files': {name: hashlib.sha256(content).hexdigest() for name, content in files.items()},
-            'fakes': hashlib.sha256(fakes).hexdigest()}
+            **{name: hashlib.sha256(content).hexdigest() for name, content in for_tests.items()}}
     DATA.write_text(json.dumps(data, indent=2) + '\n', encoding='utf-8', newline='\n')
     print(f'{len(files)} files, {sum(map(len, files.values())) // 1024} KB: {folder.relative_to(ROOT).as_posix()}')
 

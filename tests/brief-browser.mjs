@@ -1398,4 +1398,4 @@ try {
   console.log('OK: bilingual builders, car pages and OBD previews; copy/fallback, downloads, privacy, language switching, no-JS use, and mobile layout.');
 } finally { await browser.close(); server.close(); }
 // The pages that read a car and make a symptom card have tests of their own. They run in the same job, but not in this process, where taps work in another way (above).
-for (const test of ['reader-browser.mjs', 'reader-own-browser.mjs', 'symptom-card-browser.mjs']) execFileSync(process.execPath, [fileURLToPath(new URL(test, import.meta.url)), root], { stdio: 'inherit' });
+for (const test of ['reader-browser.mjs', 'reader-own-browser.mjs', 'reader-check-browser.mjs', 'symptom-card-browser.mjs']) execFileSync(process.execPath, [fileURLToPath(new URL(test, import.meta.url)), root], { stdio: 'inherit' });

@@ -1,7 +1,7 @@
 /**
  * The page that reads a car (tools/obd2-reader*.html) with its practice cars, in a real Jekyll build: node tests/reader-browser.mjs _site
- * tests/brief-browser.mjs starts this file and reader-own-browser.mjs at its end, so one job of CI runs all three. What the page says is
- * tested in obd2-reader.test.js.
+ * tests/brief-browser.mjs starts this file, reader-own-browser.mjs and reader-check-browser.mjs at its end, so one job of CI runs them all. What
+ * the page says is tested in obd2-reader.test.js.
  */
 import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
@@ -138,6 +138,7 @@ try {
       await broken(page, 'catalyst', '010C'); // the first of the live values
       await shown(page, 'gap');
       assert.equal(await page.locator('#gap').textContent(), t.gap);
+      assert.equal(await page.locator('#why').isVisible(), false, 'a practice car has no adapter that could be the reason');
       assert.equal(await page.locator('#learn').isVisible(), false);
       const tops = await page.locator('#mark, #gap, #said, #report').evaluateAll(list => list.map(node => node.getBoundingClientRect().top));
       assert.deepEqual(tops, [...tops].sort((a, b) => a - b));

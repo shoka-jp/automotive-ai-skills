@@ -29,6 +29,9 @@
 .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(7.5rem, 100%), 1fr)); gap: 0.6rem; }
 .reader .two .btn { padding: 0.7rem 0.4rem; }
 .go .btn { display: flex; align-items: center; justify-content: center; gap: 0.9rem; padding: 0.5rem 1rem; font-size: 1.125rem; }
+#find-out { font-size: 1rem; }
+#connect-way[hidden] + #check-way .btn { background: var(--ink); color: var(--paper); } /* the only one there: it leads */
+#connect-way[hidden] + #check-way .btn:hover { background: var(--blue-deep); border-color: var(--blue-deep); }
 
 .reader section { margin: 1.4rem 0 0; }
 .reader #own { margin-top: 0.9rem; padding: 0.6rem 1rem 0.8rem; border: 1px solid var(--rule); border-left: 4px solid var(--blue); background: var(--paper-raised); }
@@ -85,6 +88,13 @@
 #prepare .said .sign { color: #fff; }
 .reader .experiment { margin-top: 1rem; padding-left: 0.8rem; border-left: 4px solid var(--orange); }
 #ready .go { margin-top: 0.9rem; }
+#which { min-width: 0; margin: 1.1rem 0 0; padding: 0; border: 0; }
+#which legend { padding: 0; font-weight: 700; font-size: 1.05rem; color: var(--ink); }
+#which label { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.75rem; min-height: 3rem; margin-top: 0.5rem; padding: 0.7rem 0.75rem; border: 1px solid var(--grease); background: var(--paper-raised); cursor: pointer; }
+#which label:has(:checked) { border-color: var(--blue); box-shadow: inset 0 0 0 1px var(--blue); }
+#which input { width: 1.4rem; height: 1.4rem; margin: 0.1rem 0 0; accent-color: var(--blue); }
+#which strong, #which .small { display: block; }
+#which strong { line-height: 1.45; color: var(--ink); }
 #danger .btn { margin: 0.5rem 0 0; background: var(--paper-raised); }
 #danger .btn + p { margin-top: 1rem; }
 #status { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
@@ -94,7 +104,7 @@
 #halt .btn { margin-top: 0.8rem; }
 #step { min-height: 1.65em; font-weight: 600; color: var(--ink); }
 #steps { list-style: none; margin: 0.8rem 0 0; padding: 0; }
-#steps li { padding: 0.45rem 0; border-bottom: 1px solid var(--rule); color: var(--grease); }
+#steps li { padding: 0.3rem 0; border-bottom: 1px solid var(--rule); color: var(--grease); }
 #steps li::before { content: '○'; display: inline-block; width: 1.6em; }
 #steps .now { color: var(--ink); font-weight: 600; }
 #steps .now::before { content: '●'; color: var(--orange); }
@@ -105,6 +115,8 @@
 .reader .mark, .reader .gap { margin: 0.7rem 0 0; padding: 0.6rem 0.9rem; font-weight: 700; color: var(--ink); }
 .mark { border: 2px dashed var(--orange); background: repeating-linear-gradient(-45deg, var(--caution-a), var(--caution-a) 14px, var(--caution-b) 14px, var(--caution-b) 28px); }
 .gap { border: 2px solid var(--orange); border-left-width: 8px; background: var(--paper-raised); }
+.gap p { margin: 0; }
+.gap .btn { margin-top: 0.7rem; }
 .unplug { padding: 0.6rem 0.9rem; border: 1px solid var(--rule); border-left: 4px solid var(--orange); background: var(--paper-raised); }
 .unplug, #fits { font-size: 0.9375rem; line-height: 1.55; }
 .unplug strong, #fits strong { color: var(--ink); }
@@ -118,14 +130,28 @@
 .actions details { width: 100%; }
 .actions summary { width: fit-content; padding: 0.7rem 0; color: var(--blue); font-size: 0.875rem; cursor: pointer; }
 .actions textarea { width: 100%; padding: 0.7rem; border: 1px solid var(--grease); background: var(--paper); color: var(--ink); font: 1rem/1.5 var(--body); resize: vertical; }
-#copy-status, #pass-status { font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
-#copy-status:empty, #pass-status:empty { display: none; }
+:is(#copy-status, #pass-status, #table-status, #record-status) { font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+:is(#copy-status, #pass-status, #table-status, #record-status):empty { display: none; }
 .actions .two { width: 100%; max-width: 34rem; }
-#pass { width: 100%; margin: 0.8rem 0; padding: 0.9rem 0; border: solid var(--rule); border-width: 1px 0; }
-.doc.reader #pass h3 { margin: 0; font-size: 1rem; }
+.group { width: 100%; margin: 0.8rem 0; padding: 0.9rem 0; border: solid var(--rule); border-width: 1px 0; }
+.doc.reader .group h3 { margin: 0; font-size: 1rem; }
 #another, #own-actions { margin-top: 0.4rem; }
 #own-actions { display: grid; justify-items: start; gap: 0.6rem; width: 100%; }
 .reader #learn { margin-top: 1.4rem; font-size: 0.9375rem; line-height: 1.6; }
+#verdict-text { padding: 0.8rem 1rem; border: 2px solid var(--rule-strong); background: var(--paper-raised); box-shadow: 4px 4px 0 var(--shadow); }
+#verdict-text strong { display: block; margin-bottom: 0.4rem; font-size: 1.0625rem; line-height: 1.5; }
+#other { margin-top: 0.6rem; }
+#tell { margin-bottom: 0; border-bottom: 0; }
+#tell details { margin-top: 0.4rem; }
+#tell details[open] { padding-bottom: 0.9rem; }
+#tell > .btn { margin-top: 0.7rem; }
+#tell details .btn { margin-top: 0.8rem; }
+#sent { margin-top: 0.6rem; padding: 0 0.8rem 0.8rem; border: 1px solid var(--rule); background: var(--paper-raised); font-size: 0.875rem; line-height: 1.5; overflow-wrap: anywhere; } /* a device can say anything, and at length */
+#sent ul { margin: 0.6rem 0 0; padding-left: 1.1rem; }
+.doc.reader #sent table { font-size: 0.8125rem; }
+.doc.reader #sent :is(th, td) { min-width: 5.5em; padding: 0.35rem 0.5rem 0.35rem 0; white-space: normal; }
+.doc.reader #sent thead th { padding-left: 0.4rem; }
+.doc.reader #sent :is(th, td):last-child { min-width: 0; padding-right: 0.3rem; white-space: nowrap; }
 
 .doc.reader #report h3 { margin: 1.8rem 0 0; padding-top: 1.2rem; border-top: 1px solid var(--rule); font-size: 1.15rem; }
 .tag { display: inline-block; padding: 0.05rem 0.5rem; border: 1px dashed var(--orange); font-size: 0.75rem; font-weight: 400; line-height: 1.5; color: var(--ink-soft); white-space: nowrap; }
@@ -145,7 +171,7 @@
 
 @media (max-width: 560px) { .doc.reader { padding-top: 1rem; } .reader .btn { width: 100%; } }
 /* A phone with the text at 200 %: the sign stands above its text and not beside it. */
-@media (max-width: 18em) { .said li, .cars button { grid-template-columns: minmax(0, 1fr); } .go .sign { display: none; } .doc.reader :is(th, td) { padding: 0.45rem 0.2rem; } .part { padding: 0 0.6rem; } }
+@media (max-width: 18em) { .said li, .cars button { grid-template-columns: minmax(0, 1fr); } .go .sign { display: none; } .doc.reader :is(th, td) { padding: 0.45rem 0.2rem; } .part { padding: 0 0.6rem; } .doc.reader #sent :is(th, td) { min-width: 0; } }
 @media (forced-colors: active) { .mark { background: none; } .lamp.lit svg { filter: none; } }
 @media print {
   #reading, #now, #moving, .actions, .reader .foot { display: none; }

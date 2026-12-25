@@ -3,14 +3,17 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
-import { blocks, cut, fileName, fitsText, forFile, gapText, movingText, plainWords, stepText, textForAI, textToPass } from '../assets/js/obd2-reader-core.js';
+import { blocks, cut, fileName, firstSentence, fitsText, forFile, formAddress, formFields, gapText, lackingText, movingIn, movingText, plainWords, stepText, systemOf, tableOf, textForAI, textToPass } from '../assets/js/obd2-reader-core.js';
 
 const root = new URL('../', import.meta.url), { folder } = JSON.parse(readFileSync(new URL('_data/obd2_mcp.json', root), 'utf8'));
-const { MockTransport, MOCK_SCENARIOS, partsOf, readCar, renderReport } = await import(new URL(`assets/obd2-mcp/${folder}/browser.js`, root));
+const { checkCar, MockTransport, MOCK_SCENARIOS, partsOf, readCar, Recording, renderCheck, renderReport, verdict, verdictText } = await import(new URL(`assets/obd2-mcp/${folder}/browser.js`, root));
 const toJSON = 'import json, sys, yaml; print(json.dumps(yaml.safe_load(open(sys.argv[1], encoding="utf-8"))))';
-const yaml = ['python3', 'python'].map(python => spawnSync(python, ['-c', toJSON, '_data/obd2_reader.yml'], { cwd: root, encoding: 'utf8' })).find(run => !run.error);
-assert.equal(yaml.status, 0, yaml.stderr);
-const { cars, ...words } = JSON.parse(yaml.stdout), langs = Object.keys(words);
+function readYaml(path) {
+  const run = ['python3', 'python'].map(python => spawnSync(python, ['-c', toJSON, path], { cwd: root, encoding: 'utf8' })).find(run => !run.error);
+  assert.equal(run.status, 0, run.stderr);
+  return JSON.parse(run.stdout);
+}
+const { cars, ...words } = readYaml('_data/obd2_reader.yml'), langs = Object.keys(words);
 Math.random = () => 0.5; // the practice cars vary their values a little
 
 const parts = report => Object.values(report.sections);
@@ -35,7 +38,7 @@ test('both languages have the same words, and every practice car has its name in
   for (const list of [cars.map(({ id }) => id), Object.keys(words.en.cars), Object.keys(words.ja.cars)]) assert.deepEqual([...list].sort(), [...MOCK_SCENARIOS].sort());
   for (const { id, light } of cars) assert.equal(readings[id].sections.read_dtcs.data.mil_on, light, `the light of ${id}`);
   for (const lang of langs) assert.deepEqual(Object.keys(words[lang].script.parts), Object.keys(readings.catalyst.sections), 'the order in which the parts are read');
-  assert.deepEqual([stepText(words.en.script, 1, 5, 'read_dtcs'), stepText(words.ja.script, 1, 5, 'read_dtcs')], ['1 of 5: trouble codes', '5つのうち1つ目：故障コード']);
+  assert.deepEqual(langs.map(lang => stepText(words[lang].script, 1, 5, words[lang].script.parts.read_dtcs)), ['1 of 5: trouble codes', '5つのうち1つ目：故障コード']);
 });
 test('three statements stand above the report of every practice car: light, codes with their number, and what was not looked at', () => {
   const lights = { en: { true: 'The check-engine light is on.', false: 'The check-engine light is off.' }, ja: { true: 'エンジン警告灯は、ついています。', false: 'エンジン警告灯は、消えています。' } };
@@ -162,8 +165,8 @@ test('a real car: "do not drive" comes first, and the owner can compare it with 
   assert.deepEqual([movingText(broken, words.en.script), fitsText(broken, words.en.script)], ['', undefined]);
 });
 test('what stands before the button keeps people safe, and says which adapter fits, in both languages', () => {
-  const said = { en: [/parking brake/, /Never use this while driving/, /away from the pedals/, /engine can stay off/, /only outdoors/, /exhaust gas can kill/, /READY lit starts its engine by itself/, /without touching the brake/, /pair it in the settings/],
-    ja: [/パーキングブレーキ/, /走りながら使わないで/, /ペダルのじゃまにならない/, /エンジンは止めたまま/, /屋外だけ/, /排気ガスが命にかかわります/, /READYが点灯していると、エンジンが自動でかかります/, /ブレーキを踏まずに/, /設定でペアリング/] };
+  const said = { en: [/parking brake/, /Never use this while driving/, /away from the pedals/, /engine can stay off/, /only outdoors/, /exhaust gas can kill/, /READY lit starts its engine by itself/, /without touching the brake/, /Close other apps/],
+    ja: [/パーキングブレーキ/, /走りながら使わないで/, /ペダルのじゃまにならない/, /エンジンは止めたまま/, /屋外だけ/, /排気ガスが命にかかわります/, /READYが点灯していると、エンジンが自動でかかります/, /ブレーキを踏まずに/, /ほかのアプリは、閉じて/] };
   const signs = { en: [/Smoke, a smell of fuel, or the engine overheats/, /flashes, or a red one stays on/, /brakes or the steering/, /stood in water up to its floor, even if it is dry/, /on a road or its shoulder/], ja: [/煙、ガソリンのにおい、オーバーヒート/, /点滅する警告灯.*消えない赤い警告灯/, /ブレーキやハンドル/, /床まで水につかった（今は乾いていても）/, /道路や路肩/] };
   for (const lang of langs) {
     const t = words[lang], text = JSON.stringify(t.four);
@@ -174,15 +177,37 @@ test('what stands before the button keeps people safe, and says which adapter fi
     assert.deepEqual(t.danger_calls.map(({ tel }) => tel), ['119', '110', '0570008139']);
     for (const { call, tel } of t.danger_calls) assert.equal(call.replace(/\D/g, ''), tel, 'the number on the button is the one that it calls');
     assert.match(t.experiment_text, lang === 'en' ? /Nobody has tried this with a real adapter yet/ : /本物のアダプタでは、まだだれも試していません/);
-    // USB and paired Bluetooth work, the small ones for iPhones not yet, and WiFi never does.
-    const [, fit, later, never] = t.needs.map(({ text }) => text);
-    assert.ok(/ELM327/.test(fit) && /USB/.test(fit) && /Bluetooth/.test(fit) && /Bluetooth LE/.test(later) && /WiFi/.test(never), lang);
-    for (const name of ['WiFi', 'LE', 'USB']) assert.ok(t.steps_fit.includes(name), name);
-    assert.match(t.script.not_chosen, lang === 'en' ? /WiFi.*\(LE\) do not work here/ : /WiFi.*（LE）は、ここでは使えません/, 'whoever does not find such an adapter in the list need not go on trying');
+    // USB and both kinds of Bluetooth fit, but no iPhone can use them here, and WiFi never does.
+    const [, fit, never] = t.needs.map(({ text }) => text);
+    assert.ok(/ELM327/.test(fit) && /USB/.test(fit) && /Bluetooth LE/.test(fit) && /iPhone cannot|iPhoneからはつながりません/.test(fit) && /WiFi/.test(never), lang);
+    for (const name of ['ELM327', 'WiFi', 'Bluetooth', 'USB']) assert.ok(t.steps_fit.includes(name), name);
+    for (const text of [fit, t.steps_fit]) assert.match(text, lang === 'en' ? /USB cable \(on a computer\)/ : /USB[^、]*（パソコン用）/, 'a phone has no choice for a cable');
     for (const name of ['iPhone', 'iPad', 'Android', 'Chrome', 'Edge', 'LINE']) assert.ok(t.not_here_text.includes(name), name);
     // Nothing here asks anybody to buy something, or calls an adapter broken.
     const { question, ...rest } = t.script;
-    assert.doesNotMatch(JSON.stringify([t.needs, t.steps_fit, t.four, t.connect_note, t.not_here_text, rest]), /\bbuy\b|\bbroken adapter|買|購入|故障したアダプタ/i);
+    assert.doesNotMatch(JSON.stringify([t.needs, t.steps_fit, t.four, t.which, t.ways, t.connect_note, t.not_here_text, rest]), /\bbuy\b|\bbroken adapter|買|購入|故障したアダプタ/i);
+  }
+});
+test('which adapter it is, in the words of somebody who looks at it; whoever does not know gets to the right kind in one order', () => {
+  for (const lang of langs) {
+    const { ways, script: { not_chosen: not } } = words[lang], en = lang === 'en';
+    assert.deepEqual(Object.keys(ways), ['usb', 'paired', 'near']);
+    const names = Object.values(ways).map(({ name }) => name);
+    [en ? /cable/ : /ケーブル/, en ? /number for pairing/ : /番号を入れる/, en ? /never asked for pairing, or you do not know/ : /ペアリングを求められたことがないもの、分からないもの/].forEach((sign, i) => assert.match(names[i], sign));
+    // The two kinds of Bluetooth need opposite steps. The first connection of the small ones may fail once.
+    assert.match(ways.paired.text, en ? /^First pair it in the settings/ : /^先に.*設定でペアリングして/);
+    assert.match(ways.near.text, en ? /do not pair it in the settings\. The first connection may fail\. Then try once more\.$/ : /設定ではペアリングしないでください。最初の1回は、つながらないことがあります。そのときは、もう一度試してください。$/);
+    // Not in the list: the next list shows everything; then pair it and choose the other kind. And the other way round.
+    assert.deepEqual(Object.keys(not), ['usb', 'paired', 'paired_only', 'near', 'near_all', 'near_only']);
+    assert.match(not.near, en ? /this time, the list shows all devices nearby/ : /次は、近くの機器がすべて出ます/);
+    const [, needs_number, never_asked] = names.map(name => name.split(/, or|、分/)[0]);
+    assert.match(not.near_all, en ? /pair it in the settings of this device, and then choose/ : /設定でペアリングしてから/);
+    assert.ok(not.near_all.includes(needs_number) && not.paired.includes(never_asked), `${lang}: by the names that stand above`);
+    assert.ok(!not.near_only.includes(needs_number) && /Chrome/.test(not.near_only), 'a browser without the other way');
+    assert.ok(!not.paired_only.includes(never_asked) && /Bluetooth LE.*Android.*Chrome|Bluetooth LE.*Chrome.*Android/.test(not.paired_only), 'and the other way round, as Chromium on Linux');
+    // An adapter with WiFi never asks for pairing either. Without this, the two kinds of Bluetooth would send its owner to each other for ever.
+    for (const text of [not.near_all, not.near_only]) assert.match(text, en ? /WiFi network of its own cannot be used here\.$/ : /WiFiの電波を出すアダプタは、ここでは使えません。$/);
+    for (const text of Object.values(not)) assert.match(text, en ? /^No adapter was chosen\. / : /^アダプタが選ばれませんでした。/);
   }
 });
 test('whom to call says the same as the page about a car that has stopped, in the same order', () => {
@@ -234,11 +259,106 @@ test('what goes to a workshop, the family or a file: the mark or the time first,
   }
   // The name of the file has only letters, digits and hyphens, with the time of the reading, and "practice" for a practice car.
   const at = new Date(2026, 0, 2, 3, 4).getTime();
-  assert.deepEqual([fileName(at, false), fileName(at, true)], ['car-reading-2026-01-02-0304', 'car-reading-practice-2026-01-02-0304']);
+  assert.deepEqual([fileName('reading', at), fileName('reading-practice', at)], ['car-reading-2026-01-02-0304', 'car-reading-practice-2026-01-02-0304']);
   // Older editors of Windows need the mark at the beginning to read Japanese, and both characters at the end of a line.
   const file = new TextEncoder().encode(forFile('車\nP0420\n'));
   assert.deepEqual([...file.slice(0, 3)], [0xef, 0xbb, 0xbf]);
   assert.equal(new TextDecoder().decode(file), '車\r\nP0420\r\n');
+});
+// ---------- Is it the adapter or the car? ----------
+/** An adapter on a practice car, which the check takes for a real one. `change(command)` can give another answer, or throw. */
+const checkOf = (change = () => undefined, car = new MockTransport('catalyst')) => checkCar({ transport: { describe: () => 'serial:browser@38400', open: () => car.open(), close: () => car.close(), sendRaw: async command => change(command) ?? car.sendRaw(command) } });
+const always = text => command => (command.startsWith('AT') ? undefined : text), gone = () => { throw new Error('Failed to open serial port'); };
+const checks = Object.fromEntries(await Promise.all(Object.entries({
+  works: [], partly: [command => (command === '010C' ? 'CAN ERROR' : undefined)], car_silent: [always('UNABLE TO CONNECT')], adapter_lacks_commands: [command => (command === 'ATSP0' ? '?' : undefined)], no_adapter: [gone],
+}).map(async ([found, change]) => [found, await checkOf(...change)])));
+test('each step of the check has its name, and the finding comes first, then what to do, without blame', () => {
+  for (const [found, result] of Object.entries(checks)) {
+    assert.equal(verdict(result), found);
+    for (const lang of langs) {
+      assert.deepEqual(result.steps.map(({ name }) => name), Object.keys(words[lang].script.checks), 'in the order of obd2-mcp');
+      const text = verdictText(result, lang), { main, more } = firstSentence(text);
+      assert.equal(main + (lang === 'en' ? ' ' : '') + more, text);
+      assert.match(main, lang === 'en' ? /^[^.]+\.$/ : /^[^。]+。$/);
+      assert.ok(more.length > 20, `${found} ${lang}: what to do next`);
+      assert.doesNotMatch(text, /\bbroken\b|\bbuy\b|\bdefect|買|購入|壊れ|こわれ|故障して/i);
+    }
+  }
+  assert.match(verdictText(checks.works, 'en'), /says nothing about the state of the car/);
+  assert.match(verdictText(checks.works, 'ja'), /車の状態は、この結果からは分かりません/);
+  assert.deepEqual(firstSentence('One sentence only'), { main: 'One sentence only', more: '' });
+  for (const lang of langs) {
+    const { find_out, find_out_note, reading_check, verdict: title, check_again, read_now, report_it, report_text, sent_see, sent_note, table_copy, form_note, form, record, record_text, record_save } = words[lang];
+    const text = [find_out, find_out_note, reading_check, title, check_again, read_now, report_it, report_text, sent_see, sent_note, table_copy, form_note, form, record, record_text, record_save].join(' ');
+    assert.doesNotMatch(text, /\bbroken\b|\bbuy\b|買|購入|壊れ|こわれ/i);
+    // Before the link: that it is public, that it needs an account, that there is no other way, and that the content goes into the address.
+    for (const point of lang === 'en' ? [/public report on GitHub/, /need an account/, /Without one, we cannot receive it/] : [/GitHubで公開され、だれでも読めます/, /アカウントが必要/, /アカウントがないと、受け取れません/]) assert.match(report_text, point);
+    assert.match(form_note, lang === 'en' ? /inside its address\. It is public only after/ : /アドレスに入って.*公開されるのは/);
+    assert.ok(form_note.includes(lang === 'en' ? `“${sent_see}”` : `「${sent_see}」`), 'what the link takes along, by the name of its heading');
+    assert.match(record_text, lang === 'en' ? /Save it before you open the form/ : /フォームを開く前に保存/);
+    for (const [part, point] of lang === 'en' ? [[sent_note, /No chassis number/], [sent_note, /how many trouble codes.*not which/], [record_text, /trouble codes, values.*no chassis number/], [record_text, /public, too/]] : [[sent_note, /車台番号.*入りません/], [sent_note, /件数だけ/], [record_text, /故障コード、センサーの値.*車台番号は入りません/], [record_text, /これも公開/]]) assert.match(part, point);
+  }
+});
+test('whoever checks while driving reads that first, and a check says which part is missing, and whether the report needs it', async () => {
+  /** The recording and the steps of a check whose car gives other answers. */
+  const recorded = async says => {
+    const car = new MockTransport('healthy'), change = command => says[command];
+    const recording = new Recording({ transport: { describe: () => 'serial:browser@38400', open: () => car.open(), close: () => car.close(), sendRaw: async command => change(command) ?? car.sendRaw(command) } });
+    return { ...await checkCar({ transport: recording }), lines: recording.lines };
+  };
+  const driving = await recorded({ '010D': '410D50' }), apart = await recorded({ '010D': '7E8 03 41 0D 20 \r7EA 03 41 0D 1F ' });
+  assert.deepEqual(langs.map(lang => movingIn(driving.lines, words[lang].script)), ['The car was moving (80 km/h). Do not read while you drive. Use this only when parked.', '読み取りのとき、車が動いていました（時速80 km）。走りながら使わないでください。必ず車を止めてから使ってください。']);
+  assert.match(movingIn(apart.lines, words.en.script), /\(32 km\/h\)/, 'two control modules, with spaces');
+  for (const answer of ['410D00', 'NO DATA', 'UNABLE TO CONNECT']) assert.equal(movingIn((await recorded({ '010D': answer })).lines, words.en.script), '', answer);
+  assert.equal(movingIn([], words.en.script), '');
+  const lacking = async says => { const { steps } = await recorded(says); return langs.map(lang => lackingText(steps, words[lang].script)); };
+  assert.deepEqual(await lacking({}), langs.map(() => ({ text: '', enough: false })));
+  assert.deepEqual(await lacking({ '010C': 'CAN ERROR' }), [{ text: 'Missing, at least in part: values right now.', enough: false }, { text: '読めなかったもの（一部だけのこともあります）：今の値。', enough: false }]);
+  // Beside the report, a check reads the control modules and the results of the self-tests. Many a cheap adapter loses a part of such long answers.
+  assert.deepEqual(await lacking({ '0600': 'CAN ERROR' }), [{ text: 'Missing, at least in part: results of the self-tests. The report does not need that, so you can read the car now.', enough: true }, { text: '読めなかったもの（一部だけのこともあります）：車が自分でした検査の結果。レポートには使わない項目なので、このまま車を読み取れます。', enough: true }]);
+  assert.deepEqual((await lacking({ '0600': 'CAN ERROR', '03': 'CAN ERROR' }))[0], { text: 'Missing, at least in part: trouble codes.', enough: false }, 'what the report needs');
+  for (const found of ['car_silent', 'no_adapter', 'adapter_lacks_commands']) assert.equal(lackingText(checks[found].steps, words.en.script).text, '', `${found}: nothing was read, so nothing is named`);
+});
+test('the form for real cars is filled in with its own words, and its address holds nothing that names the car or its owner', async () => {
+  const form = 'https://github.com/shoka-jp/obd2-mcp/issues/new?template=hardware-report.yml', { body } = readYaml('tests/fixtures/obd2/hardware-report.yml'), device = { usbVendorId: 0x1a86, usbProductId: 0x7523 };
+  const field = Object.fromEntries(body.filter(({ id }) => id).map(({ id, attributes }) => [id, attributes]));
+  const fields = (found, more) => formFields(found, checks[found].adapter, { version: '1.2.3 (abcdef0)', system: 'Android, Google Chrome 159', device, ...more });
+  const kinds = { usb: device, classic: { bluetoothServiceClassId: '00001101-0000-1000-8000-00805f9b34fb' }, le: { le: true } }, connections = { usb: /^USB/, classic: /^Bluetooth classic/, le: /^Bluetooth LE only/ };
+  for (const [found, result] of Object.entries(checks)) for (const kind of Object.keys(kinds)) {
+    const filled = fields(found, { device: kinds[kind] }), table = tableOf(renderCheck(result), form);
+    for (const [id, value] of filled) {
+      assert.ok(field[id], `the form has a field ${id}`);
+      if (field[id].options) assert.ok(field[id].options.includes(value), `${id}: the form has no choice "${value}"`);
+    }
+    assert.deepEqual(filled.map(([id]) => id), ['result', 'version', 'install', 'os', 'connection', ...(found === 'no_adapter' && kind !== 'usb' ? [] : ['adapter'])]);
+    assert.match(Object.fromEntries(filled).connection, connections[kind]);
+    const { address, whole } = formAddress(form, filled, table), { origin, pathname, searchParams } = new URL(address);
+    assert.deepEqual([whole, origin + pathname, Object.fromEntries(searchParams)], [true, 'https://github.com/shoka-jp/obd2-mcp/issues/new', { template: 'hardware-report.yml', ...Object.fromEntries(filled), check: table }]);
+    assert.ok(encodeURIComponent(address).length < 5000, `${found}: ${encodeURIComponent(address).length} characters, also inside the address of a sign-in page`);
+    assert.doesNotMatch(address, /P0\d{3}|\b[A-HJ-NPR-Z0-9]{17}\b|template%3D/, 'no code and no number of the car, and not the address of the form once more');
+    assert.ok(table.startsWith('### ') && table.includes('| Step | Result | Time |') && !table.includes(form));
+  }
+  assert.ok(field.check, 'the field for the table');
+  // GitHub does not take the form without these two, and the page says so.
+  const open = body.filter(({ id, type, validations }) => validations?.required && type !== 'checkboxes' && !fields('works').some(([filled]) => filled === id)).map(({ id }) => id);
+  assert.deepEqual(open, ['vehicle', 'details']);
+  for (const lang of langs) assert.match(words[lang].form_note, lang === 'en' ? /The form still asks which car it is, and what worked/ : /車種と、動いたことは、フォームに書き足して/);
+  // The error of an answer about codes quotes it: 0133 is P0133. The page says that the codes are not sent. What went wrong stays.
+  for (const [request, answer] of [['03', '43 01 01 33 0'], ['03', '43013300000000\r43042000000000'], ['07', '47 01 01 33 0'], ['0A', '4A 01 01 33 0'], ['020200', '42 02 00 01 33 0'], ['0101', '43010133']]) {
+    const table = tableOf(renderCheck(await checkOf(command => (command === request ? answer : undefined))), form), row = table.split('\n').find(line => line.includes('failed: '));
+    assert.doesNotMatch(table, /01 ?33|0420|P0/, `${request}: ${row}`);
+    assert.ok(row.includes(`response to "${request}": `), row);
+  }
+  for (const kept of ['7F0A12', '12000 ms', 'UNABLE TO CONNECT']) { const row = `| Permanent codes (0A) | failed: Adapter error for "0A": (${kept}) | 0.1 s |`; assert.equal(tableOf(row, form), row); }
+  // The chip of the cable is the only thing that the browser says about it. What nobody knows stays open.
+  assert.equal(Object.fromEntries(fields('works')).adapter, `${checks.works.adapter}, USB 1A86:7523`);
+  assert.deepEqual(formFields('no_adapter', undefined, { version: '1', system: '', device: {} }).map(([id]) => id), ['result', 'version', 'install']);
+  // A device that says strange things for long: the table stays here, and the address holds the rest.
+  const strange = formAddress(form, fields('works'), 'ÿ'.repeat(900));
+  assert.deepEqual([strange.whole, new URL(strange.address).searchParams.has('check'), new URL(strange.address).searchParams.get('version')], [false, false, '1.2.3 (abcdef0)']);
+  // The system and the browser with its first number, not the model of the phone.
+  const brands = [{ brand: 'Not;A=Brand', version: '99' }, { brand: 'Google Chrome', version: '159' }, { brand: 'Chromium', version: '159' }];
+  assert.deepEqual([systemOf({ platform: 'Android', brands }), systemOf({ platform: 'Linux', brands: brands.toSpliced(1, 1) }), systemOf({ platform: 'macOS' }), systemOf(undefined)], ['Android, Google Chrome 159', 'Linux, Chromium 159', 'macOS', '']);
 });
 test('the scripts of the page write what a car says as text, send nothing and clear nothing; only a tab keeps the last result', () => {
   for (const name of ['obd2-reader.js', 'obd2-reader-core.js']) {
