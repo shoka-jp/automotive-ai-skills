@@ -4,7 +4,7 @@
 
 車種を選ぶだけで、中古車を買う前のチェックリストと、ChatGPTやClaudeに貼り付ける質問文ができます。リコールの調べ方と、売主に聞くことも分かります。**無料・会員登録なし。**
 
-**今、車が動かない方：** [電話する順番](./docs/car-stopped.ja.md)
+**車が動かない方・赤い警告灯がついた方：** [電話する順番](./docs/car-stopped.ja.md)
 
 <div class="cta-row">
 <a class="btn btn-primary" href="https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.ja.html">チェックリストを作る&nbsp;→</a>
@@ -19,16 +19,16 @@
 
 ## 困りごとから選ぶ
 
-- [**車が動かない・道で止まった**](./docs/car-stopped.ja.md)<br>電話する順番と、来てもらう前に聞くこと。
-- [**警告灯がついた・いつもと違う**](https://shoka-jp.github.io/automotive-ai-skills/tools/symptom-card.ja.html)<br>赤い警告灯、点滅、煙は、先に車を止めて、上のページへ。それ以外は、分かるものを押すだけで、整備工場で見せるカードができます。
-- [**故障コードを見てみたい**](https://shoka-jp.github.io/automotive-ai-skills/tools/obd2-reader.ja.html)<br>ブラウザーで読みます。練習用の車なら、アダプタはいりません。
+- [**車が動かない・赤い警告灯がついた**](./docs/car-stopped.ja.md)<br>先に安全な所に止めます。点滅する警告灯、煙、ブレーキの異常も同じです。電話する順番と、来てもらう前に聞くこと。
+- [**黄色い警告灯・変な音・いつもと違う**](https://shoka-jp.github.io/automotive-ai-skills/tools/symptom-card.ja.html)<br>分かるものを押すだけで、整備工場で見せるカードができます。
+- [**故障コードを見てみたい**](https://shoka-jp.github.io/automotive-ai-skills/tools/obd2-reader.ja.html)<br>練習用の車なら、ブラウザーですぐに試せます。自分の車にはアダプタが必要で、iPhoneでは読めません（実験中）。
 - [**リコールの対象か調べたい**](./docs/recall-lookups.ja.md)<br>車台番号を、メーカーのページに入力します。
 - [**修理や車検の見積もりをもらった**](./docs/before-you-say-yes.ja.md)<br>「お願いします」と言う前に聞く、6つの質問。
 - [**中古車を買いたい**](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.ja.html?task=buy)<br>売主に聞くことと、見る所のチェックリスト。
-- [**もうすぐ契約する・店に車を売る**](./docs/before-you-sign.ja.md)<br>サインの前に、書いてもらうこと。
+- [**もうすぐ契約する・店に車を売る**](./docs/before-you-sign.ja.md)<br>サインの前に書いてもらうことと、契約の後で困ったときの相談先。
 - [**AIに相談したい**](#スキル一覧)<br>20のスキルから選んで、ChatGPTやClaudeに貼り付けます。
 
-## 車種を選んで、すぐ試す
+## チェックリストを作る
 
 1. 車種と目的を選びます。目的は、中古車の購入・症状・リコール記録・整備計画・見積もり・車の売却の6つです。
 2. 売主や整備工場に聞くことと、その車に合うリコールなどの資料を読みます。型式や製造年が分かれば、入力すると絞り込めます。

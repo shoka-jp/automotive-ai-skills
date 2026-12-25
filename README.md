@@ -4,7 +4,7 @@
 
 Buying a used car, or unsure about your own? Choose the car and get a checklist, plus a question to paste into ChatGPT, Claude or another AI. **Free, no account.**
 
-**Car broke down in Japan?** [Whom to call](./docs/car-stopped.md)
+**Car broke down in Japan, or a red warning light?** [Whom to call](./docs/car-stopped.md)
 
 <div class="cta-row">
 <a class="btn btn-primary" href="https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html">Make a checklist&nbsp;→</a>
@@ -25,17 +25,17 @@ This is also an open-source collection of **AI skills for automotive diagnostics
 
 ## What brings you here?
 
-- [**My car broke down in Japan**](./docs/car-stopped.md)<br>Whom to call first, and what to ask before anybody comes.
-- [**A warning light is on, or something feels wrong**](https://shoka-jp.github.io/automotive-ai-skills/tools/symptom-card.html)<br>A red or flashing light, or smoke: stop first and get help. For anything else, tap what you know, and get a card to show at the workshop.
-- [**I want to see the trouble codes**](https://shoka-jp.github.io/automotive-ai-skills/tools/obd2-reader.html)<br>In your browser. A practice car needs no adapter.
+- [**My car broke down in Japan, does not start, or shows a red warning light**](./docs/car-stopped.md)<br>Stop in a safe place first, also with a flashing light, smoke or failing brakes. Whom to call, and what to ask before anybody comes.
+- [**A yellow warning light, a noise, or something feels wrong**](https://shoka-jp.github.io/automotive-ai-skills/tools/symptom-card.html)<br>Tap what you know, and get a card in Japanese to show at the workshop.
+- [**I want to see the trouble codes**](https://shoka-jp.github.io/automotive-ai-skills/tools/obd2-reader.html)<br>A practice car works at once in your browser. Your own needs an adapter, and an iPhone cannot read it; that is still an experiment.
 - [**Is there a recall on my car?**](./docs/recall-lookups.md)<br>Sold in Japan: type the chassis number into the page of its maker.
-- [**My car came from Japan, and I live abroad**](./docs/car-from-japan-abroad.md)<br>How to check its recalls from there.
-- [**I have an estimate for a repair or the inspection in Japan**](./docs/before-you-say-yes.md)<br>Six questions in Japanese to show before you say yes.
+- [**My car came from Japan, and I live abroad**](./docs/car-from-japan-abroad.md)<br>How to check its recalls from your country.
+- [**I have an estimate for a repair or the inspection (shaken) in Japan**](./docs/before-you-say-yes.md)<br>Six questions in Japanese to show before you say yes.
 - [**I want to buy a used car**](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html?task=buy)<br>What to ask the seller, and what to look at.
-- [**I am about to sign for a car, or to sell mine to a dealer**](./docs/before-you-sign.md)<br>What to get in writing first.
+- [**I am about to sign for a car, or to sell mine to a dealer**](./docs/before-you-sign.md)<br>What to get in writing first, and whom to call if there is trouble afterwards.
 - [**I want to ask an AI**](#skills)<br>20 skills to paste into ChatGPT, Claude or another AI.
 
-## Try it with your vehicle
+## Make a checklist for your car
 
 1. Choose a car and a goal: buying, symptoms, recall records, maintenance, estimates or selling.
 2. Read the questions to ask and the references that fit the car. Its model code and production year narrow them down.
