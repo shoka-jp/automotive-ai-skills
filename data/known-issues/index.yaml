@@ -2,6 +2,17 @@
 # Add one entry per issue when contributing, then run python scripts/build_brief_data.py: it makes the tables in the README files.
 # years starts with the build years, for example 2017-2020 or 2017 and 2019-2020; remarks follow in brackets.
 # severity: critical (catastrophic/safety) | major (expensive but contained) | annoyance
+# signs: what a driver can notice, for every entry with evidence_type. The page of a car lists it with the lights first. It says nothing that the
+# two texts of the entry do not say, and the command above stops where they differ. [] if they say that the notice names no sign. One item for
+# each group of signs with the same advice:
+#   lights   the ids of data/warning-lights.yaml for each light or message that the section about the symptoms names; unnamed if it does not say which
+#   other    what one hears, smells, sees or feels, in a few words of the texts
+#   now      what to do now, in at most 200 characters (100 in Japanese) and only with steps of the texts: one message needs the engine to idle
+#   from     maker: the maker names the sign and says what to do. notice: the cited pages name the sign or the failure, and the advice is this
+#            project's. project: the texts say that the cited pages name no early sign, so the sign is this project's too
+#   notices  only if the sign is not about all campaign_ids: the numbers that it is about, or [] if it is about none of them
+#   codes    only if not all cars of the entry have the sign: their model codes
+#   only     another limit, such as "with four-wheel drive"
 schema_version: 1
 entries:
   - id: bmw-n20-timing-chain
@@ -84,6 +95,30 @@ entries:
     files:
       en: honda-idcd-dct-judder.md
       ja: honda-idcd-dct-judder.ja.md
+    signs:
+    - lights: [transmission_hot]
+      now:
+        en: Stop in a safe place, switch on the hazard lights and let the gearbox cool with the engine idling until the message goes out. Then have a Honda dealer check the car.
+        ja: 安全な場所に止めてハザードランプをつけ、メッセージが消えるまで、エンジンをかけたまま冷やしてください。その後、ホンダの販売店で点検を受けてください。
+      from: maker
+      notices: []
+    - lights: [transmission_check, transmission]
+      other:
+      - {en: all shift positions light up at once, ja: シフトの表示が全部点く}
+      - {en: the car does not move off, ja: 発進できない}
+      - {en: the car starts suddenly, ja: 急に発進する}
+      now:
+        en: Have a Honda dealer check the car before you drive on.
+        ja: 乗り続ける前に、ホンダの販売店で点検を受けてください。
+      from: notice
+      notices: ['3254', '3278', '3312', '3391']
+    - other:
+      - {en: the engine stops while driving, ja: 走行中にエンジンが止まる}
+      now:
+        en: Switch on the hazard lights, let the car roll to the safest place within reach, get everyone out of the traffic and call roadside assistance.
+        ja: ハザードランプをつけ、惰性で行ける範囲の一番安全な場所に止めてください。全員が車の流れから離れて、ロードサービスを呼んでください。
+      from: notice
+      notices: ['3457', '3630']
   - id: nissan-jatco-cvt-failure
     title: "CVT overheating, judder, and premature failure"
     make: Nissan
@@ -177,6 +212,13 @@ entries:
     files:
       en: honda-rk-stepwgn-cvt-judder.md
       ja: honda-rk-stepwgn-cvt-judder.ja.md
+    signs:
+    - other:
+      - {en: vibration (judder), ja: 振動（ジャダー）}
+      now:
+        en: Note when it shakes, and find out which transmission the car has before you pay for a repair.
+        ja: いつ揺れるかを書き留めてください。修理を頼む前に、変速機の種類を確かめてください。
+      from: project
   - id: toyota-86-subaru-brz-valve-spring
     title: Toyota 86 / Subaru BRZ — valve spring recall (engine may stall while driving)
     make: Toyota / Subaru
@@ -203,6 +245,15 @@ entries:
     files:
       en: toyota-86-subaru-brz-valve-spring.md
       ja: toyota-86-subaru-brz-valve-spring.ja.md
+    signs:
+    - other:
+      - {en: engine noise, ja: エンジンの異音}
+      - {en: rough running, ja: エンジンの不調}
+      - {en: stalling, ja: エンスト}
+      now:
+        en: Ask a dealer before you drive the car again.
+        ja: 次に走らせる前に、販売店に相談してください。
+      from: notice
   - id: honda-nbox-jf3-jf4-fuel-pump
     title: Honda N-BOX JF3/JF4 — low-pressure fuel pump recall (engine may stall while driving)
     make: Honda
@@ -229,6 +280,16 @@ entries:
     files:
       en: honda-nbox-jf3-jf4-fuel-pump.md
       ja: honda-nbox-jf3-jf4-fuel-pump.ja.md
+    signs:
+    - other:
+      - {en: difficult starting, ja: エンジンがかかりにくい}
+      - {en: failure to accelerate, ja: 加速しない}
+      - {en: vibration, ja: 振動}
+      - {en: stalling, ja: エンスト}
+      now:
+        en: Do not keep driving to see whether it happens again. Have Honda check the car.
+        ja: また起きるか確かめるために走り続けず、ホンダで点検を受けてください。
+      from: notice
   - id: suzuki-wagon-r-mh23s-evaporator-leak
     title: Suzuki Wagon R MH23S — air conditioner evaporator, warranty extension (refrigerant may leak, poor cooling)
     make: Suzuki
@@ -252,6 +313,13 @@ entries:
     files:
       en: suzuki-wagon-r-mh23s-evaporator-leak.md
       ja: suzuki-wagon-r-mh23s-evaporator-leak.ja.md
+    signs:
+    - other:
+      - {en: poor cooling of the air conditioner, ja: エアコンの冷えが悪い}
+      now:
+        en: Have an air-conditioning specialist find the leak before you pay for a refill or a repair.
+        ja: ガスの補充や修理を頼む前に、漏れている場所を専門業者に調べてもらってください。
+      from: notice
   - id: daihatsu-tanto-la600s-brake-booster-corrosion
     title: Daihatsu Tanto LA600S/LA610S — brake booster corrosion recall (brake assistance may weaken, longer stopping distance)
     make: Daihatsu
@@ -279,6 +347,14 @@ entries:
     files:
       en: daihatsu-tanto-la600s-brake-booster-corrosion.md
       ja: daihatsu-tanto-la600s-brake-booster-corrosion.ja.md
+    signs:
+    - other:
+      - {en: the brake pedal needs unusually high effort, ja: ブレーキペダルに普段より強い力が必要}
+      - {en: a change in braking performance, ja: ブレーキの効き方が変わった}
+      now:
+        en: Do not test the brakes again and again. Ask a workshop about safe transport before you drive the car.
+        ja: ブレーキを何度も試さないでください。車を走らせる前に、安全な搬送方法を整備工場に相談してください。
+      from: notice
   - id: nissan-serena-c26-eco-motor-bearing
     title: Nissan Serena C26/FC26/NC26/FNC26 — ECO motor bearing recall (engine may stop, fire risk)
     make: Nissan
@@ -306,6 +382,15 @@ entries:
     files:
       en: nissan-serena-c26-eco-motor-bearing.md
       ja: nissan-serena-c26-eco-motor-bearing.ja.md
+    signs:
+    - lights: [charge, idling_stop]
+      other:
+      - {en: unusual noise, ja: 異音}
+      now:
+        en: Contact a Nissan dealer. Do not keep restarting the engine to try it out.
+        ja: 日産の販売店に相談してください。何度も始動し直して試さないでください。
+      from: notice
+      only: {en: with idling stop, ja: アイドリングストップ付きの車}
   - id: mazda-cx5-ke2-injector-seal-oil-strainer
     title: Mazda CX-5 KE2 diesel — injector sealing and oil strainer recall (engine may seize and stall)
     make: Mazda
@@ -334,6 +419,14 @@ entries:
     files:
       en: mazda-cx5-ke2-injector-seal-oil-strainer.md
       ja: mazda-cx5-ke2-injector-seal-oil-strainer.ja.md
+    signs:
+    - lights: [unnamed]
+      other:
+      - {en: low oil pressure, ja: 油圧の低下}
+      now:
+        en: If low oil pressure is suspected, do not run the engine. Let a workshop decide about transport and testing.
+        ja: 油圧の低下が疑われるときは、エンジンを回さないでください。搬送と点検は工場に相談してください。
+      from: notice
   - id: toyota-aqua-nhp10-brake-actuator
     title: Toyota Aqua and Voxy, Noah, Esquire and Sienta hybrids — brake actuator service campaign (brake assistance may weaken)
     make: Toyota
@@ -355,6 +448,15 @@ entries:
     files:
       en: toyota-aqua-nhp10-brake-actuator.md
       ja: toyota-aqua-nhp10-brake-actuator.ja.md
+    signs:
+    - lights: [brakes]
+      other:
+      - {en: a warning buzzer, ja: 警告音}
+      - {en: a changed braking response, ja: ブレーキの効き方の変化}
+      now:
+        en: Contact Toyota promptly, and do not drive to try it out. Driving on can weaken the braking assistance.
+        ja: 速やかにトヨタへ連絡し、確かめるために走らないでください。使い続けると、ブレーキの補助が弱まるおそれがあります。
+      from: notice
   - id: toyota-prius-zvw50-parking-brake
     title: Toyota Prius ZVW50/ZVW51/ZVW55 — parking brake cable recall (parking brake may stop working)
     make: Toyota
@@ -380,6 +482,13 @@ entries:
     files:
       en: toyota-prius-zvw50-parking-brake.md
       ja: toyota-prius-zvw50-parking-brake.ja.md
+    signs:
+    - other:
+      - {en: the parking brake does not hold the car, ja: 駐車ブレーキをかけても車が動く}
+      now:
+        en: Do not try it on a slope. Have a professional check it.
+        ja: 坂道で試さず、専門家の点検を受けてください。
+      from: notice
   - id: honda-fit-gk-gp-fuel-pump
     title: Honda Fit GK3–GK6 / GP5–GP6 — low-pressure fuel pump recall (engine may stall while driving)
     make: Honda
@@ -405,6 +514,16 @@ entries:
     files:
       en: honda-fit-gk-gp-fuel-pump.md
       ja: honda-fit-gk-gp-fuel-pump.ja.md
+    signs:
+    - other:
+      - {en: difficult starting, ja: エンジンがかかりにくい}
+      - {en: poor acceleration, ja: 加速しない}
+      - {en: vibration, ja: 振動}
+      - {en: stalling, ja: エンスト}
+      now:
+        en: Do not keep driving to see whether it happens again. Honda asks owners to contact a dealer.
+        ja: また起きるか確かめるために走り続けないでください。ホンダは、販売店への連絡を案内しています。
+      from: notice
   - id: honda-freed-gb5-gb8-fuel-pump
     title: Honda Freed / Freed+ GB5–GB8 — low-pressure fuel pump recall (engine may stall while driving)
     make: Honda
@@ -431,6 +550,16 @@ entries:
     files:
       en: honda-freed-gb5-gb8-fuel-pump.md
       ja: honda-freed-gb5-gb8-fuel-pump.ja.md
+    signs:
+    - other:
+      - {en: difficult starting, ja: エンジンがかかりにくい}
+      - {en: poor acceleration, ja: 加速しない}
+      - {en: vibration, ja: 振動}
+      - {en: stalling, ja: エンスト}
+      now:
+        en: Do not keep driving to see whether it happens again. Honda asks owners to contact a dealer.
+        ja: また起きるか確かめるために走り続けないでください。ホンダは、販売店への連絡を案内しています。
+      from: notice
   - id: honda-vezel-ru-fuel-pump
     title: Honda Vezel RU1–RU4 — low-pressure fuel pump recall (engine may stall while driving)
     make: Honda
@@ -457,6 +586,16 @@ entries:
     files:
       en: honda-vezel-ru-fuel-pump.md
       ja: honda-vezel-ru-fuel-pump.ja.md
+    signs:
+    - other:
+      - {en: difficult starting, ja: エンジンがかかりにくい}
+      - {en: poor acceleration, ja: 加速しない}
+      - {en: vibration, ja: 振動}
+      - {en: stalling, ja: エンスト}
+      now:
+        en: Do not keep driving to see whether it happens again. Honda asks owners to contact a dealer.
+        ja: また起きるか確かめるために走り続けないでください。ホンダは、販売店への連絡を案内しています。
+      from: notice
   - id: honda-nwgn-jh-fuel-pump
     title: Honda N-WGN JH1–JH4 — low-pressure fuel pump recall (engine may stall while driving)
     make: Honda
@@ -483,6 +622,16 @@ entries:
     files:
       en: honda-nwgn-jh-fuel-pump.md
       ja: honda-nwgn-jh-fuel-pump.ja.md
+    signs:
+    - other:
+      - {en: difficult starting, ja: エンジンがかかりにくい}
+      - {en: poor acceleration, ja: 加速しない}
+      - {en: vibration, ja: 振動}
+      - {en: stalling, ja: エンスト}
+      now:
+        en: Do not keep driving to see whether it happens again. Honda asks owners to contact a dealer.
+        ja: また起きるか確かめるために走り続けないでください。ホンダは、販売店への連絡を案内しています。
+      from: notice
   - id: honda-stepwgn-rp-fuel-pump
     title: Honda Step WGN RP1–RP5 — low-pressure fuel pump recall (engine may stall while driving)
     make: Honda
@@ -509,6 +658,16 @@ entries:
     files:
       en: honda-stepwgn-rp-fuel-pump.md
       ja: honda-stepwgn-rp-fuel-pump.ja.md
+    signs:
+    - other:
+      - {en: difficult starting, ja: エンジンがかかりにくい}
+      - {en: poor acceleration, ja: 加速しない}
+      - {en: vibration, ja: 振動}
+      - {en: stalling, ja: エンスト}
+      now:
+        en: Do not keep driving to see whether it happens again. Honda asks owners to contact a dealer.
+        ja: また起きるか確かめるために走り続けないでください。ホンダは、販売店への連絡を案内しています。
+      from: notice
   - id: toyota-sienta-170-parking-brake-pillar-clip
     title: Toyota Sienta 170 series — parking brake bolt and pillar clip recall (parking brake may stop working, power sliding door may open while driving)
     make: Toyota
@@ -537,6 +696,15 @@ entries:
     files:
       en: toyota-sienta-170-parking-brake-pillar-clip.md
       ja: toyota-sienta-170-parking-brake-pillar-clip.ja.md
+    signs:
+    - other:
+      - {en: the parking brake pedal feels loose or does not hold as before, ja: パーキングブレーキのペダルにガタがある、以前のように効かない}
+      - {en: door locks or power sliding doors behave erratically, ja: ドアロックや電動スライドドアの動きが不安定}
+      - {en: damp footwells or water marks near the front pillars, ja: 足元やフロントピラー付近の湿り・水跡}
+      now:
+        en: Do not drive with a sliding door that opens by itself or a parking brake that does not hold. Get professional help.
+        ja: 勝手に開くスライドドアや、効かないパーキングブレーキのまま走らないでください。専門家の支援を受けてください。
+      from: notice
   - id: suzuki-spacia-hustler-crank-pulley-bolt
     title: Suzuki Spacia / Spacia Base / Hustler — crank pulley bolt recall (engine may stall)
     make: Suzuki
@@ -564,6 +732,13 @@ entries:
     files:
       en: suzuki-spacia-hustler-crank-pulley-bolt.md
       ja: suzuki-spacia-hustler-crank-pulley-bolt.ja.md
+    signs:
+    - other:
+      - {en: the engine stalls, ja: エンスト}
+      now:
+        en: Do not keep driving to see whether it happens again. Get professional help.
+        ja: また起きるか確かめるために走り続けず、専門家の支援を受けてください。
+      from: notice
   - id: suzuki-spacia-mk54s-mk94s-body-control-module
     title: Suzuki Spacia MK54S / MK94S — body control module recall (engine may not start)
     make: Suzuki
@@ -591,6 +766,13 @@ entries:
     files:
       en: suzuki-spacia-mk54s-mk94s-body-control-module.md
       ja: suzuki-spacia-mk54s-mk94s-body-control-module.ja.md
+    signs:
+    - other:
+      - {en: the engine does not start, ja: エンジンがかからない}
+      now:
+        en: Do not try one fix after another. Contact a Suzuki dealer.
+        ja: 自分で対処を重ねず、スズキの販売店に連絡してください。
+      from: notice
   - id: suzuki-spacia-mk54s-mk94s-360-monitor-software
     title: Suzuki Spacia MK54S / MK94S — 360-degree view monitor controller software recall (version record does not meet the regulation)
     make: Suzuki
@@ -618,6 +800,7 @@ entries:
     files:
       en: suzuki-spacia-mk54s-mk94s-360-monitor-software.md
       ja: suzuki-spacia-mk54s-mk94s-360-monitor-software.ja.md
+    signs: []
   - id: nissan-epower-blowby-hose
     title: Nissan Note e-POWER E12, Serena e-POWER C27 and Kicks P15 — blow-by hose recall (motor may stop while driving)
     make: Nissan
@@ -646,6 +829,14 @@ entries:
     files:
       en: nissan-epower-blowby-hose.md
       ja: nissan-epower-blowby-hose.ja.md
+    signs:
+    - other:
+      - {en: the motor stops while driving, ja: 走行中にモーターが止まる}
+      - {en: the engine does not start, ja: エンジンがかからない}
+      now:
+        en: Stop somewhere safe and get professional help. Do not keep driving to see whether it happens again.
+        ja: 安全な場所に止めて、専門家の支援を受けてください。確かめるために走り続けないでください。
+      from: notice
   - id: nissan-serena-c27-epower-engine-harness
     title: Nissan Serena e-POWER C27 — engine room harness recall (motor may stop while driving)
     make: Nissan
@@ -675,6 +866,13 @@ entries:
     files:
       en: nissan-serena-c27-epower-engine-harness.md
       ja: nissan-serena-c27-epower-engine-harness.ja.md
+    signs:
+    - other:
+      - {en: the motor stops while driving, ja: 走行中にモーターが止まる}
+      now:
+        en: Stop somewhere safe and get professional help.
+        ja: 安全な場所に止めて、専門家の支援を受けてください。
+      from: notice
   - id: nissan-epower-vcm-cruise-control
     title: Nissan e-POWER models and Leaf — vehicle control module recall (car may accelerate unintentionally just after cruise control ends)
     make: Nissan
@@ -704,6 +902,13 @@ entries:
     files:
       en: nissan-epower-vcm-cruise-control.md
       ja: nissan-epower-vcm-cruise-control.ja.md
+    signs:
+    - other:
+      - {en: the car accelerates unintentionally just after cruise control ends, ja: クルーズコントロールを終えた直後に、意図せず加速する}
+      now:
+        en: Do not try to make it happen again. Ask a Nissan dealer about using cruise control.
+        ja: 再現しようとしないでください。クルーズコントロールを使ってよいか、日産の販売店に相談してください。
+      from: project
   - id: honda-n-series-egr-pipe
     title: Honda N-BOX, N-WGN, N-VAN and N-ONE — EGR recall (engine may stall while driving)
     make: Honda
@@ -731,6 +936,15 @@ entries:
     files:
       en: honda-n-series-egr-pipe.md
       ja: honda-n-series-egr-pipe.ja.md
+    signs:
+    - other:
+      - {en: large vibration at idle, ja: アイドリング時の大きな振動}
+      - {en: failure to accelerate while driving, ja: 走行中に加速しない}
+      - {en: the engine stops while driving, ja: 走行中にエンジンが止まる}
+      now:
+        en: Honda asks owners to contact a dealer early. If the engine stops, brake harder than usual, hold the wheel firmly, stop somewhere safe and switch on the hazard lights.
+        ja: ホンダは、早めに販売店へ連絡するよう求めています。エンジンが止まったら、いつもより強くブレーキを踏み、ハンドルをしっかり握って安全な場所に止め、ハザードランプをつけてください。
+      from: notice
   - id: honda-fuel-pump-recall-rework
     title: Honda N-BOX, Fit, Freed, N-WGN, Vezel, Step WGN and others — redo of faulty fuel-pump recall work (gasoline may leak)
     make: Honda
@@ -756,6 +970,14 @@ entries:
     files:
       en: honda-fuel-pump-recall-rework.md
       ja: honda-fuel-pump-recall-rework.ja.md
+    signs:
+    - other:
+      - {en: a smell of gasoline, ja: ガソリンの臭い}
+      - {en: fuel dripping under the car, ja: 車の下への燃料の滴り}
+      now:
+        en: Stop driving and have a professional inspect the car. Do not look for the leak with a flame, and do not work on fuel parts yourself.
+        ja: 運転をやめて、専門家に点検してもらってください。火を使って漏れを探したり、燃料系の部品を自分で触ったりしないでください。
+      from: project
   - id: honda-fuel-pump-wrong-packing
     title: Honda Odyssey, N-BOX JF4, N-WGN JH4 and others — wrong packing fitted during fuel-pump recall work (fuel may leak when the tank is full)
     make: Honda
@@ -781,6 +1003,14 @@ entries:
     files:
       en: honda-fuel-pump-wrong-packing.md
       ja: honda-fuel-pump-wrong-packing.ja.md
+    signs:
+    - other:
+      - {en: a smell of gasoline, ja: ガソリンの臭い}
+      - {en: fuel dripping under the car, ja: 車の下への燃料の滴り}
+      now:
+        en: Stop driving and have a professional inspect the car. Do not look for the leak with a flame, and do not work on fuel parts yourself.
+        ja: 運転をやめて、専門家に点検してもらってください。火を使って漏れを探したり、燃料系の部品を自分で触ったりしないでください。
+      from: project
   - id: subaru-low-pressure-fuel-pump
     title: Subaru BRZ ZC6, Toyota 86 ZN6, XV, Impreza, Forester and others — low-pressure fuel pump recall (engine may stall while driving)
     make: Subaru / Toyota
@@ -813,6 +1043,27 @@ entries:
     files:
       en: subaru-low-pressure-fuel-pump.md
       ja: subaru-low-pressure-fuel-pump.ja.md
+    signs:
+    - lights: [engine]
+      other:
+      - {en: hard starting, ja: エンジンがかかりにくい}
+      - {en: poor acceleration, ja: 加速しない}
+      - {en: stalling, ja: エンスト}
+      now:
+        en: Toyota asks owners to contact a dealer promptly. If the engine stalls, switch on the hazard lights, stop in a safe place and wait outside the guardrail.
+        ja: トヨタは、早めに販売店へ連絡するよう求めています。エンストしたら、ハザードランプをつけて安全な場所に止め、ガードレールの外側で待ってください。
+      from: notice
+      codes: [ZN6]
+    - other:
+      - {en: hard starting, ja: エンジンがかかりにくい}
+      - {en: no acceleration while driving, ja: 走行中に加速しない}
+      - {en: vibration, ja: 振動}
+      - {en: stalling, ja: エンスト}
+      now:
+        en: Subaru asks owners to drive as little as possible and to call a dealer. If the engine stalls, switch on the hazard lights, stop in a safe place and wait outside the guardrail.
+        ja: スバルは、できるだけ運転を控えて販売店へ連絡するよう求めています。エンストしたら、ハザードランプをつけて安全な場所に止め、ガードレールの外側で待ってください。
+      from: notice
+      codes: [ZC6, SKE, GTE]
   - id: honda-n-series-rear-axle-beam
     title: Honda N-BOX, N-WGN and N-ONE 4WD — rear axle beam weld recall (right rear wheel may tilt)
     make: Honda
@@ -839,6 +1090,14 @@ entries:
     files:
       en: honda-n-series-rear-axle-beam.md
       ja: honda-n-series-rear-axle-beam.ja.md
+    signs:
+    - other:
+      - {en: the right rear wheel is visibly tilted, ja: 右後輪が目に見えて傾いている}
+      - {en: the car suddenly becomes unstable, ja: 急に車が不安定になる}
+      now:
+        en: Stop in a safe place and arrange a tow. Do not drive on to check it.
+        ja: 安全な場所に止めて、搬送を手配してください。確かめるために走り続けないでください。
+      from: project
   - id: mitsubishi-ek-nissan-dayz-alternator-pulley
     title: Mitsubishi eK Wagon and Nissan Dayz without hybrid system — alternator pulley recall (engine may stop, pulley may come off)
     make: Mitsubishi / Nissan
@@ -867,6 +1126,15 @@ entries:
     files:
       en: mitsubishi-ek-nissan-dayz-alternator-pulley.md
       ja: mitsubishi-ek-nissan-dayz-alternator-pulley.ja.md
+    signs:
+    - lights: [charge]
+      other:
+      - {en: unusual noise, ja: 異音}
+      now:
+        en: Stop in a safe place and contact a dealer or roadside assistance. Do not drive on to see whether it gets worse.
+        ja: 安全な場所に止めて、販売店かロードサービスに連絡してください。様子を見るために走り続けないでください。
+      from: notice
+      only: {en: without the hybrid system, ja: ハイブリッドシステムのない車}
   - id: subaru-e-boxer-belt-tensioner
     title: Subaru Forester, Crosstrek, Impreza and XV with e-BOXER — belt tensioner recall (engine may stop and not restart)
     make: Subaru
@@ -896,6 +1164,12 @@ entries:
     files:
       en: subaru-e-boxer-belt-tensioner.md
       ja: subaru-e-boxer-belt-tensioner.ja.md
+    signs:
+    - lights: [coolant]
+      now:
+        en: Stop in a safe place, follow the owner's manual for an overheating engine and contact a dealer or roadside assistance. Do not drive on.
+        ja: 安全な場所に止め、取扱説明書のオーバーヒートの説明に従い、販売店かロードサービスに連絡してください。走り続けないでください。
+      from: notice
   - id: mazda-rx8-atenza-cx7-airbag-inflator
     title: Mazda RX-8, Atenza and CX-7 — repeat recall of the replaced passenger airbag inflator (container may break)
     make: Mazda
@@ -924,6 +1198,7 @@ entries:
     files:
       en: mazda-rx8-atenza-cx7-airbag-inflator.md
       ja: mazda-rx8-atenza-cx7-airbag-inflator.ja.md
+    signs: []
   - id: mitsubishi-ek-nissan-dayz-brake-booster-vacuum
     title: Mitsubishi eK Wagon and Nissan Dayz — two engine-computer recalls (brake assistance may be weak or late)
     make: Mitsubishi / Nissan
@@ -957,6 +1232,13 @@ entries:
     files:
       en: mitsubishi-ek-nissan-dayz-brake-booster-vacuum.md
       ja: mitsubishi-ek-nissan-dayz-brake-booster-vacuum.ja.md
+    signs:
+    - other:
+      - {en: the brake pedal needs more force than usual, ja: ブレーキのペダルがいつもより重い}
+      now:
+        en: Keep pressing it firmly, stop in a safe place and contact a dealer or roadside assistance instead of driving on.
+        ja: しっかり踏み続けて安全な場所に止め、そのまま走らずに、販売店かロードサービスに連絡してください。
+      from: project
   - id: toyota-prius-zvw50-engine-wiring
     title: Toyota Prius ZVW50/ZVW51/ZVW55 — engine-bay wiring recall (short circuit, fire risk)
     make: Toyota
@@ -984,6 +1266,14 @@ entries:
     files:
       en: toyota-prius-zvw50-engine-wiring.md
       ja: toyota-prius-zvw50-engine-wiring.ja.md
+    signs:
+    - other:
+      - {en: a burning smell, ja: 焦げたにおい}
+      - {en: smoke, ja: 煙}
+      now:
+        en: Stop in a safe place, switch the car off, get everyone out and away from it, and call the fire service (119). Do not open the bonnet.
+        ja: 安全な場所に止めて電源を切り、全員が車から離れて、119番に通報してください。ボンネットは開けないでください。
+      from: project
   - id: nissan-serena-c26-back-door-gas-stay
     title: Nissan Serena C26 — back door gas stay recall (corroded stay may burst)
     make: Nissan
@@ -1013,6 +1303,7 @@ entries:
     files:
       en: nissan-serena-c26-back-door-gas-stay.md
       ja: nissan-serena-c26-back-door-gas-stay.ja.md
+    signs: []
   - id: mazda-cx5-atenza-gh-rear-gate-gas-stay
     title: Mazda CX-5 KE2 and Atenza GH — rear gate gas stay recall (corroded stay may burst)
     make: Mazda
@@ -1041,6 +1332,7 @@ entries:
     files:
       en: mazda-cx5-atenza-gh-rear-gate-gas-stay.md
       ja: mazda-cx5-atenza-gh-rear-gate-gas-stay.ja.md
+    signs: []
   - id: nissan-serena-c26-alternator-pulley
     title: Nissan Serena C26 without idling stop — alternator pulley recall (engine may stop, fire risk)
     make: Nissan
@@ -1070,6 +1362,17 @@ entries:
     files:
       en: nissan-serena-c26-alternator-pulley.md
       ja: nissan-serena-c26-alternator-pulley.ja.md
+    signs:
+    - lights: [charge]
+      other:
+      - {en: unusual noise, ja: 異音}
+      - {en: a burning smell, ja: 焦げたにおい}
+      - {en: smoke, ja: 煙}
+      now:
+        en: Stop in a safe place and call a dealer or roadside assistance. With smoke or a burning smell, switch the engine off, get everyone out and away from the car, call 119 and do not open the bonnet.
+        ja: 安全な場所に止めて、販売店かロードサービスに連絡してください。煙や焦げたにおいがあれば、エンジンを切り、全員が車から離れて119番に通報し、ボンネットは開けないでください。
+      from: notice
+      only: {en: without idling stop, ja: アイドリングストップのない車}
   - id: mazda-rx8-se3p-fuel-pump-ball-joint
     title: Mazda RX-8 SE3P — recall of the fuel pump pipe and the front lower arm ball joints (fire risk, car may become undrivable)
     make: Mazda
@@ -1100,6 +1403,13 @@ entries:
     files:
       en: mazda-rx8-se3p-fuel-pump-ball-joint.md
       ja: mazda-rx8-se3p-fuel-pump-ball-joint.ja.md
+    signs:
+    - other:
+      - {en: a smell of fuel, ja: 燃料のにおい}
+      now:
+        en: Stop in a safe place, switch the engine off and get everyone out. Keep flames away and call a dealer or roadside assistance. If there is smoke or fire, get away from the car and call 119.
+        ja: 安全な場所に止めてエンジンを切り、全員が降りてください。火気を遠ざけて、販売店かロードサービスに連絡してください。煙や火が出たら、車から離れて119番に通報してください。
+      from: project
   - id: suzuki-wagon-r-mh23s-4wd-drive-shaft
     title: Suzuki Wagon R MH23S with four-wheel drive — drive shaft recall (car may lose drive or move while parked)
     make: Suzuki
@@ -1130,6 +1440,16 @@ entries:
     files:
       en: suzuki-wagon-r-mh23s-4wd-drive-shaft.md
       ja: suzuki-wagon-r-mh23s-4wd-drive-shaft.ja.md
+    signs:
+    - other:
+      - {en: unusual noise, ja: 異音}
+      - {en: an oil leak, ja: オイル漏れ}
+      - {en: weak acceleration, ja: 加速が鈍い}
+      now:
+        en: Stop in a safe place, on level ground if you can, set the parking brake firmly and call a dealer or roadside assistance.
+        ja: 安全な場所に止めてください（できれば平らな所）。パーキングブレーキをしっかりかけて、販売店かロードサービスに連絡してください。
+      from: notice
+      only: {en: with four-wheel drive, ja: 四輪駆動車}
   - id: honda-nbox-jf5-jf6-vsa-brake-program
     title: Honda N-BOX JF5/JF6 — brake control program, improvement measure (pedal may need more force just after starting)
     make: Honda
@@ -1159,6 +1479,13 @@ entries:
     files:
       en: honda-nbox-jf5-jf6-vsa-brake-program.md
       ja: honda-nbox-jf5-jf6-vsa-brake-program.ja.md
+    signs:
+    - other:
+      - {en: the brake pedal needs more force than usual just after starting, ja: 始動してすぐ、ブレーキペダルがいつもより重い}
+      now:
+        en: Keep pressing it firmly, stop in a safe place and contact a Honda dealer.
+        ja: しっかり踏み続けて安全な場所に止め、ホンダの販売店に連絡してください。
+      from: project
   - id: nissan-serena-c26-hybrid-eco-motor-bearing
     title: Nissan Serena C26 Smart Simple Hybrid (HC26/HFC26) — ECO motor recall (engine may stop)
     make: Nissan
@@ -1188,6 +1515,14 @@ entries:
     files:
       en: nissan-serena-c26-hybrid-eco-motor-bearing.md
       ja: nissan-serena-c26-hybrid-eco-motor-bearing.ja.md
+    signs:
+    - lights: [charge, idling_stop]
+      other:
+      - {en: unusual noise, ja: 異音}
+      now:
+        en: Nissan asks owners to call a dealer and have the car checked soon. Do not drive on once one of the two lights appears.
+        ja: 日産は、販売店に連絡して早めに診断を受けるよう求めています。どちらかの表示が出たら、走り続けないでください。
+      from: notice
   - id: mazda-rx8-atenza-fuel-tank-pump-ring
     title: Mazda RX-8 SE3P and four-wheel-drive Atenza — recalls of the pump rings on the fuel tank (fuel leak, fire risk)
     make: Mazda
@@ -1218,6 +1553,13 @@ entries:
     files:
       en: mazda-rx8-atenza-fuel-tank-pump-ring.md
       ja: mazda-rx8-atenza-fuel-tank-pump-ring.ja.md
+    signs:
+    - other:
+      - {en: a smell of fuel, ja: 燃料のにおい}
+      now:
+        en: Stop in a safe place, switch the engine off and get everyone out. Keep flames away and call a dealer or roadside assistance. If there is smoke or fire, get away from the car and call 119.
+        ja: 安全な場所に止めてエンジンを切り、全員が降りてください。火気を遠ざけて、販売店かロードサービスに連絡してください。煙や火が出たら、車から離れて119番に通報してください。
+      from: project
   - id: suzuki-wagon-r-mh23s-ac-compressor-evaporator
     title: Suzuki Wagon R MH23S — air conditioner recalls (compressor may seize, engine may stall)
     make: Suzuki
@@ -1252,6 +1594,20 @@ entries:
     files:
       en: suzuki-wagon-r-mh23s-ac-compressor-evaporator.md
       ja: suzuki-wagon-r-mh23s-ac-compressor-evaporator.ja.md
+    signs:
+    - other:
+      - {en: weaker cooling of the air conditioner, ja: エアコンの冷えが悪くなる}
+      now:
+        en: Leave the air conditioner off until a dealer has looked at it.
+        ja: 販売店で見てもらうまで、エアコンを切っておいてください。
+      from: notice
+      notices: ['3162']
+    - other:
+      - {en: the engine stalls while the car is moving, ja: 走っている間にエンジンが止まる}
+      now:
+        en: Switch on the hazard lights, brake and steer firmly and stop in a safe place. Then switch the air conditioner off and call a dealer or roadside assistance before you drive on.
+        ja: ハザードランプをつけ、ブレーキもハンドルもしっかり操作して、安全な場所に止めてください。エアコンを切り、また走り出す前に、販売店かロードサービスに連絡してください。
+      from: notice
   - id: suzuki-wagon-r-mh23s-back-door-latch
     title: Suzuki Wagon R MH23S built January to May 2010 — back door latch recall (door may open while driving)
     make: Suzuki
@@ -1281,6 +1637,14 @@ entries:
     files:
       en: suzuki-wagon-r-mh23s-back-door-latch.md
       ja: suzuki-wagon-r-mh23s-back-door-latch.ja.md
+    signs:
+    - other:
+      - {en: the back door catches only when slammed, ja: バックドアを強く閉めないとかからない}
+      - {en: the closed back door moves when you pull at it, ja: 閉めたバックドアが、引くと動く}
+      now:
+        en: Do not drive like that. Call a dealer, and do not let luggage lean against the door.
+        ja: そのまま走らずに、販売店へ連絡してください。荷物をドアに寄りかからせないでください。
+      from: notice
   - id: suzuki-wagon-r-mh23s-rear-wheel-speed-sensor
     title: Suzuki Wagon R MH23S with four-wheel drive — rear wheel-speed sensor recall (ABS or speedometer may stop working)
     make: Suzuki
@@ -1312,6 +1676,20 @@ entries:
     files:
       en: suzuki-wagon-r-mh23s-rear-wheel-speed-sensor.md
       ja: suzuki-wagon-r-mh23s-rear-wheel-speed-sensor.ja.md
+    signs:
+    - lights: [abs]
+      now:
+        en: Keep more distance, brake early and have a dealer check the car soon. If the red brake warning light comes on as well, stop in a safe place and do not drive on.
+        ja: 車間距離を長めにとって早めにブレーキをかけ、早めに販売店で点検を受けてください。赤いブレーキ警告灯も一緒についたら、安全な場所に止め、そのまま走らないでください。
+      from: notice
+      only: {en: with four-wheel drive, ja: 四輪駆動車}
+    - other:
+      - {en: the speedometer does not work, ja: 速度計が動かない}
+      now:
+        en: Drive no further than necessary and have a dealer check the car soon.
+        ja: 必要以上に走らず、早めに販売店で点検を受けてください。
+      from: notice
+      only: {en: with four-wheel drive, ja: 四輪駆動車}
   - id: mazda-rx8-atenza-gg-gy-takata-airbags
     title: Mazda RX-8 SE3P and Atenza GG/GY — Takata airbag recalls for driver or passenger (inflator may break)
     make: Mazda
@@ -1350,6 +1728,14 @@ entries:
     files:
       en: mazda-rx8-atenza-gg-gy-takata-airbags.md
       ja: mazda-rx8-atenza-gg-gy-takata-airbags.ja.md
+    signs:
+    - other:
+      - {en: a warning on the passenger's sun visor that the airbag does not work, ja: 助手席のサンバイザーに「エアバッグが作動しない」という警告がある}
+      now:
+        en: Call a Mazda dealer before you go on using the car, and leave the front passenger seat empty until you know.
+        ja: 乗り続ける前にマツダの販売店へ電話し、分かるまでは助手席に人を乗せないでください。
+      from: notice
+      notices: []
   - id: mazda-cx7-atenza-gh-takata-passenger-airbag
     title: Mazda CX-7 ER3P and Atenza GH — Takata recalls of the passenger airbag (inflator may break)
     make: Mazda
@@ -1378,6 +1764,14 @@ entries:
     files:
       en: mazda-cx7-atenza-gh-takata-passenger-airbag.md
       ja: mazda-cx7-atenza-gh-takata-passenger-airbag.ja.md
+    signs:
+    - other:
+      - {en: a warning on the passenger's sun visor that the airbag does not work, ja: 助手席のサンバイザーに「エアバッグが作動しない」という警告がある}
+      now:
+        en: Call a Mazda dealer before you go on using the car, and leave the front passenger seat empty until you know.
+        ja: 乗り続ける前にマツダの販売店へ電話し、分かるまでは助手席に人を乗せないでください。
+      from: notice
+      notices: ['3938']
   - id: subaru-forester-ske-xv-gte-rear-stabilizer-bolts
     title: Subaru Forester SKE and XV GTE — rear stabilizer bolt recall (bolts may drop out, bracket may damage nearby parts)
     make: Subaru
@@ -1402,6 +1796,13 @@ entries:
     files:
       en: subaru-forester-ske-xv-gte-rear-stabilizer-bolts.md
       ja: subaru-forester-ske-xv-gte-rear-stabilizer-bolts.ja.md
+    signs:
+    - other:
+      - {en: unusual noise from the rear, ja: 車の後ろからの異音}
+      now:
+        en: Have a dealer or a workshop look at the car before you go on using it as usual.
+        ja: 普段どおり乗り続ける前に、販売店か整備工場で見てもらってください。
+      from: notice
   - id: daihatsu-tanto-la600s-rear-brake-adjuster
     title: Daihatsu Tanto LA600S/LA610S — rear drum brake adjuster recall (automatic adjustment may stop working)
     make: Daihatsu
@@ -1427,6 +1828,13 @@ entries:
     files:
       en: daihatsu-tanto-la600s-rear-brake-adjuster.md
       ja: daihatsu-tanto-la600s-rear-brake-adjuster.ja.md
+    signs:
+    - other:
+      - {en: the brake pedal or the parking brake travels further than usual, ja: ブレーキペダルや駐車ブレーキがいつもより深く動く}
+      now:
+        en: Have the brakes checked before you drive on.
+        ja: 走り続ける前に、ブレーキを点検してもらってください。
+      from: project
   - id: toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter
     title: Toyota Aqua NHP10 and Sienta Hybrid NHP170G built in 2018 — DC-DC converter recall (12 V battery not charged, car may stop)
     make: Toyota
@@ -1452,6 +1860,12 @@ entries:
     files:
       en: toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter.md
       ja: toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter.ja.md
+    signs:
+    - lights: [unnamed]
+      now:
+        en: Do not drive on. Stop in a safe place and call a Toyota dealer or roadside assistance. A new 12 V battery does not repair this fault.
+        ja: 走り続けず、安全な場所に止めて、トヨタの販売店かロードサービスに連絡してください。補機バッテリー（12V）を交換しても、この不具合は直りません。
+      from: notice
   - id: subaru-forester-ske-xv-gte-pcv-valve
     title: Subaru Forester SKE and XV GTE built in 2018 — PCV valve recall (engine burns oil and may stall)
     make: Subaru
@@ -1477,6 +1891,14 @@ entries:
     files:
       en: subaru-forester-ske-xv-gte-pcv-valve.md
       ja: subaru-forester-ske-xv-gte-pcv-valve.ja.md
+    signs:
+    - other:
+      - {en: a lot of white smoke from the exhaust, ja: マフラーから多量の白煙が出る}
+      - {en: stalling, ja: エンスト}
+      now:
+        en: Stop in a safe place, switch the engine off and call a Subaru dealer or roadside assistance. Do not drive on.
+        ja: 安全な場所に止めてエンジンを切り、スバルの販売店かロードサービスに連絡してください。そのまま走り続けないでください。
+      from: notice
   - id: honda-brake-operating-simulator
     title: Honda Fit, Freed, Vezel and Step WGN hybrids, and other models — brake operating simulator, improvement measures (pedal may need more force)
     make: Honda
@@ -1517,6 +1939,15 @@ entries:
     files:
       en: honda-brake-operating-simulator.md
       ja: honda-brake-operating-simulator.ja.md
+    signs:
+    - lights: [unnamed]
+      other:
+      - {en: the brake pedal needs more force than usual, ja: ブレーキペダルがいつもより重い}
+      - {en: the display asks for an inspection, ja: 点検を求める案内が画面に出る}
+      now:
+        en: Keep pressing the pedal firmly, stop in a safe place and switch on the hazard lights. Do not drive on; call a Honda dealer.
+        ja: ペダルをしっかり踏み続けて安全な場所に止め、ハザードランプをつけてください。そのまま走り続けず、ホンダの販売店に電話してください。
+      from: notice
   - id: nissan-serena-c26-hybrid-cvt-belt
     title: Nissan Serena C26 Smart Simple Hybrid (HC26/HFC26) — CVT recall (car may lose drive)
     make: Nissan
@@ -1546,6 +1977,13 @@ entries:
     files:
       en: nissan-serena-c26-hybrid-cvt-belt.md
       ja: nissan-serena-c26-hybrid-cvt-belt.ja.md
+    signs:
+    - other:
+      - {en: the car loses drive on the road, ja: 走行中に車が進まなくなる}
+      now:
+        en: Switch on the hazard lights, let the car roll to the safest place within reach, get everyone out of the traffic and call roadside assistance. Do not keep trying to drive on.
+        ja: ハザードランプをつけ、惰性で行ける範囲の一番安全な場所に止めてください。全員が車の流れから離れて、ロードサービスを呼んでください。何度も走らせようとしないでください。
+      from: project
   - id: nissan-serena-c26-fuel-sensor-pump
     title: Nissan Serena C26 — fuel system recalls (fuel leak, engine may stall in severe cold)
     make: Nissan
@@ -1580,6 +2018,22 @@ entries:
     files:
       en: nissan-serena-c26-fuel-sensor-pump.md
       ja: nissan-serena-c26-fuel-sensor-pump.ja.md
+    signs:
+    - other:
+      - {en: a smell of fuel, ja: 燃料のにおい}
+      now:
+        en: Stop in a safe place, switch the engine off and get everyone out. Keep flames away and call a dealer or roadside assistance. If there is smoke or fire, get away from the car and call 119.
+        ja: 安全な場所に止めてエンジンを切り、全員が降りてください。火気を遠ざけて、販売店かロードサービスに連絡してください。煙や火が出たら、車から離れて119番に通報してください。
+      from: project
+      notices: ['2897', '3476']
+    - lights: [unnamed]
+      other:
+      - {en: the engine runs badly or stops in severe cold, ja: 厳しい寒さでエンジンが不調になる、止まる}
+      now:
+        en: "Have an open recall 3248 or 3476 done before you drive on. If the engine stops on the road: hazard lights on, roll to the safest place, everyone out of the traffic, call roadside assistance."
+        ja: 未実施のリコール3248・3476は、乗る前に修理を受けてください。路上でエンジンが止まったら、ハザードランプをつけて一番安全な場所に止め、全員が車の流れから離れて、ロードサービスを呼んでください。
+      from: notice
+      notices: ['3248', '3476']
   - id: honda-rear-seat-belt-retractor
     title: Honda Step WGN, Fit, Vezel and Civic built in August and September 2019 — rear seat belt recall (belt may not lock)
     make: Honda
@@ -1607,6 +2061,13 @@ entries:
     files:
       en: honda-rear-seat-belt-retractor.md
       ja: honda-rear-seat-belt-retractor.ja.md
+    signs:
+    - other:
+      - {en: a rear seat belt does not lock when you pull it out with a quick jerk, ja: 後席のベルトをさっと引いてもロックしない}
+      now:
+        en: Do not use that seat, and have a Honda dealer check the belt.
+        ja: その席を使わず、ホンダの販売店で点検を受けてください。
+      from: project
   - id: honda-stepwgn-nbox-plus-tailgate-stay
     title: Honda Step WGN (RK and RP) and N-BOX+ — tailgate stays, improvement measures (tailgate may drop suddenly)
     make: Honda
@@ -1638,6 +2099,14 @@ entries:
     files:
       en: honda-stepwgn-nbox-plus-tailgate-stay.md
       ja: honda-stepwgn-nbox-plus-tailgate-stay.ja.md
+    signs:
+    - other:
+      - {en: the tailgate does not stay up by itself, ja: テールゲートが開いたままにならない}
+      - {en: a stay of the tailgate is loose or crooked, ja: テールゲートのステーがぐらつく、曲がって見える}
+      now:
+        en: Do not use the tailgate or stand under it, and have a Honda dealer check it.
+        ja: テールゲートを使わず、下にも立たないでください。ホンダの販売店で点検を受けてください。
+      from: project
   - id: nissan-serena-c26-note-e12-start-button
     title: Nissan Serena C26 and Note E12 built in July to November 2013, and other models — start button recall (engine may stop while driving)
     make: Nissan
@@ -1666,6 +2135,14 @@ entries:
     files:
       en: nissan-serena-c26-note-e12-start-button.md
       ja: nissan-serena-c26-note-e12-start-button.ja.md
+    signs:
+    - other:
+      - {en: the start button feels stiff or comes back slowly, ja: スタートボタンの動きが渋い、戻りが遅い}
+      - {en: the engine stops while driving, ja: 走行中にエンジンが止まる}
+      now:
+        en: "If the button stays in, do not drive; have a dealer check it. If the engine stops on the road: hazard lights on, roll to the safest place, everyone out of the traffic, call roadside assistance."
+        ja: ボタンが戻らなければ、車を走らせず、販売店で点検を受けてください。路上でエンジンが止まったら、ハザードランプをつけて一番安全な場所に止め、全員が車の流れから離れて、ロードサービスを呼んでください。
+      from: project
   - id: honda-stepwgn-freed-brake-master-cylinder
     title: Honda Step WGN RP1–RP4 and Freed GB5/GB6 — brake master cylinder recall (stopping distance may get longer)
     make: Honda
@@ -1693,6 +2170,14 @@ entries:
     files:
       en: honda-stepwgn-freed-brake-master-cylinder.md
       ja: honda-stepwgn-freed-brake-master-cylinder.ja.md
+    signs:
+    - other:
+      - {en: the brake pedal goes down further than usual, ja: ブレーキペダルがいつもより深く入る}
+      - {en: the car slows down less than you expect, ja: 思ったより減速しない}
+      now:
+        en: Keep pressing the pedal firmly, stop in a safe place and switch on the hazard lights. Do not drive on; call a Honda dealer or roadside assistance.
+        ja: しっかり踏み続けて安全な場所に止め、ハザードランプをつけてください。そのまま走らず、ホンダの販売店かロードサービスに連絡してください。
+      from: project
   - id: honda-idcd-first-gear-clutch
     title: Honda Fit, Vezel and Freed hybrids with i-DCD — first gear service campaign and longer clutch warranty (car may not move off)
     make: Honda
@@ -1720,6 +2205,21 @@ entries:
     files:
       en: honda-idcd-first-gear-clutch.md
       ja: honda-idcd-first-gear-clutch.ja.md
+    signs:
+    - lights: [transmission_hot]
+      now:
+        en: Stop in a safe place, switch on the hazard lights and let the gearbox cool with the engine idling until the message goes out. Then have a Honda dealer check the car.
+        ja: 安全な場所に止めてハザードランプをつけ、メッセージが消えるまで、エンジンをかけたまま冷やしてください。その後、ホンダの販売店で点検を受けてください。
+      from: maker
+    - lights: [transmission_check]
+      other:
+      - {en: a flashing warning light, ja: 警告灯の点滅}
+      - {en: the car does not move off, ja: 発進できない}
+      now:
+        en: Have a Honda dealer check the car, even if it drives normally again after a restart.
+        ja: 電源を入れ直して普通に走れても、ホンダの販売店で点検を受けてください。
+      from: notice
+      codes: [GP5, GP6, RU3, RU4]
   - id: toyota-sienta-nhp170g-cowl-louver-water
     title: Toyota Sienta Hybrid NHP170G — cowl louver recalls (engine may break after heavy rain)
     make: Toyota
@@ -1749,6 +2249,13 @@ entries:
     files:
       en: toyota-sienta-nhp170g-cowl-louver-water.md
       ja: toyota-sienta-nhp170g-cowl-louver-water.ja.md
+    signs:
+    - other:
+      - {en: "abnormal noise from the engine, above all after heavy rain", ja: エンジンの異音（とくに激しい雨のあと）}
+      now:
+        en: Stop in a safe place, switch the car off and leave it off, because a hybrid starts its engine by itself. Then call a Toyota dealer or roadside assistance.
+        ja: 安全な場所に止めて電源を切り、入れ直さないでください（電源が入っていると、エンジンが自動でかかります）。トヨタの販売店かロードサービスに連絡してください。
+      from: notice
   - id: subaru-brz-zc6-rear-spoiler-bolts
     title: Subaru BRZ ZC6, Impreza GVB and WRX VAB/VAG — rear spoiler bolt recall (spoiler may come off)
     make: Subaru
@@ -1775,6 +2282,13 @@ entries:
     files:
       en: subaru-brz-zc6-rear-spoiler-bolts.md
       ja: subaru-brz-zc6-rear-spoiler-bolts.ja.md
+    signs:
+    - other:
+      - {en: the rear spoiler moves or rattles, ja: リヤスポイラーが動く、音がする}
+      now:
+        en: Do not drive the car. Call a Subaru dealer.
+        ja: 走らせずに、スバルの販売店へ連絡してください。
+      from: project
   - id: toyota-voxy-noah-esquire-80-fuel-pump
     title: Toyota Voxy, Noah and Esquire 80 series — low-pressure fuel pump recalls (engine may stall while driving)
     make: Toyota
@@ -1807,6 +2321,16 @@ entries:
     files:
       en: toyota-voxy-noah-esquire-80-fuel-pump.md
       ja: toyota-voxy-noah-esquire-80-fuel-pump.ja.md
+    signs:
+    - lights: [engine]
+      other:
+      - {en: hard starting, ja: エンジンがかかりにくい}
+      - {en: poor acceleration, ja: 加速が悪い}
+      - {en: the car fails on the road, ja: 路上で走れなくなる}
+      now:
+        en: Contact a dealer promptly. If the car fails on the road, switch on the hazard lights and stop in a safe place such as the shoulder. On an expressway, everyone waits outside the guardrail.
+        ja: 早めに販売店へ連絡してください。路上で走れなくなったら、ハザードランプをつけ、路肩などの安全な場所に止めてください。高速道路では、全員がガードレールの外側などで待ってください。
+      from: maker
   - id: toyota-voxy-noah-esquire-80-hybrid-pump-front-seats
     title: Toyota Voxy, Noah and Esquire 80 series — hybrid fuel pump and front seat recall (engine may stall, seatback may fall back while driving)
     make: Toyota
@@ -1834,6 +2358,21 @@ entries:
     files:
       en: toyota-voxy-noah-esquire-80-hybrid-pump-front-seats.md
       ja: toyota-voxy-noah-esquire-80-hybrid-pump-front-seats.ja.md
+    signs:
+    - other:
+      - {en: the recliner lever of a front seat does not go back, ja: 前席のリクライニングのレバーが元に戻らない}
+      - {en: the backrest gives way when you lean on it, ja: 寄りかかると背もたれが動く}
+      now:
+        en: Do not drive the car until a dealer has repaired the seat.
+        ja: 販売店が座席を直すまで、車を走らせないでください。
+      from: notice
+    - other:
+      - {en: the engine stalls on the road, ja: 路上でエンストする}
+      now:
+        en: Switch on the hazard lights, stop in a safe place away from the traffic and call a Toyota dealer or roadside assistance.
+        ja: ハザードランプをつけ、車の流れから離れた安全な場所に止めて、トヨタの販売店かロードサービスに連絡してください。
+      from: notice
+      codes: [ZWR80G, ZWR80W]
   - id: toyota-voxy-noah-sienta-prius-airbag-sensors
     title: Toyota Voxy, Noah, Esquire, Sienta and Prius built in 2015 — airbag sensor recalls (airbags may not work properly)
     make: Toyota
@@ -1863,6 +2402,12 @@ entries:
     files:
       en: toyota-voxy-noah-sienta-prius-airbag-sensors.md
       ja: toyota-voxy-noah-sienta-prius-airbag-sensors.ja.md
+    signs:
+    - lights: [airbag]
+      now:
+        en: Have a Toyota dealer check the car at once. Until then, do not count on the airbags.
+        ja: すぐにトヨタの販売店で点検を受けてください。それまでは、エアバッグを当てにしないでください。
+      from: notice
   - id: toyota-aqua-voxy-sienta-hybrid-power-module
     title: Toyota Aqua and Voxy, Noah, Esquire and Sienta hybrids built 2020 to 2021 — power conversion module recall (temporary loss of drive power)
     make: Toyota
@@ -1888,6 +2433,14 @@ entries:
     files:
       en: toyota-aqua-voxy-sienta-hybrid-power-module.md
       ja: toyota-aqua-voxy-sienta-hybrid-power-module.ja.md
+    signs:
+    - lights: [engine]
+      other:
+      - {en: loss of drive power for a short time, ja: 短い間、動力がなくなる}
+      now:
+        en: Switch on the hazard lights, stop in a safe place and call a Toyota dealer, even if the power comes back.
+        ja: ハザードランプをつけて安全な場所に止め、すぐに元に戻っても、トヨタの販売店に連絡してください。
+      from: notice
   - id: toyota-voxy-noah-esquire-80-rear-seat-belts
     title: Toyota Voxy, Noah and Esquire 80 series, petrol cars built in August and September 2019 — rear seat belt recall (belt may not lock)
     make: Toyota
@@ -1912,6 +2465,13 @@ entries:
     files:
       en: toyota-voxy-noah-esquire-80-rear-seat-belts.md
       ja: toyota-voxy-noah-esquire-80-rear-seat-belts.ja.md
+    signs:
+    - other:
+      - {en: a rear seat belt does not lock when you pull it out with a quick jerk, ja: 後席のベルトをさっと引いてもロックしない}
+      now:
+        en: Do not use that seat, and have a Toyota dealer check the belt.
+        ja: その席を使わず、トヨタの販売店で点検を受けてください。
+      from: project
   - id: nissan-serena-c26-power-distributor
     title: Nissan Serena C26 without Smart Simple Hybrid — power distributor recalls (short circuit, fire risk)
     make: Nissan
@@ -1940,3 +2500,11 @@ entries:
     files:
       en: nissan-serena-c26-power-distributor.md
       ja: nissan-serena-c26-power-distributor.ja.md
+    signs:
+    - other:
+      - {en: a burning smell, ja: 焦げたにおい}
+      - {en: smoke, ja: 煙}
+      now:
+        en: Stop in a safe place, switch the engine off, get everyone out and away from the car, and call the fire service (119). Do not open the bonnet.
+        ja: 安全な場所に止めてエンジンを切り、全員が車から離れて、119番に通報してください。ボンネットは開けないでください。
+      from: project

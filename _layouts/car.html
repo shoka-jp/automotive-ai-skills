@@ -15,7 +15,12 @@ _data/cars.json from the reviewed entries and profiles; the words are in _data/c
 </script>
 <p class="car-crumbs"><a href="{{ t.index_url | relative_url }}">{{ t.index }}</a> › {{ car.maker[lang] | escape }}</p>
 <h1>{{ page.title | escape | replace: '/', '/<wbr>' }}</h1>
-<p>{% if car.filed %}{{ t.lead }}{% else %}{{ t.lead_none }}{% endif %}</p>
+{%- unless car.filed %}
+<p>{{ t.lead_none }}</p>
+{%- endunless %}
+{%- if car.line %}
+<p class="car-strange"><a href="#signs"><strong>{{ t.signs.line }}</strong> {{ car.line[lang] | slice: 0 | upcase | escape }}{{ car.line[lang] | slice: 1, 200 | escape }}&nbsp;↓</a></p>
+{%- endif %}
 {%- assign steps = t.steps -%}{%- assign lookup = site.data.recall_lookups.makers[car.maker.en] -%}
 {%- if lang == 'ja' -%}{%- assign gap = '' -%}{%- assign since = lookup.done_since | date: '%Y年%-m月' -%}{%- assign done = lookup.done -%}
 {%- else -%}{%- assign gap = ' ' -%}{%- assign since = lookup.done_since | date: '%B %Y' -%}
@@ -49,18 +54,25 @@ _data/cars.json from the reviewed entries and profiles; the words are in _data/c
 <p><a class="btn btn-primary" href="{{ t.builder | relative_url }}?vehicle={{ page.car }}&amp;task=buy&amp;market=Japan">{{ t.brief }}&nbsp;→</a></p>
 {%- assign codes = '' | split: '' -%}{%- for row in car.codes -%}{%- assign codes = codes | concat: row.codes -%}{%- endfor -%}{%- assign codes = codes | uniq %}
 {%- if codes.size > 1 %}
-<p class="car-codes">{{ t.brief_code }}<br>
-{%- for code in codes %} <a class="code" href="{{ t.builder | relative_url }}?vehicle={{ page.car }}&amp;task=buy&amp;market=Japan#code={{ code }}">{{ code }}</a>{% endfor %}</p>
+<p><a href="#codes">{{ t.brief_code }}&nbsp;↓</a></p>
 {%- endif %}
 {%- if steps.abroad %}
 <p class="car-abroad">{{ steps.abroad_text }} <a href="{{ steps.abroad_url | relative_url }}">{{ steps.abroad }}&nbsp;→</a></p>
 {%- endif %}
 </section>
-<section class="car-box car-official" aria-label="{{ t.official | escape }}">
-  <h2>{{ t.official }}</h2>
+{% include car-signs.html car=car t=t lang=lang %}
+<section class="car-box car-codes" id="codes" aria-label="{{ t.codes | escape }}">
+  <h2>{{ t.codes }}</h2>
+  <p>{{ t.codes_text }}</p>
   <ul>
     {%- for row in car.codes %}
-    <li>{% for code in row.codes %}<a class="code" href="{{ cars.official | escape }}{{ code }}">{{ code }}</a> {% endfor %}<span>{% if row.version %}{{ t.versions[row.version] }}{{ t.joiner }}{% endif %}{% include car-years.html years=row.years t=t %}</span></li>
+    {%- capture years %}{% include car-years.html years=row.years t=t %}{% endcapture %}
+    <li>{{ years | capitalize }}{% if row.version %}{{ t.joiner }}{{ t.versions[row.version] }}{% endif %}
+      {%- for code in row.codes %}
+      <p><strong class="code">{{ code }}</strong>
+        {%- if codes.size > 1 %} <a href="{{ t.builder | relative_url }}?vehicle={{ page.car }}&amp;task=buy&amp;market=Japan#code={{ code }}" aria-label="{{ code }}{{ t.colon }}{{ t.code_brief }}">{{ t.code_brief }}</a>{% endif %} <a href="{{ cars.official | escape }}{{ code }}" aria-label="{{ code }}{{ t.colon }}{{ t.code_official }}">{{ t.code_official }}</a></p>
+      {%- endfor %}
+    </li>
     {%- endfor %}
   </ul>
   <p>{{ t.years_text }}</p>
@@ -68,8 +80,8 @@ _data/cars.json from the reviewed entries and profiles; the words are in _data/c
 </section>
 
 <h2>{% if car.filed %}{{ t.notices }}{% else %}{{ t.notices_none }}{% endif %}</h2>
-{%- if car.filed and car.items.size > 1 %}
-<p class="car-note">{% if car.unnumbered %}{{ t.order_unnumbered }}{% else %}{{ t.order }}{% endif %}</p>
+{%- if car.filed %}
+<p class="car-note">{{ t.lead }}{% if car.items.size > 1 %}{{ gap }}{% if car.unnumbered %}{{ t.order_unnumbered }}{% else %}{{ t.order }}{% endif %}{% endif %}</p>
 {%- endif %}
 <ol class="car-notices">
   {%- for item in car.items %}

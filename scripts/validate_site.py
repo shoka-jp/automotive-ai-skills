@@ -9,6 +9,7 @@ import json
 import re
 import sys
 from collections import Counter
+from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urljoin, urlsplit
@@ -121,6 +122,36 @@ def question_problems(path, source):
     return problems
 
 
+def plain_text(source):
+    return ' '.join(unescape(re.sub(r'<[^>]+>', '', source)).split())
+
+
+def sign_problem(page, car, entries, lang):
+    """The first thing that is missing where the page of a car lists its signs. A template that asks for a wrong field leaves an empty
+    heading behind and no error. The search goes on behind each find, so it also sees the order: the names of the signs, then what
+    to do now, and only then the notices with their codes."""
+    section = re.search(r'<section [^>]*id="signs".*?</section>', page.source, re.S)
+    if not section:
+        return 'the section of the signs is missing'
+    text, place = plain_text(section[0]).lower(), 0
+    for block in car['signs']:
+        sign = entries[block[0]['entry']]['signs'][block[0]['sign']][lang]
+        notices = [word for item in block for word in (*item['numbers'], *(code for row in item['rows'] for code in row['codes']))]
+        for words in [*(name['name'] for name in sign['names']), sign['now'], *notices]:
+            place = text.find(' '.join(words.split()).lower(), place) + 1
+            if not place:
+                return f'the section of the signs lacks {words}, or has it in the wrong place'
+        for item in block:
+            if 'elsewhere' not in item and f'href="#{item["entry"]}"' not in section[0]:
+                return f'the section of the signs has no link to {item["entry"]}'
+    top = plain_text(page.source.partition('<a href="#signs">')[2].partition('</a>')[0]).lower()
+    if car['signs'] and ' '.join(car['line'][lang].split()).lower() not in top:
+        return 'the line at the top does not name the signs'
+    if top and not car['signs']:
+        return 'a line at the top leads to signs that the car does not have'
+    return None
+
+
 def car_problems(pages, data):
     """Each car in _data/cars.json has a complete page in both languages, and the lists and its entries lead there."""
     problems = []
@@ -147,6 +178,8 @@ def car_problems(pages, data):
             need(path, 'no link to the builder with this car', builder in page.hrefs)
             chosen, own = {href for href in page.hrefs if '#code=' in href}, {f'{builder}#code={code}' for code in codes} if len(codes) > 1 else set()
             need(path, 'the links to the builder for one model code differ from the codes of the car', chosen == own)
+            signs = sign_problem(page, car, data['entries'], lang)
+            need(path, signs, not signs)
             for source in (*lists, *entries.values()):  # the lists in cars/ have the whole address, because GitHub shows them too
                 need(source, f'no link to {path}', source in pages and not {BASE + path, ORIGIN + BASE + path}.isdisjoint(pages[source].hrefs))
     return problems

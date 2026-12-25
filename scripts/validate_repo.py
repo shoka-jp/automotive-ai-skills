@@ -33,7 +33,8 @@ Checks:
      in data/known-issues/README.md and README.ja.md, the numbers on the quality page
      (docs/quality*.md), the table of the makers' recall lookups (docs/recall-lookups*.md) and
      _data/page_languages.json. The builder also stops at a mistake in the data, for example in
-     _data/recall_lookups.yml or a profile without a lookup
+     _data/recall_lookups.yml, a profile without a lookup, or signs in index.yaml that the
+     texts of the entry do not have
   10. no front matter default in _config.yml has a wildcard in its path, because Jekyll 3
       then needs minutes to build the site
   11. no file has marks of a merge conflict

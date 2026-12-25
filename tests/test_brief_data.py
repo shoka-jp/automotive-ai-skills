@@ -386,6 +386,9 @@ class Mistakes(unittest.TestCase):
                 (entry, lambda row: row.update(last_verified='2026-13-01'), self.key + ': last_verified .*2026-13-01'),
                 (entry, lambda row: row.pop('source_urls'), self.key + ': needs reviewed sources'),
                 (entry, lambda row: row['campaign_ids'].append('5423'), self.key + ': campaign_ids has a number twice'),
+                # What a driver can notice is part of every reviewed entry (tests/test_signs.py), and [] says that there is no sign.
+                (entry, lambda row: row.pop('signs'), self.key + ': signs is missing: what a driver can notice .*, or .. if'),
+                (entry, lambda row: row.update(signs=[]), self.key + r': \S+\.md does not say that the cited pages name no sign'),
                 # The tables on GitHub go by this field, and a typo would open a table for a maker that does not exist.
                 (entry, lambda row: row.update(make='Hondaa'), self.key + ': make names the makers of its cars, but Honda .fit-gk-gp. is not in Hondaa'),
                 (entry, lambda row: row.update(make='Honda / Hondaa'), self.key + ': make names Hondaa, but _data/recall_lookups.yml has no such maker'),
@@ -420,6 +423,8 @@ class Mistakes(unittest.TestCase):
                 (entry, lambda row: row.update(source_urls=row['source_urls'][0]), self.key + ": source_urls needs a list, not 'https://"),
                 (entry, lambda row: row.update(filled=row.pop('filed')), self.key + ': filled is not one of the fields id, title, .*filed'),
                 (entry, lambda row: row.pop('id'), r'index\.yaml: entries \d+: id is missing'),
+                (entry, lambda row: row['signs'][0]['now'].pop('ja'), self.key + ': signs 1: now: ja is missing'),
+                (entry, lambda row: row['signs'][0].update(light=['engine']), self.key + ': signs 1: light is not one of the fields lights, other, now'),
                 (profile, lambda row: row['label'].update(ja=' '), 'fit-gk-gp: label: ja is empty'),
                 (profile, lambda row: row.update(entry_ids=[]), 'fit-gk-gp: entry_ids is empty'),
                 (profile, lambda row: row['variants'][1].update(years=['2013', 2016]), "fit-gk-gp: variants 2: years 1 needs a whole number.*, not '2013'"),

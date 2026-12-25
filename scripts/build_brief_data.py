@@ -3,7 +3,7 @@
 
 - assets/data/vehicle-brief.json, the bundle for the browser and the CLI
 - the page of each car, and the list of the cars in cars/README.md and README.ja.md: cars/ and _data/cars.json
-  (scripts/build_car_pages.py)
+  (scripts/build_car_pages.py; what a driver can notice comes from scripts/build_signs.py)
 - the tables by maker in data/known-issues/README.md and README.ja.md, and the numbers on the quality pages
   (scripts/build_entry_lists.py)
 - the table of the makers' recall lookups in docs/recall-lookups*.md (scripts/build_recall_lookups.py)
@@ -25,25 +25,28 @@ import build_car_pages
 import build_entry_lists
 import build_page_languages
 import build_recall_lookups
+import build_signs
 
 ROOT = Path(__file__).resolve().parents[1]
 BUNDLE = 'assets/data/vehicle-brief.json'
 LANGUAGES = '_data/page_languages.json'
 KINDS = ('recall', 'improvement_measure', 'service_campaign', 'warranty_extension', 'manufacturer_specification')
-# The fields of the three files in data/. A question mark stands behind one that can be left out; only `list` and `dict` can be
+# The fields of the four files in data/. A question mark stands behind one that can be left out; only `list` and `dict` can be
 # empty. A misspelled name must not pass: without its entry_windows, a recall would count for every code and build year.
-BOTH = {'en': str, 'ja': str}
+BOTH = build_signs.BOTH
 WINDOW = {'code': str, 'years': [int]}
 ROW = {**WINDOW, 'spare?': bool}  # of entry_windows
 FORMS = {
     'known-issues/index.yaml': {'schema_version': int, 'entries': [{
         'id': str, 'title': str, 'make': str, 'platform': str, 'models': str, 'years': (str, int), 'severity': str, 'tags': [str], 'files': BOTH,
-        'markets?': [str], 'evidence_type?': str, 'campaign_ids?': list, 'filed?': dict, 'source_urls?': [str], 'last_verified?': (str, datetime.date)}]},
+        'markets?': [str], 'evidence_type?': str, 'campaign_ids?': list, 'filed?': dict, 'source_urls?': [str], 'last_verified?': (str, datetime.date),
+        'signs?': list}]},
     'vehicle-profiles.yaml': {'schema_version': int, 'former_ids?': dict, 'profiles': [{
         'id': str, 'label': BOTH, 'aliases': [str], 'market': str, 'variants': [{**WINDOW, 'version?': str}], 'entry_ids': [str],
         'entry_windows?': dict, 'sisters?': [str], 'not?': [str]}]},
     'brief-workflows.yaml': {'schema_version': int, 'workflows': [{
         'id': str, 'skill': str, 'guide?': str, 'label': BOTH, 'request': BOTH, 'checks': {'en': [str], 'ja': [str]}, 'electric?': {'en': [str], 'ja': [str]}}]},
+    'warning-lights.yaml': {'schema_version': int, 'lights': [{'id': str, 'name': BOTH, 'hint?': BOTH, 'in_text?': {'en?': [str], 'ja?': [str]}}]},
 }
 NEEDS = {str: 'a text (in quotes if it looks like a number)', int: 'a whole number (without quotes)', bool: 'true or false', list: 'a list', dict: 'fields with names'}
 
@@ -215,10 +218,11 @@ def build():
     cars = read_data('vehicle-profiles.yaml')
     profiles = cars['profiles']
     workflows = read_data('brief-workflows.yaml')['workflows']
+    lights = read_data('warning-lights.yaml')['lights']
     lookups = build_recall_lookups.load()
     problems = build_recall_lookups.problems(lookups, profiles)
     assert not problems, '_data/recall_lookups.yml: ' + '; '.join(problems)
-    entries = {}
+    entries, signs = {}, {}
     for profile in profiles:
         pid = profile['id']
         assert profile['market'] == 'Japan', f"{pid}: market is Japan, not {profile['market']}"
@@ -249,11 +253,12 @@ def build():
             # scripts/validate_repo.py compares these dates with the texts and the stored facts of the sources.
             item['filed'] = {str(number): str(date) for number, date in (row.get('filed') or {}).items()}
             assert set(item['filed']) == set(numbers), f'{key}: filed needs the filing date of each notice'
-            item['localized'] = {}
+            item['localized'], texts = {}, {}
             for lang, scope, issue, buyer in [('en', 'Scope', 'The issue', 'Buyer checklist'),
                                             ('ja', '対象範囲', '問題の内容', '購入検討者向けチェックリスト')]:
                 path = ROOT / 'data/known-issues' / row['files'][lang]
                 content = path.read_text(encoding='utf-8')
+                texts[lang] = re.sub(r'^```.*?^```$', '', content, flags=re.M | re.S)  # without the example question
                 check_heading(content.split('\n')[0], [lookups['makers'][name]['ja'] if lang == 'ja' else name for name in row['make'].split(' / ')], path.name)
                 for url in row['source_urls']:
                     assert '](' + url + ')' in content, f'{path.name}: missing source {url}'
@@ -270,6 +275,11 @@ def build():
                 if advice := build_car_pages.for_card(item, lang, about):
                     item['localized'][lang]['advice'] = advice
             entries[key] = item
+            assert 'signs' in row, f'{key}: signs is missing: what a driver can notice and has to do then, or [] if the text says that there is no sign'
+            if row['signs']:
+                check_form(row['signs'], [build_signs.SIGN], f'{key}: signs')
+            build_signs.check(key, row, texts, lights, {variant['code'] for p in profiles if key in p['entry_ids'] for variant in p['variants']})
+            signs[key] = [build_signs.for_page(sign, lights) for sign in row['signs']]
     # The checks above reach an entry through the profiles of its cars, and evidence_type puts it into the list of reviewed entries.
     for key, row in index.items():
         assert key in entries or not row.get('evidence_type'), (
@@ -283,13 +293,14 @@ def build():
     bundle = {'schema_version': 1, 'library_entry_count': len(rows), 'former_ids': cars.get('former_ids') or {}, 'profiles': [bundle_windows(p) for p in profiles],
               'workflows': [{**w, 'guide': guide(w['guide'], w['id'])} if 'guide' in w else w for w in workflows], 'recall_lookups': lookups, 'entries': entries}
     # The list of the checklist tool has the makers in the same order as the list of the pages.
-    return {**bundle, 'makers': build_car_pages.car_data(bundle)['makers']}
+    return {**bundle, 'makers': build_car_pages.car_data(bundle)['makers'], 'signs': {'lights': [light['id'] for light in lights], 'entries': signs}}
 
 
 def files(data, root=ROOT):
     """{path: text} of the generated files, and {path: None} for one that has to go. _data/page_languages.json is not
     here, because it lists the pages that exist when these files are written."""
-    bundle = json.dumps(data, ensure_ascii=False, indent=2) + '\n'
+    # The checklist tool does not show the signs, so every phone would load them for nothing.
+    bundle = json.dumps({name: part for name, part in data.items() if name != 'signs'}, ensure_ascii=False, indent=2) + '\n'
     return {BUNDLE: bundle, **build_car_pages.files(data, root), **build_entry_lists.files(data, root), **build_recall_lookups.files(root)}
 
 

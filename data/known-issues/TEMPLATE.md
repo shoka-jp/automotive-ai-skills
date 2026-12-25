@@ -19,6 +19,7 @@
 - <observable symptom 1 — what you hear/see/measure, and under what conditions>
 - <observable symptom 2>
 - <what a scan tool or inspection shows, if applicable>
+- <recall or another notice: which signs it names, each warning light by its name, or that it names none; and what to do now, with your own advice marked as such. A reviewed entry has the same in a few words under `signs` in index.yaml, for the page of the car>
 
 ## Severity
 
