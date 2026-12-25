@@ -16,7 +16,7 @@ The engine can stall while driving, because the impeller in the fuel pump can de
 ## Symptoms an owner can detect
 
 - Honda lists difficult starting, poor acceleration, vibration and stalling as reasons to contact a dealer.
-- These symptoms alone do not identify the failed component. Do not keep driving to reproduce stalling; seek professional help.
+- These symptoms alone do not identify the failed component. This project's advice: if one of them appears while you are driving, stop in a safe place and call a Honda dealer. Do not keep driving to see whether it happens again.
 
 ## Severity
 

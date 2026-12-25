@@ -16,7 +16,7 @@ In the worst case the motor stops while driving and the vehicle cannot be driven
 ## Symptoms an owner can detect
 
 - The notices describe the motor stopping while driving. Other symptoms are not described in the cited notices; do not attribute a warning light to this recall without a dealer inspection.
-- If the vehicle loses drive, stop somewhere safe and seek professional help.
+- This project's advice: if the car loses drive, stop somewhere safe and call a Nissan dealer or roadside assistance.
 
 ## Severity
 

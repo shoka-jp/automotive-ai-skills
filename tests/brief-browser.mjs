@@ -492,7 +492,8 @@ try {
       // The link for one model code opens the shorter list for this code, and the address does not keep it.
       const all = await visit.locator('#overview li').count();
       await visit.goto(base + `cars/voxy-noah-esquire-80${ja ? '.ja' : ''}.html`);
-      await visit.locator('.car-codes a', { hasText: 'ZWR80W' }).tap();
+      await visit.locator('.car-lookup a[href="#codes"]').tap();
+      await visit.getByRole('link', { name: ja ? 'ZWR80W：チェックリスト' : 'ZWR80W: Checklist', exact: true }).tap();
       await title.waitFor({ state: 'visible' });
       assert.deepEqual([await visit.locator('#code').inputValue(), new URL(visit.url()).hash], ['ZWR80W', '']);
       const own = await visit.locator('#overview li').count();
@@ -1084,19 +1085,34 @@ try {
       assert.deepEqual(Object.keys(words.delays).filter(key => said.includes(words.delays[key])), delay ? [delay] : [], `${link}: how long ${done} can take, as far as the maker says it`);
       // The second step has the link and phone number of the brief (_includes/recall-lookup.html and recallLookup() in brief-core.js).
       const { links: [lookup], phone } = makeBrief(data, { vehicle, market: 'Japan', task: 'buy', lang }).lookup;
-      const second = await steps.nth(1).locator('a').evaluateAll(list => list.map(a => [a.textContent.replace(/\s+/g, ' ').trim(), a.getAttribute('href')]));
+      const second = await steps.nth(1).locator('a:not([href="#notices"])').evaluateAll(list => list.map(a => [a.textContent.replace(/\s+/g, ' ').trim(), a.getAttribute('href')]));
       assert.deepEqual(second.slice(0, -1), [[lookup.label, lookup.url], ...(phone ? [[phone.number, `tel:${phone.number.replaceAll('-', '')}`]] : [])], link);
       if (phone) assert.ok((await text(steps.nth(1).locator('p'))).includes(words.phone + phone.number), link);
+      // Where the numbers do not stand in the step, it leads to their list, which begins behind the signs.
+      assert.deepEqual([await steps.nth(1).locator('a[href="#notices"]').count(), await page.locator('h2#notices').count()], [numbers.length > 6 ? 1 : 0, 1], link);
       assert.equal(second.at(-1)[0], words.answer);
       assert.match(second.at(-1)[1], new RegExp(`/docs/recall-lookups${lang === 'ja' ? '\\.ja' : ''}\\.html#`), 'what an answer means stands on one page only');
       const button = await steps.nth(1).locator('.car-button').boundingBox();
       assert.ok(button.y + button.height <= 844, `${link}: the lookup is on the first screen of a phone`);
+      // For an owner whose car behaves strangely, one line leads to the signs. On a small phone it stands there together with the first step.
+      await page.setViewportSize({ width: 360, height: 640 });
+      const { signs } = carPages.cars[vehicle], strange = page.locator('.car-strange a[href="#signs"]');
+      assert.equal(await strange.count(), signs.length ? 1 : 0, link);
+      for (const node of [strange, box.locator('h2'), steps.first().locator('strong').first()]) if (await node.count()) {
+        const { y, height } = await node.boundingBox();
+        assert.ok(y + height <= 640, `${link}: “${await node.textContent()}” ends at ${y + height} px`);
+      }
+      assert.equal(await page.locator('#signs h3').count(), signs.length, link);
+      // Before any sign: 119 for smoke, fire or a leak, and the page for a stopped car for whoever stands beside the road.
+      assert.deepEqual(await page.locator('#signs h2 + p a').evaluateAll(links => links.map(a => a.getAttribute('href'))), ['tel:119', `/automotive-ai-skills/docs/car-stopped${lang === 'ja' ? '.ja' : ''}.html`], link);
+      await page.setViewportSize({ width: 390, height: 844 });
       assert.equal(await box.locator(':scope > ol + p > .btn-primary').count(), 1, 'the checklist comes after the steps');
-      // Below it the same checklist for one model code, unless the car has only one.
+      // One list has each model code once: its checklist, unless the car has only one code, and the list of the transport ministry.
       const codes = [...new Set(carPages.cars[vehicle].codes.flatMap(row => row.codes))];
-      assert.deepEqual(await box.locator('.car-codes a').evaluateAll(list => list.map(a => [a.textContent, a.getAttribute('href').split('/').pop()])),
-        codes.length > 1 ? codes.map(code => [code, `vehicle-brief${suffix}?vehicle=${vehicle}&task=buy&market=Japan#code=${code}`]) : [], link);
-      assert.deepEqual(await page.locator('.car-lookup, .car-notices').evaluateAll(nodes => nodes.map(node => node.className.split(' ').pop())), ['car-lookup', 'car-notices'], 'the lookup comes first');
+      assert.equal(await box.locator('a[href="#codes"]').count(), codes.length > 1 ? 1 : 0, link);
+      assert.deepEqual(await page.locator('#codes li p').evaluateAll(list => list.map(p => [p.querySelector('.code').textContent, ...[...p.querySelectorAll('a')].map(a => a.getAttribute('href').replace('/automotive-ai-skills/tools/', ''))])),
+        codes.map(code => [code, ...(codes.length > 1 ? [`vehicle-brief${suffix}?vehicle=${vehicle}&task=buy&market=Japan#code=${code}`] : []), carPages.official + code]), link);
+      assert.deepEqual(await page.locator('.car-box, .car-notices').evaluateAll(nodes => nodes.map(node => node.className.split(' ').pop())), ['car-lookup', 'car-signs', 'car-codes', 'car-notices'], 'the lookup comes first');
       // A card has the line "What to check" only if its notice needs more than the box at the top, and always the link to the entry.
       const [first, full] = lang === 'ja' ? ['確かめること：', '資料の全文 →'] : ['What to check: ', 'Full reference →'];
       const rest = carPages.cars[vehicle].items.map(({ entry }) => carPages.entries[entry][lang].check);
@@ -1109,13 +1125,21 @@ try {
       await page.goto(`${base}cars/${vehicle}${suffix}`);
       await page.screenshot({ path: `browser-artifacts/car-page-${vehicle}-${lang}-390.png`, fullPage: true });
       const cards = await page.locator('.car-notices > li').evaluateAll(list => list.map(li => li.id));
+      // From the line at the top to the signs, and from a sign to the card of its notice.
+      const { signs } = carPages.cars[vehicle], shown = async selector => { await still(page); const { y } = await page.locator(selector).boundingBox(); return y >= -1 && y < 200; };
+      await page.locator('.car-strange a').click();
+      assert.ok(await shown('#signs h2'), vehicle);
+      const sign = signs.findIndex(([first]) => !first.elsewhere);
+      await page.locator('#signs > ul > li').nth(sign).locator('a').first().click();
+      assert.ok(await shown(`#${signs[sign][0].entry} h3`), vehicle);
+      await enlarged(`${vehicle}, ${lang}`);
       // On paper: dark letters also from a dark screen, no menu, and the addresses of the page and of the lookup, because nobody can press there.
       await page.emulateMedia({ colorScheme: 'dark' });
       await page.reload();
       await page.emulateMedia({ media: 'print' });
       await page.setViewportSize({ width: 718, height: 1000 }); // A4 without its margins
       assert.deepEqual(await page.locator('body').evaluate(node => [getComputedStyle(node).color, getComputedStyle(node).backgroundColor]), ['rgb(26, 32, 40)', 'rgb(255, 255, 255)']);
-      for (const useless of ['.shell-header', '.doc-langs', 'main .btn', '.shell-footer']) assert.equal(await page.locator(useless).first().isVisible(), false, useless);
+      for (const useless of ['.shell-header', '.doc-langs', 'main .btn', '.car-strange', '.shell-footer']) assert.equal(await page.locator(useless).first().isVisible(), false, useless);
       const added = (selector, part) => page.locator(selector).evaluate((node, part) => getComputedStyle(node, part).content, part);
       assert.deepEqual([await page.locator('.doc-path').isVisible(), await added('.doc-path', '::before'), await page.locator('.doc-path').textContent()],
         [true, '"https://shoka-jp.github.io/automotive-ai-skills"', `/cars/${vehicle}${suffix}`]);

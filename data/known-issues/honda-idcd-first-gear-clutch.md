@@ -23,7 +23,7 @@ Not confirmed: owners also write about shaking that stays after new programs, an
 
 ## Symptoms an owner can detect
 
-- "トランスミッション点検" (check the transmission) together with a flashing warning light can mean that a gear did not engage. Have a Honda dealer check the car, even if it drives normally again after a restart. This is this project's advice.
+- "トランスミッション点検" (check the transmission) together with a flashing warning light can mean that a gear did not engage. Stop in a safe place, call a Honda dealer and have the car checked, even if it drives normally again after a restart. This is this project's advice.
 - "トランスミッション高温" (transmission hot) means that the clutch is too hot. Honda asks the driver to stop in a safe place, switch on the hazard lights and let the gearbox cool with the engine idling until the message goes out. After that, a Honda dealer should check the car.
 - Honda's request to every owner of an i-DCD car: in slow traffic uphill, do not creep along with the accelerator, and do not hold the car on the slope with it. Stop with the brake, or drive a little faster.
 - No warning light and a smooth test drive do not show that the new program was installed.

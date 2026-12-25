@@ -191,8 +191,8 @@ test('the related cars are other generations and the same car under another badg
   for (const [a, b] of [['aqua', 'sienta-170'], ['spacia-mk53s', 'hustler-mr52s'], ['cx5', 'cx7-er3p'], ['nbox', 'nwgn-jh'], ['fit-gk-gp', 'freed-gb'], ['rx8-se3p', 'cx7-er3p']]) assert.ok(!related(a).includes(b), `${a} ${b}`);
   for (const id of Object.keys(pages.cars)) for (const other of related(id)) assert.ok(related(other).includes(id), `${id} ${other}`);
 });
-test('the Python tests of the car pages pass', t => {
-  const run = python => spawnSync(python, ['-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_car_pages.py'], { cwd: new URL('..', import.meta.url), encoding: 'utf8' });
+for (const file of ['test_car_pages.py', 'test_signs.py']) test(`the Python tests of the car pages pass: ${file}`, t => {
+  const run = python => spawnSync(python, ['-m', 'unittest', 'discover', '-s', 'tests', '-p', file], { cwd: new URL('..', import.meta.url), encoding: 'utf8' });
   const result = ['python3', 'python'].map(run).find(r => !r.error);
   if (!result) return t.skip('Python is not installed');
   assert.equal(result.status, 0, result.stderr);

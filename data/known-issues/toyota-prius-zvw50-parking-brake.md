@@ -16,7 +16,7 @@ The parking brake may stop working, because vibration can detach its inadequatel
 ## Symptoms an owner can detect
 
 - A reported failure of the parking brake to hold warrants professional inspection; a vehicle sitting still once does not prove the remedy was completed.
-- Do not test for rollaway on a slope. If parking security is uncertain, obtain professional assistance rather than deliberately reproducing the fault.
+- This project's advice: if the parking brake does not hold the car, or if you are not sure of it, park on level ground and always put the car in P. Do not try on a slope whether it rolls away; have a professional check it instead.
 
 ## Severity
 

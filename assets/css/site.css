@@ -599,8 +599,12 @@ a:hover { color: var(--blue-deep); }
 .car-box a { display: inline-block; } /* in one piece, as long as it fits */
 .car-box a[href^="tel:"] { padding: 0.25rem 0; }
 .car-box ul { list-style: none; margin: 0.3rem 0 0; padding: 0; }
-.car-button, .car-official .code, .car-codes .code { font-weight: 600; padding: 0.3rem 0.6rem; border: 1px solid var(--blue); border-radius: 4px; text-decoration: none; }
-.car-button:hover, .car-official .code:hover, .car-codes .code:hover { background: var(--card-hover); border-color: var(--orange); }
+.car-button { font-weight: 600; padding: 0.3rem 0.6rem; border: 1px solid var(--blue); border-radius: 4px; text-decoration: none; }
+.car-button:hover { background: var(--card-hover); border-color: var(--orange); }
+/* For an owner whose car behaves strangely: on the first screen of a phone, without taking the place of the four steps. In the section to which
+   it leads, whoever stands beside the road is sent on first. */
+.doc .car-strange, .doc .car-stopped { margin: 0.4rem 0 0; padding-left: 0.7rem; border-left: 4px solid var(--orange); font-size: 0.875rem; line-height: 1.55; }
+.doc .car-stopped { font-weight: 600; color: var(--ink); }
 .car-steps { margin: 0.5rem 0 0; padding: 0 0 0 1.4rem; }
 .car-steps li { margin: 0 0 0.6rem; }
 .car-steps li p { margin: 0.35rem 0 0; }
@@ -609,11 +613,21 @@ a:hover { color: var(--blue-deep); }
 .car-steps .car-numbers { display: block; } /* to be compared with the answer of the lookup */
 .doc .car-steps .car-say { padding-left: 0.7rem; border-left: 3px solid var(--blue); font-size: 1.15rem; font-weight: 700; color: var(--ink); } /* to be shown to the seller */
 .car-box span[lang] { white-space: nowrap; }
-.car-official .code, .car-codes .code { font-family: var(--mono); }
-.car-codes .code { margin: 0.35rem 0.25rem 0 0; }
-.car-official ul { margin: 0.6rem 0 0; }
-.car-official li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 0 0 0.5rem; }
-.car-official li span { font-size: 0.95rem; }
+/* By sign: what one sees or hears, what to do now, and which recall it can be. */
+.doc .car-signs h3 { margin: 0; font-family: var(--body); font-size: 1rem; line-height: 1.45; letter-spacing: 0; }
+.car-signs h3 span { font-weight: 400; }
+.car-signs h3 + .car-note { margin: 0; }
+.car-signs li { margin: 0.8rem 0 0; padding: 0.7rem 0 0; border-top: 1px solid var(--rule); }
+.car-signs li p { margin: 0.35rem 0 0; }
+.car-signs p a, .car-steps a[href="#notices"] { display: inline; } /* a quotation mark, a colon or a full stop stays beside it */
+.car-signs .car-points { margin: 0.9rem 0 0; padding: 0.4rem 0 0 1.1rem; border-top: 1px solid var(--rule); list-style: disc; }
+.car-signs .car-points li { margin: 0.4rem 0 0; padding: 0; border: 0; }
+.doc .car-signs .car-say { padding-left: 0.7rem; border-left: 3px solid var(--blue); font-size: 1rem; font-weight: 700; color: var(--ink); }
+/* One line for each model code: the checklist for it and the ministry's list. */
+.car-codes li { margin: 0.6rem 0 0; }
+.car-codes li p { display: flex; flex-wrap: wrap; gap: 0 1.2rem; margin: 0; }
+.car-codes li p > * { padding: 0.25rem 0; }
+.car-codes .code { min-width: 4.5em; font-family: var(--mono); }
 .doc .car-box + h2 { margin: 1.3rem 0 0.5rem; }
 .doc h2 + .car-note { margin: 0 0 0.7rem; }
 .car-list a { display: inline-block; max-width: 100%; margin: -0.45rem 0; padding: 0.45rem 0; } /* fills its line for the finger */
@@ -628,14 +642,16 @@ a:hover { color: var(--blue-deep); }
 @media print {
   :root { --paper: #fff; --paper-raised: #fff; }
   body { transition: none; } /* otherwise the paper can get the dark theme on its way out */
-  .shell-header, .docbar .doc-tag, .docbar .doc-langs, .doc .btn, .landing .btn, .shell-footer { display: none; }
+  .shell-header, .docbar .doc-tag, .docbar .doc-langs, .doc .btn, .landing .btn, .car-strange, .shell-footer { display: none; }
   .docbar { border: 0; }
   .docbar .doc-path::before { content: "https://shoka-jp.github.io/automotive-ai-skills"; }
   .doc { max-width: none; padding-top: 0.5rem; }
   .doc h1, .doc h2, .doc h3 { break-after: avoid; }
   .doc th { background: none; color: var(--ink); }
-  .car-notices > li, .doc tr { break-inside: avoid; }
+  .car-notices > li, .car-signs li p, .doc tr { break-inside: avoid; }
+  .car-signs h3 + .car-note { break-after: avoid; }
   .car-button::after { content: " " attr(href); font-weight: 400; overflow-wrap: anywhere; }
+  .car-stopped a[href^="/"]::after { content: " https://shoka-jp.github.io" attr(href); font-weight: 400; overflow-wrap: anywhere; }
   /* One sheet of A4 for the glove box, with lines for a pen. What helps nobody on paper stays on the page, whose address stands at the top: the
      sources, which are links, and the words about printing and about the English page. */
   .doc.urgent h2:last-of-type, .doc.urgent h2:last-of-type ~ *, #before-a-trip + p, #出かける前に + p, .doc.urgent p:has(> a[href*="#four-questions"]) { display: none; }

@@ -18,7 +18,7 @@ Recall 5268, filed on the same day as this one (5269), is about the same part an
 ## Symptoms an owner can detect
 
 - Nissan names three signs: a flashing idling-stop indicator, the charge warning light, and an unusual noise, for example from the engine bay. If one of them appears, it asks owners to call a dealer and have the car checked soon.
-- According to Nissan, the engine does not stop without warning: the indicator flashes and the charge warning light comes on first. This project's advice is not to drive on when either of them appears.
+- According to Nissan, the engine does not stop without warning: the indicator flashes and the charge warning light comes on first. This project's advice: once either of them appears, stop in a safe place and do not drive on.
 - If the engine does stop on the road, Nissan's advice is to switch on the hazard lights and stop where it is as safe as possible. On a motorway, that means a wide shoulder: bring the passengers behind the guard rail, set up a warning triangle or flare behind the car, and then go behind the guard rail yourself.
 
 ## Severity

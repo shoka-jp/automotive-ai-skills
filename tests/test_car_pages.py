@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 import build_car_pages as cars  # noqa: E402
 import build_page_languages  # noqa: E402
+import build_signs  # noqa: E402
 import validate_site  # noqa: E402
 
 
@@ -48,6 +49,20 @@ def bundle():
         'plain': entry('plain', {'改-94': '2016-07-07'}, 'improvement_measure'),
         'none': entry('none', {}, 'warranty_extension'),
     }}
+
+
+LIGHTS = [{'id': 'charge', 'name': {'en': 'charge light', 'ja': '充電警告灯'}, 'hint': {'en': 'red battery', 'ja': '赤いバッテリー'}},
+          {'id': 'abs', 'name': {'en': 'ABS light', 'ja': 'ABSの警告灯'}, 'hint': {'en': 'yellow letters', 'ja': '黄色い文字'}},
+          {'id': 'unnamed', 'name': {'en': 'a warning light', 'ja': '警告灯'}, 'hint': {'en': 'not known which one', 'ja': 'どの警告灯かは不明'}}]
+NOISE, SMELL = {'en': 'a noise', 'ja': '異音'}, {'en': 'a smell of fuel', 'ja': '燃料のにおい'}
+STOP, ASK = {'en': 'Stop in a safe place.', 'ja': '安全な場所に止めてください。'}, {'en': 'Ask a dealer.', 'ja': '販売店に相談してください。'}
+
+
+def with_signs(**signs):
+    """The same cars with the signs of their references, as scripts/build_brief_data.py adds them. The fields that a sign leaves out here
+    are an advice of this project for a sign that the notice names."""
+    entries = {key: [build_signs.for_page({'now': STOP, 'from': 'notice', **sign}, LIGHTS) for sign in own] for key, own in signs.items()}
+    return {**bundle(), 'signs': {'lights': [light['id'] for light in LIGHTS], 'entries': entries}}
 
 
 @contextlib.contextmanager
@@ -129,8 +144,9 @@ class CarData(unittest.TestCase):
 
     def test_a_title_is_split_into_the_cars_and_what_can_happen(self):
         text = self.data['entries']['plain']
-        self.assertEqual(text['en'], {'cars': 'Acme One and Two (4WD)', 'event': 'Brake recall (ABS may fail)', 'check': 'Ask first.', 'url': '/data/known-issues/plain.html'})
-        self.assertEqual(text['ja'], {'cars': 'アクメ ワン・ツー（四輪駆動車）', 'event': 'ブレーキのリコール（ABSが効かないおそれ）', 'check': 'まず聞く。', 'url': '/data/known-issues/plain.ja.html'})
+        self.assertEqual(text['en'], {'cars': 'Acme One and Two (4WD)', 'event': 'Brake recall (ABS may fail)', 'risk': 'ABS may fail', 'check': 'Ask first.', 'url': '/data/known-issues/plain.html'})
+        self.assertEqual(text['ja'], {'cars': 'アクメ ワン・ツー（四輪駆動車）', 'event': 'ブレーキのリコール（ABSが効かないおそれ）', 'risk': 'ABSが効かないおそれ', 'check': 'まず聞く。', 'url': '/data/known-issues/plain.ja.html'})
+        self.assertEqual([cars.risk(event) for event in ('Brake recall (ABS) of 2016 (wheel may lock)', 'Brake recall (ABS) of 2016')], ['Wheel may lock', 'Brake recall (ABS) of 2016'])
         broken = bundle()
         broken['entries']['plain']['localized']['ja']['title'] = 'ダッシュのない題名'
         with self.assertRaisesRegex(AssertionError, 'plain/ja: .* — '):
@@ -247,12 +263,77 @@ class Cards(unittest.TestCase):
         for lang in ('en', 'ja'):
             one['entries']['plain']['localized'][lang]['checks'][0] = self.SAID[lang][-2]
         found = cars.car_data(one)['entries']
-        self.assertEqual([sorted(found['plain'][lang]) for lang in ('en', 'ja')], [['cars', 'event', 'url']] * 2)
+        self.assertEqual([sorted(found['plain'][lang]) for lang in ('en', 'ja')], [['cars', 'event', 'risk', 'url']] * 2)
         self.assertIn('check', found['several']['en'])
 
     def test_a_japanese_card_says_repair_as_the_box_does(self):
         self.assertEqual(self.card('ja', '9001の改善では不十分だった。', '改善対策は、リコールではない。', '「改善済み」と言われても、改善の記録を見る。'),
                          '9001の修理では不十分だった。改善対策は、リコールではない。「改善済み」と言われても、修理の記録を見る。')
+
+
+class Signs(unittest.TestCase):
+    """What a driver can notice, on the page of each car: the sign, then what to do now, then the notices with their codes and years."""
+
+    def car(self, key='one-a', **signs):
+        return cars.car_data(with_signs(**signs))['cars'][key]
+
+    def test_the_lights_come_first_and_then_the_newest_notice(self):
+        car = self.car(several=[{'other': [NOISE]}], plain=[{'other': [SMELL]}, {'lights': ['unnamed'], 'other': [SMELL]}], none=[{'lights': ['abs']}, {'lights': ['charge']}])
+        self.assertEqual([[(item['entry'], item['sign']) for item in block] for block in car['signs']], [[('none', 1)], [('none', 0)], [('plain', 1)], [('several', 0)], [('plain', 0)]])
+        # Of the signs without a light, those for the fire service come first.
+        fire = {'other': [SMELL], 'now': {'en': 'Get out and call 119.', 'ja': '車から離れて119番に通報してください。'}}
+        self.assertEqual([[item['entry'] for item in block] for block in self.car(several=[{'other': [NOISE]}], plain=[fire], none=[{'lights': ['abs']}])['signs']], [['none'], ['plain'], ['several']])
+
+    def test_a_sign_has_the_numbers_codes_and_years_that_it_is_about(self):
+        signs = {'several': [{'other': [NOISE], 'notices': ['9001']}, {'other': [SMELL], 'codes': ['BB1', 'CC1']}, {'lights': ['abs']}]}
+        self.assertEqual([(item['sign'], item['numbers'], item['rows']) for block in self.car(**signs)['signs'] for item in block], [
+            (2, ['9002', '9001'], [{'codes': ['AA1'], 'years': [[2010, 2016]]}, {'codes': ['AA2'], 'years': [[2012, 2016]]}, {'codes': ['BB1'], 'years': [[2015, 2016]], 'version': 'hybrid'}]),
+            (0, ['9001'], [{'codes': ['AA1'], 'years': [[2010, 2012]]}]),
+            (1, ['9002'], [{'codes': ['BB1'], 'years': [[2015, 2016]], 'version': 'hybrid'}])], '9001 has no row for BB1')
+        # The other car has only 9003, so the sign of 9001 is not on its page.
+        self.assertEqual([(item['sign'], item['numbers']) for block in self.car('twin', **signs)['signs'] for item in block], [(2, ['9003']), (1, ['9003'])])
+
+    def test_references_with_the_same_sign_and_the_same_advice_stand_together(self):
+        sign = {'lights': ['charge'], 'other': [NOISE]}
+        for change, blocks in (({}, 1), ({'from': 'project'}, 1), ({'only': SMELL}, 1), ({'now': ASK}, 2), ({'from': 'maker'}, 2), ({'other': [SMELL]}, 2)):
+            self.assertEqual(len(self.car(several=[sign], none=[{**sign, **change}])['signs']), blocks, change)
+
+    def test_a_sign_that_none_of_the_numbers_is_about_says_so(self):
+        trace = {'other': [NOISE], 'notices': []}
+        [[alone]] = self.car(several=[trace])['signs']
+        self.assertEqual((alone['elsewhere'], alone['numbers'], [row['codes'] for row in alone['rows']]), (True, [], [['AA1'], ['AA2'], ['BB1']]))
+        # Beside a reference whose number is about it, this says nothing.
+        [block] = self.car(several=[trace], plain=[{'other': [NOISE]}])['signs']
+        self.assertEqual([item['entry'] for item in block], ['plain'])
+
+    def test_the_numbers_without_a_sign_are_listed(self):
+        self.assertEqual(self.car(several=[{'other': [NOISE], 'notices': ['9001']}])['signless'], ['9002', '改-94'])
+        self.assertEqual(self.car(several=[{'other': [NOISE]}], plain=[{'other': [NOISE], 'notices': []}])['signless'], ['改-94'])
+        car = self.car()
+        self.assertEqual((car['signs'], car['signless'], 'line' in car), ([], ['9002', '改-94', '9001'], False), 'without a sign, no line leads there')
+
+    def test_the_line_at_the_top_has_as_many_lights_as_fit(self):
+        self.assertEqual(self.car(several=[{'other': [NOISE]}], none=[{'lights': ['charge']}])['line'], {'en': 'charge light (red battery), a noise', 'ja': '充電警告灯（赤いバッテリー）、異音'})
+        # A light that no text names says something only where no other light stands.
+        self.assertEqual(self.car(several=[{'lights': ['unnamed'], 'other': [NOISE]}])['line'], {'en': 'a warning light, a noise', 'ja': '警告灯、異音'})
+        self.assertEqual(self.car(several=[{'lights': ['unnamed'], 'other': [NOISE]}], none=[{'lights': ['abs']}])['line']['en'], 'ABS light (yellow letters), a noise')
+        first, second, noise = {'light': 'a', 'name': 'あ' * 10, 'hint': 'い' * 10}, {'light': 'b', 'name': 'う' * 10}, {'name': 'え' * 10}
+        for names, expected in (([first, second, noise], 'あ' * 10 + '、' + 'う' * 10 + 'など'), ([first, noise], 'あ' * 10 + '（' + 'い' * 10 + '）など'), ([{**noise, 'name': 'え' * 40}, noise], 'え' * 40 + 'など')):
+            self.assertEqual(cars.line(names, 'ja'), expected)
+
+    def test_the_description_has_the_names_of_the_signs(self):
+        # People search for the name of the light together with "recall" and their car.
+        data = cars.car_data(with_signs(several=[{'lights': ['unnamed'], 'other': [NOISE]}], none=[{'lights': ['charge']}]))
+        self.assertEqual(cars.description(data, 'two', 'en'), 'Acme Two DD1 for the Japanese market, built 2010: warranty extension. Signs: charge light. ' + cars.CONTENTS['en'][0])
+        self.assertEqual(cars.description(data, 'twin', 'ja'), 'ボルト ツイン CC1（2010〜2020年製）のリコール9003、改善対策94、保証期間延長。症状：充電警告灯、異音。' + cars.CONTENTS['ja'][0])
+        # A long one has less about the page, and then fewer signs that are no lights, but always the lights.
+        other = [{'en': letter * 60, 'ja': letter * 40} for letter in 'xy']
+        data = cars.car_data(with_signs(several=[{'lights': ['charge'], 'other': other}]))
+        for lang, contents in (('en', cars.CONTENTS['en']), ('ja', cars.CONTENTS['ja'])):
+            text = cars.description(data, 'one-a', lang)
+            self.assertLessEqual(len(text), cars.SNIPPET[lang])
+            self.assertIn({'en': 'Signs: charge light', 'ja': '症状：充電警告灯'}[lang], text)
+            self.assertTrue(text.endswith(contents))
 
 
 class Pages(unittest.TestCase):
@@ -386,6 +467,12 @@ class Pages(unittest.TestCase):
         shown = {'number_say', 'not_done', 'open_say', 'records_say', 'look_number', 'abroad', 'abroad_text', 'abroad_url'}
         self.assertEqual(set(texts['en']['steps']) - set(texts['ja']['steps']), shown)
         self.assertEqual(set(texts['ja']['steps']) - set(texts['en']['steps']), set())
+        # The same goes for the sentence with which somebody shows the Japanese name of a sign to a dealer.
+        self.assertEqual(set(texts['en']['signs']) ^ set(texts['ja']['signs']), {'say', 'say_text'})
+        for lang, suffix in (('en', ''), ('ja', '.ja')):
+            signs = texts[lang]['signs']
+            self.assertEqual((signs['stopped'].count('PAGE'), signs['stopped_url']), (1, f'/docs/car-stopped{suffix}.html'))
+            self.assertIn(f"\n# {signs['stopped_page']}\n", (ROOT / f'docs/car-stopped{suffix}.md').read_text(encoding='utf-8'), 'the link has the title of the page')
         for key in ('number', 'records'):
             self.assertIn(f"「{texts['en']['steps'][key + '_say'].rstrip('。')}」と頼みます", texts['ja']['steps'][key + '_text'], 'both pages ask the seller with the same words')
         # Every word that a profile puts beside a code exists in both languages.
@@ -401,17 +488,24 @@ class BuiltSite(unittest.TestCase):
     """scripts/validate_site.py compares the built pages with _data/cars.json."""
 
     def setUp(self):
-        self.data = cars.car_data(bundle())
+        self.data = cars.car_data(with_signs(several=[{'lights': ['charge'], 'other': [NOISE], 'notices': ['9001']}], plain=[{'other': [SMELL], 'now': ASK}, {'other': [NOISE], 'now': ASK, 'notices': []}]))
         base, self.html = '/automotive-ai-skills', {}
         def links(urls):
             return ''.join(f'<a href="{url.replace("&", "&amp;")}">x</a>' for url in urls)
+        def signs(car, lang):
+            parts = []
+            for block in car['signs']:
+                sign = self.data['entries'][block[0]['entry']]['signs'][block[0]['sign']][lang]
+                parts.append(f"<h3>{', '.join(name['name'].capitalize() for name in sign['names'])}</h3><p>{sign['now']}</p>"
+                             + ''.join(('<p>Not on this page' if 'elsewhere' in item else f'<p><a href="#{item["entry"]}">{item["numbers"]}</a>') + f': {[row["codes"] for row in item["rows"]]}</p>' for item in block))
+            return (f'<p><a href="#signs"><b>?</b> {car["line"][lang]}</a></p>' if parts else '') + f'<section class="x" id="signs">{"".join(parts) or "None."}</section>'
         for lang, suffix, index in (('en', '', 'cars/index.html'), ('ja', '.ja', 'cars/README.ja.html')):
             urls = [f'{base}/cars/{key}{suffix}.html' for key in self.data['cars']]
             self.html[index] = links(validate_site.ORIGIN + url for url in urls)
             self.html.setdefault('index.html', links(urls))
             for key, car in self.data['cars'].items():
                 builder, codes = f'{base}/tools/vehicle-brief{suffix}.html?vehicle={key}&task=buy&market=Japan', [code for row in car['codes'] for code in row['codes']]
-                self.html[f'cars/{key}{suffix}.html'] = ' '.join(n for item in car['items'] for n in numbers(item)) + links(
+                self.html[f'cars/{key}{suffix}.html'] = signs(car, lang) + ' '.join(n for item in car['items'] for n in numbers(item)) + links(
                     [base + self.data['entries'][item['entry']][lang]['url'] for item in car['items']]
                     + [self.data['official'] + code for code in codes]
                     + [builder] + [f'{builder}#code={code}' for code in codes if len(set(codes)) > 1])
@@ -434,6 +528,20 @@ class BuiltSite(unittest.TestCase):
             found = self.problems(**{'cars/one-a.ja.html': text})
             self.assertTrue(found and all('cars/one-a.ja.html' in problem for problem in found), found)
             self.assertIn(expected, ' '.join(found))
+
+    def test_a_sign_that_is_missing_or_in_the_wrong_place_is_named(self):
+        # A template that asks for a wrong field leaves an empty heading behind, and the page looks finished.
+        page = self.html['cars/one-a.ja.html']
+        now, notice = '<p>安全な場所に止めてください。</p>', '<p><a href="#several">[\'9001\']</a>: [[\'AA1\']]</p>'
+        self.assertIn(now + notice, page)
+        for text, expected in (
+                (page.replace('充電警告灯, 異音', ''), 'lacks 充電警告灯'), (page.replace(now, '<p></p>'), 'lacks 安全な場所に'), (page.replace(now + notice, notice + now), 'lacks 9001, or has it in the wrong place'),
+                (page.replace("[['AA1']]", ''), 'in the wrong place'), (page.replace('#several', '#plain'), 'no link to several'), (page.replace('id="signs"', ''), 'the section of the signs is missing'),
+                (page.replace('<b>?</b> 充電警告灯', ''), 'the line at the top does not name the signs'), (page.replace('href="#signs"', 'href="#"'), 'the line at the top does not name the signs')):
+            [found] = self.problems(**{'cars/one-a.ja.html': text})
+            self.assertRegex(found, f'^cars/one-a.ja.html: .*{expected}')
+        [found] = self.problems(**{'cars/two.html': self.html['cars/two.html'] + '<a href="#signs">A noise</a>'})
+        self.assertRegex(found, '^cars/two.html: a line at the top leads to signs')
 
     def test_a_link_that_opens_the_builder_with_a_car_names_the_market(self):
         # Without the market the checklist attaches nothing, and the reader sees an empty one.

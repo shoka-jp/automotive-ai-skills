@@ -16,7 +16,7 @@ The brakes may get less assistance. This can happen when water reaches the brake
 ## Symptoms an owner can detect
 
 - A brake pedal requiring unusually high effort or a change in braking performance needs prompt professional assessment.
-- Do not arrange repeated braking tests to confirm the defect. Visible appearance alone cannot establish booster condition or recall completion.
+- This project's advice: if you notice it while you are driving, keep pressing the pedal firmly and stop in a safe place. Do not test the brakes again and again, and ask a workshop about safe transport before you drive the car. Visible appearance alone cannot establish booster condition or recall completion.
 
 ## Severity
 

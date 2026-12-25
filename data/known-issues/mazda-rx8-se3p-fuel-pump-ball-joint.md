@@ -20,7 +20,7 @@ Other recalls concern the same areas, so the number on a record matters. The bal
 ## Symptoms an owner can detect
 
 - For both parts, the cited pages name no warning light and no other sign. They also give owners no instruction for the time until the repair.
-- This project's advice on fuel: a smell of fuel in or near the car can have other causes, but do not ignore it. If you are driving, stop in a safe place, switch the engine off and get everyone out of the car. Then leave the engine off, keep flames and sparks away, and call a dealer or roadside assistance. If there is smoke or fire, get everyone away from the car and call the fire service (119 in Japan).
+- This project's advice on fuel: a smell of fuel in or near the car can have other causes, but do not ignore it. If you are driving, stop in a safe place, switch the engine off and get everyone out of the car. Then leave the engine off, keep flames and sparks away, and call a dealer or roadside assistance. If there is smoke, fire or a leak, get everyone away from the car and call the fire service (119 in Japan).
 - This project's advice on the suspension: after a hard hit against a kerb or a pothole, have a workshop check the front suspension before the car is driven further. Do not judge the joint by its looks.
 
 ## Severity

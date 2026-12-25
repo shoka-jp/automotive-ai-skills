@@ -16,7 +16,7 @@ The engine can stall while driving; noise or poor running can come first. Recall
 ## Symptoms an owner can detect
 
 - New engine noise, rough running, or stalling; these symptoms also have other causes.
-- A quiet engine does not establish campaign completion. Ask the dealer about any existing symptom before arranging a viewing or test drive.
+- A quiet engine does not establish campaign completion. This project's advice: if you notice a sign while you are driving, stop in a safe place, and ask a dealer before you drive the car again. With a car that you want to buy, ask before a viewing or a test drive.
 
 ## Severity
 

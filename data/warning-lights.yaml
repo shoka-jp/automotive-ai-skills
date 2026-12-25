@@ -1,0 +1,46 @@
+# The warning lights and messages of the instrument panel that the reviewed entries name as a sign, in the order in which the page
+# of a car shows them. An entry names them by their id: `signs` in data/known-issues/index.yaml.
+#   name     what the makers call it; a message with the words that stand in the display
+#   hint     (optional) stands in brackets behind the name: what somebody sees who does not know it
+#   in_text  (optional) how the texts of the entries write it, if they do not write the name
+# scripts/build_brief_data.py stops if an entry names a light in its text and not in its signs, or the other way round. It knows only the
+# lights of this list: if a text names another one, such as 「油圧警告灯」, add it here first. Nothing else will tell you that it is missing.
+schema_version: 1
+lights:
+- id: charge
+  name: {en: charge warning light, ja: 充電警告灯}
+  hint: {en: red battery symbol, ja: 赤いバッテリーのマーク}
+  in_text: {en: [charge warning light, charging warning lamp]}
+- id: coolant
+  name: {en: coolant temperature warning light, ja: 水温警告灯}
+  hint: {en: red thermometer symbol, ja: 赤い温度計のマーク}
+- id: brakes
+  name: {en: several brake warning lights, ja: ブレーキ関連の複数の警告灯}
+  hint: {en: “!” in a circle, ja: 丸に「！」のマーク}
+  in_text: {en: [multiple brake-related warning lights], ja: [ブレーキ関連の複数警告灯]}
+- id: airbag
+  name: {en: airbag warning light, ja: エアバッグ警告灯}
+  hint: {en: red symbol of a person and an airbag, ja: 赤い、人とエアバッグのマーク}
+- id: engine
+  name: {en: engine warning light, ja: エンジン警告灯}
+  hint: {en: yellow engine symbol, ja: 黄色いエンジンのマーク}
+- id: transmission_hot
+  name: {en: message “トランスミッション高温” (transmission hot), ja: 「トランスミッション高温」の表示}
+  in_text: {en: [トランスミッション高温], ja: [トランスミッション高温]}
+- id: transmission_check
+  name: {en: message “トランスミッション点検” (check the transmission), ja: 「トランスミッション点検」の表示}
+  in_text: {en: [トランスミッション点検], ja: [トランスミッション点検]}
+- id: transmission
+  name: {en: flashing transmission warning light, ja: 変速機の警告灯の点滅}
+  in_text: {en: [transmission warning light], ja: [変速機の警告灯]}
+- id: abs
+  name: {en: ABS warning light, ja: ABSの警告灯}
+  hint: {en: yellow letters “ABS”, ja: 黄色い「ABS」の文字}
+- id: idling_stop
+  name: {en: flashing idling-stop indicator, ja: アイドリングストップ表示灯の点滅}
+  in_text: {en: [idling-stop indicator, idle-stop indicator], ja: [アイドリングストップ表示灯]}
+# The text says that a warning light comes on, but not which one. Not for a light that the text names: the page would say “not known which one”.
+- id: unnamed
+  name: {en: a warning light, ja: 警告灯}
+  hint: {en: not known which one, ja: どの警告灯かは不明}
+  in_text: {en: [warning light, warning lamp], ja: [警告灯, 関連する警告]}

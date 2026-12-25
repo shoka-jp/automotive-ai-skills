@@ -16,7 +16,7 @@ The engine can stall while driving, because the impeller in the fuel pump can de
 ## Symptoms an owner can detect
 
 - Difficult starting, failure to accelerate, vibration, or stalling, as described in the Honda notice.
-- Record the conditions and existing warning messages; do not keep driving to reproduce a suspected fuel-supply failure.
+- This project's advice: if one of these signs appears while you are driving, stop in a safe place and call a Honda dealer. Do not keep driving to see whether it happens again. Note the conditions and the warnings that have appeared.
 
 ## Severity
 

@@ -38,7 +38,7 @@ Not confirmed: owners also write about shaking that stays after all repairs, and
 
 ## Symptoms an owner can detect
 
-- A gear that does not engage can show itself in the instrument panel: all shift positions light up at once, the transmission warning light flashes, or the message "トランスミッション点検" (check the transmission) appears.
+- A gear that does not engage can show itself in the instrument panel: all shift positions light up at once, the transmission warning light flashes, or the message "トランスミッション点検" (check the transmission) appears. The car may also not move off, or start suddenly. This project's advice for all of these signs: stop in a safe place, and call a Honda dealer before you drive on.
 - "トランスミッション高温" (transmission hot) means that the clutch is too hot. Honda asks the driver to stop in a safe place, switch on the hazard lights and let the gearbox cool with the engine idling until the message goes out. After that, a Honda dealer should check the car.
 - After a stall on the road, braking and steering take much more strength than usual. According to Japan's transport ministry, both still respond when you put enough force on the pedal and the wheel. This project adds: switch on the hazard lights, let the car roll to the safest place within reach, get everyone out of the traffic and call roadside assistance.
 - No warning light and a smooth test drive do not show that the repairs were done.

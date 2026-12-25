@@ -4,7 +4,7 @@
 
 **Your car is not in the list? You can still check it.** If it was sold in Japan, enter its chassis number in the [recall lookup of its maker](../docs/recall-lookups.md): it shows the repairs still open on this one car. You can also make a [checklist](../tools/vehicle-brief.html) for any car.
 
-Each car below has one page with the recalls and similar notices that we have checked. All of them are cars for the Japanese market. A page shows what to ask the seller, what can happen, which codes and build years are covered, and what to check before buying.
+Each car below has one page with the recalls and similar notices that we have checked. All of them are cars for the Japanese market. A page shows what to ask the seller, which warning light or other sign can mean a recall and what to do then, which codes and build years are covered, and what to check before buying.
 
 <!-- Made by scripts/build_brief_data.py. Do not edit: change data/vehicle-profiles.yaml, then run it again. -->
 

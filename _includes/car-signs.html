@@ -1,0 +1,70 @@
+{%- comment -%} The signs that a driver can notice, for the page of a car (_layouts/car.html): each warning light or other sign, what to do now, and only
+then which recall it can be, for which codes and build years. Use: {% include car-signs.html car=car t=t lang=lang %}. The signs come from _data/cars.json
+(sign_blocks in scripts/build_car_pages.py), the words around them from _data/car_texts.yml. {%- endcomment -%}
+{%- assign s = include.t.signs -%}
+{%- assign listed = site.data.cars.entries -%}
+{%- if include.lang == 'ja' -%}{%- assign comma = '、' -%}{%- assign open = '（' -%}{%- assign close = '）' -%}{%- assign stop = '。' -%}
+{%- else -%}{%- assign comma = ', ' -%}{%- assign open = ' (' -%}{%- assign close = ')' -%}{%- assign stop = '. ' -%}{%- endif -%}
+{%- assign heading = s.title -%}{%- if include.car.signs.size == 0 -%}{%- assign heading = s.none_title -%}{%- endif -%}
+<section class="car-box car-signs" id="signs" aria-label="{{ heading | escape }}">
+<h2>{{ heading }}</h2>
+{%- capture stopped %}<a href="{{ s.stopped_url | relative_url }}">{{ s.stopped_page }}</a>{% endcapture %}
+<p class="car-stopped">{{ s.stopped | replace: 'PAGE', stopped }}</p>
+{%- if include.car.signs.size > 0 %}
+<ul>
+{%- for block in include.car.signs %}
+{%- assign first = block | first %}
+{%- assign entry = listed[first.entry] %}
+{%- assign sign = entry.signs[first.sign] %}
+{%- assign words = sign[include.lang] %}
+<li>
+<h3>
+{%- for name in words.names -%}
+  {%- if forloop.first %}{{ name.name | slice: 0 | upcase | escape }}{{ name.name | slice: 1, 200 | escape }}{% else %}{{ name.name | escape }}{% endif -%}
+  {%- if name.hint %}<span>{{ open }}{{ name.hint | escape }}{{ close }}</span>{% endif -%}{%- unless forloop.last -%}{{ comma }}{%- endunless -%}
+{%- endfor -%}
+</h3>
+{%- if include.lang != 'ja' %}
+<p class="car-note" lang="ja">{% for name in sign.ja.names %}{{ name.name | escape }}{% unless forloop.last %}、{% endunless %}{% endfor %}</p>
+{%- endif %}
+<p><strong>{{ s.now }}{{ include.t.colon }}</strong>{{ words.now | escape }}<span class="car-note">{{ open }}{% if sign.from == 'maker' %}{{ s.maker | replace: 'MAKER', include.car.maker[include.lang] }}{% else %}{{ s.project }}{% endif %}{{ close }}</span></p>
+{%- for item in block %}
+{%- assign entry = listed[item.entry] %}
+{%- assign text = entry[include.lang] %}
+{%- assign own = entry.signs[item.sign] %}
+<p>
+{%- if item.elsewhere -%}
+{{ text.event | escape }}{{ stop }}{{ s.elsewhere }} <a href="{{ text.url | relative_url }}">{{ include.t.full }}&nbsp;→</a>
+{%- else -%}
+<a href="#{{ item.entry }}">{{ include.t.kinds[entry.kind] }}{% if item.numbers.size > 1 %}{{ include.t.plural }}{% endif %}{% if item.numbers.size > 0 %} {{ item.numbers | join: include.t.joiner }}{% endif %}</a>{{ include.t.colon }}{{ text.risk | escape }}
+{%- if item.numbers.size == 0 and include.t.notes[entry.kind] %}{{ stop }}{{ include.t.notes[entry.kind] }}
+{%- elsif own.from == 'project' %}{{ open }}{{ s.no_early }}{{ close }}
+{%- endif -%}
+{%- endif -%}
+{%- for row in item.rows -%}
+{%- capture years %}{% include car-years.html years=row.years t=include.t %}{% endcapture %}<br>
+{{ years | capitalize }}{{ include.t.colon }}{{ row.codes | join: include.t.joiner }}{% if row.version %} <span class="car-word">{{ include.t.versions[row.version] }}</span>{% endif %}
+{%- endfor -%}
+{%- if own[include.lang].only %}<br>
+{{ s.only | replace: 'CARS', own[include.lang].only }}{% endif %}</p>
+{%- endfor %}
+</li>
+{%- endfor %}
+</ul>
+{%- if s.say %}
+<p>{{ s.say_text | replace: 'MAKER', include.car.maker[include.lang] }}</p>
+<p class="car-say" lang="ja">{{ s.say }}</p>
+{%- endif %}
+<ul class="car-points">
+<li>{{ s.call | replace: 'MAKER', include.car.maker[include.lang] }}</li>
+<li>{{ s.proof }}</li>
+<li>{{ s.others }}</li>
+{%- if include.car.signless.size > 0 %}
+{%- assign numbers = include.car.signless | join: include.t.joiner %}
+<li>{{ s.signless | replace: 'NUMBERS', numbers }}</li>
+{%- endif %}
+</ul>
+{%- else %}
+<p>{{ s.none }}</p>
+{%- endif %}
+</section>

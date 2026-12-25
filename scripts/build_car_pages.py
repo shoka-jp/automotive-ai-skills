@@ -11,6 +11,8 @@ from pathlib import Path
 
 import yaml
 
+import build_signs
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA = '_data/cars.json'
 SITE = 'https://shoka-jp.github.io/automotive-ai-skills'
@@ -66,6 +68,14 @@ IN_THE_BOX = {
            r'型式と製作日が合うのに検索結果に出ないときは、対象かどうかを販売店に確認する'),
 }
 IN_THE_BOX = {lang: re.compile(f"(?:{'|'.join(sentences)})[.。]") for lang, sentences in IN_THE_BOX.items()}
+# Characters: the names of the signs in the line at the top of the page, which has two lines of a phone, and a whole search snippet. If a
+# snippet gets too long, it names less of what the page has, so that there is room for the warning lights: people search for them.
+LINE = {'en': 58, 'ja': 30}
+SNIPPET = {'en': 270, 'ja': 145}
+CONTENTS = {'en': ('What to do now, what can happen, which codes and years, what to check before buying, and the official list.',
+                   'What to do now, what can happen, which codes and years, and what to check before buying.', 'What to do now, and what can happen.', 'What to do now.'),
+            'ja': ('今すること、起こること、対象の型式と製造年、購入前に確かめること、国土交通省の届出一覧へのリンクをまとめています。',
+                   '今すること、起こること、対象の型式と製造年、購入前に確かめることをまとめています。', '今することと、起こることをまとめています。', '今することをまとめています。')}
 
 
 def spans(years):
@@ -155,6 +165,69 @@ def split_title(title, where):
     return cars, event[0].upper() + event[1:]
 
 
+def risk(event):
+    """What can happen stands in brackets at the end of the title of a notice."""
+    found = re.search(r'[(（]([^()（）]+)[)）]$', event)
+    return found[1][0].upper() + found[1][1:] if found else event
+
+
+def sign_blocks(items, signs, versions):
+    """What the page of a car lists by sign: the lights first, in the order of data/warning-lights.yaml, then the other signs, those for
+    the fire service before the rest, and each time the newest notice first. References with the same signs and the same advice stand
+    in one block, each with the numbers, codes and build years that the sign is about. `elsewhere`: the text names the sign, but none
+    of its numbers is about it. That says something only where no other reference has the sign."""
+    order, blocks = {light: place for place, light in enumerate(signs['lights'])}, {}
+
+    def about(group, sign):
+        """The rows of a group of notices that the sign is about."""
+        wanted, codes = sign.get('notices'), sign.get('codes')
+        if wanted and not any(notice['id'] in wanted for notice in group['notices']):
+            return []
+        return [{'code': code, 'years': years} for row in group['rows'] for code in row['codes'] if not codes or code in codes for years in row['years']]
+    for item in items:
+        for place, sign in enumerate(signs['entries'].get(item['entry'], [])):
+            groups = [group for group in item['groups'] if about(group, sign)]
+            if groups:
+                found = {'entry': item['entry'], 'sign': place,
+                         'numbers': [notice['id'] for notice in notices({'groups': groups}) if 'notices' not in sign or notice['id'] in sign['notices']],
+                         'rows': by_years([row for group in groups for row in about(group, sign)], versions), **({'elsewhere': True} if sign.get('notices') == [] else {})}
+                blocks.setdefault(json.dumps([sign['en']['names'], sign['en']['now'], sign['from'] == 'maker']), []).append(found)
+
+    def rank(block):
+        sign = signs['entries'][block[0]['entry']][block[0]['sign']]['en']
+        light = min((order[name['light']] for name in sign['names'] if 'light' in name), default=len(order))
+        return light, light == len(order) and '119' not in sign['now']
+    return sorted(([item for item in block if 'elsewhere' not in item] or block for block in blocks.values()), key=rank)
+
+
+def sign_names(blocks, signs, lang):
+    """The names of the signs of a car, each one once, the lights first."""
+    found = {}
+    for block in blocks:
+        for name in signs[block[0]['entry']][block[0]['sign']][lang]['names']:
+            found.setdefault(name['name'], name)
+    return sorted(found.values(), key=lambda name: 'light' not in name)
+
+
+def some_names(names, lang, count, hint=False):
+    """The first names of a list: 「充電警告灯（赤いバッテリーのマーク）、異音など」, and "and more" if others are left. The first can have its hint."""
+    words = [name['name'] for name in names[:count]]
+    if hint and 'hint' in names[0]:
+        words[0] += f"（{names[0]['hint']}）" if lang == 'ja' else f" ({names[0]['hint']})"
+    return ('、' if lang == 'ja' else ', ').join(words) + (('など' if lang == 'ja' else ' and more') if count < len(names) else '')
+
+
+def line(names, lang):
+    """The names for the line at the top of the page: as many lights as there is room for, and the hint of the first if that costs none.
+    A warning light that no text names says something only where no other light stands."""
+    named = [name for name in names if name.get('light') != build_signs.UNNAMED]
+    names = named if any('light' in name for name in named) else [{'name': name['name']} for name in names]
+    fits = [(sum('light' in name for name in names[:count]), hint, count) for count in range(1, len(names) + 1) for hint in (False, True)
+            if count == 1 and not hint or len(some_names(names, lang, count, hint)) <= LINE[lang]]
+    _, hint, count = max(fits)
+    return some_names(names, lang, count, hint)
+
+
 def for_card(entry, lang, cars):
     """The first point of the checklist as a card shows it: without the sentences that the box at the top of the page says anyway.
     Often nothing is left. Like the box, the card says 修理 and not 改善, except in 改善対策 and in quotations. The checklist tool
@@ -173,6 +246,7 @@ def for_card(entry, lang, cars):
 
 def car_data(bundle):
     profiles, entries, former = bundle['profiles'], bundle['entries'], bundle.get('former_ids') or {}
+    signs = bundle.get('signs') or {'lights': [], 'entries': {}}
     names = {p['id']: model_names(p) for p in profiles}
     sisters = {frozenset((p['id'], other)) for p in profiles for other in p.get('sisters', [])}
     for p in profiles:
@@ -190,22 +264,28 @@ def car_data(bundle):
         same_car = [p['id'] for p in others if p['id'] not in family and {key, p['id']} in sisters]
         versions = {variant['code']: variant.get('version') for variant in profile['variants']}
         items = references(profile, entries, versions)
+        blocks, listed = sign_blocks(items, signs, versions), numbers(items)
         cars[key] = {
             'label': label, 'maker': maker, 'codes': by_years(profile['variants'], versions, split=True),
             'built': ends(year for variant in profile['variants'] for year in variant['years']),
-            'filed': any(notices(item) for item in items), 'unnumbered': not all(notices(item) for item in items), **numbers(items),
+            'filed': any(notices(item) for item in items), 'unnumbered': not all(notices(item) for item in items), **listed,
             # The buyer asks for the records of so many pieces of work.
             'work': sum(entries[item['entry']]['evidence_type'] != 'manufacturer_specification' for item in items),
-            'items': items, 'related': family + same_car,
+            'items': items, 'signs': blocks,
+            # Numbers without a sign that a driver could notice, and the names for the line at the top of the page.
+            'signless': [number for number in listed['numbers'] if not any(number in item['numbers'] for block in blocks for item in block)],
+            **({'line': {lang: line(sign_names(blocks, signs['entries'], lang), lang) for lang in LINE}} if blocks else {}),
+            'related': family + same_car,
             'checked': ends(entries[item['entry']]['last_verified'] for item in items),
         }
     used = {}
     for key, entry in entries.items():
-        used[key] = {'kind': entry['evidence_type'], 'on': [p['id'] for p in profiles if key in p['entry_ids']]}
+        used[key] = {'kind': entry['evidence_type'], 'on': [p['id'] for p in profiles if key in p['entry_ids']],
+                     'signs': [{field: sign[field] for field in ('from', 'en', 'ja')} for sign in signs['entries'].get(key, [])]}
         for lang in ('en', 'ja'):
             text, (about, event) = entry['localized'][lang], split_title(entry['localized'][lang]['title'], f'{key}/{lang}')
             check = for_card(entry, lang, about)
-            used[key][lang] = {'cars': about, 'event': event, **({'check': check} if check else {}), 'url': '/' + text['path']}
+            used[key][lang] = {'cars': about, 'event': event, 'risk': risk(event), **({'check': check} if check else {}), 'url': '/' + text['path']}
     for group in makers.values():
         group['cars'].sort(key=lambda key: cars[key]['label']['en'])
     for old, new in former.items():
@@ -222,7 +302,8 @@ def title(data, key, lang):
 
 
 def description(data, key, lang):
-    """The search snippet: the kinds of notices with the newest four numbers of each."""
+    """The search snippet: the kinds of notices with the newest four numbers of each, and the names of the signs, because people
+    search for "充電警告灯 リコール" and the name of their car."""
     car, ja = data['cars'][key], lang == 'ja'
     kinds = {}
     for item in car['items']:
@@ -236,10 +317,15 @@ def description(data, key, lang):
             listed = ', '.join(numbers[:4]) + ' and others' if more else ' and '.join(filter(None, [', '.join(numbers[:-1]), *numbers[-1:]]))
             parts.append(name + ('s' if len(numbers) > 1 else '') + (' ' + listed if listed else ''))
     label, built = car['label'][lang], [str(year) for year in car['built']]
-    if ja:
-        return f"{label}（{'〜'.join(built)}年製）の{'、'.join(parts)}。起こること、対象の型式と製造年、購入前に確かめること、国土交通省の届出一覧へのリンクをまとめています。"
-    return (f"{label} for the Japanese market, built {'–'.join(built)}: {', '.join(parts)}. "
-            'What can happen, which codes and years, what to check before buying, and the official list.')
+    start = f"{label}（{'〜'.join(built)}年製）の{'、'.join(parts)}。" if ja else f"{label} for the Japanese market, built {'–'.join(built)}: {', '.join(parts)}. "
+    names = [name for name in sign_names(car['signs'], {key: entry['signs'] for key, entry in data['entries'].items()}, lang) if name.get('light') != build_signs.UNNAMED]
+    if not names:
+        return start + ('起こること、対象の型式と製造年、購入前に確かめること、国土交通省の届出一覧へのリンクをまとめています。' if ja
+                        else 'What can happen, which codes and years, what to check before buying, and the official list.')
+    lights = max(sum('light' in name for name in names), 1)
+    texts = [start + (f'症状：{some_names(names, lang, count)}。' if ja else f'Signs: {some_names(names, lang, count)}. ') + contents
+             for least in range(lights, 0, -1) for contents in CONTENTS[lang] for count in range(len(names), least - 1, -1)]
+    return next((text for text in texts if len(text) <= SNIPPET[lang]), texts[-1])
 
 
 def pages(data):
