@@ -409,10 +409,11 @@ class BuiltSite(unittest.TestCase):
             self.html[index] = links(validate_site.ORIGIN + url for url in urls)
             self.html.setdefault('index.html', links(urls))
             for key, car in self.data['cars'].items():
+                builder, codes = f'{base}/tools/vehicle-brief{suffix}.html?vehicle={key}&task=buy&market=Japan', [code for row in car['codes'] for code in row['codes']]
                 self.html[f'cars/{key}{suffix}.html'] = ' '.join(n for item in car['items'] for n in numbers(item)) + links(
                     [base + self.data['entries'][item['entry']][lang]['url'] for item in car['items']]
-                    + [self.data['official'] + code for row in car['codes'] for code in row['codes']]
-                    + [f'{base}/tools/vehicle-brief{suffix}.html?vehicle={key}&task=buy&market=Japan'])
+                    + [self.data['official'] + code for code in codes]
+                    + [builder] + [f'{builder}#code={code}' for code in codes if len(set(codes)) > 1])
             for key, entry in self.data['entries'].items():
                 self.html[entry[lang]['url'].lstrip('/')] = links(f'{base}/cars/{car}{suffix}.html' for car in entry['on'])
 
@@ -428,7 +429,7 @@ class BuiltSite(unittest.TestCase):
         for text, expected in (
                 (None, 'not built'), (page.replace('9001', ''), '9001'), (page.replace('model_name=-BB1', ''), 'BB1'),
                 (page.replace('plain.ja.html', 'plain.html'), 'plain'), (page.replace('vehicle=one-a', 'vehicle=two'), 'builder'),
-                (page.replace('&amp;market=Japan', ''), 'builder')):
+                (page.replace('&amp;market=Japan', ''), 'builder'), (page.replace('#code=AA1', ''), 'one model code'), (page.replace('#code=AA1', '#code=AA9'), 'one model code')):
             found = self.problems(**{'cars/one-a.ja.html': text})
             self.assertTrue(found and all('cars/one-a.ja.html' in problem for problem in found), found)
             self.assertIn(expected, ' '.join(found))
@@ -444,6 +445,16 @@ class BuiltSite(unittest.TestCase):
             (Path(folder) / 'index.html').write_text(page.source, encoding='utf-8')
             found = [error for error in validate_site.check_site(Path(folder)) if 'without market=Japan' in error]
         self.assertEqual([error.split(': ')[0] for error in found], ['index.html', 'index.html'], 'the check of the site uses it for every page')
+
+    def test_the_model_code_in_a_link_to_the_checklist_is_no_place_on_the_page(self):
+        builder = f'{validate_site.BASE}tools/vehicle-brief.html'
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / 'tools').mkdir()
+            (root / 'tools/vehicle-brief.html').write_text('<p>The checklist</p>', encoding='utf-8')
+            (root / 'index.html').write_text(''.join(f'<a href="{builder}?vehicle=one-a&amp;task=buy&amp;market=Japan#{part}">x</a>' for part in ('code=AA1', 'gone')), encoding='utf-8')
+            found = [error for error in validate_site.check_site(root) if 'missing anchor' in error]
+        self.assertEqual(found, [f'index.html: missing anchor: {builder}?vehicle=one-a&task=buy&market=Japan#gone'])
 
     def test_addresses_in_files_that_are_no_pages_are_checked_too(self):
         # The external link check leaves our own site out, so nothing else would notice a wrong address in a SKILL.md.

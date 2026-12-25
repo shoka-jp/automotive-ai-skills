@@ -143,7 +143,10 @@ def car_problems(pages, data):
                 need(path, f'notice {number} is missing', number in page.source)
             for code in (code for row in car['codes'] for code in row['codes']):
                 need(path, f'no link to the official list for {code}', data['official'] + code in page.hrefs)
-            need(path, 'no link to the builder with this car', f'{BASE}tools/vehicle-brief{suffix}.html?vehicle={key}&task=buy&market=Japan' in page.hrefs)
+            builder, codes = f'{BASE}tools/vehicle-brief{suffix}.html?vehicle={key}&task=buy&market=Japan', {code for row in car['codes'] for code in row['codes']}
+            need(path, 'no link to the builder with this car', builder in page.hrefs)
+            chosen, own = {href for href in page.hrefs if '#code=' in href}, {f'{builder}#code={code}' for code in codes} if len(codes) > 1 else set()
+            need(path, 'the links to the builder for one model code differ from the codes of the car', chosen == own)
             for source in (*lists, *entries.values()):  # the lists in cars/ have the whole address, because GitHub shows them too
                 need(source, f'no link to {path}', source in pages and not {BASE + path, ORIGIN + BASE + path}.isdisjoint(pages[source].hrefs))
     return problems
@@ -181,6 +184,8 @@ def check_site(root):
             fail(path, f'broken built link: {href}')
         elif target in pages:
             fragment = unquote(urlsplit(url).fragment)
+            if fragment.startswith('code=') and target.startswith('tools/vehicle-brief'):
+                return  # a value for the checklist and no place on the page; car_problems compares it with the codes of the car
             if fragment and fragment not in pages[target].ids:
                 fail(path, f'missing anchor: {href}')
 
