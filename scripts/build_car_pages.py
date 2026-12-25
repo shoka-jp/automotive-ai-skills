@@ -73,7 +73,7 @@ IN_THE_BOX = {lang: re.compile(f"(?:{'|'.join(sentences)})[.。]") for lang, sen
 LINE = {'en': 58, 'ja': 30}
 SNIPPET = {'en': 270, 'ja': 145}
 # The words around the signs (`signs` in _data/car_texts.yml) that the checklist tool uses, too.
-SIGN_TEXTS = ('now', 'maker', 'project', 'no_early', 'only', 'proof', 'others')
+SIGN_TEXTS = ('now', 'maker', 'project', 'no_early', 'only', 'call', 'proof', 'others')
 CONTENTS = {'en': ('What to do now, what can happen, which codes and years, what to check before buying, and the official list.',
                    'What to do now, what can happen, which codes and years, and what to check before buying.', 'What to do now, and what can happen.', 'What to do now.'),
             'ja': ('今すること、起こること、対象の型式と製造年、購入前に確かめること、国土交通省の届出一覧へのリンクをまとめています。',

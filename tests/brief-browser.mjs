@@ -253,9 +253,9 @@ try {
       const { checks, guide } = data.workflows.find(({ id }) => id === task);
       assert.equal(await page.locator('#workflow-checks li').count(), checks[lang].length);
       // Whoever buys or sells finds what to get in writing right below the questions, and whose car does not go on finds whom to call before everything else.
-      const guides = page.locator(task === 'symptom' ? '#danger a[href*="/docs/"]' : '#workflow-checks + #guide-link').filter({ visible: true });
+      const guides = page.locator('#danger a[href*="/docs/"], #workflow-checks + #guide-link').filter({ visible: true });
       assert.equal(await guides.count(), guide ? 1 : 0, task);
-      if (guide) assert.deepEqual(await guides.evaluate(a => [a.textContent, a.getAttribute('href')]), [guide[lang].title + ' →', '../' + guide[lang].path]);
+      if (guide) assert.deepEqual(await guides.evaluate(a => [a.textContent, a.getAttribute('href')]), [(task === 'symptom' ? messages[lang].whom : guide[lang].title) + ' →', '../' + guide[lang].path]);
       questionSets.add(await page.locator('#workflow-checks').textContent());
       await page.click('#copy-checklist');
       const plain = await page.evaluate(() => navigator.clipboard.readText());
@@ -893,18 +893,29 @@ try {
       const brief = expected(), order = ['result-title', 'danger', 'result-scope', 'signs', 'lookup', 'card', 'workflow-checks', 'copy-checklist', 'copy', 'keep', 'overview', 'selection-status', 'more-sources', 'checklist-details', 'prompt-details'];
       assert.deepEqual(await own.locator(order.map(id => '#' + id).join()).evaluateAll(nodes => nodes.map(node => node.id)), order);
       // 1. When not to drive stands on the first screen, with 60 px to spare, also in a wide font, and the number can be pressed.
-      const [stop, guide] = [plain(await own.locator('#danger').textContent()), brief.guide];
-      for (const words of [brief.stop.title, brief.stop.signs, brief.stop.call, brief.stop.now]) assert.ok(stop.includes(words), words);
+      const [stop, guide] = [plain(await own.locator('#danger').innerText()), brief.guide]; // what one sees, not what is only there
+      for (const words of [brief.stop.whom, brief.stop.title, brief.stop.signs, brief.stop.call, brief.stop.now]) assert.ok(stop.includes(words), words);
       assert.deepEqual(await links(own.locator('#danger a')), [['tel:119', ''], ['../' + guide.path, '']]);
-      const end = () => own.locator('#danger section').evaluate(node => node.getBoundingClientRect().bottom), above = await own.locator('#result-title').evaluate(node => node.getBoundingClientRect().top);
-      const wide = await own.addStyleTag({ content: '* { font-family: "DejaVu Sans", Verdana, sans-serif !important; }' });
-      assert.ok(above >= 0 && await end() <= 580, `it ends at ${await end()} px in a wide font`);
+      // The link to whom to call ends the box, and it may use these 60 px.
+      const bottom = part => own.locator(part).evaluate(node => Math.round(node.getBoundingClientRect().bottom)), above = await own.locator('#result-title').evaluate(node => node.getBoundingClientRect().top);
+      const first = async (car, font) => { const [call, box] = [await bottom('#danger a[href^=tel]'), await bottom('#danger section')]; assert.ok(call <= 580 && box <= 640, `${car}, ${font} font: the number ends at ${call} px, the box at ${box} px`); };
+      const widen = () => own.addStyleTag({ content: '* { font-family: "DejaVu Sans", Verdana, sans-serif !important; }' });
+      const wide = await widen();
+      assert.ok(above >= 0);
+      await first('Serena', 'wide');
       await own.setViewportSize({ width: 180, height: 640 });
       // The panel hides what is too wide, so each part is measured, with the text in it.
       assert.deepEqual(await own.locator('#danger *, #signs *, #questions *, #overview *').evaluateAll(nodes => nodes.filter(node => node.getBoundingClientRect().right > innerWidth || (node.clientWidth && node.scrollWidth > node.clientWidth + 1)).map(node => node.textContent)), [], 'on a phone set to 200 %');
       await own.setViewportSize({ width: 360, height: 640 });
       await wide.evaluate(node => node.remove());
-      assert.ok(await end() <= 580, `it ends at ${await end()} px`);
+      await first('Serena', 'own');
+      // The Fit has the longest name, and with a year a second line about the notices for other cars.
+      await open('?vehicle=fit-gk-gp&task=symptom&market=Japan');
+      await own.fill('#year', '2018');
+      await own.click('#generate');
+      await first('Fit', 'own');
+      await widen();
+      await first('Fit', 'wide');
       // 2. The signs, as in the copied text, and each notice leads to its entry. The checklist stays open. One sign of the RX-8 belongs to two notices.
       const signs = own.locator('#signs li');
       for (const vehicle of ['rx8-se3p', 'serena']) {
@@ -916,7 +927,8 @@ try {
           for (const words of [japanese ?? '', now, source, ...notices.map(({ label, about }) => label + (ja ? '：' : ': ') + about)]) assert.ok(text.includes(words), words);
           assert.deepEqual(await links(signs.nth(i).locator('a')), notices.map(({ path }) => ['../' + path, '_blank']));
         }
-        assert.deepEqual(await own.locator('#signs section > p').allTextContents(), signNotes);
+        assert.deepEqual(await own.locator('#signs section > p').allTextContents(), [messages[lang]['signs-first'], ...signNotes]);
+        assert.equal(await own.locator('#signs section > p:has(+ .sign-list)').innerText(), messages[lang]['signs-first'], 'before the first sign');
         if (!ja) assert.equal(await own.locator('#signs [lang=ja]').count(), found.length, 'the Japanese names, to be shown at a dealer');
       }
       // 3. The recalls are lines that lead to the entries. What an entry tells a buyer to check is not on the page, open or folded.

@@ -5492,8 +5492,8 @@
         "ja": "症状を整理する"
       },
       "request": {
-        "en": "Check for danger first. If the concern does not tell whether something under “When not to drive” at the top is the case, ask about it before anything else. Then ask for what is missing (what happens, since when, how often, when, which light, recent work), and say which inspection or measurement would tell the possible causes apart before a part is replaced. A symptom or a car that fits is no proof, so do not name a failed part.",
-        "ja": "最初に危険を確かめてください。いちばん上の「運転してはいけないとき」に当てはまるかどうかが相談から分からなければ、ほかの話より先に尋ねてください。次に、足りないこと（何が起きるか、いつから、頻度、どんなとき、どの警告灯、最近の作業）を尋ね、部品を交換する前に、原因を見分ける点検や測定を挙げてください。症状や車種が合うだけでは証拠にならないので、故障した部品を断定しないでください。"
+        "en": "Check for danger first. If the concern does not tell whether something under “When not to drive” at the top is the case, ask about it before anything else. Also ask for what is missing (what happens, since when, how often, when, which light, recent work), and say which inspection or measurement would tell the possible causes apart before a part is replaced. A symptom or a car that fits is no proof, so do not name a failed part.",
+        "ja": "最初に危険を確かめてください。いちばん上の「運転してはいけないとき」に当てはまるかどうかが相談から分からなければ、ほかの話より先に尋ねてください。足りないこと（何が起きるか、いつから、頻度、どんなとき、どの警告灯、最近の作業）も尋ね、部品を交換する前に、原因を見分ける点検や測定を挙げてください。症状や車種が合うだけでは証拠にならないので、故障した部品を断定しないでください。"
       },
       "checks": {
         "en": [
@@ -14323,6 +14323,7 @@
         "project": "this project's advice",
         "no_early": "no early sign in the notice",
         "only": "Only CARS.",
+        "call": "Before you pay for a repair or a new battery, call a MAKER dealer and ask whether a recall covers the car. If it does and the work is not done yet, the repair is free in Japan. Any other cause costs money, unless a warranty covers it.",
         "proof": "A sign is no proof of a recall, and a car without any sign can be affected, too.",
         "others": "Your warning light is not in this list? There can still be a recall. If a red light stays on, stop in a safe place and call a dealer or roadside assistance (this project's advice)."
       },
@@ -14332,6 +14333,7 @@
         "project": "本プロジェクトの助言",
         "no_early": "届出に前ぶれの記載なし",
         "only": "CARSだけ。",
+        "call": "修理やバッテリーの交換を頼む前に、まずMAKERの販売店に電話して、リコールの対象かを聞いてください。対象で、まだ済んでいなければ、修理は無料です。ほかの原因なら、保証がないかぎり有料です。",
         "proof": "症状だけで、リコールとは決まりません。症状がなくても、対象の車はあります。",
         "others": "ここにない警告灯でも、リコールがないとは言えません。赤い警告灯が消えないときは、安全な場所に止めて、販売店かロードサービスに電話してください（本プロジェクトの助言）。"
       }

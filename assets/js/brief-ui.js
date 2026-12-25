@@ -223,7 +223,7 @@ function danger({ stop, guide }) {
   call.href = 'tel:119';
   what.append(element('strong', stop.call));
   now.append(before, ...(after ? [call, after] : []));
-  box.append(what, now, ...(guide ? [link(guide.title + ' →', '../' + guide.path)] : []));
+  box.append(what, now, ...(guide ? [link(stop.whom + ' →', '../' + guide.path)] : []));
 }
 
 // The signs that can go with a recall, as on the page of the car: what to do now, and only then which notice it can be. Its link leads to the full entry.
@@ -243,7 +243,8 @@ function signs({ signs: found, signNotes }) {
     }));
     list.append(item);
   }
-  box.append(...(found.length ? [list] : []), ...signNotes.map(note => element('p', note)));
+  // The maker can ask for less than the box above, such as “drive as little as possible” where the engine stalls.
+  box.append(...(found.length ? [element('p', messages[lang]['signs-first'], 'stays'), list] : []), ...signNotes.map(note => element('p', note)));
 }
 
 // The first step: the maker's page that tells what is still open on this one car.

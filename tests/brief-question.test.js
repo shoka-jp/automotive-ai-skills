@@ -63,6 +63,9 @@ test('the AI is told to answer first and briefly, and not to let a dangerous car
   const heading = { en: '\n## Instructions for the assistant\n', ja: '\n## AIへの依頼\n' };
   const form = { en: /\nBriefly, in this order: the answer to the concern and what to do now; the list or draft asked for above; .* At most 350 words\.$/,
     ja: /\n相談への答えと今すること、上で頼んだ一覧や下書き、.*の順に、短く書いてください。全体は1000字までにしてください。$/ };
+  // The request for a symptom says to ask about danger before anything else. So its answer begins with that, and there is no list or draft.
+  const owner = { en: /\nBriefly, in this order: whether there is danger, or your question about it; the answer to the concern and what to do now; .* At most 350 words\.$/,
+    ja: /\n危険があるか（分からなければその質問）、相談への答えと今すること、.*の順に、短く書いてください。全体は1000字までにしてください。$/ };
   const danger = { en: /If the user describes a dangerous symptom, first say not to drive, not even to a garage, but to call a tow truck\. With smoke, fire or a burning smell, or on a motorway, everyone gets away from the car before that\./,
     ja: /相談に危険な症状があれば、整備工場までも運転せずレッカーを呼ぶよう、最初に伝えてください。煙・火・焦げたにおいがあるときや高速道路上では、全員が車から離れるのが先です。/ };
   // Whoever is told to call a tow truck also hears whom to call and to ask for the total first (docs/car-stopped.md), with the numbers of Japan only for a car there.
@@ -76,13 +79,13 @@ test('the AI is told to answer first and briefly, and not to let a dangerous car
         for (const whole of [question, text]) {
           assert.match(whole, quote[lang], name);
           const rules = whole.split(heading[lang])[1].split('\n\n## ')[0];
-          assert.match(rules, form[lang], name);
+          assert.match(rules, (task === 'symptom' ? owner : form)[lang], name);
           assert.equal(danger[lang].test(rules), told, name);
           const abroad = car.market === 'other';
           assert.deepEqual(whom[lang].map(calls => calls.test(rules)), [told && !abroad, told && abroad], name);
           if (abroad) assert.doesNotMatch(whole, /JAF|8139|\b11[09]\b/, name);
         }
-        for (const rule of [form[lang], danger[lang], quote[lang], ...whom[lang]]) assert.doesNotMatch(worksheetText, rule, 'the checklist is for people');
+        for (const rule of [form[lang], owner[lang], danger[lang], quote[lang], ...whom[lang]]) assert.doesNotMatch(worksheetText, rule, 'the checklist is for people');
       }
     }
   }

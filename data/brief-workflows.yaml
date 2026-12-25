@@ -42,10 +42,10 @@ workflows:
     ja: 症状を整理する
   request:
     en: Check for danger first. If the concern does not tell whether something under “When not to drive” at the top is the
-      case, ask about it before anything else. Then ask for what is missing (what happens, since when, how often, when, which
+      case, ask about it before anything else. Also ask for what is missing (what happens, since when, how often, when, which
       light, recent work), and say which inspection or measurement would tell the possible causes apart before a part is
       replaced. A symptom or a car that fits is no proof, so do not name a failed part.
-    ja: 最初に危険を確かめてください。いちばん上の「運転してはいけないとき」に当てはまるかどうかが相談から分からなければ、ほかの話より先に尋ねてください。次に、足りないこと（何が起きるか、いつから、頻度、どんなとき、どの警告灯、最近の作業）を尋ね、部品を交換する前に、原因を見分ける点検や測定を挙げてください。症状や車種が合うだけでは証拠にならないので、故障した部品を断定しないでください。
+    ja: 最初に危険を確かめてください。いちばん上の「運転してはいけないとき」に当てはまるかどうかが相談から分からなければ、ほかの話より先に尋ねてください。足りないこと（何が起きるか、いつから、頻度、どんなとき、どの警告灯、最近の作業）も尋ね、部品を交換する前に、原因を見分ける点検や測定を挙げてください。症状や車種が合うだけでは証拠にならないので、故障した部品を断定しないでください。
   checks:
     en:
     - What happens, since when, how often, and when? Which light was on, and what was done to the car last? Only what you saw or heard. Do not drive to try it out.

@@ -253,7 +253,7 @@ test('a goal has the guide that fits, at the right place: what to get in writing
     // The guides for a car that does not go on and for an estimate are for Japan.
     const page = ['symptom', 'estimate'].includes(task) && market === 'other' ? undefined : own[task]?.replace('.html', lang === 'ja' ? '.ja.html' : '.html');
     assert.equal(guide?.path, page && 'docs/' + page, `${task} ${lang} ${market}`);
-    for (const output of [question, text, worksheetText]) assert.deepEqual(output.match(/^.*\/docs\/(?:before-you-s|car-stopped).*$/gm) ?? [], page ? [`${guide.title}: ${site}${page}`] : [], `${task} ${lang} ${market}`);
+    for (const output of [question, text, worksheetText]) assert.deepEqual(output.match(/^.*\/docs\/(?:before-you-s|car-stopped).*$/gm) ?? [], page ? [`${task === 'symptom' ? messages[lang].whom : guide.title}: ${site}${page}`] : [], `${task} ${lang} ${market}`);
   }
   // Whoever sells a car lands at the part for sellers, and the link says so.
   assert.deepEqual(Object.values(data.workflows.find(({ id }) => id === 'sell').guide).map(({ title }) => title), ['Selling to a dealer', '店に車を売るとき']);

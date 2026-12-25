@@ -38,7 +38,9 @@ test('the first lines say when not to drive, in the words of the symptom card an
       for (const danger of dangers) assert.ok(first[0].toLowerCase().includes(danger[lang].toLowerCase()), `${own}: ${danger[lang]}`);
       // An English reader can be elsewhere, so the number of Japan says so.
       assert.equal(first[1], `- ${lang === 'ja' ? now : now.replace(/119\.$/, '119 in Japan.')}`, own);
-      assert.match(first.at(-1), lang === 'ja' ? /^車が動かなくなったら: \S+\/docs\/car-stopped\.ja\.html$/ : /^Car broke down in Japan\?: \S+\/docs\/car-stopped\.html$/, own);
+      // “Call.” needs whom to call, also for a car that still goes.
+      assert.equal(first.at(-1), `${symptomCard.page[lang].whom}: ${SITE}docs/car-stopped${lang === 'ja' ? '.ja' : ''}.html`, own);
+      assert.doesNotMatch(output, /^## (?:First|まず)/m, `${own}: only when not to drive comes first`);
     }
     for (const sentence of now.split(lang === 'ja' ? /(?<=。)/ : /(?<=[.:]) /).slice(1)) assert.ok(markdown(`docs/car-stopped${lang === 'ja' ? '.ja' : ''}.md`).includes(sentence.toLowerCase()), sentence);
     // Elsewhere the same without the numbers and pages for Japan.
@@ -74,12 +76,27 @@ test('then come the signs of the recalls, with the same data and the same two se
               return '  ' + label + colon + [elsewhere ? messages[lang].elsewhere.slice(0, -1) : text.risk + (from === 'project' && numbers.length ? open + words.no_early + close : ''), cars, ...(only ? [words.only.replace('CARS', only).slice(0, -1)] : [])].join(stop) + stop.trim();
             })];
         });
-        assert.deepEqual(lines, [...wanted, '', words.proof, words.others], own);
+        // The maker of a car can ask for less than the first lines, as at a stalling engine. Before a repair is paid, a dealer is asked, because only a recall is free.
+        assert.deepEqual(lines, [messages[lang]['signs-first'], ...wanted, '', words.call.replace('MAKER', car.maker[lang]), words.proof, words.others], own);
         compared += wanted.length;
       }
     }
   }
   assert.ok(compared > 2000, String(compared));
+});
+
+test('no advice at a sign sounds like leave to drive where the first lines say not to drive', () => {
+  const stalls = data.signs.entries['subaru-low-pressure-fuel-pump'][1];
+  assert.match(stalls.en.names.map(({ name }) => name).join(), /stalling/);
+  assert.match(stalls.en.now + stalls.ja.now, /as little as possible.*できるだけ運転を控えて/, 'the example is still milder than the first lines; if not, take another one');
+  for (const [lang, first, rule] of [['en', /“When not to drive” above fits, that comes first: do not drive, even where the advice below is milder\.$/, /If something under “When not to drive” fits, that comes first: say not to drive, even where the advice of the sign is milder\./],
+    ['ja', /^上の「運転してはいけないとき」に当てはまれば、.*そちらが優先です。運転しないでください。$/, /「運転してはいけないとき」にも当てはまれば、.*そちらを優先し、運転しないよう伝えてください。/]]) {
+    assert.match(messages[lang]['signs-first'], first);
+    assert.ok(messages[lang]['signs-first'].includes(messages[lang].danger) && messages[lang]['signs-ai'].includes(messages[lang].danger));
+    const brief = make({ vehicle: 'brz', code: 'ZC6', year: '2018', lang });
+    assert.match(brief.question, rule);
+    for (const [name, output] of outputs(brief)) assert.ok(output.indexOf(messages[lang]['signs-first']) > 0 && output.indexOf(messages[lang]['signs-first']) < output.indexOf(stalls[lang].now), name);
+  }
 });
 
 test('with a code and a year only the signs are left whose recall can apply, and without any one sentence says that this is no all-clear', () => {
@@ -97,6 +114,11 @@ test('with a code and a year only the signs are left whose recall can apply, and
     brief.signs.forEach((sign, i) => {
       assert.ok(sign.title.toLowerCase().startsWith(wanted[i].name.toLowerCase()), own);
       const label = sign.notices.map(notice => `${notice.label} ${notice.path}`).join(' ');
+      // The number stands there as in the list of recalls: with “for cars built in 2016 or earlier” and “only if an affected part was fitted later”.
+      for (const { label, path } of sign.notices) {
+        const { notices } = brief.references.find(entry => entry.localized[lang].path === path);
+        for (const mark of notices.flatMap(({ id, until, spare }) => label.includes(id) ? [until, spare && messages[lang].spare] : []).filter(Boolean)) assert.ok(label.includes(mark), `${own}: ${mark} in ${label}`);
+      }
       for (const id of wanted[i].notices) assert.ok(label.includes(id), `${own}: ${id} in ${label}`);
       assert.equal(label.match(number[lang])?.length ?? 0, wanted[i].notices.filter(id => /\d$/.test(id)).length, `${own}: ${label}`);
       // Of a recall that is left, no codes of other cars, and only the build years that it has for this one.
@@ -105,7 +127,11 @@ test('with a code and a year only the signs are left whose recall can apply, and
         assert.ok(about.includes(code) && year >= first && year <= (last || first) + 1 && !profile.variants.some(v => v.code !== code && new RegExp(`${v.code}(?![A-Z0-9])`).test(about.replaceAll(code, ''))), `${own}: ${about}`);
       }
     });
-    for (const [name, output] of outputs(brief)) assert.equal(parts(output)[title] === sentence, !wanted.length, `${own} ${name}`);
+    for (const [name, output] of outputs(brief)) {
+      assert.equal(parts(output)[title] === sentence, !wanted.length, `${own} ${name}`);
+      // A wrong code or year can hide a sign. So what was left out is named.
+      for (const { id } of brief.omitted.flatMap(({ notices }) => notices)) assert.ok(output.split('\n### ').at(-1).includes(id), `${own} ${name}: ${id} is not named`);
+    }
     if (wanted.length) left++; else none++;
   }
   assert.ok(left > 900 && none > 5, `${left} with a sign, ${none} without`);
@@ -145,8 +171,8 @@ test('a notice without a sign has only its line in the list of recalls, with the
 
 test('no sentence speaks to a buyer, and no text of an entry is left', () => {
   // Without the addresses: an entry of another car can have such a word in its name.
-  const buyer = { en: /\bseller|\bbuy|\bbought|purchas|test drive|before you sign|\bviewing/i, ja: /売主|売り手|買[うっいわ主]|購入|試乗|引き渡し|契約書|中古/ };
-  for (const lang of LANGS) for (const input of [...lists.flatMap(car => [car, { ...car, ...each(data.profiles.find(({ id }) => id === car.vehicle))[0] }]), unknownCar, { ...unknownCar, market: 'other' }, { vehicle: 'nbox', market: 'unknown' }]) {
+  const buyer = { en: /\bseller|\bbuy|\bbought|purchas|test drive|before you sign|\bviewing|Ask when the car was built/i, ja: /売主|売り手|買[うっいわ主]|購入|試乗|引き渡し|契約書|中古|かを尋ねるか/ };
+  for (const lang of LANGS) for (const input of [...lists.flatMap(car => [car, ...[0, -1].map(at => ({ ...car, ...each(data.profiles.find(({ id }) => id === car.vehicle)).at(at) }))]), unknownCar, { ...unknownCar, market: 'other' }, { vehicle: 'nbox', market: 'unknown' }]) {
     const brief = make({ ...input, year: input.year && String(input.year), lang });
     for (const [name, output] of outputs(brief)) {
       assert.doesNotMatch(output.replace(/https:\S+/g, ''), buyer[lang], `${lang} ${input.vehicle} ${name}`);
@@ -186,6 +212,10 @@ test('the question for an AI has everything, asks about danger first, and is sho
       if (input.year) assert.ok(question.length <= LONGEST[lang], `${own}: ${question.length} characters. Make the advice of its signs shorter, or raise LONGEST in brief-core.js`);
       const rules = parts(question)[heading[lang]];
       assert.ok(rules.startsWith(request[lang]), own);
+      // One order for the answer: danger first here, too. A sign is only asked for where there is one.
+      const order = rules.split('\n').at(-1);
+      assert.match(order, lang === 'ja' ? /^危険があるか（分からなければその質問）、相談への答えと今すること、/ : /^Briefly, in this order: whether there is danger, or your question about it; the answer to the concern/, own);
+      assert.equal(/whose sign is close|近い症状のあるリコール/.test(order), signs.length > 0, own);
       // It has the signs and the links instead of the entries, and is told so. What an AI cannot see, it is not told to compare.
       assert.equal(rules.includes(messages[lang]['signs-ai']), signs.length > 0, own);
       assert.equal(question.includes(messages[lang]['short-ai']), references.length > 0, own);
@@ -206,6 +236,8 @@ test('the list of recalls says when it was checked, once, and asks for a new che
       assert.ok(!more.length && line.includes(days[0]) && line.endsWith(days.at(-1)), line);
       assert.equal(output.match(old)?.length ?? 0, times, vehicle);
     }
+    // The oldest one decides: 181 days after it, and one or more days less after the others.
+    if (days[0] !== days.at(-1)) for (const [, output] of outputs(makeBrief(data, input, { today: new Date(Date.parse(days[0]) + 181 * 86400000).toISOString().slice(0, 10) }))) assert.match(output, new RegExp(old.source, 'm'), vehicle);
   }
 });
 
