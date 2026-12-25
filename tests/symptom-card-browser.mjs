@@ -288,9 +288,9 @@ try {
       await page.waitForFunction(() => document.activeElement.id === 'copied');
       assert.deepEqual(await page.locator('#copied').evaluate(field => [field.selectionStart, field.selectionEnd === field.value.length, field.value.length > 100]), [0, true, true]);
       await context.close();
-      const without = await visit(lang, { prepare: page => page.addInitScript(() => { Object.defineProperty(navigator, 'share', { value: undefined }); }) });
+      const without = await visit(lang, { prepare: page => page.addInitScript(() => { Object.defineProperty(navigator, 'share', { value: undefined }); window.print = undefined; }) });
       await tap(without.page, 'strange noise');
-      assert.equal(await without.page.locator('#share').isVisible(), false);
+      assert.deepEqual([await without.page.locator('#copy').isVisible(), await without.page.locator('#share, #print, #blank').evaluateAll(list => list.filter(node => node.getClientRects().length).length)], [true, 0], 'no dead button');
       await without.context.close();
     }
     { // Without JavaScript, or when a script does not come: the form with every question as text, and nothing that cannot be used.

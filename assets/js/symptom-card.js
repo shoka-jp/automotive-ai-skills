@@ -121,6 +121,7 @@ function start({ makeCard, cardText }) {
   }
   // The empty form comes only when its own button was pressed; the menu of the browser and the button below the card print the card.
   let blank = false;
+  $('print').hidden = $('blank').hidden = !window.print; // some browsers inside another app cannot print
   $('print').addEventListener('click', () => print());
   $('blank').addEventListener('click', () => { blank = true; print(); });
   addEventListener('beforeprint', () => { root.classList.toggle('blank', blank); blank = false; });
