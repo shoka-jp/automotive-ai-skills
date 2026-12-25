@@ -9,6 +9,9 @@ invalidates existing links or skill usage patterns.
 
 ## [Unreleased]
 
+### Changed
+- The page of a car leads to the checklist for one model code (型式) with one tap: with the code from the registration certificate, only the notices for that code are left. The titles of the pages now say “used car” (中古車), the words that people search for.
+
 ## [1.7.0] - 2026-12-25
 
 One page for each of 35 cars sold in Japan with the recalls this project has checked, a checklist tool that fits a phone, the recall lookups of 15 makers, and all 20 skills in Spanish as well.

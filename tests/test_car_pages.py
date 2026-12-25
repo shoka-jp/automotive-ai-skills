@@ -267,9 +267,9 @@ class Pages(unittest.TestCase):
             self.assertEqual(sorted(data), ['car', 'description', 'layout', 'title'], name)
             self.assertEqual((data['layout'], data['car']), ('car', Path(name).name.split('.')[0]), 'the car 86 is text, not a number')
         front = {name: yaml.safe_load(text.split('---\n')[1]) for name, text in pages.items()}
-        self.assertEqual(front['cars/one-a.md']['title'], 'Acme One AA1/AA2: recalls and checks before buying')
-        self.assertEqual(front['cars/one-a.ja.md']['title'], 'アクメ ワン AA1/AA2 のリコールと購入前の確認点')
-        self.assertEqual(front['cars/86.ja.md']['title'], 'アクメ ワン XA系のリコールと購入前の確認点', 'no space after a Japanese letter')
+        self.assertEqual(front['cars/one-a.md']['title'], 'Acme One AA1/AA2: recalls and used-car checks')
+        self.assertEqual(front['cars/one-a.ja.md']['title'], 'アクメ ワン AA1/AA2 のリコールと中古車の確認点')
+        self.assertEqual(front['cars/86.ja.md']['title'], 'アクメ ワン XA系のリコールと中古車の確認点', 'no space after a Japanese letter')
         # No two pages may share a search snippet.
         self.assertEqual(len({page['description'] for page in front.values()}), len(front))
 
@@ -293,7 +293,7 @@ class Pages(unittest.TestCase):
         front = {name: yaml.safe_load(pages[f'cars/{name}.md'].split('---\n')[1]) for name in ('one-old', 'one-old.ja', 'gone', 'gone.ja')}
         self.assertEqual({name: (page['layout'], page['to']) for name, page in front.items()}, {
             'one-old': ('moved', '/cars/one-a.html'), 'one-old.ja': ('moved', '/cars/one-a.ja.html'), 'gone': ('moved', '/cars/'), 'gone.ja': ('moved', '/cars/README.ja.html')})
-        self.assertEqual(front['one-old.ja']['title'], 'アクメ ワン AA1/AA2 のリコールと購入前の確認点')
+        self.assertEqual(front['one-old.ja']['title'], 'アクメ ワン AA1/AA2 のリコールと中古車の確認点')
         self.assertTrue(all(page['noindex'] and page['description'] and page['title'] for page in front.values()), front)
         for wrong, message in (({'one-old': 'nowhere'}, 'nowhere'), ({'one-a': 'twin'}, 'one-a')):
             with self.assertRaisesRegex(AssertionError, 'former_ids.*' + message):

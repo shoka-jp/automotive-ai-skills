@@ -217,8 +217,8 @@ def car_data(bundle):
 def title(data, key, lang):
     label = data['cars'][key]['label'][lang]
     if lang == 'en':
-        return f'{label}: recalls and checks before buying'
-    return f"{label}{' ' if label[-1].isascii() else ''}のリコールと購入前の確認点"
+        return f'{label}: recalls and used-car checks'
+    return f"{label}{' ' if label[-1].isascii() else ''}のリコールと中古車の確認点"
 
 
 def description(data, key, lang):
