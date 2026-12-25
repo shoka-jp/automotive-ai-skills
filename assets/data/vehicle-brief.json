@@ -14352,7 +14352,7 @@
         "only": "Only CARS.",
         "call": "Before you pay for a repair or a new battery, call a MAKER dealer and ask whether a recall covers the car. If it does and the work is not done yet, the repair is free in Japan. Any other cause costs money, unless a warranty covers it.",
         "proof": "A sign is no proof of a recall, and a car without any sign can be affected, too.",
-        "others": "Your warning light is not in this list? There can still be a recall. If a red light stays on, stop in a safe place and call a dealer or roadside assistance (this project's advice)."
+        "others": "Your warning light is not in this list? There can still be a recall."
       },
       "ja": {
         "now": "今すること",
@@ -14362,7 +14362,7 @@
         "only": "CARSだけ。",
         "call": "修理やバッテリーの交換を頼む前に、まずMAKERの販売店に電話して、リコールの対象かを聞いてください。対象で、まだ済んでいなければ、修理は無料です。ほかの原因なら、保証がないかぎり有料です。",
         "proof": "症状だけで、リコールとは決まりません。症状がなくても、対象の車はあります。",
-        "others": "ここにない警告灯でも、リコールがないとは言えません。赤い警告灯が消えないときは、安全な場所に止めて、販売店かロードサービスに電話してください（本プロジェクトの助言）。"
+        "others": "ここにない警告灯でも、リコールがないとは言えません。"
       }
     }
   }

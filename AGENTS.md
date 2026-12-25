@@ -35,7 +35,7 @@ For model-specific questions, follow [reference routing](docs/model-reference-ro
 
 **Universal rules, regardless of skill:**
 
-1. Danger first: if somebody may be in danger now (stuck in snow, smoke, a smell of fuel, stopped in moving traffic, failing brakes), say what to do before any question about the car.
+1. Danger first: if somebody may be in danger now (stuck in snow, smoke, a smell of fuel, a red warning light that stays on, stopped in moving traffic, failing brakes), say what to do before any question about the car.
 2. Then gather vehicle context (year, make, model, engine, mileage, market) before substantive advice.
 3. Present torque specs, capacities, and clearances only as typical ranges to verify against factory documentation.
 4. Defer hands-on brake, steering, SRS/airbag, fuel-system, and EV high-voltage work to qualified professionals.
