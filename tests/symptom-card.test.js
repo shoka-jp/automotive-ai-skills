@@ -171,7 +171,7 @@ test('typed words stay as they are and are marked; a chassis number does not get
   assert.equal(line({ car: cars.nbox.label, typed: { code: '令和元年' } }, 'car').ja, 'ホンダ N-BOX JF3/JF4（「令和元年」）');
   assert.equal(line({ typed: { code: 'JF3' } }, 'car').ja, 'JF3');
   // The number stands beside the code on the certificate. These numbers are made up.
-  for (const [whole, code] of [['JF3-1234567', 'JF3'], ['ＪＦ３－１２３４５６７', 'JF3'], ['DBA-JF3-1234567', 'DBA-JF3'], ['mh23s - 123456', 'mh23s'], ['JHMGE8H59DC012345', ''], ['2019 ZVW50-1234567 です', '2019 ZVW50 です']]) assert.equal(tidy(whole), code);
+  for (const [whole, code] of [['JF3-1234567', 'JF3'], ['ＪＦ３－１２３４５６７', 'JF3'], ['DBA-JF3-1234567', 'DBA-JF3'], ['mh23s - 123456', 'mh23s'], ['ABCDE12345F678901', ''], ['2019 ZVW50-1234567 です', '2019 ZVW50 です']]) assert.equal(tidy(whole), code);
   for (const text of ['85000 km', '80-100 km/h', '2019-04', 'ＪＦ３', 'P0420, P0171', '8時～9時']) assert.equal(tidy(text), text);
 });
 
