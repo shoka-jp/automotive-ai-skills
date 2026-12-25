@@ -29,6 +29,9 @@ const server = createServer(async (req, res) => {
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
 const base = `http://127.0.0.1:${server.address().port}/automotive-ai-skills/`;
 const browser = await chromium.launch({ headless: true });
+// Two fonts come from another company. The pages are tested without them: whether they arrive in time would change what fits, and with it the result.
+const { newContext } = browser;
+browser.newContext = async options => { const own = await newContext.call(browser, options); await own.route('https://fonts.googleapis.com/**', route => route.abort()); return own; };
 const context = await browser.newContext({ viewport: { width: 1365, height: 1000 }, permissions: ['clipboard-read', 'clipboard-write'] });
 const page = await context.newPage();
 const errors = [];
@@ -953,7 +956,15 @@ try {
   await page.setViewportSize({ width: 390, height: 844 });
   const fits = () => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
   // Whoever has set a phone of 360 px to 200 % has room for 180 px: nothing may stick out at the side there.
-  const enlarged = async name => { await page.setViewportSize({ width: 180, height: 422 }); assert.ok(await fits(), `${name} at 200 %`); await page.setViewportSize({ width: 390, height: 844 }); };
+  // The web fonts are narrow. Whoever does not get them may see a wide one.
+  const enlarged = async name => {
+    await page.setViewportSize({ width: 180, height: 422 });
+    assert.ok(await fits(), `${name} at 200 %`);
+    const wide = await page.addStyleTag({ content: '* { font-family: "DejaVu Sans", Verdana, sans-serif !important; }' });
+    assert.ok(await fits(), `${name} at 200 % with a wide font`);
+    await wide.evaluate(node => node.remove());
+    await page.setViewportSize({ width: 390, height: 844 });
+  };
   for (const suffix of ['.ja', '']) {
     await page.goto(base + `tools/vehicle-brief${suffix}.html?vehicle=fit-gk-gp&task=buy&market=Japan`);
     await page.locator('#result').waitFor({ state: 'visible' });
