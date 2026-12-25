@@ -1225,6 +1225,11 @@ try {
         assert.ok(y + height <= 640, `${link}: “${await node.textContent()}” ends at ${y + height} px`);
       }
       assert.equal(await page.locator('#signs h3').count(), signs.length, link);
+      // Below the signs one link leads on, to the checklist of this car for a symptom. Large enough for a finger, and none without a sign.
+      const way = page.locator('main a[href*="task=symptom"]'), checklist = `/automotive-ai-skills/tools/vehicle-brief${suffix}?vehicle=${vehicle}&task=symptom&market=Japan`;
+      assert.deepEqual(await way.evaluateAll(list => list.map(a => a.getAttribute('href'))), signs.length ? [checklist] : [], link);
+      assert.equal(await page.locator('#signs > ul ~ .car-symptom > a').count(), signs.length ? 1 : 0, link);
+      if (signs.length) assert.ok((await way.boundingBox()).height >= 36 && /AI.*→$/.test(await way.textContent()), link);
       // Before any sign: 119 for smoke, fire or a leak, and the page for a stopped car for whoever stands beside the road.
       assert.deepEqual(await page.locator('#signs h2 + p a').evaluateAll(links => links.map(a => a.getAttribute('href'))), ['tel:119', `/automotive-ai-skills/docs/car-stopped${lang === 'ja' ? '.ja' : ''}.html`], link);
       await page.setViewportSize({ width: 390, height: 844 });
@@ -1261,7 +1266,7 @@ try {
       await page.emulateMedia({ media: 'print' });
       await page.setViewportSize({ width: 718, height: 1000 }); // A4 without its margins
       assert.deepEqual(await page.locator('body').evaluate(node => [getComputedStyle(node).color, getComputedStyle(node).backgroundColor]), ['rgb(26, 32, 40)', 'rgb(255, 255, 255)']);
-      for (const useless of ['.shell-header', '.doc-langs', 'main .btn', '.car-strange', '.shell-footer']) assert.equal(await page.locator(useless).first().isVisible(), false, useless);
+      for (const useless of ['.shell-header', '.doc-langs', 'main .btn', '.car-strange', '.car-symptom', '.shell-footer']) assert.equal(await page.locator(useless).first().isVisible(), false, useless);
       const added = (selector, part) => page.locator(selector).evaluate((node, part) => getComputedStyle(node, part).content, part);
       assert.deepEqual([await page.locator('.doc-path').isVisible(), await added('.doc-path', '::before'), await page.locator('.doc-path').textContent()],
         [true, '"https://shoka-jp.github.io/automotive-ai-skills"', `/cars/${vehicle}${suffix}`]);
@@ -1278,6 +1283,11 @@ try {
       assert.match(await back.evaluate(node => getComputedStyle(node).textDecorationLine), /underline/, 'it looks like a link');
       await back.click();
       await page.waitForURL(`${base}cars/${vehicle}${suffix}`);
+      // The link below the signs brings the same car, and the goal for its owner.
+      await page.locator('.car-symptom a').click();
+      await page.locator('#danger section').waitFor();
+      assert.deepEqual([await page.locator('#vehicle').inputValue(), await page.locator('#task').inputValue(), await page.locator('#market').inputValue()], [vehicle, 'symptom', 'Japan']);
+      assert.equal(await page.locator('#signs h4').count(), signs.length, 'the signs of the page');
     }
   }
   // In the sun: one sees where the fields and the buttons of the form are, in both themes.

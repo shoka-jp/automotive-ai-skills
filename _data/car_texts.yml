@@ -17,8 +17,8 @@
 # smell of fuel stands there itself, as on docs/car-stopped*.md, to which PAGE leads. MAKER in call and say_text: people buy cars from other dealers.
 # What a sign is, what to do now and who says so (MAKER or this project) comes from `signs` in data/known-issues/index.yaml. no_early stands
 # behind a notice whose pages name no early sign, elsewhere where none of the numbers of a reference is about the sign. The sentences from call
-# to others stand once below the list; signless names the numbers without a sign (NUMBERS). none_title and none are all that a car without any
-# sign gets.
+# to others stand once below the list; signless names the numbers without a sign (NUMBERS). checklist ends the section: it leads to the checklist for
+# this car with the goal “Explain a symptom”. none_title and none are all that a car without any sign gets.
 en:
   index: Recalls by car
   index_url: /cars/
@@ -99,6 +99,7 @@ en:
     proof: A sign is no proof of a recall, and a car without any sign can be affected, too.
     others: Your warning light is not in this list? There can still be a recall. If a red light stays on, stop in a safe place and call a dealer or roadside assistance (this project's advice).
     signless: "No sign to notice: NUMBERS. Look the car up by its chassis number."
+    checklist: Put the symptom in order for a workshop or an AI
     none_title: Signs of a recall
     none: The notices that we have checked for this car name no sign that a driver could notice. A car that seems fine can be affected, so look it up by its chassis number.
   brief: Make a checklist for this car
@@ -191,6 +192,7 @@ ja:
     proof: 症状だけで、リコールとは決まりません。症状がなくても、対象の車はあります。
     others: ここにない警告灯でも、リコールがないとは言えません。赤い警告灯が消えないときは、安全な場所に止めて、販売店かロードサービスに電話してください（本プロジェクトの助言）。
     signless: 気づける症状がない番号：NUMBERS。車台番号で調べてください。
+    checklist: 症状を整理して、工場やAIに見せる
     none_title: 症状とリコール
     none: この車について確認した届出には、運転する人が気づける症状が書かれていません。異常がなくても対象の車はあるので、車台番号で調べてください。
   brief: この車のチェックリストを作る

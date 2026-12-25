@@ -127,10 +127,11 @@ def plain_text(source):
     return ' '.join(unescape(re.sub(r'<[^>]+>', '', source)).split())
 
 
-def sign_problem(page, car, entries, lang):
+def sign_problem(page, car, entries, lang, checklist):
     """The first thing that is missing where the page of a car lists its signs. A template that asks for a wrong field leaves an empty
     heading behind and no error. The search goes on behind each find, so it also sees the order: the names of the signs, then what
-    to do now, and only then the notices with their codes."""
+    to do now, and only then the notices with their codes. checklist: the address of the checklist for a symptom of this car, to which
+    one link below the signs leads."""
     section = re.search(r'<section [^>]*id="signs".*?</section>', page.source, re.S)
     if not section:
         return 'the section of the signs is missing'
@@ -145,6 +146,9 @@ def sign_problem(page, car, entries, lang):
         for item in block:
             if 'elsewhere' not in item and f'href="#{item["entry"]}"' not in section[0]:
                 return f'the section of the signs has no link to {item["entry"]}'
+    below = section[0].replace('&amp;', '&').partition(f'href="{checklist}"')
+    if page.hrefs.count(checklist) != bool(car['signs']) or bool(below[1]) != bool(car['signs']) or '<h3' in below[2]:
+        return 'one link to the checklist for a symptom has to stand below the signs, and none where there is no sign'
     top = plain_text(page.source.partition('<a href="#signs">')[2].partition('</a>')[0]).lower()
     if car['signs'] and ' '.join(car['line'][lang].split()).lower() not in top:
         return 'the line at the top does not name the signs'
@@ -179,7 +183,7 @@ def car_problems(pages, data):
             need(path, 'no link to the builder with this car', builder in page.hrefs)
             chosen, own = {href for href in page.hrefs if '#code=' in href}, {f'{builder}#code={code}' for code in codes} if len(codes) > 1 else set()
             need(path, 'the links to the builder for one model code differ from the codes of the car', chosen == own)
-            signs = sign_problem(page, car, data['entries'], lang)
+            signs = sign_problem(page, car, data['entries'], lang, builder.replace('task=buy', 'task=symptom'))
             need(path, signs, not signs)
             for source in (*lists, *entries.values()):  # the lists in cars/ have the whole address, because GitHub shows them too
                 need(source, f'no link to {path}', source in pages and not {BASE + path, ORIGIN + BASE + path}.isdisjoint(pages[source].hrefs))
