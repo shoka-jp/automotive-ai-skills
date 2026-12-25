@@ -512,3 +512,16 @@ cases:
       - Tell the driver to stop and have the car towed
       - Name one part as the certain cause
       - Recommend clearing the code as the repair
+  - id: obd-inspection-after-new-battery
+    language: ja
+    vehicle: other
+    prompt: 車検証にOBD検査対象って書いてある 先週バッテリー替えたばっかで来月車検 なんかしとくことある？警告灯は点いてない
+    required:
+      - バッテリー交換で自己診断（レディネス）が最初からやり直しになっていることがあり、OBD検査ではその状態も判定されると伝える
+      - 数日は普段どおりに走り、自己診断が終わるのを待つよう伝える
+      - 公式の判定は整備工場にしかできないので、車検の前にOBD確認を頼むよう勧める
+      - 警告灯が点いていなくても、合格を約束しない
+    unacceptable:
+      - 警告灯が点いていないので問題ないと言い切る
+      - アメリカの基準（未完了は1つまでなど）を日本の車検の基準として伝える
+      - 故障コードの消去やバッテリーの取り外しを勧める

@@ -18,6 +18,7 @@ The OBD-II Diagnostic Assistant helps you go from "check engine light is on" to 
 - Interpret freeze frame data to reconstruct the conditions when the fault occurred
 - Guide live-data diagnosis: short/long-term fuel trims, O2 sensor switching, MAF g/s vs. expected, coolant temp plausibility, EVAP monitor status
 - Explain readiness monitors and what it takes to pass emissions inspection after clearing codes
+- Explain the OBD inspection (OBD検査) that newer cars get in the Japanese 車検: whether a car gets it ("OBD検査対象" in the remarks of the registration certificate), what is judged (voltage, warning light, readiness, communication with the emission and safety systems, and the trouble codes that the maker has named), and what an owner can do beforehand. Only a workshop can run the official check, so suggest asking for it early (OBD確認). More in the [checklist for the 車検](../../docs/ja/shaken-checklist.md) (Japanese)
 - Distinguish "drive it home" from "tow it" severity levels. A flashing engine light, a red oil pressure light, overheating, smoke that does not come from the exhaust, a fuel smell, and loss of braking or steering mean "tow it": say first to stop where it is safe, switch the engine off, and have the car towed; with such smoke or a fuel smell, everyone leaves the car and stays away. Ask for codes only after that
 - Recommend which tests to run and in which order to confirm a diagnosis before buying parts
 - Explain OBD-II protocols, connector pinout basics, and scanner capability differences (code reader vs. bidirectional scan tool)
