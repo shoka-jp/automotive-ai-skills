@@ -292,6 +292,13 @@ class Signs(unittest.TestCase):
             (1, ['9002'], [{'codes': ['BB1'], 'years': [[2015, 2016]], 'version': 'hybrid'}])], '9001 has no row for BB1')
         # The other car has only 9003, so the sign of 9001 is not on its page.
         self.assertEqual([(item['sign'], item['numbers']) for block in self.car('twin', **signs)['signs'] for item in block], [(2, ['9003']), (1, ['9003'])])
+        # Two faults can share one number, and only one of them is about the later cars: each code keeps the years that are left for it, or goes.
+        def left(*years, **more):
+            return [(item['numbers'], [(row['codes'], row['years']) for row in item['rows']]) for block in self.car(several=[{'other': [NOISE], 'years': list(years), **more}])['signs'] for item in block]
+        self.assertEqual(left(2015, 2020), [(['9002'], [(['AA1', 'AA2', 'BB1'], [[2015, 2016]])])], '9001 ends in 2012')
+        self.assertEqual(left(2009, 2012), [(['9002', '9001'], [(['AA1'], [[2010, 2012]]), (['AA2'], [[2012, 2012]])])])
+        self.assertEqual(left(2017, 2018), [], 'no car of the page is left')
+        self.assertEqual(left(2015, 2015, codes=['BB1']), [(['9002'], [(['BB1'], [[2015, 2015]])])])
 
     def test_references_with_the_same_sign_and_the_same_advice_stand_together(self):
         sign = {'lights': ['charge'], 'other': [NOISE]}

@@ -91,6 +91,13 @@ class OneSource(unittest.TestCase):
         self.refuses(r'signs 1: battery is not in data/warning-lights\.yaml', {**SIGN, 'lights': ['battery']})
         self.refuses(r'signs 1: notices has 9003, which is not in campaign_ids', {**SIGN, 'notices': ['9003']})
         self.refuses(r'signs 1: codes has CC3, but no car with this entry has it', {**SIGN, 'codes': ['AA1', 'CC3']})
+        # The years come from the texts, and both languages name them.
+        built = {'en': SYMPTOMS['en'] + ' Built 2017-04-10 to 2018-05-11.', 'ja': SYMPTOMS['ja'] + '2017年4月10日〜2018年5月11日の製作。'}
+        check({**SIGN, 'years': [2017, 2018]}, symptoms=built)
+        self.refuses(r'signs 1: years has 2018, which one\.ja\.md does not name', {**SIGN, 'years': [2017, 2018]}, symptoms={**built, 'ja': SYMPTOMS['ja'] + '2017年の製作。'})
+        self.refuses(r'signs 1: years has 2016, which one\.md does not name', {**SIGN, 'years': [2016, 2018]}, symptoms=built)
+        for wrong in ([2018, 2017], [2017], [2017, 2018, 2018]):
+            self.refuses(r'signs 1: years has the first and the last build year, not ', {**SIGN, 'years': wrong}, symptoms=built)
 
         with self.assertRaisesRegex(AssertionError, r'^one\.ja\.md: the section "## オーナーが検知できる症状" is missing'):
             build_signs.check('one', {**ROW, 'signs': [SIGN]}, {'en': f"## {build_signs.SECTION['en']}\n{SYMPTOMS['en']}\n", 'ja': SYMPTOMS['ja']}, LIGHTS, set())
@@ -124,8 +131,10 @@ class EveryCar(unittest.TestCase):
         """What stands in the heading of each sign on the page of a car, and its references with their codes and years."""
         for block in self.data['cars'][key]['signs']:
             names = self.data['entries'][block[0]['entry']]['signs'][block[0]['sign']][lang]['names']
-            yield [word for name in names for word in (name['name'], name.get('hint')) if word], {
-                item['entry']: {(code, year) for row in item['rows'] for code in row['codes'] for first, last in row['years'] for year in range(first, last + 1)} for item in block}
+            found = {}
+            for item in block:  # an entry can stand there twice, each time with other numbers, codes and years
+                found.setdefault(item['entry'], set()).update((code, year) for row in item['rows'] for code in row['codes'] for first, last in row['years'] for year in range(first, last + 1))
+            yield [word for name in names for word in (name['name'], name.get('hint')) if word], found
 
     def test_the_words_of_an_owner_lead_to_the_right_reference_first(self):
         """An owner reads the headings from the top and stops at the first one with the sign, for the code and the year of the car."""
@@ -150,6 +159,20 @@ class EveryCar(unittest.TestCase):
                 ('xv-gte', 'ja', '水温警告灯', 'subaru-e-boxer-belt-tensioner'), ('prius-50', 'ja', 'エアバッグ警告灯', 'toyota-voxy-noah-sienta-prius-airbag-sensors'),
                 ('voxy-noah-esquire-80', 'ja', 'エンジン警告灯', 'toyota-voxy-noah-esquire-80-fuel-pump'), ('nbox', 'ja', 'エンジンがかかりにくい', 'honda-nbox-jf3-jf4-fuel-pump')):
             self.assertIn(entry, next(others for headed, others in self.blocks(key, lang) if word in headed), (key, word))
+
+    def test_a_sign_stands_only_for_the_cars_that_the_text_means(self):
+        """Two entries whose notice has two parts for different cars. What stands here comes from the section on the scope or the repair."""
+        def built(key, word, number):
+            return {(code, first, last) for block in self.data['cars'][key]['signs'] for item in block for row in item['rows'] for code in row['codes'] for first, last in row['years']
+                    if number in item['numbers'] and word in ' '.join(name['name'] for name in self.data['entries'][item['entry']]['signs'][item['sign']]['en']['names'])}
+        # Recall 4567: the front seats of all six types built 2017-04-10 to 2018-05-11, and the fuel pump of the hybrids from 2013 on.
+        voxy = {code: (2017, 2018) for code in ('ZRR80G', 'ZRR80W', 'ZRR85G', 'ZRR85W', 'ZWR80G', 'ZWR80W')}
+        self.assertEqual(built('voxy-noah-esquire-80', 'recliner lever', '4567'), {(code, *years) for code, years in voxy.items()})
+        self.assertEqual(built('voxy-noah-esquire-80', 'stalls', '4567'), {('ZWR80G', 2013, 2018), ('ZWR80W', 2015, 2018)})
+        # Recall 3476: the pump that ices up only with four-wheel drive (NC26, FNC26), the sensor that can leak in all six types. 3248 is about the pump of all.
+        self.assertEqual({code for code, *_ in built('serena', 'severe cold', '3476')}, {'NC26', 'FNC26'})
+        for word, number in (('severe cold', '3248'), ('smell of fuel', '3476')):
+            self.assertEqual({code for code, *_ in built('serena', word, number)}, {'C26', 'FC26', 'NC26', 'FNC26', 'HC26', 'HFC26'}, (word, number))
 
     def test_both_languages_have_the_same_signs(self):
         for key, entry in self.data['entries'].items():

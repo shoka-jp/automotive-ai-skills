@@ -182,10 +182,11 @@ def sign_blocks(items, signs, versions):
 
     def about(group, sign):
         """The rows of a group of notices that the sign is about."""
-        wanted, codes = sign.get('notices'), sign.get('codes')
+        wanted, codes, (begin, end) = sign.get('notices'), sign.get('codes'), sign.get('years', (0, 9999))
         if wanted and not any(notice['id'] in wanted for notice in group['notices']):
             return []
-        return [{'code': code, 'years': years} for row in group['rows'] for code in row['codes'] if not codes or code in codes for years in row['years']]
+        return [{'code': code, 'years': [max(first, begin), min(last, end)]} for row in group['rows'] for code in row['codes'] if not codes or code in codes
+                for first, last in row['years'] if first <= end and last >= begin]
     for item in items:
         for place, sign in enumerate(signs['entries'].get(item['entry'], [])):
             groups = [group for group in item['groups'] if about(group, sign)]

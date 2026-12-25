@@ -476,8 +476,11 @@ function signsOf(data, { profile, references }, code, year, lang) {
     const entry = references.find(reference => reference.id === id), notices = entry?.notices.filter(notice => numbers.includes(notice.id)) ?? [];
     if (!entry || (numbers.length && !notices.length)) return [];
     // The page has the years of all its numbers together. Of a few of them only their own ones count, with the year after the last one as in matching().
-    const each = notices.flatMap(notice => profile.notice_windows?.[id]?.[notice.id] ?? []), codes = rows.flatMap(row => row.codes);
-    const built = (each.length ? each : profile.entry_windows?.[id] ?? profile.variants).filter(row => codes.includes(row.code) && (!code || row.code === code) && (!year || (year >= row.years[0] && year <= row.years[1] + 1)));
+    // A sign can be about fewer years than its notice. Then the page has only these.
+    const each = notices.flatMap(notice => profile.notice_windows?.[id]?.[notice.id] ?? []), shown = rows.flatMap(row => row.codes.flatMap(code => row.years.map(years => ({ code, years }))));
+    const within = row => shown.filter(({ code }) => code === row.code).map(({ years: [first, last] }) => ({ ...row, years: [Math.max(first, row.years[0]), Math.min(last, row.years[1])] }));
+    const built = (each.length ? each : profile.entry_windows?.[id] ?? profile.variants).flatMap(within)
+      .filter(({ code: name, years: [first, last] }) => first <= last && (!code || name === code) && (!year || (year >= first && year <= last + 1)));
     if (!built.length) return [];
     const { title, path } = entry.localized[lang], event = whatHappens(title), { from, [lang]: { only } } = data.signs.entries[id][sign];
     // What can happen stands in brackets at the end of the title. A notice that names no early sign says so.

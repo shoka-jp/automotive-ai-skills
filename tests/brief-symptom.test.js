@@ -156,6 +156,27 @@ test('with a code and a year only the signs are left whose recall can apply, and
   assert.match(make({ vehicle: 'rx8-se3p', year: '2005', lang: 'en' }).signs[0].notices[0].about, /SE3P \(built 2003–2008\)/);
 });
 
+test('of a notice with two parts for different cars, each sign stands only for the cars that it can mean', () => {
+  const having = (word, input, lang) => make({ ...input, lang }).signs.filter(({ title }) => title.includes(word)).flatMap(({ notices }) => notices.map(({ label, about }) => `${label.match(/\d{4}/)[0]} ${about.match(/\d{4}(?:[–〜]\d{4})?/)[0].replace('〜', '–')}`));
+  for (const [lang, lever, stalls, cold, smell] of [['en', 'recliner lever', 'stalls on the road', 'severe cold', 'smell of fuel'], ['ja', 'リクライニングのレバー', '路上でエンスト', '厳しい寒さ', '燃料のにおい']]) {
+    // Recall 4567: the front seats of cars built from April 2017 to May 2018, and the fuel pump of the hybrids from 2013 on. A car can be registered in the year after it was built.
+    for (const [year, seats] of [['2014', []], ['2016', []], ['2017', ['4567 2017–2018']], ['2019', ['4567 2017–2018']], ['', ['4567 2017–2018']]]) {
+      const hybrid = { vehicle: 'voxy-noah-esquire-80', code: 'ZWR80G', year };
+      assert.deepEqual([having(lever, hybrid, lang), having(stalls, hybrid, lang)], [seats, ['4567 2013–2018']], `${lang} ${year}`);
+    }
+    // Recall 3476: a new pump against the cold only for four-wheel drive (NC26, FNC26). Its other part, a leak, is for all of them, and so is 3248.
+    for (const [code, pump] of [['NC26', ['3476 2010–2014', '3248 2010–2013']], ['FNC26', ['3476 2010–2014', '3248 2010–2013']], ['C26', ['3248 2010–2013']], ['HFC26', ['3248 2012–2013']]]) {
+      const car = { vehicle: 'serena', code };
+      assert.deepEqual(having(cold, car, lang), pump, `${lang} ${code}`);
+      assert.ok(having(smell, car, lang).some(notice => notice.startsWith('3476')), `${lang} ${code}`);
+    }
+    // For a year in which only 3476 is left, there is no sign of the cold for a car without four-wheel drive, and the recall itself is still named.
+    const late = make({ vehicle: 'serena', code: 'C26', year: '2015', lang });
+    assert.deepEqual(having(cold, { vehicle: 'serena', code: 'C26', year: '2015' }, lang), []);
+    assert.ok(late.references.some(({ notices }) => notices.some(({ id }) => id === '3476')));
+  }
+});
+
 test('a notice without a sign has only its line in the list of recalls, with the link to its entry', () => {
   let silent = 0;
   for (const lang of LANGS) for (const { id } of data.profiles) {

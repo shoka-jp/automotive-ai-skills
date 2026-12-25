@@ -9714,7 +9714,27 @@
             "entry": "nissan-serena-c26-fuel-sensor-pump",
             "sign": 1,
             "numbers": [
-              "3476",
+              "3476"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "NC26",
+                  "FNC26"
+                ],
+                "years": [
+                  [
+                    2010,
+                    2014
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "entry": "nissan-serena-c26-fuel-sensor-pump",
+            "sign": 2,
+            "numbers": [
               "3248"
             ],
             "rows": [
@@ -9727,7 +9747,7 @@
                 "years": [
                   [
                     2010,
-                    2014
+                    2013
                   ]
                 ]
               },
@@ -9750,7 +9770,7 @@
                 "years": [
                   [
                     2012,
-                    2014
+                    2013
                   ]
                 ],
                 "version": "hybrid"
@@ -11435,30 +11455,8 @@
             "rows": [
               {
                 "codes": [
-                  "ZWR80G"
-                ],
-                "years": [
-                  [
-                    2013,
-                    2018
-                  ]
-                ],
-                "version": "hybrid"
-              },
-              {
-                "codes": [
-                  "ZWR80W"
-                ],
-                "years": [
-                  [
-                    2015,
-                    2018
-                  ]
-                ],
-                "version": "hybrid"
-              },
-              {
-                "codes": [
+                  "ZWR80G",
+                  "ZWR80W",
                   "ZRR80G",
                   "ZRR80W",
                   "ZRR85G",
@@ -12793,6 +12791,35 @@
               }
             ],
             "now": "安全な場所に止めてエンジンを切り、全員が降りてください。火気を遠ざけて、販売店かロードサービスに連絡してください。煙や火、漏れがあれば、車から離れて119番に通報してください。"
+          }
+        },
+        {
+          "from": "notice",
+          "en": {
+            "names": [
+              {
+                "light": "unnamed",
+                "name": "a warning light",
+                "hint": "not known which one"
+              },
+              {
+                "name": "the engine runs badly or stops in severe cold"
+              }
+            ],
+            "now": "If the engine stops on the road: hazard lights on, roll to the safest place, everyone out of the traffic, call roadside assistance. Have an open recall 3248 or 3476 done before you drive on."
+          },
+          "ja": {
+            "names": [
+              {
+                "light": "unnamed",
+                "name": "警告灯",
+                "hint": "どの警告灯かは不明"
+              },
+              {
+                "name": "厳しい寒さでエンジンが不調になる、止まる"
+              }
+            ],
+            "now": "路上でエンジンが止まったら、ハザードランプをつけて一番安全な場所に止め、全員が車の流れから離れて、ロードサービスを呼んでください。未実施のリコール3248・3476は、乗る前に修理を受けてください。"
           }
         },
         {
