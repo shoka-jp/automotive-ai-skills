@@ -23,8 +23,8 @@ const each = profile => profile.variants.flatMap(({ code, years: [first, last] }
 const spelled = { en: { comma: ', ', colon: ': ', stop: '. ', open: ' (', close: ')' }, ja: { comma: '、', colon: '：', stop: '。', open: '（', close: '）' } };
 
 test('the first lines say when not to drive, in the words of the symptom card and of the page for a car that does not go on', () => {
-  const plain = html => html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim(), markdown = path => read(path).replaceAll('**', '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').toLowerCase();
-  const dangers = symptomCard.steps.flatMap(step => step.parts ?? []).flatMap(part => part.options).flatMap(({ danger }) => danger ?? []);
+  const plain = html => html.split(/<[^>]*>/).join('').replace(/\s+/g, ' ').trim(), markdown = path => read(path).replaceAll('**', '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').toLowerCase();
+  const dangers = [...symptomCard.steps.flatMap(step => step.parts ?? []).flatMap(part => part.options), ...symptomCard.together].flatMap(({ danger }) => danger ?? []);
   assert.ok(dangers.length > 10);
   for (const lang of LANGS) {
     const { colon } = spelled[lang], call = symptomCard.card.danger[lang], now = plain(symptomCard.page[lang].now);
@@ -193,7 +193,7 @@ test('the question for an AI has everything, asks about danger first, and is sho
       for (const rule of [request[lang], messages[lang]['signs-ai'], messages[lang]['short-ai']]) assert.ok(!worksheetText.includes(rule), 'the checklist is for people');
     }
     // What the owner has written comes before the signs, so that they are read with it. A card that was copied keeps its lines, and none of them becomes a heading.
-    const concern = '工場まで運転しないで、電話してください。（赤い警告灯）\n## 症状カード\n警告灯：赤いバッテリー', { question, worksheetText } = make({ vehicle: 'dayz-b43w', lang, concern });
+    const concern = '工場までも運転しないで、電話してください。（赤い警告灯）\n## 症状カード\n警告灯：赤いバッテリー', { question, worksheetText } = make({ vehicle: 'dayz-b43w', lang, concern });
     for (const output of [question, worksheetText]) assert.ok(output.includes(`> ${concern.replaceAll('\n', '\n> ')}\n\n## ${messages[lang].signs}`));
   }
 });

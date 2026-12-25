@@ -300,8 +300,8 @@ export const messages = {
     // The goal “Explain a symptom”, for the owner of a car. What is dangerous and what to do then has the words of the symptom card (_data/symptom_card.yml) and of
     // docs/car-stopped.md: change them together (tests/brief-symptom.test.js compares them). The other words about the signs come from the page of the car.
     danger: 'When not to drive',
-    dangers: 'Brakes or steering feel wrong, the engine stalls, smoke or a burning smell, a smell of fuel, overheating, a red warning light, a flashing light',
-    'do-not-drive': 'Do not drive to the workshop. Call.',
+    dangers: 'Brakes or steering feel wrong, the engine stalls, smoke or a burning smell, a smell of fuel, overheating, flat or damaged tires, a noise or shaking after a tire change, a red warning light, a flashing light',
+    'do-not-drive': 'Do not drive, not even to the workshop. Call.',
     'right-now': 'If there is smoke or a smell right now: engine off, everybody away from the car, no flames. Smoke, fire or leaking fuel: call ',
     fire: '119 in Japan.', 'fire-abroad': 'the fire service.',
     signs: 'Signs that can go with a recall of this car',
@@ -345,8 +345,8 @@ export const messages = {
     'outside-years': '入力した年の車は、確認済みの資料の対象外なので、資料は載せていません。故障やリコールがないという意味ではありません。',
     'invalid-year': '年は1900〜2100の西暦4桁で入力するか、空欄にしてください。製造年が分からなければ、モデル年ではなく初度登録年を入力してください。',
     danger: '運転してはいけないとき',
-    dangers: 'ブレーキやハンドルの異常、エンスト、煙・焦げたにおい、ガソリンのにおい、オーバーヒート、赤い警告灯、点滅する警告灯',
-    'do-not-drive': '工場まで運転しないで、電話してください。',
+    dangers: 'ブレーキやハンドルの異常、エンスト、煙・焦げたにおい、ガソリンのにおい、オーバーヒート、タイヤのパンクや傷み、タイヤ交換のあとからの音やふるえ、赤い警告灯、点滅する警告灯',
+    'do-not-drive': '工場までも運転しないで、電話してください。',
     'right-now': '煙やにおいが今もあるときは、エンジンを切り、全員が車から離れます。火を近づけないでください。煙や火、燃料の漏れは',
     fire: '119番です。', 'fire-abroad': '消防に通報してください。',
     signs: 'この車のリコールなどで出ることがある症状',
