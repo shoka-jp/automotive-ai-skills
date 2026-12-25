@@ -1,10 +1,14 @@
 {%- comment -%} The page that reads a car, once for all languages (tools/obd2-reader*.html). The words are in _data/obd2_reader.yml, what is
-known about the copied reading code in _data/obd2_mcp.json. assets/js/obd2-reader.js shows one of the three sections of <main> at a time.
+known about the copied reading code in _data/obd2_mcp.json. assets/js/obd2-reader.js shows one of the four sections of <main> at a time:
+start, prepare (before a real car is connected), reading, result.
 {%- endcomment -%}
 {%- assign cars = site.data.obd2_reader.cars -%}{%- assign t = site.data.obd2_reader[include.lang] -%}{%- assign code = site.data.obd2_mcp -%}
 {%- assign folder = '/assets/obd2-mcp/' | append: code.folder | append: '/' -%}{%- assign suffix = '' -%}{%- if include.lang == 'ja' -%}{%- assign suffix = '.ja' -%}{%- endif -%}
 {%- assign commit = code.commit | slice: 0, 7 -%}{%- capture version -%}?v={{ site.github.build_revision | default: 'local' }}{%- endcapture -%}
-{%- comment -%} The symbol of the warning light, lit or not. {%- endcomment -%}
+{%- assign issue = 'https://github.com/shoka-jp/automotive-ai-skills/issues/new?template=first-experience.yml' -%}
+{%- capture stopped -%}/docs/car-stopped{{ suffix }}.html{%- endcapture -%}
+{%- comment -%} The socket in the car, wide side up, and the symbol of the warning light, lit or not. {%- endcomment -%}
+{%- capture socket -%}<path d="M9 4h102a5 5 0 0 1 4.8 6.4l-9 34a5 5 0 0 1-4.8 3.6H18a5 5 0 0 1-4.8-3.6l-9-34A5 5 0 0 1 9 4z"/><path class="pins" d="M22 16h76M22 36h76"/><path d="M22 26h76"/>{%- endcapture -%}
 {%- capture lamp -%}<svg viewBox="0 0 46 36" aria-hidden="true" focusable="false"><path d="M17 3h16v4h-6v4h5l4 4v5h4v-6h4v16h-4v-6h-4v5l-4 4H19l-5-5h-4v-6H6v5H2V14h4v5h4v-4l4-4h9V7h-6z"/></svg>{%- endcapture -%}
 <!DOCTYPE html>
 <html lang="{{ include.lang }}">
@@ -46,15 +50,31 @@ known about the copied reading code in _data/obd2_mcp.json. assets/js/obd2-reade
         <li><a href="{% if include.lang == 'ja' %}{{ '/cars/README.ja.html' | relative_url }}{% else %}{{ '/cars/' | relative_url }}{% endif %}">{{ t.works_cars }}</a></li>
       </ul>
     </div>
+    <div id="kept" class="kept" hidden>
+      <p id="kept-text"></p>
+      <p id="kept-buttons" class="two"><button id="kept-show" class="btn" type="button" aria-describedby="kept-text">{{ t.show }}</button> <button id="kept-delete" class="btn" type="button" aria-describedby="kept-text">{{ t.delete_it }}</button></p>
+    </div>
+    <p class="go own" hidden><button id="own-start" class="btn btn-primary" type="button" aria-describedby="own-start-note" disabled><span class="sign"><svg class="socket" viewBox="0 0 120 52" aria-hidden="true" focusable="false">{{ socket }}</svg></span> {{ t.own_start }}</button> <span id="own-start-note" class="small">{{ t.own_start_note }}</span></p>
     <p class="go"><button class="btn btn-primary" type="button" data-car="{{ cars[0].id }}" aria-describedby="start-note" disabled><span class="sign lamp{% if cars[0].light %} lit{% endif %}">{{ lamp }}</span> {{ t.start }}</button> <span id="start-note" class="small">{{ t.start_note }}</span></p>
-    {%- comment -%} The button that connects an adapter will stand here, in the place of the first paragraph. {%- endcomment %}
     <section id="own" aria-labelledby="own-title">
       <h2 id="own-title">{{ t.own }}</h2>
-      <p>{{ t.own_text }}</p>
+      <div id="not-here" hidden>
+        <p><strong>{{ t.not_here }}</strong> {{ t.not_here_text }}</p>
+        <button id="copy-address" class="btn" type="button">{{ t.copy_address }}</button>
+        <p id="address-status"></p>
+        <p id="page-address">{{ page.url | absolute_url }}</p>
+        <p>{{ t.not_here_old }}</p>
+      </div>
       {%- comment -%} Whoever looks for a warning light may have one on right now: the signs of danger are those of the question for the AI. {%- endcomment %}
-      <p id="stop-first">{{ t.stop_first }}{{ t.script.space }}<a href="{{ '/docs/car-stopped' | append: suffix | append: '.html' | relative_url }}">{{ t.whom_to_call }}</a></p>
-      <p>{{ t.own_adapter }}</p>
+      <p id="stop-first">{{ t.stop_first }}{{ t.script.space }}<a href="{{ stopped | relative_url }}">{{ t.whom_to_call }}</a></p>
+      <ul>
+        {%- for need in t.needs %}
+        <li><strong>{{ need.name }}{% if include.lang == 'ja' %}：{% else %}:{% endif %}</strong>{{ t.script.space }}{{ need.text }}</li>
+        {%- endfor %}
+      </ul>
     </section>
+    {%- comment -%} Right here, so that nothing on the first screen moves later: whether this browser can reach an adapter at all. {%- endcomment %}
+    <script>document.querySelector('serial' in navigator ? '.own' : '#not-here').hidden = false;</script>
     <section id="cars" aria-labelledby="cars-title">
       <h2 id="cars-title" tabindex="-1">{{ t.choose }}</h2>
       <p>{{ t.choose_text }}</p>
@@ -68,20 +88,69 @@ known about the copied reading code in _data/obd2_mcp.json. assets/js/obd2-reade
     </section>
   </div>
 
+  <section id="prepare" aria-labelledby="prepare-title" hidden>
+    <h2 id="prepare-title" tabindex="-1">{{ t.own_start }}</h2>
+    <div id="question" role="group" aria-labelledby="question-title">
+      <h3 id="question-title">{{ t.question }}</h3>
+      <ul>
+        {%- for sign in t.signs %}
+        <li>{{ sign }}</li>
+        {%- endfor %}
+      </ul>
+      <p class="two"><button id="signs-yes" class="btn" type="button">{{ t.signs_yes }}</button> <button id="signs-no" class="btn" type="button">{{ t.signs_no }}</button></p>
+    </div>
+    <div id="danger" class="note" hidden>
+      <h3 id="danger-title" tabindex="-1">{{ t.danger }}</h3>
+      {%- for call in t.danger_calls %}
+      <p><strong>{{ call.name }}</strong>{{ t.script.space }}{{ call.text }}</p>
+      <a class="btn" href="tel:{{ call.tel }}">{{ call.call }}</a>
+      {%- endfor %}
+      <p class="small">{{ t.danger_where }}</p>
+      <p><a href="{{ stopped | relative_url }}">{{ t.whom_to_call }}</a></p>
+      <button id="danger-back" class="btn" type="button">{{ t.danger_back }}</button>
+    </div>
+    <div id="ready" hidden>
+      <h3 id="ready-title" tabindex="-1">{{ t.steps }}</h3>
+      <p>{{ t.steps_fit }}</p>
+      <ol class="said">
+        {%- for step in t.four %}
+        <li><span class="sign" aria-hidden="true">{{ forloop.index }}</span><p><strong>{{ step.name }}</strong>{{ t.script.space }}{{ step.text }}
+          {%- if forloop.index == 2 %}<svg class="socket" viewBox="0 0 120 52" role="img" aria-label="{{ t.socket }}">{{ socket }}</svg>{% endif %}</p></li>
+        {%- endfor %}
+      </ol>
+      <p class="experiment"><strong>{{ t.experiment }}</strong>{{ t.script.space }}{{ t.experiment_text }}</p>
+      <div id="problem" class="note" role="alert" tabindex="-1" hidden>
+        <p id="problem-text"></p>
+        <p class="small">{{ t.problem_note }}{{ t.script.space }}<strong>{{ t.unplug }}</strong> <a href="{{ issue }}">{{ t.tell }}</a></p>
+      </div>
+      <p class="go"><button id="connect" class="btn btn-primary" type="button" aria-describedby="connect-note">{{ t.connect }}</button> <span id="connect-note" class="small">{{ t.connect_note }}</span></p>
+    </div>
+  </section>
+
   <section id="reading" aria-labelledby="reading-title" hidden>
-    <h2 id="reading-title" tabindex="-1">{{ t.reading }}</h2>
+    <h2 id="reading-title" tabindex="-1" data-own="{{ t.reading_own }}">{{ t.reading }}</h2>
     <p id="step"></p>
+    <p id="still"></p>
     <ol id="steps" aria-hidden="true">
       {%- for part in t.script.parts %}
       <li>{{ part[1] }}</li>
       {%- endfor %}
     </ol>
+    <div id="halt" hidden>
+      <p>{{ t.leave_in }}</p>
+      <button id="stop" class="btn" type="button">{{ t.stop }}</button>
+    </div>
   </section>
 
   <section id="result" aria-labelledby="result-title" hidden>
     <h2 id="result-title" tabindex="-1"><span class="small">{{ t.result }}</span> <span id="result-car"></span></h2>
+    <p id="moving" class="gap" hidden></p>
     <p id="mark" class="mark">{{ t.mark }}</p>
     <p id="gap" class="gap" hidden></p>
+    <div id="now" hidden>
+      <p class="unplug"><strong>{{ t.unplug }}</strong>{{ t.script.space }}{{ t.unplug_text }}<span id="stays">{{ t.script.space }}{{ t.stays }}</span></p>
+      <p id="fits"></p>
+    </div>
     <ul id="said" class="said">
       <li><span class="sign lamp" id="light">{{ lamp }}</span><p></p></li>
       <li><span class="sign" id="count" aria-hidden="true"></span><p></p></li>
@@ -93,13 +162,18 @@ known about the copied reading code in _data/obd2_mcp.json. assets/js/obd2-reade
       <p id="copy-status"></p>
       <details id="copy-see"><summary>{{ t.copy_see }}</summary><textarea id="copied" rows="14" readonly aria-label="{{ t.copy_see }}"></textarea></details>
       <button id="another" class="btn" type="button">{{ t.another }}</button>
+      <div id="own-actions" hidden>
+        <button id="again" class="btn" type="button">{{ t.again }}</button>
+        <button id="delete" class="btn" type="button">{{ t.delete }}</button>
+        <p class="small"><a href="{{ issue }}">{{ t.tell }}</a></p>
+      </div>
     </div>
     <p id="learn" hidden><strong>{{ t.learn }}</strong>{{ t.script.space }}<span></span></p>
     <div id="report" data-short="{{ t.mark_short }}"></div>
   </section>
 
   <p class="small foot">{{ t.code }}{{ t.script.space }}<a href="https://github.com/shoka-jp/obd2-mcp/tree/{{ code.commit }}">{{ t.code_version | replace: 'VERSION', code.version | replace: 'COMMIT', commit }}</a> · <a href="{{ folder | append: 'LICENSE.txt' | relative_url }}">{{ t.code_license }}</a><br>
-    <a href="https://github.com/shoka-jp/automotive-ai-skills/issues/new?template=first-experience.yml">{{ t.feedback }}</a></p>
+    <a href="{{ issue }}">{{ t.feedback }}</a></p>
   <p class="address">{{ page.url | absolute_url }}</p>
 </main>
 <footer class="shell-footer">

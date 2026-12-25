@@ -1280,5 +1280,5 @@ try {
   assert.deepEqual(errors, []);
   console.log('OK: bilingual builders, car pages and OBD previews; copy/fallback, downloads, privacy, language switching, no-JS use, and mobile layout.');
 } finally { await browser.close(); server.close(); }
-// The page that reads a car has a test of its own. It runs in the same job, but not in this process, where taps work in another way (above).
-execFileSync(process.execPath, [fileURLToPath(new URL('./reader-browser.mjs', import.meta.url)), root], { stdio: 'inherit' });
+// The page that reads a car has tests of its own. They run in the same job, but not in this process, where taps work in another way (above).
+for (const test of ['reader-browser.mjs', 'reader-own-browser.mjs']) execFileSync(process.execPath, [fileURLToPath(new URL(test, import.meta.url)), root], { stdio: 'inherit' });

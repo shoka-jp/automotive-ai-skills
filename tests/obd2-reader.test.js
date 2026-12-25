@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
-import { blocks, cut, gapText, plainWords, stepText, textForAI } from '../assets/js/obd2-reader-core.js';
+import { blocks, cut, fitsText, gapText, movingText, plainWords, stepText, textForAI } from '../assets/js/obd2-reader-core.js';
 
 const root = new URL('../', import.meta.url), { folder } = JSON.parse(readFileSync(new URL('_data/obd2_mcp.json', root), 'utf8'));
 const { MockTransport, MOCK_SCENARIOS, partsOf, readCar, renderReport } = await import(new URL(`assets/obd2-mcp/${folder}/browser.js`, root));
@@ -72,8 +72,6 @@ test('what a practice car shows can be found in its report under the same words,
     assert.ok(words[lang].stop_first.endsWith(stop), lang);
   }
   assert.match(words.en.stop_first, /^If a light is flashing,/);
-  assert.match(words.en.own_text, /not on an iPhone\.$/);
-  assert.match(words.ja.own_text, /iPhoneではできません。$/);
 });
 test('codes that the car did not give are never "none"', () => {
   const none = /No trouble codes are stored|記録されていません/, say = (codes, permanent) => langs.map(lang => told(withCodes(codes, permanent), lang));
@@ -139,6 +137,67 @@ test('a connection that breaks, at whatever request: when the report lacks somet
   assert.equal(gapText(cut, partsOf(cut), words.en.script), 'Only 3 of 5 parts were read; the others are not “all right”.');
   for (const id of MOCK_SCENARIOS) assert.equal(gapText(readings[id], partsOf(readings[id]), words.en.script), '', `${id}: what a car does not have is not missing`);
 });
+test('a real car: "do not drive" comes first, and the owner can compare it with the dashboard', () => {
+  /** A report with other values, as the car would give them. A value that is undefined was not read. */
+  const withValues = (id, values) => {
+    const report = structuredClone(readings[id]), live = report.sections.read_live_data.data.live_data;
+    for (const [name, value] of Object.entries(values)) live[name] = value === undefined ? { error: 'NO DATA' } : { ...live[name], value };
+    return report;
+  };
+  const say = (what, report) => langs.map(lang => what(report, words[lang].script));
+  assert.deepEqual(say(movingText, withValues('healthy', { vehicle_speed: 32 })), ['The car was moving (32 km/h). Do not read while you drive. Use this only when parked.', '読み取りのとき、車が動いていました（時速32 km）。走りながら使わないでください。必ず車を止めてから使ってください。']);
+  for (const vehicle_speed of [0, undefined]) assert.deepEqual(say(movingText, withValues('healthy', { vehicle_speed })), ['', '']);
+  const fits = report => say(fitsText, report).map(text => text && `${text.main} ${text.more}`);
+  assert.deepEqual(fits(withValues('catalyst', { rpm: 763 })), ['Did your dashboard show the same during the reading? The check-engine light is on. The engine runs at about 750 rpm. If not, the adapter may be in another car. Then do not use this result.',
+    '読み取りのとき、メーターの表示も同じでしたか。 エンジン警告灯は、ついています。エンジン回転数は、約750 rpmです。違っていたら、別の車に挿してあるアダプタにつながったのかもしれません。この結果は使わないでください。']);
+  // While the engine is off, every dashboard shows this light, as a test of the lamp. Whoever compares it then would throw away a good result.
+  const off = withValues('healthy', { rpm: 0 });
+  assert.deepEqual(fits(off), ['Did your dashboard show the same during the reading? The engine is off. If not, the adapter may be in another car. Then do not use this result.',
+    '読み取りのとき、メーターの表示も同じでしたか。 エンジンは、止まっています。違っていたら、別の車に挿してあるアダプタにつながったのかもしれません。この結果は使わないでください。']);
+  assert.deepEqual(langs.map(lang => told(off, lang).three[0]), [['The check-engine light is off.', 'Before the engine starts, most cars show it lit all the same, to test the lamp.'], ['エンジン警告灯は、消えています。', 'エンジンをかける前は、ランプの確認のため、多くの車で点灯します。']]);
+  assert.equal(told(withValues('catalyst', { rpm: 0 }), 'en').three[0][1], '', 'a light that is on is on');
+  assert.deepEqual(fits(withValues('healthy', { rpm: undefined })), [undefined, undefined], 'nothing to compare');
+  const broken = structuredClone(readings.healthy);
+  broken.sections.read_live_data = { is_error: true, data: { error: 'Timeout waiting' } };
+  assert.deepEqual([movingText(broken, words.en.script), fitsText(broken, words.en.script)], ['', undefined]);
+});
+test('what stands before the button keeps people safe, and says which adapter fits, in both languages', () => {
+  const said = { en: [/parking brake/, /Never use this while driving/, /away from the pedals/, /engine can stay off/, /only outdoors/, /exhaust gas can kill/, /READY lit starts its engine by itself/, /without touching the brake/, /pair it in the settings/],
+    ja: [/パーキングブレーキ/, /走りながら使わないで/, /ペダルのじゃまにならない/, /エンジンは止めたまま/, /屋外だけ/, /排気ガスが命にかかわります/, /READYが点灯していると、エンジンが自動でかかります/, /ブレーキを踏まずに/, /設定でペアリング/] };
+  const signs = { en: [/Smoke, a smell of fuel, or the engine overheats/, /flashes, or a red one stays on/, /brakes or the steering/, /stood in water up to its floor, even if it is dry/, /on a road or its shoulder/], ja: [/煙、ガソリンのにおい、オーバーヒート/, /点滅する警告灯.*消えない赤い警告灯/, /ブレーキやハンドル/, /床まで水につかった（今は乾いていても）/, /道路や路肩/] };
+  for (const lang of langs) {
+    const t = words[lang], text = JSON.stringify(t.four);
+    assert.equal(t.four.length, 4);
+    for (const sentence of said[lang]) assert.match(text, sentence);
+    assert.equal(t.signs.length, 5);
+    signs[lang].forEach((sign, i) => assert.match(t.signs[i], sign));
+    assert.deepEqual(t.danger_calls.map(({ tel }) => tel), ['119', '110', '0570008139']);
+    for (const { call, tel } of t.danger_calls) assert.equal(call.replace(/\D/g, ''), tel, 'the number on the button is the one that it calls');
+    assert.match(t.experiment_text, lang === 'en' ? /Nobody has tried this with a real adapter yet/ : /本物のアダプタでは、まだだれも試していません/);
+    // USB and paired Bluetooth work, the small ones for iPhones not yet, and WiFi never does.
+    const [, fit, later, never] = t.needs.map(({ text }) => text);
+    assert.ok(/ELM327/.test(fit) && /USB/.test(fit) && /Bluetooth/.test(fit) && /Bluetooth LE/.test(later) && /WiFi/.test(never), lang);
+    for (const name of ['WiFi', 'LE', 'USB']) assert.ok(t.steps_fit.includes(name), name);
+    assert.match(t.script.not_chosen, lang === 'en' ? /WiFi.*\(LE\) do not work here/ : /WiFi.*（LE）は、ここでは使えません/, 'whoever does not find such an adapter in the list need not go on trying');
+    for (const name of ['iPhone', 'iPad', 'Android', 'Chrome', 'Edge', 'LINE']) assert.ok(t.not_here_text.includes(name), name);
+    // Nothing here asks anybody to buy something, or calls an adapter broken.
+    const { question, ...rest } = t.script;
+    assert.doesNotMatch(JSON.stringify([t.needs, t.steps_fit, t.four, t.connect_note, t.not_here_text, rest]), /\bbuy\b|\bbroken adapter|買|購入|故障したアダプタ/i);
+  }
+});
+test('whom to call says the same as the page about a car that has stopped, in the same order', () => {
+  // [our block, a sentence that both pages have]: one of them alone must not change.
+  const both = { en: [[0, 'everybody away from the car, no flames'], [0, 'Only a smell? Leave the engine off and call'], [1, 'Do not wait in the car'], [1, 'behind the guard rail'], [1, 'blocks the road and is a danger']],
+    ja: [[0, 'エンジンを切り、全員が車から離れます。火を近づけないでください。'], [0, 'においだけなら、エンジンをかけず、離れた所から'], [1, '車の中で待たないでください'], [1, '左側のドアから降りて、ガードレールの外に出'], [1, '車が道をふさいで危ないとき']] };
+  const own = { en: [/^engine off/, /^hazard lights on, everybody out and away from the traffic\..*leave on the side away from the traffic, .*call from there\./, /switch the engine off\. Do not drive on to a workshop\..*car insurance, or JAF\. .*rental company first/],
+    ja: [/^エンジンを切り/, /^ハザードランプをつけ、全員が車から降りて、車の流れから離れます。.*そこから電話します。/, /エンジンを切ります。そのまま整備工場へ走らないでください。自動車保険のロードサービスか、JAFに.*レンタカーは、借りた会社が先/] };
+  for (const lang of langs) {
+    const page = readFileSync(new URL(`docs/car-stopped${lang === 'ja' ? '.ja' : ''}.md`, root), 'utf8'), calls = words[lang].danger_calls;
+    for (const [i, sentence] of both[lang]) for (const text of [calls[i].text, page]) assert.ok(text.includes(sentence), `${lang}: ${sentence}`);
+    calls.forEach(({ text }, i) => assert.match(text, own[lang][i]));
+    for (const { tel } of calls) assert.ok(page.includes(`(tel:${tel})`), tel);
+  }
+});
 test('the cards hold every line of the report, and the copied text is the marks, the question and the report as it is', () => {
   for (const id of MOCK_SCENARIOS) for (const lang of langs) {
     const text = renderReport(readings[id], lang), { title, above, parts: cards, below } = cut(text);
@@ -156,13 +215,15 @@ test('the cards hold every line of the report, and the copied text is the marks,
   assert.deepEqual(blocks(['- What each control module said:', '  - 7E8 (usually the engine): light on', '  - 7E9: no answer', '- Next']), [{ list: [
     { text: 'What each control module said:', items: [{ text: '7E8 (usually the engine): light on', items: [] }, { text: '7E9: no answer', items: [] }] }, { text: 'Next', items: [] }] }]);
 });
-test('the scripts of the page write what a car says as text, keep nothing and clear nothing', () => {
+test('the scripts of the page write what a car says as text, send nothing and clear nothing; only a tab keeps the last result', () => {
   for (const name of ['obd2-reader.js', 'obd2-reader-core.js']) {
     const script = readFileSync(new URL(`assets/js/${name}`, root), 'utf8').replace(/\/\*[\s\S]*?\*\/|\/\/ .*$/gm, '');
     assert.doesNotMatch(script, /innerHTML|outerHTML|insertAdjacentHTML|document\.write|DOMParser|setAttribute\(.on/, name);
-    assert.doesNotMatch(script, /fetch\(|XMLHttpRequest|sendBeacon|WebSocket|Storage|indexedDB|cookie|sendRaw|['"`]04/, name);
+    assert.doesNotMatch(script, /fetch\(|XMLHttpRequest|sendBeacon|WebSocket|EventSource|localStorage|indexedDB|caches|cookie|sendRaw|['"`]04/, name);
+    assert.equal(/sessionStorage/.test(script), name === 'obd2-reader.js', name);
   }
 });
+const OUR_WORDS = /Claude|\btools?\b|\bservers?\b|\bterminals?\b|\bports?\b|サーバー|ターミナル|(?<![レサ])ポート/i;
 test('the question for the AI asks for danger first, then facts apart from guesses, then the cheapest check', () => {
   for (const [lang, order, never] of [
     ['en', [/1\. Danger: .*first/, /2\. Facts: only/, /3\. Guesses: .*marked as guesses/, /4\. .*cheapest check first/], [/do not mean normal/, /Do not suggest clearing/, /do not ask for the VIN/]],
@@ -172,7 +233,8 @@ test('the question for the AI asks for danger first, then facts apart from guess
     for (const rule of never) assert.match(lines.at(-1), rule);
     for (const sign of lang === 'en' ? ['flashing', 'red light', 'smoke', 'smell of fuel', 'overheating', 'brakes', 'steering'] : ['点滅', '赤い警告灯', '煙', 'ガソリンのにおい', 'オーバーヒート', 'ブレーキ', 'ハンドル']) assert.ok(lines[1].includes(sign), sign);
     // What an owner reads when something goes wrong has none of our words.
-    const { not_loaded, not_read, broke, missing, missing_values } = words[lang].script;
-    for (const text of [words[lang].not_working, not_loaded, not_read, broke, missing, missing_values]) assert.doesNotMatch(text, /Claude|tool|server|terminal|port\b|サーバー|ターミナル|ポート/i, text);
+    const { question: asked, copied, not_copied, ...script } = words[lang].script, { copy_text, feedback, code, code_version, ...page } = words[lang];
+    for (const text of Object.values(script).filter(value => typeof value === 'string')) assert.doesNotMatch(text, OUR_WORDS, text);
+    assert.doesNotMatch(JSON.stringify({ ...page, script: '' }), OUR_WORDS);
   }
 });

@@ -18,15 +18,85 @@ en:
   title: Read a car's trouble codes in your browser
   lead: No app, no account. The page does not send what it reads to anybody.
   start: Read a practice car
-  start_note: Its warning light is on. More cars are below.
-  own: And my own car?
-  own_text: >-
-    Not yet: practice cars only. Your own car comes next, in Chrome on Android and in Chrome or Edge on a computer, but not on an iPhone.
+  start_note: No adapter needed. More cars are below.
+  own_start: Read my own car
+  own_start_note: An experiment. Needs an adapter in the car.
   stop_first: >-
     If a light is flashing, a red light stays on, or there is smoke, a smell of fuel, overheating, or something wrong with the brakes or the
     steering, first stop where it is safe and switch the engine off.
   whom_to_call: Whom to call in Japan, and what to ask
-  own_adapter: Your own car will also need an adapter that plugs into it. Please do not buy one for this page yet.
+  own: To read your own car
+  not_here: This browser cannot reach an adapter.
+  not_here_text: >-
+    On an iPhone or iPad that is so in every browser, Chrome included. On an Android phone, open this page in Chrome; on a computer, in
+    Chrome or Edge. Did you open it inside an app such as LINE? Then open it in Chrome instead.
+  not_here_old: Already in Chrome or Edge, on Android or a computer? Then update it.
+  copy_address: Copy the address of this page
+  needs:
+  - name: Browser
+    text: Chrome on an Android phone, Chrome or Edge on a computer. No browser on an iPhone or iPad can do it, and none inside an app such as LINE.
+  - name: Adapters that fit
+    text: those for “ELM327”, with a USB cable (on a computer) or with Bluetooth that you first pair in the settings.
+  - name: Not yet
+    text: the small Bluetooth adapters sold for iPhones, which need no pairing (Bluetooth LE).
+  - name: Not here
+    text: WiFi adapters. A page in a browser cannot reach them.
+  question: "Before you connect: is any of this true right now?"
+  signs:
+  - Smoke, a smell of fuel, or the engine overheats
+  - A warning light flashes, or a red one stays on after the engine has started
+  - The brakes or the steering do not feel right
+  - The car has stood in water up to its floor, even if it is dry now
+  - The car stands on a road or its shoulder, where others drive past
+  signs_yes: "Yes"
+  signs_no: No, none
+  danger: Do not connect. Stop and call.
+  danger_calls:
+  - name: "Smoke, fire or a smell of fuel:"
+    text: engine off, everybody away from the car, no flames. With smoke, fire or leaking fuel, call at once. Only a smell? Leave the engine off and call the road service below, from a distance.
+    call: Call 119 (fire, ambulance)
+    tel: "119"
+  - name: "On a road or its shoulder:"
+    text: >-
+      hazard lights on, everybody out and away from the traffic. Do not wait in the car. On an expressway, leave on the side away from the
+      traffic, go behind the guard rail and call from there. On other roads, call if the car blocks the road and is a danger.
+    call: Call 110 (police)
+    tel: "110"
+  - name: "Otherwise:"
+    text: >-
+      stop in a safe place and switch the engine off. Do not drive on to a workshop. Call the road service of the car insurance, or JAF. With
+      a rental car, call the rental company first.
+    call: "Call JAF: 0570-00-8139"
+    tel: "0570008139"
+  danger_where: These numbers are for Japan. In another country, call the emergency number there.
+  danger_back: Back to the question
+  steps: Four steps before you connect
+  steps_fit: >-
+    This works with a USB adapter on a computer, or with a Bluetooth one that you pair first. WiFi ones and the small Bluetooth ones for
+    iPhones (LE) do not work here.
+  four:
+  - name: Park the car.
+    text: In a safe place, in P, with the parking brake on. Never use this while driving.
+  - name: Plug in the adapter.
+    text: >-
+      In most cars, the socket is under the dashboard on the driver's side. Keep the adapter and its cable away from the pedals.
+  - name: Switch the ignition on.
+    text: >-
+      The engine can stay off. With a start button: press it without touching the brake until the warning lights come on. Run the engine only
+      outdoors. In a garage, its exhaust gas can kill. A hybrid with READY lit starts its engine by itself.
+  - name: Connect the adapter to this device.
+    text: >-
+      USB: plug in the cable. Bluetooth: pair it in the settings of this device first (the PIN is often 1234 or 0000). Close other apps that
+      use the adapter.
+  socket: "The socket: 16 holes in two rows"
+  experiment: An experiment.
+  experiment_text: Nobody has tried this with a real adapter yet. Please tell us afterwards how it went.
+  problem_note: That alone says nothing about your car.
+  connect: Choose the adapter and read
+  connect_note: >-
+    Your browser shows a list. Adapters are often called OBDII or V-LINK, on a computer sometimes only COM and a number. Yours is not there?
+    Close the list, and you see here what to do next.
+  tell: Whether it worked or not, tell us on GitHub (public, needs an account)
   choose: Choose a practice car
   choose_text: They are all made up, and each one shows something different. Press one to read it.
   cars:
@@ -57,14 +127,24 @@ en:
       name: A car that does not answer everything
       learn: “Not available” and “Not read” do not mean normal. See where they stand in the report.
   reading: Reading the practice car
+  reading_own: Reading your car
+  leave_in: Until it is done, leave the adapter in, keep this page open and the screen on.
+  stop: Stop
   result: What was read
   learn: "What this car shows:"
+  unplug: Before you drive off, switch off and unplug the adapter.
+  unplug_text: It can get in the way of your feet and, left in, drain the battery.
+  stays: The result stays in this tab until you close it or delete the result.
   mark: Practice data. This is not your car.
   mark_short: Practice
   copy: Copy the text to ask an AI
   copy_text: It holds a question and the whole report. Paste it into ChatGPT, Claude or another AI app.
   copy_see: See the text that is copied
   another: Read another practice car
+  again: Read my car again
+  show: Show it
+  delete_it: Delete it
+  delete: Delete the result
   code: The part that reads the car is
   code_version: obd2-mcp VERSION (commit COMMIT)
   code_license: MIT License
@@ -77,6 +157,22 @@ en:
   script:
     not_loaded: The page could not load everything. Load it again. If that does not help, the browser is probably too old for it.
     not_read: The practice car could not be read. Load the page again.
+    connecting: Connecting to the adapter
+    still_connecting: Still connecting (NUMBER s).
+    still: Still working (NUMBER s). An older car can take one or two minutes.
+    stopped: You stopped the reading, so there is no result. You can start again at any time.
+    not_chosen: >-
+      No adapter was chosen. Connect again and choose yours: it is often called OBDII or V-LINK. If it is not in the list, plug it in and
+      switch the ignition on. With Bluetooth, pair it in the settings first. WiFi adapters and the small Bluetooth ones for iPhones (LE) do
+      not work here.
+    your_car: Your car (TIME)
+    kept: The result of your car (TIME) is still in this tab.
+    deleted: The result is deleted.
+    moving: The car was moving (NUMBER km/h). Do not read while you drive. Use this only when parked.
+    fits: Did your dashboard show the same during the reading?
+    engine_runs: The engine runs at about NUMBER rpm.
+    engine_off: The engine is off.
+    fits_not: If not, the adapter may be in another car. Then do not use this result.
     step: "NUMBER of ALL: PART"
     parts:
       read_dtcs: trouble codes
@@ -89,6 +185,7 @@ en:
     missing_values: Some values were not read; they are not “all right”.
     light_on: The check-engine light is on.
     light_off: The check-engine light is off.
+    light_test: Before the engine starts, most cars show it lit all the same, to test the lamp.
     light_unknown: Whether the check-engine light is on could not be read.
     codes_none: No trouble codes are stored.
     codes_one: "One trouble code is stored: LIST."
@@ -101,10 +198,13 @@ en:
     tests_open: The car has also not finished NUMBER of its own self-tests (see “Readiness monitors” below).
     code_is: A code names the test that failed, not the part that is broken.
     no_proof: No code does not mean no fault.
+    ask: If something feels wrong, ask a workshop, code or no code.
     engine_only: This looks mainly at the engine.
     not_seen: It has not looked at brakes, airbags, tires or steering.
     comma: ", "
     space: " "
+    address_copied: Copied. Paste it into the address bar of a browser that can do it.
+    address_not_copied: This browser did not copy it. Press and hold the address below.
     copied: Copied. Now paste it into your AI app.
     not_copied: This browser did not copy it. The text is selected below, so you can copy it yourself.
     question: |-
@@ -120,14 +220,70 @@ ja:
   title: 車の故障コードを<wbr>ブラウザーで見る
   lead: アプリも会員登録もいりません。読み取った内容は、どこにも送りません。
   start: 練習用の車で試す
-  start_note: 警告灯がついた車です。ほかの車は下で選べます。
-  own: 自分の車は？
-  own_text: >-
-    今は練習用の車だけです。自分の車は、AndroidのChromeと、パソコンのChromeかEdgeで読み取れるように準備中です。iPhoneではできません。
+  start_note: アダプタは不要です。ほかの車は下にあります。
+  own_start: 自分の車で読み取る
+  own_start_note: 実験中です。車に挿すアダプタが必要です。
   stop_first: >-
     警告灯の点滅、消えない赤い警告灯、煙、ガソリンのにおい、オーバーヒート、ブレーキやハンドルの異常があるときは、先に安全な所に止めて、エンジンを切ってください。
   whom_to_call: 電話する順番と、来てもらう前に聞くこと
-  own_adapter: 自分の車を読み取るには、車に挿すアダプタも必要です。このページのために買うのは、まだ待ってください。
+  own: 自分の車で読み取るには
+  not_here: このブラウザーは、アダプタにつながりません。
+  not_here_text: >-
+    iPhoneとiPadでは、Chromeでも、ほかのブラウザーでも同じです。Androidのスマートフォンなら、このページをChromeで開いてください。パソコンなら、ChromeかEdgeです。LINEなどのアプリの中で開いたときは、Chromeで開き直してください。
+  not_here_old: AndroidかパソコンのChromeやEdgeで、この文が出るときは、最新版に更新してください。
+  copy_address: このページのアドレスをコピー
+  needs:
+  - name: ブラウザー
+    text: AndroidのスマートフォンはChrome、パソコンはChromeかEdgeです。iPhoneとiPad、LINEなどのアプリの中では、つながりません。
+  - name: 使えるアダプタ
+    text: 「ELM327」対応で、USBのもの（パソコン用）か、先に設定でペアリングするBluetoothのものです。
+  - name: まだ使えないもの
+    text: iPhone用に売られている、ペアリングのいらない小さなBluetoothのもの（Bluetooth LE）です。
+  - name: 使えないもの
+    text: WiFiのものです。ブラウザーのページからは、つなげません。
+  question: つなぐ前に：今、当てはまるものはありますか
+  signs:
+  - 煙、ガソリンのにおい、オーバーヒート
+  - 点滅する警告灯、エンジンをかけても消えない赤い警告灯
+  - ブレーキやハンドルの異常
+  - 床まで水につかった（今は乾いていても）
+  - 道路や路肩など、ほかの車が通る所に止まっている
+  signs_yes: ある
+  signs_no: どれもない
+  danger: つながないでください。車を止めて、電話してください。
+  danger_calls:
+  - name: 煙、火、ガソリンのにおい：
+    text: エンジンを切り、全員が車から離れます。火を近づけないでください。煙や火、燃料の漏れがあれば、すぐ電話します。においだけなら、エンジンをかけず、離れた所から、下のロードサービスに電話します。
+    call: 119番（消防・救急）に電話
+    tel: "119"
+  - name: 道路や路肩にいるとき：
+    text: ハザードランプをつけ、全員が車から降りて、車の流れから離れます。車の中で待たないでください。高速道路では、左側のドアから降りて、ガードレールの外に出て、そこから電話します。ほかの道では、車が道をふさいで危ないときに電話します。
+    call: 110番（警察）に電話
+    tel: "110"
+  - name: それ以外：
+    text: 安全な所に止めて、エンジンを切ります。そのまま整備工場へ走らないでください。自動車保険のロードサービスか、JAFに電話します。レンタカーは、借りた会社が先です。
+    call: JAFに電話（0570-00-8139）
+    tel: "0570008139"
+  danger_where: 日本での番号です。
+  danger_back: 質問に戻る
+  steps: つなぐ前にすること、4つ
+  steps_fit: 使えるのは、USB（パソコン用）か、先にペアリングするBluetoothのアダプタです。WiFiのものと、iPhone用の小さなBluetooth（LE）は、ここでは使えません。
+  four:
+  - name: 車を止めます。
+    text: 安全な場所で、シフトをPに入れ、パーキングブレーキをかけます。走りながら使わないでください。
+  - name: アダプタを挿します。
+    text: 差し込み口は、多くの車で、運転席の足もと、ハンドルの下にあります。アダプタやコードが、ペダルのじゃまにならないようにしてください。
+  - name: イグニッションをONにします。
+    text: エンジンは止めたままで読めます。スタートボタンの車は、ブレーキを踏まずに、警告灯がつくまでボタンを押します。エンジンをかけるのは、屋外だけにしてください。車庫の中では、排気ガスが命にかかわります。ハイブリッド車は、READYが点灯していると、エンジンが自動でかかります。
+  - name: アダプタを、この端末につなぎます。
+    text: USBは、コードを挿します。Bluetoothは、先に端末の設定でペアリングします（PINは1234か0000が多いです）。アダプタを使うほかのアプリは、閉じてください。
+  socket: 差し込み口：穴が16個、2列に並んでいます
+  experiment: 実験中です。
+  experiment_text: 本物のアダプタでは、まだだれも試していません。読めたかどうか、あとで教えてください。
+  problem_note: これだけでは、車の故障かどうかは分かりません。
+  connect: アダプタを選んで読む
+  connect_note: ブラウザーの一覧が開きます。名前は「OBDII」や「V-LINK」が多く、パソコンでは「COM」と数字だけのこともあります。一覧にないときは閉じてください。次にすることを、ここに表示します。
+  tell: 読めても、読めなくても、GitHubで教えてください（公開されます。アカウントが必要です）
   choose: 練習用の車を選ぶ
   choose_text: どれも架空の車で、それぞれ別のことが分かります。押すと読み取りが始まります。
   cars:
@@ -156,14 +312,24 @@ ja:
       name: 一部しか答えない車
       learn: 「取得できず」と「読み取れず」は、正常という意味ではありません。レポートのどこにあるか、見てみてください。
   reading: 練習用の車を読み取っています
+  reading_own: あなたの車を読み取っています
+  leave_in: 終わるまで、アダプタを抜かず、このページを開いたまま、画面を消さないでください。
+  stop: 中止
   result: 読み取り結果
   learn: この車で分かること：
+  unplug: 走る前に、電源を切ってアダプタを抜いてください。
+  unplug_text: 足もとのじゃまになり、挿したままだとバッテリーが上がることもあります。
+  stays: 結果は、このタブを閉じるか、消すまで残ります。
   mark: 練習用のデータです。あなたの車ではありません。
   mark_short: 練習用
   copy: AIに聞く文章をコピー
   copy_text: 質問と、レポートの全文が入ります。ChatGPTやClaudeなどのAIアプリに貼り付けてください。
   copy_see: コピーされる文章を見る
   another: 別の練習用の車で試す
+  again: もう一度読み取る
+  show: 見る
+  delete_it: 消す
+  delete: 結果を消す
   code: 読み取りに使っているプログラム：
   code_version: obd2-mcp VERSION（コミット COMMIT）
   code_license: MITライセンス
@@ -176,6 +342,19 @@ ja:
   script:
     not_loaded: 必要なものを読み込めませんでした。ページを読み込み直してください。それでも変わらないときは、ブラウザーが古いようです。
     not_read: 練習用の車を読み取れませんでした。ページを読み込み直してください。
+    connecting: アダプタにつないでいます
+    still_connecting: まだつないでいます（NUMBER秒）。
+    still: まだ読み取っています（NUMBER秒）。古い車は、1〜2分かかることがあります。
+    stopped: 読み取りを中止したので、結果はありません。いつでもやり直せます。
+    not_chosen: アダプタが選ばれませんでした。もう一度つないで、アダプタを選んでください。名前は「OBDII」や「V-LINK」が多いです。一覧にないときは、アダプタを挿して、イグニッションをONにしてください。Bluetoothのものは、先に設定でペアリングします。WiFiのものと、iPhone用の小さなBluetooth（LE）は、ここでは使えません。
+    your_car: あなたの車（TIME）
+    kept: あなたの車の結果（TIME）が、このタブに残っています。
+    deleted: 結果を消しました。
+    moving: 読み取りのとき、車が動いていました（時速NUMBER km）。走りながら使わないでください。必ず車を止めてから使ってください。
+    fits: 読み取りのとき、メーターの表示も同じでしたか。
+    engine_runs: エンジン回転数は、約NUMBER rpmです。
+    engine_off: エンジンは、止まっています。
+    fits_not: 違っていたら、別の車に挿してあるアダプタにつながったのかもしれません。この結果は使わないでください。
     step: ALLつのうちNUMBERつ目：PART
     parts:
       read_dtcs: 故障コード
@@ -188,6 +367,7 @@ ja:
     missing_values: 読めていない値があります。読めなかった所は「異常なし」ではありません。
     light_on: エンジン警告灯は、ついています。
     light_off: エンジン警告灯は、消えています。
+    light_test: エンジンをかける前は、ランプの確認のため、多くの車で点灯します。
     light_unknown: エンジン警告灯がついているかどうかは、読み取れませんでした。
     codes_none: 故障コードは、記録されていません。
     codes_one: 故障コードは1件です：LIST。
@@ -200,10 +380,13 @@ ja:
     tests_open: 車が自分でする検査も、NUMBER項目が終わっていません（下の「レディネスモニター」）。
     code_is: コードが示すのは、異常が見つかった検査の名前です。こわれた部品の名前ではありません。
     no_proof: コードがなくても、故障がないとは言えません。
+    ask: おかしいと感じたら、コードがなくても整備工場に相談してください。
     engine_only: ここで分かるのは、おもにエンジンのことです。
     not_seen: ブレーキ、エアバッグ、タイヤ、ハンドルは見ていません。
     comma: 、
     space: ""
+    address_copied: コピーしました。使えるブラウザーで、アドレスの欄に貼り付けてください。
+    address_not_copied: このブラウザーではコピーできませんでした。下のアドレスを長押ししてください。
     copied: コピーしました。AIアプリに貼り付けてください。
     not_copied: このブラウザーではコピーできませんでした。下の文章を選んであるので、端末の操作でコピーしてください。
     question: |-

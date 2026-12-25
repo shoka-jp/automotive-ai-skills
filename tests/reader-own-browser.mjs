@@ -1,0 +1,447 @@
+/**
+ * The page that reads a car (tools/obd2-reader*.html) with somebody's own car, in a real Jekyll build: node tests/reader-own-browser.mjs _site
+ * Behind the dialog of the browser is the made-up adapter of obd2-mcp, which refuses whatever a real port refuses. The car in it is one of the
+ * simulated ones, but the page takes it for real. A real adapter has not been tried. tests/brief-browser.mjs starts this file at its end.
+ */
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+import assert from 'node:assert/strict';
+import { address, base, close, contrast, fits, fitsAtLarge, focused, heard, listen, press, ready, root, shown, small, visit } from './reader-visit.mjs';
+
+const begun = Date.now();
+// The sentences that keep somebody from harm or from a wrong conclusion stand here in full.
+const texts = {
+  ja: { own: '自分の車で読み取る', unplug: '走る前に、電源を切ってアダプタを抜いてください。', compare: '読み取りのとき、メーターの表示も同じでしたか。', not_here: 'このブラウザーは、アダプタにつながりません。', stopped: /^読み取りを中止したので、結果はありません。/,
+    moving: /^読み取りのとき、車が動いていました（時速32 km）。走りながら使わないでください。/, gap: '途中で接続が切れました。5つのうち2つしか読めていません。読めなかった所は「異常なし」ではありません。', lamp: 'ランプの確認のため', deleted: '結果を消しました。' },
+  en: { own: 'Read my own car', unplug: 'Before you drive off, switch off and unplug the adapter.', compare: 'Did your dashboard show the same during the reading?', not_here: 'This browser cannot reach an adapter.', stopped: /^You stopped the reading, so there is no result\./,
+    moving: /^The car was moving \(32 km\/h\)\. Do not read while you drive\./, gap: 'The connection broke. Only 2 of 5 parts were read; the others are not “all right”.', lamp: 'to test the lamp', deleted: 'The result is deleted.' },
+};
+// Only settings of the adapter and requests that read. 04 clears the codes, 08 moves parts of the car, 0902 asks for the chassis number.
+const HARMLESS = /^(?:AT[A-Z0-9@ ]+|01[0-9A-F]{2}|02[0-9A-F]{4}|03|07|0A)\d?$/;
+const OUR_WORDS = /Claude|\b(?:tools?|servers?|terminals?|ports?)\b|サーバー|ターミナル|ツール|(?<![レサ])ポート/i;
+
+/** The dialog of the browser gives the adapter that plug() has put behind it, but only right after a tap, like the real one. */
+const dialog = page => page.addInitScript(() => {
+  window.dialogs = 0;
+  window.locks = [];
+  Object.defineProperty(Navigator.prototype, 'serial', { configurable: true, value: { requestPort: async () => {
+    if (!navigator.userActivation.isActive) throw new DOMException('Must be handling a user gesture to show a permission request.', 'SecurityError');
+    window.dialogs += 1;
+    return window.choose();
+  } } });
+  Object.defineProperty(Navigator.prototype, 'wakeLock', { configurable: true, value: { request: async () => { const lock = { on: true, release: async () => { lock.on = false; } }; locks.push(lock); return lock; } } });
+});
+/**
+ * An adapter in a car. `says` changes the answers to some requests: a text, null for silence, or the time in ms that the first answer takes.
+ * `choosing` and `closing`: how long somebody looks at the dialog, and how long the adapter takes until it is free again.
+ */
+const plug = (page, { car = 'catalyst', says = {}, choosing = 0, closing = 0, ...port } = {}) => page.evaluate(async ([car, says, choosing, closing, port]) => {
+  const { FakeSerialPort } = await import(new URL('../made-up.js', location.href)), { MockTransport } = await import(document.getElementById('reader').dataset.code);
+  const own = new MockTransport(car), wait = ms => new Promise(done => setTimeout(done, ms));
+  window.port = new FakeSerialPort({ piece: 7, ...port, answer: async command => {
+    const start = Object.keys(says).find(start => command.startsWith(start)), change = says[start];
+    if (typeof change === 'number') { delete says[start]; await wait(change); }
+    return change === null || typeof change === 'string' ? change : own.sendRaw(command);
+  } });
+  const { close } = window.port;
+  if (closing) window.port.close = async () => { await wait(closing); return close.call(window.port); };
+  window.choose = async () => { if (choosing) await wait(choosing); return window.port; };
+}, [car, says, choosing, closing, port]);
+/** What obd2-mcp says about an error, in the language of the page. */
+const nextStep = (page, error) => page.evaluate(async error => (await import(document.getElementById('reader').dataset.code)).nextStep(error, '', { lang: document.documentElement.lang, where: 'page' }), error);
+/** Our own words when the list was closed: those of obd2-mcp speak of Bluetooth LE, too, which this page cannot reach yet. */
+const notChosen = page => page.evaluate(() => JSON.parse(document.getElementById('words').textContent).not_chosen);
+const adapter = page => page.evaluate(() => { const { sent, opened, state, closed } = window.port; return { sent, opened, state, closed }; });
+const text = (page, id) => page.locator(`#${id}`).textContent();
+const visible = (page, id) => page.locator(`#${id}`).isVisible();
+const kept = page => page.evaluate(() => [sessionStorage.length, localStorage.length, document.cookie]);
+/** From the start, or from a result, to the button that opens the dialog. The question comes first, every time: the car may have been driven meanwhile. */
+async function comeToTheButton(page, from = '#own-start') {
+  await press(page, from);
+  assert.deepEqual([await visible(page, 'question'), await visible(page, 'connect')], [true, false], 'first the question');
+  await press(page, '#signs-no');
+  await shown(page, 'connect');
+}
+/** Nothing of a result: neither of a practice car nor of the car before. */
+async function noValues(page, name) {
+  assert.equal(await visible(page, 'result'), false, name);
+  assert.deepEqual([await text(page, 'report'), await page.locator('#copied').inputValue()], ['', ''], name);
+}
+
+try {
+  assert.ok(!existsSync(resolve(root, 'tests')) && !existsSync(resolve(root, 'made-up.js')), 'the made-up adapter is not on the site');
+  for (const lang of ['ja', 'en']) {
+    const t = texts[lang];
+    { // The whole way: the question, the four steps, one dialog, the result, which stays in this tab until somebody deletes it.
+      const { context, page, asked, errors, start } = await visit(lang, { prepare: dialog });
+      await ready(page);
+      // Whoever taps twice has not answered the question: “none” comes to the place of the first button.
+      const own = page.getByRole('button', { name: t.own, exact: true }), first = await own.boundingBox();
+      for (let i = 0; i < 2; i++) await page.touchscreen.tap(first.x + first.width * 0.75, first.y + first.height / 2);
+      assert.deepEqual([await visible(page, 'question'), await visible(page, 'connect')], [true, false], 'a second tap is no answer');
+      await page.goBack();
+      await press(page, own);
+      assert.equal(await focused(page), 'prepare-title');
+      assert.deepEqual([await visible(page, 'question'), await visible(page, 'connect')], [true, false], 'first the question');
+      await page.screenshot({ path: `browser-artifacts/reader-question-${lang}.png` });
+      const { y, height } = await page.locator('#signs-no').boundingBox();
+      assert.ok(y + height <= 640, 'the question and its answers on one screen');
+      // Something is wrong: whom to call, and no way to connect.
+      await press(page, '#signs-yes');
+      assert.equal(await focused(page), 'danger-title');
+      assert.deepEqual([await visible(page, 'connect'), await visible(page, 'question')], [false, false]);
+      assert.deepEqual(await page.locator('#danger a.btn').evaluateAll(list => list.map(a => a.getAttribute('href'))), ['tel:119', 'tel:110', 'tel:0570008139']);
+      assert.deepEqual(await small(page), []);
+      await press(page, '#danger-back');
+      await press(page, '#signs-no');
+      // A wrong tap on "none": one step back, and the way to the numbers is there again.
+      await page.goBack();
+      await comeToTheButton(page);
+      assert.equal(await focused(page), 'ready-title');
+      // All four steps, and that nobody has tried it, stand before the button.
+      const order = await page.locator('#ready .said li, #ready .experiment, #connect').evaluateAll(list => list.map(node => node.getBoundingClientRect().top));
+      assert.equal(order.length, 6);
+      assert.deepEqual(order, [...order].sort((a, b) => a - b));
+      assert.deepEqual([await small(page), await visible(page, 'problem')], [[], false]);
+      // Two quick taps, and a slow third one: one dialog, one connection.
+      await plug(page, { choosing: 1200 });
+      await page.locator('#connect').scrollIntoViewIfNeeded();
+      const button = await page.locator('#connect').boundingBox();
+      for (const wait of [0, 0, 700]) { await page.waitForTimeout(wait); await page.touchscreen.tap(button.x + 40, button.y + 20); }
+      await shown(page, 'result');
+      assert.equal(await page.evaluate(() => dialogs), 1);
+      const { sent, opened, state } = await adapter(page);
+      assert.deepEqual([opened, state], [[38400, 38400], 'closed'], 'the speed, then the car, and the adapter is free again');
+      for (const command of sent) assert.match(command, HARMLESS);
+      assert.deepEqual(await page.evaluate(() => locks.map(lock => lock.on)), [false], 'the screen stayed on, and only so long');
+      // Unplug first, then compare with the dashboard, then the three statements. Nothing says that this is practice.
+      await page.screenshot({ path: `browser-artifacts/reader-own-${lang}.png` });
+      assert.equal(await focused(page), 'result-title');
+      const lines = await page.locator('#result > :visible, #now > *').evaluateAll(list => list.map(node => [node.id || node.className, node.textContent.trim()]));
+      assert.deepEqual(lines.map(([id]) => id).slice(0, 5), ['result-title', 'now', 'unplug', 'fits', 'said']);
+      assert.ok(lines[2][1].startsWith(t.unplug) && lines[3][1].startsWith(t.compare), lines.join('\n'));
+      assert.deepEqual([await visible(page, 'mark'), await page.locator('#report .tag').count(), await visible(page, 'another'), await visible(page, 'again')], [false, 0, false, true]);
+      const report = await page.locator('#copied').inputValue();
+      assert.ok(report.includes('P0420') && !/Practice|練習用|made up|架空/.test(report));
+      assert.deepEqual(await small(page), []);
+      // Loading the page again, as after a locked phone: the same result, without a dialog. The address says nothing about the car.
+      assert.deepEqual(await kept(page), [1, 0, '']);
+      assert.equal(page.url(), `${address(lang)}#my-result`);
+      await page.reload();
+      await shown(page, 'result');
+      assert.equal(await page.locator('#copied').inputValue(), report);
+      assert.equal(await page.evaluate(() => dialogs), 0);
+      // An old result says when it was read, and not when the page was loaded.
+      await page.evaluate(() => { const last = JSON.parse(sessionStorage.getItem('obd2-reader')); sessionStorage.setItem('obd2-reader', JSON.stringify({ ...last, at: new Date(2026, 0, 2, 3, 4).getTime() })); });
+      await page.reload();
+      await shown(page, 'result');
+      assert.match(await text(page, 'result-car'), lang === 'ja' ? /1月2日 3:04/ : /Jan 2, 3:04/);
+      await page.goBack();
+      await shown(page, 'question'); // a page that was loaded again asks again
+      await page.goForward();
+      await shown(page, 'result');
+      // A practice car has its mark, also after a real one, and the real result is not lost.
+      await page.goto(address(lang));
+      await shown(page, 'kept');
+      assert.ok(!(await text(page, 'kept')).includes('P0420'));
+      await ready(page);
+      await press(page, start);
+      await shown(page, 'result');
+      assert.deepEqual([await visible(page, 'mark'), await page.locator('#report .tag').count(), await visible(page, 'now'), await visible(page, 'own-actions')], [true, 5, false, false]);
+      await page.goBack();
+      await press(page, '#kept-show');
+      await shown(page, 'result');
+      assert.deepEqual([await visible(page, 'mark'), await page.locator('#copied').inputValue()], [false, report]);
+      // Deleting: gone from the tab, from the page and from "back".
+      await press(page, '#delete');
+      assert.deepEqual([await kept(page), await text(page, 'kept-text'), await visible(page, 'kept-buttons'), page.url()], [[0, 0, ''], t.deleted, false, address(lang)]);
+      await noValues(page, 'deleted');
+      assert.ok(!(await text(page, 'reader')).includes('P0420'), 'also not where nobody sees it');
+      for (const step of ['goBack', 'goForward', 'reload']) { await page[step](); await ready(page).catch(() => {}); assert.equal(await visible(page, 'result') && !(await visible(page, 'mark')), false, step); }
+      assert.deepEqual(asked.filter(url => !url.startsWith(base)), [], 'no other host is asked');
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+    { // Whatever goes wrong: one next step in the language of the page, no values of any car, and the next try needs no new page.
+      const { context, page, start } = await visit(lang, { prepare: dialog });
+      await ready(page);
+      await press(page, start); // a practice car first, so that there are values that could be left
+      await shown(page, 'result');
+      await page.goBack();
+      await comeToTheButton(page);
+      const silent = 'UNABLE TO CONNECT', refuse = (name, message) => page.evaluate(([name, message]) => { window.choose = async () => { throw new DOMException(message, name); }; }, [name, message]);
+      const chosen = "Failed to execute 'requestPort' on 'Serial': No port selected by the user.", refused = "Failed to execute 'requestPort' on 'Serial': Access to the feature \"serial\" is disallowed by permissions policy.";
+      const cases = {
+        chosen: [chosen, () => refuse('NotFoundError', chosen)],
+        refused: [refused, () => refuse('SecurityError', refused)],
+        busy: ['Failed to open serial port', () => plug(page, { busy: true })],
+        wrong: ['Not an ELM327 adapter: login:', () => plug(page, { says: { '': 'login: ' } })],
+        car: [`Adapter error for "0101": ${silent}`, () => plug(page, { says: { '01': silent, '02': silent, '03': silent, '07': silent, '0A': silent } })],
+      }, seen = new Set();
+      for (const [name, [error, prepare]] of Object.entries(cases)) {
+        await prepare();
+        await press(page, '#connect');
+        await shown(page, 'problem');
+        const said = await text(page, 'problem-text');
+        assert.equal(said, await (name === 'chosen' ? notChosen(page) : nextStep(page, error)), name); // the words of the others are those of obd2-mcp, and are tested there
+        assert.doesNotMatch(said, OUR_WORDS);
+        seen.add(said);
+        assert.equal(await focused(page), 'problem', name);
+        assert.ok((await text(page, 'problem')).includes(t.unplug), `${name}: whoever gives up here drives off, too`);
+        assert.ok(await page.locator('#connect').isEnabled());
+        const [below, above] = await page.locator('#problem, #connect').evaluateAll(list => list.map(node => node.getBoundingClientRect()).map(({ top, bottom }) => [top, bottom]));
+        assert.ok(below[0] >= 0 && above[1] <= 640, `${name}: the next step and the button on one screen (${below}, ${above})`);
+        await noValues(page, name);
+        assert.deepEqual(await kept(page), [0, 0, '']);
+        if (name === 'wrong') assert.deepEqual([...new Set((await adapter(page)).sent)], ['ATZ'], 'nothing but the question who it is');
+      }
+      assert.equal(seen.size, 5, 'each has a next step of its own');
+      // Unplugged in the middle: what was read stays, and the first line says how much is missing. Then the whole car, without a new page. A
+      // phone that does not let the page keep the screen on does not stop it.
+      await page.evaluate(() => { Navigator.prototype.wakeLock.request = async () => { throw new DOMException('Wake Lock permission request denied', 'NotAllowedError'); }; });
+      await plug(page, { loseAfter: 13 });
+      await press(page, '#connect');
+      await shown(page, 'result');
+      const visibleLines = await page.locator('#result > :visible').evaluateAll(list => list.map(node => node.id));
+      assert.deepEqual(visibleLines.slice(0, 4), ['result-title', 'gap', 'now', 'said'], 'before any value');
+      assert.equal(await text(page, 'gap'), t.gap);
+      assert.ok((await page.locator('#copied').inputValue()).startsWith(t.gap));
+      assert.equal(await visible(page, 'fits'), false, 'without a value there is nothing to compare');
+      await page.screenshot({ path: `browser-artifacts/reader-lost-${lang}.png` });
+      // Another car, and it fails: nothing of the one before is left. The answer still holds for the next try.
+      await comeToTheButton(page, '#again');
+      await plug(page, { busy: true });
+      await press(page, '#connect');
+      await shown(page, 'problem');
+      await noValues(page, 'after a result');
+      assert.ok(!(await text(page, 'reader')).includes('P0420'), 'also not where nobody sees it');
+      // Somebody goes back while the list of adapters is open, and chooses one after all: nothing is read.
+      await plug(page, { choosing: 500 });
+      await press(page, '#connect');
+      await page.goBack();
+      await page.waitForTimeout(800);
+      assert.deepEqual([(await adapter(page)).opened, await visible(page, 'reading')], [[], false]);
+      await page.goForward();
+      // Something in the answer of a car that the page cannot show is a failure like any other.
+      const spoil = on => page.evaluate(on => { const own = Element.prototype.replaceChildren; if (!on) { Element.prototype.replaceChildren = window.whole; return; } window.whole = own; Element.prototype.replaceChildren = function (...nodes) { if (this.id === 'report' && nodes.length) throw new Error('unforeseen'); return own.apply(this, nodes); }; }, on);
+      await plug(page);
+      await spoil(true);
+      await press(page, '#connect');
+      await shown(page, 'problem');
+      assert.ok((await text(page, 'problem-text')).length > 20);
+      await spoil(false);
+      await plug(page, { car: 'healthy', says: { '010C': '410C0000' } }); // the engine is off
+      await press(page, '#connect');
+      await shown(page, 'result');
+      assert.deepEqual([await visible(page, 'gap'), await text(page, 'count')], [false, '0']);
+      assert.ok((await text(page, 'said')).includes(t.lamp));
+      // Whoever reads while driving has to see that first.
+      await plug(page, { car: 'healthy', says: { '010D': '410D20' } });
+      await comeToTheButton(page, '#again');
+      await listen(page);
+      await press(page, '#connect');
+      await page.waitForFunction(() => document.getElementById('moving').textContent);
+      assert.deepEqual(await page.locator('#result > :visible').evaluateAll(list => list.map(node => node.id).slice(0, 2)), ['result-title', 'moving']);
+      assert.match(await text(page, 'moving'), t.moving);
+      assert.match((await heard(page)).at(-1), t.moving);
+      assert.equal(await visible(page, 'fits'), false, 'nobody shall look at the dashboard for us while driving');
+      // The browser keeps nothing: the result is on the screen, and the page does not promise that it stays.
+      assert.equal(await visible(page, 'stays'), true);
+      await page.evaluate(() => { Storage.prototype.setItem = () => { throw new DOMException('The quota has been exceeded.', 'QuotaExceededError'); }; });
+      await comeToTheButton(page, '#again');
+      await press(page, '#connect');
+      await shown(page, 'result');
+      assert.deepEqual([await visible(page, 'stays'), await kept(page)], [false, [0, 0, '']]);
+      // What a page from before a deployment has kept, and this one cannot read, does not stand in the way.
+      await page.reload(); // the browser is itself again
+      await page.evaluate(() => sessionStorage.setItem('obd2-reader', '{"at": 1, "report": {"another": "form"}}'));
+      await page.goto(`${address(lang)}#my-result`);
+      await page.reload();
+      await ready(page);
+      assert.deepEqual([await kept(page), await visible(page, 'own-start')], [[0, 0, ''], true]);
+      await context.close();
+    }
+    { // A browser without the interface: no dead button, the reason on the first screen, the address to open elsewhere, and the practice car.
+      const { context, page, errors, start } = await visit(lang, { serial: false, hash: '#my-car' });
+      await ready(page);
+      assert.deepEqual([await visible(page, 'own-start'), await visible(page, 'prepare'), await visible(page, 'start')], [false, false, true]);
+      for (const selector of ['.go [data-car]', '#start-note', '#own h2', '#not-here strong']) {
+        const { y, height } = await page.locator(selector).boundingBox();
+        assert.ok(y + height <= 640, `${lang}: ${selector} ends at ${y + height} px`);
+      }
+      assert.equal(await page.locator('#not-here strong').textContent(), t.not_here);
+      assert.deepEqual([await small(page), await fits(page)], [[], true]);
+      await page.screenshot({ path: `browser-artifacts/reader-not-here-${lang}.png` });
+      await press(page, '#copy-address');
+      await page.waitForFunction(() => document.getElementById('address-status').textContent);
+      const own = `https://shoka-jp.github.io/automotive-ai-skills/tools/obd2-reader${lang === 'ja' ? '.ja' : ''}.html`;
+      assert.deepEqual([await page.evaluate(() => navigator.clipboard.readText()), await text(page, 'page-address')], [own, own]);
+      const copied = await text(page, 'address-status');
+      await page.evaluate(() => Object.defineProperty(Navigator.prototype, 'clipboard', { configurable: true, value: undefined }));
+      await press(page, '#copy-address');
+      await page.waitForFunction(before => document.getElementById('address-status').textContent !== before, copied); // it says that it did not work
+      await press(page, start);
+      await shown(page, 'result');
+      assert.deepEqual([await visible(page, 'mark'), errors], [true, []]);
+      await context.close();
+    }
+    { // Text at 200 %, both themes, and a keyboard.
+      const { context, page } = await visit(lang, { prepare: dialog, viewport: { width: 180, height: 422 }, colorScheme: 'dark' });
+      await ready(page);
+      const large = name => fitsAtLarge(page, assert, name);
+      await page.locator('#own-start').focus();
+      await page.keyboard.press('Enter');
+      await large('the question');
+      await page.locator('#signs-yes').focus();
+      await page.keyboard.press('Enter');
+      await large('whom to call');
+      for (const selector of ['#danger p', '#danger strong', '#danger a.btn', '#danger .small']) assert.ok(await contrast(page, selector) >= 4.5, selector);
+      await page.locator('#danger-back').focus();
+      await page.keyboard.press('Enter');
+      assert.equal(await focused(page), 'prepare-title');
+      for (const next of ['signs-yes', 'signs-no']) { await page.keyboard.press('Tab'); assert.equal(await focused(page), next); }
+      await page.keyboard.press('Enter');
+      assert.equal(await focused(page), 'ready-title');
+      await large('the four steps');
+      await plug(page, { busy: true });
+      await page.keyboard.press('Tab');
+      assert.equal(await focused(page), 'connect');
+      await page.keyboard.press('Enter');
+      await shown(page, 'problem');
+      await large('a next step');
+      const themes = async selectors => { for (const colorScheme of ['dark', 'light']) { await page.evaluate(name => { document.documentElement.dataset.theme = name; }, colorScheme); for (const selector of selectors) assert.ok(await contrast(page, selector) >= 4.5, `${selector}, ${colorScheme}: ${await contrast(page, selector)}`); } };
+      await themes(['#problem-text', '#problem a', '.experiment', '#ready .said p', '#ready .said strong', '#connect', '#connect-note']);
+      await plug(page, { says: { '03': 1500 } });
+      await page.locator('#connect').focus();
+      await page.keyboard.press('Enter');
+      await page.waitForFunction(() => document.querySelector('#steps .now'));
+      await large('while it reads');
+      await themes(['#step', '#halt p', '#stop']);
+      await shown(page, 'result');
+      await large('the result');
+      await themes(['.unplug', '.unplug strong', '#fits', '#again', '#delete', '#own-actions a']);
+      await page.emulateMedia({ forcedColors: 'active' });
+      for (const selector of ['.unplug', '#again', '#delete']) assert.ok(await page.locator(selector).first().evaluate(node => parseFloat(getComputedStyle(node).borderTopWidth) > 0), `${selector} has an edge without colours`);
+      await page.emulateMedia({ forcedColors: 'none', media: 'print' });
+      for (const useless of ['now', 'copy', 'again', 'delete', 'mark']) assert.equal(await visible(page, useless), false, `${useless} is not for paper`);
+      await context.close();
+    }
+  }
+  { // The browser's own dialog, closed without a choice: the browser of this test does that by itself.
+    const { context, page, errors } = await visit('en');
+    await ready(page);
+    await comeToTheButton(page);
+    await press(page, '#connect');
+    await shown(page, 'problem');
+    assert.equal(await text(page, 'problem-text'), await notChosen(page));
+    assert.deepEqual([errors, page.url()], [[], `${address('en')}#my-car`]);
+    await context.close();
+  }
+  { // Time stands still here until the test lets it run: whatever takes long, "stop" in every state, and a phone that was locked.
+    const { context, page } = await visit('en', { prepare: async page => { await page.clock.install({ time: 0 }); await dialog(page); } }), t = texts.en;
+    await ready(page);
+    await page.clock.pauseAt(3600_000);
+    await comeToTheButton(page);
+    const connect = async more => { await plug(page, more); await press(page, '#connect'); await shown(page, 'reading'); await listen(page); }, run = ms => page.clock.runFor(ms);
+    // The adapter has another speed than most: 4 seconds of silence, or of noise, and then the car.
+    for (const wrongSpeed of ['silent', 'framing']) {
+      await connect({ baudRate: 115200, wrongSpeed });
+      await run(4000);
+      assert.deepEqual([await visible(page, 'reading'), await text(page, 'step')], [true, 'Connecting to the adapter'], wrongSpeed);
+      await run(4000);
+      await shown(page, 'result');
+      assert.deepEqual((await adapter(page)).opened, [38400, 115200, 115200], wrongSpeed);
+      await comeToTheButton(page, '#again');
+    }
+    // Bluetooth has no speed: one question, a moment until the adapter takes the next connection, and then the car.
+    await connect({ info: { bluetoothServiceClassId: '00001101-0000-1000-8000-00805f9b34fb' } });
+    await run(900);
+    assert.deepEqual((await adapter(page)).opened, [38400]);
+    await run(4000);
+    await shown(page, 'result');
+    assert.deepEqual((await adapter(page)).opened, [38400, 38400]);
+    await comeToTheButton(page, '#again');
+    // Nobody answers: an end within 15 seconds, and meanwhile the page says that it still tries.
+    await connect({ says: { '': null } });
+    await run(4900);
+    assert.equal(await text(page, 'still'), '');
+    await run(2000);
+    assert.equal(await text(page, 'still'), 'Still connecting (6 s).');
+    await run(8000);
+    await shown(page, 'problem');
+    assert.equal(await text(page, 'problem-text'), await nextStep(page, 'No answer from this device'));
+    assert.deepEqual([[...new Set((await adapter(page)).sent)], (await adapter(page)).state], [['ATZ'], 'closed']);
+    assert.equal((await heard(page)).filter(line => line.startsWith('Still')).length, 1, 'read out once, not every second');
+    // The connection hangs: given up after 20 seconds, and a port that opens after all is not kept.
+    await connect({ hangs: true });
+    await run(21_000);
+    await shown(page, 'problem');
+    assert.equal(await text(page, 'problem-text'), await nextStep(page, 'No connection within 20 seconds'));
+    await page.evaluate(() => port.let());
+    await run(3000);
+    assert.equal((await adapter(page)).state, 'closed');
+    // An old car: its first answer takes half a minute. The page shows for how long it has been waiting, and the result is the same.
+    await connect({ says: { '0101': 29_000 } });
+    await run(3000);
+    assert.equal(await text(page, 'step'), '1 of 5: trouble codes');
+    await run(20_000);
+    assert.match(await text(page, 'still'), /^Still working \(2\d s\)\. An older car can take one or two minutes\.$/);
+    assert.equal(await visible(page, 'result'), false);
+    await run(16_000);
+    await shown(page, 'result');
+    assert.deepEqual([await visible(page, 'gap'), await text(page, 'count')], [false, '1']);
+    const said = await heard(page), parts = said.filter(line => /^\d of 5/.test(line));
+    assert.deepEqual(parts, [...new Set(parts)], 'each part once');
+    assert.equal(parts.length, 5);
+    // "Stop" works at once, whatever the page is waiting for. Nothing is sent afterwards, and the adapter is free for the next try.
+    await comeToTheButton(page, '#again');
+    for (const [name, more, ms] of [['it hangs', { hangs: true }, 3000], ['it looks for the speed', { says: { '': null } }, 5000], ['it waits for the car', { says: { '03': null } }, 4000]]) {
+      await connect(more);
+      await run(ms);
+      assert.equal(await visible(page, 'reading'), true, name);
+      await press(page, '#stop');
+      assert.equal(await visible(page, 'problem'), true, `${name}: at once`);
+      assert.match(await text(page, 'problem-text'), t.stopped);
+      await noValues(page, name);
+      const { length } = (await adapter(page)).sent;
+      await page.evaluate(() => port.let?.());
+      await run(60_000);
+      assert.deepEqual([(await adapter(page)).sent.length, (await adapter(page)).state], [length, 'closed'], name);
+      assert.equal(await visible(page, 'problem'), true, `${name}: and it stays so`);
+    }
+    // The same adapter again, right after "stop": the page waits until it is free.
+    await connect({ says: { '03': 3000 }, closing: 1500 });
+    await run(4000);
+    assert.equal(await visible(page, 'reading'), true);
+    await press(page, '#stop');
+    await press(page, '#connect');
+    await run(20_000);
+    await shown(page, 'result');
+    assert.deepEqual([await visible(page, 'gap'), (await adapter(page)).state], [false, 'closed']);
+    // The phone was locked and is back: the screen is kept on again. Another app or "back" comes in between: the adapter is free.
+    await comeToTheButton(page, '#again');
+    const look = state => page.evaluate(state => { Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => state }); document.dispatchEvent(new Event('visibilitychange')); }, state);
+    for (const leave of [() => page.evaluate(() => dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true }))), () => page.goBack()]) {
+      await page.evaluate(() => { locks.length = 0; });
+      await connect({ says: { '03': null } });
+      await run(2000);
+      await look('hidden');
+      await look('visible');
+      assert.equal(await page.evaluate(() => locks.length), 2);
+      await leave();
+      await run(5000);
+      assert.deepEqual([(await adapter(page)).state, await visible(page, 'reading'), await page.evaluate(() => locks.at(-1).on)], ['closed', false, false]);
+      if (!await visible(page, 'connect')) await page.goForward();
+      if (await visible(page, 'result')) await comeToTheButton(page, '#again');
+    }
+    // Ten minutes later the car may stand somewhere else: the page asks again, also when the four steps stood there all the time.
+    await page.goto(`${address('en')}#nothing`);
+    await comeToTheButton(page);
+    const before = await page.evaluate(() => dialogs);
+    await run(11 * 60_000);
+    await press(page, '#connect');
+    assert.deepEqual([await visible(page, 'question'), await visible(page, 'connect'), await page.evaluate(() => dialogs)], [true, false, before]);
+    await context.close();
+  }
+  console.log(`OK: the page with somebody's own car, in ${((Date.now() - begun) / 1000).toFixed(0)} s: question, steps, dialog, made-up adapters that fail in every way, stop, a locked phone, delete, no interface.`);
+} finally { await close(); }

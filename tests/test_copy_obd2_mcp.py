@@ -17,7 +17,7 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 import copy_obd2_mcp  # noqa: E402
 import validate_site  # noqa: E402
 
-FILES = {'package.json': '{"version": "1.2.3"}', 'LICENSE': 'MIT License\n', '.gitignore': 'dist/\n', 'src/browser.ts': '', 'dist/unused.js': '',
+FILES = {'package.json': '{"version": "1.2.3"}', 'LICENSE': 'MIT License\n', '.gitignore': 'dist/\n', 'src/browser.ts': '', 'dist/unused.js': '', 'test/web-fakes.mjs': 'a port\r\n',
          'dist/browser.js': 'export { read } from "./read.js";\nexport {\n  a,\n} from "./deep.js";\n',
          'dist/read.js': '// import "node:fs" in a comment is nothing\nimport "./deep.js";\nexport const read = 1;\n', 'dist/deep.js': 'export const a = 1;\r\n'}
 
@@ -31,7 +31,8 @@ class CopyTest(unittest.TestCase):
             self.write(name, text)
         self.git('init', '-q')
         self.commit()
-        places = mock.patch.multiple(copy_obd2_mcp, ROOT=self.site, DATA=self.site / 'copy.json', FOLDER=self.site / 'assets/obd2-mcp')
+        places = mock.patch.multiple(copy_obd2_mcp, ROOT=self.site, DATA=self.site / 'copy.json', FOLDER=self.site / 'assets/obd2-mcp',
+                                     FAKES=self.site / 'tests/obd2/web-fakes.mjs')
         places.start()
         self.addCleanup(places.stop)
         self.site.mkdir()
@@ -60,6 +61,8 @@ class CopyTest(unittest.TestCase):
         self.assertEqual(sorted(path.name for path in folder.iterdir()), ['LICENSE.txt', 'browser.js', 'deep.js', 'read.js'])
         self.assertEqual((folder / 'deep.js').read_bytes(), b'export const a = 1;\r\n', 'byte for byte')
         self.assertEqual(data['files'], {path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in folder.iterdir()})
+        fakes = self.site / 'tests/obd2/web-fakes.mjs'
+        self.assertEqual((fakes.read_bytes(), data['fakes']), (b'a port\r\n', hashlib.sha256(b'a port\r\n').hexdigest()))
         self.commit()
         self.assertNotEqual(self.copy()['folder'], data['folder'])
         self.assertFalse(folder.exists(), 'the older copy goes')
