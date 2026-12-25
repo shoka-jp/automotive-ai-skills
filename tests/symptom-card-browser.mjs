@@ -423,11 +423,18 @@ try {
       await answer(keys.page, 'since today').focus();
       await keys.page.keyboard.press('ArrowDown');
       assert.ok(await answer(keys.page, 'since yesterday').isChecked());
-      for (let i = 0; i < 12; i += 1) {
-        await keys.page.keyboard.press('Shift+Tab');
-        await still(keys.page);
-        const { covered, edge } = await keys.page.evaluate(() => ({ covered: document.activeElement.getBoundingClientRect().top < document.getElementById('danger').getBoundingClientRect().bottom, edge: getComputedStyle(document.activeElement.closest('.answers label') || document.activeElement).outlineStyle }));
-        assert.deepEqual([covered, edge], [false, 'solid']);
+      // The warning is taller with a wider font, and with smoke, which has one more paragraph.
+      for (const more of ['', 'strange smoke']) {
+        if (more) { await answer(keys.page, more).focus(); await keys.page.keyboard.press('Space'); }
+        await answer(keys.page, 'since yesterday').focus();
+        await withFonts(keys.page, async font => {
+          for (let i = 0; i < 6; i += 1) {
+            await keys.page.keyboard.press('Shift+Tab');
+            await still(keys.page);
+            const { name, covered, edge } = await keys.page.evaluate(() => ({ name: document.activeElement.value, covered: document.getElementById('danger').getBoundingClientRect().bottom - document.activeElement.getBoundingClientRect().top, edge: getComputedStyle(document.activeElement.closest('.answers label') || document.activeElement).outlineStyle }));
+            assert.deepEqual([covered <= 0, edge], [true, 'solid'], `${lang} ${more} ${font}: ${name} is ${covered} px below the warning`);
+          }
+        });
       }
       await keys.context.close();
     }

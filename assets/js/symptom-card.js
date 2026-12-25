@@ -135,6 +135,7 @@ function start({ makeCard, cardText }) {
     form.querySelector('input').focus({ preventScroll: true });
   });
 
+  new ResizeObserver(() => root.style.setProperty('--warning', `${$('danger').offsetHeight}px`)).observe($('danger'));
   restore();
   root.classList.add('ready');
   addEventListener('pagehide', keep);
