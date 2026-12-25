@@ -9,6 +9,10 @@ invalidates existing links or skill usage patterns.
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-25
+
+One page for each of 35 cars sold in Japan with the recalls this project has checked, a checklist tool that fits a phone, the recall lookups of 15 makers, and all 20 skills in Spanish as well.
+
 ### Added
 - A test of which skill an AI app opens (`evals/skill-choice.yaml`, `scripts/skill_choice.py`): 60 short messages in the style in which people type on a phone, in Japanese, English and Spanish, each with the skill that is right for it. An AI wrote the messages and the key, and the models are started by hand. Two Claude models chose well in 474 of 480 cases, also in all dangerous ones, and just as well with nothing but the titles of the skills. So the test cannot judge a description, but it shows when a new skill takes messages from another one. The quality page and the skill authoring guide say what this means.
 - `scripts/validate_repo.py` compares the two language files of every known-issue entry. A link, a whole date, a model code, a chassis or notice number or any other number from 100 on that only one of them has is reported, and so is a section in which one of them has more points, table rows or boxes, and a source check on another day than `last_verified`. Until now only the filing dates, the main source links and the first checklist point were compared, so a wrong digit in one language could stay unnoticed.
@@ -494,7 +498,8 @@ Use the skills in Claude.ai and Claude Desktop by uploading one ZIP per skill, r
   self-check checklist and a Japan market guide with terminology glossary
 - MIT license
 
-[Unreleased]: https://github.com/shoka-jp/automotive-ai-skills/compare/v1.6.0...HEAD
+[Unreleased]: https://github.com/shoka-jp/automotive-ai-skills/compare/v1.7.0...HEAD
+[1.7.0]: https://github.com/shoka-jp/automotive-ai-skills/compare/v1.6.0...v1.7.0
 [1.6.0]: https://github.com/shoka-jp/automotive-ai-skills/compare/v1.4.0...v1.6.0
 [1.4.0]: https://github.com/shoka-jp/automotive-ai-skills/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/shoka-jp/automotive-ai-skills/compare/v1.2.0...v1.3.0
