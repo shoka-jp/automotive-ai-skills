@@ -32,6 +32,8 @@ en:
     On an iPhone or iPad that is so in every browser, Chrome included. On an Android phone, open this page in Chrome; on a computer, in
     Chrome or Edge. Did you open it inside an app such as LINE? Then open it in Chrome instead.
   not_here_old: Already in Chrome or Edge, on Android or a computer? Then update it.
+  workshop: A workshop can read the codes, too.
+  workshop_card: Make a symptom card to take along
   copy_address: Copy the address of this page
   needs:
   - name: Browser
@@ -316,6 +318,8 @@ ja:
   not_here_text: >-
     iPhoneとiPadでは、Chromeでも、ほかのブラウザーでも同じです。Androidのスマートフォンなら、このページをChromeで開いてください。パソコンなら、ChromeかEdgeです。LINEなどのアプリの中で開いたときは、Chromeで開き直してください。
   not_here_old: AndroidかパソコンのChromeやEdgeで、この文が出るときは、最新版に更新してください。
+  workshop: 故障コードは、整備工場でも読めます。
+  workshop_card: 持って行く症状カードを作る
   copy_address: このページのアドレスをコピー
   needs:
   - name: ブラウザー

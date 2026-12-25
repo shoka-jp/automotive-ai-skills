@@ -91,6 +91,7 @@ try {
         const { end } = await box(page, '.answers label:nth-child(4)');
         assert.ok(end <= 640, `${lang}: the first four answers end at ${end} px with ${font}`);
       });
+      assert.equal(await href(page.locator('.stop a')), CALLS[lang], 'before anything is tapped');
       assert.equal(await page.locator('.question').count(), 8);
       assert.deepEqual(await page.locator('#danger').evaluate(node => [node.textContent, node.getAttribute('role'), node.offsetHeight]), ['', 'alert', 0]);
       // Before anything is tapped there is no card, and what is printed is the empty form.
@@ -150,16 +151,20 @@ try {
       // The way to the recalls: the page of the car, for each car of the list, and the lookups of the makers for every other one.
       const link = page.locator('#recall a'), lookups = `/automotive-ai-skills/docs/recall-lookups${suffix(lang)}`;
       assert.equal(await link.getAttribute('href'), lookups);
+      // And the way to a question for an AI: the checklist with the goal symptom, for this car if it is of the list.
+      const question = page.locator('#for-ai a'), checklist = `/automotive-ai-skills/tools/vehicle-brief${suffix(lang)}?task=symptom`;
+      assert.deepEqual([await question.isVisible(), await question.getAttribute('href')], [true, checklist]);
       const cars = await page.locator('[name=car] option[data-ja]').evaluateAll(list => list.map(option => [option.value, option.dataset]));
       assert.ok(cars.length >= 35);
       for (const [id, names] of cars) {
         await page.selectOption('[name=car]', id);
         assert.deepEqual([await link.getAttribute('href'), await link.textContent()], [`/automotive-ai-skills/cars/${id}${suffix(lang)}`, names[lang]]);
+        assert.equal(await question.getAttribute('href'), `${checklist}&vehicle=${id}&market=Japan`);
         assert.ok(existsSync(resolve(root, `cars/${id}${suffix(lang)}`)), id);
       }
       assert.ok(plain(await page.locator('#card .car').textContent()).includes(cars.at(-1)[1].ja));
       await page.selectOption('[name=car]', 'other');
-      assert.equal(await link.getAttribute('href'), lookups, 'not the page of the car that was chosen before');
+      assert.deepEqual([await link.getAttribute('href'), await question.getAttribute('href')], [lookups, checklist], 'not the page of the car that was chosen before');
       assert.ok((await page.locator('#recall').boundingBox()).y > (await box(page, '#card')).end - 1, 'below the card, not on it');
       assert.ok(existsSync(resolve(root, `docs/recall-lookups${suffix(lang)}`)));
 
@@ -184,7 +189,9 @@ try {
         assert.ok(Math.abs(y - before.y) <= 1, `${danger} moved from ${before.y} to ${y}`);
         assert.ok(await page.evaluate(() => document.getElementById('danger').contains(document.elementFromPoint(innerWidth / 2, 6))), `${danger}: the warning is at the upper edge`);
         assert.deepEqual(await page.locator('#danger').evaluate(node => [node.querySelector('strong').textContent, decodeURI(node.querySelector('p:last-child a').getAttribute('href'))]), [DANGER[lang], CALLS[lang]]);
-        assert.equal(NOW[lang].test(plain(await page.locator('#danger').textContent())), ['strange smoke', 'strange fuel'].includes(danger), danger);
+        const now = ['strange smoke', 'strange fuel'].includes(danger);
+        assert.equal(NOW[lang].test(plain(await page.locator('#danger').textContent())), now, danger);
+        assert.deepEqual(await page.locator('#danger a[href^=tel]').evaluateAll(list => list.map(a => a.getAttribute('href'))), [...(now ? ['tel:119'] : []), 'tel:0570008139'], `${danger}: the numbers, also without a connection`);
         const first = await page.locator('#card').evaluate(node => node.innerText.trim());
         assert.ok(first.startsWith(DANGER.ja), first);
         assert.equal(await href(page.locator('#card a')), CALLS[lang]);
@@ -345,6 +352,7 @@ try {
       const { context, page } = await visit(lang, { javaScriptEnabled: false, ready: false });
       assert.deepEqual([await page.locator('#steps').isVisible(), await page.locator('#result').isVisible(), await page.locator('main button:visible').count(), await page.locator('#paper .block').count()], [false, false, 0, 12]);
       assert.ok((await box(page, '#paper .note')).end <= 640, 'the reason stands on the first screen');
+      assert.ok(await page.locator('.stop').isVisible() && await href(page.locator('.stop a')) === CALLS[lang]);
       assert.equal(await href(page.locator('.star a')), CALLS[lang]);
       assert.ok(await fits(page));
       assert.equal(await sheets(page), 1);
@@ -395,7 +403,7 @@ try {
         await page.emulateMedia({ colorScheme });
         await page.reload(); // a new page takes the theme from the system
         await page.locator('html.ready').waitFor();
-        for (const selector of ['.lead', '.jumps button', '.question legend', '.answers label', '.question .small', '.field small', '#danger strong', '#danger a', '#first', '.made', '#card dt', '#card dd', '.typed', '#recall a', '#copy', '#print', '.foot a']) {
+        for (const selector of ['.lead', '.stop', '.stop a', '.jumps button', '.question legend', '.answers label', '.question .small', '.field small', '#danger strong', '#danger a', '#first', '.made', '#card dt', '#card dd', '.typed', '#recall a', '#copy', '#print', '.foot a']) {
           const value = await contrast(page, selector);
           assert.ok(value >= 4.5, `${selector}, ${colorScheme}: ${value}`);
         }
@@ -415,11 +423,20 @@ try {
       await answer(keys.page, 'since today').focus();
       await keys.page.keyboard.press('ArrowDown');
       assert.ok(await answer(keys.page, 'since yesterday').isChecked());
-      for (let i = 0; i < 12; i += 1) {
-        await keys.page.keyboard.press('Shift+Tab');
-        await still(keys.page);
-        const { covered, edge } = await keys.page.evaluate(() => ({ covered: document.activeElement.getBoundingClientRect().top < document.getElementById('danger').getBoundingClientRect().bottom, edge: getComputedStyle(document.activeElement.closest('.answers label') || document.activeElement).outlineStyle }));
-        assert.deepEqual([covered, edge], [false, 'solid']);
+      // The warning is taller with a wider font, and with smoke, which has one more paragraph.
+      for (const more of ['', 'strange smoke']) {
+        if (more) { await answer(keys.page, more).focus(); await keys.page.keyboard.press('Space'); }
+        await withFonts(keys.page, async font => {
+          await answer(keys.page, 'since yesterday').focus();
+          // Right below the warning, so that each step up has to move the page.
+          await keys.page.evaluate(() => scrollBy({ top: document.activeElement.getBoundingClientRect().top - document.getElementById('danger').getBoundingClientRect().bottom - 12, behavior: 'instant' }));
+          for (let i = 0; i < 8; i += 1) {
+            await keys.page.keyboard.press('Shift+Tab');
+            await still(keys.page);
+            const { name, covered, edge } = await keys.page.evaluate(() => ({ name: document.activeElement.value, covered: document.getElementById('danger').getBoundingClientRect().bottom - document.activeElement.getBoundingClientRect().top, edge: getComputedStyle(document.activeElement.closest('.answers label') || document.activeElement).outlineStyle }));
+            assert.deepEqual([covered <= 0, edge], [true, 'solid'], `${lang} ${more} ${font}: ${name} is ${covered} px below the warning`);
+          }
+        });
       }
       await keys.context.close();
     }

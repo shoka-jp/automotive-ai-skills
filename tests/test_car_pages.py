@@ -481,6 +481,8 @@ class Pages(unittest.TestCase):
             signs = texts[lang]['signs']
             self.assertEqual((signs['stopped'].count('PAGE'), signs['stopped_url']), (1, f'/docs/car-stopped{suffix}.html'))
             self.assertIn(f"\n# {signs['stopped_page']}\n", (ROOT / f'docs/car-stopped{suffix}.md').read_text(encoding='utf-8'), 'the link has the title of the page')
+            # A maker can ask for less than the checklist and the symptom card. The rule of those two stands above the signs, in their words.
+            self.assertIn({'en': 'do not drive, not even to the workshop. Call.', 'ja': '工場までも運転しないで、電話してください。'}[lang], signs['first'])
         for key in ('number', 'records'):
             self.assertIn(f"「{texts['en']['steps'][key + '_say'].rstrip('。')}」と頼みます", texts['ja']['steps'][key + '_text'], 'both pages ask the seller with the same words')
         # Every word that a profile puts beside a code exists in both languages.

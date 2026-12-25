@@ -979,7 +979,7 @@ entries:
       - {en: a smell of gasoline, ja: ガソリンの臭い}
       - {en: fuel dripping under the car, ja: 車の下への燃料の滴り}
       now:
-        en: Stop in a safe place, switch the engine off and get everyone out. Keep flames away, do not touch fuel parts and call a dealer or roadside assistance. With smoke, fire or a leak, get away and call 119.
+        en: Stop in a safe place, switch the engine off, everyone out. Keep flames away, do not touch fuel parts and call a dealer or roadside assistance. With smoke, fire or a leak, get away, call 119 in Japan.
         ja: 安全な場所に止めてエンジンを切り、全員が降りてください。火気を遠ざけ、燃料系の部品に触らずに、販売店かロードサービスに連絡してください。煙や火、漏れがあれば、車から離れて119番に通報してください。
       from: project
   - id: honda-fuel-pump-wrong-packing
@@ -1012,7 +1012,7 @@ entries:
       - {en: a smell of gasoline, ja: ガソリンの臭い}
       - {en: fuel dripping under the car, ja: 車の下への燃料の滴り}
       now:
-        en: Stop in a safe place, switch the engine off and get everyone out. Keep flames away, do not touch fuel parts and call a dealer or roadside assistance. With smoke, fire or a leak, get away and call 119.
+        en: Stop in a safe place, switch the engine off, everyone out. Keep flames away, do not touch fuel parts and call a dealer or roadside assistance. With smoke, fire or a leak, get away, call 119 in Japan.
         ja: 安全な場所に止めてエンジンを切り、全員が降りてください。火気を遠ざけ、燃料系の部品に触らずに、販売店かロードサービスに連絡してください。煙や火、漏れがあれば、車から離れて119番に通報してください。
       from: project
   - id: subaru-low-pressure-fuel-pump
@@ -1275,7 +1275,7 @@ entries:
       - {en: a burning smell, ja: 焦げたにおい}
       - {en: smoke, ja: 煙}
       now:
-        en: Stop in a safe place, switch the car off, get everyone out and away from it, and call the fire service (119). Do not open the bonnet.
+        en: Stop in a safe place, switch the car off, get everyone out and away from it, and call the fire service (119 in Japan). Do not open the bonnet.
         ja: 安全な場所に止めて電源を切り、全員が車から離れて、119番に通報してください。ボンネットは開けないでください。
       from: project
   - id: nissan-serena-c26-back-door-gas-stay
@@ -1373,7 +1373,7 @@ entries:
       - {en: a burning smell, ja: 焦げたにおい}
       - {en: smoke, ja: 煙}
       now:
-        en: Stop in a safe place and call a dealer or roadside assistance. With smoke or a burning smell, switch the engine off, get everyone out and away from the car, call 119 and do not open the bonnet.
+        en: Stop in a safe place and call a dealer or roadside assistance. With smoke or a burning smell, switch the engine off, get everyone away from the car, call 119 in Japan and do not open the bonnet.
         ja: 安全な場所に止めて、販売店かロードサービスに連絡してください。煙や焦げたにおいがあれば、エンジンを切り、全員が車から離れて119番に通報し、ボンネットは開けないでください。
       from: notice
       only: {en: without idling stop, ja: アイドリングストップのない車}
@@ -1411,7 +1411,7 @@ entries:
     - other:
       - {en: a smell of fuel, ja: 燃料のにおい}
       now:
-        en: Stop in a safe place, switch the engine off and get everyone out. Keep flames away and call a dealer or roadside assistance. With smoke, fire or a leak, get away from the car and call 119.
+        en: Stop in a safe place, switch the engine off and get everyone out. Keep flames away and call a dealer or roadside assistance. With smoke, fire or a leak, get away from the car and call 119 in Japan.
         ja: 安全な場所に止めてエンジンを切り、全員が降りてください。火気を遠ざけて、販売店かロードサービスに連絡してください。煙や火、漏れがあれば、車から離れて119番に通報してください。
       from: project
   - id: suzuki-wagon-r-mh23s-4wd-drive-shaft
@@ -1561,7 +1561,7 @@ entries:
     - other:
       - {en: a smell of fuel, ja: 燃料のにおい}
       now:
-        en: Stop in a safe place, switch the engine off and get everyone out. Keep flames away and call a dealer or roadside assistance. With smoke, fire or a leak, get away from the car and call 119.
+        en: Stop in a safe place, switch the engine off and get everyone out. Keep flames away and call a dealer or roadside assistance. With smoke, fire or a leak, get away from the car and call 119 in Japan.
         ja: 安全な場所に止めてエンジンを切り、全員が降りてください。火気を遠ざけて、販売店かロードサービスに連絡してください。煙や火、漏れがあれば、車から離れて119番に通報してください。
       from: project
   - id: suzuki-wagon-r-mh23s-ac-compressor-evaporator
@@ -2026,7 +2026,7 @@ entries:
     - other:
       - {en: a smell of fuel, ja: 燃料のにおい}
       now:
-        en: Stop in a safe place, switch the engine off and get everyone out. Keep flames away and call a dealer or roadside assistance. With smoke, fire or a leak, get away from the car and call 119.
+        en: Stop in a safe place, switch the engine off and get everyone out. Keep flames away and call a dealer or roadside assistance. With smoke, fire or a leak, get away from the car and call 119 in Japan.
         ja: 安全な場所に止めてエンジンを切り、全員が降りてください。火気を遠ざけて、販売店かロードサービスに連絡してください。煙や火、漏れがあれば、車から離れて119番に通報してください。
       from: project
       notices: ['2897', '3476']
@@ -2520,6 +2520,6 @@ entries:
       - {en: a burning smell, ja: 焦げたにおい}
       - {en: smoke, ja: 煙}
       now:
-        en: Stop in a safe place, switch the engine off, get everyone out and away from the car, and call the fire service (119). Do not open the bonnet.
+        en: Stop in a safe place, switch the engine off, get everyone out and away from the car, and call the fire service (119 in Japan). Do not open the bonnet.
         ja: 安全な場所に止めてエンジンを切り、全員が車から離れて、119番に通報してください。ボンネットは開けないでください。
       from: project

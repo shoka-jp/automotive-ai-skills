@@ -26,7 +26,7 @@ This is also an open-source collection of **AI skills for automotive diagnostics
 ## What brings you here?
 
 - [**My car broke down in Japan, does not start, or shows a red warning light**](./docs/car-stopped.md)<br>Stop in a safe place first, also with a flashing light, smoke or failing brakes. Whom to call, and what to ask before anybody comes.
-- [**A yellow warning light, a noise, or something feels wrong**](https://shoka-jp.github.io/automotive-ai-skills/tools/symptom-card.html)<br>Tap what you know, and get a card in Japanese to show at the workshop.
+- [**A yellow warning light, a noise, or something feels wrong**](https://shoka-jp.github.io/automotive-ai-skills/tools/symptom-card.html)<br>Tap what you know, and get a card in Japanese to show at a workshop in Japan.
 - [**I want to see the trouble codes**](https://shoka-jp.github.io/automotive-ai-skills/tools/obd2-reader.html)<br>A practice car works at once in your browser. Your own needs an adapter, and an iPhone cannot read it; that is still an experiment.
 - [**Is there a recall on my car?**](./docs/recall-lookups.md)<br>Sold in Japan: type the chassis number into the page of its maker.
 - [**My car came from Japan, and I live abroad**](./docs/car-from-japan-abroad.md)<br>How to check its recalls from your country.

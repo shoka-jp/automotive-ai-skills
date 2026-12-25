@@ -271,9 +271,12 @@ page:
   ja:
     title: 工場で見せる<wbr>症状カード
     lead: 分かるものだけ押すと、整備工場で見せるカードが下にできます。何も送信しません。
+    stop: 赤い警告灯、点滅、煙、ブレーキの異常は、先に車を止めます。
     blank: 手書き用の用紙を印刷
     to_card: カードを見る
     whom: 電話する順番と、聞くこと
+    call_now: 電話する順番
+    order: 保険のロードサービス、次に<a href="tel:0570008139">JAF 0570-00-8139</a>
     now: >-
       煙やにおいが今もあるときは、<strong>エンジンを切り、全員が車から離れます。火を近づけないでください。</strong>煙や火、燃料の漏れは<a href="tel:119">119番</a>です。
     card: あなたのカード
@@ -285,6 +288,8 @@ page:
     share: 共有
     print: 印刷
     see: コピーされる文章を見る
+    for_ai: AIに聞くときは、コピーして、チェックリストの「気になっていること」に貼り付けてください。質問文ができます。一覧にある車なら、リコールも入ります。
+    checklist: チェックリストを開く
     copied: コピーしました。メッセージやAIアプリに貼り付けられます。
     not_copied: このブラウザーではコピーできませんでした。下の文章を選んであるので、端末の操作でコピーしてください。
     keep: このタブを閉じると、カードは消えます。残すには、スクリーンショットを撮るか、コピーか印刷をしてください。
@@ -294,10 +299,13 @@ page:
     not_working: 今はカードを作れません。JavaScriptがオフになっているか、通信が途切れたか、ブラウザーが古いようです。下の用紙は、印刷して使えます。
   en:
     title: Symptom card
-    lead: 'Tap what you know. You get a card for a workshop in Japan: in Japanese, with English below each line. Nothing is sent.'
-    blank: Print an empty form
+    lead: Tap what you know, and get a card for a workshop in Japan, in Japanese and English. Nothing is sent.
+    stop: Red or flashing light, smoke, bad brakes? Stop first.
+    blank: Print a form
     to_card: See the card
     whom: Whom to call in Japan, and what to ask
+    call_now: Whom to call
+    order: Insurer’s road service, then <a href="tel:0570008139">JAF 0570-00-8139</a>
     now: >-
       If there is smoke or a smell right now: <strong>engine off, everybody away from the car, no flames.</strong> Smoke, fire or leaking
       fuel: call <a href="tel:119">119</a>.
@@ -310,6 +318,8 @@ page:
     share: Share
     print: Print
     see: See the text that is copied
+    for_ai: 'To ask an AI, copy the card and paste it under “What needs checking?” in the checklist. That makes a question, with the recalls if the car is in the list.'
+    checklist: Open the checklist
     copied: Copied. You can paste it into a message or an AI app.
     not_copied: This browser did not copy it. The text is selected below, so you can copy it yourself.
     keep: The card is gone when you close this tab. To keep it, take a screenshot, copy it or print it.

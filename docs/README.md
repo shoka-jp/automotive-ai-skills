@@ -41,6 +41,7 @@ The pages that have a Spanish version, and the Spanish skill guides, are listed 
 
 - [Make a checklist](../tools/vehicle-brief.html) — questions and source links for your car, and a question for ChatGPT, Claude or another AI, ready to copy, save or print. Free, no account.
 - [Symptom card for the workshop](../tools/symptom-card.html) / [日本語](../tools/symptom-card.ja.html) — tap what is strange, since when and which light is on, and show the card at the counter of a workshop in Japan: in Japanese, with English below each line. Also as a form for a pen. No diagnosis, nothing is sent.
+- [Read a car's trouble codes](../tools/obd2-reader.html) / [日本語](../tools/obd2-reader.ja.html) — a practice car at once; your own with a USB or Bluetooth adapter in Chrome or Edge, as an experiment that nobody has tried with a real adapter yet. Not on an iPhone.
 - [Checklist on the command line](./vehicle-brief-cli.md) / [日本語](./vehicle-brief-cli.ja.md) / [Español](./vehicle-brief-cli.es.md) — the same checklist or AI prompt with one command (Node.js 22 or later); no network calls, AI service or API key. Not an inspection or a recall-eligibility check.
 - [Quality and evidence](./quality.md) / [日本語](./quality.ja.md) / [Español](./quality.es.md) — what is tested and how findings improve the project.
 - [Model-reference routing](./model-reference-routing.md) / [日本語](./model-reference-routing.ja.md) / [Español](./model-reference-routing.es.md) — the shared browser, CLI and agent workflow.

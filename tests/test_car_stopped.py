@@ -175,5 +175,58 @@ class TheSkills(unittest.TestCase):
         self.assertEqual(len(found), 10, found)
 
 
+# Where a car must not go on: the page, the three skills for a symptom, the garage prompt and the page of each car. The words differ, the answer does not.
+DRIVE = {  # a red light that stays on, a flashing one, a stall, brakes, steering, and the answer
+    'en': (r'red warning light (?:that )?stays on', r'flash', r'stall', r'\b[Bb]rak', r'steering', r'not even to (?:a|the) workshop|no drive home and none to the workshop'),
+    'ja': (r'消えない赤い警告灯|赤い警告灯.*消えなければ', r'点滅', r'エンスト', r'ブレーキ|制動', r'ハンドル|ステアリング|操舵', r'工場までも運転しない'),
+    'es': (r'testigo rojo que s(?:igue|iga) encendido', r'parpadea', r'se cala', r'fren', r'direcci', r'ni siquiera hasta el taller|ni a casa ni al taller'),
+}
+SAYS_SO = {  # the first words of the rule in each skill
+    'obd2-diagnostic-assistant': {'en': '- Distinguish "drive it home"', 'ja': '- 「そのまま走行可」から', 'es': '- Distinguir los niveles de gravedad'},
+    'vehicle-troubleshooting': {'en': '- **Safety overrides diagnosis.**', 'ja': '- **安全は診断より優先です。**', 'es': '- **La seguridad prevalece'},
+    'service-intake-assistant': {'en': '2. **Check urgency first.**', 'ja': '2. **緊急性を先に確認する。**', 'es': '2. **Comprueba primero la urgencia.**'},
+}
+FIRE = {'en': r'(?:smoke, )?fire(?:,| or) leaking fuel', 'ja': r'煙や火、燃料の漏れ', 'es': r'humo, fuego(?:,| o) una fuga de combustible'}
+
+
+class OneAnswer(unittest.TestCase):
+    says = TheSkills.says
+
+    def test_a_red_light_and_the_rest_mean_do_not_drive_everywhere(self):
+        prompt = ' '.join(read('integrations/garage-assistant-system-prompt.md').split('## Danger first\n')[1].split('\n## Routing\n')[0].split())
+        texts = [('the garage prompt', 'en', prompt)]
+        texts += [(f'{skill} {lang}', lang, paragraph(read(f'skills/{skill}/README{LANGUAGES[lang]}.md'), start)) for skill, starts in SAYS_SO.items() for lang, start in starts.items()]
+        # On the page of a car it stands above the signs, because a maker can ask for less.
+        signs = re.findall(r'^    first: "?(.*?)"?$', read('_data/car_texts.yml'), re.M)
+        texts += [(f'the page of a car {lang}', lang, first) for lang, first in zip(('en', 'ja'), signs, strict=True)]
+        for name, lang, text in texts:
+            self.says(text, DRIVE[lang], name)
+        template = read('_includes/car-signs.html')
+        self.assertLess(0, template.index('{{ s.first }}'))
+        self.assertLess(template.index('{{ s.first }}'), template.index('{{ s.now }}'))
+
+    def test_the_page_says_it_too_and_begins_the_calls_with_110_and_119(self):
+        for lang, start, words, before in (('en', '- **A red warning light stays on', ('any warning light flashes', 'engine off', 'not even to a workshop', 'brakes or steering'), 'On an expressway, first'),
+                                           ('ja', '- **赤い警告灯が消えない', ('警告灯が点滅する', 'エンジンを切り', '工場までも運転しないで', 'ブレーキやハンドル'), '高速道路では、先に')):
+            point = paragraph(ThePage.texts[lang], start)
+            for word in words:
+                self.assertIn(word, point)
+            # The card and the skills lead to this heading, below the steps for the expressway and for smoke.
+            calls = ThePage.sections[lang][3][1].split('\n1. ')[0]
+            self.assertIn(before, calls)
+            self.assertLess(0, calls.index('(tel:110)'))
+            self.assertLess(calls.index('(tel:110)'), calls.index('(tel:119)'))
+
+    def test_119_is_for_leaking_fuel_too_and_an_english_sign_says_where(self):
+        core = read('assets/js/brief-core.js')
+        texts = [('the garage prompt', 'en', ' '.join(read('integrations/garage-assistant-system-prompt.md').split()))]
+        texts += [(f'{skill} {lang}', lang, read(f'skills/{skill}/README{LANGUAGES[lang]}.md')) for skill in SAYS_SO for lang in LANGUAGES]
+        texts += [(f'the question for an AI {lang}', lang, tow) for lang, tow in zip(('en', 'ja'), re.findall(r"^    tow: '(.*)',$", core, re.M), strict=True)]
+        for name, lang, text in texts:
+            self.says(text, (FIRE[lang],), name)
+        for now in re.findall(r'^        en: (.*\b119\b.*)$', read('data/known-issues/index.yaml'), re.M):
+            self.assertRegex(now, r'\b119 in Japan\b')
+
+
 if __name__ == '__main__':
     unittest.main()

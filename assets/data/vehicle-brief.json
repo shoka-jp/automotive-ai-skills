@@ -12464,7 +12464,7 @@
                 "name": "fuel dripping under the car"
               }
             ],
-            "now": "Stop in a safe place, switch the engine off and get everyone out. Keep flames away, do not touch fuel parts and call a dealer or roadside assistance. With smoke, fire or a leak, get away and call 119."
+            "now": "Stop in a safe place, switch the engine off, everyone out. Keep flames away, do not touch fuel parts and call a dealer or roadside assistance. With smoke, fire or a leak, get away, call 119 in Japan."
           },
           "ja": {
             "names": [
@@ -12491,7 +12491,7 @@
                 "name": "fuel dripping under the car"
               }
             ],
-            "now": "Stop in a safe place, switch the engine off and get everyone out. Keep flames away, do not touch fuel parts and call a dealer or roadside assistance. With smoke, fire or a leak, get away and call 119."
+            "now": "Stop in a safe place, switch the engine off, everyone out. Keep flames away, do not touch fuel parts and call a dealer or roadside assistance. With smoke, fire or a leak, get away, call 119 in Japan."
           },
           "ja": {
             "names": [
@@ -12782,7 +12782,7 @@
                 "name": "a smell of fuel"
               }
             ],
-            "now": "Stop in a safe place, switch the engine off and get everyone out. Keep flames away and call a dealer or roadside assistance. With smoke, fire or a leak, get away from the car and call 119."
+            "now": "Stop in a safe place, switch the engine off and get everyone out. Keep flames away and call a dealer or roadside assistance. With smoke, fire or a leak, get away from the car and call 119 in Japan."
           },
           "ja": {
             "names": [
@@ -12891,7 +12891,7 @@
                 "name": "smoke"
               }
             ],
-            "now": "Stop in a safe place, switch the engine off, get everyone out and away from the car, and call the fire service (119). Do not open the bonnet."
+            "now": "Stop in a safe place, switch the engine off, get everyone out and away from the car, and call the fire service (119 in Japan). Do not open the bonnet."
           },
           "ja": {
             "names": [
@@ -13027,7 +13027,7 @@
                 "name": "smoke"
               }
             ],
-            "now": "Stop in a safe place and call a dealer or roadside assistance. With smoke or a burning smell, switch the engine off, get everyone out and away from the car, call 119 and do not open the bonnet.",
+            "now": "Stop in a safe place and call a dealer or roadside assistance. With smoke or a burning smell, switch the engine off, get everyone away from the car, call 119 in Japan and do not open the bonnet.",
             "only": "without idling stop"
           },
           "ja": {
@@ -13391,7 +13391,7 @@
                 "name": "smoke"
               }
             ],
-            "now": "Stop in a safe place, switch the car off, get everyone out and away from it, and call the fire service (119). Do not open the bonnet."
+            "now": "Stop in a safe place, switch the car off, get everyone out and away from it, and call the fire service (119 in Japan). Do not open the bonnet."
           },
           "ja": {
             "names": [
@@ -14267,7 +14267,7 @@
                 "name": "a smell of fuel"
               }
             ],
-            "now": "Stop in a safe place, switch the engine off and get everyone out. Keep flames away and call a dealer or roadside assistance. With smoke, fire or a leak, get away from the car and call 119."
+            "now": "Stop in a safe place, switch the engine off and get everyone out. Keep flames away and call a dealer or roadside assistance. With smoke, fire or a leak, get away from the car and call 119 in Japan."
           },
           "ja": {
             "names": [
@@ -14288,7 +14288,7 @@
                 "name": "a smell of fuel"
               }
             ],
-            "now": "Stop in a safe place, switch the engine off and get everyone out. Keep flames away and call a dealer or roadside assistance. With smoke, fire or a leak, get away from the car and call 119."
+            "now": "Stop in a safe place, switch the engine off and get everyone out. Keep flames away and call a dealer or roadside assistance. With smoke, fire or a leak, get away from the car and call 119 in Japan."
           },
           "ja": {
             "names": [
@@ -14352,7 +14352,7 @@
         "only": "Only CARS.",
         "call": "Before you pay for a repair or a new battery, call a MAKER dealer and ask whether a recall covers the car. If it does and the work is not done yet, the repair is free in Japan. Any other cause costs money, unless a warranty covers it.",
         "proof": "A sign is no proof of a recall, and a car without any sign can be affected, too.",
-        "others": "Your warning light is not in this list? There can still be a recall. If a red light stays on, stop in a safe place and call a dealer or roadside assistance (this project's advice)."
+        "others": "Your warning light is not in this list? There can still be a recall."
       },
       "ja": {
         "now": "今すること",
@@ -14362,7 +14362,7 @@
         "only": "CARSだけ。",
         "call": "修理やバッテリーの交換を頼む前に、まずMAKERの販売店に電話して、リコールの対象かを聞いてください。対象で、まだ済んでいなければ、修理は無料です。ほかの原因なら、保証がないかぎり有料です。",
         "proof": "症状だけで、リコールとは決まりません。症状がなくても、対象の車はあります。",
-        "others": "ここにない警告灯でも、リコールがないとは言えません。赤い警告灯が消えないときは、安全な場所に止めて、販売店かロードサービスに電話してください（本プロジェクトの助言）。"
+        "others": "ここにない警告灯でも、リコールがないとは言えません。"
       }
     }
   }

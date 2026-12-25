@@ -88,7 +88,7 @@ locale: ja_JP
 
 ## 次の一歩
 
-- 注釈付きの[会話例](../examples/)で、最初から最後までのやり取りを見る（日本語版のある例は `.ja.md` のファイルです）。
+- 注釈付きの[会話例](../examples/README.ja.md)で、最初から最後までのやり取りを見る（日本語版のある例は `.ja.md` のファイルです）。
 - [よくある質問](./faq.ja.md)を読む。
 - スキルを改善・追加したい方は、[スキルの書き方](./skill-authoring-guide.md)（英語）と [CONTRIBUTING.md](../CONTRIBUTING.md)（英語の後に日本語の節があります）をご覧ください。
 

@@ -10,7 +10,7 @@ const today = () => { const now = new Date(); return [now.getFullYear(), now.get
 const say = text => { $('status').textContent = text; };
 
 function start({ makeCard, cardText }) {
-  const recall = $('recall').querySelector('a'), lookups = recall.getAttribute('href');
+  const recall = $('recall').querySelector('a'), lookups = recall.getAttribute('href'), checklist = $('for-ai').querySelector('a'), address = checklist.getAttribute('href');
   let day = '', card;
 
   /** What was tapped and typed. A question that is not asked right now is disabled, and so its answer is not among them. */
@@ -38,6 +38,7 @@ function start({ makeCard, cardText }) {
     const { value, selectedOptions } = form.elements.car, own = value && value !== 'other';
     recall.href = own ? `${recall.dataset.cars}${value}${recall.dataset.suffix}` : lookups;
     recall.textContent = own ? selectedOptions[0].dataset[lang] : recall.dataset.all;
+    checklist.href = own ? `${address}&vehicle=${value}&market=Japan` : address;
     $('copied').value = cardText(card, lang, $('danger-text').dataset.help);
   }
 
@@ -134,6 +135,7 @@ function start({ makeCard, cardText }) {
     form.querySelector('input').focus({ preventScroll: true });
   });
 
+  new ResizeObserver(() => root.style.setProperty('--warning', `${$('danger').offsetHeight}px`)).observe($('danger'));
   restore();
   root.classList.add('ready');
   addEventListener('pagehide', keep);

@@ -90,4 +90,4 @@ locale: ja_JP
 - 不利な追加情報も出典・日付を残し、関係するすべての原稿へ反映しているか。
 - 下書き作成を、点検・公式照会・広告公開の完了に置き換えていないか。
 
-[事例一覧](./README.md) · [回答レビュー用ケース](../evals/answer-cases.yaml)
+[事例一覧](./README.ja.md) · [回答レビュー用ケース](../evals/answer-cases.yaml)
