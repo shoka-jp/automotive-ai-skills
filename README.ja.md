@@ -120,15 +120,19 @@ Claude Code(2.1.275以降。Gitも必要です)の中で:
 
 全20スキルがネイティブスキル(各フォルダの`SKILL.md`)としてインストールされ、車の質問をすると自動で発動します。スキル自体は何も送信しません。中身は文章と車のデータで、検索用のスクリプトもオフラインで動きます。あなたが書いた内容は、ふだんの会話と同じようにClaudeに送られます。
 
-### Claude.ai・Claude Desktop(スキルをアップロード)
+### Claudeのアプリ(claude.ai・Claude Desktop)
 
-v1.6.0以降の各[リリース](https://github.com/shoka-jp/automotive-ai-skills/releases/latest)には、スキルごとのZIP(例：`obd2-diagnostic-assistant.zip`)を添付しています。
+**20個のスキルを一度に入れる方法**(Web版かデスクトップ版で):
 
-1. 使いたいスキルのZIPをダウンロードします。スキルの指示と、英語・日本語・スペイン語のガイドが入っています。
-2. Claudeでスキルの設定(**設定 → 機能**、新しいバージョンでは **カスタマイズ → スキル**)を開き、スキルのアップロードを選んでZIPを指定します。スキルを使うにはコード実行をオンにしておく必要があります。
-3. 車について質問すると、合う場面でClaudeがスキルを使います。ほかのスキルも同じ手順で追加できます。
+1. サイドバーの**Plugins**(プラグイン。新しいデザインの画面では**Explore**の中)か、[claude.ai/plugins](https://claude.ai/plugins)を開き、**Add → Add marketplace**(マーケットプレイスの追加)を選びます。
+2. `shoka-jp/automotive-ai-skills`(または完全なアドレス `https://github.com/shoka-jp/automotive-ai-skills`)を入力し、プラグイン **automotive-ai-skills** を追加します。
+3. 車について質問します。合う場面でClaudeがスキルを使います。スマートフォンの会話でも使えます。`/` を入力して自分で選ぶこともできます。
 
-どれから入れるか迷ったら、まず次の5つがおすすめです：`vehicle-troubleshooting`(不調の原因を探す)、`obd2-diagnostic-assistant`(警告灯・故障コード)、`vehicle-maintenance-planner`(必要な整備の計画)、`used-car-inspector`(中古車の購入)、`mechanic-assistant`(修理作業)。
+手順は2026年12月の[Anthropicの説明](https://claude.com/docs/plugins/share)(英語)に沿ったもので、アプリではまだ試していません。ボタンの名前は英語の画面のものです。違うところがあれば[教えてください](https://github.com/shoka-jp/automotive-ai-skills/issues/new/choose)。TeamとEnterpriseでは、マーケットプレイスを追加できるのは、ふつう所有者だけです。スキルを使うには、コード実行をオンにしておく必要があります(**設定 → 機能**)。
+
+**使いたいスキルだけを入れる方法：** v1.6.0以降の各[リリース](https://github.com/shoka-jp/automotive-ai-skills/releases/latest)には、スキルごとのZIP(例：`obd2-diagnostic-assistant.zip`)があります。スキルの指示と、英語・日本語・スペイン語のガイドが入っています。ダウンロードして、**Plugins → Add → Upload plugin**(アップロード)で指定します。サイドバーに**カスタマイズ**と出ている場合は、**カスタマイズ → スキル**です。
+
+最初の3つ：`vehicle-troubleshooting`(車の調子がおかしい)、`used-car-inspector`(中古車を買う)、`vehicle-recall-checker`(リコールを調べる)。警告灯や故障コードなら、`obd2-diagnostic-assistant` も入れます。
 
 ZIPを自分で作る場合は `python scripts/package_skills.py`(Python 3とPyYAML)を実行すると `dist/claude-ai/` に出力されます。Claude.aiでは説明文が200文字までのため、必要なスキルでは `skill.yaml` の短い `claude_ai_description` を使います。
 
