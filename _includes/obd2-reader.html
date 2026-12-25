@@ -1,0 +1,117 @@
+{%- comment -%} The page that reads a car, once for all languages (tools/obd2-reader*.html). The words are in _data/obd2_reader.yml, what is
+known about the copied reading code in _data/obd2_mcp.json. assets/js/obd2-reader.js shows one of the three sections of <main> at a time.
+{%- endcomment -%}
+{%- assign cars = site.data.obd2_reader.cars -%}{%- assign t = site.data.obd2_reader[include.lang] -%}{%- assign code = site.data.obd2_mcp -%}
+{%- assign folder = '/assets/obd2-mcp/' | append: code.folder | append: '/' -%}{%- assign suffix = '' -%}{%- if include.lang == 'ja' -%}{%- assign suffix = '.ja' -%}{%- endif -%}
+{%- assign commit = code.commit | slice: 0, 7 -%}{%- capture version -%}?v={{ site.github.build_revision | default: 'local' }}{%- endcapture -%}
+{%- comment -%} The symbol of the warning light, lit or not. {%- endcomment -%}
+{%- capture lamp -%}<svg viewBox="0 0 46 36" aria-hidden="true" focusable="false"><path d="M17 3h16v4h-6v4h5l4 4v5h4v-6h4v16h-4v-6h-4v5l-4 4H19l-5-5h-4v-6H6v5H2V14h4v5h4v-4l4-4h9V7h-6z"/></svg>{%- endcapture -%}
+<!DOCTYPE html>
+<html lang="{{ include.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  {% include seo.html %}
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": {{ t.title | strip_html | jsonify }}, "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web browser", "isAccessibleForFree": true, "inLanguage": "{{ include.lang }}", "url": "{{ page.url | absolute_url }}", "author": {"@type": "Person", "name": "Sho Kamakura", "url": "https://github.com/shoka-jp"}, "codeRepository": "https://github.com/shoka-jp/automotive-ai-skills"}</script>
+  <link rel="alternate" hreflang="en" href="{{ page.langs.en | absolute_url }}">
+  <link rel="alternate" hreflang="ja" href="{{ page.langs.ja | absolute_url }}">
+  <link rel="alternate" hreflang="x-default" href="{{ page.langs.en | absolute_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/obd2-reader.css' | relative_url }}{{ version }}">
+  <link rel="icon" type="image/svg+xml" href="{{ '/assets/automotive-ai-skills-logo.svg' | relative_url }}">
+  {%- comment -%} All files at once. Without these lines the browser finds the next ones only when it has read the ones before. {%- endcomment %}
+  <link rel="modulepreload" href="{{ '/assets/js/obd2-reader-core.js' | relative_url }}{{ version }}">
+  {%- for file in code.files %}{% if file[0] contains '.js' %}
+  <link rel="modulepreload" href="{{ folder | append: file[0] | relative_url }}">
+  {%- endif %}{% endfor %}
+  {% include theme-init.html %}
+  <noscript><style>.late { animation: none; } .go, #cars { display: none; }</style></noscript>
+</head>
+<body>
+{% include site-header.html lang=include.lang langs=page.langs %}
+<main class="doc reader" id="reader" data-code="{{ folder | append: 'browser.js' | relative_url }}">
+  <h1>{{ t.title }}</h1>
+  <p id="status" role="status"></p>
+
+  <div id="start">
+    <p class="lead">{{ t.lead }}</p>
+    {%- comment -%} Without a script this box shows at once, and after 10 seconds when the script does not come. The script hides it and has other uses for it. {%- endcomment %}
+    <div id="trouble" class="note late" role="alert" tabindex="-1">
+      <p id="trouble-text">{{ t.not_working }}</p>
+      <button id="reload" class="btn" type="button" hidden>{{ t.reload }}</button>
+      <p>{{ t.works }}</p>
+      <ul>
+        <li><a href="{{ '/tools/obd2-preview' | append: suffix | append: '.html' | relative_url }}">{{ t.works_sample }}</a></li>
+        <li><a href="{% if include.lang == 'ja' %}{{ '/cars/README.ja.html' | relative_url }}{% else %}{{ '/cars/' | relative_url }}{% endif %}">{{ t.works_cars }}</a></li>
+      </ul>
+    </div>
+    <p class="go"><button class="btn btn-primary" type="button" data-car="{{ cars[0].id }}" aria-describedby="start-note" disabled><span class="sign lamp{% if cars[0].light %} lit{% endif %}">{{ lamp }}</span> {{ t.start }}</button> <span id="start-note" class="small">{{ t.start_note }}</span></p>
+    {%- comment -%} The button that connects an adapter will stand here, in the place of the first paragraph. {%- endcomment %}
+    <section id="own" aria-labelledby="own-title">
+      <h2 id="own-title">{{ t.own }}</h2>
+      <p>{{ t.own_text }}</p>
+      {%- comment -%} Whoever looks for a warning light may have one on right now: the signs of danger are those of the question for the AI. {%- endcomment %}
+      <p id="stop-first">{{ t.stop_first }}{{ t.script.space }}<a href="{{ '/docs/car-stopped' | append: suffix | append: '.html' | relative_url }}">{{ t.whom_to_call }}</a></p>
+      <p>{{ t.own_adapter }}</p>
+    </section>
+    <section id="cars" aria-labelledby="cars-title">
+      <h2 id="cars-title" tabindex="-1">{{ t.choose }}</h2>
+      <p>{{ t.choose_text }}</p>
+      <ul class="cars">
+        {%- for car in cars %}{% assign words = t.cars[car.id] %}
+        <li id="{{ car.id }}"><button type="button" data-car="{{ car.id }}" aria-labelledby="{{ car.id }}-name" aria-describedby="{{ car.id }}-learn" disabled>
+          <span class="sign lamp{% if car.light %} lit{% endif %}">{{ lamp }}</span>
+          <span><strong id="{{ car.id }}-name">{{ words.name }}</strong> <span id="{{ car.id }}-learn">{{ words.learn }}</span></span></button></li>
+        {%- endfor %}
+      </ul>
+    </section>
+  </div>
+
+  <section id="reading" aria-labelledby="reading-title" hidden>
+    <h2 id="reading-title" tabindex="-1">{{ t.reading }}</h2>
+    <p id="step"></p>
+    <ol id="steps" aria-hidden="true">
+      {%- for part in t.script.parts %}
+      <li>{{ part[1] }}</li>
+      {%- endfor %}
+    </ol>
+  </section>
+
+  <section id="result" aria-labelledby="result-title" hidden>
+    <h2 id="result-title" tabindex="-1"><span class="small">{{ t.result }}</span> <span id="result-car"></span></h2>
+    <p id="mark" class="mark">{{ t.mark }}</p>
+    <p id="gap" class="gap" hidden></p>
+    <ul id="said" class="said">
+      <li><span class="sign lamp" id="light">{{ lamp }}</span><p></p></li>
+      <li><span class="sign" id="count" aria-hidden="true"></span><p></p></li>
+      <li><span class="sign" aria-hidden="true">?</span><p></p></li>
+    </ul>
+    <div class="actions">
+      <button id="copy" class="btn btn-primary" type="button" aria-describedby="copy-text">{{ t.copy }}</button>
+      <p id="copy-text" class="small">{{ t.copy_text }}</p>
+      <p id="copy-status"></p>
+      <details id="copy-see"><summary>{{ t.copy_see }}</summary><textarea id="copied" rows="14" readonly aria-label="{{ t.copy_see }}"></textarea></details>
+      <button id="another" class="btn" type="button">{{ t.another }}</button>
+    </div>
+    <p id="learn" hidden><strong>{{ t.learn }}</strong>{{ t.script.space }}<span></span></p>
+    <div id="report" data-short="{{ t.mark_short }}"></div>
+  </section>
+
+  <p class="small foot">{{ t.code }}{{ t.script.space }}<a href="https://github.com/shoka-jp/obd2-mcp/tree/{{ code.commit }}">{{ t.code_version | replace: 'VERSION', code.version | replace: 'COMMIT', commit }}</a> · <a href="{{ folder | append: 'LICENSE.txt' | relative_url }}">{{ t.code_license }}</a><br>
+    <a href="https://github.com/shoka-jp/automotive-ai-skills/issues/new?template=first-experience.yml">{{ t.feedback }}</a></p>
+  <p class="address">{{ page.url | absolute_url }}</p>
+</main>
+<footer class="shell-footer">
+  <div class="bar">
+    <span><a href="https://github.com/shoka-jp/automotive-ai-skills/blob/main/LICENSE">MIT License</a> © 2026 Sho Kamakura</span>
+    {%- for link in shell.footer %}
+    <a href="{{ link.url | relative_url }}"{% if link.hreflang %} hreflang="{{ link.hreflang }}"{% endif %}>{{ link.text }}</a>
+    {%- endfor %}
+    <a href="https://github.com/shoka-jp/automotive-ai-skills">github.com/shoka-jp/automotive-ai-skills</a>
+  </div>
+</footer>
+<script type="application/json" id="words">{{ t.script | jsonify }}</script>
+<script type="module" src="{{ '/assets/js/obd2-reader.js' | relative_url }}{{ version }}"></script>
+</body>
+</html>

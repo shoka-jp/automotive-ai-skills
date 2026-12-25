@@ -5,6 +5,7 @@ Run after actions/jekyll-build-pages: python3 scripts/validate_site.py _site
 Uses only the standard library; does not depend on external network responses.
 """
 
+import hashlib
 import json
 import re
 import sys
@@ -185,6 +186,19 @@ def car_problems(pages, data):
     return problems
 
 
+def reading_code_problems(root, copied):
+    """The pages that read a car get every file of the copy from obd2-mcp as it was made (scripts/copy_obd2_mcp.py). A file that is
+    missing or changed there would leave them without any function, or with another one than obd2-mcp has tested."""
+    problems, folder = [], f"assets/obd2-mcp/{copied['folder']}"
+    for name, checksum in copied['files'].items():
+        path = root / folder / name
+        if not path.is_file():
+            problems.append(f'{folder}/{name}: was not published')
+        elif hashlib.sha256(path.read_bytes()).hexdigest() != checksum:
+            problems.append(f'{folder}/{name}: differs from the copy in _data/obd2_mcp.json')
+    return problems
+
+
 def addresses_outside_the_pages(root=ROOT):
     """(file, address) for each address of our own site in the Markdown files that are no pages themselves (see "exclude" in
     _config.yml). An AI that has a skill on its own opens the ones in SKILL.md."""
@@ -280,10 +294,11 @@ def check_site(root):
         count = everywhere[description]
         if count > 1:
             fail('search results', f'{count} pages share one description: {description}')
-    for required in ('docs/try-obd2-mcp.html', 'docs/try-obd2-mcp.ja.html',
-                     'docs/try-obd2-mcp.es.html'):
+    for required, what in (('docs/try-obd2-mcp.html', 'demo guide'), ('docs/try-obd2-mcp.ja.html', 'demo guide'), ('docs/try-obd2-mcp.es.html', 'demo guide'),
+                           ('tools/obd2-reader.html', 'page that reads a car'), ('tools/obd2-reader.ja.html', 'page that reads a car')):
         if required not in pages:
-            fail(required, 'demo guide was not built')
+            fail(required, f'{what} was not built')
+    errors.extend(reading_code_problems(root, json.loads((ROOT / '_data/obd2_mcp.json').read_text(encoding='utf-8'))))
     errors.extend(car_problems(pages, json.loads((ROOT / '_data/cars.json').read_text(encoding='utf-8'))))
     for path in root.rglob('SKILL.*'):
         fail(path.relative_to(root).as_posix(), 'must not be published (see "exclude" in _config.yml)')
