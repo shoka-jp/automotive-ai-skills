@@ -14,6 +14,8 @@
 #            project's. project: the texts say that the cited pages name no early sign, so the sign is this project's too
 #   notices  only if the sign is not about all campaign_ids: the numbers that it is about, or [] if it is about none of them
 #   codes    only if not all cars of the entry have the sign: their model codes
+#   years    only if the sign is about fewer build years than the notice, as with two faults under one number: the first and the last one, which
+#            both texts name. A year too many is better than a hidden recall, and the builder stops when a sign is left without any car
 #   only     another limit, such as "with four-wheel drive"
 schema_version: 1
 entries:
@@ -2035,7 +2037,17 @@ entries:
         en: "If the engine stops on the road: hazard lights on, roll to the safest place, everyone out of the traffic, call roadside assistance. Have an open recall 3248 or 3476 done before you drive on."
         ja: 路上でエンジンが止まったら、ハザードランプをつけて一番安全な場所に止め、全員が車の流れから離れて、ロードサービスを呼んでください。未実施のリコール3248・3476は、乗る前に修理を受けてください。
       from: notice
-      notices: ['3248', '3476']
+      notices: ['3476']
+      codes: [NC26, FNC26]
+    # The same words once more for 3248, so that both stand under one sign: in 3476 the pump is only that of the cars with four-wheel drive.
+    - lights: [unnamed]
+      other:
+      - {en: the engine runs badly or stops in severe cold, ja: 厳しい寒さでエンジンが不調になる、止まる}
+      now:
+        en: "If the engine stops on the road: hazard lights on, roll to the safest place, everyone out of the traffic, call roadside assistance. Have an open recall 3248 or 3476 done before you drive on."
+        ja: 路上でエンジンが止まったら、ハザードランプをつけて一番安全な場所に止め、全員が車の流れから離れて、ロードサービスを呼んでください。未実施のリコール3248・3476は、乗る前に修理を受けてください。
+      from: notice
+      notices: ['3248']
   - id: honda-rear-seat-belt-retractor
     title: Honda Step WGN, Fit, Vezel and Civic built in August and September 2019 — rear seat belt recall (belt may not lock)
     make: Honda
@@ -2368,6 +2380,7 @@ entries:
         en: Do not drive the car until a dealer has repaired the seat.
         ja: 販売店が座席を直すまで、車を走らせないでください。
       from: notice
+      years: [2017, 2018]
     - other:
       - {en: the engine stalls on the road, ja: 路上でエンストする}
       now:

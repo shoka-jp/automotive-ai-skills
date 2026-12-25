@@ -9,7 +9,7 @@ from data/warning-lights.yaml.
 import re
 
 BOTH = {'en': str, 'ja': str}
-SIGN = {'lights?': [str], 'other?': [BOTH], 'now': BOTH, 'from': str, 'notices?': list, 'codes?': [str], 'only?': BOTH}
+SIGN = {'lights?': [str], 'other?': [BOTH], 'now': BOTH, 'from': str, 'notices?': list, 'codes?': [str], 'years?': [int], 'only?': BOTH}
 # Who names the sign, and who says what to do now. The page says so behind the advice and behind the notice.
 #   maker    the maker's pages name the sign and say what to do
 #   notice   the cited pages name the sign, or the failure itself; what to do is this project's advice
@@ -77,10 +77,14 @@ def check(key, row, texts, lights, codes):
             assert notice in listed, f'{place}: notices has {notice}, which is not in campaign_ids'
         for code in sign.get('codes', []):
             assert code in codes, f'{place}: codes has {code}, but no car with this entry has it'
+        years = sign.get('years', [])
+        assert not years or len(years) == 2 and years[0] <= years[1], f'{place}: years has the first and the last build year, not {years}'
         for lang, text in texts.items():
             name = row['files'][lang]
             for light in sign.get('lights', []):
                 assert names_light(known[light], section[lang], lang), f'{place}: {name} does not name {light} in the section "{SECTION[lang]}" ({", ".join(spellings(known[light], lang))})'
+            for year in years:
+                assert re.search(rf'(?<!\d){year}(?!\d)', text), f'{place}: years has {year}, which {name} does not name'
             for words in [*sign.get('other', []), *([sign['only']] if 'only' in sign else [])]:
                 lost = missing_words(words[lang], text, lang)
                 assert not lost, f"{place}: “{words[lang]}” is not in the words of {name}, which does not have {', '.join(lost)}"
@@ -106,10 +110,10 @@ def check(key, row, texts, lights, codes):
 
 
 def for_page(sign, lights):
-    """A sign as the page of a car shows it: the lights first, by their names. `notices` and `codes` say for which cars it stands there."""
+    """A sign as the page of a car shows it: the lights first, by their names. `notices`, `codes` and `years` say for which cars it stands there."""
     known = {light['id']: light for light in lights}
 
     def words(lang):
         names = [{'light': light, 'name': known[light]['name'][lang], **({'hint': known[light]['hint'][lang]} if 'hint' in known[light] else {})} for light in sign.get('lights', [])]
         return {'names': [*names, *({'name': other[lang]} for other in sign.get('other', []))], 'now': sign['now'][lang], **({'only': sign['only'][lang]} if 'only' in sign else {})}
-    return {**{field: sign[field] for field in ('notices', 'codes') if field in sign}, 'from': sign['from'], 'en': words('en'), 'ja': words('ja')}
+    return {**{field: sign[field] for field in ('notices', 'codes', 'years') if field in sign}, 'from': sign['from'], 'en': words('en'), 'ja': words('ja')}

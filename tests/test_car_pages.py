@@ -292,6 +292,14 @@ class Signs(unittest.TestCase):
             (1, ['9002'], [{'codes': ['BB1'], 'years': [[2015, 2016]], 'version': 'hybrid'}])], '9001 has no row for BB1')
         # The other car has only 9003, so the sign of 9001 is not on its page.
         self.assertEqual([(item['sign'], item['numbers']) for block in self.car('twin', **signs)['signs'] for item in block], [(2, ['9003']), (1, ['9003'])])
+        # Two faults can share one number, and only one of them is about the later cars: each code keeps the years that are left for it, or goes.
+        def left(*years, **more):
+            return [(item['numbers'], [(row['codes'], row['years']) for row in item['rows']]) for block in self.car(several=[{'other': [NOISE], 'years': list(years), **more}])['signs'] for item in block]
+        self.assertEqual(left(2015, 2020), [(['9002'], [(['AA1', 'AA2', 'BB1'], [[2015, 2016]])])], '9001 ends in 2012')
+        self.assertEqual(left(2009, 2012), [(['9002', '9001'], [(['AA1'], [[2010, 2012]]), (['AA2'], [[2012, 2012]])])])
+        with self.assertRaisesRegex(AssertionError, '^several: signs 1 is on the page of no car: '):
+            left(2017, 2018)  # years that a text names for something else would hide the sign everywhere
+        self.assertEqual(left(2015, 2015, codes=['BB1']), [(['9002'], [(['BB1'], [[2015, 2015]])])])
 
     def test_references_with_the_same_sign_and_the_same_advice_stand_together(self):
         sign = {'lights': ['charge'], 'other': [NOISE]}
@@ -492,20 +500,20 @@ class BuiltSite(unittest.TestCase):
         base, self.html = '/automotive-ai-skills', {}
         def links(urls):
             return ''.join(f'<a href="{url.replace("&", "&amp;")}">x</a>' for url in urls)
-        def signs(car, lang):
+        def signs(car, lang, checklist):
             parts = []
             for block in car['signs']:
                 sign = self.data['entries'][block[0]['entry']]['signs'][block[0]['sign']][lang]
                 parts.append(f"<h3>{', '.join(name['name'].capitalize() for name in sign['names'])}</h3><p>{sign['now']}</p>"
                              + ''.join(('<p>Not on this page' if 'elsewhere' in item else f'<p><a href="#{item["entry"]}">{item["numbers"]}</a>') + f': {[row["codes"] for row in item["rows"]]}</p>' for item in block))
-            return (f'<p><a href="#signs"><b>?</b> {car["line"][lang]}</a></p>' if parts else '') + f'<section class="x" id="signs">{"".join(parts) or "None."}</section>'
+            return (f'<p><a href="#signs"><b>?</b> {car["line"][lang]}</a></p>' if parts else '') + f'<section class="x" id="signs">{"".join(parts) + links([checklist]) if parts else "None."}</section>'
         for lang, suffix, index in (('en', '', 'cars/index.html'), ('ja', '.ja', 'cars/README.ja.html')):
             urls = [f'{base}/cars/{key}{suffix}.html' for key in self.data['cars']]
             self.html[index] = links(validate_site.ORIGIN + url for url in urls)
             self.html.setdefault('index.html', links(urls))
             for key, car in self.data['cars'].items():
                 builder, codes = f'{base}/tools/vehicle-brief{suffix}.html?vehicle={key}&task=buy&market=Japan', [code for row in car['codes'] for code in row['codes']]
-                self.html[f'cars/{key}{suffix}.html'] = signs(car, lang) + ' '.join(n for item in car['items'] for n in numbers(item)) + links(
+                self.html[f'cars/{key}{suffix}.html'] = signs(car, lang, builder.replace('task=buy', 'task=symptom')) + ' '.join(n for item in car['items'] for n in numbers(item)) + links(
                     [base + self.data['entries'][item['entry']][lang]['url'] for item in car['items']]
                     + [self.data['official'] + code for code in codes]
                     + [builder] + [f'{builder}#code={code}' for code in codes if len(set(codes)) > 1])
@@ -542,6 +550,22 @@ class BuiltSite(unittest.TestCase):
             self.assertRegex(found, f'^cars/one-a.ja.html: .*{expected}')
         [found] = self.problems(**{'cars/two.html': self.html['cars/two.html'] + '<a href="#signs">A noise</a>'})
         self.assertRegex(found, '^cars/two.html: a line at the top leads to signs')
+
+    def test_one_link_below_the_signs_leads_to_the_checklist_for_a_symptom(self):
+        page, other = self.html['cars/one-a.ja.html'], self.html['cars/two.html']
+        link = '<a href="/automotive-ai-skills/tools/vehicle-brief.ja.html?vehicle=one-a&amp;task=symptom&amp;market=Japan">x</a>'
+        self.assertIn(link + '</section>', page)
+        for name, text in (
+                ('missing', page.replace(link, '')), ('twice', page.replace(link, link * 2)), ('above a sign', page.replace(link, '').replace('<h3>', link + '<h3>', 1)),
+                ('outside', page.replace(link, '') + link), ('another car', page.replace(link, link.replace('one-a', 'twin'))), ('another goal', page.replace('task=symptom', 'task=recall')),
+                ('another language', page.replace(link, link.replace('.ja.html', '.html')))):
+            with self.subTest(name):
+                [found] = self.problems(**{'cars/one-a.ja.html': text})
+                self.assertEqual(found, 'cars/one-a.ja.html: one link to the checklist for a symptom has to stand below the signs, and none where there is no sign')
+        # A page without a sign has nothing to put in order.
+        self.assertNotIn('task=symptom', other)
+        [found] = self.problems(**{'cars/two.html': other.replace('None.', 'None.' + link.replace('one-a', 'two').replace('.ja.html', '.html'))})
+        self.assertRegex(found, '^cars/two.html: one link to the checklist')
 
     def test_a_link_that_opens_the_builder_with_a_car_names_the_market(self):
         # Without the market the checklist attaches nothing, and the reader sees an empty one.

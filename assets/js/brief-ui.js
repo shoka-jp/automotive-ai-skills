@@ -223,7 +223,7 @@ function danger({ stop, guide }) {
   call.href = 'tel:119';
   what.append(element('strong', stop.call));
   now.append(before, ...(after ? [call, after] : []));
-  box.append(what, now, ...(guide ? [link(stop.whom + ' →', '../' + guide.path)] : []));
+  box.append(what, now, ...(stop.others ? [element('p', stop.others)] : []), ...(guide ? [link(stop.whom + ' →', '../' + guide.path)] : []));
 }
 
 // The signs that can go with a recall, as on the page of the car: what to do now, and only then which notice it can be. Its link leads to the full entry.

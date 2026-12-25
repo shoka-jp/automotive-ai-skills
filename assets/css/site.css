@@ -625,6 +625,7 @@ a:hover { color: var(--blue-deep); }
 .car-signs p a, .car-steps a[href="#notices"] { display: inline; } /* a quotation mark, a colon or a full stop stays beside it */
 .car-signs .car-points { margin: 0.9rem 0 0; padding: 0.4rem 0 0 1.1rem; border-top: 1px solid var(--rule); list-style: disc; }
 .car-signs .car-points li { margin: 0.4rem 0 0; padding: 0; border: 0; }
+.car-signs .car-symptom a { display: inline-block; padding: 0.5rem 0; font-weight: 600; } /* large enough for a finger */
 .doc .car-signs .car-say { padding-left: 0.7rem; border-left: 3px solid var(--blue); font-size: 1rem; font-weight: 700; color: var(--ink); }
 /* One line for each model code: the checklist for it and the ministry's list. */
 .car-codes li { margin: 0.6rem 0 0; }
@@ -645,7 +646,7 @@ a:hover { color: var(--blue-deep); }
 @media print {
   :root { --paper: #fff; --paper-raised: #fff; }
   body { transition: none; } /* otherwise the paper can get the dark theme on its way out */
-  .shell-header, .docbar .doc-tag, .docbar .doc-langs, .doc .btn, .landing .btn, .car-strange, .shell-footer { display: none; }
+  .shell-header, .docbar .doc-tag, .docbar .doc-langs, .doc .btn, .landing .btn, .car-strange, .car-symptom, .shell-footer { display: none; }
   .docbar { border: 0; }
   .docbar .doc-path::before { content: "https://shoka-jp.github.io/automotive-ai-skills"; }
   .doc { max-width: none; padding-top: 0.5rem; }

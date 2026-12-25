@@ -182,10 +182,11 @@ def sign_blocks(items, signs, versions):
 
     def about(group, sign):
         """The rows of a group of notices that the sign is about."""
-        wanted, codes = sign.get('notices'), sign.get('codes')
+        wanted, codes, (begin, end) = sign.get('notices'), sign.get('codes'), sign.get('years', (0, 9999))
         if wanted and not any(notice['id'] in wanted for notice in group['notices']):
             return []
-        return [{'code': code, 'years': years} for row in group['rows'] for code in row['codes'] if not codes or code in codes for years in row['years']]
+        return [{'code': code, 'years': [max(first, begin), min(last, end)]} for row in group['rows'] for code in row['codes'] if not codes or code in codes
+                for first, last in row['years'] if first <= end and last >= begin]
     for item in items:
         for place, sign in enumerate(signs['entries'].get(item['entry'], [])):
             groups = [group for group in item['groups'] if about(group, sign)]
@@ -280,6 +281,11 @@ def car_data(bundle):
             'related': family + same_car,
             'checked': ends(entries[item['entry']]['last_verified'] for item in items),
         }
+    # The notices, codes and years of a sign can each be right and leave no car together. Then a danger would be gone from every page without a word.
+    placed = {(item['entry'], item['sign']) for car in cars.values() for block in car['signs'] for item in block}
+    for key, own in signs['entries'].items():
+        for place, sign in enumerate(own):
+            assert (key, place) in placed or sign.get('notices') == [], f'{key}: signs {place + 1} is on the page of no car: its notices, codes and years together leave none'
     used = {}
     for key, entry in entries.items():
         used[key] = {'kind': entry['evidence_type'], 'on': [p['id'] for p in profiles if key in p['entry_ids']],

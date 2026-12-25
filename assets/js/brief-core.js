@@ -304,7 +304,7 @@ export const messages = {
     'do-not-drive': 'Do not drive, not even to the workshop. Call.',
     'right-now': 'If there is smoke or a smell right now: engine off, everybody away from the car, no flames. Smoke, fire or leaking fuel: call ',
     fire: '119 in Japan.', 'fire-abroad': 'the fire service.',
-    whom: 'Whom to call in Japan, and what to ask',
+    whom: 'Whom to call in Japan, and what to ask', 'whom-abroad': 'Otherwise, call the road service of your car insurance first.',
     signs: 'Signs that can go with a recall of this car',
     'signs-first': 'If something under “When not to drive” above fits, that comes first: do not drive, even where the advice below is milder.',
     'no-signs': 'We know of no recall of this car with a sign that one can notice, but that does not mean that there is none.',
@@ -353,7 +353,7 @@ export const messages = {
     'do-not-drive': '工場までも運転しないで、電話してください。',
     'right-now': '煙やにおいが今もあるときは、エンジンを切り、全員が車から離れます。火を近づけないでください。煙や火、燃料の漏れは',
     fire: '119番です。', 'fire-abroad': '消防に通報してください。',
-    whom: '電話する順番と、聞くこと',
+    whom: '電話する順番と、聞くこと', 'whom-abroad': 'それ以外は、まず自動車保険のロードサービスに電話してください。',
     signs: 'この車のリコールなどで出ることがある症状',
     'signs-first': '上の「運転してはいけないとき」に当てはまれば、下の「今すること」より、そちらが優先です。運転しないでください。',
     'no-signs': 'この車で、気づける症状のあるリコールは確認できていませんが、リコールがないという意味ではありません。',
@@ -476,8 +476,11 @@ function signsOf(data, { profile, references }, code, year, lang) {
     const entry = references.find(reference => reference.id === id), notices = entry?.notices.filter(notice => numbers.includes(notice.id)) ?? [];
     if (!entry || (numbers.length && !notices.length)) return [];
     // The page has the years of all its numbers together. Of a few of them only their own ones count, with the year after the last one as in matching().
-    const each = notices.flatMap(notice => profile.notice_windows?.[id]?.[notice.id] ?? []), codes = rows.flatMap(row => row.codes);
-    const built = (each.length ? each : profile.entry_windows?.[id] ?? profile.variants).filter(row => codes.includes(row.code) && (!code || row.code === code) && (!year || (year >= row.years[0] && year <= row.years[1] + 1)));
+    // A sign can be about fewer years than its notice. Then the page has only these.
+    const each = notices.flatMap(notice => profile.notice_windows?.[id]?.[notice.id] ?? []), shown = rows.flatMap(row => row.codes.flatMap(code => row.years.map(years => ({ code, years }))));
+    const within = row => shown.filter(({ code }) => code === row.code).map(({ years: [first, last] }) => ({ ...row, years: [Math.max(first, row.years[0]), Math.min(last, row.years[1])] }));
+    const built = (each.length ? each : profile.entry_windows?.[id] ?? profile.variants).flatMap(within)
+      .filter(({ code: name, years: [first, last] }) => first <= last && (!code || name === code) && (!year || (year >= first && year <= last + 1)));
     if (!built.length) return [];
     const { title, path } = entry.localized[lang], event = whatHappens(title), { from, [lang]: { only } } = data.signs.entries[id][sign];
     // What can happen stands in brackets at the end of the title. A notice that names no early sign says so.
@@ -558,7 +561,8 @@ export function makeBrief(data, input, options = {}) {
   // An owner has the chassis number, and the maker's lookup answers for this one car. The page of the car has the ministry's list for each code.
   const official = abroad || (owner && result.profile) ? null : recallLists(result, input);
   const colon = ja ? '：' : ': ';
-  const stop = owner ? { title: say.danger, signs: say.dangers, call: say['do-not-drive'], now: say['right-now'] + say[abroad ? 'fire-abroad' : 'fire'], whom: guide ? say.whom : null } : null;
+  // The page that says whom to call is for Japan. Elsewhere one sentence says it, below the one on smoke and fire: there the fire service comes first.
+  const stop = owner ? { title: say.danger, signs: say.dangers, call: say['do-not-drive'], now: say['right-now'] + say[abroad ? 'fire-abroad' : 'fire'], whom: guide ? say.whom : null, others: abroad ? say['whom-abroad'] : null } : null;
   const signs = owner ? signsOf(data, result, selectedCode(result.profile, input), Number(input.year) || null, lang) : [];
   // Before anybody pays: ask a dealer, because only a recall is free. A sign is no proof, and no sign is no all-clear.
   const signWords = data.signs?.texts[lang];
@@ -567,7 +571,7 @@ export function makeBrief(data, input, options = {}) {
   const card = owner && !abroad ? { label: say.card, path: `tools/symptom-card${ja ? '.ja' : ''}.html` } : null;
   // An owner is told to call, also with a car that still goes. So the link says that it has whom to call, and not “Car broke down?”.
   const guideLine = guide ? [`${stop?.whom ?? guide.title}: ${SITE}${guide.path}`] : [];
-  const danger = stop ? ['', `## ${stop.title}`, `- ${stop.signs}${colon}${stop.call}`, `- ${stop.now}`, ...(guide ? [''] : []), ...guideLine] : [];
+  const danger = stop ? ['', `## ${stop.title}`, `- ${stop.signs}${colon}${stop.call}`, `- ${stop.now}`, ...(stop.others ? [`- ${stop.others}`] : []), ...(guide ? [''] : []), ...guideLine] : [];
   const signList = signNotes.length ? ['', `## ${say.signs}`, ...(signs.length ? [say['signs-first']] : []), ...signs.flatMap(({ title, japanese, now, source, notices }) => [`- ${title}`, ...(japanese ? [`  ${japanese}`] : []),
     `  ${signWords.now}${colon}${now}${ja ? `（${source}）` : ` (${source})`}`, ...notices.map(({ label, about }) => `  ${label}${colon}${about}`)]), ...(signs.length ? [''] : []), ...signNotes] : [];
   const checklist = [

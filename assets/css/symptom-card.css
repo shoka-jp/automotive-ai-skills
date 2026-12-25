@@ -138,16 +138,16 @@ html:not(.js) :is(.jumps, #steps, #result) { display: none; }
 
   #paper p, #paper h2 { margin: 0; }
   #paper h2 { font-size: 1.1rem; }
-  .sheet { font-size: 0.8125rem; line-height: 1.42; }
-  :root:lang(en) .sheet { font-size: 0.6875rem; line-height: 1.28; }
+  .sheet { font-size: 0.8125rem; line-height: 1.3; }
+  :root:lang(en) .sheet { font-size: 0.6875rem; line-height: 1.2; }
   .sheet small { font-size: inherit; line-height: inherit; }
-  .sheet > p { padding: 0.25rem 0; }
-  .sheet .line { display: flex; align-items: flex-end; gap: 0.5rem; height: 1.7rem; }
+  .sheet > p { padding: 0.15rem 0; }
+  .sheet .line { display: flex; align-items: flex-end; gap: 0.5rem; height: 1.45rem; } /* 6 mm for a pen, as in a notebook */
   .sheet .line > i { flex: 1; height: 0; border-bottom: 1px solid #000; }
   #paper .date { width: 12rem; height: 1.6rem; margin: -1.6rem 0 0.4rem auto; padding: 0; }
-  .sheet .star { padding: 0.3rem 0.6rem; border-color: #000; }
-  .columns { columns: 3; column-gap: 1.2rem; padding-top: 0.6rem; }
-  .block { break-inside: avoid; padding-bottom: 0.35rem; }
+  .sheet .star { padding: 0.2rem 0.6rem; border-color: #000; }
+  .columns { columns: 3; column-gap: 0.9rem; padding-top: 0.3rem; }
+  .block { break-inside: avoid; padding-bottom: 0.25rem; }
   .sheet ul { margin: 0; gap: 0 1rem; }
   .sheet ul:not(.row) { display: block; }
 }

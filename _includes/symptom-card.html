@@ -107,7 +107,8 @@ comes into a place that it knows. {%- endcomment %}
     <p class="filled-only"><button id="clear" class="btn" type="button" data-sure="{{ t.sure }}">{{ t.clear }}</button></p>
   </section>
 
-  {%- comment -%} On paper the English page has both languages, too: the owner reads one of them and the workshop the other. {%- endcomment %}
+  {%- comment -%} On paper the English page has both languages, too: the owner reads one of them and the workshop the other. A hint is
+  only for whoever ticks the answers, so it stands in the language of the page alone. {%- endcomment %}
   <section id="paper" aria-labelledby="paper-title">
     <p class="note">{{ t.not_working }}</p>
     <h2 id="paper-title">{{ words.paper.title.ja }}{% if lang == 'en' %} <span lang="en">{{ words.paper.title.en }}</span>{% endif %}</h2>
@@ -128,15 +129,15 @@ comes into a place that it knows. {%- endcomment %}
           {%- else %}
           <p><strong>{{ step.ask.ja }}</strong>{% if lang == 'en' %} <span lang="en">{{ step.ask.en }}</span>{% endif %}</p>
           {%- if step.hint %}
-          <p><small>{{ step.hint.ja }}{% if lang == 'en' %} <span lang="en">{{ step.hint.en }}</span>{% endif %}</small></p>
+          <p><small lang="{{ lang }}">{{ step.hint[lang] }}</small></p>
           {%- endif %}
           {%- if step.star %}
           <p><small>{{ step.star.ja }}{% if lang == 'en' %} <span lang="en">{{ step.star.en }}</span>{% endif %}</small></p>
           {%- endif %}{% endif %}
           <ul{% if part.short or part.wide %} class="row"{% endif %}>
-            {%- for option in part.options %}{% unless option.unknown %}
+            {%- for option in part.options %}
             <li><i></i><span>{{ option.ja }}{% if option.danger %}★{% endif %}{% if lang == 'en' %} <span lang="en">{{ option.en }}</span>{% endif %}</span></li>
-            {%- endunless %}{% endfor %}
+            {%- endfor %}
           </ul>
         </div>
         {%- endfor %}{% endfor %}

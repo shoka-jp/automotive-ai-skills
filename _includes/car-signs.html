@@ -64,6 +64,7 @@ then which recall it can be, for which codes and build years. Use: {% include ca
 <li>{{ s.signless | replace: 'NUMBERS', numbers }}</li>
 {%- endif %}
 </ul>
+<p class="car-symptom"><a href="{{ include.t.builder | relative_url }}?vehicle={{ page.car }}&amp;task=symptom&amp;market=Japan">{{ s.checklist }}&nbsp;→</a></p>
 {%- else %}
 <p>{{ s.none }}</p>
 {%- endif %}
