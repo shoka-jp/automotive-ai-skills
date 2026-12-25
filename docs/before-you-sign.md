@@ -6,7 +6,7 @@ description: Short questions to read out before you buy a used car in Japan or s
 
 **English** | [日本語](./before-you-sign.ja.md)
 
-Before you sign or pay, read out the questions in bold. Have the answers written into the order form (注文書) or the contract, and take a copy. If something cannot be written down, do not decide today.
+Before you sign or pay, read out the questions in bold. Have the answers written into the order form (注文書) or the contract, and take a copy. If the dealer does not want to write something down, do not decide today.
 
 This is a reminder, not legal advice. Show a dealer in Japan the [Japanese page](./before-you-sign.ja.md): same questions, same numbers. [Selling to a dealer](#selling-to-a-dealer) · [Trouble already](#trouble-already)
 
@@ -23,7 +23,7 @@ This is a reminder, not legal advice. Show a dealer in Japan the [Japanese page]
 
 ## Selling to a dealer
 
-Ask before you say yes, also on the phone or online. Get the answers on paper or by email.
+Ask before you say yes, also on the phone or online. On the phone, say “Please send me the terms on paper or by email. I will answer when I have read them”, and hang up.
 
 1. **If I say yes, is it a contract already?**<br>On paper: “The contract begins when …”
 2. **What does it cost to cancel after that?**<br>On paper: “Cancellation fee ¥…”
@@ -34,17 +34,17 @@ Ask before you say yes, also on the phone or online. Get the answers on paper or
 ## Trouble already
 
 1. **Keep the papers and messages:** order form, contract, receipt, emails and chats. After a phone call, note the time, the person and what was said.
-2. **Call [188](tel:188),** the consumer hotline in Japan ([LIMO](https://limo.media/articles/-/149651?page=1)). Do it before you pay more or sign another paper.
+2. **Call [188](tel:188),** the consumer hotline in Japan ([source: LIMO](https://limo.media/articles/-/149651?page=1)). Do it before you pay more or sign another paper.
 
-Whether you can cancel after signing, and what it costs, depends on the contract ([LIMO](https://limo.media/articles/-/147067?page=2)). You can ask the dealer: “Where does the contract say so?” and “How was this sum worked out?”
+Whether you can still cancel, and what it costs, differs from case to case, and this page cannot tell. You can ask the dealer: “Where does the contract say so?” and “How was this sum worked out?”
 
 ## Why in writing
 
 If it is on paper, you and the dealer can both look it up later. These are consultations from Japan (the pages are in Japanese):
 
-- **Used cars:** 9,034 consultations in fiscal 2023, 7,059 in 2024 and 8,642 in 2025. They name trouble with cancelling a purchase, with the quality of the car after buying and, when selling to a dealer, with pushy contracts and a price that is cut after the purchase ([National Consumer Affairs Center](https://www.kokusen.go.jp/soudan_topics/data/ucar.html), updated 2026-07-31).
+- **Used cars:** 9,034 consultations in fiscal 2023, 7,059 in 2024 and 8,642 in 2025. They name trouble with cancelling a purchase, with the quality of the car after buying and, when selling to a dealer, with pushy contracts and a price that is cut after the sale ([National Consumer Affairs Center](https://www.kokusen.go.jp/soudan_topics/data/ucar.html), updated 2026-07-31).
 - **Share of all cars:** 3,587 of 5,658 consultations about four-wheel vehicles in fiscal 2025 were about used cars ([fair-trade council for car sellers, PDF](https://www.aftc.or.jp/content/files/am/aftc_report_pdf/2025_data.pdf)).
-- **A buyer** filled in the order form, paid 10,000 yen, cancelled on the same day and was asked for 30% of the price ([Saitama prefecture](https://www.pref.saitama.lg.jp/b0304/shohisoudan/jirei/ryoko_norimono/20200325.html), 2026-02-25).
+- **A buyer** filled in the order form, paid 10,000 yen, cancelled on the same day and was asked for 30% of the price ([Saitama prefecture](https://www.pref.saitama.lg.jp/b0304/shohisoudan/jirei/ryoko_norimono/20200325.html), as of 2026-02-25).
 - **A seller** in their 80s agreed by phone to sell for 80,000 yen. The next day they changed their mind and were asked for a cancellation fee of several tens of thousands of yen. They had not understood that this was a contract ([National Consumer Affairs Center](https://www.kokusen.go.jp/mimamori/mj_mailmag/mj-shinsen556.html), 2026-11-05).
 
 To check the car itself, [make a checklist](../tools/vehicle-brief.html) and use the [recall lookup of its maker](./recall-lookups.md).
