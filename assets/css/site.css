@@ -240,6 +240,9 @@ a:hover { color: var(--blue-deep); }
 .doc h3 { font-size: 1.15rem; margin: 1.8rem 0 0.5rem; }
 .doc p, .doc li { color: var(--ink-soft); }
 .doc li::marker { color: var(--orange); }
+/* A question in bold, and below it the sentence for the paper (docs/before-you-sign.md): one can tell the points apart. */
+.doc ol:has(> li > strong + br) { padding-left: 1.6rem; }
+.doc li:has(> strong + br) { margin-bottom: 0.6rem; }
 .doc strong { color: var(--ink); }
 .doc blockquote {
   margin: 1.2rem 0;

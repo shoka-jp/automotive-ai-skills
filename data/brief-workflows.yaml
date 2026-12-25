@@ -2,6 +2,7 @@ schema_version: 1
 workflows:
 - id: buy
   skill: used-car-inspector
+  guide: docs/before-you-sign
   label:
     en: Buy a used car
     ja: 中古車を買う
@@ -14,12 +15,14 @@ workflows:
     - Which service, repair and ownership records can the seller show for this exact vehicle?
     - Is any warning light on? Any noise, smell or symptom? Which claims about mileage, accident history and condition have supporting records, and which remain unknown?
     - Can an independent professional inspect the vehicle before purchase, and document any findings and unresolved items?
-    - What is included in the written total price, warranty and sale conditions? Which charges or terms still need clarification?
+    - Before you sign, does the order form or contract state the total price, what is repaired by when, the handover date, and the warranty with its period, distance, parts and who pays?
+    - If you sign, is it a contract already? What does it cost to cancel after that? Have the sum written down, and also whether a deposit is paid back and every promise that was only spoken.
     ja:
     - この車両の整備・修理・所有履歴について、売主が提示できる記録はありますか？
     - 警告灯は点いていませんか？気になる音・臭い・症状はありますか？走行距離・事故歴・状態の説明のうち、記録で裏付けられる点と、未確認の点はどれですか？
     - 購入前に第三者の専門家へ点検を依頼し、指摘事項と未確認事項を記録できますか？
-    - 書面の支払総額・保証・売買条件には何が含まれ、確認が必要な費用や条件はどれですか？
+    - サインの前に確かめます。支払総額、直すところと期限、納車日、保証（期間・距離・部品・修理代を払う人）は、注文書か契約書に書いてありますか？
+    - サインしたら、もう契約ですか？その後にやめると、いくらかかりますか？その金額、申込金が戻るかどうか、口で聞いた約束も書いてもらってください。
 - id: symptom
   skill: vehicle-troubleshooting
   label:
@@ -104,21 +107,25 @@ workflows:
     - 承諾済み・提案のみ・実施済みの作業はどれですか？判断の前に、未解決の作業範囲と安全上の疑問を工場に確認してください。
 - id: sell
   skill: used-car-listing-assistant
+  guide: docs/before-you-sign
   label:
-    en: Prepare an honest listing
-    ja: 販売説明を作る
+    en: Sell a car (honest listing)
+    ja: 車を売る（販売説明を作る）
   request:
     en: Draft a listing outline from documented specifications and condition. Separate evidence-backed claims, reported
-      history, and unknowns; identify disclosures and price components to verify for the market.
-    ja: 裏付けのある仕様と状態から販売説明の下書きを作成してください。根拠のある事実、申告された履歴、不明点を分け、売る国に応じて確認すべき開示事項と価格内訳を整理してください。
+      history, and unknowns; identify disclosures and price components to verify for the market. If the concern is
+      about selling to a dealer, do not draft a listing, but list what to ask before saying yes.
+    ja: 裏付けのある仕様と状態から販売説明の下書きを作成してください。根拠のある事実、申告された履歴、不明点を分け、売る国に応じて確認すべき開示事項と価格内訳を整理してください。店に売る相談なら、下書きの代わりに、「売ります」と答える前に聞くことを挙げてください。
   checks:
     en:
     - Which documents support the advertised specification, mileage and equipment? Separate documented facts from reported history and unknowns.
     - Which known defects, repairs and unresolved condition questions need to be disclosed? Do not infer accident history from photos alone.
     - What are the vehicle price, required charges and genuinely optional items? Is any part of the payable total still unknown?
     - Does each claim match its evidence and the current local listing requirements? Remove private owner details from public material before publishing separately.
+    - Selling to a dealer? Ask before you say yes, also on the phone or online. Is a yes a contract already? What does it cost to cancel? Can the price still go down? When is the money paid? Who registers the new owner, and by when? Get the answers in writing.
     ja:
     - 掲載する仕様・走行距離・装備を裏付ける資料はありますか？記録で確認できる事実・申告された履歴・不明点を分けてください。
     - 開示すべき既知の不具合・修理・未確認の状態は何ですか？写真だけで事故歴を判断しないでください。
     - 車両価格・必要な費用・任意の項目はそれぞれ何ですか？支払総額に未確定の費用は残っていますか？
     - 説明は根拠と現地の最新の掲載条件に合っていますか？公開資料から所有者の個人情報を除き、掲載は別途確認して行ってください。
+    - 店に売るときは、電話やネットでも、「売ります」と答える前に聞きます。答えたら、もう契約ですか？やめるといくらかかりますか？後から減額はありますか？お金はいつ入りますか？名義変更は誰が、いつまでにしますか？答えは書面でもらってください。

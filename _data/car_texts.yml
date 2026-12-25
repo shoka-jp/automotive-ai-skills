@@ -8,7 +8,8 @@
 # finished repair in the lookup that the page links, SINCE the month since which the lookup shows this word, over_two_weeks or
 # about_two_weeks how long that can take. look_numbers introduces the numbers of the notices on the page, numbers in _data/cars.json (English:
 # look_number for a single one); if there are more than six, look stands there instead. differ follows if they are for different codes or
-# years. On the English pages the sentences for the seller (*_say) are in Japanese, to be shown on the phone.
+# years. On the English pages the sentences for the seller (*_say) are in Japanese, to be shown on the phone. paper leads from the last step to
+# docs/before-you-sign*.md.
 en:
   index: Recalls by car
   index_url: /cars/
@@ -65,6 +66,9 @@ en:
     open: If nothing shows that a repair is done, call the nearest MAKER dealer.
     open_text: "The repair is free (some cars are not affected). If you are buying, ask the seller to have it done first:"
     open_say: 引き渡しの前に、リコールの修理を済ませてもらえますか。
+    paper_text: Have this promise written down.
+    paper: What to get in writing before you sign
+    paper_url: /docs/before-you-sign.html
   brief: Make a checklist for this car
   official: List of Japan's transport ministry
   official_text: "Choose the model code (<span lang=\"ja\">型式</span>) on the registration certificate (<span lang=\"ja\">車検証</span>). The list is in Japanese and shows 0 件 (0 results) until its rows appear. Other cars are mixed in: check the model name, also on the next pages. A notice can stand there under the name of a sister model only. Recent notices can be missing."
@@ -132,6 +136,9 @@ ja:
     records_check: 「全部済んでいます」だけでは足りません。
     open: 済んだと確かめられない番号があれば、MAKERの販売店に電話する。
     open_text: 修理は無料です（対象外の車もあります）。買う前なら、引き渡しの前に売主に済ませてもらいます。
+    paper_text: その約束は紙に残します。
+    paper: サインの前に書いてもらうこと
+    paper_url: /docs/before-you-sign.ja.html
   brief: この車のチェックリストを作る
   official: 国土交通省の公式の一覧
   official_text: 車検証の型式を選んでください（表が出るまでは「0 件」と出ます）。別の車も混ざるので、通称名（車名）を確かめてください。兄弟車の名前だけで載ることもあります。次のページも見てください。最近の届出は載っていないことがあります。

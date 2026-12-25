@@ -43,7 +43,7 @@ FORMS = {
         'id': str, 'label': BOTH, 'aliases': [str], 'market': str, 'variants': [{**WINDOW, 'version?': str}], 'entry_ids': [str],
         'entry_windows?': dict, 'sisters?': [str], 'not?': [str]}]},
     'brief-workflows.yaml': {'schema_version': int, 'workflows': [{
-        'id': str, 'skill': str, 'label': BOTH, 'request': BOTH, 'checks': {'en': [str], 'ja': [str]}}]},
+        'id': str, 'skill': str, 'guide?': str, 'label': BOTH, 'request': BOTH, 'checks': {'en': [str], 'ja': [str]}}]},
 }
 NEEDS = {str: 'a text (in quotes if it looks like a number)', int: 'a whole number (without quotes)', bool: 'true or false', list: 'a list', dict: 'fields with names'}
 
@@ -178,6 +178,18 @@ def check_heading(heading, makers, name):
     assert '|' not in heading, f'{name}: the heading has a |, which would split its row in the tables'
 
 
+def guide(page, name):
+    """The title and the address of the guide of a goal, for the link below its questions."""
+    found = {}
+    for lang, suffix in (('en', ''), ('ja', '.ja')):
+        path = ROOT / f'{page}{suffix}.md'
+        assert path.is_file(), f'{name}: {page}{suffix}.md does not exist'
+        title = re.search(r'^# (.+)', path.read_text(encoding='utf-8'), re.M)
+        assert title, f'{page}{suffix}.md: the title is missing'
+        found[lang] = {'title': title[1], 'path': f'{page}{suffix}.html'}
+    return found
+
+
 def bundle_windows(profile):
     """In the bundle entry_windows stays a plain list for every reference, as its readers know it.
     For a reference with several notices this list covers all of them, and notice_windows has the
@@ -266,7 +278,7 @@ def build():
             assert (ROOT / 'skills' / workflow['skill'] / name).is_file(), f"{workflow['id']}: skills/{workflow['skill']}/{name} does not exist"
         assert len(workflow['checks']['en']) == len(workflow['checks']['ja']), f"{workflow['id']}: needs as many questions in Japanese as in English"
     bundle = {'schema_version': 1, 'library_entry_count': len(rows), 'former_ids': cars.get('former_ids') or {}, 'profiles': [bundle_windows(p) for p in profiles],
-              'workflows': workflows, 'recall_lookups': lookups, 'entries': entries}
+              'workflows': [{**w, 'guide': guide(w['guide'], w['id'])} if 'guide' in w else w for w in workflows], 'recall_lookups': lookups, 'entries': entries}
     # The list of the checklist tool has the makers in the same order as the list of the pages.
     return {**bundle, 'makers': build_car_pages.car_data(bundle)['makers']}
 

@@ -20,6 +20,7 @@ This skill supports sellers after vehicle information has been gathered. Build a
 - Produce a publication checklist with unresolved claims and required human review.
 - Distinguish a photographed odometer display from verified mileage history and a known-price subtotal from a confirmed payable total.
 - Revise all affected listing sections when new records or reported defects change the evidence, retaining the source and date.
+- For an owner who sells to a dealer: go through [what to ask before saying yes](../../docs/before-you-sign.md#selling-to-a-dealer), also on the phone or online, and what to get in writing.
 
 ## Example Prompts
 
@@ -60,6 +61,7 @@ For model-specific checks, follow [reference routing](../../docs/model-reference
 4. **Check the total.** Show vehicle price and stated required charges separately from genuinely optional items. Use stated tax treatment without double-counting. If a required charge is unknown, the final payable total remains unconfirmed. For Japan, verify current AFTC guidance and its applicability; do not assume one market's rules apply elsewhere.
 5. **Draft the listing.** Return a factual title, short description, specification/condition table, visible known-defect disclosures, price breakdown, photo checklist, and buyer FAQ. Avoid unsupported superlatives, urgency, certification, or warranty promises.
 6. **Review before publishing.** Cross-check every claim against its source and the current local/platform requirements. Remove private owner details and unnecessary document identifiers from public material. Preserve required public disclosures. Publishing remains a separate action requiring the seller's instruction.
+7. **Selling to a dealer instead.** Before the user says yes, also on the phone or online, offer the list [Selling to a dealer](https://shoka-jp.github.io/automotive-ai-skills/docs/before-you-sign.html#selling-to-a-dealer): when the contract begins, the cancellation fee as a sum, whether and when the price can still go down, when the money is paid, who registers the new owner, and when the proof comes. Ask what the paper or message says about cancelling, and do not judge what the law says. If there is trouble already, tell the user to keep the papers and messages and, in Japan, to call the consumer hotline 188 before paying anything.
 
 ### Revising claims when evidence changes
 
