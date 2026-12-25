@@ -185,8 +185,8 @@ try {
         await still(page);
         const before = await answer(page, danger).boundingBox();
         await tap(page, danger);
-        const { y } = await answer(page, danger).boundingBox();
-        assert.ok(Math.abs(y - before.y) <= 1, `${danger} moved from ${before.y} to ${y}`);
+        const { y } = await answer(page, danger).boundingBox(), free = (await box(page, '#danger')).end + 24;
+        assert.ok(Math.abs(y - Math.max(before.y, free)) <= 1, `${danger} moved from ${before.y} to ${y}, and the warning ends at ${free - 24}`);
         assert.ok(await page.evaluate(() => document.getElementById('danger').contains(document.elementFromPoint(innerWidth / 2, 6))), `${danger}: the warning is at the upper edge`);
         assert.deepEqual(await page.locator('#danger').evaluate(node => [node.querySelector('strong').textContent, decodeURI(node.querySelector('p:last-child a').getAttribute('href'))]), [DANGER[lang], CALLS[lang]]);
         const now = ['strange smoke', 'strange fuel'].includes(danger);
@@ -228,6 +228,15 @@ try {
       assert.ok(Math.abs((await field.boundingBox()).y - y) <= 1);
       await field.fill('');
       assert.equal(await page.locator('#danger').textContent(), '');
+      // Near the upper edge the warning would cover what was just tapped or is being written: there it goes to right below the warning.
+      for (const [node, act, undo] of [[answer(page, 'strange smoke'), node => node.tap(), node => node.tap()], [field, node => node.fill(lang === 'ja' ? '煙が出る' : 'there is smoke'), node => node.fill('')]]) {
+        await node.evaluate(node => scrollBy({ top: node.getBoundingClientRect().top - 60, behavior: 'instant' }));
+        await act(node);
+        const { y } = await node.boundingBox(), { end } = await box(page, '#danger');
+        assert.ok(end > 100 && y > end && y < end + 40, `${lang}: it stands at ${y} px, and the warning ends at ${end} px`);
+        await undo(node);
+        assert.equal(await page.locator('#danger').textContent(), '');
+      }
       // A second danger does not have it read out again. It goes away where the card says the same.
       await tap(page, 'strange brakes');
       await page.evaluate(() => { window.read = 0; new MutationObserver(() => { window.read += 1; }).observe(document.getElementById('danger'), { childList: true, subtree: true }); });
@@ -391,6 +400,16 @@ try {
       await tap(page, 'work other', 'strange fuel');
       assert.equal(await page.evaluate(() => scrollY), 0);
       assert.ok((await box(page, '#danger')).top === 0 && (await box(page, '#danger p')).end <= 422);
+      // Whoever takes smoke or fuel back, and has the brakes left, stays where they are.
+      const fuel = answer(page, 'strange fuel');
+      await tap(page, 'strange brakes');
+      await fuel.scrollIntoViewIfNeeded();
+      const { y } = await fuel.boundingBox();
+      await fuel.tap();
+      const { y: then } = await fuel.boundingBox();
+      assert.ok(Math.abs(then - y) <= 1 && await page.evaluate(() => scrollY) > 300, `it moved from ${y} to ${then}`);
+      assert.equal(await page.locator('#danger .now').count(), 0);
+      await tap(page, 'strange fuel', 'strange brakes');
       await jump(page, 1500);
       assert.ok((await box(page, '#danger')).end < 0);
       await page.selectOption('[name=car]', 'other');
@@ -433,7 +452,10 @@ try {
           for (let i = 0; i < 8; i += 1) {
             await keys.page.keyboard.press('Shift+Tab');
             await still(keys.page);
-            const { name, covered, edge } = await keys.page.evaluate(() => ({ name: document.activeElement.value, covered: document.getElementById('danger').getBoundingClientRect().bottom - document.activeElement.getBoundingClientRect().top, edge: getComputedStyle(document.activeElement.closest('.answers label') || document.activeElement).outlineStyle }));
+            const { name, covered, edge } = await keys.page.evaluate(() => {
+              const { value } = document.activeElement, button = document.activeElement.closest('.answers label') || document.activeElement;
+              return { name: value, covered: document.getElementById('danger').getBoundingClientRect().bottom - button.getBoundingClientRect().top + 4, edge: getComputedStyle(button).outlineStyle }; // 4: its ring
+            });
             assert.deepEqual([covered <= 0, edge], [true, 'solid'], `${lang} ${more} ${font}: ${name} is ${covered} px below the warning`);
           }
         });

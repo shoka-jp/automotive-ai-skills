@@ -42,18 +42,19 @@ function start({ makeCard, cardText }) {
     $('copied').value = cardText(card, lang, $('danger-text').dataset.help);
   }
 
-  /** The warning at the upper edge of the screen. It is written anew only when it changes, because it is read out each time. True when it has just come. */
+  /** The warning at the upper edge of the screen. It is written anew only when it changes, because it is read out each time. True when it has just come or
+   * says more than before, but not when somebody takes smoke back and the brakes are left. */
   function warn() {
-    const state = !card.danger ? '' : card.now ? 'now' : 'call', bar = $('danger');
-    if ((bar.dataset.state || '') === state) return false;
+    const state = !card.danger ? '' : card.now ? 'now' : 'call', bar = $('danger'), before = bar.dataset.state || '';
+    if (before === state) return false;
     bar.dataset.state = state;
     bar.replaceChildren(...(state ? [$('danger-text').content.cloneNode(true)] : []));
     if (state === 'call') bar.querySelector('.now').remove();
     root.classList.toggle('alarm', Boolean(state));
-    return Boolean(state);
+    return Boolean(state) && before !== 'now';
   }
 
-  /** After each tap. What was tapped stays where it is under the thumb, although the warning comes in above it. */
+  /** After each tap. What was tapped stays where it is under the thumb, although the warning comes in above it. What it would cover goes to right below it. */
   function update(tapped) {
     const before = tapped?.getBoundingClientRect().top;
     for (const node of form.querySelectorAll('[data-needs]')) {
@@ -67,7 +68,7 @@ function start({ makeCard, cardText }) {
     say('');
     const warned = warn();
     if (warned && getComputedStyle($('danger')).position !== 'sticky') scrollTo({ top: 0, behavior: 'instant' }); // large letters: see the style file
-    else if (tapped) scrollBy({ top: tapped.getBoundingClientRect().top - before, behavior: 'instant' });
+    else if (tapped) scrollBy({ top: tapped.getBoundingClientRect().top - (warned ? Math.max(before, $('danger').offsetHeight + 24) : before), behavior: 'instant' });
   }
   function keep() {
     try {

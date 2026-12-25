@@ -418,13 +418,13 @@ defaults:
   - scope:
       path: CONTRIBUTING.md
     values:
-      description: 'How to report a wrong fact, ask for a car, add a recall or improve a skill, also in your browser and also in Japanese, and what a pull request needs.'
+      description: 'How to report a wrong fact, suggest an improvement, add a recall or a skill, also in your browser and also in Japanese, and what a pull request needs.'
       lang: en
       locale: en_US
   - scope:
       path: docs/ja/README.md
     values:
-      description: '日本の車の持ち主のためのガイドの一覧です。車が動かなくなったとき、警告灯、見積もり、車検、中古車の契約、リコールの調べ方、故障コードの読み方を、日本語で説明しています。'
+      description: '日本で車に乗る人のためのガイドの一覧です。車が動かなくなったとき、警告灯、見積もり、車検、中古車の契約、リコールの調べ方、故障コードの読み方を、日本語で説明しています。'
       lang: ja
       locale: ja_JP
   - scope:
@@ -442,7 +442,7 @@ defaults:
   - scope:
       path: docs/skill-authoring-guide.md
     values:
-      description: 'How to write or change a skill of this collection: the files and sections it needs, the writing rules in three languages, and the checklist before a pull request.'
+      description: 'How to write or change a skill of this collection: its files and sections, the writing rules, the Japanese and Spanish versions, and the checklist before a pull request.'
       lang: en
       locale: en_US
   - scope:
