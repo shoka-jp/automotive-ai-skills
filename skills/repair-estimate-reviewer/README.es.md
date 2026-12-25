@@ -19,6 +19,7 @@ Un total más barato puede cubrir otras piezas, otra mano de obra u otros trabaj
 - Comparar las condiciones de garantía por escrito y la validez del presupuesto sin inventar coberturas.
 - Redactar una petición breve de hallazgos de diagnóstico, desglose y un límite de autorización explícito.
 - Registrar revisiones del presupuesto, descuentos condicionados del diagnóstico (el taller lo descuenta si se hace la reparación), pagos ya realizados, saldos pendientes y el gasto total sin contar nada dos veces.
+- **La factura de la asistencia supera con mucho el anuncio** — si la empresa amenaza al usuario o no lo deja irse, primero la policía (110 en Japón). Si no, guardar la factura, todo lo firmado, el nombre de la empresa y una foto del anuncio, y no firmar nada más. Antes de pagar, consultar a la oficina de consumo (en Japón, la línea 188) y al seguro; mientras nadie conteste, basta con decir a la empresa «voy a consultarlo y después respondo». No decir que tiene que pagar ni que no, no juzgar lo que dice la ley y no llamarlo fraude ([problemas con la factura](https://shoka-jp.github.io/automotive-ai-skills/docs/car-stopped.html#trouble-with-the-bill), en inglés)
 
 ## Prompts de ejemplo
 

@@ -83,6 +83,8 @@ AI members of the team made this list in December 2026, when they corrected the 
 | estimate; credit for the diagnosis fee | presupuesto (cotización); descuento | Never *crédito*: that is a loan |
 | order form; deposit; cancellation fee | hoja de pedido; señal (anticipo); gastos de cancelación | *Señal* alone is also a sign or a signal |
 | insurance claim; defect report | reclamación al seguro; informe de defectos | Never *parte*: it is a piece in America |
+| road service, roadside assistance; tow truck | asistencia en carretera (asistencia vial); grúa | |
+| hazard lights; exhaust pipe | luces de emergencia (intermitentes); tubo de escape | *Mofle*, as in Mexico, is the muffler |
 | parking lot; to park; mobile phone; computer | estacionamiento; estacionar; teléfono; ordenador (computadora) | *Aparcar* and *móvil* are said only in Spain |
 | client, to support (of software) | aplicación; admitir | *Cliente* is a customer, *soportar* is to put up with |
 

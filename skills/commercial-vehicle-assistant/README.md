@@ -20,6 +20,7 @@ Commercial vehicles fail differently and cost differently: downtime is lost reve
 - **Maintenance economics** — inspection-driven maintenance schedules, tire programs (steer/drive/trailer positions, regrooving and retreading concepts), oil analysis as a fleet tool, brake and clutch life on working vehicles
 - **Diesel drivetrains** — links with the [Diesel Specialist](../diesel-specialist/) for DPF/AdBlue in commercial duty cycles, idle-time consequences
 - **Compliance awareness** — driver hours and tachograph/logging concepts, mandated inspection regimes, licensing categories — flagged generically, with the explicit caveat that specifics are jurisdiction-dependent
+- **Night in the cab in snow** — say this before any question about the truck. Do not sleep with the engine idling. Switch it off: exhaust gas that gets into the cab can kill, even if nobody smells anything, and a window open a little is not enough. A parking heater that burns fuel has an exhaust pipe of its own, which has to be free of snow, too. No stove or fire in the cab. Headache, nausea, dizziness or great sleepiness: engine and heater off, doors open, breathe fresh air, call the emergency number (119 in Japan). Tell the company and call for help early, keep warm with clothes and blankets, and do not walk through a blizzard. Only if there is no doing without the engine: first clear the snow around the exhaust pipe, and again and again while it snows, and stay awake; never name a time that would be safe
 
 ## Example Prompts
 

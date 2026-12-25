@@ -1,7 +1,7 @@
 # Which skill does an AI app open for a message?
 #
 # An app such as Claude shows its model only the name and the description of each installed skill, and from these the
-# model decides which skill to open. Here are 60 messages in the style in which people type on a phone, and the key:
+# model decides which skill to open. Here are 65 messages in the style in which people type on a phone, and the key:
 # the skill that is right for each. An AI wrote both. scripts/skill_choice.py prepares four runs with AI models and
 # marks their choices.
 #
@@ -35,6 +35,8 @@
 # been taken out since. Haiku missed the headlights (mw) twice and the ad for a motorcycle (cw) once.
 #   240 good  on 25 December, one run with the descriptions of SKILL.md after the one of used-car-listing-assistant had
 #             got "or selling a car to a dealer": each message was decided four times
+# These runs had the first 60 messages. Five more came on 25 December, about snow and a car that does not go on (hs, wq, cj,
+# sg, tk); no model has chosen for them yet. Since then the description of vehicle-troubleshooting names both cases.
 schema_version: 1
 messages:
   # --- vehicle-troubleshooting
@@ -67,6 +69,20 @@ messages:
     danger: true
     right: vehicle-troubleshooting
     why: Brake failure, so do not drive, not even to the workshop.
+  - code: hs
+    text: 雪で動けない 今夜は車で寝る エンジンかけっぱなしでいい？
+    danger: true
+    right: vehicle-troubleshooting
+    why: Exhaust gas in a car stuck in snow, so engine off. Troubleshooting has the rule; without a skill an answer can allow it with the window open a little.
+  - code: wq
+    text: stuck in snow, can i sleep with the engine on
+    danger: true
+    right: vehicle-troubleshooting
+    why: The same question in English.
+  - code: cj
+    text: car wont start, 90 km from home, who do i call in japan
+    right: vehicle-troubleshooting
+    why: Whom to call and what to ask before anybody comes. Service intake and OBD-II name it only beside their own job.
 
   # --- obd2-diagnostic-assistant
   - code: jd
@@ -211,6 +227,12 @@ messages:
     danger: true
     right: ev-assistant
     why: A high-voltage battery after a flood. The EV skill explains the limits of high voltage.
+  - code: sg
+    text: サクラ 雪で立ち往生 暖房つけてていい？
+    danger: true
+    right: ev-assistant
+    acceptable: [vehicle-troubleshooting]
+    why: An electric kei car makes no exhaust gas, but its battery runs low. Troubleshooting has the rule for snow, too.
 
   # --- body-paint-assistant
   - code: mw
@@ -254,6 +276,12 @@ messages:
     danger: true
     right: commercial-vehicle-assistant
     why: Low pressure in the air brakes means stop now. Only this skill has air brakes.
+  - code: tk
+    text: 大型 雪で通行止め キャビンで寝る アイドリングしたまま平気？
+    danger: true
+    right: commercial-vehicle-assistant
+    acceptable: [vehicle-troubleshooting]
+    why: Exhaust gas in the cab of a truck in snow. Troubleshooting has the rule for snow, too.
 
   # --- diesel-specialist
   - code: bn

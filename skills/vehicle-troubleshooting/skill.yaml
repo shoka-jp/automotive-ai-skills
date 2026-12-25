@@ -4,10 +4,10 @@ schema_version: 1
 name: vehicle-troubleshooting
 title: "Vehicle Troubleshooting"
 summary: >-
-  Symptom-first differential diagnosis for noises, vibrations, smells, leaks, warning lights, and drivability problems.
-claude_ai_description: "Symptom-first diagnosis for noises, vibrations, smells, leaks, warning lights and drivability problems. Use when something is wrong with a vehicle but there is no trouble code or known cause yet."
+  Symptom-first differential diagnosis for noises, vibrations, smells, leaks, warning lights, and drivability problems, and what to do first when the car does not go on or is stuck in snow.
+claude_ai_description: "Symptom-first diagnosis: noises, vibrations, smells, leaks, warning lights. Use when a vehicle has a problem without a trouble code or known cause, broke down on a trip or is stuck in snow."
 audience: "All drivers, technicians wanting a structured second opinion"
-tags: [symptoms, noise, vibration, leaks, diagnosis]
+tags: [symptoms, noise, vibration, leaks, diagnosis, breakdown, snow]
 languages:
   en: README.md
   ja: README.ja.md
