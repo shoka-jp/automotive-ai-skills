@@ -9,6 +9,9 @@ invalidates existing links or skill usage patterns.
 
 ## [Unreleased]
 
+### Added
+- The OBD inspection (OBD検査) that some newer cars get in the Japanese 車検: the [checklist for the 車検](docs/ja/shaken-checklist.md) says how to see on the certificate whether a car gets it, what is judged besides the warning light, what this project does not know about it, and what to do and what to ask the workshop some weeks before. The skill OBD-II Diagnostic Assistant (EN/JA/ES) and the Japanese guide say it in short, with the manual of the official app as the source.
+
 ## [1.7.0] - 2026-12-25
 
 One page for each of 35 cars sold in Japan with the recalls this project has checked, a checklist tool that fits a phone, the recall lookups of 15 makers, and all 20 skills in Spanish as well.
