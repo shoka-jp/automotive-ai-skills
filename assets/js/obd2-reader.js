@@ -1,7 +1,8 @@
 /**
- * The page that reads a car (_includes/obd2-reader.html): a practice car, or a real one through an adapter. The reading and the text of the
- * report come from obd2-mcp, unchanged (assets/obd2-mcp, see scripts/copy_obd2_mcp.py); what the page says about them is in
- * obd2-reader-core.js. Nothing is sent. Only the last report of a real car is kept, in this tab, until it is closed or somebody deletes it.
+ * The page that reads a car (_includes/obd2-reader.html): a practice car, or a real one through an adapter. When that fails, it finds out whether
+ * the adapter or the car is the reason. The reading, the check and their texts come from obd2-mcp, unchanged (assets/obd2-mcp, see
+ * scripts/copy_obd2_mcp.py); what the page says about them is in obd2-reader-core.js. Nothing is sent: a link takes what the check has found to
+ * GitHub, when its owner opens it. Only the last report of a real car is kept, in this tab, until it is closed or somebody deletes it.
  * All that a car or an adapter says is put into the page as text, never as HTML. No code that clears trouble codes belongs here.
  */
 const $ = id => document.getElementById(id), all = selector => [...document.querySelectorAll(selector)];
@@ -17,14 +18,15 @@ let obd, say;
 let turn = 0; // the latest choice counts: whoever goes back while a car is being read does not get its result
 let chosen; // the button that began the reading, to come back to it
 let pass; // what can be sent, saved or printed: { title, text, name }
+let checked; // what the last check has found, for the form and for a file: { found, table, record, name }
 // When somebody has answered that nothing is dangerous. The answer holds until the car has been read, for another try after a failure, and not
 // for long: whoever comes back after a drive, or has pressed the wrong button, is asked again.
 let safe = -Infinity;
 const isSafe = () => Date.now() - safe < 10 * 60_000;
 
-/** One of the four sections at a time. The heading of the new one gets the reading position, at the upper edge of the screen. */
+/** One of the five sections at a time. The heading of the new one gets the reading position, at the upper edge of the screen. */
 function show(name, heading) {
-  for (const id of ['start', 'prepare', 'reading', 'result']) $(id).hidden = id !== name;
+  for (const id of ['start', 'prepare', 'reading', 'result', 'verdict']) $(id).hidden = id !== name;
   $('trouble').hidden = $('problem').hidden = true;
   if (heading) come(heading);
 }
@@ -49,11 +51,15 @@ function trouble(text) {
 function prepare(place = isSafe() ? 'ready' : 'question', heading = 'prepare-title') {
   clear();
   for (const id of ['question', 'danger', 'ready']) $(id).hidden = id !== place;
+  $('connect-way').hidden = aim !== readOwn;
+  $('check-way').hidden = aim !== checkOwn;
   show('prepare', heading);
 }
-/** What went wrong, as one next step, right above the button that tries it again. */
+/** What went wrong, as one next step, right above the button that tries it again. Below that one, whoever has tried can ask for the reason. */
 function problem(text) {
   prepare('ready', null);
+  $('connect-way').hidden = false;
+  $('check-way').hidden = !suspect && aim !== checkOwn;
   $('problem-text').textContent = text;
   $('problem').hidden = false;
   come('problem');
@@ -82,19 +88,23 @@ function cards(text, mark) {
 }
 /** Nothing of the car before may be left on the page. */
 function clear() {
-  for (const node of [...['report', 'copy-status', 'pass-status', 'result-car', 'moving', 'gap', 'fits', 'count'].map($), ...all('#said p')]) node.replaceChildren();
+  for (const node of [...['report', 'copy-status', 'pass-status', 'result-car', 'moving', 'gap', 'fits', 'count', 'verdict-text', 'sent', 'table-status', 'record-status'].map($), ...all('#said p')]) node.replaceChildren();
   $('copied').value = '';
+  $('form').href = FORM;
+  checked = null;
 }
+const FORM = $('form').href;
+const line = (node, { main, more }) => node.replaceChildren(make('strong', {}, main), more && t.space + more);
 
 /** The result of a reading. The report says itself whether it is from a practice car; then the mark stands on everything that comes from it, and `learn` says what it shows. */
 function result(report, name, learn = '') {
   const practice = Boolean(report.simulated), mark = practice ? $('mark').textContent : '', moving = say.movingText(report, t);
   const text = obd.renderReport(report, lang), gap = say.gapText(report, obd.partsOf(report), t), said = say.plainWords(report, t);
   const fits = !moving && say.fitsText(report, t);
-  const line = (node, { main, more }) => node.replaceChildren(make('strong', {}, main), more && t.space + more);
   clear();
   $('result-car').textContent = name;
-  for (const [id, words] of [['moving', moving], ['gap', gap]]) { $(id).hidden = !words; $(id).textContent = words; }
+  for (const [id, box, words] of [['moving', 'moving', moving], ['gap', 'lacks', gap]]) { $(box).hidden = !words; $(id).textContent = words; }
+  $('why').hidden = practice; // there is no adapter that could be the reason
   $('mark').hidden = $('another').hidden = !practice;
   $('now').hidden = $('own-actions').hidden = practice;
   $('fits').hidden = !fits;
@@ -109,7 +119,7 @@ function result(report, name, learn = '') {
   $('copied').value = say.textForAI(text, t, { mark, gap });
   $('copy-see').open = false;
   const at = Date.parse(report.started_at), first = practice ? [mark, name] : [say.fill(t.pass_title, { TIME: new Date(at).toLocaleString(lang, { dateStyle: 'long', timeStyle: 'short' }) })];
-  pass = { title: first[0], text: say.textToPass(text, t, { first, gap, three: said.three, address: $('page-address').textContent }), name: say.fileName(at, practice) };
+  pass = { title: first[0], text: say.textToPass(text, t, { first, gap, three: said.three, address: $('page-address').textContent }), name: say.fileName(practice ? 'reading-practice' : 'reading', at) };
   // Whoever has a phone that can send does not look for a file. At a computer, somebody attaches it to a mail.
   $('share').hidden = !navigator.share || !navigator.canShare?.({ title: pass.title, text: pass.text });
   $('save').hidden = !$('share').hidden && matchMedia('(pointer: coarse)').matches;
@@ -117,22 +127,22 @@ function result(report, name, learn = '') {
   show('result', 'result-title');
 }
 
-/** A new reading begins: the one before is over, whatever happens now. */
-function begin(own) {
+/** A new reading begins, of a "practice" car or somebody's "own", or a "check": the one before is over, whatever happens now. */
+function begin(kind) {
   leave();
   clear();
-  const title = $('reading-title');
-  title.dataset.practice ??= title.textContent;
-  title.textContent = own ? title.dataset.own : title.dataset.practice;
-  $('halt').hidden = !own;
-  for (const part of $('steps').children) part.className = '';
+  $('reading-title').textContent = $('reading-title').dataset[kind];
+  $('halt').hidden = kind === 'practice';
+  names = kind === 'check' ? t.checks : t.parts;
+  $('steps').replaceChildren(...Object.values(names).map(name => make('li', {}, name)));
   tell('step', '');
   show('reading', 'reading-title');
   return turn;
 }
+let names; // of the parts of a reading, or of the steps of a check
 /** Shows each part of the reading and has it read out once. */
 function part(number, total, name) {
-  tell('step', say.stepText(t, number, total, name));
+  tell('step', say.stepText(t, number, total, names[name]));
   [...$('steps').children].forEach((node, i) => { node.className = i < number - 1 ? 'done' : i === number - 1 ? 'now' : ''; });
 }
 
@@ -141,7 +151,7 @@ const STOP = 280, still = matchMedia('(prefers-reduced-motion: reduce)');
 const wait = ms => new Promise(done => setTimeout(done, ms));
 /** Reads a practice car. Exported for the tests, which break its connection. */
 export async function practise(transport, name, learn) {
-  const own = begin(false);
+  const own = begin('practice');
   try {
     const { report, problem } = await obd.readCar(transport, { mock: true, progress: async (...step) => {
       if (own !== turn) return;
@@ -158,8 +168,10 @@ export async function practise(transport, name, learn) {
 
 // ---------- A real car ----------
 
-let running; // the reading that is under way, to stop it
-let free = Promise.resolve(); // settled when the adapter of the reading before is free again
+let running; // the reading or the check that is under way, to stop it
+let free = Promise.resolve(); // settled when the adapter of the one before is free again
+let suspect; // the adapter of a reading that failed or lacks something: it can be checked without a second dialog
+let aim = readOwn; // what the four steps lead to, or checkOwn
 let ticking, awake;
 
 /** Whoever goes somewhere else does not want the result any more, and the adapter has to be free again. */
@@ -196,54 +208,99 @@ async function stayAwake() {
 }
 document.addEventListener('visibilitychange', () => { if (running && document.visibilityState === 'visible') stayAwake(); }); // hiding the page ends it
 
-/** The dialog of the browser. It opens only right after a tap, so nothing may be waited for before it. */
-async function connect() {
-  if (!isSafe()) return prepare(); // the four steps have stood here for a while
-  const own = turn;
-  $('connect').disabled = true; // a second tap opens no second dialog
+/**
+ * Takes an adapter, and then does `work` with it. The dialog of the browser opens only right after a tap, so nothing that takes long may be waited
+ * for before it. `again`: the adapter of the reading before needs no second dialog, as long as the browser lets the page have it. One that was
+ * unplugged meanwhile is another one for the browser.
+ */
+async function connect(work, again) {
+  aim = work;
+  if (!isSafe()) return prepare(); // the four steps, or what a check has found, have stood here for a while
+  const own = turn, buttons = ['connect', 'find-out', 'check-again', 'read-now'].map($);
+  for (const button of buttons) button.disabled = true; // a second tap opens no second dialog
   $('problem').hidden = true;
   try {
-    const port = await navigator.serial.requestPort();
-    if (own === turn) readOwn(port);
+    const port = again && (await navigator.serial.getPorts()).includes(suspect) ? suspect : await navigator.serial.requestPort();
+    if (own === turn) work(port);
   } catch (error) {
     if (own === turn) problem(error.name === 'NotFoundError' ? t.not_chosen : next(error));
-  } finally { $('connect').disabled = false; }
+  } finally { for (const button of buttons) button.disabled = false; }
 }
 const next = (error, connection) => obd.nextStep(error.message, connection, { lang, where: 'page' });
 
 // Many Bluetooth adapters do not take the next connection right after the last one (from memory, no real one has been tried).
 const REST = 1000;
-async function readOwn(port) {
-  const own = begin(true), { signal } = running = new AbortController(), before = free;
-  let done, connection;
+/** `work` gets the adapter and whatever obd2-mcp takes beside it, or the reason why nobody answers there. It gives back what shows the end. */
+async function use(port, kind, work) {
+  const own = begin(kind), { signal } = running = new AbortController(), before = free;
+  let done, transport;
   free = new Promise(resolve => { done = resolve; });
+  suspect = port;
   tell('step', t.connecting);
   news(t.still_connecting);
   stayAwake();
   try {
     await before;
     const found = await obd.probeSerial(port, { signal });
-    if (found.problem) throw new Error(found.detail);
     if (port.getInfo().bluetoothServiceClassId !== undefined) await wait(REST);
-    const transport = new obd.WebSerialTransport(port, found.baudRate);
-    connection = transport.describe();
-    const { report, problem } = await obd.readCar(transport, { signal, progress: (...step) => { if (own === turn) { part(...step); news(t.still); } } });
-    if (!report) throw new Error(problem.error);
+    transport = new obd.WebSerialTransport(port, found.baudRate);
+    const end = await work(transport, { signal, progress: (...step) => { if (own === turn) { part(...step); news(t.still); } } }, found.problem && found.detail);
     if (own !== turn) return;
-    const last = { at: Date.parse(report.started_at), report };
-    keep(last);
-    ownResult(last); // before leave(): when it cannot be shown, that is a failure like any other
-    history.pushState(null, '', RESULT);
-    safe = -Infinity;
+    end(); // before leave(): when it cannot be shown, that is a failure like any other
     leave();
   } catch (error) {
     if (own !== turn) return;
     leave();
     console.error(error);
-    problem(next(error, connection));
+    problem(next(error, transport?.describe()));
   } finally { done(); }
 }
+function readOwn(port) {
+  use(port, 'own', async (transport, options, nobody) => {
+    if (nobody) throw new Error(nobody);
+    const { report, problem } = await obd.readCar(transport, options);
+    if (!report) throw new Error(problem.error);
+    return () => {
+      const last = { at: Date.parse(report.started_at), report };
+      keep(last);
+      ownResult(last);
+      history.pushState(null, '', RESULT);
+      safe = -Infinity;
+      if ($('lacks').hidden) suspect = null;
+    };
+  });
+}
 function stop() { leave(); problem(t.stopped); }
+
+/** Is it the adapter or the car? When nobody answers, the check says that itself. */
+function checkOwn(port) {
+  use(port, 'check', async (transport, options) => {
+    const recording = new obd.Recording({ transport }, { program: PROGRAM }), result = await obd.checkCar({ transport: recording }, options);
+    recording.end();
+    return () => verdict(result, recording.lines, port.getInfo());
+  });
+}
+const PROGRAM = `obd2-mcp ${reader.dataset.version} in a browser`;
+/** What the check has found, with the next step, and what we would like to hear about it. Its owner sees that before the link takes it to GitHub. */
+function verdict(result, lines, device) {
+  const found = obd.verdict(result), easy = found === 'works' || found === 'no_adapter', said = say.firstSentence(obd.verdictText(result, lang));
+  const table = say.tableOf(obd.renderCheck(result, { program: PROGRAM }), FORM);
+  const fields = say.formFields(found, result.adapter, { version: reader.dataset.version, system: say.systemOf(navigator.userAgentData), device });
+  const { address, whole } = say.formAddress(FORM, fields, table);
+  checked = { found, table, record: `${lines.join('\n')}\n`, name: `${say.fileName('check', Date.now())}.txt` };
+  line($('verdict-text'), said);
+  $('check-again').classList.toggle('btn-primary', !easy);
+  $('read-now').classList.toggle('btn-primary', easy);
+  $('read-now').textContent = $('read-now').dataset[found === 'no_adapter' ? 'choose' : 'read'];
+  const rows = table.split('\n').filter(row => row.trim() && !row.startsWith('#'));
+  $('sent').replaceChildren(draw({ list: fields.map(([field, value]) => ({ text: t.sent[field] + t.space + value, items: [] })) }), make('p', {}, make('strong', {}, t.sent.check)), ...say.blocks(rows).map(draw));
+  $('sent-see').open = !whole;
+  $('table-status').textContent = whole ? '' : t.table_apart;
+  $('form').href = address;
+  $('record').open = false;
+  $('status').textContent = said.main;
+  show('verdict', 'verdict-title');
+}
 
 // A phone can throw a page away while it is locked. So the last report of a real car stays in this tab until it is closed or somebody
 // deletes it. The address says that there is a result, and nothing about the car.
@@ -282,6 +339,21 @@ function follow() {
 const go = address => { history.pushState(null, '', address); follow(); };
 const on = (id, work) => $(id).addEventListener('click', work);
 
+/** Copies a text and says so. A browser can refuse, and inside an app there may be no clipboard at all: then `instead` says what to do. */
+async function copy(text, id, done, instead) {
+  try { await navigator.clipboard.writeText(text); } catch { return tell(id, instead()); }
+  tell(id, done);
+}
+/** A file for the downloads of the browser. */
+function save(name, text, id) {
+  const link = make('a', { href: URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' })), download: name });
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  tell(id, say.fill(t.saved, { NAME: name }));
+}
+
 // The second tap of somebody who taps twice must not press what has come to that place meanwhile.
 let tap = {};
 addEventListener('click', event => {
@@ -297,35 +369,30 @@ try {
     button.addEventListener('click', () => { chosen = button; go(`#${button.dataset.car}`); });
   }
   $('own-start').disabled = false;
-  on('own-start', () => { chosen = $('own-start'); safe = -Infinity; go(PREPARE); });
+  on('own-start', () => { chosen = $('own-start'); safe = -Infinity; suspect = null; aim = readOwn; go(PREPARE); });
   on('signs-yes', () => prepare('danger', 'danger-title'));
   on('danger-back', () => prepare('question'));
   on('signs-no', () => { safe = Date.now(); prepare('ready', 'ready-title'); });
-  on('connect', connect);
+  on('connect', () => connect(readOwn));
+  on('find-out', () => connect(checkOwn, true));
+  on('why', () => { aim = checkOwn; go(PREPARE); }); // the page has just said to unplug the adapter: the four steps again
+  on('check-again', () => connect(checkOwn, true));
+  on('read-now', () => connect(readOwn, checked.found !== 'no_adapter')); // perhaps another device was chosen
   on('stop', stop);
-  on('again', () => go(PREPARE));
+  on('again', () => { aim = readOwn; go(PREPARE); });
   on('kept-show', () => go(RESULT));
   on('delete', forget);
   on('kept-delete', forget);
   on('another', () => { leave(); history.pushState(null, '', HERE); start('cars-title'); });
-  on('copy', async () => {
+  on('copy', () => copy($('copied').value, 'copy-status', t.copied, () => {
     const field = $('copied');
-    try {
-      await navigator.clipboard.writeText(field.value);
-      tell('copy-status', t.copied);
-    } catch {
-      $('copy-see').open = true;
-      field.focus();
-      field.setSelectionRange(0, field.value.length);
-      tell('copy-status', t.not_copied);
-    }
-  });
-  on('copy-address', async () => {
-    try {
-      await navigator.clipboard.writeText($('page-address').textContent);
-      tell('address-status', t.address_copied);
-    } catch { tell('address-status', t.address_not_copied); } // the browser inside an app may not even have a clipboard
-  });
+    $('copy-see').open = true;
+    field.focus();
+    field.setSelectionRange(0, field.value.length);
+    return t.not_copied;
+  }));
+  on('copy-address', () => copy($('page-address').textContent, 'address-status', t.address_copied, () => t.address_not_copied));
+  on('table-copy', () => copy(checked.table, 'table-status', t.table_copied, () => { getSelection().selectAllChildren($('sent')); return t.table_selected; }));
   // The page itself sends nothing: the phone asks its owner to whom.
   on('share', async () => {
     try { await navigator.share({ title: pass.title, text: pass.text }); } catch (error) {
@@ -336,14 +403,8 @@ try {
     }
   });
   on('print', () => print());
-  on('save', () => {
-    const name = `${pass.name}.txt`, link = make('a', { href: URL.createObjectURL(new Blob([say.forFile(pass.text)], { type: 'text/plain;charset=utf-8' })), download: name });
-    document.body.append(link);
-    link.click();
-    link.remove();
-    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
-    tell('pass-status', say.fill(t.saved, { NAME: name }));
-  });
+  on('save', () => save(`${pass.name}.txt`, say.forFile(pass.text), 'pass-status'));
+  on('record-save', () => save(checked.name, checked.record, 'record-status'));
   addEventListener('popstate', follow);
   addEventListener('pagehide', () => { if (running) stop(); });
   // On paper nothing is folded. The title of the page is the name of a PDF, and stands on the edge of each sheet.

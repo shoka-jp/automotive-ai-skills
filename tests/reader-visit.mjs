@@ -1,7 +1,8 @@
 /**
- * What the two browser tests of the page that reads a car have in common (reader-browser.mjs: practice cars, reader-own-browser.mjs: a real
- * one). They run on a real Jekyll build: node tests/reader-browser.mjs _site
+ * What the browser tests of the page that reads a car have in common (reader-browser.mjs: practice cars, reader-own-browser.mjs: a real one,
+ * reader-check-browser.mjs: is it the adapter or the car?). They run on a real Jekyll build: node tests/reader-browser.mjs _site
  */
+import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { mkdir, readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
@@ -75,4 +76,66 @@ export async function fitsAtLarge(page, assert, name) {
   const wide = await page.addStyleTag({ content: '* { font-family: "DejaVu Sans", Verdana, sans-serif !important; }' });
   assert.ok(await fits(page), `${name} at 200 % with a wide font`);
   await wide.evaluate(node => node.remove());
+}
+
+// ---------- Somebody's own car ----------
+
+/**
+ * The dialog of the browser gives the adapter that plug() has put behind it, but only right after a tap, like the real one. The page may have an
+ * adapter that was chosen there again, until it is unplugged. And the phone can send texts: `sent` has them, `refuse` is the error that comes
+ * instead, `cannot` a phone that does not take such a text.
+ */
+export const dialog = page => page.addInitScript(() => {
+  window.sent = [];
+  Object.defineProperty(Navigator.prototype, 'canShare', { configurable: true, value: () => !window.cannot });
+  Object.defineProperty(Navigator.prototype, 'share', { configurable: true, value: async data => { if (window.refuse) throw new DOMException('no', window.refuse); sent.push(data); } });
+  window.dialogs = 0;
+  window.locks = [];
+  const chosen = [];
+  Object.defineProperty(Navigator.prototype, 'serial', { configurable: true, value: { getPorts: async () => chosen.filter(port => !port.gone), requestPort: async () => {
+    if (!navigator.userActivation.isActive) throw new DOMException('Must be handling a user gesture to show a permission request.', 'SecurityError');
+    window.dialogs += 1;
+    const port = await window.choose();
+    chosen.push(port);
+    return port;
+  } } });
+  Object.defineProperty(Navigator.prototype, 'wakeLock', { configurable: true, value: { request: async () => { const lock = { on: true, release: async () => { lock.on = false; } }; locks.push(lock); return lock; } } });
+});
+/**
+ * An adapter in a car. `says` changes the answers to some requests: a text, null for silence, the time in ms that the first answer takes, or both:
+ * [ms, text]. A test can change it later: window.says. `choosing` and `closing`: how long somebody looks at the dialog, and how long the adapter
+ * takes until it is free again.
+ */
+export const plug = (page, { car = 'catalyst', says = {}, choosing = 0, closing = 0, ...port } = {}) => page.evaluate(async ([car, says, choosing, closing, port]) => {
+  const { FakeSerialPort } = await import(new URL('../made-up.js', location.href)), { MockTransport } = await import(document.getElementById('reader').dataset.code);
+  const own = new MockTransport(car), wait = ms => new Promise(done => setTimeout(done, ms));
+  window.says = says;
+  window.port = new FakeSerialPort({ piece: 7, ...port, answer: async command => {
+    const start = Object.keys(says).find(start => command.startsWith(start));
+    let change = says[start];
+    if (typeof change === 'number') { delete says[start]; await wait(change); }
+    if (Array.isArray(change)) { await wait(change[0]); change = change[1]; }
+    return change === null || typeof change === 'string' ? change : own.sendRaw(command);
+  } });
+  const { close } = window.port;
+  if (closing) window.port.close = async () => { await wait(closing); return close.call(window.port); };
+  window.choose = async () => { if (choosing) await wait(choosing); return window.port; };
+}, [car, says, choosing, closing, port]);
+/** What obd2-mcp says about an error, in the language of the page. */
+export const nextStep = (page, error) => page.evaluate(async error => (await import(document.getElementById('reader').dataset.code)).nextStep(error, '', { lang: document.documentElement.lang, where: 'page' }), error);
+export const adapter = page => page.evaluate(() => { const { sent, opened, state, closed } = window.port; return { sent, opened, state, closed }; });
+export const text = (page, id) => page.locator(`#${id}`).textContent();
+export const visible = (page, id) => page.locator(`#${id}`).isVisible();
+export const kept = page => page.evaluate(() => [sessionStorage.length, localStorage.length, document.cookie]);
+/** From the start, or from a result, to the button that opens the dialog. The question comes first, every time: the car may have been driven meanwhile. */
+export async function comeToTheButton(page, from = '#own-start') {
+  await press(page, from);
+  assert.deepEqual([await visible(page, 'question'), await visible(page, 'connect')], [true, false], 'first the question');
+  await press(page, '#signs-no');
+  await shown(page, 'connect');
+}
+/** Nothing of a result: neither of a practice car nor of the car before. */
+export async function noValues(page, name) {
+  assert.equal(await visible(page, 'result'), false, name);
+  assert.deepEqual([await text(page, 'report'), await page.locator('#copied').inputValue()], ['', ''], name);
 }

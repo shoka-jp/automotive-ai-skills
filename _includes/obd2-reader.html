@@ -1,6 +1,6 @@
 {%- comment -%} The page that reads a car, once for all languages (tools/obd2-reader*.html). The words are in _data/obd2_reader.yml, what is
-known about the copied reading code in _data/obd2_mcp.json. assets/js/obd2-reader.js shows one of the four sections of <main> at a time:
-start, prepare (before a real car is connected), reading, result.
+known about the copied reading code in _data/obd2_mcp.json. assets/js/obd2-reader.js shows one of the five sections of <main> at a time:
+start, prepare (before a real car is connected), reading (or checking), result, verdict (is it the adapter or the car?).
 {%- endcomment -%}
 {%- assign cars = site.data.obd2_reader.cars -%}{%- assign t = site.data.obd2_reader[include.lang] -%}{%- assign code = site.data.obd2_mcp -%}
 {%- assign folder = '/assets/obd2-mcp/' | append: code.folder | append: '/' -%}{%- assign suffix = '' -%}{%- if include.lang == 'ja' -%}{%- assign suffix = '.ja' -%}{%- endif -%}
@@ -34,7 +34,7 @@ start, prepare (before a real car is connected), reading, result.
 </head>
 <body>
 {% include site-header.html lang=include.lang langs=page.langs %}
-<main class="doc reader" id="reader" data-code="{{ folder | append: 'browser.js' | relative_url }}">
+<main class="doc reader" id="reader" data-code="{{ folder | append: 'browser.js' | relative_url }}" data-version="{{ code.version }} ({{ commit }})">
   <h1>{{ t.title }}</h1>
   <p id="status" role="status"></p>
 
@@ -123,19 +123,16 @@ start, prepare (before a real car is connected), reading, result.
         <p id="problem-text"></p>
         <p class="small">{{ t.problem_note }}{{ t.script.space }}<strong>{{ t.unplug }}</strong> <a href="{{ issue }}">{{ t.tell }}</a></p>
       </div>
-      <p class="go"><button id="connect" class="btn btn-primary" type="button" aria-describedby="connect-note">{{ t.connect }}</button> <span id="connect-note" class="small">{{ t.connect_note }}</span></p>
+      <p id="connect-way" class="go"><button id="connect" class="btn btn-primary" type="button" aria-describedby="connect-note">{{ t.connect }}</button> <span id="connect-note" class="small">{{ t.connect_note }}</span></p>
+      <p id="check-way" class="go" hidden><button id="find-out" class="btn" type="button" aria-describedby="find-out-note">{{ t.find_out }}</button> <span id="find-out-note" class="small">{{ t.find_out_note }}</span></p>
     </div>
   </section>
 
   <section id="reading" aria-labelledby="reading-title" hidden>
-    <h2 id="reading-title" tabindex="-1" data-own="{{ t.reading_own }}">{{ t.reading }}</h2>
+    <h2 id="reading-title" tabindex="-1" data-practice="{{ t.reading }}" data-own="{{ t.reading_own }}" data-check="{{ t.reading_check }}">{{ t.reading }}</h2>
     <p id="step"></p>
     <p id="still"></p>
-    <ol id="steps" aria-hidden="true">
-      {%- for part in t.script.parts %}
-      <li>{{ part[1] }}</li>
-      {%- endfor %}
-    </ol>
+    <ol id="steps" aria-hidden="true"></ol>
     <div id="halt" hidden>
       <p>{{ t.leave_in }}</p>
       <button id="stop" class="btn" type="button">{{ t.stop }}</button>
@@ -146,7 +143,7 @@ start, prepare (before a real car is connected), reading, result.
     <h2 id="result-title" tabindex="-1"><span class="small">{{ t.result }}</span> <span id="result-car"></span></h2>
     <p id="moving" class="gap" hidden></p>
     <p id="mark" class="mark">{{ t.mark }}</p>
-    <p id="gap" class="gap" hidden></p>
+    <div id="lacks" class="gap" hidden><p id="gap"></p> <button id="why" class="btn" type="button">{{ t.find_out }}</button></div>
     <div id="now" hidden>
       <p class="unplug"><strong>{{ t.unplug }}</strong>{{ t.script.space }}{{ t.unplug_text }}<span id="stays">{{ t.script.space }}{{ t.stays }}</span></p>
       <p id="fits"></p>
@@ -161,7 +158,7 @@ start, prepare (before a real car is connected), reading, result.
       <p id="copy-text" class="small">{{ t.copy_text }}</p>
       <p id="copy-status"></p>
       <details id="copy-see"><summary>{{ t.copy_see }}</summary><textarea id="copied" rows="14" readonly aria-label="{{ t.copy_see }}"></textarea></details>
-      <div id="pass" role="group" aria-labelledby="pass-title">
+      <div id="pass" class="group" role="group" aria-labelledby="pass-title">
         <h3 id="pass-title">{{ t.pass }}</h3>
         <p class="two"><button id="share" class="btn" type="button" aria-describedby="pass-text">{{ t.share }}</button> <button id="print" class="btn" type="button" aria-describedby="pass-text">{{ t.print }}</button> <button id="save" class="btn" type="button" aria-describedby="pass-text">{{ t.save }}</button></p>
         <p id="pass-status"></p>
@@ -175,6 +172,33 @@ start, prepare (before a real car is connected), reading, result.
     </div>
     <p id="learn" hidden><strong>{{ t.learn }}</strong>{{ t.script.space }}<span></span></p>
     <div id="report" data-short="{{ t.mark_short }}"></div>
+  </section>
+
+  <section id="verdict" aria-labelledby="verdict-title" hidden>
+    <h2 id="verdict-title" tabindex="-1">{{ t.verdict }}</h2>
+    <p id="verdict-text"></p>
+    <div class="actions">
+      <p class="two"><button id="check-again" class="btn" type="button">{{ t.check_again }}</button> <button id="read-now" class="btn" type="button" data-read="{{ t.read_now }}" data-choose="{{ t.connect }}">{{ t.read_now }}</button></p>
+      <p class="small"><strong>{{ t.unplug }}</strong></p>
+      <div id="tell" class="group" role="group" aria-labelledby="tell-title">
+        <h3 id="tell-title">{{ t.report_it }}</h3>
+        <p class="small">{{ t.report_text }}</p>
+        {%- comment -%} What is sent can be seen before the link. The script puts it into the address of the form. {%- endcomment %}
+        <details id="sent-see"><summary>{{ t.sent_see }}</summary>
+          <p class="small">{{ t.sent_note }}</p>
+          <div id="sent"></div>
+          <button id="table-copy" class="btn" type="button">{{ t.table_copy }}</button>
+        </details>
+        <p id="table-status"></p>
+        <p class="small">{{ t.form_note }}</p>
+        <a id="form" class="btn" href="https://github.com/shoka-jp/obd2-mcp/issues/new?template=hardware-report.yml" target="_blank" rel="noopener">{{ t.form }}</a>
+        <details id="record"><summary>{{ t.record }}</summary>
+          <p class="small">{{ t.record_text }}</p>
+          <button id="record-save" class="btn" type="button">{{ t.record_save }}</button>
+        </details>
+        <p id="record-status"></p>
+      </div>
+    </div>
   </section>
 
   <p class="small foot">{{ t.code }}{{ t.script.space }}<a href="https://github.com/shoka-jp/obd2-mcp/tree/{{ code.commit }}">{{ t.code_version | replace: 'VERSION', code.version | replace: 'COMMIT', commit }}</a> · <a href="{{ folder | append: 'LICENSE.txt' | relative_url }}">{{ t.code_license }}</a><br>

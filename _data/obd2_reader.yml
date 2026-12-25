@@ -1,6 +1,7 @@
 # The words of the page that reads a car (_includes/obd2-reader.html), by language. Both languages say the same: tests/obd2-reader.test.js
 # compares their fields. The text of the report itself comes from obd2-mcp. What stands under "script" goes to assets/js/obd2-reader.js.
 # "stop_first" and the first point of "question" name the same signs, and what "learn" quotes stands in the report of that car: the test compares both.
+# "parts" and "checks" are the names that obd2-mcp gives to the parts of a reading and to the steps of its check, "sent" the fields of its form.
 
 # The practice cars of obd2-mcp in the order of the page, and whether the warning light of each one is on. The test stops when obd2-mcp
 # has another one, or when a light is wrong. The id is part of a public address (tools/obd2-reader.html#cleared), so keep it.
@@ -96,6 +97,8 @@ en:
   connect_note: >-
     Your browser shows a list. Adapters are often called OBDII or V-LINK, on a computer sometimes only COM and a number. Yours is not there?
     Close the list, and you see here what to do next.
+  find_out: Find out whether it is the adapter or the car
+  find_out_note: This asks both of them, one thing after the other. It takes a little longer than reading.
   tell: Whether it worked or not, tell us on GitHub (public, needs an account)
   choose: Choose a practice car
   choose_text: They are all made up, and each one shows something different. Press one to read it.
@@ -128,6 +131,7 @@ en:
       learn: “Not available” and “Not read” do not mean normal. See where they stand in the report.
   reading: Reading the practice car
   reading_own: Reading your car
+  reading_check: Checking the adapter and the car
   leave_in: Until it is done, leave the adapter in, keep this page open and the screen on.
   stop: Stop
   result: What was read
@@ -150,6 +154,25 @@ en:
   show: Show it
   delete_it: Delete it
   delete: Delete the result
+  verdict: Is it the adapter or the car?
+  check_again: Check again
+  read_now: Read the car
+  report_it: Send us this
+  report_text: >-
+    It shows which adapters work with which cars, and a result that did not work helps, too. It becomes a public report on GitHub, and you
+    need an account there. Without one, we cannot receive it.
+  sent_see: See what is sent
+  sent_note: No chassis number and nothing about you. It says how many trouble codes there are, but not which.
+  table_copy: Copy the table
+  form_note: >-
+    The link takes this to GitHub inside its address. It is public only after you have sent the form there. Before that, you can change it,
+    and add which car it is.
+  form: Open the filled-in form on GitHub
+  record: Add the recording, if something could not be read
+  record_text: >-
+    It holds each answer of the adapter and the car: trouble codes, values, and names and software numbers of the control modules, but no
+    chassis number. With it, we can look into the problem without your car. Save it and add the file to the form. It is then public, too.
+  record_save: Save the recording
   code: The part that reads the car is
   code_version: obd2-mcp VERSION (commit COMMIT)
   code_license: MIT License
@@ -185,6 +208,27 @@ en:
       read_freeze_frame: the moment the code was stored
       read_live_data: values right now
       read_readiness: the car's own self-tests
+    checks:
+      connection_status: whether the adapter answers
+      read_supported_pids: whether the car answers
+      read_live_data: values right now
+      read_dtcs: trouble codes
+      read_permanent_dtcs: codes that stay after clearing
+      read_freeze_frame: the moment the code was stored
+      read_readiness: the car's own self-tests
+      read_ecu_info: the control modules
+      read_monitor_tests: results of the self-tests
+    sent:
+      result: "Result:"
+      version: "Version:"
+      install: "How it was run:"
+      os: "System:"
+      connection: "Connection:"
+      adapter: "Adapter:"
+      check: "Output of obd2-mcp --check:"
+    table_copied: Copied. Paste it into the field “Output of obd2-mcp --check” on GitHub.
+    table_selected: This browser did not copy it. The table is selected, so you can copy it yourself.
+    table_apart: The table is too long for the address. Copy it here, and paste it into the field “Output of obd2-mcp --check” on GitHub.
     broke: The connection broke.
     missing: Only NUMBER of ALL parts were read; the others are not “all right”.
     missing_values: Some values were not read; they are not “all right”.
@@ -292,6 +336,8 @@ ja:
   problem_note: これだけでは、車の故障かどうかは分かりません。
   connect: アダプタを選んで読む
   connect_note: ブラウザーの一覧が開きます。名前は「OBDII」や「V-LINK」が多く、パソコンでは「COM」と数字だけのこともあります。一覧にないときは閉じてください。次にすることを、ここに表示します。
+  find_out: アダプタと車の、どちらが原因か調べる
+  find_out_note: アダプタと車に、順番にたずねます。読み取りより少し長くかかります。
   tell: 読めても、読めなくても、GitHubで教えてください（公開されます。アカウントが必要です）
   choose: 練習用の車を選ぶ
   choose_text: どれも架空の車で、それぞれ別のことが分かります。押すと読み取りが始まります。
@@ -322,6 +368,7 @@ ja:
       learn: 「取得できず」と「読み取れず」は、正常という意味ではありません。レポートのどこにあるか、見てみてください。
   reading: 練習用の車を読み取っています
   reading_own: あなたの車を読み取っています
+  reading_check: アダプタと車を調べています
   leave_in: 終わるまで、アダプタを抜かず、このページを開いたまま、画面を消さないでください。
   stop: 中止
   result: 読み取り結果
@@ -344,6 +391,19 @@ ja:
   show: 見る
   delete_it: 消す
   delete: 結果を消す
+  verdict: アダプタと車の、どちらが原因か
+  check_again: もう一度調べる
+  read_now: 車を読み取る
+  report_it: この結果を知らせる
+  report_text: どのアダプタがどの車で使えるかを知る手がかりになります。うまくいかなかった結果も役立ちます。GitHubで公開され、だれでも読めます。GitHubのアカウントが必要です。アカウントがないと、受け取れません。
+  sent_see: 送る内容を見る
+  sent_note: 車台番号や、あなたの情報は入りません。故障コードは件数だけで、どのコードかは入りません。
+  table_copy: 表をコピー
+  form_note: リンクを開くと、この内容がアドレスに入ってGitHubに渡ります。公開されるのは、GitHubの画面で送信したあとです。その前に、内容を直したり、車種を書き足したりできます。
+  form: 記入済みのフォームをGitHubで開く
+  record: 読めなかったものがあれば、記録も付ける
+  record_text: アダプタと車の返事が、すべて入っています。故障コード、センサーの値、制御ユニットの名前とソフトウェアの番号です。車台番号は入りません。これがあれば、あなたの車がなくても原因を調べられます。保存したファイルを、フォームに付けてください。付けると、これも公開されます。
+  record_save: 記録をファイルに保存
   code: 読み取りに使っているプログラム：
   code_version: obd2-mcp VERSION（コミット COMMIT）
   code_license: MITライセンス
@@ -376,6 +436,27 @@ ja:
       read_freeze_frame: コードが出たときの様子
       read_live_data: 今の値
       read_readiness: 車が自分でする検査
+    checks:
+      connection_status: アダプタの返事
+      read_supported_pids: 車の返事
+      read_live_data: 今の値
+      read_dtcs: 故障コード
+      read_permanent_dtcs: 消しても残るコード
+      read_freeze_frame: コードが出たときの様子
+      read_readiness: 車が自分でする検査
+      read_ecu_info: 制御ユニット
+      read_monitor_tests: 車が自分でした検査の結果
+    sent:
+      result: 結果：
+      version: バージョン：
+      install: 使い方：
+      os: OS：
+      connection: 接続方法：
+      adapter: アダプタ：
+      check: obd2-mcp --check の出力：
+    table_copied: コピーしました。GitHubのフォームの「obd2-mcp --check の出力」の欄に貼り付けてください。
+    table_selected: このブラウザーではコピーできませんでした。表を選んであるので、端末の操作でコピーしてください。
+    table_apart: 表が長くて、アドレスに入りません。ここでコピーして、GitHubのフォームの「obd2-mcp --check の出力」の欄に貼り付けてください。
     broke: 途中で接続が切れました。
     missing: ALLつのうちNUMBERつしか読めていません。読めなかった所は「異常なし」ではありません。
     missing_values: 読めていない値があります。読めなかった所は「異常なし」ではありません。

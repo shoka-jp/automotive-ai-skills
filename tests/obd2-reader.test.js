@@ -3,14 +3,17 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
-import { blocks, cut, fileName, fitsText, forFile, gapText, movingText, plainWords, stepText, textForAI, textToPass } from '../assets/js/obd2-reader-core.js';
+import { blocks, cut, fileName, firstSentence, fitsText, forFile, formAddress, formFields, gapText, movingText, plainWords, stepText, systemOf, tableOf, textForAI, textToPass } from '../assets/js/obd2-reader-core.js';
 
 const root = new URL('../', import.meta.url), { folder } = JSON.parse(readFileSync(new URL('_data/obd2_mcp.json', root), 'utf8'));
-const { MockTransport, MOCK_SCENARIOS, partsOf, readCar, renderReport } = await import(new URL(`assets/obd2-mcp/${folder}/browser.js`, root));
+const { checkCar, MockTransport, MOCK_SCENARIOS, partsOf, readCar, renderCheck, renderReport, verdict, verdictText } = await import(new URL(`assets/obd2-mcp/${folder}/browser.js`, root));
 const toJSON = 'import json, sys, yaml; print(json.dumps(yaml.safe_load(open(sys.argv[1], encoding="utf-8"))))';
-const yaml = ['python3', 'python'].map(python => spawnSync(python, ['-c', toJSON, '_data/obd2_reader.yml'], { cwd: root, encoding: 'utf8' })).find(run => !run.error);
-assert.equal(yaml.status, 0, yaml.stderr);
-const { cars, ...words } = JSON.parse(yaml.stdout), langs = Object.keys(words);
+function readYaml(path) {
+  const run = ['python3', 'python'].map(python => spawnSync(python, ['-c', toJSON, path], { cwd: root, encoding: 'utf8' })).find(run => !run.error);
+  assert.equal(run.status, 0, run.stderr);
+  return JSON.parse(run.stdout);
+}
+const { cars, ...words } = readYaml('_data/obd2_reader.yml'), langs = Object.keys(words);
 Math.random = () => 0.5; // the practice cars vary their values a little
 
 const parts = report => Object.values(report.sections);
@@ -35,7 +38,7 @@ test('both languages have the same words, and every practice car has its name in
   for (const list of [cars.map(({ id }) => id), Object.keys(words.en.cars), Object.keys(words.ja.cars)]) assert.deepEqual([...list].sort(), [...MOCK_SCENARIOS].sort());
   for (const { id, light } of cars) assert.equal(readings[id].sections.read_dtcs.data.mil_on, light, `the light of ${id}`);
   for (const lang of langs) assert.deepEqual(Object.keys(words[lang].script.parts), Object.keys(readings.catalyst.sections), 'the order in which the parts are read');
-  assert.deepEqual([stepText(words.en.script, 1, 5, 'read_dtcs'), stepText(words.ja.script, 1, 5, 'read_dtcs')], ['1 of 5: trouble codes', '5つのうち1つ目：故障コード']);
+  assert.deepEqual(langs.map(lang => stepText(words[lang].script, 1, 5, words[lang].script.parts.read_dtcs)), ['1 of 5: trouble codes', '5つのうち1つ目：故障コード']);
 });
 test('three statements stand above the report of every practice car: light, codes with their number, and what was not looked at', () => {
   const lights = { en: { true: 'The check-engine light is on.', false: 'The check-engine light is off.' }, ja: { true: 'エンジン警告灯は、ついています。', false: 'エンジン警告灯は、消えています。' } };
@@ -234,11 +237,76 @@ test('what goes to a workshop, the family or a file: the mark or the time first,
   }
   // The name of the file has only letters, digits and hyphens, with the time of the reading, and "practice" for a practice car.
   const at = new Date(2026, 0, 2, 3, 4).getTime();
-  assert.deepEqual([fileName(at, false), fileName(at, true)], ['car-reading-2026-01-02-0304', 'car-reading-practice-2026-01-02-0304']);
+  assert.deepEqual([fileName('reading', at), fileName('reading-practice', at)], ['car-reading-2026-01-02-0304', 'car-reading-practice-2026-01-02-0304']);
   // Older editors of Windows need the mark at the beginning to read Japanese, and both characters at the end of a line.
   const file = new TextEncoder().encode(forFile('車\nP0420\n'));
   assert.deepEqual([...file.slice(0, 3)], [0xef, 0xbb, 0xbf]);
   assert.equal(new TextDecoder().decode(file), '車\r\nP0420\r\n');
+});
+// ---------- Is it the adapter or the car? ----------
+/** An adapter on a practice car, which the check takes for a real one. `change(command)` can give another answer, or throw. */
+const checkOf = (change = () => undefined, car = new MockTransport('catalyst')) => checkCar({ transport: { describe: () => 'serial:browser@38400', open: () => car.open(), close: () => car.close(), sendRaw: async command => change(command) ?? car.sendRaw(command) } });
+const always = text => command => (command.startsWith('AT') ? undefined : text), gone = () => { throw new Error('Failed to open serial port'); };
+const checks = Object.fromEntries(await Promise.all(Object.entries({
+  works: [], partly: [command => (command === '010C' ? 'CAN ERROR' : undefined)], car_silent: [always('UNABLE TO CONNECT')], adapter_lacks_commands: [command => (command === 'ATSP0' ? '?' : undefined)], no_adapter: [gone],
+}).map(async ([found, change]) => [found, await checkOf(...change)])));
+test('each step of the check has its name, and the finding comes first, then what to do, without blame', () => {
+  for (const [found, result] of Object.entries(checks)) {
+    assert.equal(verdict(result), found);
+    for (const lang of langs) {
+      assert.deepEqual(result.steps.map(({ name }) => name), Object.keys(words[lang].script.checks), 'in the order of obd2-mcp');
+      const text = verdictText(result, lang), { main, more } = firstSentence(text);
+      assert.equal(main + (lang === 'en' ? ' ' : '') + more, text);
+      assert.match(main, lang === 'en' ? /^[^.]+\.$/ : /^[^。]+。$/);
+      assert.ok(more.length > 20, `${found} ${lang}: what to do next`);
+      assert.doesNotMatch(text, /\bbroken\b|\bbuy\b|\bdefect|買|購入|壊れ|こわれ|故障して/i);
+    }
+  }
+  assert.match(verdictText(checks.works, 'en'), /says nothing about the state of the car/);
+  assert.match(verdictText(checks.works, 'ja'), /車の状態は、この結果からは分かりません/);
+  assert.deepEqual(firstSentence('One sentence only'), { main: 'One sentence only', more: '' });
+  for (const lang of langs) {
+    const { find_out, find_out_note, reading_check, verdict: title, check_again, read_now, report_it, report_text, sent_see, sent_note, table_copy, form_note, form, record, record_text, record_save } = words[lang];
+    const text = [find_out, find_out_note, reading_check, title, check_again, read_now, report_it, report_text, sent_see, sent_note, table_copy, form_note, form, record, record_text, record_save].join(' ');
+    assert.doesNotMatch(text, /\bbroken\b|\bbuy\b|買|購入|壊れ|こわれ/i);
+    // Before the link: that it is public, that it needs an account, that there is no other way, and that the content goes into the address.
+    for (const point of lang === 'en' ? [/public report on GitHub/, /need an account/, /Without one, we cannot receive it/] : [/GitHubで公開され、だれでも読めます/, /アカウントが必要/, /アカウントがないと、受け取れません/]) assert.match(report_text, point);
+    assert.match(form_note, lang === 'en' ? /inside its address\. It is public only after/ : /アドレスに入って.*公開されるのは/);
+    for (const [part, point] of lang === 'en' ? [[sent_note, /No chassis number/], [sent_note, /how many trouble codes.*not which/], [record_text, /trouble codes, values.*no chassis number/], [record_text, /public, too/]] : [[sent_note, /車台番号.*入りません/], [sent_note, /件数だけ/], [record_text, /故障コード、センサーの値.*車台番号は入りません/], [record_text, /これも公開/]]) assert.match(part, point);
+  }
+});
+test('the form for real cars is filled in with its own words, and its address holds nothing that names the car or its owner', () => {
+  const form = 'https://github.com/shoka-jp/obd2-mcp/issues/new?template=hardware-report.yml', { body } = readYaml('tests/fixtures/obd2/hardware-report.yml'), device = { usbVendorId: 0x1a86, usbProductId: 0x7523 };
+  const field = Object.fromEntries(body.filter(({ id }) => id).map(({ id, attributes }) => [id, attributes]));
+  const fields = (found, more) => formFields(found, checks[found].adapter, { version: '1.2.3 (abcdef0)', system: 'Android, Google Chrome 159', device, ...more });
+  for (const [found, result] of Object.entries(checks)) for (const classic of [false, true]) {
+    const filled = fields(found, classic ? { device: { bluetoothServiceClassId: '00001101-0000-1000-8000-00805f9b34fb' } } : {}), table = tableOf(renderCheck(result), form);
+    for (const [id, value] of filled) {
+      assert.ok(field[id], `the form has a field ${id}`);
+      if (!field[id].options || id === 'install') continue;
+      assert.ok(field[id].options.includes(value), `${id}: the form has no choice "${value}"`);
+    }
+    assert.deepEqual(filled.map(([id]) => id), ['result', 'version', 'install', 'os', 'connection', ...(found === 'no_adapter' && classic ? [] : ['adapter'])]);
+    assert.match(Object.fromEntries(filled).connection, classic ? /^Bluetooth classic/ : /^USB/);
+    const { address, whole } = formAddress(form, filled, table), { origin, pathname, searchParams } = new URL(address);
+    assert.deepEqual([whole, origin + pathname, Object.fromEntries(searchParams)], [true, 'https://github.com/shoka-jp/obd2-mcp/issues/new', { template: 'hardware-report.yml', ...Object.fromEntries(filled), check: table }]);
+    assert.ok(encodeURIComponent(address).length < 5000, `${found}: ${encodeURIComponent(address).length} characters, also inside the address of a sign-in page`);
+    assert.doesNotMatch(address, /P0\d{3}|\b[A-HJ-NPR-Z0-9]{17}\b|template%3D/, 'no code and no number of the car, and not the address of the form once more');
+    assert.ok(table.startsWith('### ') && table.includes('| Step | Result | Time |') && !table.includes(form));
+  }
+  assert.ok(field.check, 'the field for the table');
+  // The form gets this choice with a change at obd2-mcp. Until then GitHub leaves the field open. Once it is there, both have to say the same.
+  const browser = field.install.options.filter(option => /browser/i.test(option)), { install } = Object.fromEntries(fields('works'));
+  assert.deepEqual(browser.filter(option => option !== install), [], 'How you ran it');
+  // The chip of the cable is the only thing that the browser says about it. What nobody knows stays open.
+  assert.equal(Object.fromEntries(fields('works')).adapter, `${checks.works.adapter}, USB 1A86:7523`);
+  assert.deepEqual(formFields('no_adapter', undefined, { version: '1', system: '', device: {} }).map(([id]) => id), ['result', 'version', 'install']);
+  // A device that says strange things for long: the table stays here, and the address holds the rest.
+  const strange = formAddress(form, fields('works'), 'ÿ'.repeat(900));
+  assert.deepEqual([strange.whole, new URL(strange.address).searchParams.has('check'), new URL(strange.address).searchParams.get('version')], [false, false, '1.2.3 (abcdef0)']);
+  // The system and the browser with its first number, not the model of the phone.
+  const brands = [{ brand: 'Not;A=Brand', version: '99' }, { brand: 'Google Chrome', version: '159' }, { brand: 'Chromium', version: '159' }];
+  assert.deepEqual([systemOf({ platform: 'Android', brands }), systemOf({ platform: 'Linux', brands: brands.toSpliced(1, 1) }), systemOf({ platform: 'macOS' }), systemOf(undefined)], ['Android, Google Chrome 159', 'Linux, Chromium 159', 'macOS', '']);
 });
 test('the scripts of the page write what a car says as text, send nothing and clear nothing; only a tab keeps the last result', () => {
   for (const name of ['obd2-reader.js', 'obd2-reader-core.js']) {

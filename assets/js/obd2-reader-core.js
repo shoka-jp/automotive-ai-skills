@@ -4,7 +4,7 @@
  */
 
 export const fill = (text, values) => text.replace(/NUMBER|ALL|PART|LIST|TIME|NAME/g, name => values[name]);
-export const stepText = (t, number, all, name) => fill(t.step, { NUMBER: number, ALL: all, PART: t.parts[name] });
+export const stepText = (t, number, all, part) => fill(t.step, { NUMBER: number, ALL: all, PART: part });
 
 /**
  * The sentence that has to stand above every value when something is missing, or nothing. `parts` says what became of each part of the report,
@@ -79,13 +79,61 @@ export function textToPass(text, t, { first, gap, three, address }) {
   const said = three.map(({ main, more }) => `- ${[main, more].filter(Boolean).join(t.space)}`).join('\n');
   return [[...first, gap].filter(Boolean).join('\n'), said, text.trim(), t.made_with + t.space + address].join('\n\n') + '\n';
 }
-/** Letters, digits and hyphens only: the time of the reading, and nothing about the car. */
-export function fileName(at, practice) {
+/** Letters, digits and hyphens only: what it is, and when it was read. Nothing about the car. */
+export function fileName(what, at) {
   const day = new Date(at), [month, date, hours, minutes] = [day.getMonth() + 1, day.getDate(), day.getHours(), day.getMinutes()].map(number => String(number).padStart(2, '0'));
-  return `car-reading-${practice ? 'practice-' : ''}${day.getFullYear()}-${month}-${date}-${hours}${minutes}`;
+  return `car-${what}-${day.getFullYear()}-${month}-${date}-${hours}${minutes}`;
 }
 /** Older editors of Windows take Japanese without the mark at the beginning for another encoding, and show lines without \r as a single one. */
 export const forFile = text => '\ufeff' + text.replaceAll('\n', '\r\n');
+
+/** What obd2-mcp says to the owner: the first sentence is what was found, the rest is what to do now. */
+export function firstSentence(text) {
+  const [, main = text, more = ''] = /^(.+?(?:。|\.(?= )))\s*(.*)$/s.exec(text) ?? [];
+  return { main, more };
+}
+
+// The form for reports on real cars (hardware-report.yml of obd2-mcp) takes only its own words for these three, or its field stays empty.
+// tests/obd2-reader.test.js compares them with a copy of the form.
+const PARTLY = 'Partly worked: adapter connected, some readings failed / 一部動いた：アダプタには接続できたが一部取得できない';
+const CHOICES = {
+  result: { works: 'Worked: codes and live data were read / 動いた：コードとライブデータを取得できた', partly: PARTLY, adapter_lacks_commands: PARTLY,
+    car_silent: 'Adapter connected, vehicle did not respond / アダプタには接続できたが車両が応答しない', no_adapter: 'Could not connect to the adapter / アダプタに接続できない' },
+  install: 'In the browser / ブラウザーで',
+  connection: { usb: 'USB (serial)', classic: 'Bluetooth classic (serial port) / クラシックBluetooth（シリアル）' },
+};
+/**
+ * What the page can fill in there: a list of [field, value]. It leaves out what it does not know, and the form asks the owner for that. `device`
+ * is what the browser says about a serial port: a number for the chip of a USB cable, or that it is Bluetooth.
+ */
+export function formFields(found, adapter, { version, system, device: { usbVendorId, usbProductId = 0, bluetoothServiceClassId } }) {
+  const usb = usbVendorId !== undefined, chip = usb && `USB ${[usbVendorId, usbProductId].map(id => id.toString(16).toUpperCase().padStart(4, '0')).join(':')}`;
+  return Object.entries({
+    result: CHOICES.result[found], version, install: CHOICES.install, os: system,
+    connection: bluetoothServiceClassId !== undefined ? CHOICES.connection.classic : usb && CHOICES.connection.usb,
+    adapter: [adapter, chip].filter(Boolean).join(', '),
+  }).filter(([, value]) => value);
+}
+/**
+ * The address of the form with these fields and the table in it. GitHub takes about 8,000 characters (from memory). Whoever is not signed in
+ * comes by way of another address that holds this one, with every special character written out once more, so that length counts. When it is
+ * too long, the table stays here (`whole` is false), and the owner copies it.
+ */
+export function formAddress(form, fields, table, most = 8000) {
+  const few = new URL(form);
+  for (const [field, value] of fields) few.searchParams.set(field, value);
+  const all = new URL(few);
+  all.searchParams.set('check', table);
+  const whole = encodeURIComponent(all.href).length <= most;
+  return { address: (whole ? all : few).href, whole };
+}
+/** The table for the form, without the line that says where to paste it. */
+export const tableOf = (text, form) => text.split('\n').filter(line => !line.includes(form)).join('\n').trim();
+/** The system and the browser with its first number, as far as the browser says so by itself. No model of a phone. */
+export function systemOf({ platform, brands = [] } = {}) {
+  const real = brands.filter(({ brand }) => !/not.{0,3}a.{0,3}brand/i.test(brand)), { brand, version } = real.find(({ brand }) => brand !== 'Chromium') ?? real[0] ?? {};
+  return [platform, brand && `${brand} ${version}`].filter(Boolean).join(', ');
+}
 
 /** The report text, cut at its headings. Every line is in one of the three: above the first heading, in a part, below the line at the end. */
 export function cut(text) {

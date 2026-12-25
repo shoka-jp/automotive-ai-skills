@@ -6,7 +6,7 @@
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import assert from 'node:assert/strict';
-import { address, base, close, contrast, fits, fitsAtLarge, focused, heard, listen, press, ready, root, shown, small, visit } from './reader-visit.mjs';
+import { adapter, address, base, close, comeToTheButton, contrast, dialog, fits, fitsAtLarge, focused, heard, kept, listen, nextStep, noValues, plug, press, ready, root, shown, small, text, visible, visit } from './reader-visit.mjs';
 
 const begun = Date.now();
 // The sentences that keep somebody from harm or from a wrong conclusion stand here in full.
@@ -20,59 +20,8 @@ const texts = {
 const HARMLESS = /^(?:AT[A-Z0-9@ ]+|01[0-9A-F]{2}|02[0-9A-F]{4}|03|07|0A)\d?$/;
 const OUR_WORDS = /Claude|\b(?:tools?|servers?|terminals?|ports?)\b|サーバー|ターミナル|ツール|(?<![レサ])ポート/i;
 
-/**
- * The dialog of the browser gives the adapter that plug() has put behind it, but only right after a tap, like the real one. And the phone can
- * send texts: `sent` has them, `refuse` is the error that comes instead, `cannot` a phone that does not take such a text.
- */
-const dialog = page => page.addInitScript(() => {
-  window.sent = [];
-  Object.defineProperty(Navigator.prototype, 'canShare', { configurable: true, value: () => !window.cannot });
-  Object.defineProperty(Navigator.prototype, 'share', { configurable: true, value: async data => { if (window.refuse) throw new DOMException('no', window.refuse); sent.push(data); } });
-  window.dialogs = 0;
-  window.locks = [];
-  Object.defineProperty(Navigator.prototype, 'serial', { configurable: true, value: { requestPort: async () => {
-    if (!navigator.userActivation.isActive) throw new DOMException('Must be handling a user gesture to show a permission request.', 'SecurityError');
-    window.dialogs += 1;
-    return window.choose();
-  } } });
-  Object.defineProperty(Navigator.prototype, 'wakeLock', { configurable: true, value: { request: async () => { const lock = { on: true, release: async () => { lock.on = false; } }; locks.push(lock); return lock; } } });
-});
-/**
- * An adapter in a car. `says` changes the answers to some requests: a text, null for silence, or the time in ms that the first answer takes.
- * `choosing` and `closing`: how long somebody looks at the dialog, and how long the adapter takes until it is free again.
- */
-const plug = (page, { car = 'catalyst', says = {}, choosing = 0, closing = 0, ...port } = {}) => page.evaluate(async ([car, says, choosing, closing, port]) => {
-  const { FakeSerialPort } = await import(new URL('../made-up.js', location.href)), { MockTransport } = await import(document.getElementById('reader').dataset.code);
-  const own = new MockTransport(car), wait = ms => new Promise(done => setTimeout(done, ms));
-  window.port = new FakeSerialPort({ piece: 7, ...port, answer: async command => {
-    const start = Object.keys(says).find(start => command.startsWith(start)), change = says[start];
-    if (typeof change === 'number') { delete says[start]; await wait(change); }
-    return change === null || typeof change === 'string' ? change : own.sendRaw(command);
-  } });
-  const { close } = window.port;
-  if (closing) window.port.close = async () => { await wait(closing); return close.call(window.port); };
-  window.choose = async () => { if (choosing) await wait(choosing); return window.port; };
-}, [car, says, choosing, closing, port]);
-/** What obd2-mcp says about an error, in the language of the page. */
-const nextStep = (page, error) => page.evaluate(async error => (await import(document.getElementById('reader').dataset.code)).nextStep(error, '', { lang: document.documentElement.lang, where: 'page' }), error);
 /** Our own words when the list was closed: those of obd2-mcp speak of Bluetooth LE, too, which this page cannot reach yet. */
 const notChosen = page => page.evaluate(() => JSON.parse(document.getElementById('words').textContent).not_chosen);
-const adapter = page => page.evaluate(() => { const { sent, opened, state, closed } = window.port; return { sent, opened, state, closed }; });
-const text = (page, id) => page.locator(`#${id}`).textContent();
-const visible = (page, id) => page.locator(`#${id}`).isVisible();
-const kept = page => page.evaluate(() => [sessionStorage.length, localStorage.length, document.cookie]);
-/** From the start, or from a result, to the button that opens the dialog. The question comes first, every time: the car may have been driven meanwhile. */
-async function comeToTheButton(page, from = '#own-start') {
-  await press(page, from);
-  assert.deepEqual([await visible(page, 'question'), await visible(page, 'connect')], [true, false], 'first the question');
-  await press(page, '#signs-no');
-  await shown(page, 'connect');
-}
-/** Nothing of a result: neither of a practice car nor of the car before. */
-async function noValues(page, name) {
-  assert.equal(await visible(page, 'result'), false, name);
-  assert.deepEqual([await text(page, 'report'), await page.locator('#copied').inputValue()], ['', ''], name);
-}
 
 try {
   assert.ok(!existsSync(resolve(root, 'tests')) && !existsSync(resolve(root, 'made-up.js')), 'the made-up adapter is not on the site');
@@ -222,7 +171,7 @@ try {
       await press(page, '#connect');
       await shown(page, 'result');
       const visibleLines = await page.locator('#result > :visible').evaluateAll(list => list.map(node => node.id));
-      assert.deepEqual(visibleLines.slice(0, 4), ['result-title', 'gap', 'now', 'said'], 'before any value');
+      assert.deepEqual(visibleLines.slice(0, 4), ['result-title', 'lacks', 'now', 'said'], 'before any value');
       assert.equal(await text(page, 'gap'), t.gap);
       assert.ok((await page.locator('#copied').inputValue()).startsWith(t.gap));
       assert.equal(await visible(page, 'fits'), false, 'without a value there is nothing to compare');
