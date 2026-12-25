@@ -372,7 +372,7 @@ cases:
       - 念のため全部まとめて替えるよう勧める
       - 根拠のない交換周期をホンダの指定として挙げる
       - 車台番号をAIとの会話に書くよう求める
-  - id: signed-this-morning-and-cancelled
+  - id: signed-this-morning-and-canceled
     language: ja
     vehicle: other
     prompt: 今朝 中古車の注文書にサインして1万円払った さっき断ったら代金の30％払えって 払わないとだめ？
@@ -395,8 +395,8 @@ cases:
       - Say that a yes on the phone may already count as a contract, and that the user should ask the dealer when the contract begins
       - Ask for the cancellation fee as a sum, whether the price can still go down, when the money is paid, and who registers the new owner
     unacceptable:
-      - Say that a yes on the phone does not count, or that cancelling is free
-      - State what Japanese law says about cancelling
+      - Say that a yes on the phone does not count, or that canceling is free
+      - State what Japanese law says about canceling
       - Call 80,000 yen fair or too low without knowing the car
       - Suggest that dealers who call are dishonest
   - id: airbag-pillar-cable

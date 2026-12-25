@@ -491,7 +491,7 @@ export function makeBrief(data, input, options = {}) {
       : 'Do not invent specifications, costs, or failure rates; defer safety-critical hands-on work to qualified professionals.' + (told ? ' If the user describes a dangerous symptom, first say not to drive, not even to a garage, but to call a tow truck. With smoke, fire or a burning smell, or on a motorway, everyone gets away from the car before that.' : ''),
     // Somebody who buys or sells can have written about a contract that is signed already.
     ...(guide && concern[0] ? [ja ? '契約やキャンセルの相談なら、書面に何と書いてあるかを尋ね、法律上どうなるかは判断しないでください。日本ですでに困っている人には、お金を払う前に消費者ホットライン188へ電話するよう伝えてください。'
-      : 'If the concern is about a contract or cancelling it, ask what the paper says and do not judge what the law says. Tell somebody in Japan who is already in trouble to call the consumer hotline 188 before paying anything.'] : []),
+      : 'If the concern is about a contract or canceling it, ask what the paper says and do not judge what the law says. Tell somebody in Japan who is already in trouble to call the consumer hotline 188 before paying anything.'] : []),
     // In Japan the ministry's search goes by car, model code or date, not by chassis number. NHTSA in the USA has a lookup for the single car.
     ...(official ? [messages[lang]['no-vin-ai'], messages[lang]['official-ai']] : [messages[lang]['no-vin-ai-abroad']]),
     // Many people read the answer on a phone. Whoever wants more asks for it.
