@@ -86,7 +86,7 @@ en:
     line: "Something wrong?"
     title: This sign may mean a recall
     stopped: "Smoke, fire or a smell of fuel? Stop in a safe place, switch the engine off and get everyone away from the car. With smoke, fire or a leak, call the fire service (<a href=\"tel:119\">119</a> in Japan). <span class=\"car-note\">(this project's advice)</span><br>Stopped on the road? First read “PAGE”"
-    first: "Brakes or steering feel wrong, the engine stalls, a red warning light stays on or a light flashes: do not drive, not even to the workshop. Call. That comes first, even where the advice below is milder."
+    first: "Brakes or steering feel wrong, the engine stalls, a red warning light stays on or a warning light flashes: do not drive, not even to the workshop. Call. That comes first, even where the advice below is milder."
     stopped_page: Car broke down in Japan?
     stopped_url: /docs/car-stopped.html
     now: What to do now

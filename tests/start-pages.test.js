@@ -42,8 +42,8 @@ test('whoever must stop finds it in the first line, by the word "red"; no other 
   }
   // The page behind it says so, too, and its first line leads there: it begins with the expressway.
   for (const [path, jump] of [['docs/car-stopped.md', /\n\[Traffic passes me\].* · \[Red light\]\(#[^)]*red-warning-light\) · /], ['docs/car-stopped.ja.md', /\n\[道路で止まった\].* · \[赤い警告灯\]\(#[^)]*赤い警告灯\) · /]]) assert.match(read(path), jump);
-  assert.match(read('docs/car-stopped.md'), /\n- \*\*A red warning light stays on, or one flashes:\*\* stop in a safe place/);
-  assert.match(read('docs/car-stopped.ja.md'), /\n- \*\*赤い警告灯が消えない、警告灯が点滅する：\*\* 動くうちに安全な場所に止め/);
+  assert.match(read('docs/car-stopped.md'), /\n- \*\*A red warning light stays on, any warning light flashes, or the brakes or steering feel wrong:\*\* stop in a safe place/);
+  assert.match(read('docs/car-stopped.ja.md'), /\n- \*\*赤い警告灯が消えない、警告灯が点滅する、ブレーキやハンドルがおかしい：\*\* 動くうちに安全な場所に止め/);
 });
 test('every line leads to a page that is there, in the language of its list, and to a goal that the checklist has', () => {
   const goals = JSON.parse(read('assets/data/vehicle-brief.json')).workflows.map(({ id }) => id);

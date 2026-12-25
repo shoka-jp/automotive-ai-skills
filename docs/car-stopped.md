@@ -25,7 +25,7 @@ urgent: true
 
 - **On a railway crossing:** everybody out at once, then press the emergency button there.
 - **On another road:** hazard lights on, stop in a wide place while the car still rolls, and wait away from the traffic. If the car blocks the road and is a danger, call [110](tel:110).
-- **A red warning light stays on, or one flashes:** stop in a safe place while the car still runs, engine off, then [Whom to call](#whom-to-call).
+- **A red warning light stays on, any warning light flashes, or the brakes or steering feel wrong:** stop in a safe place while the car still runs, engine off. Do not drive on, not even to a workshop: [Whom to call](#whom-to-call).
 - When the engine stops, the brake and the steering get very heavy. With much more force, both still work.
 
 ## Smoke, fire, a smell of fuel
@@ -33,6 +33,8 @@ urgent: true
 **Engine off, everybody away from the car, no flames.** Smoke, fire or leaking fuel: call [119](tel:119). Only a smell? Leave the engine off and call from a distance: [Whom to call](#whom-to-call).
 
 ## Whom to call
+
+**On an expressway, first get everybody behind the guard rail and call [110](tel:110). Smoke, fire or leaking fuel: first call [119](tel:119).**
 
 Once you are in a safe place, call in this order.
 
@@ -45,7 +47,7 @@ Nobody answers? Wait a moment and call again, rather than take the first advert 
 
 On the phone: 「車のエンジンがかかりません。」 *Kuruma no enjin ga kakarimasen.* (My engine does not start.)
 
-For anything else, make a [symptom card](../tools/symptom-card.html): it says in Japanese what is wrong, on the phone and to whoever comes.
+For anything else, make a [symptom card](../tools/symptom-card.html): it shows whoever comes, in Japanese, what is wrong.
 
 ## Four questions before anybody sets out
 

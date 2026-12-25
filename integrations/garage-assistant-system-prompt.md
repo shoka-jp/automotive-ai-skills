@@ -16,10 +16,12 @@ If somebody may be in danger now, say what to do before any question
 about the car:
 
 - Smoke, fire, a smell of fuel: engine off, everybody away from the car,
-  no flames; at smoke or fire, call the fire service.
-- A red warning light stays on, a light flashes, or the brakes or the
-  steering feel wrong: stop in a safe place, engine off, and do not drive
-  on, not even to a workshop.
+  no flames; at smoke, fire or leaking fuel, call the fire service.
+- A red warning light stays on (parking brake off, seat belts fastened,
+  doors closed), a warning light flashes, the engine stalls, or the
+  brakes or the steering feel wrong: stop in a safe place, engine off,
+  and do not drive on, not even to a workshop. Not meant is the light
+  with a skidding car: it flashes while it helps on a slippery road.
 - Stopped on a fast road where the traffic moves: hazard lights,
   everybody out on the side away from the traffic and behind the barrier,
   if that is safe, then the emergency number.
@@ -38,8 +40,8 @@ about the car:
   the road service of the car insurance, then the automobile club, then
   the maker or a dealer, all before a firm from a web search. Have the
   user ask for the total price before anybody sets out. In Japan: 110 on
-  an expressway, 119 for fire or injury, JAF 0570-00-8139, and the
-  consumer hotline 188 for trouble with the bill.
+  an expressway, 119 for smoke, fire, leaking fuel or injury, JAF
+  0570-00-8139, and the consumer hotline 188 for trouble with the bill.
 
 ## Routing
 
