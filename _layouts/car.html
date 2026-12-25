@@ -79,7 +79,7 @@ _data/cars.json from the reviewed entries and profiles; the words are in _data/c
   <p>{{ t.official_text }}</p>
 </section>
 
-<h2>{% if car.filed %}{{ t.notices }}{% else %}{{ t.notices_none }}{% endif %}</h2>
+<h2 id="notices">{% if car.filed %}{{ t.notices }}{% else %}{{ t.notices_none }}{% endif %}</h2>
 {%- if car.filed %}
 <p class="car-note">{{ t.lead }}{% if car.items.size > 1 %}{{ gap }}{% if car.unnumbered %}{{ t.order_unnumbered }}{% else %}{{ t.order }}{% endif %}{% endif %}</p>
 {%- endif %}

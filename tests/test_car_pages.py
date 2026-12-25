@@ -280,6 +280,9 @@ class Signs(unittest.TestCase):
     def test_the_lights_come_first_and_then_the_newest_notice(self):
         car = self.car(several=[{'other': [NOISE]}], plain=[{'other': [SMELL]}, {'lights': ['unnamed'], 'other': [SMELL]}], none=[{'lights': ['abs']}, {'lights': ['charge']}])
         self.assertEqual([[(item['entry'], item['sign']) for item in block] for block in car['signs']], [[('none', 1)], [('none', 0)], [('plain', 1)], [('several', 0)], [('plain', 0)]])
+        # Of the signs without a light, those for the fire service come first.
+        fire = {'other': [SMELL], 'now': {'en': 'Get out and call 119.', 'ja': '車から離れて119番に通報してください。'}}
+        self.assertEqual([[item['entry'] for item in block] for block in self.car(several=[{'other': [NOISE]}], plain=[fire], none=[{'lights': ['abs']}])['signs']], [['none'], ['plain'], ['several']])
 
     def test_a_sign_has_the_numbers_codes_and_years_that_it_is_about(self):
         signs = {'several': [{'other': [NOISE], 'notices': ['9001']}, {'other': [SMELL], 'codes': ['BB1', 'CC1']}, {'lights': ['abs']}]}

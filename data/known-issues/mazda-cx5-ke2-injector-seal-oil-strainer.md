@@ -16,7 +16,7 @@ The engine can seize and stall. In item (1) of recall 3997, inadequate injector 
 ## Symptoms an owner can detect
 
 - A relevant warning lamp or reported low oil pressure requires professional assessment, not a generic DPF-cleaning recommendation.
-- Do not run the engine to collect more demonstration footage if low oil pressure is suspected. Have the workshop decide transport and testing.
+- This project's advice: if the light comes on, stop in a safe place and switch the engine off. If low oil pressure is suspected, do not start it again, not even to film the fault, and let a workshop decide about transport and testing.
 
 ## Severity
 

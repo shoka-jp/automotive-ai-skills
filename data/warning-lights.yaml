@@ -3,7 +3,8 @@
 #   name     what the makers call it; a message with the words that stand in the display
 #   hint     (optional) stands in brackets behind the name: what somebody sees who does not know it
 #   in_text  (optional) how the texts of the entries write it, if they do not write the name
-# scripts/build_brief_data.py stops if an entry names a light in its text and not in its signs, or the other way round.
+# scripts/build_brief_data.py stops if an entry names a light in its text and not in its signs, or the other way round. It knows only the
+# lights of this list: if a text names another one, such as 「油圧警告灯」, add it here first. Nothing else will tell you that it is missing.
 schema_version: 1
 lights:
 - id: charge
@@ -38,7 +39,7 @@ lights:
 - id: idling_stop
   name: {en: flashing idling-stop indicator, ja: アイドリングストップ表示灯の点滅}
   in_text: {en: [idling-stop indicator, idle-stop indicator], ja: [アイドリングストップ表示灯]}
-# The text says that a warning light comes on, but not which one.
+# The text says that a warning light comes on, but not which one. Not for a light that the text names: the page would say “not known which one”.
 - id: unnamed
   name: {en: a warning light, ja: 警告灯}
   hint: {en: not known which one, ja: どの警告灯かは不明}

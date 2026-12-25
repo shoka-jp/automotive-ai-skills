@@ -16,7 +16,7 @@ The engine can stall. The tightening and strength settings of the crank pulley b
 ## Symptoms an owner can detect
 
 - The notices describe engine stalling. Other symptoms are not described in the cited notices; do not attribute a noise or warning light to this recall without a dealer inspection.
-- Do not keep driving to reproduce a stall; seek professional help.
+- This project's advice: if the engine stalls, stop in a safe place and call a Suzuki dealer or roadside assistance. Do not keep driving to see whether it happens again.
 
 ## Severity
 

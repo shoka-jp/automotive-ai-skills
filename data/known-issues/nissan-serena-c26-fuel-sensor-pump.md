@@ -20,7 +20,7 @@ Recall 3248 and part 2 of recall 3476 are about the stalling. The engine stops b
 ## Symptoms an owner can detect
 
 - For the leak, the cited pages name no warning light and no other sign. For the fault in the cold, recall 3248 names a warning light and an engine that runs badly, and recall 3476 an unsteady engine speed. No page says how cold it has to be, and none tells owners what to do until the repair.
-- This project's advice on the leak: a smell of fuel in or near the car can have other causes, but do not ignore it. If you are driving, stop in a safe place, switch the engine off and get everyone out of the car. Then leave the engine off, keep flames and sparks away, and call a dealer or roadside assistance. If there is smoke or fire, get everyone away from the car and call the fire service (119 in Japan).
+- This project's advice on the leak: a smell of fuel in or near the car can have other causes, but do not ignore it. If you are driving, stop in a safe place, switch the engine off and get everyone out of the car. Then leave the engine off, keep flames and sparks away, and call a dealer or roadside assistance. If there is smoke, fire or a leak, get everyone away from the car and call the fire service (119 in Japan).
 - After a stall on the road, braking and steering take much more strength than usual. According to Japan's transport ministry, both still respond when you put enough force on the pedal and the wheel. This project adds: switch on the hazard lights, let the car roll to the safest place within reach, get everyone out of the traffic and call roadside assistance.
 
 ## Severity

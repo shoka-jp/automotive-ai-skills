@@ -1085,9 +1085,11 @@ try {
       assert.deepEqual(Object.keys(words.delays).filter(key => said.includes(words.delays[key])), delay ? [delay] : [], `${link}: how long ${done} can take, as far as the maker says it`);
       // The second step has the link and phone number of the brief (_includes/recall-lookup.html and recallLookup() in brief-core.js).
       const { links: [lookup], phone } = makeBrief(data, { vehicle, market: 'Japan', task: 'buy', lang }).lookup;
-      const second = await steps.nth(1).locator('a').evaluateAll(list => list.map(a => [a.textContent.replace(/\s+/g, ' ').trim(), a.getAttribute('href')]));
+      const second = await steps.nth(1).locator('a:not([href="#notices"])').evaluateAll(list => list.map(a => [a.textContent.replace(/\s+/g, ' ').trim(), a.getAttribute('href')]));
       assert.deepEqual(second.slice(0, -1), [[lookup.label, lookup.url], ...(phone ? [[phone.number, `tel:${phone.number.replaceAll('-', '')}`]] : [])], link);
       if (phone) assert.ok((await text(steps.nth(1).locator('p'))).includes(words.phone + phone.number), link);
+      // Where the numbers do not stand in the step, it leads to their list, which begins behind the signs.
+      assert.deepEqual([await steps.nth(1).locator('a[href="#notices"]').count(), await page.locator('h2#notices').count()], [numbers.length > 6 ? 1 : 0, 1], link);
       assert.equal(second.at(-1)[0], words.answer);
       assert.match(second.at(-1)[1], new RegExp(`/docs/recall-lookups${lang === 'ja' ? '\\.ja' : ''}\\.html#`), 'what an answer means stands on one page only');
       const button = await steps.nth(1).locator('.car-button').boundingBox();
@@ -1101,8 +1103,8 @@ try {
         assert.ok(y + height <= 640, `${link}: “${await node.textContent()}” ends at ${y + height} px`);
       }
       assert.equal(await page.locator('#signs h3').count(), signs.length, link);
-      // Whoever stands beside the road is sent to the page for a stopped car, before any sign.
-      assert.deepEqual(await page.locator('#signs h2 + p a').evaluateAll(links => links.map(a => a.getAttribute('href'))), [`/automotive-ai-skills/docs/car-stopped${lang === 'ja' ? '.ja' : ''}.html`], link);
+      // Before any sign: 119 for smoke, fire or a leak, and the page for a stopped car for whoever stands beside the road.
+      assert.deepEqual(await page.locator('#signs h2 + p a').evaluateAll(links => links.map(a => a.getAttribute('href'))), ['tel:119', `/automotive-ai-skills/docs/car-stopped${lang === 'ja' ? '.ja' : ''}.html`], link);
       await page.setViewportSize({ width: 390, height: 844 });
       assert.equal(await box.locator(':scope > ol + p > .btn-primary').count(), 1, 'the checklist comes after the steps');
       // One list has each model code once: its checklist, unless the car has only one code, and the list of the transport ministry.

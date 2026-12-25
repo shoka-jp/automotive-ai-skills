@@ -54,8 +54,8 @@ def names_light(light, section, lang):
 def missing_words(words, text, lang):
     """The words of a sign that the text of the entry does not have: Japanese ones by their kanji and katakana, English ones from
     five letters on by their first five, so that "stalls" is found in "stalling"."""
-    parts = re.findall(r'[一-龠々]+|[ァ-ヶー]{2,}', words) if lang == 'ja' else [word[:5] for word in re.findall(r'[a-z]{5,}', words.lower())]
-    return [part for part in parts if part not in text.lower()]
+    parts = re.findall(r'[一-龠々]+|[ァ-ヶー]{2,}', words) if lang == 'ja' else re.findall(r'[a-z]{5,}', words.lower())
+    return [part for part in parts if (part if lang == 'ja' else part[:5]) not in text.lower()]
 
 
 def check(key, row, texts, lights, codes):
@@ -89,7 +89,7 @@ def check(key, row, texts, lights, codes):
             said = {lang: re.search(pattern, sign['now'][lang], re.I) for lang, pattern in zip(texts, patterns)}
             assert bool(said['en']) == bool(said['ja']), f"{place}: now says “{step}” only in {'English' if said['en'] else 'Japanese'}"
             for lang, pattern in zip(texts, patterns):
-                assert not said[lang] or re.search(pattern, texts[lang], re.I), f"{place}: now says “{step}”, but {row['files'][lang]} does not"
+                assert not said[lang] or re.search(pattern, texts[lang], re.I), f"{place}: now says “{step}”, but {row['files'][lang]} does not. Say it there in the same words, marked as this project's advice"
         for lang, pattern in zip(texts, STEPS[IDLE]):
             for light in sign.get('lights', []):
                 asked = any(re.search(pattern, line, re.I) and names_light(known[light], line, lang) for line in texts[lang].split('\n'))
@@ -102,7 +102,7 @@ def check(key, row, texts, lights, codes):
     if listed and (not signs or any(sign['from'] == 'project' for sign in signs)):
         for lang in texts:
             assert NO_SIGN[lang].search(section[lang]), (
-                f"{key}: {row['files'][lang]} does not say that the cited pages name no sign, but its signs are {'empty' if not signs else 'from the project'}")
+                f"{key}: {row['files'][lang]} does not say that the cited pages name no sign, but its signs are {'empty' if not signs else 'from the project'}. If that is true, say so there: “The notice names no sign”, 「届出に、兆候は書かれていません」")
 
 
 def for_page(sign, lights):

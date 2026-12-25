@@ -55,7 +55,7 @@ class OneSource(unittest.TestCase):
                      symptoms={'en': 'A warning light or the charging lamp comes on. The pump whistles.', 'ja': '警告灯がつき、ポンプが笛のような音を出す。'})
         # The sentence that a notice does not mention a light is no sign.
         self.refuses(r'signs 1: one\.md does not name brake ', {**SIGN, 'lights': ['charge', 'brake']})
-        self.refuses(r'signs 1: “a grinding noise” is not in the words of one\.md, which does not have grind, noise', {**SIGN, 'other': [{'en': 'a grinding noise', 'ja': '笛のような音'}]})
+        self.refuses(r'signs 1: “a grinding noise” is not in the words of one\.md, which does not have grinding, noise', {**SIGN, 'other': [{'en': 'a grinding noise', 'ja': '笛のような音'}]})
         self.refuses(r'signs 1: “ブレーキの異音” is not in the words of one\.ja\.md, which does not have 異音', {**SIGN, 'other': [{'en': 'whistling', 'ja': 'ブレーキの異音'}]})
         self.refuses(r'signs 1: “with a diesel engine” is not in the words of one\.md', {**SIGN, 'only': {'en': 'with a diesel engine', 'ja': '四輪駆動車'}})
 

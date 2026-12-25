@@ -16,7 +16,7 @@ The vehicle may accelerate unintentionally if the driver makes a specific operat
 ## Symptoms an owner can detect
 
 - The notices describe unintended acceleration immediately after cruise control ends. They describe no warning sign beforehand.
-- Until the update is confirmed, ask a Nissan dealer about using cruise control, and do not try to reproduce the condition.
+- This project's advice: if the car accelerates by itself, brake and stop in a safe place. Then do not use cruise control until a Nissan dealer has checked the car. Until the update is confirmed, ask a Nissan dealer about using cruise control, and do not try to reproduce the condition.
 
 ## Severity
 

@@ -52,11 +52,11 @@ then which recall it can be, for which codes and build years. Use: {% include ca
 {%- endfor %}
 </ul>
 {%- if s.say %}
-<p>{{ s.say_text }}</p>
+<p>{{ s.say_text | replace: 'MAKER', include.car.maker[include.lang] }}</p>
 <p class="car-say" lang="ja">{{ s.say }}</p>
 {%- endif %}
 <ul class="car-points">
-<li>{{ s.call }}</li>
+<li>{{ s.call | replace: 'MAKER', include.car.maker[include.lang] }}</li>
 <li>{{ s.proof }}</li>
 <li>{{ s.others }}</li>
 {%- if include.car.signless.size > 0 %}

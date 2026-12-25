@@ -172,10 +172,10 @@ def risk(event):
 
 
 def sign_blocks(items, signs, versions):
-    """What the page of a car lists by sign: the lights first, in the order of data/warning-lights.yaml, then the other signs with the
-    newest notice first. References with the same signs and the same advice stand in one block, each with the numbers, codes and
-    build years that the sign is about. `elsewhere`: the text names the sign, but none of its numbers is about it. That says something
-    only where no other reference has the sign."""
+    """What the page of a car lists by sign: the lights first, in the order of data/warning-lights.yaml, then the other signs, those for
+    the fire service before the rest, and each time the newest notice first. References with the same signs and the same advice stand
+    in one block, each with the numbers, codes and build years that the sign is about. `elsewhere`: the text names the sign, but none
+    of its numbers is about it. That says something only where no other reference has the sign."""
     order, blocks = {light: place for place, light in enumerate(signs['lights'])}, {}
 
     def about(group, sign):
@@ -193,10 +193,11 @@ def sign_blocks(items, signs, versions):
                          'rows': by_years([row for group in groups for row in about(group, sign)], versions), **({'elsewhere': True} if sign.get('notices') == [] else {})}
                 blocks.setdefault(json.dumps([sign['en']['names'], sign['en']['now'], sign['from'] == 'maker']), []).append(found)
 
-    def first_light(block):
-        names = signs['entries'][block[0]['entry']][block[0]['sign']]['en']['names']
-        return min((order[name['light']] for name in names if 'light' in name), default=len(order))
-    return sorted(([item for item in block if 'elsewhere' not in item] or block for block in blocks.values()), key=first_light)
+    def rank(block):
+        sign = signs['entries'][block[0]['entry']][block[0]['sign']]['en']
+        light = min((order[name['light']] for name in sign['names'] if 'light' in name), default=len(order))
+        return light, light == len(order) and '119' not in sign['now']
+    return sorted(([item for item in block if 'elsewhere' not in item] or block for block in blocks.values()), key=rank)
 
 
 def sign_names(blocks, signs, lang):

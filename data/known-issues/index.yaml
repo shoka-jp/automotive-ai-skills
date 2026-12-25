@@ -5,9 +5,11 @@
 # signs: what a driver can notice, for every entry with evidence_type. The page of a car lists it with the lights first. It says nothing that the
 # two texts of the entry do not say, and the command above stops where they differ. [] if they say that the notice names no sign. One item for
 # each group of signs with the same advice:
-#   lights   the ids of data/warning-lights.yaml for each light or message that the section about the symptoms names; unnamed if it does not say which
+#   lights   the ids of data/warning-lights.yaml for each light or message that the section about the symptoms names; unnamed if it does not say
+#            which. If a light is not in that file, add it there first: the command does not notice a light that it does not know
 #   other    what one hears, smells, sees or feels, in a few words of the texts
-#   now      what to do now, in at most 200 characters (100 in Japanese) and only with steps of the texts: one message needs the engine to idle
+#   now      what to do now, in at most 200 characters (100 in Japanese) and only with steps of the texts: one message needs the engine to idle.
+#            It begins with stopping in a safe place if the car can stop, burn or brake badly: whoever reads it may be driving
 #   from     maker: the maker names the sign and says what to do. notice: the cited pages name the sign or the failure, and the advice is this
 #            project's. project: the texts say that the cited pages name no early sign, so the sign is this project's too
 #   notices  only if the sign is not about all campaign_ids: the numbers that it is about, or [] if it is about none of them
@@ -251,8 +253,8 @@ entries:
       - {en: rough running, ja: エンジンの不調}
       - {en: stalling, ja: エンスト}
       now:
-        en: Ask a dealer before you drive the car again.
-        ja: 次に走らせる前に、販売店に相談してください。
+        en: Stop in a safe place, and ask a dealer before you drive the car again.
+        ja: 安全な場所に止めて、また走らせる前に、販売店に相談してください。
       from: notice
   - id: honda-nbox-jf3-jf4-fuel-pump
     title: Honda N-BOX JF3/JF4 — low-pressure fuel pump recall (engine may stall while driving)
@@ -287,8 +289,8 @@ entries:
       - {en: vibration, ja: 振動}
       - {en: stalling, ja: エンスト}
       now:
-        en: Do not keep driving to see whether it happens again. Have Honda check the car.
-        ja: また起きるか確かめるために走り続けず、ホンダで点検を受けてください。
+        en: Stop in a safe place and call a Honda dealer. Do not keep driving to see whether it happens again.
+        ja: 安全な場所に止めて、ホンダの販売店に連絡してください。また起きるか確かめるために走り続けないでください。
       from: notice
   - id: suzuki-wagon-r-mh23s-evaporator-leak
     title: Suzuki Wagon R MH23S — air conditioner evaporator, warranty extension (refrigerant may leak, poor cooling)
@@ -352,8 +354,8 @@ entries:
       - {en: the brake pedal needs unusually high effort, ja: ブレーキペダルに普段より強い力が必要}
       - {en: a change in braking performance, ja: ブレーキの効き方が変わった}
       now:
-        en: Do not test the brakes again and again. Ask a workshop about safe transport before you drive the car.
-        ja: ブレーキを何度も試さないでください。車を走らせる前に、安全な搬送方法を整備工場に相談してください。
+        en: Keep pressing the pedal firmly and stop in a safe place. Do not test the brakes again and again. Ask a workshop about safe transport before you drive the car.
+        ja: ペダルをしっかり踏み続けて、安全な場所に止めてください。ブレーキを何度も試さず、車を走らせる前に、安全な搬送方法を整備工場に相談してください。
       from: notice
   - id: nissan-serena-c26-eco-motor-bearing
     title: Nissan Serena C26/FC26/NC26/FNC26 — ECO motor bearing recall (engine may stop, fire risk)
@@ -424,8 +426,8 @@ entries:
       other:
       - {en: low oil pressure, ja: 油圧の低下}
       now:
-        en: If low oil pressure is suspected, do not run the engine. Let a workshop decide about transport and testing.
-        ja: 油圧の低下が疑われるときは、エンジンを回さないでください。搬送と点検は工場に相談してください。
+        en: Stop in a safe place and switch the engine off. If low oil pressure is suspected, do not start it again, and let a workshop decide about transport and testing.
+        ja: 安全な場所に止めて、エンジンを切ってください。油圧の低下が疑われるときは、かけ直さず、搬送と点検を工場に相談してください。
       from: notice
   - id: toyota-aqua-nhp10-brake-actuator
     title: Toyota Aqua and Voxy, Noah, Esquire and Sienta hybrids — brake actuator service campaign (brake assistance may weaken)
@@ -521,8 +523,8 @@ entries:
       - {en: vibration, ja: 振動}
       - {en: stalling, ja: エンスト}
       now:
-        en: Do not keep driving to see whether it happens again. Honda asks owners to contact a dealer.
-        ja: また起きるか確かめるために走り続けないでください。ホンダは、販売店への連絡を案内しています。
+        en: Stop in a safe place and call a Honda dealer. Do not keep driving to see whether it happens again.
+        ja: 安全な場所に止めて、ホンダの販売店に連絡してください。また起きるか確かめるために走り続けないでください。
       from: notice
   - id: honda-freed-gb5-gb8-fuel-pump
     title: Honda Freed / Freed+ GB5–GB8 — low-pressure fuel pump recall (engine may stall while driving)
@@ -557,8 +559,8 @@ entries:
       - {en: vibration, ja: 振動}
       - {en: stalling, ja: エンスト}
       now:
-        en: Do not keep driving to see whether it happens again. Honda asks owners to contact a dealer.
-        ja: また起きるか確かめるために走り続けないでください。ホンダは、販売店への連絡を案内しています。
+        en: Stop in a safe place and call a Honda dealer. Do not keep driving to see whether it happens again.
+        ja: 安全な場所に止めて、ホンダの販売店に連絡してください。また起きるか確かめるために走り続けないでください。
       from: notice
   - id: honda-vezel-ru-fuel-pump
     title: Honda Vezel RU1–RU4 — low-pressure fuel pump recall (engine may stall while driving)
@@ -593,8 +595,8 @@ entries:
       - {en: vibration, ja: 振動}
       - {en: stalling, ja: エンスト}
       now:
-        en: Do not keep driving to see whether it happens again. Honda asks owners to contact a dealer.
-        ja: また起きるか確かめるために走り続けないでください。ホンダは、販売店への連絡を案内しています。
+        en: Stop in a safe place and call a Honda dealer. Do not keep driving to see whether it happens again.
+        ja: 安全な場所に止めて、ホンダの販売店に連絡してください。また起きるか確かめるために走り続けないでください。
       from: notice
   - id: honda-nwgn-jh-fuel-pump
     title: Honda N-WGN JH1–JH4 — low-pressure fuel pump recall (engine may stall while driving)
@@ -629,8 +631,8 @@ entries:
       - {en: vibration, ja: 振動}
       - {en: stalling, ja: エンスト}
       now:
-        en: Do not keep driving to see whether it happens again. Honda asks owners to contact a dealer.
-        ja: また起きるか確かめるために走り続けないでください。ホンダは、販売店への連絡を案内しています。
+        en: Stop in a safe place and call a Honda dealer. Do not keep driving to see whether it happens again.
+        ja: 安全な場所に止めて、ホンダの販売店に連絡してください。また起きるか確かめるために走り続けないでください。
       from: notice
   - id: honda-stepwgn-rp-fuel-pump
     title: Honda Step WGN RP1–RP5 — low-pressure fuel pump recall (engine may stall while driving)
@@ -665,8 +667,8 @@ entries:
       - {en: vibration, ja: 振動}
       - {en: stalling, ja: エンスト}
       now:
-        en: Do not keep driving to see whether it happens again. Honda asks owners to contact a dealer.
-        ja: また起きるか確かめるために走り続けないでください。ホンダは、販売店への連絡を案内しています。
+        en: Stop in a safe place and call a Honda dealer. Do not keep driving to see whether it happens again.
+        ja: 安全な場所に止めて、ホンダの販売店に連絡してください。また起きるか確かめるために走り続けないでください。
       from: notice
   - id: toyota-sienta-170-parking-brake-pillar-clip
     title: Toyota Sienta 170 series — parking brake bolt and pillar clip recall (parking brake may stop working, power sliding door may open while driving)
@@ -736,8 +738,8 @@ entries:
     - other:
       - {en: the engine stalls, ja: エンスト}
       now:
-        en: Do not keep driving to see whether it happens again. Get professional help.
-        ja: また起きるか確かめるために走り続けず、専門家の支援を受けてください。
+        en: Stop in a safe place and call a Suzuki dealer or roadside assistance. Do not keep driving to see whether it happens again.
+        ja: 安全な場所に止めて、スズキの販売店かロードサービスに連絡してください。また起きるか確かめるために走り続けないでください。
       from: notice
   - id: suzuki-spacia-mk54s-mk94s-body-control-module
     title: Suzuki Spacia MK54S / MK94S — body control module recall (engine may not start)
@@ -834,8 +836,8 @@ entries:
       - {en: the motor stops while driving, ja: 走行中にモーターが止まる}
       - {en: the engine does not start, ja: エンジンがかからない}
       now:
-        en: Stop somewhere safe and get professional help. Do not keep driving to see whether it happens again.
-        ja: 安全な場所に止めて、専門家の支援を受けてください。確かめるために走り続けないでください。
+        en: Stop somewhere safe and call a Nissan dealer or roadside assistance. Do not keep driving to see whether it happens again.
+        ja: 安全な場所に止めて、日産の販売店かロードサービスに連絡してください。確かめるために走り続けないでください。
       from: notice
   - id: nissan-serena-c27-epower-engine-harness
     title: Nissan Serena e-POWER C27 — engine room harness recall (motor may stop while driving)
@@ -870,8 +872,8 @@ entries:
     - other:
       - {en: the motor stops while driving, ja: 走行中にモーターが止まる}
       now:
-        en: Stop somewhere safe and get professional help.
-        ja: 安全な場所に止めて、専門家の支援を受けてください。
+        en: Stop somewhere safe and call a Nissan dealer or roadside assistance.
+        ja: 安全な場所に止めて、日産の販売店かロードサービスに連絡してください。
       from: notice
   - id: nissan-epower-vcm-cruise-control
     title: Nissan e-POWER models and Leaf — vehicle control module recall (car may accelerate unintentionally just after cruise control ends)
@@ -906,8 +908,8 @@ entries:
     - other:
       - {en: the car accelerates unintentionally just after cruise control ends, ja: クルーズコントロールを終えた直後に、意図せず加速する}
       now:
-        en: Do not try to make it happen again. Ask a Nissan dealer about using cruise control.
-        ja: 再現しようとしないでください。クルーズコントロールを使ってよいか、日産の販売店に相談してください。
+        en: Brake and stop in a safe place. Do not use cruise control until a Nissan dealer has checked the car, and do not try to make it happen again.
+        ja: ブレーキを踏んで、安全な場所に止めてください。日産の販売店が点検するまで、クルーズコントロールを使わず、再現しようとしないでください。
       from: project
   - id: honda-n-series-egr-pipe
     title: Honda N-BOX, N-WGN, N-VAN and N-ONE — EGR recall (engine may stall while driving)
@@ -1407,8 +1409,8 @@ entries:
     - other:
       - {en: a smell of fuel, ja: 燃料のにおい}
       now:
-        en: Stop in a safe place, switch the engine off and get everyone out. Keep flames away and call a dealer or roadside assistance. If there is smoke or fire, get away from the car and call 119.
-        ja: 安全な場所に止めてエンジンを切り、全員が降りてください。火気を遠ざけて、販売店かロードサービスに連絡してください。煙や火が出たら、車から離れて119番に通報してください。
+        en: Stop in a safe place, switch the engine off and get everyone out. Keep flames away and call a dealer or roadside assistance. With smoke, fire or a leak, get away from the car and call 119.
+        ja: 安全な場所に止めてエンジンを切り、全員が降りてください。火気を遠ざけて、販売店かロードサービスに連絡してください。煙や火、漏れがあれば、車から離れて119番に通報してください。
       from: project
   - id: suzuki-wagon-r-mh23s-4wd-drive-shaft
     title: Suzuki Wagon R MH23S with four-wheel drive — drive shaft recall (car may lose drive or move while parked)
@@ -1557,8 +1559,8 @@ entries:
     - other:
       - {en: a smell of fuel, ja: 燃料のにおい}
       now:
-        en: Stop in a safe place, switch the engine off and get everyone out. Keep flames away and call a dealer or roadside assistance. If there is smoke or fire, get away from the car and call 119.
-        ja: 安全な場所に止めてエンジンを切り、全員が降りてください。火気を遠ざけて、販売店かロードサービスに連絡してください。煙や火が出たら、車から離れて119番に通報してください。
+        en: Stop in a safe place, switch the engine off and get everyone out. Keep flames away and call a dealer or roadside assistance. With smoke, fire or a leak, get away from the car and call 119.
+        ja: 安全な場所に止めてエンジンを切り、全員が降りてください。火気を遠ざけて、販売店かロードサービスに連絡してください。煙や火、漏れがあれば、車から離れて119番に通報してください。
       from: project
   - id: suzuki-wagon-r-mh23s-ac-compressor-evaporator
     title: Suzuki Wagon R MH23S — air conditioner recalls (compressor may seize, engine may stall)
@@ -1832,8 +1834,8 @@ entries:
     - other:
       - {en: the brake pedal or the parking brake travels further than usual, ja: ブレーキペダルや駐車ブレーキがいつもより深く動く}
       now:
-        en: Have the brakes checked before you drive on.
-        ja: 走り続ける前に、ブレーキを点検してもらってください。
+        en: Stop in a safe place, and have the brakes checked before you drive on.
+        ja: 安全な場所に止めて、走り続ける前に、ブレーキを点検してもらってください。
       from: project
   - id: toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter
     title: Toyota Aqua NHP10 and Sienta Hybrid NHP170G built in 2018 — DC-DC converter recall (12 V battery not charged, car may stop)
@@ -2022,16 +2024,16 @@ entries:
     - other:
       - {en: a smell of fuel, ja: 燃料のにおい}
       now:
-        en: Stop in a safe place, switch the engine off and get everyone out. Keep flames away and call a dealer or roadside assistance. If there is smoke or fire, get away from the car and call 119.
-        ja: 安全な場所に止めてエンジンを切り、全員が降りてください。火気を遠ざけて、販売店かロードサービスに連絡してください。煙や火が出たら、車から離れて119番に通報してください。
+        en: Stop in a safe place, switch the engine off and get everyone out. Keep flames away and call a dealer or roadside assistance. With smoke, fire or a leak, get away from the car and call 119.
+        ja: 安全な場所に止めてエンジンを切り、全員が降りてください。火気を遠ざけて、販売店かロードサービスに連絡してください。煙や火、漏れがあれば、車から離れて119番に通報してください。
       from: project
       notices: ['2897', '3476']
     - lights: [unnamed]
       other:
       - {en: the engine runs badly or stops in severe cold, ja: 厳しい寒さでエンジンが不調になる、止まる}
       now:
-        en: "Have an open recall 3248 or 3476 done before you drive on. If the engine stops on the road: hazard lights on, roll to the safest place, everyone out of the traffic, call roadside assistance."
-        ja: 未実施のリコール3248・3476は、乗る前に修理を受けてください。路上でエンジンが止まったら、ハザードランプをつけて一番安全な場所に止め、全員が車の流れから離れて、ロードサービスを呼んでください。
+        en: "If the engine stops on the road: hazard lights on, roll to the safest place, everyone out of the traffic, call roadside assistance. Have an open recall 3248 or 3476 done before you drive on."
+        ja: 路上でエンジンが止まったら、ハザードランプをつけて一番安全な場所に止め、全員が車の流れから離れて、ロードサービスを呼んでください。未実施のリコール3248・3476は、乗る前に修理を受けてください。
       from: notice
       notices: ['3248', '3476']
   - id: honda-rear-seat-belt-retractor

@@ -18,7 +18,7 @@ The notice stops there. It does not say how the brakes would change for the driv
 ## Symptoms an owner can detect
 
 - The cited pages name no sign. This project's explanation, not the maker's: when the shoes wear and nothing takes up the gap, the brake pedal and the parking brake may have to travel further. Worn shoes and other brake faults can cause the same.
-- This project's advice: if the brake pedal or the parking brake travels further than usual, have the brakes checked before you drive on. Do not open or adjust the drum brakes yourself.
+- This project's advice: if the brake pedal or the parking brake travels further than usual, stop in a safe place and have the brakes checked before you drive on. Do not open or adjust the drum brakes yourself.
 
 ## Severity
 

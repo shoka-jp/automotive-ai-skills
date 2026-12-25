@@ -619,6 +619,7 @@ a:hover { color: var(--blue-deep); }
 .car-signs h3 + .car-note { margin: 0; }
 .car-signs li { margin: 0.8rem 0 0; padding: 0.7rem 0 0; border-top: 1px solid var(--rule); }
 .car-signs li p { margin: 0.35rem 0 0; }
+.car-signs p a, .car-steps a[href="#notices"] { display: inline; } /* a quotation mark, a colon or a full stop stays beside it */
 .car-signs .car-points { margin: 0.9rem 0 0; padding: 0.4rem 0 0 1.1rem; border-top: 1px solid var(--rule); list-style: disc; }
 .car-signs .car-points li { margin: 0.4rem 0 0; padding: 0; border: 0; }
 .doc .car-signs .car-say { padding-left: 0.7rem; border-left: 3px solid var(--blue); font-size: 1rem; font-weight: 700; color: var(--ink); }
@@ -647,8 +648,10 @@ a:hover { color: var(--blue-deep); }
   .doc { max-width: none; padding-top: 0.5rem; }
   .doc h1, .doc h2, .doc h3 { break-after: avoid; }
   .doc th { background: none; color: var(--ink); }
-  .car-notices > li, .car-signs li, .doc tr { break-inside: avoid; }
+  .car-notices > li, .car-signs li p, .doc tr { break-inside: avoid; }
+  .car-signs h3 + .car-note { break-after: avoid; }
   .car-button::after { content: " " attr(href); font-weight: 400; overflow-wrap: anywhere; }
+  .car-stopped a[href^="/"]::after { content: " https://shoka-jp.github.io" attr(href); font-weight: 400; overflow-wrap: anywhere; }
   /* One sheet of A4 for the glove box, with lines for a pen. What helps nobody on paper stays on the page, whose address stands at the top: the
      sources, which are links, and the words about printing and about the English page. */
   .doc.urgent h2:last-of-type, .doc.urgent h2:last-of-type ~ *, #before-a-trip + p, #出かける前に + p, .doc.urgent p:has(> a[href*="#four-questions"]) { display: none; }

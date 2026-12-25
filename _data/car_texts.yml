@@ -13,7 +13,8 @@
 # the sentences for the seller (*_say) are in Japanese, to be shown on the phone. paper leads from the last step to docs/before-you-sign*.md.
 # abroad stands below the steps of the English pages and leads to docs/car-from-japan-abroad.md, for owners in other countries.
 # signs: the section for an owner whose car behaves strangely (_includes/car-signs.html), and the line at the top of the page that leads there.
-# stopped stands above the list, because whoever stands beside the road must not read through signs first; PAGE leads to docs/car-stopped*.md.
+# stopped stands above the list, because whoever sees smoke or stands beside the road must not read through signs first. What to do with smoke or a
+# smell of fuel stands there itself, as on docs/car-stopped*.md, to which PAGE leads. MAKER in call and say_text: people buy cars from other dealers.
 # What a sign is, what to do now and who says so (MAKER or this project) comes from `signs` in data/known-issues/index.yaml. no_early stands
 # behind a notice whose pages name no early sign, elsewhere where none of the numbers of a reference is about the sign. The sentences from call
 # to others stand once below the list; signless names the numbers without a sign (NUMBERS). none_title and none are all that a car without any
@@ -57,7 +58,7 @@ en:
     lookup_text: Enter it only there, never in an AI chat.
     look_number: "In the answer, look for this number:"
     look_numbers: "In the answer, look for these numbers:"
-    look: In the answer, look for the numbers of the notices below.
+    look: In the answer, <a href="#notices">look for the numbers of the notices below</a>.
     differ: Not every number concerns every car.
     done: DONE means this repair is done.
     not_done: "<span lang=\"ja\">未実施</span> means not done."
@@ -83,20 +84,20 @@ en:
   signs:
     line: "Something wrong?"
     title: This sign may mean a recall
-    stopped: Stopped on the road, or smoke, fire or a smell of fuel? First read PAGE
+    stopped: "Smoke, fire or a smell of fuel? Stop in a safe place, switch the engine off and get everyone away from the car. With smoke, fire or a leak, call the fire service (<a href=\"tel:119\">119</a> in Japan). <span class=\"car-note\">(this project's advice)</span><br>Stopped on the road? First read “PAGE”"
     stopped_page: Car broke down in Japan?
     stopped_url: /docs/car-stopped.html
     now: What to do now
     maker: MAKER's advice
     project: this project's advice
     no_early: no early sign in the notice
-    elsewhere: The numbers on this page are not about this sign.
+    elsewhere: This sign belongs to recalls whose numbers are not on this page.
     only: Only CARS.
-    say_text: "Show this to a dealer, with the Japanese name of the sign:"
+    say_text: "Show this to a MAKER dealer, with the Japanese name of the sign:"
     say: この症状があります。リコールの対象か、調べてもらえますか。
-    call: Before you pay for a battery or any other work, call a dealer and ask whether a recall covers the car. If it does and the work is not done yet, the repair is free in Japan. Any other cause costs money.
+    call: Before you pay for a repair or a new battery, call a MAKER dealer and ask whether a recall covers the car. If it does and the work is not done yet, the repair is free in Japan. Any other cause costs money, unless a warranty covers it.
     proof: A sign is no proof of a recall, and a car without any sign can be affected, too.
-    others: A warning light that does not stand here does not mean that there is no recall.
+    others: Your warning light is not in this list? There can still be a recall. If a red light stays on, stop in a safe place and call a dealer or roadside assistance (this project's advice).
     signless: "No sign to notice: NUMBERS. Look the car up by its chassis number."
     none_title: Signs of a recall
     none: The notices that we have checked for this car name no sign that a driver could notice. A car that seems fine can be affected, so look it up by its chassis number.
@@ -157,7 +158,7 @@ ja:
     phone: 電話で調べる場合：
     lookup_text: 車台番号を入力するのはメーカーの検索だけにし、AIのチャットには書かないでください。
     look_numbers: 結果の中で、この番号を探します：
-    look: 結果の中で、下のリコールなどの番号を探します。
+    look: 結果の中で、<a href="#notices">下のリコールなどの番号を探します</a>。
     differ: 車によって、関係のない番号もあります。
     done: 「DONE」は、その修理が済んだという意味です。
     over_two_weeks: 出るまで2週間以上かかることがあります。
@@ -177,18 +178,18 @@ ja:
   signs:
     line: 車の様子がおかしい？
     title: この症状、リコールかもしれません
-    stopped: 路上で止まったとき、煙や火、ガソリンのにおいがあるときは、先にPAGEを見てください。
+    stopped: 煙や火、ガソリンのにおいがあるときは、安全な場所に止めてエンジンを切り、全員が車から離れてください。煙や火、燃料の漏れは<a href="tel:119">119番</a>です。<span class="car-note">（本プロジェクトの助言）</span><br>路上で止まったときは、先に「PAGE」を見てください。
     stopped_page: 車が動かなくなったら
     stopped_url: /docs/car-stopped.ja.html
     now: 今すること
     maker: MAKERの案内
     project: 本プロジェクトの助言
     no_early: 届出に前ぶれの記載なし
-    elsewhere: このページの番号とは別の話です。
+    elsewhere: この症状は、このページに番号のないリコールのものです。
     only: CARSだけ。
-    call: バッテリーの交換などを頼む前に、まず販売店に電話して、リコールの対象かを聞いてください。対象で、まだ済んでいなければ、修理は無料です。ほかの原因なら有料です。
+    call: 修理やバッテリーの交換を頼む前に、まずMAKERの販売店に電話して、リコールの対象かを聞いてください。対象で、まだ済んでいなければ、修理は無料です。ほかの原因なら、保証がないかぎり有料です。
     proof: 症状だけで、リコールとは決まりません。症状がなくても、対象の車はあります。
-    others: ここにない警告灯でも、リコールがないという意味ではありません。
+    others: ここにない警告灯でも、リコールがないとは言えません。赤い警告灯が消えないときは、安全な場所に止めて、販売店かロードサービスに電話してください（本プロジェクトの助言）。
     signless: 気づける症状がない番号：NUMBERS。車台番号で調べてください。
     none_title: 症状とリコール
     none: この車について確認した届出には、運転する人が気づける症状が書かれていません。異常がなくても対象の車はあるので、車台番号で調べてください。

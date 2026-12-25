@@ -145,7 +145,7 @@
 
 | 車種 | 届出（届出年）と起こること |
 |---|---|
-| タント LA600S/<wbr>LA610S、2016〜2017年製 | リコール 4470（2019年）：[後輪ドラムブレーキの自動調整機構のリコール（働かなくなるおそれ）](./daihatsu-tanto-la600s-rear-brake-adjuster.ja.md)([EN](./daihatsu-tanto-la600s-rear-brake-adjuster.md)) |
+| タント LA600S/<wbr>LA610S、2016〜2017年製 | リコール 4470（2019年）：[後輪ドラムブレーキの自動調整機構のリコール（自動調整が働かなくなるおそれ）](./daihatsu-tanto-la600s-rear-brake-adjuster.ja.md)([EN](./daihatsu-tanto-la600s-rear-brake-adjuster.md)) |
 | タント LA600S/<wbr>LA610S、2013〜2016年製 | リコール 4471（2019年）：[ブレーキブースタの腐食のリコール（ブレーキの補助が弱まり、制動距離が延びるおそれ）](./daihatsu-tanto-la600s-brake-booster-corrosion.ja.md)([EN](./daihatsu-tanto-la600s-brake-booster-corrosion.md)) |
 
 <!-- End of the tables made by scripts/build_brief_data.py -->
