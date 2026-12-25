@@ -175,13 +175,15 @@ en:
   sent_note: No chassis number and nothing about you. It says how many trouble codes there are, but not which.
   table_copy: Copy the table
   form_note: >-
-    The link takes this to GitHub inside its address. It is public only after you have sent the form there. Before that, you can change it.
-    The form still asks which car it is, and what worked. If it opens empty, copy the table above and paste it there.
+    The link takes what stands under “See what is sent” to GitHub inside its address. It is public only after you have sent the form there.
+    Before that, you can change it. The recording does not go with the link. The form still asks which car it is, and what worked. If it
+    opens empty, copy the table above and paste it there.
   form: Open the filled-in form on GitHub
   record: Add the recording, if something could not be read
   record_text: >-
     It holds each answer of the adapter and the car: trouble codes, values, and names and software numbers of the control modules, but no
-    chassis number. With it, we can look into the problem without your car. Save it and add the file to the form. It is then public, too.
+    chassis number. With it, we can look into the problem without your car. Save it before you open the form, and add the file there. It is
+    then public, too.
   record_save: Save the recording
   code: The part that reads the car is
   code_version: obd2-mcp VERSION (commit COMMIT)
@@ -353,7 +355,7 @@ ja:
   - name: 車を止めます。
     text: 安全な場所で、シフトをPに入れ、パーキングブレーキをかけます。走りながら使わないでください。
   - name: アダプタを挿します。
-    text: 差し込み口は、多くの車で、運転席の足もと、ハンドルの下にあります。アダプタやコードが、ペダルのじゃまにならないようにしてください。
+    text: 差し込み口は、多くの車で、運転席の足もと、ハンドルの下にあります。アダプタやケーブルが、ペダルのじゃまにならないようにしてください。
   - name: イグニッションをONにします。
     text: エンジンは止めたままで読めます。スタートボタンの車は、ブレーキを踏まずに、警告灯がつくまでボタンを押します。エンジンをかけるのは、屋外だけにしてください。車庫の中では、排気ガスが命にかかわります。ハイブリッド車は、READYが点灯していると、エンジンが自動でかかります。
   - name: アダプタを選びます。
@@ -362,8 +364,8 @@ ja:
   which: どのアダプタですか
   ways:
     usb:
-      name: コードでつなぐもの（USB）
-      text: コードを、このパソコンに挿してください。
+      name: ケーブルでつなぐもの（USB）
+      text: ケーブルを、このパソコンに挿してください。
     paired:
       name: ペアリングで番号を入れるもの
       text: 先に、この端末の設定でペアリングしてください。番号は1234か0000が多いです。
@@ -439,10 +441,10 @@ ja:
   sent_see: 送る内容を見る
   sent_note: 車台番号や、あなたの情報は入りません。故障コードは件数だけで、どのコードかは入りません。
   table_copy: 表をコピー
-  form_note: リンクを開くと、この内容がアドレスに入ってGitHubに渡ります。公開されるのは、GitHubの画面で送信したあとです。その前に、内容を直せます。車種と、動いたことは、フォームに書き足してください。フォームが空のまま開いたら、上の表をコピーして貼り付けてください。
+  form_note: リンクを開くと、「送る内容を見る」の中身が、アドレスに入ってGitHubに渡ります。公開されるのは、GitHubの画面で送信したあとです。その前に、内容を直せます。記録のファイルは、リンクでは渡りません。車種と、動いたことは、フォームに書き足してください。フォームが空のまま開いたら、上の表をコピーして貼り付けてください。
   form: 記入済みのフォームをGitHubで開く
   record: 読めなかったものがあれば、記録も付ける
-  record_text: アダプタと車の返事が、すべて入っています。故障コード、センサーの値、制御ユニットの名前とソフトウェアの番号です。車台番号は入りません。これがあれば、あなたの車がなくても原因を調べられます。保存したファイルを、フォームに付けてください。付けると、これも公開されます。
+  record_text: アダプタと車の返事が、すべて入っています。故障コード、センサーの値、制御ユニットの名前とソフトウェアの番号です。車台番号は入りません。これがあれば、あなたの車がなくても原因を調べられます。フォームを開く前に保存して、そのファイルをフォームに付けてください。付けると、これも公開されます。
   record_save: 記録をファイルに保存
   code: 読み取りに使っているプログラム：
   code_version: obd2-mcp VERSION（コミット COMMIT）
@@ -461,7 +463,7 @@ ja:
     still: まだ読み取っています（NUMBER秒）。古い車は、1〜2分かかることがあります。
     stopped: 読み取りを中止したので、結果はありません。いつでもやり直せます。
     not_chosen:
-      usb: アダプタが選ばれませんでした。もう一度つないで、アダプタを選んでください。コードでつなぐものは、一覧に「COM」と数字や「USB」とだけ出ることが多いです。一覧にないときは、コードをパソコンから抜いて、挿し直してください。
+      usb: アダプタが選ばれませんでした。もう一度つないで、アダプタを選んでください。ケーブルでつなぐものは、一覧に「COM」と数字や「USB」とだけ出ることが多いです。一覧にないときは、コードをパソコンから抜いて、挿し直してください。
       paired: アダプタが選ばれませんでした。もう一度つないで、アダプタを選んでください。名前は「OBDII」や「V-LINK」が多いです。一覧にないときは、アダプタを挿し、イグニッションをONにして、端末の設定でペアリングしてください。設定でも見つからないときは、上で「ペアリングを求められたことがないもの」を選んでください。
       paired_only: アダプタが選ばれませんでした。もう一度つないで、アダプタを選んでください。名前は「OBDII」や「V-LINK」が多いです。一覧にないときは、アダプタを挿し、イグニッションをONにして、端末の設定でペアリングしてください。設定でも見つからないときは、もう一つの種類（Bluetooth LE）かもしれません。このブラウザーは、そのアダプタにはつながりません。AndroidのスマートフォンのChromeを使ってください。
       near: アダプタが選ばれませんでした。一覧になかったときは、アダプタを挿し、イグニッションをONにして、もう一度つないでください。次は、近くの機器がすべて出ます。アダプタの名前は「OBDII」や「V-LINK」が多いです。ブラウザーがBluetoothや位置情報の許可を求めたら、許可してください。許可がないと、一覧は空のままです。

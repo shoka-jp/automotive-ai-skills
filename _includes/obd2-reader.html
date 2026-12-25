@@ -200,13 +200,14 @@ start, prepare (before a real car is connected), reading (or checking), result, 
           <button id="table-copy" class="btn" type="button">{{ t.table_copy }}</button>
         </details>
         <p id="table-status"></p>
-        <p class="small">{{ t.form_note }}</p>
-        <a id="form" class="btn" href="https://github.com/shoka-jp/obd2-mcp/issues/new?template=hardware-report.yml" target="_blank" rel="noopener">{{ t.form }}</a>
+        {%- comment -%} Before the link: while GitHub is open, a phone can throw this page away, and the recording with it. {%- endcomment %}
         <details id="record"><summary>{{ t.record }}</summary>
           <p class="small">{{ t.record_text }}</p>
           <button id="record-save" class="btn" type="button">{{ t.record_save }}</button>
         </details>
         <p id="record-status"></p>
+        <p class="small">{{ t.form_note }}</p>
+        <a id="form" class="btn" href="https://github.com/shoka-jp/obd2-mcp/issues/new?template=hardware-report.yml" target="_blank" rel="noopener">{{ t.form }}</a>
       </div>
     </div>
   </section>

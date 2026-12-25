@@ -193,7 +193,7 @@ test('which adapter it is, in the words of somebody who looks at it; whoever doe
     const { ways, script: { not_chosen: not } } = words[lang], en = lang === 'en';
     assert.deepEqual(Object.keys(ways), ['usb', 'paired', 'near']);
     const names = Object.values(ways).map(({ name }) => name);
-    [en ? /cable/ : /コード/, en ? /number for pairing/ : /番号を入れる/, en ? /never asked for pairing, or you do not know/ : /ペアリングを求められたことがないもの、分からないもの/].forEach((sign, i) => assert.match(names[i], sign));
+    [en ? /cable/ : /ケーブル/, en ? /number for pairing/ : /番号を入れる/, en ? /never asked for pairing, or you do not know/ : /ペアリングを求められたことがないもの、分からないもの/].forEach((sign, i) => assert.match(names[i], sign));
     // The two kinds of Bluetooth need opposite steps. The first connection of the small ones may fail once.
     assert.match(ways.paired.text, en ? /^First pair it in the settings/ : /^先に.*設定でペアリングして/);
     assert.match(ways.near.text, en ? /do not pair it in the settings\. The first connection may fail\. Then try once more\.$/ : /設定ではペアリングしないでください。最初の1回は、つながらないことがあります。そのときは、もう一度試してください。$/);
@@ -294,6 +294,8 @@ test('each step of the check has its name, and the finding comes first, then wha
     // Before the link: that it is public, that it needs an account, that there is no other way, and that the content goes into the address.
     for (const point of lang === 'en' ? [/public report on GitHub/, /need an account/, /Without one, we cannot receive it/] : [/GitHubで公開され、だれでも読めます/, /アカウントが必要/, /アカウントがないと、受け取れません/]) assert.match(report_text, point);
     assert.match(form_note, lang === 'en' ? /inside its address\. It is public only after/ : /アドレスに入って.*公開されるのは/);
+    assert.ok(form_note.includes(lang === 'en' ? `“${sent_see}”` : `「${sent_see}」`), 'what the link takes along, by the name of its heading');
+    assert.match(record_text, lang === 'en' ? /Save it before you open the form/ : /フォームを開く前に保存/);
     for (const [part, point] of lang === 'en' ? [[sent_note, /No chassis number/], [sent_note, /how many trouble codes.*not which/], [record_text, /trouble codes, values.*no chassis number/], [record_text, /public, too/]] : [[sent_note, /車台番号.*入りません/], [sent_note, /件数だけ/], [record_text, /故障コード、センサーの値.*車台番号は入りません/], [record_text, /これも公開/]]) assert.match(part, point);
   }
 });
