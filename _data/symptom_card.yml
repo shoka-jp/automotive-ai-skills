@@ -6,8 +6,10 @@
 #   both     two lists: the same for somebody who writes a word of each, in any order, such as "gas" and "smell". Up to three letters count only whole
 #   now      it may still be going on: the warning at the top then also says to get away from the car
 #   alone    goes with no other answer of its question
-#   unknown  the same as no answer: the card then says "not known", never "no"
+#   unknown  the owner does not know it, and the card says so. A question that nobody answered is "not filled in" there. Neither is ever "no"
 #   needs    the question shows only after one of these answers. On paper it always stands there
+#   settles  after this answer another question has nothing to add: without an answer, that one has no line on the card
+#   join     two answers that name one place together: the card has this word instead of the two. With a third one of them it stays a list
 #   one      only one answer is possible
 #   color    of the light, as a small square on its button
 #   star     of a question: a sentence that stands only on paper
@@ -28,7 +30,7 @@ steps:
        words: [エンスト, エンジンが止まる, エンジンが止まった, エンジンが止まって, エンジンが止まり, エンジンが急に止, エンジンが突然止, エンジンが切れ, エンジンが落ち, stall, engine dies, engine died, engine just dies, engine stops, engine stopped, engine cuts, engine shuts, engine quits, car cuts out, it cuts out, car cut out, it cut out]}
     - {id: brakes, ja: ブレーキの異常, en: Brakes feel wrong, danger: {ja: ブレーキ, en: brakes},
        words: [ブレーキ, 車が止まらない, 止まりにく, brake, handbrake, break pedal, my breaks, the breaks, breaks are, breaks feel, breaks squ, car won't stop, car wont stop, hard to stop],
-       both: [[ペダル, pedal], [ふか, ふわ, ぶよ, スカ, すか, 柔, やわ, 奥, 床, 沈, soft, spong, floor, sink, sank]]}
+       both: [[ペダル, pedal], [ふか, ふわ, ぶよ, スカ, すか, 柔, やわ, 奥, 床, 沈, かた, 硬, 固, 重, soft, spong, floor, sink, sank, hard, stiff]]}
     - {id: steering, ja: ハンドルの異常, en: Steering feels wrong, danger: {ja: ハンドル, en: steering}, words: [ハンドル, ステアリング, パワステ, steering, stearing, to steer]}
     - {id: power, ja: 加速が悪い, en: Poor acceleration}
     - {id: gears, ja: 変速がおかしい, en: Gear changes feel wrong}
@@ -50,7 +52,7 @@ steps:
     name: {ja: どんな音ですか, en: 'What kind of noise?'}
     needs: [noise]
     options:
-    - {id: squeal, ja: キーキー, en: Squealing}
+    - {id: squeal, ja: キーキー・キュルキュル, en: Squealing}
     - {id: roar, ja: ゴーゴー, en: Roaring or humming}
     - {id: grind, ja: ガリガリ, en: Grinding}
     - {id: rattle, ja: カタカタ・ゴトゴト, en: Rattling or knocking}
@@ -65,6 +67,24 @@ steps:
     - {id: slow, ja: セルの回りが弱い, en: It turns slowly}
     - {id: turns, ja: セルは回る（キュルキュル）, en: It turns but does not start}
     - {id: later, ja: 何度かやるとかかる, en: It starts after some tries}
+  # The warning comes with "Brakes feel wrong". These have it for the paper, where somebody can tick one of them alone.
+  - id: feel
+    name: {ja: ブレーキの感じは, en: 'How do the brakes feel?'}
+    needs: [brakes]
+    options:
+    - {id: soft, ja: ペダルがふかふか・奥まで入る, en: The pedal is soft or goes far down, danger: {ja: ブレーキ, en: brakes}}
+    - {id: hard, ja: ペダルが重い, en: The pedal is hard, danger: {ja: ブレーキ, en: brakes}}
+    - {id: weak, ja: 効きが悪い, en: They brake poorly, danger: {ja: ブレーキ, en: brakes}}
+    - {id: pull, ja: 踏むと車が片側に寄る, en: The car pulls to one side, danger: {ja: ブレーキ, en: brakes}}
+    - {id: rough, ja: 踏むと音やふるえが出る, en: Noise or shaking when braking, danger: {ja: ブレーキ, en: brakes}}
+  # Only what one sees. No color is harmless, and none names a cause.
+  - id: liquid
+    name: {ja: もれた液の色は, en: Color of the leak}
+    needs: [leak]
+    options:
+    - {id: clear, ja: 水のように透明, en: Clear like water}
+    - {id: bright, ja: 緑かピンクか赤, en: 'Green, pink or red'}
+    - {id: dark, ja: 茶色か黒, en: Brown or black}
   - id: where
     name: {ja: 場所は（運転席から見て）, en: 'Where, seen from the driver’s seat?'}
     needs: [noise, shake, smoke, fuel, leak]
@@ -76,6 +96,11 @@ steps:
     - {id: rear, ja: 後ろ, en: Rear}
     - {id: under, ja: 車の下, en: Under the car}
     - {id: inside, ja: 車の中, en: Inside the car}
+    join:
+    - {of: [front, left], ja: 左前, en: Front left}
+    - {of: [front, right], ja: 右前, en: Front right}
+    - {of: [rear, left], ja: 左後ろ, en: Rear left}
+    - {of: [rear, right], ja: 右後ろ, en: Rear right}
   own:
     name: {ja: 自分の言葉で, en: In your own words}
     hint: {ja: 見たこと、聞いたこと、画面に出た文字。原因の予想は、最後に書けます。, en: 'What you saw or heard, or words on the display. They are not translated. Your guess comes at the end.'}
@@ -84,7 +109,10 @@ steps:
 - id: light
   name: {ja: 警告灯, en: Light}
   ask: {ja: エンジンをかけても消えない警告灯は, en: 'Which warning light stays on after the engine has started?'}
-  hint: {ja: 赤い（！）は、駐車ブレーキをかけている間もつきます。, en: The red (!) is also on while the parking brake is on.}
+  # The light for the seat belt and the airbag warning light both show a person. So the hint ends with: whatever stays on counts.
+  hint:
+    ja: 赤い（！）は、駐車ブレーキをかけている間もつきます。シートベルトをした赤い人のマークは、全員が締めると消えます。消えない赤いマークは、人のマーク（エアバッグなど）も選んでください。
+    en: The red (!) is also on while the parking brake is on. The red person with a seat belt goes out when all seat belts are fastened. If a red light stays on, choose it, also a person (it can be the airbag light).
   parts:
   - id: light
     options:
@@ -120,7 +148,7 @@ steps:
   - id: often
     one: true
     options:
-    - {id: always, ja: いつも, en: All the time}
+    - {id: always, ja: いつも, en: All the time, settles: when}
     - {id: same, ja: 同じ条件で毎回, en: Always in the same situation}
     - {id: sometimes, ja: ときどき, en: Now and then}
     - {id: more, ja: だんだん増えている, en: More and more often}
@@ -219,7 +247,8 @@ card:
   title: {ja: 症状カード, en: Symptom card}
   day: {ja: DAY記入, en: filled in on DAY}
   danger: {ja: 工場までも運転しないで、電話してください。, en: 'Do not drive, not even to the workshop. Call.'}
-  unknown: {ja: 不明, en: not known}
+  unknown: {ja: 分からない, en: not known}
+  blank: {ja: 未記入, en: not filled in}
   light: {ja: 警告灯がついている, en: A warning light is on}
   typed: {ja: 「」の中は、本人が書いたままの言葉です。, en: 'Words in 「」 are the owner’s own, as typed.'}
 
@@ -228,7 +257,7 @@ paper:
   title: {ja: 症状カード（手書き用）, en: Symptom card (by hand)}
   danger: {ja: ★に印をつけたら、工場までも運転しないで、電話してください。, en: 'If you tick anything with a ★, do not drive, not even to the workshop. Call.'}
   whom: {ja: 保険のロードサービス、次にJAF（0570-00-8139）。煙、火、燃料の漏れは119番。, en: 'The road service of your insurance, then JAF (0570-00-8139). Smoke, fire, leaking fuel: 119.'}
-  how: {ja: 分かるものに印をつけます。印のない質問は「不明」です。「ない」という意味ではありません。, en: 'Tick what you know. No tick means “not known”, not “no”.'}
+  how: {ja: 分かるものに印をつけます。印のない質問は「未記入」です。「ない」という意味ではありません。, en: 'Tick what you know. No tick means “not filled in”, not “no”.'}
   day: {ja: 記入日, en: Date}
   car: {ja: 車（メーカー、車種、年式、走行距離）, en: 'Car (maker, model, year, mileage)'}
   lines:

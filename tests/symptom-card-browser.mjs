@@ -28,11 +28,12 @@ const browser = await chromium.launch({ headless: true });
 const DANGER = { ja: '工場までも運転しないで、電話してください。', en: 'Do not drive, not even to the workshop. Call.' };
 const CALLS = { ja: '/automotive-ai-skills/docs/car-stopped.ja.html#電話する順番', en: '/automotive-ai-skills/docs/car-stopped.html#whom-to-call' };
 const NOW = { ja: /エンジンを切り、全員が車から離れます。火を近づけないでください。.*119番/, en: /engine off, everybody away from the car, no flames\. .*119/ };
-// The three cards of the pull request that brought this page.
+// The three cards of the pull request that brought this page, and one with an answer that follows another one.
 const EXAMPLES = {
   brakes: { car: 'fit-gk-gp', code: '2014', taps: ['strange noise', 'sound squeal', 'where front', 'where left', 'light none', 'since weeks', 'often same', 'when downhill', 'when chilly', 'work tires', 'work after', 'ask safe', 'when braking'] },
   mondays: { car: 'wagon-r', code: '2010', taps: ['strange start', 'starter clicks', 'light none', 'since weeks', 'often same', 'when parked', 'work battery', 'work jump', 'ask total'] },
   light: { car: 'dayz-b43w', code: '2020', taps: ['light battery', 'since yesterday', 'often always', 'work none', 'ask safe', 'ask recall'] },
+  pedal: { car: 'wagon-r', code: '2010', taps: ['strange brakes', 'feel soft', 'light brakes', 'since unknown', 'often more', 'ask safe'] },
 };
 
 /**
@@ -102,12 +103,23 @@ try {
       assert.deepEqual(await stored(page), [[], [], '', '']);
       // On paper there is a box for every answer, a star where the page would warn, and what a star means stands above them.
       const marks = await page.locator('#paper').evaluate(node => ({ boxes: node.querySelectorAll('li > i').length, stars: [...node.querySelectorAll('li')].filter(li => li.textContent.includes('★')).length, lines: node.querySelectorAll('.line > i').length, star: node.querySelector('.star').textContent, sheet: node.textContent }));
-      const answers = await page.locator('#words').evaluate(node => JSON.parse(node.textContent).steps.flatMap(step => (step.parts || []).flatMap(part => part.options)).filter(option => !option.unknown));
+      const answers = await page.locator('#words').evaluate(node => JSON.parse(node.textContent).steps.flatMap(step => (step.parts || []).flatMap(part => part.options)));
       assert.deepEqual([marks.boxes, marks.stars, marks.lines], [answers.length, answers.filter(option => option.danger).length, 6]);
-      assert.ok(marks.stars === 14 && marks.star.includes('★に印をつけたら、工場までも運転しないで、電話してください。') && marks.sheet.includes('タイヤ交換のあとから音やふるえがあれば、★と同じです。'));
+      assert.ok(marks.stars === 19 && marks.star.includes('★に印をつけたら、工場までも運転しないで、電話してください。') && marks.sheet.includes('タイヤ交換のあとから音やふるえがあれば、★と同じです。'));
+      // Whoever does not know can say so with a pen, too: no tick means something else. The hint is for whoever ticks, so it stands in the language of the page.
+      assert.ok(marks.sheet.includes('印のない質問は「未記入」です。') && marks.sheet.match(/分からない/g).length === 2);
+      const { ja: hint, en: english } = await page.locator('#words').evaluate(node => JSON.parse(node.textContent).steps.find(step => step.id === 'light').hint);
+      assert.deepEqual([marks.sheet.includes(hint), marks.sheet.includes(english)], [lang === 'ja', lang === 'en']);
 
       // Everything that one presses is large enough for a thumb and has a name; the questions that wait for an answer are open here.
-      await tap(page, 'strange noise', 'strange start', 'work other');
+      const waiting = () => page.locator('#steps .part:visible input').evaluateAll(list => [...new Set(list.map(input => input.name))]);
+      assert.deepEqual(await waiting(), []);
+      for (const [first, ...open] of [['strange noise', 'sound', 'where'], ['strange start', 'starter'], ['strange brakes', 'feel'], ['strange leak', 'liquid', 'where']]) {
+        await tap(page, first);
+        assert.deepEqual(await waiting(), open, first);
+        await tap(page, first);
+      }
+      await tap(page, 'strange noise', 'strange start', 'strange brakes', 'strange leak', 'work other');
       await page.selectOption('[name=car]', 'other');
       const small = await page.locator('#steps :is(label, select, input[type=text]), .jumps > *, #result :is(button, summary, a), #danger a, .foot a').evaluateAll(list => list.filter(node => node.getClientRects().length && !node.matches('.field')).map(node => [node.textContent.trim().slice(0, 20), node.getBoundingClientRect()]).filter(([, { width, height }]) => width < 44 || height < 44).map(([name, { width, height }]) => `${name}: ${width} x ${height}`));
       assert.deepEqual(small, []);
@@ -122,16 +134,18 @@ try {
       assert.equal(await page.locator('#card').evaluate(node => node.translate), false, 'a browser that translates the page leaves the Japanese for the workshop alone');
 
       // "None" goes with nothing else, in both directions, and an answer to a question that is gone does not stay on the card.
+      await tap(page, 'feel hard', 'liquid clear', 'strange brakes', 'strange leak');
       const card = () => page.locator('#card dl > div').evaluateAll(list => Object.fromEntries(list.map(row => [row.className, row.querySelector('dd').firstChild.textContent])));
       await tap(page, 'light engine', 'light none');
       assert.equal((await card()).light, 'ついていない');
       await tap(page, 'light yellow');
       assert.equal((await card()).light, '黄色（ほか）');
       await tap(page, 'sound squeal', 'where left');
-      assert.equal((await card()).strange, '音がする、エンジンがかからない、キーキー、左');
+      assert.equal((await card()).strange, '音がする、エンジンがかからない、キーキー・キュルキュル、左');
       await tap(page, 'strange noise');
       assert.equal((await card()).strange, 'エンジンがかからない');
-      assert.equal((await card()).since, '不明', 'a question without an answer');
+      await tap(page, 'since unknown');
+      assert.deepEqual([(await card()).since, (await card()).often], ['分からない', '未記入'], 'not known is something else than not filled in');
 
       // The way to the recalls: the page of the car, for each car of the list, and the lookups of the makers for every other one.
       const link = page.locator('#recall a'), lookups = `/automotive-ai-skills/docs/recall-lookups${suffix(lang)}`;
@@ -158,7 +172,7 @@ try {
     }
     { // Danger: whatever was tapped before, the warning is the first thing on the screen and on the card, and what was tapped stays under the thumb.
       const { context, page, errors } = await visit(lang);
-      const dangers = await page.locator('#words').evaluate(node => JSON.parse(node.textContent).steps.flatMap(step => (step.parts || []).flatMap(part => part.options.filter(option => option.danger).map(option => `${part.id} ${option.id}`))));
+      const dangers = await page.locator('#words').evaluate(node => JSON.parse(node.textContent).steps.flatMap(step => (step.parts || []).filter(part => !part.needs).flatMap(part => part.options.filter(option => option.danger).map(option => `${part.id} ${option.id}`))));
       await tap(page, 'strange noise', 'strange leak', 'light engine', 'since today', 'often always', 'when cold', 'work oil', 'ask safe');
       assert.equal(await page.locator('#danger').textContent(), '');
       for (const danger of dangers) {
@@ -179,6 +193,16 @@ try {
         assert.equal(await page.locator('#danger').textContent(), '', `${danger} was a slip`);
         assert.equal(await page.locator('#alarm').isVisible(), false);
       }
+      // The brakes: the warning is there before anybody has answered how they feel. The answers bring no second warning, and go with their question.
+      const strange = () => page.locator('#card .strange dd').evaluate(node => node.firstChild.textContent);
+      await tap(page, 'strange brakes');
+      assert.deepEqual([await page.locator('#danger strong').textContent(), await answer(page, 'feel soft').isVisible(), await page.locator('[name=feel]:checked').count()], [DANGER[lang], true, 0]);
+      await page.evaluate(() => { window.again = 0; window.watch = new MutationObserver(() => { window.again += 1; }); window.watch.observe(document.getElementById('danger'), { childList: true, subtree: true }); });
+      for (const name of await page.locator('[name=feel]').evaluateAll(list => list.map(input => input.value))) await tap(page, `feel ${name}`);
+      assert.equal(await page.evaluate(() => { window.watch.disconnect(); return window.again; }), 0);
+      assert.ok((await strange()).includes('ペダルが重い'));
+      await tap(page, 'strange brakes');
+      assert.deepEqual([await page.locator('#danger').textContent(), (await strange()).includes('ペダル')], ['', false]);
       // A noise since a tire change can be a loose wheel, and the last question is the last place to write of the brakes.
       await tap(page, 'work tires', 'work after');
       assert.equal(await page.locator('#danger strong').textContent(), DANGER[lang]);
@@ -214,7 +238,7 @@ try {
       assert.deepEqual(errors, []);
       await context.close();
     }
-    { // The three examples: the whole card is on one screen, in the light of day and in the dark, and one sheet of paper.
+    { // The examples: the whole card is on one screen, in the light of day and in the dark, and one sheet of paper.
       for (const [name, example] of Object.entries(EXAMPLES)) {
         const { context, page } = await visit(lang, { colorScheme: name === 'mondays' ? 'dark' : 'light' });
         await fill(page, example);
@@ -287,6 +311,11 @@ try {
       await page.reload();
       await page.locator('html.ready').waitFor();
       assert.equal(await page.locator('#lines').isVisible(), false);
+      // “I do not know” alone is an answer, too: the card is there, also after the page was loaded again.
+      await tap(page, 'since unknown');
+      await page.reload();
+      await page.locator('html.ready').waitFor();
+      assert.deepEqual([await answer(page, 'since unknown').isChecked(), await page.locator('#card .since dd').evaluate(node => node.firstChild.textContent), await page.locator('#empty').isVisible()], [true, '分からない', false]);
       assert.deepEqual(errors, []);
       await context.close();
     }
@@ -314,7 +343,7 @@ try {
     }
     { // Without JavaScript, or when a script does not come: the form with every question as text, and nothing that cannot be used.
       const { context, page } = await visit(lang, { javaScriptEnabled: false, ready: false });
-      assert.deepEqual([await page.locator('#steps').isVisible(), await page.locator('#result').isVisible(), await page.locator('main button:visible').count(), await page.locator('#paper .block').count()], [false, false, 0, 10]);
+      assert.deepEqual([await page.locator('#steps').isVisible(), await page.locator('#result').isVisible(), await page.locator('main button:visible').count(), await page.locator('#paper .block').count()], [false, false, 0, 12]);
       assert.ok((await box(page, '#paper .note')).end <= 640, 'the reason stands on the first screen');
       assert.equal(await href(page.locator('.star a')), CALLS[lang]);
       assert.ok(await fits(page));
@@ -395,5 +424,5 @@ try {
       await keys.context.close();
     }
   }
-  console.log(`OK: the symptom card, in ${((Date.now() - begun) / 1000).toFixed(0)} s: danger first, not known, copying, sharing, one sheet of paper, the morning after, no script, 200 %, dark, keyboard.`);
+  console.log(`OK: the symptom card, in ${((Date.now() - begun) / 1000).toFixed(0)} s: danger first, the questions that follow an answer, not filled in, copying, sharing, one sheet of paper, the morning after, no script, 200 %, dark, keyboard.`);
 } finally { await browser.close(); server.close(); }

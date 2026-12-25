@@ -1,7 +1,8 @@
 /**
  * The text of the symptom card (tools/symptom-card*.html), without the page: from the answers to the lines of the card, always in Japanese
  * and in English. The words come from _data/symptom_card.yml. It repeats what somebody tapped or typed and adds nothing: no cause, no
- * advice but the one to call, and "not known" where there is no answer. The tests are in tests/symptom-card.test.js.
+ * advice but the one to call. A question without an answer is "not filled in", and "not known" is only what the owner does not know: a
+ * mechanic asks once more about the first and not about the second. The tests are in tests/symptom-card.test.js.
  */
 const ORDER = ['car', 'strange', 'since', 'often', 'when', 'light', 'work', 'ask'];
 const LANGS = ['ja', 'en'];
@@ -32,8 +33,14 @@ const isCode = text => /^[\w\s./-]*\d[\w\s./-]*$/.test(text);
  */
 export function makeCard(words, { picked = {}, typed = {}, car = null, day = '' } = {}) {
   const own = Object.fromEntries(Object.entries(typed).map(([id, text]) => [id, tidy(text)]).filter(([, text]) => text));
-  const answers = id => words.steps.find(step => step.id === id).parts.flatMap(part => part.options.filter(option => picked[part.id]?.includes(option.id) && !option.unknown));
-  const asked = words.steps.filter(step => step.parts), all = asked.flatMap(step => answers(step.id));
+  const step = id => words.steps.find(step => step.id === id), has = (part, id) => picked[part]?.includes(id);
+  const tapped = part => part.options.filter(option => has(part.id, option.id));
+  const asked = words.steps.filter(step => step.parts), all = asked.flatMap(step => step.parts.flatMap(tapped));
+  // Front and left are one place, 左前. With a third side nobody knows which of them belong together, so all of them stay.
+  const places = part => {
+    const pairs = (part.join ?? []).filter(({ of }) => of.every(id => has(part.id, id))), [one] = pairs;
+    return pairs.length === 1 ? tapped(part).filter(({ id }) => id !== one.of[1]).map(option => (option.id === one.of[0] ? one : option)) : tapped(part);
+  };
   let marks = false;
   const quote = text => { marks = true; return quoted(text); };
 
@@ -44,13 +51,15 @@ export function makeCard(words, { picked = {}, typed = {}, car = null, day = '' 
       const more = lang => [code, driven].filter(Boolean).join(lang === 'ja' ? '、' : ', ');
       return name ? both(lang => brackets(lang, name[lang], more(lang))) : more('ja') && both(more);
     }
-    const said = answers(id), extra = own[id] ? [quote(own[id])] : [];
+    const said = step(id).parts.flatMap(places).map(answer => (answer.unknown ? words.card.unknown : answer)), extra = own[id] ? [quote(own[id])] : [];
     // Somebody who tapped only a light has told what is strange.
-    if (id === 'strange' && !said.length && !extra.length && answers('light').some(light => !light.alone)) return words.card.light;
+    if (id === 'strange' && !said.length && !extra.length && step('light').parts.flatMap(tapped).some(light => !light.alone)) return words.card.light;
     return said.length || extra.length ? both(lang => list(lang, [...said.map(answer => answer[lang]), ...extra])) : null;
   };
-  // A question about the car without an answer is "not known". What the owner wants to know, and a guess, are left out when there is none.
-  const lines = ORDER.map(id => ({ id, name: words.steps.find(step => step.id === id).name, text: text(id) || (id === 'ask' ? null : words.card.unknown) })).filter(line => line.text);
+  // A question about the car without an answer is "not filled in". What the owner wants to know, and a guess, are left out when there is none, and so is
+  // a question that another answer has settled: what happens all the time needs no "when".
+  const silent = ['ask', ...all.map(answer => answer.settles)];
+  const lines = ORDER.map(id => ({ id, name: step(id).name, text: text(id) || (silent.includes(id) ? null : words.card.blank) })).filter(line => line.text);
   if (own.guess) lines.push({ id: 'guess', name: words.guess.name, text: both(() => quote(own.guess)) });
 
   // Whoever writes of the brakes instead of tapping them drives there with a neat card all the same. A word too many costs only a call.
@@ -58,9 +67,8 @@ export function makeCard(words, { picked = {}, typed = {}, car = null, day = '' 
   const written = [own.strange, own.ask, own.guess].join(' ').normalize('NFKC').replace(/[‘’]/g, "'").toLowerCase();
   const says = word => new RegExp(/^\w/.test(word) ? `\\b${word}${word.length < 4 ? '\\b' : ''}` : word).test(written); // "installed" does not say "stall", nor "gasket" "gas"
   const tells = option => option.words?.some(says) || option.both?.every(list => list.some(says));
-  const has = answer => { const [part, id] = answer.split(' '); return picked[part]?.includes(id); };
-  const alone = asked.flatMap(step => step.parts.flatMap(part => part.options)).filter(option => option.danger && (all.includes(option) || tells(option)));
-  const dangers = alone.length ? alone : words.together.filter(pair => pair.all.every(has) && pair.any.some(has)); // one reason less on a small screen
+  const beside = answer => has(...answer.split(' ')), alone = asked.flatMap(step => step.parts.flatMap(part => part.options)).filter(option => option.danger && (all.includes(option) || tells(option)));
+  const dangers = alone.length ? alone : words.together.filter(pair => pair.all.every(beside) && pair.any.some(beside)); // one reason less on a small screen
   return {
     danger: dangers.length ? both(lang => brackets(lang, words.card.danger[lang], [...new Set(dangers.map(answer => answer.danger[lang]))].join(lang === 'ja' ? '、' : ', '))) : null,
     now: dangers.some(answer => answer.now),
