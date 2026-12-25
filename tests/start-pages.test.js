@@ -29,8 +29,10 @@ test('the English list is the same on GitHub and on the landing page, where it s
   assert.equal(sections[0], 'situations');
   assert.match(section, /<h2 id="situations-title">What brings you here\?<\/h2>.*href="\{\{ '\/README\.ja\.html' \| relative_url \}\}#困りごとから選ぶ"/);
 });
-test('the Japanese list leads to the same pages in the same order; only a car that has left Japan is not in it', () => {
-  assert.deepEqual(ja.map(({ to }) => to), en.map(({ to }) => to).filter(to => to !== 'docs/car-from-japan-abroad'));
+test('the Japanese list leads to the same pages in the same order; one page in each list exists in its language only', () => {
+  const [only, others] = [['docs/car-from-japan-abroad', 'docs/ja/shaken-checklist'], list => list.map(({ to }) => to)];
+  assert.deepEqual([others(en).includes(only[0]), others(ja).includes(only[1])], [true, true]);
+  assert.deepEqual(others(ja).filter(to => to !== only[1]), others(en).filter(to => to !== only[0]));
 });
 test('whoever must stop finds it in the first line, by the word "red"; no other line sends a red light to a form', () => {
   for (const [list, red, stop] of [[en, /red warning light/, /^Stop in a safe place first, also with a flashing light, smoke or failing brakes\./], [ja, /赤い警告灯/, /^先に安全な所に止めます。点滅する警告灯、煙、ブレーキの異常も同じです。/]]) {
@@ -50,7 +52,7 @@ test('every line leads to a page that is there, in the language of its list, and
   for (const [start, list, skills] of [['README.md', en, '#skills'], ['index.html', landing, '#skills'], ['README.ja.md', ja, '#スキル一覧']]) for (const { href, to } of list) {
     if (to === 'skills') { assert.equal(href, skills, start); continue; }
     const [path, goal] = file(href).split('?task=');
-    assert.equal(/\.ja\.(?:md|html)$/.test(path), list === ja, `${start} leads to a page in the other language: ${href}`);
+    assert.equal(/\.ja\.(?:md|html)$|^docs\/ja\//.test(path), list === ja, `${start} leads to a page in the other language: ${href}`);
     assert.ok(existsSync(new URL('../' + path, import.meta.url)), `${start}: ${href}`);
     if (goal) assert.ok(goals.includes(goal), `${start}: ${href}`);
   }

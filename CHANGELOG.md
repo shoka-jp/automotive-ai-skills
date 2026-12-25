@@ -9,10 +9,12 @@ invalidates existing links or skill usage patterns.
 
 ## [Unreleased]
 
+## [1.8.0] - 2026-12-26
+
 Help by situation: whom to call when a car has stopped in Japan or shows a red light, six questions before you say yes to an estimate, a card of the symptoms for the counter of a workshop, the signs of a recall on the page of each car, and a page that reads trouble codes in the browser. Reading your own car there is an experiment that nobody has tried with a real adapter yet.
 
 ### Added
-- The start pages lead to help by situation: “What brings you here?” / 「困りごとから選ぶ」 in both READMEs and on the landing page. The car broke down or shows a red warning light, something feels wrong, trouble codes, a recall, a car from Japan in another country (English only), an estimate, buying, signing, and asking an AI: each one leads to its page in one tap. Whoever must stop comes first: a red or flashing light, smoke and failing brakes lead to whom to call, and Car broke down in Japan? now names the light, too. A yellow light or a noise leads to the symptom card. The Spanish start page has no such list, because most of these pages exist in English and Japanese only.
+- The start pages lead to help by situation: “What brings you here?” / 「困りごとから選ぶ」 in both READMEs and on the landing page. The car broke down or shows a red warning light, something feels wrong, trouble codes, a recall, a car from Japan in another country (English only), an estimate, a coming inspection (Japanese only), buying, signing, and asking an AI: each one leads to its page in one tap. Whoever must stop comes first: a red or flashing light, smoke and failing brakes lead to whom to call, and Car broke down in Japan? now names the light, too. A yellow light or a noise leads to the symptom card. The Spanish start page has no such list, because most of these pages exist in English and Japanese only.
 - A page that reads a car's trouble codes in the browser, without an app, an account or an installation: [Read a car's trouble codes in your browser](https://shoka-jp.github.io/automotive-ai-skills/tools/obd2-reader.html) ([日本語](https://shoka-jp.github.io/automotive-ai-skills/tools/obd2-reader.ja.html)). Its eight practice cars need no adapter; one had its codes cleared shortly before a viewing, one does not answer everything. Three plain statements stand above the report: the warning light, the codes with their number, and what this reading has not looked at. What was not read is never “none”, and everything from a practice car says that it is not your car. One button copies the report with a question for an AI, which asks for danger first. The page sends nothing, cannot clear codes and does not ask for the chassis number. The code that reads is an unchanged copy from obd2-mcp. Tried in Chromium only.
 - The same page reads your own car, as an experiment: **nobody has tried it with a real adapter yet.** It needs an ELM327 adapter with a USB cable or with Bluetooth, and Chrome or Edge on a computer or Chrome on Android. An iPhone, an app such as LINE and a WiFi adapter cannot do it, and the page says so. It asks which adapter it is by what one can see. Before the button stand one question about danger, with the numbers to call instead, and four steps; after the reading, the page first says to unplug the adapter before you drive off. Whatever goes wrong, it says one next step in plain words and never shows values of another car. The last result stays in the tab until you close it or delete it.
 - What the page has read can be passed on to a workshop or the family: sent with the phone's own dialog, saved as a text file on a computer, or printed. It begins with the time of the reading, or with “Practice data. This is not your car.”, and says what could not be read. The question for an AI and the advice to the owner stay on the screen.
@@ -40,6 +42,7 @@ Help by situation: whom to call when a car has stopped in Japan or shows a red l
 
 ### Fixed
 - Eight links on Japanese pages led to an English page, although there is a Japanese one.
+- Twelve guides and templates have a description of their own for search engines; until now they shared the one of the site.
 - Checklist tool: the link below the questions for “Sell a car” opened the questions for buyers. It now leads to the part for people who sell to a dealer, in the page, in the copied and saved texts and in the CLI.
 
 ## [1.7.0] - 2026-12-25
@@ -540,7 +543,8 @@ Use the skills in Claude.ai and Claude Desktop by uploading one ZIP per skill, r
   self-check checklist and a Japan market guide with terminology glossary
 - MIT license
 
-[Unreleased]: https://github.com/shoka-jp/automotive-ai-skills/compare/v1.7.0...HEAD
+[Unreleased]: https://github.com/shoka-jp/automotive-ai-skills/compare/v1.8.0...HEAD
+[1.8.0]: https://github.com/shoka-jp/automotive-ai-skills/compare/v1.7.0...v1.8.0
 [1.7.0]: https://github.com/shoka-jp/automotive-ai-skills/compare/v1.6.0...v1.7.0
 [1.6.0]: https://github.com/shoka-jp/automotive-ai-skills/compare/v1.4.0...v1.6.0
 [1.4.0]: https://github.com/shoka-jp/automotive-ai-skills/compare/v1.3.0...v1.4.0

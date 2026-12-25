@@ -416,6 +416,78 @@ defaults:
       lang: es
       locale: es_ES
   - scope:
+      path: CONTRIBUTING.md
+    values:
+      description: 'How to report a wrong fact, ask for a car, add a recall or improve a skill, also in your browser and also in Japanese, and what a pull request needs.'
+      lang: en
+      locale: en_US
+  - scope:
+      path: docs/ja/README.md
+    values:
+      description: '日本の車の持ち主のためのガイドの一覧です。車が動かなくなったとき、警告灯、見積もり、車検、中古車の契約、リコールの調べ方、故障コードの読み方を、日本語で説明しています。'
+      lang: ja
+      locale: ja_JP
+  - scope:
+      path: docs/ja/japan-guide.md
+    values:
+      description: '車のAIスキルを日本で使うときの読み替えと注意点です。車検と法定点検、軽自動車、中古車、見積もり、雪とバッテリー上がり、電気自動車の充電と、英語の用語の対訳があります。'
+      lang: ja
+      locale: ja_JP
+  - scope:
+      path: docs/safety-disclaimer.md
+    values:
+      description: 'Read this before you act on advice from an AI about a car: check values in the factory documentation, and leave brakes, airbags, fuel and high voltage to a professional.'
+      lang: en
+      locale: en_US
+  - scope:
+      path: docs/skill-authoring-guide.md
+    values:
+      description: 'How to write or change a skill of this collection: the files and sections it needs, the writing rules in three languages, and the checklist before a pull request.'
+      lang: en
+      locale: en_US
+  - scope:
+      path: docs/vehicle-brief-cli.md
+    values:
+      description: 'Make the checklist for a car and the question for an AI on the command line with Node.js: what to include, the output formats and what stays unknown. No network, no API key.'
+      lang: en
+      locale: en_US
+  - scope:
+      path: docs/vehicle-brief-cli.ja.md
+    values:
+      description: '車のチェックリストとAIへの質問文を、コマンドで作る方法です。入れる内容の選び方と、出力の形式を説明します。Node.jsだけで動き、通信もAPIキーもいりません。'
+      lang: ja
+      locale: ja_JP
+  - scope:
+      path: docs/vehicle-service-sources.md
+    values:
+      description: 'Official sources for recalls, repair estimates and used-car adverts in Japan and the USA, with what each one can and cannot tell. 整備・販売の確認に使う一次資料の一覧です。'
+      lang: en
+      locale: en_US
+  - scope:
+      path: integrations/README.md
+    values:
+      description: 'Use the 20 automotive AI skills in Claude, Claude Code, Codex, Cursor, GitHub Copilot or Gemini CLI: plugins, templates and one combined system prompt.'
+      lang: en
+      locale: en_US
+  - scope:
+      path: integrations/claude-project-template.md
+    values:
+      description: 'Turn one automotive AI skill into an assistant of its own in a Claude Project or a Custom GPT: a template to paste, and what to add for your car.'
+      lang: en
+      locale: en_US
+  - scope:
+      path: integrations/codex.md
+    values:
+      description: 'Three ways to use the automotive AI skills in OpenAI Codex: installed as skills, by running Codex inside the repository, or as custom prompts.'
+      lang: en
+      locale: en_US
+  - scope:
+      path: integrations/garage-assistant-system-prompt.md
+    values:
+      description: 'One system prompt for a general car assistant: danger first, then the right one of 20 skills, then the questions about the car. For any AI with a system prompt.'
+      lang: en
+      locale: en_US
+  - scope:
       path: docs/getting-started.md
     values:
       title: Get started with automotive AI skills

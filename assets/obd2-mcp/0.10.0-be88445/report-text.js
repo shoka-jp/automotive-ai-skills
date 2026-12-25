@@ -276,7 +276,7 @@ const WHY_JA = [
 const isObject = (v) => typeof v === "object" && v !== null && !Array.isArray(v);
 /** Something that could not be read. Its error stands in a line of the report, so it has no address in it and nothing that Markdown understands. */
 function failed(error) {
-    return { ok: false, error: typeof error === "string" ? hidePlaces(error, () => "(adapter)").replace(/[\r\n|`<>]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 300) : null };
+    return { ok: false, error: typeof error === "string" ? hidePlaces(error, place => (place === "path" ? "(path)" : "(adapter)")).replace(/[\r\n|`<>]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 300) : null };
 }
 function section(report, name) {
     const sections = isObject(report.sections) ? report.sections : {};

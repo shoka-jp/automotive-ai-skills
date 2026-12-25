@@ -24,6 +24,7 @@
 - [**故障コードを見てみたい**](https://shoka-jp.github.io/automotive-ai-skills/tools/obd2-reader.ja.html)<br>練習用の車なら、ブラウザーですぐに試せます。自分の車にはアダプタが必要で、iPhoneでは読めません（実験中）。
 - [**リコールの対象か調べたい**](./docs/recall-lookups.ja.md)<br>車台番号を、メーカーのページに入力します。
 - [**修理や車検の見積もりをもらった**](./docs/before-you-say-yes.ja.md)<br>「お願いします」と言う前に聞く、6つの質問。
+- [**車検が近い**](./docs/ja/shaken-checklist.md)<br>自分で確かめられる所と、費用に入っているもの。
 - [**中古車を買いたい**](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.ja.html?task=buy)<br>売主に聞くことと、見る所のチェックリスト。
 - [**もうすぐ契約する・店に車を売る**](./docs/before-you-sign.ja.md)<br>サインの前に書いてもらうことと、契約の後で困ったときの相談先。
 - [**AIに相談したい**](#スキル一覧)<br>20のスキルから選んで、ChatGPTやClaudeに貼り付けます。
