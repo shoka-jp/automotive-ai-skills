@@ -19,7 +19,7 @@ Automotive AI Skillsは調査の進め方を記述したプロンプト集、obd
 Node.js 22または24を使い、Gitやビルドなしでリリースパッケージを直接実行します。
 
 ```bash
-npm exec --yes --package=https://github.com/shoka-jp/obd2-mcp/releases/download/v0.9.0/obd2-mcp-0.9.0.tgz -- obd2-mcp --demo
+npm exec --yes --package=https://github.com/shoka-jp/obd2-mcp/releases/download/v0.10.0/obd2-mcp-0.10.0.tgz -- obd2-mcp --demo
 ```
 
 `--summary` を付けると要約、`--summary --lang ja` で日本語の要約を表示します。`--scenario cleared` を付けると、中古車の確認で問題になる「最近コードを消した車」を表示します。ソースからビルドする場合は次のとおりです。
@@ -64,7 +64,7 @@ node examples/mock-demo.mjs
 
 ## AIと組み合わせる
 
-[最新リリース](https://github.com/shoka-jp/obd2-mcp/releases/latest)からClaude Desktop拡張機能を導入するか、[MCPクライアントの設定手順](https://github.com/shoka-jp/obd2-mcp/blob/main/docs/try-mock.md)に沿ってモックモードで接続し、[OBD-II診断アシスタント](../skills/obd2-diagnostic-assistant/README.ja.md)と組み合わせます。
+[最新リリース](https://github.com/shoka-jp/obd2-mcp/releases/latest)からClaude Desktop拡張機能を導入するか、Claude Code（2.1.275以降、Gitも必要）で `/plugin install obd2-mcp --marketplace shoka-jp/obd2-mcp` と入力するか、[MCPクライアントの設定手順](https://github.com/shoka-jp/obd2-mcp/blob/main/docs/try-mock.md)に沿ってモックモードで接続し、[OBD-II診断アシスタント](../skills/obd2-diagnostic-assistant/README.ja.md)と組み合わせます。
 
 > モック車両の故障コード・フリーズフレーム・ライブデータを読み、観測した事実と仮説を分けて、不足している確認事項を整理して。コードは消去しないで。
 

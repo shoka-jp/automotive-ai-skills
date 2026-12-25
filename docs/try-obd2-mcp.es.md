@@ -21,7 +21,7 @@ Automotive AI Skills aporta marcos de prompts. obd2-mcp aporta herramientas que 
 Usa Node.js 22 o 24. Ejecuta directamente el paquete publicado, sin Git ni compilación:
 
 ```bash
-npm exec --yes --package=https://github.com/shoka-jp/obd2-mcp/releases/download/v0.9.0/obd2-mcp-0.9.0.tgz -- obd2-mcp --demo
+npm exec --yes --package=https://github.com/shoka-jp/obd2-mcp/releases/download/v0.10.0/obd2-mcp-0.10.0.tgz -- obd2-mcp --demo
 ```
 
 Añade `--summary` para obtener un resumen breve (en inglés), o `--summary --lang ja` para verlo en japonés. Añade `--scenario cleared` para ver un coche cuyos códigos se borraron hace poco, como al revisar un coche de segunda mano. Para compilar desde el código fuente:
@@ -66,7 +66,7 @@ Si la demostración funciona en una terminal pero el servidor no arranca en Clau
 
 ## Usar los datos con un asistente
 
-Instala la extensión para Claude Desktop desde la [última versión publicada](https://github.com/shoka-jp/obd2-mcp/releases/latest), o lee la [introducción breve al vehículo simulado](https://github.com/shoka-jp/obd2-mcp/blob/main/docs/try-mock.es.md) de obd2-mcp para configurar un cliente MCP. Cuando tengas un cliente conectado en modo simulado, combínalo con el [OBD-II Diagnostic Assistant](../skills/obd2-diagnostic-assistant/README.es.md):
+Instala la extensión para Claude Desktop desde la [última versión publicada](https://github.com/shoka-jp/obd2-mcp/releases/latest), escribe `/plugin install obd2-mcp --marketplace shoka-jp/obd2-mcp` en Claude Code (2.1.275 o posterior, con Git), o lee la [introducción breve al vehículo simulado](https://github.com/shoka-jp/obd2-mcp/blob/main/docs/try-mock.es.md) de obd2-mcp para configurar un cliente MCP. Cuando tengas un cliente conectado en modo simulado, combínalo con el [OBD-II Diagnostic Assistant](../skills/obd2-diagnostic-assistant/README.es.md):
 
 > Lee los códigos, los datos congelados y los datos en vivo del vehículo simulado. Separa las observaciones de las hipótesis y enumera lo que aún hay que verificar. No borres los códigos.
 
