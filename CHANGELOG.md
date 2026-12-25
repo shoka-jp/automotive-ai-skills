@@ -12,6 +12,10 @@ invalidates existing links or skill usage patterns.
 ### Added
 - The OBD inspection (OBD検査) that some newer cars get in the Japanese 車検: the [checklist for the 車検](docs/ja/shaken-checklist.md) says how to see on the certificate whether a car gets it, what is judged besides the warning light, what this project does not know about it, and what to do and what to ask the workshop some weeks before. The skill OBD-II Diagnostic Assistant (EN/JA/ES) and the Japanese guide say it in short, with the manual of the official app as the source.
 
+### Changed
+- Claude Code: one command installs the plugin, `/plugin install automotive-ai-skills --marketplace shoka-jp/automotive-ai-skills` (Claude Code 2.1.275 or later, with Git). The two commands of older versions still work and stand below it. The READMEs now also say what happens to your data: the skills send nothing themselves.
+- The plugin has a picture (`.claude-plugin/icon.png`), which the plugin directory of Claude asks for. `claude plugin validate --profile directory --strict .` finds nothing more to report.
+
 ## [1.7.0] - 2026-12-25
 
 One page for each of 35 cars sold in Japan with the recalls this project has checked, a checklist tool that fits a phone, the recall lookups of 15 makers, and all 20 skills in Spanish as well.

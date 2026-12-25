@@ -104,14 +104,15 @@
 
 ### Claude Code(プラグイン — 推奨)
 
-このリポジトリはClaude Codeのプラグインマーケットプレイスです。Claude Code内で:
+Claude Code(2.1.275以降。Gitも必要です)の中で:
 
 ```text
-/plugin marketplace add shoka-jp/automotive-ai-skills
-/plugin install automotive-ai-skills@automotive-ai-skills
+/plugin install automotive-ai-skills --marketplace shoka-jp/automotive-ai-skills
 ```
 
-全20スキルがネイティブスキル(各フォルダの`SKILL.md`)としてインストールされ、車の質問をすると自動で発動します。
+それより古い場合は、`/plugin marketplace add shoka-jp/automotive-ai-skills` のあとに `/plugin install automotive-ai-skills@automotive-ai-skills` を実行します。
+
+全20スキルがネイティブスキル(各フォルダの`SKILL.md`)としてインストールされ、車の質問をすると自動で発動します。スキル自体は何も送信しません。中身は文章と車のデータで、検索用のスクリプトもオフラインで動きます。あなたが書いた内容は、ふだんの会話と同じようにClaudeに送られます。
 
 ### Claude.ai・Claude Desktop(スキルをアップロード)
 
