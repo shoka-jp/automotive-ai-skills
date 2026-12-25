@@ -13,7 +13,7 @@ La lista de comprobación sirve para cualquier coche: eliges el vehículo y obti
 
 [English](./README.md) | [日本語](./README.ja.md) | **Español**
 
-**¿Buscas las llamadas a revisión (recall) de un coche del mercado japonés?** [Llamadas a revisión por coche (en inglés)](https://shoka-jp.github.io/automotive-ai-skills/cars/): una página para cada coche revisado, con los avisos, los años de fabricación que cubren y lo primero que hay que comprobar antes de comprar.
+**¿Buscas las llamadas a revisión (recall) de un coche del mercado japonés?** [Llamadas a revisión por coche (en inglés)](https://shoka-jp.github.io/automotive-ai-skills/cars/): una página para cada coche revisado, con los avisos, los años de fabricación que cubren y lo primero que hay que comprobar antes de comprar. ¿El coche ya está fuera de Japón? [Consulta sus llamadas a revisión desde el extranjero](./docs/car-from-japan-abroad.es.md).
 
 ## Descripción general
 

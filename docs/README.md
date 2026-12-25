@@ -33,7 +33,7 @@ The pages that have a Spanish version, and the Spanish skill guides, are listed 
 
 - [Vehicle service and sales verification sources](./vehicle-service-sources.md) — official recall lookups, repair-estimate guidance, and Japanese used-car advertising references (EN/JA on one page; [Español](./vehicle-service-sources.es.md)).
 - [Recall lookups of the car makers in Japan](./recall-lookups.md) / [日本語](./recall-lookups.ja.md) / [Español](./recall-lookups.es.md) — the official page of each maker where the chassis number shows what is still open on one car, with phone numbers and how to read the answer.
-- [Your car came from Japan? Check its recalls from abroad](./car-from-japan-abroad.md) / [Español](./car-from-japan-abroad.es.md) — for buyers and owners outside Japan: the message for the exporter, the words to look for, and airbags first
+- [Your car came from Japan? Check its recalls from abroad](./car-from-japan-abroad.md) / [Español](./car-from-japan-abroad.es.md) — for buyers and owners outside Japan: the message for the exporter, the words to look for, and airbags first.
 
 ## Start in your browser
 

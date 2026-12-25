@@ -6,7 +6,7 @@ description: How to check the recalls of a car that was first sold in Japan when
 
 **English** | [Español](./car-from-japan-abroad.es.md)
 
-A car that was first sold in Japan has a short chassis number instead of a 17-character VIN, so most recall lookups outside Japan do not know it. The lookup of its maker in Japan does, and it is free.
+Most cars that were first sold in Japan have a short chassis number instead of a 17-character VIN, so recall lookups in other countries usually do not know them. The lookup of the maker in Japan does, and it is free. Already have the car? Go to [Check a car yourself](#check-a-car-yourself).
 
 ## Before you buy, or before the car is shipped
 
@@ -18,26 +18,24 @@ It means: “Please show me the result of the maker's recall lookup for this car
 
 ## Check a car yourself
 
-1. **Find the chassis number (車台番号).** It looks like `ABC12-1234567` (made up): the model code, a hyphen, then digits. It stands in the export certificate and on the car, often on a plate or stamped into the body in the engine bay.
+1. **Find the chassis number (車台番号).** It looks like `ABC12-1234567` (made up): the model code, a hyphen, then digits. It stands in the export certificate and on the car, often on a plate or stamped into the body in the engine bay. If your country has given the car a VIN of its own, do not use that one: the lookup in Japan does not know it.
 2. **Open the [lookup of its maker in Japan](./recall-lookups.md)** and enter the number there. Nissan and BMW have an English page; for the others, let your browser translate the page. We have not tried whether every page opens from every country.
 3. **Look for these words** beside each notice:
 
-   | You see | It means |
-   |---|---|
-   | 実施済 or 実施済み | The repair is done |
-   | 未実施 | The repair is **not** done |
-   | リコール | Recall |
-   | 改善対策 | Improvement measure: not called a recall, but also repaired free of charge in Japan |
-   | サービスキャンペーン | Service campaign |
+   - 実施済 or 実施済み (“Completed” on Nissan's English page): the repair is done
+   - 未実施, or nothing about the repair: treat it as **not** done
+   - リコール: recall
+   - 改善対策: improvement measure; not called a recall, but also repaired free of charge in Japan
+   - サービスキャンペーン: service campaign
 
-   “Nothing found” is no proof that there is no recall. [How to read the answer](./recall-lookups.md#how-to-read-the-answer) has the details.
+   A repair before April 2026 may not show 実施済. A car that was repaired up to October 2020 also got a sticker with the number of the recall, usually in the frame of the driver's door. “Nothing found” is no proof that there is no recall. [How to read the answer](./recall-lookups.md#how-to-read-the-answer) has the details.
 4. **See what the recall is about:** the [pages by car](../cars/README.md) explain the notices for common models in plain English, with model codes and build years.
 
 Keep the chassis number out of AI chats, adverts and public posts.
 
 ## Airbags first
 
-Look for a recall of the airbag (エアバッグ) before anything else. Airbags of the maker Takata have been recalled all over the world, because the part that inflates them can burst and injure people. Several makers in Japan have a small English page for exactly these recalls, and New Zealand's transport agency has [a page for importers of affected cars](https://vehiclerecallsafety.nzta.govt.nz/takata/importers.html).
+Look for a recall of the airbag (エアバッグ) before anything else. Airbags of the maker Takata have been recalled all over the world, because the part that inflates them can burst and injure people. Several makers in Japan also have a small English page, but it answers only for these recalls. New Zealand's transport agency has [a page for importers of affected cars](https://vehiclerecallsafety.nzta.govt.nz/takata/importers.html).
 
 ## A repair is still open, and the car is already abroad
 
