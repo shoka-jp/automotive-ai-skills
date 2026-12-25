@@ -146,8 +146,8 @@ try {
       }
       assert.deepEqual(asked.filter(url => !url.startsWith(base)), [], 'no other host is asked');
       assert.deepEqual(await page.evaluate(() => [localStorage.length, sessionStorage.length, document.cookie]), [0, 0, '']);
+      assert.deepEqual(errors, []);
       assert.match(await page.evaluate(() => fetch('https://example.com/').then(() => 'sent', error => error.name)), /TypeError/, 'the browser itself refuses other hosts');
-      assert.deepEqual(errors.filter(text => !text.includes('example.com')), []);
       await context.close();
     }
     { // A connection that breaks: what was read stays, and the sentence stands above every value. The next reading has no trace of it.
