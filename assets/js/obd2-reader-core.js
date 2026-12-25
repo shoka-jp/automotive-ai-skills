@@ -3,7 +3,7 @@
  * `t` holds the words of one language: "script" in _data/obd2_reader.yml.
  */
 
-const fill = (text, values) => text.replace(/NUMBER|ALL|PART|LIST/g, name => values[name]);
+export const fill = (text, values) => text.replace(/NUMBER|ALL|PART|LIST|TIME/g, name => values[name]);
 export const stepText = (t, number, all, name) => fill(t.step, { NUMBER: number, ALL: all, PART: t.parts[name] });
 
 /**
@@ -16,12 +16,32 @@ export function gapText(report, parts, t) {
   return [broke && t.broke, failed ? fill(t.missing, { NUMBER: parts.filter(part => part === 'read').length, ALL: parts.length }) : t.missing_values].filter(Boolean).join(t.space);
 }
 
+/** A value that was read just now, or undefined. Nought is a value, too. */
+function live({ sections }, name) {
+  const { is_error, data } = sections.read_live_data ?? { is_error: true }, value = is_error ? undefined : data.live_data?.[name]?.value;
+  return typeof value === 'number' ? value : undefined;
+}
+
+/** Whoever reads the car while driving has to see this before anything else. */
+export const movingText = (report, t) => (live(report, 'vehicle_speed') > 0 ? fill(t.moving, { NUMBER: live(report, 'vehicle_speed') }) : '');
+
+/**
+ * What the owner of a real car can compare with the dashboard, because the adapter may be in another car. The question is about the time of
+ * the reading: the page has just said to switch the car off. While the engine is off, the dashboard shows the warning light lit as a test of
+ * the lamp, so then the light is nothing to compare. Undefined without an engine speed.
+ */
+export function fitsText(report, t) {
+  const rpm = live(report, 'rpm'), { light, three: [{ main }] } = plainWords(report, t);
+  if (rpm === undefined) return undefined;
+  return { main: t.fits, more: [rpm && light !== 'unknown' && main, rpm ? fill(t.engine_runs, { NUMBER: Math.round(rpm / 50) * 50 }) : t.engine_off, t.fits_not].filter(Boolean).join(t.space) };
+}
+
 /**
  * What stands above the report, in plain words: the warning light, the codes with their number, and what this reading cannot show. Each of the
  * three has a main statement and what belongs to it. A list that the car did not give, or not to its end, is never "none".
  */
-export function plainWords({ sections }, t) {
-  const [codes, stay, tests] = ['read_dtcs', 'read_permanent_dtcs', 'read_readiness'].map(name => sections[name] ?? { is_error: true, data: {} });
+export function plainWords(report, t) {
+  const { sections } = report, [codes, stay, tests] = ['read_dtcs', 'read_permanent_dtcs', 'read_readiness'].map(name => sections[name] ?? { is_error: true, data: {} });
   const said = ({ is_error, data }, key) => (is_error ? undefined : data[key]);
   const light = [said(codes, 'mil_on'), said(tests, 'mil_on')].find(on => typeof on === 'boolean');
   // With several control modules, each one has its own list, also when the answer of another one could not be used.
@@ -39,9 +59,9 @@ export function plainWords({ sections }, t) {
     // Nought only if every list of codes says so.
     count: count || (sure && whole('pending_dtcs') && !stay.is_error) ? String(count) : '?',
     three: [
-      { main: [light === undefined ? t.light_unknown : light ? t.light_on : t.light_off], more: [] },
+      { main: [light === undefined ? t.light_unknown : light ? t.light_on : t.light_off], more: [light === false && live(report, 'rpm') === 0 && t.light_test] },
       { main: [main, once.length && about(t.codes_once, once), kept.length && about(t.codes_stay, kept)], more: cleared ? [t.why_stay, open.length && about(t.tests_open, open)] : [count && t.code_is] },
-      stored.length || !sure ? { main: [t.engine_only], more: [t.not_seen, t.no_proof] } : { main: [t.no_proof], more: [t.engine_only, t.not_seen] },
+      stored.length || !sure ? { main: [t.engine_only], more: [t.not_seen, t.no_proof] } : { main: [t.no_proof], more: [t.engine_only, t.not_seen, t.ask] },
     ].map(({ main, more }) => ({ main: main.filter(Boolean).join(t.space), more: more.filter(Boolean).join(t.space) })),
   };
 }

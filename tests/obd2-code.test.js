@@ -8,7 +8,8 @@ import { readdirSync, readFileSync } from 'node:fs';
 const root = new URL('../', import.meta.url), copied = JSON.parse(readFileSync(new URL('_data/obd2_mcp.json', root), 'utf8'));
 const folder = new URL(`assets/obd2-mcp/${copied.folder}/`, root), names = Object.keys(copied.files), code = names.filter(name => name.endsWith('.js'));
 const read = name => readFileSync(new URL(name, folder), 'utf8');
-const { MockTransport, MOCK_SCENARIOS, readCar, renderReport, VERSION } = await import(new URL('browser.js', folder));
+const { MockTransport, MOCK_SCENARIOS, probeSerial, readCar, renderReport, VERSION, WebSerialTransport } = await import(new URL('browser.js', folder));
+const fakes = new URL('tests/fixtures/obd2/web-fakes.mjs', root), { FakeSerialPort } = await import(fakes);
 
 test('the copy is whole, nobody has changed it, and its licence is with it', () => {
   assert.deepEqual(readdirSync(new URL('assets/obd2-mcp/', root)), [copied.folder], 'no older copy is left');
@@ -18,6 +19,7 @@ test('the copy is whole, nobody has changed it, and its licence is with it', () 
   for (const name of names) assert.equal(createHash('sha256').update(readFileSync(new URL(name, folder))).digest('hex'), copied.files[name], `${name}: run scripts/copy_obd2_mcp.py again instead of editing it`);
   assert.match(read('LICENSE.txt'), /^MIT License\s+Copyright \(c\) \d{4} \S/);
   assert.equal(VERSION, copied.version, 'the version below each report');
+  assert.equal(createHash('sha256').update(readFileSync(fakes)).digest('hex'), copied.fakes, 'the made-up adapter for the tests is a copy, too');
 });
 test('a page can load every file, and nothing in them can send anything', () => {
   for (const name of code) {
@@ -25,9 +27,13 @@ test('a page can load every file, and nothing in them can send anything', () => 
     for (const other of imports) assert.ok(other.startsWith('./') && code.includes(other.slice(2)), `${name} imports ${other}`);
     const lines = text.replace(/\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, '');
     assert.doesNotMatch(lines, /\bprocess\.|\bBuffer\.|\brequire\(/, `${name} needs Node.js`);
+    assert.doesNotMatch(lines, /\(\?<[=!]/, `${name}: Safari before iOS 16.4 cannot read a lookbehind, and then the page has no function at all`);
     assert.doesNotMatch(lines, /\bfetch\(|XMLHttpRequest|WebSocket|sendBeacon|EventSource|importScripts|(?:local|session)Storage|indexedDB/, name);
   }
 });
+// Settings of the adapter and the requests that only read: values (01), the freeze frame (02) and the three lists of codes. 04 clears the
+// codes, 08 moves parts of the car, and 0902 asks for the chassis number.
+const HARMLESS = /^(?:AT[A-Z0-9@ ]+|01[0-9A-F]{2}|02[0-9A-F]{4}|03|07|0A)\d?$/;
 test('all practice cars can be read; nothing is cleared, and no chassis number is asked for or shown', async () => {
   assert.ok(MOCK_SCENARIOS.length >= 8);
   for (const scenario of MOCK_SCENARIOS) {
@@ -36,12 +42,18 @@ test('all practice cars can be read; nothing is cleared, and no chassis number i
     const { report } = await readCar(own, { mock: true });
     assert.equal(report?.simulated, true, scenario);
     assert.deepEqual(Object.values(report.sections).map(part => part.is_error), [false, false, false, false, false], scenario);
-    // Settings of the adapter and the requests that only read: values (01), the freeze frame (02) and the three lists of codes. 04 clears
-    // the codes, 08 moves parts of the car, and 0902 asks for the chassis number.
-    for (const command of sent) assert.match(command, /^(?:AT[A-Z0-9@ ]+|01[0-9A-F]{2}|02[0-9A-F]{4}|03|07|0A)\d?$/, `${scenario}: ${command}`);
+    for (const command of sent) assert.match(command, HARMLESS, `${scenario}: ${command}`);
     assert.ok(['0101', '03', '07', '0A', '020200'].every(command => sent.some(own => own.startsWith(command))), sent.join());
     for (const lang of ['en', 'ja']) assert.doesNotMatch(renderReport(report, lang), /\b[A-HJ-NPR-Z0-9]{17}\b/, scenario);
   }
+});
+test('through a made-up adapter, too: only the adapter is asked who it is, and the car is only read', async () => {
+  const car = new MockTransport('catalyst'), port = new FakeSerialPort({ answer: command => car.sendRaw(command), piece: 7 });
+  const found = await probeSerial(port);
+  assert.deepEqual([found.baudRate, [...new Set(port.sent)]], [38400, ['ATZ']]);
+  const { report } = await readCar(new WebSerialTransport(port, found.baudRate));
+  assert.deepEqual([report.simulated, port.state], [false, 'closed'], 'the report of a real car is not marked as practice, and the adapter is free again');
+  for (const command of port.sent) assert.match(command, HARMLESS);
 });
 test('the script that renews the copy', () => {
   const run = python => spawnSync(python, ['-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_copy_obd2_mcp.py'], { cwd: root, encoding: 'utf8' });

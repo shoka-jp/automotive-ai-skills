@@ -1,28 +1,15 @@
 /**
- * The page that reads a car (tools/obd2-reader*.html), in a real Jekyll build: node tests/reader-browser.mjs _site
- * tests/brief-browser.mjs starts this file at its end, so one job of CI runs both. What the page says is tested in obd2-reader.test.js.
+ * The page that reads a car (tools/obd2-reader*.html) with its practice cars, in a real Jekyll build: node tests/reader-browser.mjs _site
+ * tests/brief-browser.mjs starts this file and reader-own-browser.mjs at its end, so one job of CI runs all three. What the page says is
+ * tested in obd2-reader.test.js.
  */
-import { createServer } from 'node:http';
 import { existsSync } from 'node:fs';
-import { mkdir, readFile } from 'node:fs/promises';
-import { createRequire } from 'node:module';
-import { extname, resolve } from 'node:path';
+import { readFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
 import assert from 'node:assert/strict';
+import { address, base, close, contrast, fits, fitsAtLarge, focused, heard, listen, plain, press, ready, root, shown, small, visit } from './reader-visit.mjs';
 
-const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_MODULE || 'playwright');
-const root = resolve(process.argv[2] || '_site'), begun = Date.now();
-const types = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.svg': 'image/svg+xml' };
-const server = createServer(async (req, res) => {
-  try {
-    const path = resolve(root, decodeURIComponent(new URL(req.url, 'http://local').pathname).replace(/^\/automotive-ai-skills\//, ''));
-    if (!path.startsWith(root + '/')) { res.writeHead(403).end(); return; }
-    res.writeHead(200, { 'Content-Type': `${types[extname(path)] || 'application/octet-stream'}; charset=utf-8` }).end(await readFile(path));
-  } catch { res.writeHead(404).end(); }
-});
-await new Promise(done => server.listen(0, '127.0.0.1', done));
-const base = `http://127.0.0.1:${server.address().port}/automotive-ai-skills/`, address = lang => `${base}tools/obd2-reader${lang === 'ja' ? '.ja' : ''}.html`;
-const browser = await chromium.launch({ headless: true });
-
+const begun = Date.now();
 // The sentences that keep somebody from harm or from a wrong conclusion stand here in full.
 const texts = {
   en: { mark: 'Practice data. This is not your car.', short: 'Practice', start: 'Read a practice car', another: 'Read another practice car', copy: 'Copy the text to ask an AI',
@@ -36,58 +23,28 @@ const texts = {
 };
 const lights = { catalyst: true, cleared: false, healthy: false, misfire: true, evap: true, diesel: true, lean: true, partial: true };
 
-/** A phone with the page. `asked` holds every address that the page asks for, `errors` every fault of the scripts. */
-async function visit(lang, { hash = '', prepare, ...options } = {}) {
-  const context = await browser.newContext({ viewport: { width: 360, height: 640 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce', permissions: ['clipboard-read', 'clipboard-write'], ...options });
-  const page = await context.newPage(), asked = [], errors = [];
-  page.on('request', request => asked.push(request.url()));
-  page.on('pageerror', error => errors.push(error.message));
-  page.on('console', line => line.type() === 'error' && errors.push(line.text()));
-  await prepare?.(page);
-  await page.goto(address(lang) + hash);
-  return { context, page, asked, errors, start: page.locator('.go button'), result: page.locator('#result') };
-}
-const ready = page => page.locator('.go button:enabled').waitFor();
-const shown = (page, id) => page.locator(`#${id}`).waitFor({ state: 'visible', timeout: 5000 });
-const focused = page => page.evaluate(() => document.activeElement.id || document.activeElement.dataset.car);
-const fits = page => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
-const plain = text => text.replace(/\s+/g, ' ').trim();
-/** Everything that a screen reader is given to read out. */
-const listen = page => page.evaluate(() => { window.heard = []; const node = document.getElementById('status'); new MutationObserver(() => node.textContent && heard.push(node.textContent)).observe(node, { childList: true, characterData: true, subtree: true }); });
-const heard = page => page.evaluate(() => window.heard);
 /** Reads a practice car whose connection breaks at a request, through the same function as the buttons. */
 const broken = (page, car, request) => page.evaluate(async ([car, request]) => {
-  const { read } = await import(document.querySelector('script[type=module]').src), { MockTransport } = await import(document.getElementById('reader').dataset.code);
+  const { practise } = await import(document.querySelector('script[type=module]').src), { MockTransport } = await import(document.getElementById('reader').dataset.code);
   const transport = new MockTransport(car), { sendRaw } = transport;
   let lost = false;
   transport.sendRaw = command => ((lost ||= command.startsWith(request)) ? Promise.reject(new Error('Serial adapter connection closed: The device has been lost')) : sendRaw.call(transport, command));
-  await read(transport, { name: 'broken', practice: true });
+  await practise(transport, 'broken');
 }, [car, request]);
-// The contrast of small text against what is behind it: WCAG AA needs 4.5.
-const contrast = (page, selector) => page.locator(selector).first().evaluate(node => {
-  let behind = node;
-  while (behind.parentElement && getComputedStyle(behind).backgroundColor === 'rgba(0, 0, 0, 0)') behind = behind.parentElement;
-  const light = color => color.match(/[\d.]+/g).slice(0, 3).map(v => v / 255).map(v => v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4).reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
-  const [high, low] = [getComputedStyle(node).color, getComputedStyle(behind).backgroundColor].map(light).sort((a, b) => b - a);
-  return (high + 0.05) / (low + 0.05);
-});
 
 try {
-  await mkdir('browser-artifacts', { recursive: true });
   for (const lang of ['ja', 'en']) {
     const t = texts[lang];
     { // A whole visit: the first screen, all practice cars, copying. Nothing is asked of another host, sent or kept.
       const { context, page, asked, errors, start, result } = await visit(lang);
       await ready(page);
       await page.screenshot({ path: `browser-artifacts/reader-start-${lang}.png` });
-      // The first screen of a small phone: what this is, the button, and where a real car will work. With the fonts of a phone this text
-      // ends on it, with a line to spare; a computer that has only wide fonts needs up to three lines more.
-      for (const [selector, end] of [['h1', 640], ['.go button', 640], ['#own h2', 640], ['#own p:first-of-type', 640 + 66]]) {
+      // The first screen of a small phone: what this is, and both buttons. Without a scroll, everybody reaches a practice car. Where a
+      // computer has only wide fonts, the last note may need one line more.
+      for (const [selector, end] of [['h1', 640], ['#own-start', 640], ['#own-start-note', 640], ['.go [data-car]', 640], ['#start-note', 640 + 22]]) {
         const { y, height } = await page.locator(selector).boundingBox();
         assert.ok(y + height <= end, `${lang}: ${selector} ends at ${y + height} px`);
       }
-      for (const name of ['Android', 'Chrome', 'Edge', 'iPhone']) assert.ok((await page.locator('#own p').first().textContent()).includes(name), name);
-      assert.equal(await page.locator('#own button').count(), 0, 'no button for something that does not work yet');
       assert.ok(await fits(page));
       const { version, commit } = JSON.parse(await readFile(new URL('../_data/obd2_mcp.json', import.meta.url), 'utf8')), source = page.locator('.foot a').first();
       assert.equal(await source.getAttribute('href'), `https://github.com/shoka-jp/obd2-mcp/tree/${commit}`);
@@ -96,11 +53,10 @@ try {
       const cars = await page.locator('.cars li').evaluateAll(list => list.map(li => ({ id: li.id, name: li.querySelector('strong').textContent, lit: Boolean(li.querySelector('.lit')), learn: document.getElementById(li.querySelector('button').getAttribute('aria-describedby')).textContent })));
       assert.deepEqual(Object.fromEntries(cars.map(({ id, lit }) => [id, lit])), lights);
       for (const name of [t.start, ...cars.map(car => car.name)]) assert.equal(await page.getByRole('button', { name, exact: true }).count(), 1, name);
-      const small = () => page.locator('main button:visible, main summary:visible').evaluateAll(list => list.filter(node => node.getBoundingClientRect().height < (node.matches('button') ? 48 : 44)).map(node => node.textContent.trim()));
-      assert.deepEqual(await small(), []);
+      assert.deepEqual(await small(page), []);
       await listen(page);
       assert.equal(await page.getByRole('status').getAttribute('id'), 'status', 'what a screen reader reads out by itself');
-      await start.tap();
+      await press(page, start);
       await shown(page, 'result');
       assert.deepEqual(await heard(page), t.steps, 'each part is announced once');
       assert.equal(await focused(page), 'result-title');
@@ -110,7 +66,8 @@ try {
       assert.deepEqual(at.map(([id]) => id), ['result-title', 'mark', 'said', 'copy']);
       assert.ok(at.every(([, top, bottom], i) => top >= (i ? at[i - 1][2] : 0) && bottom <= 640), JSON.stringify(at));
       assert.equal(await page.locator('#mark').textContent(), t.mark);
-      assert.deepEqual(await small(), []);
+      assert.deepEqual(await small(page), []);
+      for (const own of ['#now', '#moving', '#own-actions']) assert.equal(await page.locator(own).isVisible(), false, `${own} is for a real car`);
       // The whole report stands below, in cards with the mark, the long ones folded. Tables stay tables.
       const copied = await page.locator('#copied').inputValue(), report = copied.slice(copied.indexOf('\n# ')).trim();
       const cards = page.locator('#report details');
@@ -126,17 +83,17 @@ try {
       let from = 0;
       for (const line of lines) { const found = written.replaceAll(' ', '').indexOf(line.replaceAll(' ', ''), from); assert.ok(found >= 0, `not in the cards, or not in this order: ${line}`); from = found; }
       // One button copies the marks, the question and the report.
-      await page.getByRole('button', { name: t.copy, exact: true }).tap();
+      await press(page, page.getByRole('button', { name: t.copy, exact: true }));
       await page.waitForFunction(() => document.getElementById('copy-status').textContent);
       assert.equal(await page.evaluate(() => navigator.clipboard.readText()), copied);
       assert.ok(copied.startsWith(`${t.mark}\n\n`) && copied.includes('P0420'));
       assert.equal(await page.locator('#copy-see').evaluate(node => node.open), false);
       // Another car: nothing of the one before is left.
       for (const { id, name, lit, learn } of cars) {
-        await page.getByRole('button', { name: t.another, exact: true }).tap();
+        await press(page, page.getByRole('button', { name: t.another, exact: true }));
         assert.equal(await focused(page), 'cars-title');
         assert.equal(await result.isVisible(), false);
-        await page.getByRole('button', { name, exact: true }).tap();
+        await press(page, page.getByRole('button', { name, exact: true }));
         await shown(page, 'result');
         assert.equal(await page.locator('#result-car').textContent(), name);
         assert.equal(await page.locator('#light').evaluate(node => node.classList.contains('lit')), lit, id);
@@ -175,12 +132,12 @@ try {
       assert.doesNotMatch(await page.locator('#trouble').textContent(), /Claude|server|port\b/);
       assert.deepEqual([await page.locator('#result').isVisible(), await page.locator('#report').textContent(), await page.locator('#copied').inputValue()], [false, '', '']);
       assert.equal(errors.length, 1, 'the reason is in the console');
-      await start.tap();
+      await press(page, start);
       await shown(page, 'result');
       assert.deepEqual([await page.locator('#gap').isVisible(), await page.locator('#trouble').isVisible()], [false, false]);
       // The browser does not let the page copy: the text is selected.
       await page.evaluate(() => { navigator.clipboard.writeText = async () => { throw new Error('refused'); }; });
-      await page.locator('#copy').tap();
+      await press(page, '#copy');
       await page.waitForFunction(() => document.activeElement.id === 'copied');
       assert.deepEqual(await page.locator('#copied').evaluate(field => [field.selectionStart, field.selectionEnd === field.value.length, field.value.length > 500]), [0, true, true]);
       assert.ok(await page.locator('#copy-status').textContent());
@@ -213,7 +170,7 @@ try {
       assert.equal(await page.locator('main [data-car]:enabled:visible').count(), 0, `${file}: no button without a function`);
       if (!late) {
         await page.unroute(`**/${file}*`);
-        await page.locator('#reload').tap();
+        await press(page, '#reload');
         await start.and(page.locator(':enabled')).waitFor();
         assert.equal(await page.locator('#trouble').isVisible(), false);
       }
@@ -221,13 +178,7 @@ try {
     }
     { // Text at 200 % leaves 180 px of a phone. A font that is wider than ours, dark and forced colours, and a keyboard.
       const { context, page, start } = await visit(lang, { viewport: { width: 180, height: 422 }, colorScheme: 'dark' });
-      const everywhere = async name => {
-        await page.locator('main details').evaluateAll(list => list.forEach(node => { node.open = true; }));
-        assert.ok(await fits(page), `${name} at 200 %`);
-        const wide = await page.addStyleTag({ content: '* { font-family: "DejaVu Sans", Verdana, sans-serif !important; }' });
-        assert.ok(await fits(page), `${name} at 200 % with a wide font`);
-        await wide.evaluate(node => node.remove());
-      };
+      const everywhere = name => fitsAtLarge(page, assert, name);
       await ready(page);
       await everywhere('the start');
       for (const car of ['lean', 'partial', 'diesel']) { await page.goto(`${address(lang)}#${car}`); await shown(page, 'result'); await everywhere(car); }
@@ -239,8 +190,8 @@ try {
         await page.goto(address(lang)); // a new page takes the theme from the system
         await page.reload();
         await ready(page);
-        for (const selector of ['.lead', '.go button', '#start-note', '#own p', '.cars strong', '.cars strong + span', '.foot', '.foot a']) assert.ok(await contrast(page, selector) >= 4.5, `${selector}, ${colorScheme}`);
-        await start.tap();
+        for (const selector of ['.lead', '#own-start', '#own-start-note', '.go [data-car]', '#start-note', '#own li', '#own li strong', '.cars strong', '.cars strong + span', '.foot', '.foot a']) assert.ok(await contrast(page, selector) >= 4.5, `${selector}, ${colorScheme}`);
+        await press(page, start);
         await shown(page, 'result');
         for (const selector of ['#result-title .small', '#mark', '#said strong', '#said p', '#copy', '#copy-text', 'summary', '#report .small p', '.tag', '.part li', '#report td', '#report tbody th', '#report thead th']) {
           await page.locator('main details').evaluateAll(list => list.forEach(node => { node.open = true; }));
@@ -249,7 +200,7 @@ try {
       }
       // The switch between the themes is a script inside the page. The rules of this page (Content-Security-Policy) let it run.
       const theme = () => page.locator('html').getAttribute('data-theme'), before = await theme();
-      await page.locator('.theme-toggle').tap();
+      await press(page, '.theme-toggle');
       assert.notEqual(await theme(), before);
       await page.emulateMedia({ forcedColors: 'active' });
       for (const selector of ['#copy', '#another', '#mark', '.part', '#said']) assert.ok(await page.locator(selector).first().evaluate(node => parseFloat(getComputedStyle(node).borderTopWidth) > 0 && getComputedStyle(node).borderTopStyle !== 'none'), `${selector} has an edge without colours`);
@@ -281,7 +232,7 @@ try {
     const quick = await visit('en', { prepare });
     await ready(quick.page);
     await stop(quick.page);
-    await quick.start.tap();
+    await press(quick.page, quick.start);
     await shown(quick.page, 'result');
     await quick.context.close();
     const { context, page, errors, start, result } = await visit('en', { prepare, reducedMotion: 'no-preference' });
@@ -305,7 +256,7 @@ try {
     await page.goBack();
     await shown(page, 'start');
     assert.equal(await focused(page), 'catalyst');
-    await page.locator('#healthy button').tap();
+    await press(page, '#healthy button');
     await first();
     await page.goBack(); // while the car is being read
     await shown(page, 'start');
@@ -337,4 +288,4 @@ try {
   }
   for (const link of ['tools/obd2-preview.html', 'cars/README.ja.html']) assert.ok(existsSync(resolve(root, link)), link);
   console.log(`OK: the page that reads a car, in ${((Date.now() - begun) / 1000).toFixed(0)} s: practice cars, marks, broken connection, copying, back and reload, no script, 200 %, dark, paper, keyboard.`);
-} finally { await browser.close(); server.close(); }
+} finally { await close(); }
