@@ -1,6 +1,7 @@
 // The code that reads a car on tools/obd2-reader*.html is an unchanged copy from obd2-mcp, made by scripts/copy_obd2_mcp.py.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 
@@ -41,4 +42,9 @@ test('all practice cars can be read; nothing is cleared, and no chassis number i
     assert.ok(['0101', '03', '07', '0A', '020200'].every(command => sent.some(own => own.startsWith(command))), sent.join());
     for (const lang of ['en', 'ja']) assert.doesNotMatch(renderReport(report, lang), /\b[A-HJ-NPR-Z0-9]{17}\b/, scenario);
   }
+});
+test('the script that renews the copy', () => {
+  const run = python => spawnSync(python, ['-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_copy_obd2_mcp.py'], { cwd: root, encoding: 'utf8' });
+  const result = ['python3', 'python'].map(run).find(r => !r.error);
+  assert.equal(result.status, 0, result.stderr);
 });

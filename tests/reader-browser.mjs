@@ -53,14 +53,14 @@ const plain = text => text.replace(/\s+/g, ' ').trim();
 /** Everything that a screen reader is given to read out. */
 const listen = page => page.evaluate(() => { window.heard = []; const node = document.getElementById('status'); new MutationObserver(() => node.textContent && heard.push(node.textContent)).observe(node, { childList: true, characterData: true, subtree: true }); });
 const heard = page => page.evaluate(() => window.heard);
-/** Reads a practice car whose connection breaks after so many requests, through the same function as the buttons. */
-const broken = (page, car, requests) => page.evaluate(async ([car, requests]) => {
+/** Reads a practice car whose connection breaks at a request, through the same function as the buttons. */
+const broken = (page, car, request) => page.evaluate(async ([car, request]) => {
   const { read } = await import(document.querySelector('script[type=module]').src), { MockTransport } = await import(document.getElementById('reader').dataset.code);
   const transport = new MockTransport(car), { sendRaw } = transport;
-  let sent = 0;
-  transport.sendRaw = command => (++sent > requests ? Promise.reject(new Error('Serial adapter connection closed: The device has been lost')) : sendRaw.call(transport, command));
+  let lost = false;
+  transport.sendRaw = command => ((lost ||= command.startsWith(request)) ? Promise.reject(new Error('Serial adapter connection closed: The device has been lost')) : sendRaw.call(transport, command));
   await read(transport, { name: 'broken', practice: true });
-}, [car, requests]);
+}, [car, request]);
 // The contrast of small text against what is behind it: WCAG AA needs 4.5.
 const contrast = (page, selector) => page.locator(selector).first().evaluate(node => {
   let behind = node;
@@ -152,7 +152,7 @@ try {
     { // A connection that breaks: what was read stays, and the sentence stands above every value. The next reading has no trace of it.
       const { context, page, errors, start } = await visit(lang);
       await ready(page);
-      await broken(page, 'healthy', 13);
+      await broken(page, 'catalyst', '010C'); // the first of the live values
       await shown(page, 'gap');
       assert.equal(await page.locator('#gap').textContent(), t.gap);
       const tops = await page.locator('#mark, #gap, #said, #report').evaluateAll(list => list.map(node => node.getBoundingClientRect().top));
@@ -160,7 +160,7 @@ try {
       assert.ok((await page.locator('#copied').inputValue()).startsWith(`${t.mark}\n${t.gap}\n\n`));
       assert.deepEqual(errors, []);
       // Nothing could be read: no result, and no values of the car before.
-      await broken(page, 'catalyst', 2);
+      await broken(page, 'catalyst', '0101');
       await shown(page, 'trouble');
       assert.doesNotMatch(await page.locator('#trouble').textContent(), /Claude|server|port\b/);
       assert.deepEqual([await page.locator('#result').isVisible(), await page.locator('#report').textContent(), await page.locator('#copied').inputValue()], [false, '', '']);
@@ -215,7 +215,7 @@ try {
       await ready(page);
       await everywhere('the start');
       for (const car of ['lean', 'partial', 'diesel']) { await page.goto(`${address(lang)}#${car}`); await shown(page, 'result'); await everywhere(car); }
-      await broken(page, 'catalyst', 20);
+      await broken(page, 'catalyst', '0105');
       await everywhere('a broken connection');
       await page.setViewportSize({ width: 360, height: 640 });
       for (const colorScheme of ['dark', 'light']) {

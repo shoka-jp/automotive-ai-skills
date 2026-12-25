@@ -81,6 +81,7 @@ en:
       read_readiness: the car's own self-tests
     broke: The connection broke.
     missing: Only NUMBER of ALL parts were read; the others are not “all right”.
+    missing_values: Some values were not read; they are not “all right”.
     light_on: The check-engine light is on.
     light_off: The check-engine light is off.
     light_unknown: Whether the check-engine light is on could not be read.
@@ -174,6 +175,7 @@ ja:
       read_readiness: 車が自分でする検査
     broke: 途中で切れました。
     missing: ALLつのうちNUMBERつしか読めていません。読めなかった所は「異常なし」ではありません。
+    missing_values: 読めていない値があります。読めなかった所は「異常なし」ではありません。
     light_on: エンジン警告灯は、ついています。
     light_off: エンジン警告灯は、消えています。
     light_unknown: エンジン警告灯がついているかどうかは、読めませんでした。

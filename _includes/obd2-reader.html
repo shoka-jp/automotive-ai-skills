@@ -95,7 +95,7 @@ known about the copied reading code in _data/obd2_mcp.json. assets/js/obd2-reade
     <div id="report" data-short="{{ t.mark_short }}"></div>
   </section>
 
-  <p class="small foot">{{ t.code }} <a href="https://github.com/shoka-jp/obd2-mcp/tree/{{ code.commit }}">{{ t.code_version | replace: 'VERSION', code.version | replace: 'COMMIT', commit }}</a> · <a href="{{ folder | append: 'LICENSE.txt' | relative_url }}">{{ t.code_license }}</a><br>
+  <p class="small foot">{{ t.code }}{{ t.script.space }}<a href="https://github.com/shoka-jp/obd2-mcp/tree/{{ code.commit }}">{{ t.code_version | replace: 'VERSION', code.version | replace: 'COMMIT', commit }}</a> · <a href="{{ folder | append: 'LICENSE.txt' | relative_url }}">{{ t.code_license }}</a><br>
     <a href="https://github.com/shoka-jp/automotive-ai-skills/issues/new?template=first-experience.yml">{{ t.feedback }}</a></p>
   <p class="address">{{ page.url | absolute_url }}</p>
 </main>

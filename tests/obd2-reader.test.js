@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
-import { blocks, cut, gapText, partsRead, plainWords, stepText, textForAI } from '../assets/js/obd2-reader-core.js';
+import { blocks, cut, gapText, partsOf, plainWords, stepText, textForAI } from '../assets/js/obd2-reader-core.js';
 
 const root = new URL('../', import.meta.url), { folder } = JSON.parse(readFileSync(new URL('_data/obd2_mcp.json', root), 'utf8'));
 const { MockTransport, MOCK_SCENARIOS, readCar, renderReport } = await import(new URL(`assets/obd2-mcp/${folder}/browser.js`, root));
@@ -51,7 +51,6 @@ test('three statements stand above the report of every practice car: light, code
     for (const sentence of [...unseen[lang], proof[lang]]) assert.ok(all[2].includes(sentence), `${id} ${lang}: ${sentence}`);
     // Whoever reads "none" reads right below it that this is no proof.
     if (!codes[id]) assert.ok(all[2].startsWith(proof[lang]), id);
-    assert.equal(gapText(readings[id], words[lang].script), '', `${id}: all parts were read`);
   }
   // The codes were cleared, but one stays. "None" alone would hide what a buyer has to know.
   assert.deepEqual(told(readings.cleared, 'en').three[1], ['No trouble codes are stored. Codes that stay even after clearing: P0420.', 'Perhaps the codes were cleared or the car was repaired a short time ago. Find out why.']);
@@ -86,7 +85,7 @@ test('codes that the car did not give are never "none"', () => {
   assert.deepEqual([told(dark, 'en').light, told(dark, 'en').three[0][0]], ['unknown', 'Whether the check-engine light is on could not be read.']);
 });
 test('a connection that breaks, at whatever request: when the report lacks something, a sentence above it says so', async () => {
-  const plain = text => text.replace(/^(?:Collected|取得日時).*$/m, '');
+  const plain = text => text.replace(/^Collected.*$/m, '');
   for (const id of ['healthy', 'catalyst']) {
     const whole = plain(renderReport(readings[id], 'en')), seen = new Set();
     for (let last = 0, sent; last === 0 || sent > last; last++) {
@@ -95,17 +94,25 @@ test('a connection that breaks, at whatever request: when the report lacks somet
       car.sendRaw = command => (++sent > last ? Promise.reject(new Error('Serial adapter connection closed: The device has been lost')) : sendRaw.call(car, command));
       const { report, problem } = await readCar(car, { mock: true });
       if (problem) { assert.ok(!report); continue; }
-      const { read, all } = partsRead(report), lacks = plain(renderReport(report, 'en')) !== whole;
-      assert.equal(gapText(report, words.en.script), lacks ? `The connection broke. Only ${read} of ${all} parts were read; the others are not “all right”.` : '', `${id}, after ${last} requests`);
-      assert.equal(gapText(report, words.ja.script), lacks ? `途中で切れました。${all}つのうち${read}つしか読めていません。読めなかった所は「異常なし」ではありません。` : '');
-      assert.equal(all, 5);
-      if (lacks) seen.add(read);
+      const text = renderReport(report, 'en'), parts = partsOf(report), read = parts.filter(part => part === 'read').length, [en, ja] = langs.map(lang => gapText(report, words[lang].script));
+      assert.equal(parts.length, 5);
+      if (parts.includes('failed')) {
+        assert.equal(en, `The connection broke. Only ${read} of 5 parts were read; the others are not “all right”.`, `${id}, after ${last} requests`);
+        assert.equal(ja, `途中で切れました。5つのうち${read}つしか読めていません。読めなかった所は「異常なし」ではありません。`);
+        seen.add(read);
+        // From the version after 0.10.0 on, the report says it, too. The two numbers stand on one screen.
+        const own = /^> \*\*Only (\d) of the (\d) parts/m.exec(text);
+        if (own) assert.deepEqual(own.slice(1), [String(read), '5'], `${id}, after ${last} requests`);
+      } else if (plain(text) !== whole) {
+        assert.equal(en, 'The connection broke. Some values were not read; they are not “all right”.', `${id}, after ${last} requests`);
+        assert.equal(ja, '途中で切れました。読めていない値があります。読めなかった所は「異常なし」ではありません。');
+      } else assert.deepEqual([en, ja], ['', ''], `${id}, after ${last} requests: nothing is missing`);
     }
-    assert.deepEqual([...seen].sort(), [1, 2, 3, 4], id);
+    assert.deepEqual([...seen].sort(), id === 'healthy' ? [1, 2, 3] : [1, 2, 3, 4], `${id}: a car without a freeze frame has one part less`);
   }
   // A part that fails while the connection holds: the first sentence would be wrong.
-  assert.equal(gapText(withCodes({ error: 'Incomplete response to "03"' }), words.en.script), 'Only 4 of 5 parts were read; the others are not “all right”.');
-  assert.equal(partsRead(readings.partial).read, 5, 'a value that this car does not have is no missing part');
+  assert.equal(gapText(withCodes({ error: 'Incomplete response to "03"' }), words.en.script), 'Only 3 of 5 parts were read; the others are not “all right”.');
+  for (const id of MOCK_SCENARIOS) assert.equal(gapText(readings[id], words.en.script), '', `${id}: what a car does not have is not missing`);
 });
 test('the cards hold every line of the report, and the copied text is the marks, the question and the report as it is', () => {
   for (const id of MOCK_SCENARIOS) for (const lang of langs) {
@@ -140,7 +147,7 @@ test('the question for the AI asks for danger first, then facts apart from guess
     for (const rule of never) assert.match(lines.at(-1), rule);
     for (const sign of lang === 'en' ? ['flashing', 'red light', 'smoke', 'smell of fuel', 'overheating', 'brakes', 'steering'] : ['点滅', '赤い警告灯', '煙', 'ガソリンのにおい', 'オーバーヒート', 'ブレーキ', 'ハンドル']) assert.ok(lines[1].includes(sign), sign);
     // What an owner reads when something goes wrong has none of our words.
-    const { not_loaded, not_read, broke, missing } = words[lang].script;
-    for (const text of [words[lang].not_working, not_loaded, not_read, broke, missing]) assert.doesNotMatch(text, /Claude|tool|server|terminal|port\b|サーバー|ターミナル|ポート/i, text);
+    const { not_loaded, not_read, broke, missing, missing_values } = words[lang].script;
+    for (const text of [words[lang].not_working, not_loaded, not_read, broke, missing, missing_values]) assert.doesNotMatch(text, /Claude|tool|server|terminal|port\b|サーバー|ターミナル|ポート/i, text);
   }
 });
