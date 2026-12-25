@@ -1006,7 +1006,7 @@ try {
       phone: 'By phone: ', answer: 'How to read the answer →', say: ['車台番号を教えてください。', 'リコールなどの作業記録を見せてください。', '引き渡しの前に、リコールの修理を済ませてもらえますか。'],
       look: ({ length }) => (length > 6 ? 'look for the numbers of the notices below.' : `look for ${length > 1 ? 'these numbers' : 'this number'}: `), joiner: ', ', differ: 'Not every number concerns every car.',
       says: ['DONE means this repair is done.', 'A repair before April 2026 may not show DONE; then the record counts.',
-        'The repair is free (some cars are not affected).', 'リコールなどの作業記録を見せてください'],
+        'The repair is free in Japan (some cars are not affected).', 'リコールなどの作業記録を見せてください'],
       delays: { over_two_weeks: 'It can take two weeks or more to appear.', about_two_weeks: 'It can take about two weeks to appear.' } },
     ja: { name: 'この車のリコールを調べる', steps: [/車台番号/, /メーカーの検索/, /作業記録でも同じ番号/, /済んだと確かめられない番号があれば、MAKERの販売店/],
       phone: '電話で調べる場合：', answer: '結果の読み方 →', say: [],
@@ -1055,6 +1055,8 @@ try {
       own(words.steps).forEach((step, i) => assert.match(heads[i], new RegExp(step.source.replace('MAKER', maker[lang])), link));
       assert.deepEqual(await text(box.locator('.car-say[lang=ja]')), own(words.say), 'sentences in Japanese to show to the seller');
       assert.deepEqual(await steps.last().locator('p:last-child > a').evaluateAll(links => links.map(a => a.getAttribute('href'))), [`/automotive-ai-skills/docs/before-you-sign${lang === 'ja' ? '.ja' : ''}.html`], `${link}: the promise of the seller belongs on paper`);
+      // Owners in other countries read the English pages.
+      assert.deepEqual(await box.locator('.car-abroad a').evaluateAll(links => links.map(a => a.getAttribute('href'))), lang === 'en' ? ['/automotive-ai-skills/docs/car-from-japan-abroad.html'] : [], link);
       // The cards leave out what the box says for every notice (IN_THE_BOX in scripts/build_car_pages.py), so every box has to say it.
       const [said] = await text(box), { delay, done: word, done_en: english } = makers[maker.en], done = lang === 'en' && english ? `“${english}”` : word; // the word on the linked page
       for (const sentence of [words.look(numbers), ...words.says]) assert.ok(said.includes(sentence.replace('DONE', done)), `${link}: the box does not say “${sentence}”`);

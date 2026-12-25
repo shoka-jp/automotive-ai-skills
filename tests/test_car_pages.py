@@ -381,8 +381,9 @@ class Pages(unittest.TestCase):
     def test_the_names_of_the_kinds_are_those_on_the_page(self):
         texts = yaml.safe_load((ROOT / '_data/car_texts.yml').read_text(encoding='utf-8'))
         self.assertEqual(sorted(texts['en']), sorted(texts['ja']), 'both languages have the same texts')
-        # Only a reader of the English page needs the Japanese sentences for the seller and the meaning of 未実施; "this number" is English grammar.
-        shown = {'number_say', 'not_done', 'open_say', 'records_say', 'look_number'}
+        # Only a reader of the English page needs the Japanese sentences for the seller, the meaning of 未実施 and the way from abroad; "this number" is
+        # English grammar.
+        shown = {'number_say', 'not_done', 'open_say', 'records_say', 'look_number', 'abroad', 'abroad_text', 'abroad_url'}
         self.assertEqual(set(texts['en']['steps']) - set(texts['ja']['steps']), shown)
         self.assertEqual(set(texts['ja']['steps']) - set(texts['en']['steps']), set())
         for key in ('number', 'records'):

@@ -40,7 +40,7 @@ Whether you can still cancel, and what it costs, differs from case to case, and 
 
 ## Why in writing
 
-If it is on paper, you and the dealer can both look it up later. These are consultations from Japan (the pages are in Japanese):
+If it is on paper, you and the dealer can both look it up later. These are consultations from Japan (the pages are in Japanese). The facts come from search results of 2026-12-25; we have not opened the pages themselves yet.
 
 - **Used cars:** 9,034 consultations in fiscal 2023, 7,059 in 2024 and 8,642 in 2025. They name trouble with canceling a purchase, with the quality of the car after buying and, when selling to a dealer, with pushy contracts and a price that is cut after the sale ([National Consumer Affairs Center](https://www.kokusen.go.jp/soudan_topics/data/ucar.html), updated 2026-07-31).
 - **A buyer** filled in the order form, paid 10,000 yen, canceled on the same day and was asked for 30% of the price ([Saitama prefecture](https://www.pref.saitama.lg.jp/b0304/shohisoudan/jirei/ryoko_norimono/20200325.html), as of 2026-02-25).
