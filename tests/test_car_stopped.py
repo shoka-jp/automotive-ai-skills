@@ -34,8 +34,7 @@ class ThePage(unittest.TestCase):
     def test_both_languages_have_the_same_steps_and_facts(self):
         self.assertEqual(*(validate_repo.shared_facts(text, lang) for lang, text in self.texts.items()))
         self.assertEqual(*([len(steps) for steps in parts] for parts in self.steps.values()))
-        # The English page has one more point: what to say on the phone to 110.
-        self.assertEqual([len(points) for points in self.points['en']], [len(points) + (i == 0) for i, points in enumerate(self.points['ja'])])
+        self.assertEqual(*([len(points) for points in parts] for parts in self.points.values()))
 
     def test_out_of_the_car_first_then_110_and_only_then_the_insurer(self):
         for lang, words in (('en', (('Hazard lights', 'shoulder'), ('Everybody out on the left and behind the guard rail', 'Do not wait in the car'), ('[110](tel:110)', '#9910', 'emergency phone', '[119](tel:119)'), ('insurer', 'JAF'))),
@@ -75,8 +74,8 @@ class ThePage(unittest.TestCase):
             self.assertEqual([bool(re.search('＿{8}$', point)) for point in self.points[lang][7]], [True, True, True, False])
 
     def test_what_has_no_source_yet_says_so(self):
-        for lang, words in (('en', 'Everything else has no source yet, such as railway crossings, smoke and fuel, feeling ill, hybrids and electric cars, rental cars.'),
-                            ('ja', 'このほかのこと（踏切、煙やガソリンのにおい、体の具合が悪いとき、ハイブリッド車と電気自動車、レンタカーなど）には、まだ出典がありません。')):
+        for lang, words in (('en', 'Everything else has no source yet, such as railway crossings, smoke and fuel, how to say where you are, feeling ill, hybrids and electric cars, rental cars.'),
+                            ('ja', 'このほかのこと（踏切、煙やガソリンのにおい、電話で伝える場所、体の具合が悪いとき、ハイブリッド車と電気自動車、レンタカーなど）には、まだ出典がありません。')):
             self.assertIn(words, self.points[lang][8][-1])
 
     def test_what_the_page_leaves_out(self):
@@ -129,7 +128,7 @@ class TheSkills(unittest.TestCase):
     def test_an_electric_car_may_keep_its_heating(self):
         for lang, words in (('en', ('makes no exhaust gas of its own', 'need not go off at once', 'before the battery runs low', 'promise no number of hours', 'another car close by', 'stove or fire')),
                             ('ja', ('排気ガスを出さない', 'すぐに切らなくてよい', '電池が減りすぎる前に', '「何時間もつ」とは約束しない', '近くの車の排気ガス', 'コンロ')),
-                            ('es', ('no echa gases de escape', 'no hace falta apagarla enseguida', 'antes de que la batería baje demasiado', 'no prometer un número de horas', 'otro coche', 'hornillo'))):
+                            ('es', ('no emite gases de escape', 'no hace falta apagarla enseguida', 'antes de que la batería baje demasiado', 'no prometer un número de horas', 'otro coche', 'hornillo'))):
             rule = paragraph(read(f'skills/ev-assistant/README{LANGUAGES[lang]}.md'), RULES['ev-assistant'][lang])
             for word in words:
                 self.assertIn(word, rule)

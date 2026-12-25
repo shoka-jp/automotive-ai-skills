@@ -12,14 +12,14 @@ urgent: true
 ## On an expressway
 
 1. Hazard lights on. Stop on the shoulder, where it is widest, while the car still rolls.
-2. **Everybody out on the left and behind the guard rail. Do not wait in the car.**
+2. **Everybody out on the left and behind the guard rail. Do not wait in the car, even in heavy rain.**
 3. **From there, call [110](tel:110) or #9910, or use the roadside emergency phone.** Injury or fire: [119](tel:119).
 4. Call the insurer and JAF only after that.
 
 - The whole road stands still in snow? Then read [Stuck in snow](#stuck-in-snow).
 - The driver puts a flare (usually in the front passenger's footwell) or the warning triangle behind the car, with an eye on the traffic, and then goes behind the guard rail, too. No flare if you smell fuel.
-- Do not stand in front of or behind the car, walk about on the shoulder or repair anything there. Do not wait in the car even in heavy rain. In the cold, take coats and blankets with you.
-- On the phone: 「高速道路で車が故障しました。」 *Kōsoku dōro de kuruma ga koshō shimashita.* (My car has broken down on the expressway.)
+- Do not stand in front of or behind the car, walk about on the shoulder or repair anything there. In the cold, take coats and blankets with you.
+- On the phone: 「高速道路で車が故障しました。」 *Kōsoku dōro de kuruma ga koshō shimashita.* (My car has broken down on the expressway.) They will ask where you are: say the road and the number on a kilometre sign that you can see from there, or what your map app shows.
 
 ## On another road or a railway crossing
 
@@ -29,7 +29,7 @@ urgent: true
 
 ## Smoke, fire, a smell of fuel
 
-**Engine off, everybody away from the car, no flames.** Smoke or fire: call [119](tel:119).
+**Engine off, everybody away from the car, no flames.** Smoke, fire or leaking fuel: call [119](tel:119). Only a smell? Leave the engine off and call from a distance: [Whom to call](#whom-to-call).
 
 ## Whom to call
 
@@ -51,7 +51,7 @@ Ask whomever you will have to pay, on the phone:
 3. **来てもらった後に断ると、いくらですか。**<br>*Kite moratta ato ni kotowaru to, ikura desu ka?*<br>What does it cost if I say no once you are here?
 4. **出発する前に、合計をSMSで送ってください。数字でお願いします。**<br>*Shuppatsu suru mae ni, gōkei o SMS de okutte kudasai. Sūji de onegai shimasu.*<br>Before you leave, please text me the total. In digits, please.
 
-- No total, or no message? Thank them, hang up and call the next one: 「ありがとうございます。ほかに聞いてみます。」 *Arigatō gozaimasu. Hoka ni kiite mimasu.*
+- A firm from a web search names no total, or sends no message? Thank them and hang up: 「ありがとうございます。ほかに聞いてみます。」 *Arigatō gozaimasu. Hoka ni kiite mimasu.* If the insurer, JAF or a dealer cannot send one, write down the sum, the name and the time.
 - When they arrive, have the sum confirmed before the work begins. Sign nothing with an empty price field.
 - **Cold or danger comes before the price.** Call [110](tel:110) or [119](tel:119), or go into a warm building, and talk about money afterwards.
 
@@ -60,12 +60,12 @@ A case: a dead battery, an advert “from 1,980 yen”, a signed form with an em
 ## Stuck in snow
 
 1. **Switch the engine off.** Exhaust gas that gets into the car can kill, even if you smell nothing.
-2. **Headache, nausea, dizziness, very sleepy:** engine off, doors open, breathe fresh air, call [119](tel:119). Watch children, too.
+2. **Headache, nausea, dizziness, very sleepy:** engine off, doors open, breathe fresh air, call [119](tel:119). Do not start the engine again before help comes. Watch children, too.
 3. **A hybrid** starts its engine by itself, however quiet it is. Switch the car off and see that READY is out.
 4. Call for help early: [110](tel:110) or #9910 on a road, elsewhere see [Whom to call](#whom-to-call). Keep warm with clothes and blankets.
 5. Never sleep with the engine running. No fire inside the car.
 
-- **If you cannot do without heat:** first clear the snow around the exhaust pipe, and again and again while it snows. If you cannot do that, leave the engine off.
+- **If nobody feels ill and you cannot do without heat:** first clear the snow around the exhaust pipe, and again and again while it snows. If you cannot do that, leave the engine off.
 - A window open a little is not enough ([article on JAF's test](https://bestcarweb.jp/feature/column/1688944)).
 - Do not walk through a blizzard to get help. Leave the car only if you clearly see a building or people who can help.
 - **A fully electric car** makes no exhaust gas. Call for help before the battery runs low.
@@ -80,7 +80,7 @@ A case: a dead battery, an advert “from 1,980 yen”, a signed form with an em
 
 Print this page for the glove box, or copy these four lines into the notes of your phone. Keep them out of AI chats.
 
-- Road service of the insurance: ＿＿＿＿＿＿＿＿＿＿＿＿
+- Phone number of the insurance's road service: ＿＿＿＿＿＿＿＿＿＿＿＿
 - Insurance contract number: ＿＿＿＿＿＿＿＿＿＿＿＿
 - License plate: ＿＿＿＿＿＿＿＿＿＿＿＿
 - Does it come when I am stuck in snow? (ask them): yes · no
@@ -95,4 +95,4 @@ Checked on 2026-12-25. The pages of Nissan and the transport ministry were read 
 - Brake and steering: [transport ministry](https://renrakuda.mlit.go.jp/renrakuda/carsafety002.html)
 - Calls and prices: [National Consumer Affairs Center](https://www.kokusen.go.jp/mimamori/kmj_mailmag/kmj-support199.html), [JAF](https://english.jaf.or.jp/call-road-service/call-jaf), [Best Car](https://bestcarweb.jp/money-insurance/1488414)
 - Snow: [Toyo Tires](https://ontheroad.toyotires.jp/howto/15827/) and [garage-mgr.com](https://garage-mgr.com/tips/snow-stuck-guide), articles that pass on the advice of JAF and the transport ministry
-- Everything else has no source yet, such as railway crossings, smoke and fuel, feeling ill, hybrids and electric cars, rental cars. We wrote down what is generally known.
+- Everything else has no source yet, such as railway crossings, smoke and fuel, how to say where you are, feeling ill, hybrids and electric cars, rental cars. We wrote down what is generally known.

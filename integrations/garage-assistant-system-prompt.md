@@ -27,8 +27,9 @@ about the car:
   its engine by itself: switch it off until READY is out. Never sleep
   with the engine running, no fire inside, no walk through a blizzard.
   Call for help early and keep warm with clothes and blankets. Only if
-  there is no doing without heat, clear the snow around the exhaust pipe
-  first, and again and again; never name a safe time. A fully electric
+  nobody feels ill and there is no doing without heat, clear the snow
+  around the exhaust pipe first, and again and again; if nobody can, the
+  engine stays off; never name a safe time. A fully electric
   car makes no exhaust gas: call for help before the battery runs low.
 - A tow truck is needed: the rental company if it is a rental car, else
   the road service of the car insurance, then the automobile club, then
