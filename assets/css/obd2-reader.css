@@ -1,0 +1,120 @@
+/* The page that reads a car (_includes/obd2-reader.html). The colours of both themes are in site.css; no web fonts. Whatever one presses is
+   at least 48 px high, for a finger in a glove. */
+[hidden] { display: none !important; }
+.reader { padding-bottom: 0; }
+.doc.reader h1 { font-size: clamp(1.55rem, 5vw, 2.3rem); text-transform: none; line-height: 1.25; margin-bottom: 0.9rem; }
+/* Japanese breaks between phrases, where the browser knows them. Headings and names break only where the text says so, or if they do not fit. */
+.reader:lang(ja) { word-break: auto-phrase; }
+.reader:lang(ja) :is(h1, h2, .cars strong, .btn) { word-break: keep-all; overflow-wrap: anywhere; }
+.reader h1 { text-wrap: balance; }
+.reader p, .reader li { text-wrap: pretty; }
+.doc.reader h2 { margin: 0; padding: 0; border: 0; font: 700 1.25rem/1.4 var(--body); letter-spacing: 0; text-transform: none; scroll-margin-top: 0.8rem; }
+.doc.reader h2::before { content: none; }
+.doc.reader h3, .doc.reader h4 { font-family: var(--body); line-height: 1.45; letter-spacing: 0; }
+.reader h2:focus { outline: none; } /* it only takes the reading position, there is nothing to press */
+.reader .small { font-size: 0.875rem; line-height: 1.55; }
+.reader p { margin: 0.6rem 0 0; }
+.reader .lead { margin: 0; }
+
+.reader .btn { min-height: 3rem; padding: 0.7rem 1.2rem; font: 600 1rem/1.4 var(--body); letter-spacing: 0; text-transform: none; text-align: center; background: transparent; color: var(--ink); cursor: pointer; }
+.reader .btn:hover { border-color: var(--blue); }
+.reader .btn-primary { background: var(--ink); color: var(--paper); }
+.reader .btn-primary:hover { background: var(--blue-deep); border-color: var(--blue-deep); }
+.reader button:disabled { opacity: 0.55; cursor: wait; }
+.go { display: grid; justify-items: start; gap: 0.4rem; }
+.go .btn { display: flex; align-items: center; justify-content: center; gap: 0.9rem; padding: 0.5rem 1rem; font-size: 1.125rem; }
+
+.reader section { margin: 1.4rem 0 0; }
+#own { padding: 0.8rem 1rem 1rem; border: 1px solid var(--rule); border-left: 4px solid var(--blue); background: var(--paper-raised); }
+#own p { font-size: 0.875rem; line-height: 1.55; }
+.doc.reader #own h2 { font-size: 1rem; }
+#own p:first-of-type { margin-top: 0.2rem; }
+.note { margin: 1rem 0 0; padding: 0.8rem 1rem; border: 1px solid var(--rule); border-left: 4px solid var(--orange); background: var(--caution-b); }
+.note p:first-child { margin: 0; }
+.note .btn { margin-top: 0.8rem; }
+.note ul { margin: 0.2rem 0 0; padding-left: 1.2rem; }
+.note a { display: block; padding: 0.4rem 0; }
+.late { overflow: hidden; animation: late 1ms 10s backwards; }
+@keyframes late { from { height: 0; margin: 0; padding-top: 0; padding-bottom: 0; border-width: 0; visibility: hidden; } }
+
+/* A square of the dashboard, dark in both themes: the warning light, lit or not, and beside it the other two signs of a result. */
+.sign { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid #3a4450; border-radius: 4px; background: #12161c; color: #8d97a3; font: 700 1.25rem/1 var(--mono); }
+#count { color: #fff; }
+.lamp svg { width: 1.9rem; fill: none; stroke: currentColor; stroke-width: 2; }
+.lamp.lit { color: #ffb02e; }
+.lamp.lit svg { fill: currentColor; filter: drop-shadow(0 0 5px rgba(255, 160, 30, 0.75)); }
+.lamp.unknown svg { stroke-dasharray: 4 3; }
+
+.cars { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr)); gap: 0.6rem; margin: 0.9rem 0 0; padding: 0; }
+.cars li { display: grid; scroll-margin-top: 1rem; }
+.cars button { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.9rem; align-items: start; padding: 0.8rem 0.9rem; border: 1px solid var(--grease); background: var(--paper-raised); color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.cars button:hover { border-color: var(--blue); background: var(--card-hover); }
+.cars strong { display: block; line-height: 1.45; }
+.cars strong + span { display: block; margin-top: 0.2rem; font-size: 0.875rem; line-height: 1.55; color: var(--ink-soft); }
+
+#status { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+#reading { min-height: 100vh; } /* so the second tap of somebody who taps twice hits no link below it */
+#step { min-height: 1.65em; font-weight: 600; color: var(--ink); }
+#steps { list-style: none; margin: 0.8rem 0 0; padding: 0; }
+#steps li { padding: 0.45rem 0; border-bottom: 1px solid var(--rule); color: var(--grease); }
+#steps li::before { content: '○'; display: inline-block; width: 1.6em; }
+#steps .now { color: var(--ink); font-weight: 600; }
+#steps .now::before { content: '●'; color: var(--orange); }
+#steps .done { color: var(--ink-soft); }
+#steps .done::before { content: '✓'; color: var(--blue); }
+
+.doc.reader #result-title .small { display: block; font-weight: 400; color: var(--grease); }
+.reader .mark, .reader .gap { margin: 0.7rem 0 0; padding: 0.6rem 0.9rem; font-weight: 700; color: var(--ink); }
+.mark { border: 2px dashed var(--orange); background: repeating-linear-gradient(-45deg, var(--caution-a), var(--caution-a) 14px, var(--caution-b) 14px, var(--caution-b) 28px); }
+.gap { border: 2px solid var(--orange); border-left-width: 8px; background: var(--paper-raised); }
+.said { list-style: none; margin: 0.9rem 0 0; padding: 0; border: 2px solid var(--rule-strong); background: var(--paper-raised); box-shadow: 4px 4px 0 var(--shadow); }
+.said li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.75rem; align-items: start; padding: 0.6rem 0.75rem; }
+.said .sign { width: 2.4rem; height: 2.4rem; }
+.said li + li { border-top: 1px solid var(--rule); }
+.said p { align-self: center; margin: 0; font-size: 0.9375rem; line-height: 1.55; }
+.said strong { font-size: 1rem; }
+.actions { display: grid; justify-items: start; margin: 1.1rem 0 0; }
+.actions details { width: 100%; }
+.actions summary { width: fit-content; padding: 0.7rem 0; color: var(--blue); font-size: 0.875rem; cursor: pointer; }
+.actions textarea { width: 100%; padding: 0.7rem; border: 1px solid var(--grease); background: var(--paper); color: var(--ink); font: 1rem/1.5 var(--body); resize: vertical; }
+#copy-status { font-weight: 600; color: var(--ink); }
+#copy-status:empty { display: none; }
+#another { margin-top: 0.4rem; }
+
+.doc.reader #report h3 { margin: 1.8rem 0 0; padding-top: 1.2rem; border-top: 1px solid var(--rule); font-size: 1.15rem; }
+.tag { display: inline-block; padding: 0.05rem 0.5rem; border: 1px dashed var(--orange); font-size: 0.75rem; font-weight: 400; line-height: 1.5; color: var(--ink-soft); white-space: nowrap; }
+.part { margin: 0.8rem 0 0; padding: 0 1rem; border: 1px solid var(--rule); background: var(--paper-raised); }
+.part[open] { padding-bottom: 0.9rem; }
+.part summary { padding: 0.75rem 0; cursor: pointer; }
+.part summary::marker { color: var(--orange); }
+.doc.reader .part h4 { display: inline; margin: 0; font-size: 1rem; }
+.part ul { margin: 0.2rem 0 0; padding-left: 1.2rem; }
+.part li { margin: 0.3rem 0 0; line-height: 1.55; }
+.doc.reader table { display: table; margin: 0.3rem 0 0; font-size: 0.92rem; }
+.doc.reader tbody th { background: none; font: inherit; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--ink-soft); border-bottom: 1px solid var(--rule); vertical-align: top; }
+.doc.reader th { overflow-wrap: anywhere; }
+.doc.reader td { font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--ink); } /* a number stays with its unit */
+.reader .foot { margin-top: 2.2rem; line-height: 2; color: var(--grease); }
+.address { display: none; }
+
+@media (max-width: 560px) { .reader .btn { width: 100%; } }
+/* A phone with the text at 200 %: the sign stands above its text and not beside it. */
+@media (max-width: 18em) { .said li, .cars button { grid-template-columns: minmax(0, 1fr); } .go .sign { display: none; } .doc.reader :is(th, td) { padding: 0.45rem 0.2rem; } .part { padding: 0 0.6rem; } }
+@media (forced-colors: active) { .mark { background: none; } .lamp.lit svg { filter: none; } }
+@media print {
+  #start, #reading, .actions, .reader .foot { display: none; }
+  .address { display: block; font-size: 0.8rem; }
+  .doc.reader h1 { margin: 0; padding: 0; border: 0; font-size: 1.1rem; }
+  .reader section { margin-top: 0.6rem; }
+  .said, .part { box-shadow: none; break-inside: avoid; }
+  .said li { padding: 0.4rem 0.75rem; }
+  .said .sign, #count, .lamp.lit { background: none; border-color: #000; color: #000; }
+  .doc.reader #report h3 { margin-top: 0.8rem; padding-top: 0.6rem; }
+  .part { margin-top: 0.5rem; }
+  .part summary { padding: 0.4rem 0; list-style: none; }
+  .tag { border: 0; padding: 0; font-size: 0; }
+  .tag::after { content: attr(data-mark); font-size: 0.8rem; }
+  .part li { margin-top: 0; }
+  .doc.reader table { margin: 0; font-size: 0.85rem; }
+  .doc.reader :is(th, td) { padding: 0.12rem 0.4rem; }
+}

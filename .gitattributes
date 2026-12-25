@@ -1,0 +1,2 @@
+# The copy from obd2-mcp stays as it is, byte for byte: its checksums are tested. A pull request shows it folded.
+assets/obd2-mcp/** -text linguist-generated linguist-vendored

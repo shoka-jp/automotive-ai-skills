@@ -1,8 +1,10 @@
 /** Run against a real Jekyll build: node tests/brief-browser.mjs _site */
+import { execFileSync } from 'node:child_process';
 import { createServer } from 'node:http';
 import { readFile, mkdir } from 'node:fs/promises';
 import { resolve, extname } from 'node:path';
 import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import { coverage, LONGEST, makeBrief, messages, selectReferences } from '../assets/js/brief-core.js';
 const require = createRequire(import.meta.url);
@@ -1278,3 +1280,5 @@ try {
   assert.deepEqual(errors, []);
   console.log('OK: bilingual builders, car pages and OBD previews; copy/fallback, downloads, privacy, language switching, no-JS use, and mobile layout.');
 } finally { await browser.close(); server.close(); }
+// The page that reads a car has a test of its own. It runs in the same job, but not in this process, where taps work in another way (above).
+execFileSync(process.execPath, [fileURLToPath(new URL('./reader-browser.mjs', import.meta.url)), root], { stdio: 'inherit' });
