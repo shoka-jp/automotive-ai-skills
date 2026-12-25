@@ -975,8 +975,8 @@ entries:
       - {en: a smell of gasoline, ja: ガソリンの臭い}
       - {en: fuel dripping under the car, ja: 車の下への燃料の滴り}
       now:
-        en: Stop in a safe place, switch the engine off and get everyone out. Keep flames away, do not touch fuel parts, and call a dealer or roadside assistance. With smoke or fire, get away and call 119.
-        ja: 安全な場所に止めてエンジンを切り、全員が降りてください。火気を遠ざけ、燃料系の部品に触らずに、販売店かロードサービスに連絡してください。煙や火が出たら、車から離れて119番に通報してください。
+        en: Stop in a safe place, switch the engine off and get everyone out. Keep flames away, do not touch fuel parts and call a dealer or roadside assistance. With smoke, fire or a leak, get away and call 119.
+        ja: 安全な場所に止めてエンジンを切り、全員が降りてください。火気を遠ざけ、燃料系の部品に触らずに、販売店かロードサービスに連絡してください。煙や火、漏れがあれば、車から離れて119番に通報してください。
       from: project
   - id: honda-fuel-pump-wrong-packing
     title: Honda Odyssey, N-BOX JF4, N-WGN JH4 and others — wrong packing fitted during fuel-pump recall work (fuel may leak when the tank is full)
@@ -1008,8 +1008,8 @@ entries:
       - {en: a smell of gasoline, ja: ガソリンの臭い}
       - {en: fuel dripping under the car, ja: 車の下への燃料の滴り}
       now:
-        en: Stop in a safe place, switch the engine off and get everyone out. Keep flames away, do not touch fuel parts, and call a dealer or roadside assistance. With smoke or fire, get away and call 119.
-        ja: 安全な場所に止めてエンジンを切り、全員が降りてください。火気を遠ざけ、燃料系の部品に触らずに、販売店かロードサービスに連絡してください。煙や火が出たら、車から離れて119番に通報してください。
+        en: Stop in a safe place, switch the engine off and get everyone out. Keep flames away, do not touch fuel parts and call a dealer or roadside assistance. With smoke, fire or a leak, get away and call 119.
+        ja: 安全な場所に止めてエンジンを切り、全員が降りてください。火気を遠ざけ、燃料系の部品に触らずに、販売店かロードサービスに連絡してください。煙や火、漏れがあれば、車から離れて119番に通報してください。
       from: project
   - id: subaru-low-pressure-fuel-pump
     title: Subaru BRZ ZC6, Toyota 86 ZN6, XV, Impreza, Forester and others — low-pressure fuel pump recall (engine may stall while driving)
@@ -2216,8 +2216,8 @@ entries:
       - {en: a flashing warning light, ja: 警告灯の点滅}
       - {en: the car does not move off, ja: 発進できない}
       now:
-        en: Have a Honda dealer check the car, even if it drives normally again after a restart.
-        ja: 電源を入れ直して普通に走れても、ホンダの販売店で点検を受けてください。
+        en: Stop in a safe place, call a Honda dealer and have the car checked, even if it drives normally again after a restart.
+        ja: 安全な場所に止めてください。電源を入れ直して普通に走れても、ホンダの販売店に電話して、点検を受けてください。
       from: notice
       codes: [GP5, GP6, RU3, RU4]
   - id: toyota-sienta-nhp170g-cowl-louver-water

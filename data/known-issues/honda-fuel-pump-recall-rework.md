@@ -16,7 +16,7 @@ Gasoline can leak from the mounting of the fuel pump. Some low-pressure fuel pum
 ## Symptoms an owner can detect
 
 - Honda's page lists no warning signs for owners. It asks owners to book an inspection and repair (free of charge) at a Honda dealer early.
-- This project's advice: a smell of gasoline or fuel dripping under the car can have other causes, but do not ignore it. If you are driving, stop in a safe place, switch the engine off and get everyone out of the car. Then leave the engine off, keep flames and sparks away, and call a dealer or roadside assistance. If there is smoke or fire, get everyone away from the car and call the fire service (119 in Japan). Do not look for the leak with a flame or try to tighten fuel-system parts yourself.
+- This project's advice: a smell of gasoline or fuel dripping under the car can have other causes, but do not ignore it. If you are driving, stop in a safe place, switch the engine off and get everyone out of the car. Then leave the engine off, keep flames and sparks away, and call a dealer or roadside assistance. If there is smoke, fire or a leak, get everyone away from the car and call the fire service (119 in Japan). Do not look for the leak with a flame or try to tighten fuel-system parts yourself.
 
 ## Severity
 
