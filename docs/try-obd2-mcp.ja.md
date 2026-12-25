@@ -6,7 +6,7 @@ locale: ja_JP
 ---
 # 車なしで試すOBD-II MCPサーバー
 
-**まずはインストールなしで試したい方へ：** [ブラウザの体験ページ](../tools/obd2-preview.ja.html)で模擬データを見られます。MCPツールを実行するときに、この手順へ進んでください。
+**まずはインストールなしで試したい方へ：** [ブラウザーで練習用の車を読む](../tools/obd2-reader.ja.html)ページがあります。MCPツールを実行するときに、この手順へ進んでください。
 
 [English](./try-obd2-mcp.md) | [Español](./try-obd2-mcp.es.md)
 

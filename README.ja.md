@@ -11,13 +11,22 @@
 <a class="btn btn-ghost" href="https://shoka-jp.github.io/automotive-ai-skills/cars/README.ja.html">車種別のリコールを見る&nbsp;→</a>
 </div>
 
-どの車でも作れます。持っている車の症状・整備・見積もり・リコールの相談にも使えます。
-
-契約が近い方は、[サインの前に書いてもらうこと](./docs/before-you-sign.ja.md)もどうぞ。店に車を売るときにも使えます。
+チェックリストは、どの車でも作れます。
 
 故障診断・整備・修理・カスタムなどを助ける[20のAIスキル](#スキル一覧)もあります。ClaudeやCodex、Cursor、Copilot、Gemini CLIに[インストール](#インストール)できます。
 
 [English](./README.md) | **日本語** | [Español](./README.es.md)
+
+## 困りごとから選ぶ
+
+- [**車が動かない・道で止まった**](./docs/car-stopped.ja.md)<br>電話する順番と、来てもらう前に聞くこと。
+- [**警告灯がついた・いつもと違う**](https://shoka-jp.github.io/automotive-ai-skills/tools/symptom-card.ja.html)<br>赤い警告灯、点滅、煙は、先に車を止めて、上のページへ。それ以外は、分かるものを押すだけで、整備工場で見せるカードができます。
+- [**故障コードを見てみたい**](https://shoka-jp.github.io/automotive-ai-skills/tools/obd2-reader.ja.html)<br>ブラウザーで読みます。練習用の車なら、アダプタはいりません。
+- [**リコールの対象か調べたい**](./docs/recall-lookups.ja.md)<br>車台番号を、メーカーのページに入力します。
+- [**修理や車検の見積もりをもらった**](./docs/before-you-say-yes.ja.md)<br>「お願いします」と言う前に聞く、6つの質問。
+- [**中古車を買いたい**](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.ja.html?task=buy)<br>売主に聞くことと、見る所のチェックリスト。
+- [**もうすぐ契約する・店に車を売る**](./docs/before-you-sign.ja.md)<br>サインの前に、書いてもらうこと。
+- [**AIに相談したい**](#スキル一覧)<br>20のスキルから選んで、ChatGPTやClaudeに貼り付けます。
 
 ## 車種を選んで、すぐ試す
 
@@ -103,7 +112,7 @@
 - 📝 受付・販売の実践会話例 — [再現しない症状の受付](./examples/service-intake-intermittent.ja.md) / [診断料充当を含む見積比較](./examples/repair-estimate-scope-credit.ja.md) / [追加情報に応じた販売文の修正](./examples/used-car-listing-evidence.ja.md)。いずれも架空の教材です。
 - 🗃️ [既知問題データベース(日本語ガイド)](./data/known-issues/README.ja.md) — 車種別の既知問題の投稿方法と[日本語テンプレート](./data/known-issues/TEMPLATE.ja.md)。軽自動車・国内専売車のエントリを特に募集中
 
-[ブラウザで模擬OBD-IIデータを体験](https://shoka-jp.github.io/automotive-ai-skills/tools/obd2-preview.ja.html) — インストール・登録・車は不要。カードを開き、普段使うAIへの質問文をコピーできます。[MCPデモを自分で実行する手順](./docs/try-obd2-mcp.ja.md)には、コマンド・取得結果・検証範囲を掲載しています。
+[ブラウザーで練習用の車を読む](https://shoka-jp.github.io/automotive-ai-skills/tools/obd2-reader.ja.html) — インストール・登録・車は不要。結果とAIへの質問文を、ボタン1つでコピーできます。アダプタがあれば、自分の車も読めます（パソコンのChromeかEdge、AndroidのChrome。実験中です）。[MCPデモを自分で実行する手順](./docs/try-obd2-mcp.ja.md)には、コマンド・取得結果・検証範囲を掲載しています。
 
 ## インストール
 
