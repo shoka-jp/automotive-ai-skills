@@ -99,7 +99,7 @@ en:
     proof: A sign is no proof of a recall, and a car without any sign can be affected, too.
     others: Your warning light is not in this list? There can still be a recall. If a red light stays on, stop in a safe place and call a dealer or roadside assistance (this project's advice).
     signless: "No sign to notice: NUMBERS. Look the car up by its chassis number."
-    checklist: Put the symptom in order for a workshop or an AI
+    checklist: Explain the symptom to a workshop or an AI
     none_title: Signs of a recall
     none: The notices that we have checked for this car name no sign that a driver could notice. A car that seems fine can be affected, so look it up by its chassis number.
   brief: Make a checklist for this car

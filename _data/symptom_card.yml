@@ -7,7 +7,8 @@
 #   now      it may still be going on: the warning at the top then also says to get away from the car
 #   alone    goes with no other answer of its question
 #   unknown  the owner does not know it, and the card says so. A question that nobody answered is "not filled in" there. Neither is ever "no"
-#   needs    the question shows only after one of these answers. On paper it always stands there
+#   needs    the question shows only after one of these answers. On paper it always stands there. The card has its answer in brackets behind that one,
+#            so it has none itself; after two of them, such as a noise and a leak at the front, it stands at the end, for both
 #   settles  after this answer another question has nothing to add: without an answer, that one has no line on the card
 #   join     two answers that name one place together: the card has this word instead of the two. With a third one of them it stays a list
 #   one      only one answer is possible
@@ -65,7 +66,7 @@ steps:
     - {id: nothing, ja: 何も反応がない, en: Nothing happens}
     - {id: clicks, ja: カチカチ鳴るだけ, en: It only clicks}
     - {id: slow, ja: セルの回りが弱い, en: It turns slowly}
-    - {id: turns, ja: セルは回る（キュルキュル）, en: It turns but does not start}
+    - {id: turns, ja: セルはキュルキュル回る, en: It turns but does not start}
     - {id: later, ja: 何度かやるとかかる, en: It starts after some tries}
   # The warning comes with "Brakes feel wrong". These have it for the paper, where somebody can tick one of them alone.
   - id: feel
@@ -109,10 +110,10 @@ steps:
 - id: light
   name: {ja: 警告灯, en: Light}
   ask: {ja: エンジンをかけても消えない警告灯は, en: 'Which warning light stays on after the engine has started?'}
-  # The light for the seat belt and the airbag warning light both show a person. So the hint ends with: whatever stays on counts.
+  # The light for the seat belt and the airbag warning light both show a person. So the hint ends with: whatever stays on counts, and which answer that is.
   hint:
-    ja: 赤い（！）は、駐車ブレーキをかけている間もつきます。シートベルトをした赤い人のマークは、全員が締めると消えます。消えない赤いマークは、人のマーク（エアバッグなど）も選んでください。
-    en: The red (!) is also on while the parking brake is on. The red person with a seat belt goes out when all seat belts are fastened. If a red light stays on, choose it, also a person (it can be the airbag light).
+    ja: 赤い（！）は、駐車ブレーキをかけている間もつきます。シートベルトをした赤い人のマークは、全員が締めると消えます。消えない赤いマークは、必ず選んでください。エアバッグなど、人のマークは「赤（ほか・不明）」です。
+    en: The red (!) is also on while the parking brake is on. The red person with a seat belt goes out when all seat belts are fastened. Choose every red light that stays on. If it shows a person, like the airbag light, choose “Red (another one or not sure)”.
   parts:
   - id: light
     options:

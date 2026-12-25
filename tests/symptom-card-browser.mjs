@@ -141,7 +141,7 @@ try {
       await tap(page, 'light yellow');
       assert.equal((await card()).light, '黄色（ほか）');
       await tap(page, 'sound squeal', 'where left');
-      assert.equal((await card()).strange, '音がする、エンジンがかからない、キーキー・キュルキュル、左');
+      assert.equal((await card()).strange, '音がする（キーキー・キュルキュル、左）、エンジンがかからない');
       await tap(page, 'strange noise');
       assert.equal((await card()).strange, 'エンジンがかからない');
       await tap(page, 'since unknown');

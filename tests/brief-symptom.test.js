@@ -38,20 +38,21 @@ test('the first lines say when not to drive, in the words of the symptom card an
       for (const danger of dangers) assert.ok(first[0].toLowerCase().includes(danger[lang].toLowerCase()), `${own}: ${danger[lang]}`);
       // An English reader can be elsewhere, so the number of Japan says so.
       assert.equal(first[1], `- ${lang === 'ja' ? now : now.replace(/119\.$/, '119 in Japan.')}`, own);
-      // “Call.” needs whom to call, also for a car that still goes.
+      // “Call.” needs whom to call, also for a car that still goes: here the link, and not the sentence for other countries.
+      assert.equal(first.length, 4, own);
       assert.equal(first.at(-1), `${symptomCard.page[lang].whom}: ${SITE}docs/car-stopped${lang === 'ja' ? '.ja' : ''}.html`, own);
       assert.doesNotMatch(output, /^## (?:First|まず)/m, `${own}: only when not to drive comes first`);
     }
     for (const sentence of now.split(lang === 'ja' ? /(?<=。)/ : /(?<=[.:]) /).slice(1)) assert.ok(markdown(`docs/car-stopped${lang === 'ja' ? '.ja' : ''}.md`).includes(sentence.toLowerCase()), sentence);
-    // Elsewhere the same without the numbers and pages for Japan. “Call.” needs whom to call there, too: one sentence right behind it. For smoke and
-    // fire the next line counts, which stands right below.
-    const whom = { en: ' First the road service of your car insurance.', ja: 'まず、自動車保険のロードサービスへ。' }[lang];
+    // Elsewhere the same without the numbers and pages for Japan. “Call.” needs whom to call there, too: one sentence, and only behind the one on
+    // smoke and fire. The first line names smoke and a smell of fuel, and nobody beside a burning car calls the insurance first.
+    const whom = { en: 'Otherwise, call the road service of your car insurance first.', ja: 'それ以外は、まず自動車保険のロードサービスに電話してください。' }[lang];
     for (const input of [{ vehicle: 'nbox' }, unknownCar]) for (const [name, output] of outputs(make({ ...input, lang, market: 'other' }))) {
       assert.equal(headings(output)[0], messages[lang].danger, name);
       const [first, second, ...more] = parts(output)[messages[lang].danger].split('\n');
-      assert.ok(first.endsWith(colon + call + whom), `${name}: ${first}`);
+      assert.ok(first.endsWith(colon + call), `${name}: ${first}`);
       assert.match(second, /call the fire service\.$|消防に通報してください。$/, name);
-      assert.deepEqual(more, [], name);
+      assert.deepEqual(more, [`- ${whom}`], name);
       assert.doesNotMatch(output, /\b11[09]\b|JAF|car-stopped|symptom-card/, name);
     }
   }

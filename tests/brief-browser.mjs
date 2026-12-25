@@ -968,8 +968,8 @@ try {
       await own.selectOption('#market', 'other');
       await own.click('#generate');
       assert.deepEqual([await own.locator('#danger section').count(), await own.locator('#danger a').count(), await own.locator('#card *').count()], [1, 0, 0]);
-      // There no page says whom to call, so one sentence does, still on the first screen.
-      assert.equal(await own.locator('#danger strong').textContent(), `${brief.stop.call}${ja ? '' : ' '}${messages[lang]['whom-abroad']}`);
+      // There no page says whom to call, so one sentence does, below the one on smoke and fire and still on the first screen.
+      assert.deepEqual([await own.locator('#danger strong').textContent(), (await own.locator('#danger p').allTextContents()).slice(1)], [brief.stop.call, [messages[lang]['right-now'] + messages[lang]['fire-abroad'], messages[lang]['whom-abroad']]]);
       assert.ok(await bottom('#danger section') <= 640);
       // Another goal has all of its own again: its words, its cards and its order.
       await own.selectOption('#task', 'buy');
@@ -1229,7 +1229,7 @@ try {
       const way = page.locator('main a[href*="task=symptom"]'), checklist = `/automotive-ai-skills/tools/vehicle-brief${suffix}?vehicle=${vehicle}&task=symptom&market=Japan`;
       assert.deepEqual(await way.evaluateAll(list => list.map(a => a.getAttribute('href'))), signs.length ? [checklist] : [], link);
       assert.equal(await page.locator('#signs > ul ~ .car-symptom > a').count(), signs.length ? 1 : 0, link);
-      if (signs.length) assert.ok((await way.boundingBox()).height >= 36 && /AI.*→$/.test(await way.textContent()), link);
+      if (signs.length) assert.ok((await way.boundingBox()).height >= 36 && { en: /^Explain the symptom .*AI\s→$/, ja: /^症状を整理して、.*AIに見せる\s→$/ }[lang].test(await way.textContent()), link);
       // Before any sign: 119 for smoke, fire or a leak, and the page for a stopped car for whoever stands beside the road.
       assert.deepEqual(await page.locator('#signs h2 + p a').evaluateAll(links => links.map(a => a.getAttribute('href'))), ['tel:119', `/automotive-ai-skills/docs/car-stopped${lang === 'ja' ? '.ja' : ''}.html`], link);
       await page.setViewportSize({ width: 390, height: 844 });

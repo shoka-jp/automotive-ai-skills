@@ -281,6 +281,11 @@ def car_data(bundle):
             'related': family + same_car,
             'checked': ends(entries[item['entry']]['last_verified'] for item in items),
         }
+    # The notices, codes and years of a sign can each be right and leave no car together. Then a danger would be gone from every page without a word.
+    placed = {(item['entry'], item['sign']) for car in cars.values() for block in car['signs'] for item in block}
+    for key, own in signs['entries'].items():
+        for place, sign in enumerate(own):
+            assert (key, place) in placed or sign.get('notices') == [], f'{key}: signs {place + 1} is on the page of no car: its notices, codes and years together leave none'
     used = {}
     for key, entry in entries.items():
         used[key] = {'kind': entry['evidence_type'], 'on': [p['id'] for p in profiles if key in p['entry_ids']],

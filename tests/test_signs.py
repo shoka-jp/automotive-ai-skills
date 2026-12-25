@@ -173,6 +173,9 @@ class EveryCar(unittest.TestCase):
         self.assertEqual({code for code, *_ in built('serena', 'severe cold', '3476')}, {'NC26', 'FNC26'})
         for word, number in (('severe cold', '3248'), ('smell of fuel', '3476')):
             self.assertEqual({code for code, *_ in built('serena', word, number)}, {'C26', 'FC26', 'NC26', 'FNC26', 'HC26', 'HFC26'}, (word, number))
+        # The cold stands in two rows of index.yaml, one for each number. As long as their words are the same, the page has one sign for both.
+        cold = [block for block in self.data['cars']['serena']['signs'] if any('severe cold' in name['name'] for name in self.data['entries'][block[0]['entry']]['signs'][block[0]['sign']]['en']['names'])]
+        self.assertEqual([[number for item in block for number in item['numbers']] for block in cold], [['3476', '3248']])
 
     def test_both_languages_have_the_same_signs(self):
         for key, entry in self.data['entries'].items():

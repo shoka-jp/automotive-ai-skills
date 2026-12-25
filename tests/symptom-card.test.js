@@ -15,6 +15,8 @@ const DO_NOT_DRIVE = { ja: '工場までも運転しないで、電話してく�
 const HELP = { ja: 'https://shoka-jp.github.io/automotive-ai-skills/docs/car-stopped.ja.html', en: 'https://shoka-jp.github.io/automotive-ai-skills/docs/car-stopped.html' };
 const text = (answers, lang = 'ja') => cardText(makeCard(words, answers), lang, HELP[lang]);
 const line = (answers, id) => makeCard(words, answers).lines.find(line => line.id === id)?.text;
+/** An answer with what was asked after it. */
+const behind = (lang, answer, more) => (more.length ? lang === 'ja' ? `${answer}（${more.join('、')}）` : `${answer} (${more.join(' · ')})` : answer);
 /** Every { ja, en } of the words with its place. */
 const pairs = (value, place = '') => (value && typeof value === 'object'
   ? ['ja', 'en'].some(lang => typeof value[lang] === 'string') ? [[place, value]] : Object.entries(value).flatMap(([key, inner]) => pairs(inner, `${place} ${key}`)) : []);
@@ -28,7 +30,7 @@ const EXAMPLES = {
 ${HELP.ja}
 症状カード（2026年12月25日記入）
 車：ホンダ フィット GK3〜GK6／GP5〜GP6（2014）
-症状：音がする、キーキー・キュルキュル、左前
+症状：音がする（キーキー・キュルキュル、左前）
 いつから：数週間前から
 頻度：同じ条件で毎回
 どんなとき：ブレーキを踏むとき、下り坂、寒い日
@@ -40,7 +42,7 @@ ${HELP.ja}
     picked: { strange: ['start'], starter: ['clicks'], light: ['none'], since: ['weeks'], often: ['same'], when: ['parked'], work: ['battery', 'jump'], ask: ['total'] },
   }, `症状カード（2026年12月25日記入）
 車：スズキ ワゴンR MH23S（2010）
-症状：エンジンがかからない、カチカチ鳴るだけ、「月曜の朝が多い」
+症状：エンジンがかからない（カチカチ鳴るだけ）、「月曜の朝が多い」
 いつから：数週間前から
 頻度：同じ条件で毎回
 どんなとき：数日停めたあと
@@ -69,7 +71,7 @@ ${HELP.ja}
 ${HELP.ja}
 症状カード（2026年12月25日記入）
 車：スズキ ワゴンR MH23S（2010）
-症状：ブレーキの異常、液がもれる、ペダルがふかふか・奥まで入る、茶色か黒、左後ろ
+症状：ブレーキの異常（ペダルがふかふか・奥まで入る）、液がもれる（茶色か黒、左後ろ）
 いつから：分からない
 頻度：だんだん増えている
 どんなとき：未記入
@@ -102,7 +104,7 @@ test('every word is there in both languages, and eight questions are asked, the 
 const PAIRS = `strange: 症状 = Symptom | どんな症状ですか = What is strange?
 strange strange: 音がする = A noise | ふるえる = It shakes | エンジンがかからない = The engine does not start | エンストする = The engine stalls [エンスト = the engine stalls] | ブレーキの異常 = Brakes feel wrong [ブレーキ = brakes] | ハンドルの異常 = Steering feels wrong [ハンドル = steering] | 加速が悪い = Poor acceleration | 変速がおかしい = Gear changes feel wrong | 煙・焦げくさい = Smoke or a burning smell [煙・焦げたにおい = smoke or a burning smell] | ガソリンくさい = A smell of fuel [ガソリンのにおい = a smell of fuel] | オーバーヒート = Overheating [オーバーヒート = overheating] | 液がもれる = Something leaks | エアコンの不調 = Air conditioner or heater | ライト・窓など = Headlights, windows etc. | 警告灯がついている = A warning light is on | タイヤのパンク・傷み = A flat or damaged tire [タイヤ = tires]
 strange sound (どんな音ですか = What kind of noise?): キーキー・キュルキュル = Squealing | ゴーゴー = Roaring or humming | ガリガリ = Grinding | カタカタ・ゴトゴト = Rattling or knocking | カチカチ = Clicking | シューシュー = Hissing
-strange starter (かけようとすると = When you try to start it): 何も反応がない = Nothing happens | カチカチ鳴るだけ = It only clicks | セルの回りが弱い = It turns slowly | セルは回る（キュルキュル） = It turns but does not start | 何度かやるとかかる = It starts after some tries
+strange starter (かけようとすると = When you try to start it): 何も反応がない = Nothing happens | カチカチ鳴るだけ = It only clicks | セルの回りが弱い = It turns slowly | セルはキュルキュル回る = It turns but does not start | 何度かやるとかかる = It starts after some tries
 strange feel (ブレーキの感じは = How do the brakes feel?): ペダルがふかふか・奥まで入る = The pedal is soft or goes far down [ブレーキ = brakes] | ペダルが重い = The pedal is hard [ブレーキ = brakes] | 効きが悪い = They brake poorly [ブレーキ = brakes] | 踏むと車が片側に寄る = The car pulls to one side [ブレーキ = brakes] | 踏むと音やふるえが出る = Noise or shaking when braking [ブレーキ = brakes]
 strange liquid (もれた液の色は = Color of the leak): 水のように透明 = Clear like water | 緑かピンクか赤 = Green, pink or red | 茶色か黒 = Brown or black
 strange where (場所は（運転席から見て） = Where, seen from the driver’s seat?): 前 = Front | 左 = Left | 右 = Right | 後ろ = Rear | 車の下 = Under the car | 車の中 = Inside the car | 左前 = Front left | 右前 = Front right | 左後ろ = Rear left | 右後ろ = Rear right
@@ -258,9 +260,34 @@ test('the brakes: the warning comes with the first tap, and the question after i
   for (const option of options) {
     const { danger, lines } = makeCard(words, { picked: { strange: ['brakes'], feel: [option.id] } });
     assert.deepEqual(danger, first.danger, `${option.ja}: the same warning, and no second reason`);
-    for (const lang of LANGS) assert.equal(lines.find(line => line.id === 'strange').text[lang], [brakes[lang], option[lang]].join(lang === 'ja' ? '、' : ' · '));
+    for (const lang of LANGS) assert.equal(lines.find(line => line.id === 'strange').text[lang], behind(lang, brakes[lang], [option[lang]]));
     assert.deepEqual(option.danger, brakes.danger, `${option.ja}: on paper somebody can tick this one alone, so it has a ★, too`);
   }
+});
+
+test('what was asked after an answer stands in brackets behind it, and a place that two of them can have at the end', () => {
+  const said = taps => line({ picked: taps.reduce((all, tap) => { const [part, id] = tap.split(' '); (all[part] ||= []).push(id); return all; }, {}) }, 'strange');
+  for (const [taps, ja, en] of [
+    [['strange brakes', 'strange leak', 'feel soft', 'feel pull', 'liquid dark', 'where left', 'where rear'], 'ブレーキの異常（ペダルがふかふか・奥まで入る、踏むと車が片側に寄る）、液がもれる（茶色か黒、左後ろ）', 'Brakes feel wrong (The pedal is soft or goes far down · The car pulls to one side) · Something leaks (Brown or black · Rear left)'],
+    [['strange noise', 'strange start', 'sound squeal', 'starter turns', 'where front'], '音がする（キーキー・キュルキュル、前）、エンジンがかからない（セルはキュルキュル回る）', 'A noise (Squealing · Front) · The engine does not start (It turns but does not start)'],
+    // Nobody knows whether the noise, the shaking or both come from there.
+    [['strange noise', 'strange shake', 'strange gears', 'sound roar', 'where front', 'where left'], '音がする（ゴーゴー）、ふるえる、変速がおかしい、左前', 'A noise (Roaring or humming) · It shakes · Gear changes feel wrong · Front left'],
+    [['strange smoke', 'strange heat', 'where inside'], '煙・焦げくさい（車の中）、オーバーヒート', 'Smoke or a burning smell (Inside the car) · Overheating'],
+    [['strange brakes', 'strange leak'], 'ブレーキの異常、液がもれる', 'Brakes feel wrong · Something leaks'],
+  ]) assert.deepEqual(said(taps), { ja, en });
+  // Whatever goes together: each answer that was tapped stands there once, and one that can only belong to one other stands behind it. In brackets nothing has brackets.
+  const [first, ...more] = words.steps[0].parts, asking = first.options.filter(({ id }) => more.some(({ needs }) => needs.includes(id)));
+  assert.equal(asking.length, 7);
+  for (let bits = 1; bits < 2 ** asking.length; bits += 1) {
+    const picked = asking.filter((_, i) => bits & (1 << i)), open = more.filter(({ needs }) => picked.some(({ id }) => needs.includes(id))).map(part => ({ ...part, chosen: part.id === 'where' ? part.options.slice(-2) : part.options }));
+    const text = said([...picked.map(({ id }) => `strange ${id}`), ...open.flatMap(({ id, chosen }) => chosen.map(option => `${id} ${option.id}`))]);
+    for (const lang of LANGS) {
+      const mine = ({ id }) => open.filter(({ needs }) => picked.filter(other => needs.includes(other.id)).length === 1 && needs.includes(id)).flatMap(({ chosen }) => chosen.map(option => option[lang]));
+      const rest = open.filter(({ needs }) => picked.filter(({ id }) => needs.includes(id)).length > 1).flatMap(({ chosen }) => chosen.map(option => option[lang]));
+      assert.equal(text[lang], [...picked.map(answer => behind(lang, answer[lang], mine(answer))), ...rest].join(lang === 'ja' ? '、' : ' · '));
+    }
+  }
+  for (const [place, value] of more.flatMap(part => pairs(part.options, part.id))) for (const lang of LANGS) if (typeof value[lang] === 'string') assert.doesNotMatch(value[lang], /[()（）]/, `${place}: ${value[lang]}`);
 });
 
 test('a leak: the card repeats the color, without a cause and without an all-clear', () => {
@@ -269,7 +296,7 @@ test('a leak: the card repeats the color, without a cause and without an all-cle
   for (const option of part.options) {
     const { lines, danger } = makeCard(words, { picked: { strange: ['leak'], liquid: [option.id] } });
     assert.equal(danger, null);
-    for (const lang of LANGS) assert.equal(lines.find(line => line.id === 'strange').text[lang], [leak[lang], option[lang]].join(lang === 'ja' ? '、' : ' · '));
+    for (const lang of LANGS) assert.equal(lines.find(line => line.id === 'strange').text[lang], behind(lang, leak[lang], [option[lang]]));
   }
   for (const [, value] of pairs(part)) for (const lang of LANGS) assert.doesNotMatch(value[lang], /harmless|normal|safe|only|just|oil|coolant|antifreeze|fluid|condens|air con|無害|正常|安全|問題|心配|だけ|オイル|冷却|クーラント|フルード|結露|エアコン/i);
 });
@@ -283,7 +310,7 @@ test('front or rear and left or right are one place, and with a third side they 
     const said = line({ picked: { strange: ['noise'], where: [...picked, ...more].reverse() } }, 'strange'), names = lang => ids => ids.map(id => options.find(option => option.id === id)[lang]);
     for (const lang of LANGS) {
       const place = ends.length === 1 && hands.length === 1 ? [lang === 'ja' ? one.ja[hands[0]] + one.ja[ends[0]] : `${one.en[ends[0]]} ${one.en[hands[0]]}`] : names(lang)(picked);
-      assert.equal(said[lang], [parts[0].options[0][lang], ...place, ...names(lang)(more)].join(lang === 'ja' ? '、' : ' · '), `${picked} ${more}`);
+      assert.equal(said[lang], behind(lang, parts[0].options[0][lang], [...place, ...names(lang)(more)]), `${picked} ${more}`);
     }
   }
 });
@@ -292,16 +319,16 @@ test('キュルキュル is a squeal and the sound of the starter, and each answ
   const having = parts.flatMap(part => part.options.filter(option => option.ja.includes('キュルキュル')).map(option => [part, option]));
   assert.deepEqual(having.map(([part, option]) => [`${part.id} ${option.id}`, part.needs]), [['sound squeal', ['noise']], ['starter turns', ['start']]], 'each after another first answer');
   const [[, squeal], [, starter]] = having;
-  assert.ok(squeal.ja.startsWith('キーキー') && starter.ja.startsWith('セルは回る'));
+  assert.ok(squeal.ja.startsWith('キーキー') && starter.ja === 'セルはキュルキュル回る');
   // Somebody can have both: the car squealed for weeks, and now it does not start. The card keeps them apart.
-  assert.equal(line({ picked: { strange: ['noise', 'start'], sound: ['squeal'], starter: ['turns'] } }, 'strange').ja, `音がする、エンジンがかからない、${squeal.ja}、${starter.ja}`);
+  assert.equal(line({ picked: { strange: ['noise', 'start'], sound: ['squeal'], starter: ['turns'] } }, 'strange').ja, `音がする（${squeal.ja}）、エンジンがかからない（${starter.ja}）`);
 });
 
 test('the hint at the warning lights does not make anybody pass over a light that stays on', () => {
   const { hint, parts: [{ options }] } = words.steps.find(step => step.id === 'light');
   // What goes out by itself, and until when: the parking brake, the seat belt. The airbag light shows a person, too, and is a danger.
-  for (const [lang, brake, belt, stays] of [['ja', /駐車ブレーキをかけている間もつきます。/, /シートベルトをした赤い人のマークは、全員が締めると消えます。/, /消えない赤いマークは、人のマーク（エアバッグなど）も選んでください。$/],
-    ['en', /is also on while the parking brake is on\./, /person with a seat belt goes out when all seat belts are fastened\./, /If a red light stays on, choose it, also a person \(it can be the airbag light\)\.$/]]) {
+  for (const [lang, brake, belt, stays] of [['ja', /駐車ブレーキをかけている間もつきます。/, /シートベルトをした赤い人のマークは、全員が締めると消えます。/, /消えない赤いマークは、必ず選んでください。エアバッグなど、人のマークは「赤（ほか・不明）」です。$/],
+    ['en', /is also on while the parking brake is on\./, /person with a seat belt goes out when all seat belts are fastened\./, /Choose every red light that stays on\. If it shows a person, like the airbag light, choose “Red \(another one or not sure\)”\.$/]]) {
     for (const part of [brake, belt, stays]) assert.match(hint[lang], part);
     assert.ok(hint[lang].search(brake) < hint[lang].search(belt) && hint[lang].search(belt) < hint[lang].search(stays), 'the last word is: choose it');
     assert.doesNotMatch(hint[lang], /harmless|normal|ignore|no problem|do(?:es)? not matter|fine\b|無害|正常|問題(?:は|あり)|心配|気にし|無視|大丈夫/i);
@@ -309,6 +336,8 @@ test('the hint at the warning lights does not make anybody pass over a light tha
   // Every red light is an answer that warns, and one of them is for a light that has no name here.
   const red = options.filter(option => option.color === 'red');
   assert.ok(red.length === 5 && red.every(option => option.danger) && red.some(option => option.ja === '赤（ほか・不明）'));
+  // The hint names this one by its own words: no answer here says “airbag”, and somebody in a hurry looks for it.
+  for (const [lang, open, close] of [['ja', '「', '」'], ['en', '“', '”']]) assert.ok(hint[lang].includes(open + red.at(-1)[lang] + close), lang);
 });
 
 test('the lines stand in one order, and a guess stands at the end and is left out when there is none', () => {

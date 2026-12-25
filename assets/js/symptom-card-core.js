@@ -41,6 +41,15 @@ export function makeCard(words, { picked = {}, typed = {}, car = null, day = '' 
     const pairs = (part.join ?? []).filter(({ of }) => of.every(id => has(part.id, id))), [one] = pairs;
     return pairs.length === 1 ? tapped(part).filter(({ id }) => id !== one.of[1]).map(option => (option.id === one.of[0] ? one : option)) : tapped(part);
   };
+  /**
+   * The answers of a question as they stand on its line. What was asked after an answer stands in brackets behind it: ブレーキの異常（ペダルが重い）.
+   * The place is asked after several answers, and with two of them nobody knows which one it is about: then it stands at the end.
+   */
+  const told = ({ parts: [first, ...more] }) => {
+    const after = more.map(part => ({ said: places(part), to: part.needs.filter(id => has(first.id, id)) })), of = ({ id }) => after.filter(({ to }) => to.length === 1 && to[0] === id).flatMap(({ said }) => said);
+    return [...tapped(first).map(answer => (answer.unknown ? words.card.unknown : both(lang => brackets(lang, answer[lang], of(answer).length && list(lang, of(answer).map(more => more[lang])))))),
+      ...after.filter(({ to }) => to.length !== 1).flatMap(({ said }) => said)];
+  };
   let marks = false;
   const quote = text => { marks = true; return quoted(text); };
 
@@ -51,7 +60,7 @@ export function makeCard(words, { picked = {}, typed = {}, car = null, day = '' 
       const more = lang => [code, driven].filter(Boolean).join(lang === 'ja' ? '、' : ', ');
       return name ? both(lang => brackets(lang, name[lang], more(lang))) : more('ja') && both(more);
     }
-    const said = step(id).parts.flatMap(places).map(answer => (answer.unknown ? words.card.unknown : answer)), extra = own[id] ? [quote(own[id])] : [];
+    const said = told(step(id)), extra = own[id] ? [quote(own[id])] : [];
     // Somebody who tapped only a light has told what is strange.
     if (id === 'strange' && !said.length && !extra.length && step('light').parts.flatMap(tapped).some(light => !light.alone)) return words.card.light;
     return said.length || extra.length ? both(lang => list(lang, [...said.map(answer => answer[lang]), ...extra])) : null;

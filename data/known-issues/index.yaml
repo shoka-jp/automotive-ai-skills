@@ -15,7 +15,7 @@
 #   notices  only if the sign is not about all campaign_ids: the numbers that it is about, or [] if it is about none of them
 #   codes    only if not all cars of the entry have the sign: their model codes
 #   years    only if the sign is about fewer build years than the notice, as with two faults under one number: the first and the last one, which
-#            both texts name. A year too many is better than a hidden recall
+#            both texts name. A year too many is better than a hidden recall, and the builder stops when a sign is left without any car
 #   only     another limit, such as "with four-wheel drive"
 schema_version: 1
 entries:

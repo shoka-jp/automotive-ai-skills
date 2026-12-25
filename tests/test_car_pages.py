@@ -297,7 +297,8 @@ class Signs(unittest.TestCase):
             return [(item['numbers'], [(row['codes'], row['years']) for row in item['rows']]) for block in self.car(several=[{'other': [NOISE], 'years': list(years), **more}])['signs'] for item in block]
         self.assertEqual(left(2015, 2020), [(['9002'], [(['AA1', 'AA2', 'BB1'], [[2015, 2016]])])], '9001 ends in 2012')
         self.assertEqual(left(2009, 2012), [(['9002', '9001'], [(['AA1'], [[2010, 2012]]), (['AA2'], [[2012, 2012]])])])
-        self.assertEqual(left(2017, 2018), [], 'no car of the page is left')
+        with self.assertRaisesRegex(AssertionError, '^several: signs 1 is on the page of no car: '):
+            left(2017, 2018)  # years that a text names for something else would hide the sign everywhere
         self.assertEqual(left(2015, 2015, codes=['BB1']), [(['9002'], [(['BB1'], [[2015, 2015]])])])
 
     def test_references_with_the_same_sign_and_the_same_advice_stand_together(self):
