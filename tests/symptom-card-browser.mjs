@@ -426,9 +426,11 @@ try {
       // The warning is taller with a wider font, and with smoke, which has one more paragraph.
       for (const more of ['', 'strange smoke']) {
         if (more) { await answer(keys.page, more).focus(); await keys.page.keyboard.press('Space'); }
-        await answer(keys.page, 'since yesterday').focus();
         await withFonts(keys.page, async font => {
-          for (let i = 0; i < 6; i += 1) {
+          await answer(keys.page, 'since yesterday').focus();
+          // Right below the warning, so that each step up has to move the page.
+          await keys.page.evaluate(() => scrollBy({ top: document.activeElement.getBoundingClientRect().top - document.getElementById('danger').getBoundingClientRect().bottom - 12, behavior: 'instant' }));
+          for (let i = 0; i < 8; i += 1) {
             await keys.page.keyboard.press('Shift+Tab');
             await still(keys.page);
             const { name, covered, edge } = await keys.page.evaluate(() => ({ name: document.activeElement.value, covered: document.getElementById('danger').getBoundingClientRect().bottom - document.activeElement.getBoundingClientRect().top, edge: getComputedStyle(document.activeElement.closest('.answers label') || document.activeElement).outlineStyle }));
