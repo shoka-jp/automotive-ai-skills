@@ -995,7 +995,7 @@ try {
       phone: 'By phone: ', answer: 'How to read the answer →', say: ['車台番号を教えてください。', 'リコールなどの作業記録を見せてください。', '引き渡しの前に、リコールの修理を済ませてもらえますか。'],
       look: ({ length }) => (length > 6 ? 'look for the numbers of the notices below.' : `look for ${length > 1 ? 'these numbers' : 'this number'}: `), joiner: ', ', differ: 'Not every number concerns every car.',
       says: ['DONE means this repair is done.', 'A repair before April 2026 may not show DONE; then the record counts.',
-        'The repair is free (some cars are not affected).', 'リコールなどの作業記録を見せてください'],
+        'The repair is free in Japan (some cars are not affected).', 'リコールなどの作業記録を見せてください'],
       delays: { over_two_weeks: 'It can take two weeks or more to appear.', about_two_weeks: 'It can take about two weeks to appear.' } },
     ja: { name: 'この車のリコールを調べる', steps: [/車台番号/, /メーカーの検索/, /作業記録でも同じ番号/, /済んだと確かめられない番号があれば、MAKERの販売店/],
       phone: '電話で調べる場合：', answer: '結果の読み方 →', say: [],

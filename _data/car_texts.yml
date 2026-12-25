@@ -64,7 +64,7 @@ en:
     records_old: A repair before SINCE may not show DONE; then the record counts.
     records_check: “All recalls are done” is not enough.
     open: If nothing shows that a repair is done, call the nearest MAKER dealer.
-    open_text: "The repair is free (some cars are not affected). If you are buying, ask the seller to have it done first:"
+    open_text: "The repair is free in Japan (some cars are not affected). If you are buying, ask the seller to have it done first:"
     open_say: 引き渡しの前に、リコールの修理を済ませてもらえますか。
     paper_text: Have this promise written down.
     paper: What to get in writing before you sign
