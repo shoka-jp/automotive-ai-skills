@@ -28,7 +28,7 @@ Significa: «Muéstreme, por favor, el resultado de la consulta de llamadas a re
    - 改善対策: medida de mejora; no cuenta como llamada a revisión, pero en Japón también se repara gratis
    - サービスキャンペーン: campaña de servicio
 
-   Una reparación anterior a abril de 2026 puede no aparecer como 実施済. Un coche reparado hasta octubre de 2020 recibía además una pegatina con el número de la llamada a revisión, normalmente en el marco de la puerta del conductor. Que no aparezca nada no prueba que no haya ninguna llamada a revisión. Los detalles están en [cómo leer la respuesta](./recall-lookups.es.md#cómo-leer-la-respuesta).
+   Una reparación anterior a abril de 2026 puede no aparecer como 実施済. Un coche reparado hasta octubre de 2020 recibía además una pegatina (calcomanía) con el número de la llamada a revisión, normalmente en el marco de la puerta del conductor. Que no aparezca nada no prueba que no haya ninguna llamada a revisión. Los detalles están en [cómo leer la respuesta](./recall-lookups.es.md#cómo-leer-la-respuesta).
 4. **Mira de qué trata el aviso:** las [páginas por coche](../cars/README.md) (en inglés) explican los avisos de modelos comunes, con códigos de modelo y años de fabricación.
 
 No escribas el número de chasis en chats de IA, anuncios ni publicaciones.
