@@ -29,7 +29,7 @@ This is also an open-source collection of **AI skills for automotive diagnostics
 
 Examples: [checklist for an N-BOX](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html?vehicle=nbox&task=buy&market=Japan) · [recalls of the N-BOX](https://shoka-jp.github.io/automotive-ai-skills/cars/nbox.html) · [日本語](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.ja.html)
 
-About to sign, or selling your car to a dealer? See [what to get in writing before you sign](./docs/before-you-sign.md).
+About to sign, or selling your car to a dealer? See [what to get in writing before you sign](./docs/before-you-sign.md). Your car came from Japan, and you live somewhere else? See [how to check its recalls from abroad](./docs/car-from-japan-abroad.md).
 
 [![Make a checklist in four steps: choose the car, see its recalls, get the questions to ask, take it along or ask an AI](./assets/vehicle-brief-overview.svg)](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html)
 
@@ -98,14 +98,15 @@ No installation is required to read and use the skills — browse [`skills/`](./
 
 ### Claude Code (plugin — recommended)
 
-The repository is a Claude Code plugin marketplace. Inside Claude Code:
+Inside Claude Code (2.1.275 or later, with Git installed):
 
 ```text
-/plugin marketplace add shoka-jp/automotive-ai-skills
-/plugin install automotive-ai-skills@automotive-ai-skills
+/plugin install automotive-ai-skills --marketplace shoka-jp/automotive-ai-skills
 ```
 
-All 20 skills install as native skills (`SKILL.md` in each skill folder) and trigger automatically when you ask automotive questions.
+With an older version, run `/plugin marketplace add shoka-jp/automotive-ai-skills` and then `/plugin install automotive-ai-skills@automotive-ai-skills`.
+
+All 20 skills install as native skills (`SKILL.md` in each skill folder) and trigger automatically when you ask automotive questions. They send nothing themselves: they are text and data on cars, and their look-up script works offline. What you write goes to Claude, as in any chat.
 
 ### Claude.ai and Claude Desktop (upload a skill)
 
