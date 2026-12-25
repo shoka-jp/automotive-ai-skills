@@ -1,0 +1,151 @@
+/* The symptom card (_includes/symptom-card.html). The colours of both themes are in site.css; no web fonts. Whatever one presses is at least
+   44 px high. The classes of <html> come from the page and its script: js (there is a script), ready (it runs), filled
+   (something was tapped), alarm (something dangerous was), at-card (the first line of the card is in sight), blank (print the empty form). */
+[hidden] { display: none !important; }
+.symptom { padding-bottom: 0; }
+.doc.symptom h1 { font-size: clamp(1.55rem, 5vw, 2.3rem); text-transform: none; line-height: 1.25; margin-bottom: 0.7rem; }
+.doc.symptom h2 { margin: 0; padding: 0; border: 0; font: 700 1.25rem/1.4 var(--body); letter-spacing: 0; text-transform: none; }
+.doc.symptom h2::before { content: none; }
+/* Japanese breaks between phrases, where the browser knows them. */
+:is(#danger, .symptom):lang(ja), .symptom :lang(ja) { word-break: auto-phrase; }
+.symptom h1:lang(ja) { word-break: keep-all; overflow-wrap: anywhere; }
+.symptom p { margin: 0.6rem 0 0; text-wrap: pretty; }
+.symptom .lead { margin: 0; }
+.symptom .small, .symptom small { font-size: 0.875rem; line-height: 1.55; }
+.symptom :is(a, .jumps button) { overflow-wrap: anywhere; }
+.jumps { display: flex; flex-wrap: wrap; gap: 0 1.4rem; }
+.jumps > * { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0; border: 0; background: none; color: var(--blue); font: 600 1rem/1.4 var(--body); text-align: left; text-decoration: underline 1px; text-underline-offset: 3px; cursor: pointer; }
+.symptom .btn { min-height: 3rem; padding: 0.7rem 1.2rem; font: 600 1rem/1.4 var(--body); letter-spacing: 0; text-transform: none; text-align: center; background: transparent; color: var(--ink); cursor: pointer; }
+.symptom .btn:hover { border-color: var(--blue); }
+.symptom .btn-primary { background: var(--ink); color: var(--paper); }
+.symptom .btn-primary:hover { background: var(--blue-deep); border-color: var(--blue-deep); }
+
+/* The warning stands above everything, the menu too, and stays there while the page moves below it. In the dark theme its letters are dark. */
+html { overflow-anchor: none; } /* the script keeps the tapped answer in its place, in every browser */
+#danger:not(:empty) { position: sticky; top: 0; z-index: 5; padding: 0.5rem 1.25rem 0.2rem; border-bottom: 2px solid var(--rule-strong); background: var(--orange-text); color: var(--paper); }
+#danger p { max-width: 780px; margin: 0 auto; line-height: 1.45; }
+#danger strong { font-size: 1.125rem; }
+#danger .now { font-size: 0.9375rem; }
+#danger .now strong { font-size: inherit; }
+:is(#danger, #alarm) a { color: inherit; font-weight: 600; }
+:is(#danger, #alarm) p:last-child a { display: flex; align-items: center; min-height: 2.75rem; }
+#danger :focus-visible { outline-color: currentColor; }
+.at-card #danger { visibility: hidden; }
+.alarm { scroll-padding-top: 9rem; }
+/* With letters twice as large it would cover most of a phone: there the script brings the page up to it once. */
+@media (max-width: 18rem), (max-height: 20rem) { #danger:not(:empty) { position: static; } .alarm { scroll-padding-top: 0; } }
+
+.question, .part { min-width: 0; margin: 0; padding: 0; border: 0; }
+.question { padding-top: 1.3rem; }
+.question > legend { float: left; width: 100%; padding: 0; font-weight: 700; font-size: 1.125rem; line-height: 1.45; color: var(--ink); }
+.question > legend + * { clear: both; }
+.asked { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.5rem; align-items: start; }
+.number { min-width: 1.6em; margin-top: 0.12em; border-radius: 3px; background: var(--ink); color: var(--paper); font: 600 0.875rem/1.6 var(--mono); text-align: center; }
+.symptom .question > .small { margin-top: 0.2rem; }
+.part { padding-top: 0.8rem; }
+.part legend { float: left; width: 100%; padding: 0; font-weight: 600; font-size: 0.9375rem; color: var(--ink); }
+.part legend + * { clear: both; }
+.answers { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(9.2rem, 100%), 1fr)); gap: 0.5rem; padding-top: 0.5rem; }
+.short { grid-template-columns: repeat(auto-fill, minmax(min(6.2rem, 100%), 1fr)); }
+.wide { grid-template-columns: minmax(0, 1fr); }
+.answers label { display: flex; align-items: center; gap: 0.45rem; min-height: 2.75rem; padding: 0.2rem 0.35rem; border: 1px solid var(--grease); background: var(--paper-raised); color: var(--ink); line-height: 1.3; cursor: pointer; overflow-wrap: anywhere; text-wrap: balance; }
+.answers label:hover { border-color: var(--blue); background: var(--card-hover); }
+.answers label:has(:checked) { border-color: var(--blue); box-shadow: inset 0 0 0 1px var(--blue); background: var(--card-hover); }
+.answers label:has(:focus-visible) { outline: 2px solid var(--orange); outline-offset: 2px; }
+.answers input { flex: none; width: 1.3rem; height: 1.3rem; margin: 0; accent-color: var(--blue); }
+.answers input:focus-visible { outline: none; }
+.answers i { display: inline-block; width: 0.75em; height: 0.75em; margin-right: 0.3em; border: 1px solid var(--grease); background: #f2b600; vertical-align: -0.05em; }
+.answers .red { background: #d3202a; }
+.unseen + select { margin-top: 0.5rem; }
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.field { display: block; margin-top: 0.9rem; color: var(--ink); font-weight: 600; font-size: 0.9375rem; line-height: 1.5; }
+.field small { display: block; font-weight: 400; color: var(--ink-soft); }
+.field :is(input, select) { display: block; width: 100%; min-height: 3rem; margin-top: 0.3rem; padding: 0.5rem 0.7rem; border: 1px solid var(--grease); border-radius: 0; background: var(--paper-raised); color: var(--ink); font: 1rem/1.4 var(--body); }
+
+#result { margin-top: 2rem; padding-top: 1rem; border-top: 3px solid var(--rule-strong); }
+.filled #empty, html:not(.filled) :is(#card, #recall, .filled-only), html:not(.alarm) #by-phone { display: none; }
+/* The card fits on the screen of a small phone, for the counter and for one screenshot. The link above brings its first line to the upper edge. */
+#card { margin-top: 0.6rem; border: 2px solid var(--rule-strong); background: var(--paper-raised); box-shadow: 4px 4px 0 var(--shadow); color: var(--ink); overflow-wrap: anywhere; scroll-margin-top: 0.5rem; }
+.alarm #card { scroll-margin-top: -8.5rem; }
+@media (max-width: 18rem), (max-height: 20rem) { .alarm #card { scroll-margin-top: 0.5rem; } }
+#card p, #card dd { margin: 0; color: inherit; }
+#alarm { padding: 0.5rem 0.75rem 0; background: var(--orange-text); color: var(--paper); line-height: 1.4; }
+#alarm strong { color: inherit; font-size: 1.0625rem; }
+#card .made { padding: 0.3rem 0.75rem; border-bottom: 1px solid var(--rule); font-size: 0.875rem; line-height: 1.5; color: var(--ink-soft); }
+#card dl { margin: 0; padding: 0.2rem 0.75rem 0.4rem; line-height: 1.4; }
+#card dl > div { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: 0 0.6rem; padding: 0.22rem 0; }
+#card dt { font-size: 0.8125rem; line-height: 1.72; color: var(--grease); }
+#card dd { font-weight: 600; }
+#card .guess { margin-top: 0.3rem; padding-top: 0.45rem; border-top: 1px dashed var(--grease); }
+#card .typed { padding: 0.3rem 0.75rem 0.45rem; border-top: 1px solid var(--rule); font-size: 0.8125rem; line-height: 1.5; color: var(--ink-soft); }
+/* With the English below each line. */
+#card [lang="en"] { display: block; font-size: 0.8125rem; font-weight: 400; line-height: 1.3; }
+:root:lang(en) #card dl { padding-bottom: 0.2rem; font-size: 0.9375rem; line-height: 1.35; }
+:root:lang(en) #card dl > div { padding: 0.16rem 0; }
+:root:lang(en) #card dt { line-height: 1.56; }
+:root:lang(en) #card .made { padding: 0.2rem 0.75rem; line-height: 1.4; }
+#recall { font-weight: 600; }
+#recall a { display: inline-block; padding: 0.4rem 0; }
+.actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(6rem, 100%), 1fr)); gap: 0.6rem; }
+.symptom .actions .btn { padding: 0.7rem 0.4rem; }
+#status { font-weight: 600; color: var(--ink); }
+#status:empty { height: 0; margin: 0; overflow: hidden; }
+#see summary { width: fit-content; padding: 0.7rem 0; color: var(--blue); font-size: 0.875rem; cursor: pointer; }
+#see textarea { width: 100%; padding: 0.7rem; border: 1px solid var(--grease); background: var(--paper); color: var(--ink); font: 1rem/1.5 var(--body); resize: vertical; }
+.symptom .foot { margin-top: 2.2rem; color: var(--grease); }
+.symptom .foot a { display: inline-block; padding: 0.5rem 0; }
+
+/* The form for a pen: what one sees without the script, and after ten seconds when it does not come. */
+html:not(.js) :is(.jumps, #steps, #result) { display: none; }
+.js #paper { overflow: hidden; animation: late 1ms 10s backwards; }
+.ready #paper, .for-paper, .address { display: none; }
+@keyframes late { from { height: 0; visibility: hidden; } }
+.note { padding: 0.7rem 1rem; border: 1px solid var(--rule); border-left: 4px solid var(--orange); background: var(--caution-b); }
+#paper h2 { margin-top: 1.2rem; }
+.sheet { color: var(--ink); overflow-wrap: anywhere; }
+.sheet :is(p, li) { color: inherit; }
+.sheet ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.2rem 1.1rem; margin: 0.3rem 0 0; padding: 0; }
+.sheet li { display: flex; gap: 0.35em; }
+.sheet li > i { flex: none; width: 0.85em; height: 0.85em; margin-top: 0.4em; border: 1px solid currentColor; }
+.sheet .line > i { display: block; height: 1.7rem; border-bottom: 1px solid currentColor; }
+.sheet [lang="en"] { font-size: 0.875em; color: var(--ink-soft); }
+.sheet .star { padding: 0.6rem 0.8rem; border: 2px solid var(--orange); }
+.sheet .star a { display: block; padding: 0.5rem 0 0.2rem; }
+
+@media (max-width: 560px) { .doc.symptom { padding-top: 1rem; } #card { margin-left: -0.6rem; margin-right: -0.6rem; } }
+/* A phone with the text at 200 %. */
+@media (max-width: 18rem) { #card dl > div { grid-template-columns: minmax(0, 1fr); } #card :is(dl, .made, .typed), #alarm { padding-left: 0.5rem; padding-right: 0.5rem; } #danger:not(:empty) { padding-left: 0.8rem; padding-right: 0.8rem; } }
+@media (min-width: 40rem) { .answers:not(.short, .wide) { grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr)); } }
+@media (forced-colors: active) { #alarm { border-bottom: 2px solid; } .answers i { forced-color-adjust: none; } }
+
+/* One sheet of A4: the card with room for notes, or, as long as nothing was tapped, the form. */
+@media print {
+  #danger, .jumps, #steps, #empty, #by-phone, .actions, #status, #see, .symptom :is(h1, h2, .lead, .small, .btn, .note, .foot):not(#paper-title) { display: none !important; }
+  .js:not(.filled) #result, .js.blank #result, .js.filled:not(.blank) #paper { display: none; }
+  .js.blank #paper, .js:not(.filled) #paper { display: block; animation: none; }
+  .symptom :is(.address, .for-paper) { display: block; font-size: 0.75rem; }
+  :is(#alarm, .star) a { display: none !important; }
+  #result { margin: 0; padding: 0; border: 0; }
+  #card { margin: 0; box-shadow: none; }
+  #card, #card *, .sheet * { color: #000 !important; }
+  #alarm { padding: 0.5rem 0.75rem; background: none; border-bottom: 4px solid #000; }
+  #alarm strong { font-size: 1.25rem; }
+  #card dl > div { grid-template-columns: 7rem minmax(0, 1fr); padding: 0.35rem 0; border-bottom: 1px solid #bbb; }
+  #card .guess { margin: 0; border-top: 0; }
+  .notes i { display: block; height: 2.2rem; border-bottom: 1px solid #000; }
+
+  #paper p, #paper h2 { margin: 0; }
+  #paper h2 { font-size: 1.1rem; }
+  .sheet { font-size: 0.8125rem; line-height: 1.42; }
+  .sheet:has([lang="en"]) { font-size: 0.6875rem; line-height: 1.36; }
+  .sheet small { font-size: inherit; line-height: inherit; }
+  .sheet > p { padding: 0.25rem 0; }
+  .sheet .line { display: flex; align-items: flex-end; gap: 0.5rem; height: 2rem; }
+  .sheet .line > i { flex: 1; height: 0; border-bottom: 1px solid #000; }
+  #paper .date { width: 12rem; height: 1.6rem; margin: -1.6rem 0 0.4rem auto; padding: 0; }
+  .sheet .star { padding: 0.3rem 0.6rem; border-color: #000; }
+  .columns { columns: 3; column-gap: 1.2rem; padding-top: 0.6rem; }
+  .block { break-inside: avoid; padding-bottom: 0.5rem; }
+  .sheet ul { margin: 0; gap: 0 1rem; }
+  .sheet ul:not(.row) { display: block; }
+}

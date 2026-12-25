@@ -1,0 +1,265 @@
+# The words of the symptom card (tools/symptom-card*.html), in both languages side by side: on the English page the card itself is
+# Japanese, with the English below each line. The buttons, the card (assets/js/symptom-card-core.js) and the form for a pen are all made
+# from "steps", so a new answer is one line here. It says what somebody saw or heard, never a cause, a price or the law.
+#   danger   whoever taps this answer reads first of all: do not drive there, call. The word says why. On paper it has a ★
+#   alone    goes with no other answer of its question
+#   unknown  the same as no answer: the card then says "not known", never "no"
+#   needs    the question shows only after one of these answers. On paper it always stands there
+#   one      only one answer is possible
+#   color    of the light, as a small square on its button
+#   short, wide   three answers beside each other on a phone, or only one
+# The names of the answers are kept in the tab of the reader, so change them only for a good reason.
+
+steps:
+- id: strange
+  name: {ja: 症状, en: Symptom}
+  ask: {ja: 何がおかしいですか, en: 'What is strange?'}
+  parts:
+  - id: strange
+    options:
+    - {id: noise, ja: 音がする, en: A noise}
+    - {id: shake, ja: ふるえる, en: It shakes}
+    - {id: start, ja: エンジンがかからない, en: The engine does not start}
+    - {id: stall, ja: エンストする, en: The engine stalls, danger: {ja: エンスト, en: the engine stalls}}
+    - {id: brakes, ja: ブレーキの異常, en: Brakes feel wrong, danger: {ja: ブレーキ, en: brakes}}
+    - {id: steering, ja: ハンドルの異常, en: Steering feels wrong, danger: {ja: ハンドル, en: steering}}
+    - {id: power, ja: 加速が悪い, en: Poor acceleration}
+    - {id: gears, ja: 変速がおかしい, en: Gear changes feel wrong}
+    - {id: smoke, ja: 煙・焦げくさい, en: Smoke or a burning smell, danger: {ja: 煙・焦げたにおい, en: smoke or a burning smell}}
+    - {id: fuel, ja: ガソリンくさい, en: A smell of fuel, danger: {ja: ガソリンのにおい, en: a smell of fuel}}
+    - {id: heat, ja: オーバーヒート, en: Overheating, danger: {ja: オーバーヒート, en: overheating}}
+    - {id: leak, ja: 液がもれる, en: Something leaks}
+    - {id: air, ja: エアコンの不調, en: Air conditioner or heater}
+    - {id: electric, ja: ライト・窓など, en: Lights or windows}
+  - id: sound
+    name: {ja: どんな音ですか, en: 'What kind of noise?'}
+    needs: [noise]
+    options:
+    - {id: squeal, ja: キーキー, en: Squealing}
+    - {id: roar, ja: ゴーゴー, en: Roaring or humming}
+    - {id: grind, ja: ガリガリ, en: Grinding}
+    - {id: rattle, ja: カタカタ・ゴトゴト, en: Rattling or knocking}
+    - {id: click, ja: カチカチ, en: Clicking}
+    - {id: hiss, ja: シューシュー, en: Hissing}
+  - id: starter
+    name: {ja: かけようとすると, en: When you try to start it}
+    needs: [start]
+    options:
+    - {id: nothing, ja: 何も反応がない, en: Nothing happens}
+    - {id: clicks, ja: カチカチ鳴るだけ, en: It only clicks}
+    - {id: slow, ja: 弱々しく回る, en: It turns slowly}
+    - {id: turns, ja: 回るが、かからない, en: It turns but does not start}
+    - {id: later, ja: 何回かでかかる, en: It starts after some tries}
+  - id: where
+    name: {ja: 場所は（運転席から見て）, en: 'Where, seen from the driver’s seat?'}
+    needs: [noise, shake, smoke, fuel, leak]
+    short: true
+    options:
+    - {id: front, ja: 前, en: Front}
+    - {id: left, ja: 左, en: Left}
+    - {id: right, ja: 右, en: Right}
+    - {id: rear, ja: 後ろ, en: Rear}
+    - {id: under, ja: 車の下, en: Under the car}
+    - {id: inside, ja: 車の中, en: Inside the car}
+  own:
+    name: {ja: 自分の言葉で, en: In your own words}
+    hint: {ja: 見たこと、聞いたこと、画面に出た文字。原因の予想は、最後に書けます。, en: 'What you saw or heard, or words on the display. They are not translated. Your guess comes at the end.'}
+    length: 80
+
+- id: light
+  name: {ja: 警告灯, en: Light}
+  ask: {ja: エンジンをかけても消えない警告灯は, en: 'Which warning light stays on after the engine has started?'}
+  hint: {ja: 赤い（！）は、駐車ブレーキをかけている間もつきます。, en: The red (!) is also on while the parking brake is on.}
+  parts:
+  - id: light
+    options:
+    - {id: none, ja: ついていない, en: None, alone: true}
+    - {id: engine, ja: 黄色いエンジン, en: Yellow engine, color: yellow}
+    - {id: yellow, ja: 黄色（ほか）, en: Yellow (another one), color: yellow}
+    - {id: battery, ja: 赤い電池, en: Red battery, color: red, danger: {ja: 赤い警告灯, en: a red warning light}}
+    - {id: heat, ja: 赤い温度計, en: Red thermometer, color: red, danger: {ja: 赤い警告灯, en: a red warning light}}
+    - {id: oil, ja: 赤い油さし, en: Red oil can, color: red, danger: {ja: 赤い警告灯, en: a red warning light}}
+    - {id: brakes, ja: 赤い（！）, en: Red (!), color: red, danger: {ja: 赤い警告灯, en: a red warning light}}
+    - {id: red, ja: 赤（ほか・不明）, en: Red (another one or not sure), color: red, danger: {ja: 赤い警告灯, en: a red warning light}}
+    - {id: flashes, ja: 点滅している, en: It flashes, danger: {ja: 点滅する警告灯, en: a flashing light}}
+
+- id: since
+  name: {ja: いつから, en: Since when}
+  ask: {ja: いつからですか, en: 'Since when?'}
+  parts:
+  - id: since
+    one: true
+    options:
+    - {id: today, ja: 今日から, en: Today}
+    - {id: yesterday, ja: 昨日から, en: Yesterday}
+    - {id: days, ja: 数日前から, en: A few days ago}
+    - {id: weeks, ja: 数週間前から, en: A few weeks ago}
+    - {id: longer, ja: もっと前から, en: Longer ago}
+    - {id: unknown, ja: 分からない, en: I do not know, unknown: true}
+
+- id: often
+  name: {ja: 頻度, en: How often}
+  ask: {ja: どのくらい起きますか, en: 'How often does it happen?'}
+  parts:
+  - id: often
+    one: true
+    options:
+    - {id: always, ja: いつも, en: All the time}
+    - {id: same, ja: 同じ場面で毎回, en: Always in the same situation}
+    - {id: sometimes, ja: ときどき, en: Now and then}
+    - {id: more, ja: だんだん増えている, en: More and more often}
+    - {id: once, ja: 1回だけ, en: Only once}
+    - {id: unknown, ja: 分からない, en: I do not know, unknown: true}
+
+- id: when
+  name: {ja: どんなとき, en: When}
+  ask: {ja: どんなときに起きますか, en: 'When does it happen?'}
+  parts:
+  - id: when
+    options:
+    - {id: cold, ja: エンジンが冷えているとき, en: 'Engine cold, just started'}
+    - {id: warm, ja: エンジンが温まってから, en: 'Engine warm, after a while'}
+    - {id: standing, ja: 停車中, en: Standing still}
+    - {id: slow, ja: 40km/hまで, en: Up to 40 km/h}
+    - {id: medium, ja: 40〜80km/h, en: 40 to 80 km/h}
+    - {id: fast, ja: 80km/h以上, en: 80 km/h or more}
+    - {id: speeding, ja: 加速するとき, en: Speeding up}
+    - {id: braking, ja: ブレーキを踏むとき, en: Braking, danger: {ja: ブレーキ, en: brakes}}
+    - {id: turning, ja: 曲がるとき, en: In a turn}
+    - {id: bumps, ja: 段差を越すとき, en: Over bumps}
+    - {id: uphill, ja: 上り坂, en: Uphill}
+    - {id: downhill, ja: 下り坂, en: Downhill}
+    - {id: rain, ja: 雨の日, en: Rain}
+    - {id: refueled, ja: 給油のあと, en: After refueling}
+    - {id: chilly, ja: 寒い日, en: Cold weather}
+    - {id: hot, ja: 暑い日, en: Hot weather}
+    - {id: parked, ja: 数日停めたあと, en: After standing for days}
+
+- id: work
+  name: {ja: 最近の作業, en: Recent work}
+  ask: {ja: 最近、車にした作業は, en: 'What was done to the car last?'}
+  parts:
+  - id: work
+    options:
+    - {id: battery, ja: バッテリー交換, en: New battery}
+    - {id: jump, ja: ジャンプスタート, en: Jump start}
+    - {id: codes, ja: 故障コード消去, en: Trouble codes cleared}
+    - {id: oil, ja: オイル交換, en: Oil change}
+    - {id: tires, ja: タイヤ交換, en: Tires changed}
+    - {id: service, ja: 車検・点検, en: Shaken or service}
+    - {id: accident, ja: 事故の修理, en: Repair after an accident}
+    - {id: other, ja: ほかの作業, en: Something else}
+    - {id: after, ja: 作業後に始まった, en: It began after this}
+    - {id: none, ja: 知る限りない, en: Nothing that I know of, alone: true}
+  own:
+    name: {ja: いつごろ、くわしく, en: 'When was it, and what exactly?'}
+    needs: [battery, jump, codes, oil, tires, service, accident, other]
+    length: 40
+
+- id: car
+  name: {ja: 車, en: Car}
+  ask: {ja: どの車ですか, en: 'Which car is it?'}
+
+- id: ask
+  name: {ja: 聞きたいこと, en: Questions}
+  ask: {ja: 工場に聞きたいことは, en: 'What do you want to know?'}
+  parts:
+  - id: ask
+    wide: true
+    options:
+    - {id: safe, ja: このまま運転しても安全ですか。, en: 'Is it safe to drive as it is?'}
+    - {id: total, ja: 作業の前に、合計の金額を教えてください。, en: Please tell me the total before you begin any work.}
+    - {id: days, ja: 何日かかりますか。, en: 'How many days will it take?'}
+    - {id: recall, ja: リコールも調べてください。, en: 'Please check for recalls, too.'}
+    - {id: paper, ja: 答えを紙に書いてください。, en: Please write your answers down.}
+  own:
+    name: {ja: ほかに聞きたいこと, en: Another question}
+    length: 60
+
+# The seventh question has a list of the cars with a page of their own (_data/cars.json) and three fields.
+car:
+  choose: {ja: 車を選ぶ, en: Choose the car}
+  first: {ja: 選んでください, en: Choose}
+  other: {ja: 一覧にない車・年式, en: Another car or year}
+  typed: {ja: メーカーと車種, en: Maker and model}
+  code: {ja: 年式か型式, en: Year or model code}
+  code_hint: {ja: 車検証の「初度登録年月」か「型式」, en: 'On the registration certificate: 初度登録年月 or 型式'}
+  private: {ja: 車台番号、ナンバー、名前、電話番号は書かないでください。, en: 'Leave out the chassis number, the license plate, names and phone numbers.'}
+
+# At the end and apart from everything else, because it is no observation.
+guess:
+  name: {ja: 本人の推測, en: My guess}
+  ask: {ja: 原因の心当たり（書かなくてもかまいません）, en: Your own guess at the cause (you can leave it out)}
+  length: 60
+
+card:
+  title: {ja: 症状カード, en: Symptom card}
+  day: {ja: DAY記入, en: filled in on DAY}
+  danger: {ja: 工場まで運転しないで、電話してください。, en: Do not drive to the workshop. Call.}
+  unknown: {ja: 不明, en: not known}
+  light: {ja: 警告灯, en: A warning light}
+  typed: {ja: 「」の中は、本人が書いたままの言葉です。, en: 'Words in 「」 are the owner’s own, as typed.'}
+
+# The form for a pen. It is there without JavaScript, too.
+paper:
+  title: {ja: 症状カード（手書き用）, en: Symptom card (by hand)}
+  danger: {ja: ★に印をつけたら、工場まで運転しないで、電話してください。, en: 'If you tick anything with a ★, do not drive to the workshop. Call.'}
+  how: {ja: 分かるものに印をつけます。印のない質問は「不明」です。「ない」という意味ではありません。, en: 'Tick what you know. No tick means “not known”, not “no”.'}
+  day: {ja: 記入日, en: Date}
+  car: {ja: 車（メーカー、車種、年式）, en: 'Car (maker, model, year)'}
+  lines:
+  - {ja: 自分の言葉で、くわしく, en: In your own words}
+  - {ja: ほかの作業・ほかに聞きたいこと, en: 'Other work, another question'}
+  - {ja: 本人の推測（なくてもよい）, en: Your own guess at the cause (you can leave it out)}
+  notes: {ja: メモ, en: Notes}
+
+page:
+  ja:
+    title: 工場で見せる<wbr>症状カード
+    lead: 分かるものだけ押すと、整備工場で見せるカードが下にできます。何も送信しません。
+    blank: 手書き用の用紙を印刷
+    to_card: カードを見る
+    whom: 電話する順番と、聞くこと
+    now: >-
+      煙やにおいが今もあるときは、<strong>エンジンを切り、全員が車から離れます。火を近づけないでください。</strong>煙や火、燃料の漏れは<a href="tel:119">119番</a>です。
+    card: あなたのカード
+    empty: まだ何も押していません。今印刷すると、手書き用の用紙が出ます。
+    recall: この車のリコールも聞いてください：
+    recalls: メーカーのリコール対象検索
+    by_phone: 電話で話すときも、レッカーの人に見せるときも、このカードを使えます。
+    copy: コピー
+    share: 共有
+    print: 印刷
+    see: コピーされる文章を見る
+    copied: コピーしました。メッセージやAIアプリに貼り付けられます。
+    not_copied: このブラウザーではコピーできませんでした。下の文章を選んであるので、端末の操作でコピーしてください。
+    keep: このタブを閉じると、カードは消えます。残すには、スクリーンショットを撮るか、コピーか印刷をしてください。
+    clear: 全部消す
+    sure: 押したことも、書いたことも、全部消しますか。
+    untried: 本物の受付では、まだだれも試していません。使ってみた感想を、GitHubで教えてください（公開されます。アカウントが必要です）
+    not_working: 今はカードを作れません。JavaScriptがオフになっているか、通信が途切れたか、ブラウザーが古いようです。下の用紙は、印刷して使えます。
+  en:
+    title: Symptom card
+    lead: 'Tap what you know. You get a card for a workshop in Japan: in Japanese, with English below each line. Nothing is sent.'
+    blank: Print an empty form
+    to_card: See the card
+    whom: Whom to call in Japan, and what to ask
+    now: >-
+      If there is smoke or a smell right now: <strong>engine off, everybody away from the car, no flames.</strong> Smoke, fire or leaking
+      fuel: call <a href="tel:119">119</a>.
+    card: Your card
+    empty: You have not tapped anything yet. If you print now, you get a form to fill in by hand.
+    recall: 'Ask about the recalls of this car, too:'
+    recalls: Recall lookups of the makers in Japan
+    by_phone: The card also helps on the phone, and you can show it to the tow truck driver.
+    copy: Copy
+    share: Share
+    print: Print
+    see: See the text that is copied
+    copied: Copied. You can paste it into a message or an AI app.
+    not_copied: This browser did not copy it. The text is selected below, so you can copy it yourself.
+    keep: The card is gone when you close this tab. To keep it, take a screenshot, copy it or print it.
+    clear: Clear everything
+    sure: Clear everything that you tapped and typed?
+    untried: Nobody has tried this card at a real counter yet. Tell us on GitHub how it went (public, needs an account)
+    not_working: The card cannot be made right now. JavaScript is switched off, the connection was interrupted, or the browser is too old. You can print the form below and use it.

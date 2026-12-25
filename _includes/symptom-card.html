@@ -1,0 +1,163 @@
+{%- comment -%} The symptom card for the counter of a workshop, once for both languages (tools/symptom-card*.html). The words are in
+_data/symptom_card.yml, the text of the card is made by assets/js/symptom-card-core.js. <main> has the eight questions, the card and, below it, the
+same questions as a form for a pen: it is what one sees without JavaScript, and what is printed as long as nothing was tapped. {%- endcomment -%}
+{%- assign words = site.data.symptom_card -%}{%- assign lang = include.lang -%}{%- assign t = words.page[lang] -%}{%- assign suffix = '' -%}{%- if lang == 'ja' -%}{%- assign suffix = '.ja' -%}{%- endif -%}
+{%- capture version -%}?v={{ site.github.build_revision | default: 'local' }}{%- endcapture -%}
+{%- capture stopped -%}/docs/car-stopped{{ suffix }}.html{%- endcapture -%}{%- capture lookups -%}/docs/recall-lookups{{ suffix }}.html{%- endcapture -%}
+{%- if lang == 'ja' -%}{%- assign whom = stopped | append: '#電話する順番' -%}{%- else -%}{%- assign whom = stopped | append: '#whom-to-call' -%}{%- endif -%}
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  {% include seo.html %}
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": {{ t.title | strip_html | jsonify }}, "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web browser", "isAccessibleForFree": true, "inLanguage": "{{ lang }}", "url": "{{ page.url | absolute_url }}", "author": {"@type": "Person", "name": "Sho Kamakura", "url": "https://github.com/shoka-jp"}, "codeRepository": "https://github.com/shoka-jp/automotive-ai-skills"}</script>
+  <link rel="alternate" hreflang="en" href="{{ page.langs.en | absolute_url }}">
+  <link rel="alternate" hreflang="ja" href="{{ page.langs.ja | absolute_url }}">
+  <link rel="alternate" hreflang="x-default" href="{{ page.langs.en | absolute_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/symptom-card.css' | relative_url }}{{ version }}">
+  <link rel="icon" type="image/svg+xml" href="{{ '/assets/automotive-ai-skills-logo.svg' | relative_url }}">
+  <link rel="modulepreload" href="{{ '/assets/js/symptom-card-core.js' | relative_url }}{{ version }}">
+  {% include theme-init.html %}
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+{%- comment -%} Stays at the upper edge of the screen once something dangerous was tapped. It is always here, because a screen reader reads out only what
+comes into a place that it knows. {%- endcomment %}
+<div id="danger" role="alert"></div>
+<template id="danger-text" data-help="{{ stopped | absolute_url }}"><p><strong>{{ words.card.danger[lang] }}</strong></p><p class="now">{{ t.now }}</p><p><a href="{{ whom | relative_url }}">{{ t.whom }} →</a></p></template>
+{% include site-header.html lang=lang langs=page.langs %}
+<main class="doc symptom">
+  <h1>{{ t.title }}</h1>
+  <p class="lead">{{ t.lead }}</p>
+  <p class="jumps"><button id="blank" type="button">{{ t.blank }}</button> <a href="#card">{{ t.to_card }}&nbsp;↓</a></p>
+
+  <form id="steps" autocomplete="off">
+    {%- for step in words.steps %}
+    <fieldset class="question">
+      <legend><span class="asked"><span class="number">{{ forloop.index }}</span> <span>{{ step.ask[lang] }}</span></span></legend>
+      {%- if step.hint %}
+      <p class="small">{{ step.hint[lang] }}</p>
+      {%- endif %}
+      {%- for part in step.parts %}
+      {%- capture needs %}{% for id in part.needs %}[value={{ id }}]:checked{% unless forloop.last %}, {% endunless %}{% endfor %}{% endcapture %}
+      {%- if part.name %}
+      <fieldset class="part"{% if part.needs %} data-needs="{{ needs }}" hidden disabled{% endif %}><legend>{{ part.name[lang] }}</legend>
+      {%- endif %}
+      <div class="answers{% if part.short %} short{% elsif part.wide %} wide{% endif %}">
+        {%- for option in part.options %}
+        <label><input type="{% if part.one %}radio{% else %}checkbox{% endif %}" name="{{ part.id }}" value="{{ option.id }}"{% if option.alone %} data-alone{% endif %}><span>{% if option.color %}<i class="{{ option.color }}"></i>{% endif %}{{ option[lang] | replace: 'スタート', '<wbr>スタート' }}</span></label>
+        {%- endfor %}
+      </div>
+      {%- if part.name %}</fieldset>{% endif %}
+      {%- endfor %}
+      {%- if step.id == 'car' %}
+      <label class="field"><span class="unseen">{{ words.car.choose[lang] }}</span>
+        <select name="car">
+          <option value="">{{ words.car.first[lang] }}</option>
+          <option value="other">{{ words.car.other[lang] }}</option>
+          {%- for maker in site.data.cars.makers %}
+          <optgroup label="{{ maker[lang] | escape }}">
+            {%- for id in maker.cars %}{% assign car = site.data.cars.cars[id] %}{% assign years = car.built | join: site.data.car_texts[lang].dash %}
+            <option value="{{ id }}" data-ja="{{ car.label.ja | escape }}" data-en="{{ car.label.en | escape }}">{{ car.label[lang] | remove_first: maker[lang] | strip | escape }}{% if lang == 'ja' %}（{{ years }}）{% else %} ({{ years }}){% endif %}</option>
+            {%- endfor %}
+          </optgroup>
+          {%- endfor %}
+        </select></label>
+      <label class="field" data-needs="[value=other]:checked" hidden><span>{{ words.car.typed[lang] }}</span><input type="text" name="own-car" maxlength="40" disabled></label>
+      <label class="field"><span>{{ words.car.code[lang] }} <small>{{ words.car.code_hint[lang] }}</small></span><input type="text" name="own-code" maxlength="20" autocapitalize="characters" spellcheck="false"></label>
+      <p class="small">{{ words.car.private[lang] }}</p>
+      {%- endif %}
+      {%- if step.own %}{% assign own = step.own %}
+      {%- capture needs %}{% for id in own.needs %}[value={{ id }}]:checked{% unless forloop.last %}, {% endunless %}{% endfor %}{% endcapture %}
+      <label class="field"{% if own.needs %} data-needs="{{ needs }}" hidden{% endif %}><span>{{ own.name[lang] }}{% if own.hint %} <small>{{ own.hint[lang] }}</small>{% endif %}</span><input type="text" name="own-{{ step.id }}" maxlength="{{ own.length }}"{% if own.needs %} disabled{% endif %}></label>
+      {%- endif %}
+      {%- if forloop.last %}
+      <label class="field"><span>{{ words.guess.ask[lang] }}</span><input type="text" name="own-guess" maxlength="{{ words.guess.length }}"></label>
+      {%- endif %}
+    </fieldset>
+    {%- endfor %}
+  </form>
+
+  <section id="result" aria-labelledby="result-title">
+    <h2 id="result-title">{{ t.card }}</h2>
+    <p id="empty">{{ t.empty }}</p>
+    {%- comment -%} The Japanese words are for the workshop. A browser that translates the page must leave them alone. {%- endcomment %}
+    <div id="card" lang="ja" translate="no" class="notranslate">
+      <div id="alarm" hidden>
+        <p><strong id="first"></strong></p>
+        <p lang="{{ lang }}"><a href="{{ whom | relative_url }}">{{ t.whom }} →</a><small class="for-paper">{{ stopped | absolute_url | remove: 'https://' }}</small></p>
+      </div>
+      <div id="lines"></div>
+    </div>
+    <p id="recall">{{ t.recall }} <a href="{{ lookups | relative_url }}" data-cars="{{ '/cars/' | relative_url }}" data-suffix="{{ suffix }}.html" data-all="{{ t.recalls }}">{{ t.recalls }}</a></p>
+    <p class="notes for-paper">{{ words.paper.notes.ja }}{% if lang == 'en' %} {{ words.paper.notes.en }}{% endif %}<i></i><i></i><i></i><i></i></p>
+    <p id="by-phone" class="small">{{ t.by_phone }}</p>
+    <p class="actions">
+      <button id="copy" class="btn btn-primary filled-only" type="button">{{ t.copy }}</button>
+      <button id="share" class="btn filled-only" type="button" hidden>{{ t.share }}</button>
+      <button id="print" class="btn" type="button">{{ t.print }}</button>
+    </p>
+    <p id="status" role="status"></p>
+    <details id="see" class="filled-only"><summary>{{ t.see }}</summary><textarea id="copied" rows="14" readonly aria-label="{{ t.see }}"></textarea></details>
+    <p class="small filled-only">{{ t.keep }}</p>
+    <p class="filled-only"><button id="clear" class="btn" type="button" data-sure="{{ t.sure }}">{{ t.clear }}</button></p>
+  </section>
+
+  {%- comment -%} On paper the English page has both languages, too: the owner reads one of them and the workshop the other. {%- endcomment %}
+  <section id="paper" aria-labelledby="paper-title">
+    <p class="note">{{ t.not_working }}</p>
+    <h2 id="paper-title">{{ words.paper.title.ja }}{% if lang == 'en' %} <span lang="en">{{ words.paper.title.en }}</span>{% endif %}</h2>
+    <div class="sheet" lang="ja">
+      <p class="line date"><span>{{ words.paper.day.ja }}{% if lang == 'en' %} <span lang="en">{{ words.paper.day.en }}</span>{% endif %}</span><i></i></p>
+      <p class="star"><strong>{{ words.paper.danger.ja }}</strong>{% if lang == 'en' %} <span lang="en">{{ words.paper.danger.en }}</span>{% endif %}
+        <a href="{{ whom | relative_url }}" lang="{{ lang }}">{{ t.whom }}</a><small class="for-paper">{{ stopped | absolute_url | remove: 'https://' }}</small></p>
+      <p>{{ words.paper.how.ja }}{% if lang == 'en' %} <span lang="en">{{ words.paper.how.en }}</span>{% endif %}</p>
+      <p class="line"><span>{{ words.paper.car.ja }}{% if lang == 'en' %} <span lang="en">{{ words.paper.car.en }}</span>{% endif %}</span><i></i></p>
+      <div class="columns">
+        {%- for step in words.steps %}{% for part in step.parts %}
+        {%- if part.wide %}
+      </div>
+      <div>{% endif %}
+        <div class="block">
+          {%- if part.name %}
+          <p>{{ part.name.ja }}{% if lang == 'en' %} <span lang="en">{{ part.name.en }}</span>{% endif %}</p>
+          {%- else %}
+          <p><strong>{{ step.ask.ja }}</strong>{% if lang == 'en' %} <span lang="en">{{ step.ask.en }}</span>{% endif %}</p>
+          {%- if step.hint %}
+          <p><small>{{ step.hint.ja }}{% if lang == 'en' %} <span lang="en">{{ step.hint.en }}</span>{% endif %}</small></p>
+          {%- endif %}{% endif %}
+          <ul{% if part.short or part.wide %} class="row"{% endif %}>
+            {%- for option in part.options %}{% unless option.unknown %}
+            <li><i></i><span>{{ option.ja }}{% if option.danger %}★{% endif %}{% if lang == 'en' %} <span lang="en">{{ option.en }}</span>{% endif %}</span></li>
+            {%- endunless %}{% endfor %}
+          </ul>
+        </div>
+        {%- endfor %}{% endfor %}
+      </div>
+      {%- for line in words.paper.lines %}
+      <p class="line"><span>{{ line.ja }}{% if lang == 'en' %} <span lang="en">{{ line.en }}</span>{% endif %}</span><i></i></p>
+      {%- endfor %}
+    </div>
+    <p class="note">{{ t.recall }} <a href="{{ lookups | relative_url }}">{{ t.recalls }}</a></p>
+  </section>
+
+  <p class="small foot"><a href="https://github.com/shoka-jp/automotive-ai-skills/issues/new?template=first-experience.yml">{{ t.untried }}</a></p>
+  <p class="address">{{ page.url | absolute_url }}</p>
+</main>
+<footer class="shell-footer">
+  <div class="bar">
+    <span><a href="https://github.com/shoka-jp/automotive-ai-skills/blob/main/LICENSE">MIT License</a> © 2026 Sho Kamakura</span>
+    {%- for link in shell.footer %}
+    <a href="{{ link.url | relative_url }}"{% if link.hreflang %} hreflang="{{ link.hreflang }}"{% endif %}>{{ link.text }}</a>
+    {%- endfor %}
+    <a href="https://github.com/shoka-jp/automotive-ai-skills">github.com/shoka-jp/automotive-ai-skills</a>
+  </div>
+</footer>
+<script type="application/json" id="words">{{ words | jsonify }}</script>
+<script type="module" src="{{ '/assets/js/symptom-card.js' | relative_url }}{{ version }}" onerror="document.documentElement.classList.remove('js')"></script>
+<script nomodule>document.documentElement.classList.remove('js');</script>
+</body>
+</html>
