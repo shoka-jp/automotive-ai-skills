@@ -106,4 +106,4 @@ That does not mean that it has no recall. For a car sold in Japan, check in this
 2. **Recalls of the model code:** search the [official list of Japan's transport ministry](https://renrakuda.mlit.go.jp/renrakuda/recall-search.html) (in Japanese). Enter the whole model code (型式), such as DBA-GK3, with the part before the hyphen. It stands on the certificate too, and in many used-car adverts.
 3. **What to ask the seller or the workshop:** [make a checklist](../tools/vehicle-brief.html). It works for any car, is free and needs no account.
 
-For a car from another market, ask the manufacturer or the authority there.
+For a car from another market, ask the manufacturer or the authority there. **You live outside Japan and the car came from here?** See [how to check its recalls from abroad](../docs/car-from-japan-abroad.md).

@@ -25,6 +25,7 @@ locale: es_ES
 | [Vigilancia semanal de llamadas a revisión](./recall-watch.es.md) | Automatización de mantenimiento de este repositorio: lee los avisos nuevos del ministerio japonés (MLIT) y abre issues para que los revise una persona. No comprueba tu vehículo; para eso consulta al fabricante o la fuente oficial de tu país |
 | [Fuentes de verificación para taller y venta](./vehicle-service-sources.es.md) | Fuentes primarias de Estados Unidos y Japón para comprobar llamadas a revisión, presupuestos y publicidad de vehículos usados, con los límites de cada una; las páginas enlazadas están en inglés o japonés |
 | [Consultas de llamadas a revisión de los fabricantes en Japón](./recall-lookups.es.md) | La página oficial de cada fabricante donde el número de chasis muestra lo que sigue pendiente en un coche, con teléfonos y cómo leer la respuesta; las páginas enlazadas están en japonés, dos también en inglés |
+| [¿Tu coche viene de Japón? Consulta sus llamadas a revisión desde el extranjero](./car-from-japan-abroad.es.md) | Para compradores y propietarios fuera de Japón: el mensaje para el exportador, las palabras que hay que buscar y, primero, los airbags |
 | [Otras colecciones de habilidades para automoción](./alternatives.es.md) | En qué se diferencia este repositorio de otras colecciones, según sus propias descripciones |
 
 ## Habilidades

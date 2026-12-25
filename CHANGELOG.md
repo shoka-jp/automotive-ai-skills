@@ -9,6 +9,9 @@ invalidates existing links or skill usage patterns.
 
 ## [Unreleased]
 
+### Added
+- [Your car came from Japan? Check its recalls from abroad](docs/car-from-japan-abroad.md) (EN/ES): a message for the exporter in Japanese, so that open recalls are repaired before the car is shipped, where the chassis number is, which words to look for in the maker's lookup, and what to ask when the car is already in another country.
+
 ## [1.7.0] - 2026-12-25
 
 One page for each of 35 cars sold in Japan with the recalls this project has checked, a checklist tool that fits a phone, the recall lookups of 15 makers, and all 20 skills in Spanish as well.

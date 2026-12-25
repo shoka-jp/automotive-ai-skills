@@ -118,6 +118,7 @@
  "data/known-issues/toyota-zvw30-prius-egr-head-gasket": {"en": "/data/known-issues/toyota-zvw30-prius-egr-head-gasket.html", "ja": "/data/known-issues/toyota-zvw30-prius-egr-head-gasket.ja.html"},
  "docs/README": {"en": "/docs/", "es": "/docs/README.es.html", "ja": "/docs/ja/"},
  "docs/alternatives": {"en": "/docs/alternatives.html", "es": "/docs/alternatives.es.html", "ja": "/docs/alternatives.ja.html"},
+ "docs/car-from-japan-abroad": {"en": "/docs/car-from-japan-abroad.html", "es": "/docs/car-from-japan-abroad.es.html"},
  "docs/faq": {"en": "/docs/faq.html", "es": "/docs/faq.es.html", "ja": "/docs/faq.ja.html"},
  "docs/getting-started": {"en": "/docs/getting-started.html", "es": "/docs/getting-started.es.html", "ja": "/docs/getting-started.ja.html"},
  "docs/ja/README": {"en": "/docs/", "es": "/docs/README.es.html", "ja": "/docs/ja/"},
