@@ -5,7 +5,9 @@ start, prepare (before a real car is connected), reading (or checking), result, 
 {%- assign cars = site.data.obd2_reader.cars -%}{%- assign t = site.data.obd2_reader[include.lang] -%}{%- assign code = site.data.obd2_mcp -%}
 {%- assign folder = '/assets/obd2-mcp/' | append: code.folder | append: '/' -%}{%- assign suffix = '' -%}{%- if include.lang == 'ja' -%}{%- assign suffix = '.ja' -%}{%- endif -%}
 {%- assign commit = code.commit | slice: 0, 7 -%}{%- capture version -%}?v={{ site.github.build_revision | default: 'local' }}{%- endcapture -%}
+{%- comment -%} Two forms: one about this page, the other about real adapters and cars. The script fills in what it knows there. {%- endcomment -%}
 {%- assign issue = 'https://github.com/shoka-jp/automotive-ai-skills/issues/new?template=first-experience.yml' -%}
+{%- assign form = 'https://github.com/shoka-jp/obd2-mcp/issues/new?template=hardware-report.yml' -%}
 {%- capture stopped -%}/docs/car-stopped{{ suffix }}.html{%- endcapture -%}
 {%- comment -%} The socket in the car, wide side up, and the symbol of the warning light, lit or not. {%- endcomment -%}
 {%- capture socket -%}<path d="M9 4h102a5 5 0 0 1 4.8 6.4l-9 34a5 5 0 0 1-4.8 3.6H18a5 5 0 0 1-4.8-3.6l-9-34A5 5 0 0 1 9 4z"/><path class="pins" d="M22 16h76M22 36h76"/><path d="M22 26h76"/>{%- endcapture -%}
@@ -130,7 +132,7 @@ start, prepare (before a real car is connected), reading (or checking), result, 
       <p class="experiment"><strong>{{ t.experiment }}</strong>{{ t.script.space }}{{ t.experiment_text }}</p>
       <div id="problem" class="note" role="alert" tabindex="-1" hidden>
         <p id="problem-text"></p>
-        <p class="small">{{ t.problem_note }}{{ t.script.space }}<strong>{{ t.unplug }}</strong> <a href="{{ issue }}">{{ t.tell }}</a></p>
+        <p class="small">{{ t.problem_note }}{{ t.script.space }}<strong>{{ t.unplug }}</strong> <a id="tell-nothing" href="{{ form }}" target="_blank" rel="noopener">{{ t.tell }}</a></p>
       </div>
       <p id="connect-way" class="go"><button id="connect" class="btn btn-primary" type="button" aria-describedby="connect-note">{{ t.connect }}</button> <span id="connect-note" class="small">{{ t.connect_note }}</span></p>
       <p id="check-way" class="go" hidden><button id="find-out" class="btn" type="button" aria-describedby="find-out-note">{{ t.find_out }}</button> <span id="find-out-note" class="small">{{ t.find_out_note }}</span></p>
@@ -176,7 +178,11 @@ start, prepare (before a real car is connected), reading (or checking), result, 
       <button id="another" class="btn" type="button">{{ t.another }}</button>
       <div id="own-actions" hidden>
         <p class="two"><button id="again" class="btn" type="button">{{ t.again }}</button> <button id="delete" class="btn" type="button">{{ t.delete }}</button></p>
-        <p class="small"><a href="{{ issue }}">{{ t.tell }}</a></p>
+        <p class="small"><a id="tell-how" href="{{ form }}" target="_blank" rel="noopener">{{ t.tell }}</a></p>
+        <details id="tell-see"><summary>{{ t.sent_see }}</summary>
+          <p class="small">{{ t.tell_note }}</p>
+          <div id="tell-sent"></div>
+        </details>
       </div>
     </div>
     <p id="learn" hidden><strong>{{ t.learn }}</strong>{{ t.script.space }}<span></span></p>
@@ -208,7 +214,7 @@ start, prepare (before a real car is connected), reading (or checking), result, 
         </details>
         <p id="record-status"></p>
         <p class="small">{{ t.form_note }}</p>
-        <a id="form" class="btn" href="https://github.com/shoka-jp/obd2-mcp/issues/new?template=hardware-report.yml" target="_blank" rel="noopener">{{ t.form }}</a>
+        <a id="form" class="btn" href="{{ form }}" target="_blank" rel="noopener">{{ t.form }}</a>
       </div>
     </div>
   </section>

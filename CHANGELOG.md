@@ -9,6 +9,10 @@ invalidates existing links or skill usage patterns.
 
 ## [Unreleased]
 
+### Fixed
+
+- Page that reads a car: after a reading, and when no adapter was chosen, the link to tell us how it went led to the form for feedback on this project. That one asks neither for the adapter nor for the car. The link now leads to obd2-mcp's form for real adapters and cars. The version, the browser, the kind of connection and whether all was read are filled in, and the page shows that before.
+
 ## [1.8.0] - 2026-12-26
 
 Help by situation: whom to call when a car has stopped in Japan or shows a red light, six questions before you say yes to an estimate, a card of the symptoms for the counter of a workshop, the signs of a recall on the page of each car, and a page that reads trouble codes in the browser. Reading your own car there is an experiment that nobody has tried with a real adapter yet.

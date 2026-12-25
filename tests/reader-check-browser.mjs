@@ -5,7 +5,7 @@
  */
 import { readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
-import { adapter, address, base, choose, close, comeToTheButton, contrast, dialog, fits, fitsAtLarge, focused, heard, kept, listen, noValues, plug, press, ready, shown, small, text, visible, visit } from './reader-visit.mjs';
+import { adapter, address, base, choose, close, comeToTheButton, contrast, dialog, fits, fitsAtLarge, focused, form, heard, kept, listen, noValues, plug, press, ready, shown, small, text, visible, visit } from './reader-visit.mjs';
 
 const begun = Date.now();
 const texts = {
@@ -24,8 +24,6 @@ const withClock = async page => { await page.clock.install({ time: 0 }); await d
 const dialogs = page => page.evaluate(() => window.dialogs);
 const says = (page, answers) => page.evaluate(answers => { for (const key of Object.keys(window.says)) delete window.says[key]; Object.assign(window.says, answers); }, answers);
 const leading = page => page.locator('#verdict .btn-primary').evaluateAll(list => list.map(({ id }) => id));
-/** What the link takes along: the fields of the form. */
-const form = async page => { const link = page.locator('#form'), to = new URL(await link.getAttribute('href')); return { place: to.origin + to.pathname, ...Object.fromEntries(to.searchParams) }; };
 /** The finding, which has to be there with its two buttons on one screen, and the adapter free again. */
 async function finding(page, name) {
   await shown(page, 'verdict');

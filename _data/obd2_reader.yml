@@ -111,6 +111,9 @@ en:
   find_out: Find out whether it is the adapter or the car
   find_out_note: This asks both of them, one thing after the other. It takes a little longer than reading.
   tell: Whether it worked or not, tell us on GitHub (public, needs an account)
+  tell_note: >-
+    The link takes this into the form. There you add which adapter and which car it was, and how it went. It is public only after you have sent
+    the form.
   choose: Choose a practice car
   choose_text: They are all made up, and each one shows something different. Press one to read it.
   cars:
@@ -384,6 +387,7 @@ ja:
   find_out: アダプタと車の、どちらが原因か調べる
   find_out_note: アダプタと車に、順番にたずねます。読み取りより少し長くかかります。
   tell: 読めても、読めなくても、GitHubで教えてください（公開されます。アカウントが必要です）
+  tell_note: リンクを開くと、次の内容がフォームに入ります。どのアダプタと車だったか、どうだったかは、フォームに書き足してください。公開されるのは、フォームを送信したあとです。
   choose: 練習用の車を選ぶ
   choose_text: どれも架空の車で、それぞれ別のことが分かります。押すと読み取りが始まります。
   cars:

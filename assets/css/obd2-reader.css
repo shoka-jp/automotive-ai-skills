@@ -146,8 +146,8 @@
 #tell details[open] { padding-bottom: 0.9rem; }
 #tell > .btn { margin-top: 0.7rem; }
 #tell details .btn { margin-top: 0.8rem; }
-#sent { margin-top: 0.6rem; padding: 0 0.8rem 0.8rem; border: 1px solid var(--rule); background: var(--paper-raised); font-size: 0.875rem; line-height: 1.5; overflow-wrap: anywhere; } /* a device can say anything, and at length */
-#sent ul { margin: 0.6rem 0 0; padding-left: 1.1rem; }
+:is(#sent, #tell-sent) { margin-top: 0.6rem; padding: 0 0.8rem 0.8rem; border: 1px solid var(--rule); background: var(--paper-raised); font-size: 0.875rem; line-height: 1.5; overflow-wrap: anywhere; } /* a device can say anything, and at length */
+:is(#sent, #tell-sent) ul { margin: 0.6rem 0 0; padding-left: 1.1rem; }
 .doc.reader #sent table { font-size: 0.8125rem; }
 .doc.reader #sent :is(th, td) { min-width: 5.5em; padding: 0.35rem 0.5rem 0.35rem 0; white-space: normal; }
 .doc.reader #sent thead th { padding-left: 0.4rem; }

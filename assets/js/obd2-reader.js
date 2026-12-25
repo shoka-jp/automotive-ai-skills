@@ -88,12 +88,16 @@ function cards(text, mark) {
 }
 /** Nothing of the car before may be left on the page. */
 function clear() {
-  for (const node of [...['report', 'copy-status', 'pass-status', 'result-car', 'moving', 'gap', 'fits', 'count', 'driving', 'verdict-text', 'sent', 'table-status', 'record-status'].map($), ...all('#said p')]) node.replaceChildren();
+  for (const node of [...['report', 'copy-status', 'pass-status', 'result-car', 'moving', 'gap', 'fits', 'count', 'driving', 'verdict-text', 'sent', 'tell-sent', 'table-status', 'record-status'].map($), ...all('#said p')]) node.replaceChildren();
   $('copied').value = '';
   $('form').href = FORM;
+  $('tell-how').href = $('tell-nothing').href;
   checked = null;
 }
 const FORM = $('form').href;
+/** What the page can fill in there, and the same as a list: its owner sees that before a link takes it to GitHub. */
+const fieldsOf = (found, adapter, device, system = say.systemOf(navigator.userAgentData)) => say.formFields(found, adapter, { version: reader.dataset.version, system, device });
+const listed = fields => draw({ list: fields.map(([field, value]) => ({ text: t.sent[field] + t.space + value, items: [] })) });
 const line = (node, { main, more }) => node.replaceChildren(make('strong', {}, main), more && t.space + more);
 
 /** The result of a reading. The report says itself whether it is from a practice car; then the mark stands on everything that comes from it, and `learn` says what it shows. */
@@ -294,7 +298,7 @@ function readOwn(adapter) {
     const { report, problem } = await obd.readCar(transport, options);
     if (!report) throw new Error(problem.error);
     return () => {
-      const last = { at: Date.parse(report.started_at), report };
+      const last = { at: Date.parse(report.started_at), report, device: adapter.to.about(adapter.device) };
       keep(last);
       ownResult(last);
       history.pushState(null, '', RESULT);
@@ -320,7 +324,7 @@ function verdict(result, lines, device) {
   // Nothing more to find out: the car can be read, or it is about the choice of the adapter. Otherwise it may take another adapter to find out.
   const easy = found === 'works' || found === 'no_adapter' || lacking.enough;
   const table = say.tableOf(obd.renderCheck(result, { program: PROGRAM }), FORM);
-  const fields = say.formFields(found, result.adapter, { version: reader.dataset.version, system: say.systemOf(navigator.userAgentData), device });
+  const fields = fieldsOf(found, result.adapter, device);
   const { address, whole } = say.formAddress(FORM, fields, table);
   checked = { found, table, record: `${lines.join('\n')}\n`, name: `${say.fileName('check', Date.now())}.txt` };
   if (moving) safe = -Infinity; // the answer about danger was for a car that stands
@@ -332,7 +336,7 @@ function verdict(result, lines, device) {
   $('read-now').classList.toggle('btn-primary', easy);
   $('read-now').textContent = $('read-now').dataset[found === 'no_adapter' ? 'choose' : 'read'];
   const rows = table.split('\n').filter(row => row.trim() && !row.startsWith('#'));
-  $('sent').replaceChildren(draw({ list: fields.map(([field, value]) => ({ text: t.sent[field] + t.space + value, items: [] })) }), make('p', {}, make('strong', {}, t.sent.check)), ...say.blocks(rows).map(draw));
+  $('sent').replaceChildren(listed(fields), make('p', {}, make('strong', {}, t.sent.check)), ...say.blocks(rows).map(draw));
   $('sent-see').open = !whole;
   $('table-status').textContent = whole ? '' : t.table_apart;
   $('form').href = address;
@@ -348,9 +352,13 @@ function kept() { try { return JSON.parse(sessionStorage.getItem(KEPT)); } catch
 function keep(last) {
   try { sessionStorage.removeItem(KEPT); if (last) sessionStorage.setItem(KEPT, JSON.stringify(last)); } catch { /* the browser keeps nothing: it is on the screen only */ }
 }
-function ownResult({ at, report }) {
+function ownResult({ at, report, device = {} }) {
   $('stays').hidden = !kept();
   result(report, say.fill(t.your_car, { TIME: time(at) }));
+  const fields = fieldsOf($('lacks').hidden ? 'works' : 'partly', '', device);
+  $('tell-how').href = say.formAddress(FORM, fields).address;
+  $('tell-sent').replaceChildren(listed(fields));
+  $('tell-see').open = false;
 }
 function forget() {
   keep(null);
@@ -406,6 +414,8 @@ addEventListener('click', event => {
 
 try {
   [obd, say] = await Promise.all([import(reader.dataset.code), import(core)]);
+  // Where nothing was read there is no list of what is sent, so this link takes along only what is the same for everybody.
+  $('tell-nothing').href = say.formAddress(FORM, fieldsOf(undefined, '', {}, '')).address;
   for (const button of all('[data-car]')) {
     button.disabled = false;
     button.addEventListener('click', () => { chosen = button; go(`#${button.dataset.car}`); });

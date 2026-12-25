@@ -7,7 +7,7 @@
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import assert from 'node:assert/strict';
-import { adapter, address, base, close, comeToTheButton, contrast, dialog, fits, fitsAtLarge, focused, heard, kept, listen, nextStep, noValues, plug, press, ready, root, shown, small, text, visible, visit } from './reader-visit.mjs';
+import { adapter, address, base, close, comeToTheButton, contrast, dialog, fits, fitsAtLarge, focused, form, heard, kept, listen, nextStep, noValues, plug, press, ready, root, shown, small, text, visible, visit } from './reader-visit.mjs';
 
 const begun = Date.now();
 // The sentences that keep somebody from harm or from a wrong conclusion stand here in full.
@@ -85,6 +85,20 @@ try {
       const report = await page.locator('#copied').inputValue();
       assert.ok(report.includes('P0420') && !/Practice|練習用|made up|架空/.test(report));
       assert.deepEqual(await small(page), []);
+      // Whoever tells us how it went comes to the form for real adapters and cars. What the page knows is filled in, and can be seen before.
+      const { place, template, ...known } = await form(page, '#tell-how');
+      assert.deepEqual([place, template], ['https://github.com/shoka-jp/obd2-mcp/issues/new', 'hardware-report.yml']);
+      assert.deepEqual(Object.keys(known), ['result', 'version', 'install', 'os', ...(near ? ['connection'] : [])], 'no values, and no codes');
+      assert.match(known.result, /^Worked: /);
+      if (near) assert.match(known.connection, /^Bluetooth LE only/);
+      assert.deepEqual([await page.locator('#tell-how').getAttribute('target'), await visible(page, 'tell-see'), await visible(page, 'tell-sent')], ['_blank', true, false]);
+      await press(page, '#tell-see summary');
+      await page.locator('#own-actions').scrollIntoViewIfNeeded();
+      await page.screenshot({ path: `browser-artifacts/reader-tell-${lang}.png` });
+      const shows = await text(page, 'tell-sent');
+      for (const value of Object.values(known)) assert.ok(shows.includes(value), `the page shows ${value}`);
+      assert.equal(await page.locator('#tell-sent li').count(), Object.keys(known).length);
+      assert.deepEqual([await small(page), await fits(page)], [[], true]);
       // On a phone that can send: two buttons for the workshop. What goes out begins with the time and has neither the question for an AI nor
       // the advice to the owner. Whoever changes their mind in the dialog of the phone sees no error.
       const passing = () => page.locator('#pass button').evaluateAll(list => list.filter(node => node.getClientRects().length).map(node => node.id));
@@ -105,6 +119,7 @@ try {
       await shown(page, 'result');
       assert.equal(await page.locator('#copied').inputValue(), report);
       assert.equal(await page.evaluate(() => dialogs), 0);
+      assert.deepEqual(await form(page, '#tell-how'), { place, template, ...known }, 'also which kind of adapter it was');
       // An old result says when it was read, and not when the page was loaded.
       await page.evaluate(() => { const last = JSON.parse(sessionStorage.getItem('obd2-reader')); sessionStorage.setItem('obd2-reader', JSON.stringify({ ...last, at: new Date(2026, 0, 2, 3, 4).getTime() })); });
       await page.reload();
@@ -129,6 +144,7 @@ try {
       // Deleting: gone from the tab, from the page and from "back".
       await press(page, '#delete');
       assert.deepEqual([await kept(page), await text(page, 'kept-text'), await visible(page, 'kept-buttons'), page.url()], [[0, 0, ''], t.deleted, false, address(lang)]);
+      assert.deepEqual([Object.keys(await form(page, '#tell-how')), await text(page, 'tell-sent')], [['place', 'template', 'version', 'install'], '']);
       await noValues(page, 'deleted');
       assert.ok(!(await text(page, 'reader')).includes('P0420'), 'also not where nobody sees it');
       for (const step of ['goBack', 'goForward', 'reload']) { await page[step](); await ready(page).catch(() => {}); assert.equal(await visible(page, 'result') && !(await visible(page, 'mark')), false, step); }
@@ -164,6 +180,7 @@ try {
         seen.add(said);
         assert.equal(await focused(page), 'problem', name);
         assert.ok((await text(page, 'problem')).includes(t.unplug), `${name}: whoever gives up here drives off, too`);
+        assert.deepEqual(Object.keys(await form(page, '#tell-nothing')), ['place', 'template', 'version', 'install'], 'nothing that the page does not show');
         assert.ok(await page.locator('#connect').isEnabled());
         const [below, above] = await page.locator('#problem, #connect').evaluateAll(list => list.map(node => node.getBoundingClientRect()).map(({ top, bottom }) => [top, bottom]));
         assert.ok(below[0] >= 0 && above[1] <= 640, `${name}: the next step and the button on one screen (${below}, ${above})`);
@@ -182,6 +199,7 @@ try {
       const visibleLines = await page.locator('#result > :visible').evaluateAll(list => list.map(node => node.id));
       assert.deepEqual(visibleLines.slice(0, 4), ['result-title', 'lacks', 'now', 'said'], 'before any value');
       assert.equal(await text(page, 'gap'), t.gap);
+      assert.match((await form(page, '#tell-how')).result, /^Partly worked: /);
       assert.ok((await page.locator('#copied').inputValue()).startsWith(t.gap));
       assert.equal(await visible(page, 'fits'), false, 'without a value there is nothing to compare');
       // Whoever gets it reads what is missing before any value. When sending fails, the file takes its place.
