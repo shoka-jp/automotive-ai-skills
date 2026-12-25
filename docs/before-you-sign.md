@@ -43,7 +43,6 @@ Whether you can still cancel, and what it costs, differs from case to case, and 
 If it is on paper, you and the dealer can both look it up later. These are consultations from Japan (the pages are in Japanese):
 
 - **Used cars:** 9,034 consultations in fiscal 2023, 7,059 in 2024 and 8,642 in 2025. They name trouble with canceling a purchase, with the quality of the car after buying and, when selling to a dealer, with pushy contracts and a price that is cut after the sale ([National Consumer Affairs Center](https://www.kokusen.go.jp/soudan_topics/data/ucar.html), updated 2026-07-31).
-- **Share of all cars:** 3,587 of 5,658 consultations about four-wheel vehicles in fiscal 2025 were about used cars ([fair-trade council for car sellers, PDF](https://www.aftc.or.jp/content/files/am/aftc_report_pdf/2025_data.pdf)).
 - **A buyer** filled in the order form, paid 10,000 yen, canceled on the same day and was asked for 30% of the price ([Saitama prefecture](https://www.pref.saitama.lg.jp/b0304/shohisoudan/jirei/ryoko_norimono/20200325.html), as of 2026-02-25).
 - **A seller** in their 80s agreed by phone to sell for 80,000 yen. The next day they changed their mind and were asked for a cancellation fee of several tens of thousands of yen. They had not understood that this was a contract ([National Consumer Affairs Center](https://www.kokusen.go.jp/mimamori/mj_mailmag/mj-shinsen556.html), 2026-11-05).
 
