@@ -41,20 +41,18 @@ workflows:
     en: Explain a symptom
     ja: 症状を整理する
   request:
-    en: Organize the observed symptom, ask focused follow-up questions, and explain which evidence would distinguish
-      possible causes. Do not diagnose a failed part from a model match alone.
-    ja: 観察した症状を整理し、追加質問と原因の切り分けに必要な根拠を示してください。車種が一致しただけで故障部品を断定しないでください。
+    en: Check for danger first. If the concern does not tell whether something under “When not to drive” at the top is the
+      case, ask about it before anything else. Then ask for what is missing (what happens, since when, how often, when, which
+      light, recent work), and say which inspection or measurement would tell the possible causes apart before a part is
+      replaced. A symptom or a car that fits is no proof, so do not name a failed part.
+    ja: 最初に危険を確かめてください。いちばん上の「運転してはいけないとき」に当てはまるかどうかが相談から分からなければ、ほかの話より先に尋ねてください。次に、足りないこと（何が起きるか、いつから、頻度、どんなとき、どの警告灯、最近の作業）を尋ね、部品を交換する前に、原因を見分ける点検や測定を挙げてください。症状や車種が合うだけでは証拠にならないので、故障した部品を断定しないでください。
   checks:
     en:
-    - What did you observe, when did it start, and is it constant or intermittent? Keep observations separate from guesses about the cause.
-    - Under which conditions has it already occurred, such as temperature, speed or braking? Do not recreate a potentially unsafe symptom.
-    - What recent repairs, warning messages or scanner readings can you document, including when they were recorded?
-    - What inspection or measurement would confirm the cause before replacing parts? Ask a qualified professional about safety and the next step.
+    - What happens, since when, how often, and when? Which light was on, and what was done to the car last? Only what you saw or heard. Do not drive to try it out.
+    - Before a part is replaced, ask the workshop which inspection or measurement shows that this part is the cause.
     ja:
-    - 何を観察し、いつから、常時または時々起きていますか？原因の推測と、実際に見聞きしたことを分けてください。
-    - 温度・速度・制動時など、これまでどの条件で発生しましたか？危険が考えられる症状を再現するための運転はしないでください。
-    - 直近の修理・警告表示・診断機の値について、記録した日時とともに提示できる情報はありますか？
-    - 部品交換の前に、原因を確かめる点検や測定は何ですか？安全性と次の対応は専門家に確認してください。
+    - 何が、いつから、どのくらい、どんなときに起きますか？ついた警告灯と、最近した作業は何ですか？見たことと聞いたことだけを書き、確かめるために走らないでください。
+    - 部品を交換する前に、その部品が原因だと、どの点検や測定で分かるのかを工場に聞いてください。
 - id: recall
   skill: vehicle-recall-checker
   label:

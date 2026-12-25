@@ -80,13 +80,23 @@ details { font-size: 14px; } summary { cursor: pointer; color: var(--blue); font
 .scope-text { white-space: pre-line; color: var(--ink-soft); font-size: 13px; }
 .source-list { padding-left: 20px; overflow-wrap: anywhere; }
 #output, #checklist-output { font-family: var(--mono); min-height: 280px; resize: vertical; }
-.workflow-checklist { margin: 20px 0; padding: 18px; border: 1px solid var(--rule); border-radius: 8px; background: var(--paper); }
+/* With text at 200 %, a long word breaks: the panel would cut off what sticks out. */
+.workflow-checklist { margin: 20px 0; padding: 18px; border: 1px solid var(--rule); border-radius: 8px; background: var(--paper); overflow-wrap: anywhere; }
 .workflow-checklist h3 { margin: 0 0 8px; font-size: 17px; }
 .workflow-checklist > p { margin: 0 0 12px; font-size: 13px; color: var(--ink-soft); }
 .workflow-checklist .check-list { font-size: 14px; line-height: 1.7; }
 .workflow-checklist li { padding: 6px 0; }
 .workflow-checklist > a { display: block; padding: 4px 0; font-size: 14px; }
-.output-body > #guide-link:not([hidden]) { display: block; margin: 12px 0 0; padding: 6px 0; font-size: 15px; font-weight: 650; }
+/* The goal “Explain a symptom”: when not to drive, the signs that can go with a recall, and the way to the symptom card. */
+:is(#danger, #signs, #card):lang(ja) { word-break: auto-phrase; }
+.workflow-checklist.danger { margin: 12px 0; padding: 14px clamp(8px, 4vw, 16px); border-color: var(--orange); border-left-width: 4px; background: var(--caution-b); }
+.workflow-checklist.danger > p { margin: 0 0 8px; font-size: 15px; line-height: 1.6; color: var(--ink); }
+.danger strong, .danger > a, #card > a { display: block; } .danger > a, #card > a { padding: 6px 0; font-size: 15px; font-weight: 650; }
+#card > p { margin: 0 0 12px; font-size: 13px; line-height: 1.7; color: var(--ink-soft); }
+.sign-list { list-style: none; margin: 0 0 12px; padding: 0; border-bottom: 1px solid var(--rule); }
+.workflow-checklist .sign-list li { padding: 12px 0; border-top: 1px solid var(--rule); }
+.sign-list h4 { margin: 0; font-size: 15px; line-height: 1.5; }
+.sign-list p { margin: 5px 0 0; font-size: 14px; line-height: 1.65; } .sign-list .muted { margin: 0; font-size: 13px; }
 .official-lists > p > a { display: inline-block; padding: 4px 6px; font-size: 14px; }
 .recall-lookup > a { display: block; padding: 6px 0; font-size: 15px; font-weight: 650; line-height: 1.5; }
 .recall-lookup summary { padding: 0; line-height: 1.6; } .recall-lookup details p { margin: 8px 0 0; font-size: 13px; color: var(--ink-soft); }
