@@ -356,7 +356,7 @@ test('the form for real cars is filled in with its own words, and its address ho
   // After a reading there is no table, and where nothing was read, only the version and the way are known. The owner is told what is left to add.
   const bare = formAddress(form, formFields(undefined, '', { version: '1', system: '', device: {} }));
   assert.deepEqual([bare.whole, Object.keys(Object.fromEntries(new URL(bare.address).searchParams))], [true, ['template', 'version', 'install']]);
-  for (const lang of langs) for (const point of lang === 'en' ? [/which adapter and which car it was, and how it went/, /public only after/] : [/どのアダプタと車だったか、どうだったかは、フォームに書き足して/, /公開されるのは、フォームを送信したあと/]) assert.match(words[lang].tell_note, point);
+  for (const lang of langs) for (const point of lang === 'en' ? [/takes this to GitHub.*no trouble codes and no values/, /which adapter and which car it was, and how it went/, /public only after/] : [/GitHubに渡り、.*故障コードや値は入りません/, /アダプタの名前、車種、試した結果は、フォームに書き足して/, /公開されるのは、フォームを送信したあと/]) assert.match(words[lang].tell_note, point);
   // A device that says strange things for long: the table stays here, and the address holds the rest.
   const strange = formAddress(form, fields('works'), 'ÿ'.repeat(900));
   assert.deepEqual([strange.whole, new URL(strange.address).searchParams.has('check'), new URL(strange.address).searchParams.get('version')], [false, false, '1.2.3 (abcdef0)']);

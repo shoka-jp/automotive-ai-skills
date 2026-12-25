@@ -120,11 +120,12 @@ try {
       assert.equal(await page.locator('#copied').inputValue(), report);
       assert.equal(await page.evaluate(() => dialogs), 0);
       assert.deepEqual(await form(page, '#tell-how'), { place, template, ...known }, 'also which kind of adapter it was');
-      // An old result says when it was read, and not when the page was loaded.
-      await page.evaluate(() => { const last = JSON.parse(sessionStorage.getItem('obd2-reader')); sessionStorage.setItem('obd2-reader', JSON.stringify({ ...last, at: new Date(2026, 0, 2, 3, 4).getTime() })); });
+      // An old result says when it was read, and not when the page was loaded, and names the version that has read it.
+      await page.evaluate(() => { const last = JSON.parse(sessionStorage.getItem('obd2-reader')); sessionStorage.setItem('obd2-reader', JSON.stringify({ ...last, at: new Date(2026, 0, 2, 3, 4).getTime(), version: '0.1.0 (0000000)' })); });
       await page.reload();
       await shown(page, 'result');
       assert.match(await text(page, 'result-car'), lang === 'ja' ? /1月2日 3:04/ : /Jan 2, 3:04/);
+      assert.equal((await form(page, '#tell-how')).version, '0.1.0 (0000000)');
       await page.goBack();
       await shown(page, 'question'); // a page that was loaded again asks again
       await page.goForward();

@@ -11,7 +11,7 @@ invalidates existing links or skill usage patterns.
 
 ### Fixed
 
-- Page that reads a car: after a reading, and when no adapter was chosen, the link to tell us how it went led to the form for feedback on this project. That one asks neither for the adapter nor for the car. The link now leads to obd2-mcp's form for real adapters and cars. The version, the browser, the kind of connection and whether all was read are filled in, and the page shows that before.
+- Page that reads a car: after a reading, and when no adapter was chosen, the link to tell us how it went led to the form for feedback on this project. That one asks neither for the adapter nor for the car. The link now leads to obd2-mcp's form for real adapters and cars. After a reading, the result, the version, the system and browser, the kind of connection if known and, with a cable, the number of its USB chip are filled in, and the page shows them. Where nothing was read, only the version and “In the browser” are.
 
 ## [1.8.0] - 2026-12-26
 
