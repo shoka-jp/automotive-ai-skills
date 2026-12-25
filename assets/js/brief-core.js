@@ -446,7 +446,7 @@ export function makeBrief(data, input, options = {}) {
   const today = options.today ?? localDate();
   const unknown = ja ? '未確認' : 'Unknown';
   const market = ({ Japan: ja ? '日本' : 'Japan', other: ja ? '日本以外（どの国か確認）' : 'Outside Japan (find out which country)' })[input.market] ?? unknown;
-  const skillPath = `skills/${workflow.skill}/${ja ? 'README.ja.html' : ''}`;
+  const skillPath = `skills/${workflow.skill}/${ja ? 'README.ja.html' : ''}`, guide = workflow.guide?.[lang];
   const year = clean(input.year, 4);
   const historyLabel = ja ? 'エンジン・変速機・走行距離・履歴' : 'Engine, transmission, mileage, history';
   const history = noteLines(input.context, 1000);
@@ -477,7 +477,7 @@ export function makeBrief(data, input, options = {}) {
     '', ja ? '## 今回の確認事項' : '## Questions for this visit',
     ja ? '相談時に使う質問です。点検結果や安全性の判定ではありません。' : 'Questions to discuss, not inspection findings or a safety assessment.',
     ...workflow.checks[lang].map((check, i) => `${i + 1}. ${check}`),
-    '', `${ja ? '詳しい確認手順' : 'Full workflow'}: ${SITE}${skillPath}`,
+    '', ...(guide ? [`${guide.title}: ${SITE}${guide.path}`] : []), `${ja ? '詳しい確認手順' : 'Full workflow'}: ${SITE}${skillPath}`,
   ];
   // Only somebody who has written something, or who asks about a symptom, can have told of a danger. Without one, an AI that was given
   // these sentences warned of dangers of its own, and they push points of the recalls out of a long text.
@@ -489,6 +489,9 @@ export function makeBrief(data, input, options = {}) {
     ja ? '確認済み／申告のみ／不明を分け、根拠URLと確認日を添えてください。資料の一致から故障、対象、完了を断定しないでください。' : 'Separate verified facts, reports, and unknowns; give source URLs and check dates. A matching reference does not establish a fault, eligibility, or completion.',
     ja ? '未確認の数値・費用・故障率を作らず、安全に関わる実作業は専門家へ引き継いでください。' + (told ? '相談に危険な症状があれば、整備工場までも運転せずレッカーを呼ぶよう、最初に伝えてください。煙・火・焦げたにおいがあるときや高速道路上では、全員が車から離れるのが先です。' : '')
       : 'Do not invent specifications, costs, or failure rates; defer safety-critical hands-on work to qualified professionals.' + (told ? ' If the user describes a dangerous symptom, first say not to drive, not even to a garage, but to call a tow truck. With smoke, fire or a burning smell, or on a motorway, everyone gets away from the car before that.' : ''),
+    // Somebody who buys or sells can have written about a contract that is signed already.
+    ...(guide && concern[0] ? [ja ? '契約やキャンセルの相談なら、書面に何と書いてあるかを尋ね、法律上どうなるかは判断しないでください。日本ですでに困っている人には、お金を払う前に消費者ホットライン188へ電話するよう伝えてください。'
+      : 'If the concern is about a contract or canceling it, ask what the paper says and do not judge what the law says. Tell somebody in Japan who is already in trouble to call the consumer hotline 188 before paying anything.'] : []),
     // In Japan the ministry's search goes by car, model code or date, not by chassis number. NHTSA in the USA has a lookup for the single car.
     ...(official ? [messages[lang]['no-vin-ai'], messages[lang]['official-ai']] : [messages[lang]['no-vin-ai-abroad']]),
     // Many people read the answer on a phone. Whoever wants more asks for it.

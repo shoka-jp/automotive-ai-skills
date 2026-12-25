@@ -8,6 +8,7 @@ import datetime
 import functools
 import io
 import json
+import re
 import sys
 import tempfile
 import unittest
@@ -287,6 +288,41 @@ class BothLanguages(unittest.TestCase):
         self.assertEqual([problem.split("'")[1] for problem in found], ['Sources checked: 2026-12-24', '出典確認日: 2026-12-24'])
 
 
+class BeforeYouSign(unittest.TestCase):
+    """docs/before-you-sign.md sends its reader to the Japanese page, to show a point there to the dealer."""
+    texts = {lang: (ROOT / f'docs/before-you-sign{suffix}.md').read_text(encoding='utf-8') for lang, suffix in (('en', ''), ('ja', '.ja'))}
+    points = {lang: [re.findall(r'^\d+\. (.*)', part, re.M) for part in text.split('\n## ')[1:]] for lang, text in texts.items()}
+
+    def test_both_languages_have_the_same_points_and_facts(self):
+        self.assertEqual(*(validate_repo.shared_facts(text, lang) for lang, text in self.texts.items()))
+        self.assertEqual(*([len(part) for part in parts] for parts in self.points.values()))
+
+    def test_the_same_number_is_the_same_question(self):
+        for part, words in enumerate((
+                (('have to pay', '支払い'), ('cancel', 'やめる'), ('deposit', '申込金'), ('repairs', '直し'), ('warranty', '保証'), ('mileage', '走行距離'), ('papers', '書類'), ('promised', '約束')),
+                (('contract', '契約'), ('cancel', 'やめる'), ('price', '値段'), ('money', 'お金'), ('registers', '名義変更')))):
+            for i, lang in enumerate(('en', 'ja')):
+                self.assertEqual(len(self.points[lang][part]), len(words))
+                for pair, point in zip(words, self.points[lang][part]):
+                    self.assertIn(pair[i], point.split('<br>')[0])
+
+    def test_each_point_is_a_question_with_a_sentence_for_the_paper(self):
+        # One minute is enough for the list of the buyer, and both lists fit on one and a half screens of a phone.
+        for lang, form, longest in (('en', r'\*\*[^*]+\?\*\*<br>On paper: .+', 160), ('ja', r'\*\*[^*]+。\*\*<br>書面：.+', 80)):
+            for part in self.points[lang][:2]:
+                self.assertTrue(part)
+                for point in part:
+                    self.assertRegex(point, f'^{form}$')
+                    self.assertLessEqual(len(point), longest, point)
+
+    def test_the_law_is_left_to_those_who_know_it(self):
+        for lang, words in (('en', ('not legal advice', '[188](tel:188)')), ('ja', ('法律の助言ではありません', '[188](tel:188)'))):
+            for word in words:
+                self.assertIn(word, self.texts[lang])
+        for lang, text in self.texts.items():  # the law is named once: this is no advice about it
+            self.assertEqual(len(re.findall(r'(?i)\blaws?\b|legal|cooling.off|法律|法令|民法|契約法|クーリング', text)), 1, lang)
+
+
 class Mistakes(unittest.TestCase):
     """CI asks contributors to run the builder, so a mistake in the data is one sentence that names the place."""
     key = 'honda-fit-gk-gp-fuel-pump'
@@ -306,6 +342,7 @@ class Mistakes(unittest.TestCase):
         for name, change, message in (
                 (workflow, lambda row: row.update(skill='no-such-skill'), 'buy: skills/no-such-skill/README.md does not exist'),
                 (workflow, lambda row: row['checks']['ja'].pop(), 'buy: needs as many questions in Japanese as in English'),
+                (workflow, lambda row: row.update(guide='docs/no-such-guide'), 'buy: docs/no-such-guide.md does not exist'),
                 (entry, lambda row: row['source_urls'].append('https://example.com/x'), self.key + r'\.md: missing source https://example\.com/x'),
                 (entry, lambda row: row.update(make='Honda / Toyota'), self.key + r'\.md: the heading does not name Toyota'),
                 (entry, lambda row: row.update(evidence_type='rumour'), self.key + ': evidence_type is one of recall, improvement_measure, .*'),

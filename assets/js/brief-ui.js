@@ -364,6 +364,9 @@ function generate({ instantly = false } = {}) {
     $('output').value = current.question; // a message for a free AI app; the saved file has everything
     updateChecklist();
     $('workflow-checks').replaceChildren(...current.workflow.checks[lang].map(check => element('li', check)));
+    const guide = current.workflow.guide?.[lang];
+    $('guide-link').hidden = !guide;
+    if (guide) { $('guide-link').textContent = guide.title + ' →'; $('guide-link').href = '../' + guide.path; }
     $('workflow-link').href = `../skills/${current.workflow.skill}/${ja ? 'README.ja.html' : ''}`;
     $('result-title').textContent = current.profile?.label[lang] ?? (values.vehicleName.trim() || t('Your checklist', 'チェックリスト'));
     $('result-task').textContent = current.workflow.label[lang];

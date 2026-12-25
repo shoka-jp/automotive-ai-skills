@@ -21,6 +21,7 @@ The Used Car Inspector helps you avoid buying someone else's problem. It generat
 - Assess whether a listed price is reasonable given condition, mileage, and market
 - Turn inspection findings into negotiation points with realistic repair cost estimates
 - Provide question lists to ask private sellers and dealers, and explain evasive-answer red flags
+- Go through the order form or contract before you sign: [what to get in writing](../../docs/before-you-sign.md), from the total price and the cancellation fee to every spoken promise
 - Explain title statuses (clean, salvage, rebuilt, lien) and their implications
 - Advise when a professional pre-purchase inspection (PPI) is essential and what to ask the shop to check
 
@@ -68,7 +69,8 @@ For model-specific checks, follow [reference routing](../../docs/model-reference
 3. **During inspection:** work through the checklist and note everything — take photos of anything questionable. If you can plug in an OBD-II reader (with the seller's permission), read codes and readiness only; do not clear anything. With [obd2-mcp](https://github.com/shoka-jp/obd2-mcp/blob/main/docs/used-car-check.md) v0.6.0 or later, its `used_car_check` prompt guides this scan and also reads permanent trouble codes, which survive a code clear or a battery disconnect until the car confirms the repair. From v0.6.1 it also reads, if the car supports it, how many warm-ups and kilometres have passed since codes were last cleared: small numbers suggest a recent clear, a reason to ask the seller rather than proof. From v0.8.0 it reads again after the test drive and compares the two readings, so a code that appears during the drive stands out.
 4. **After the viewing:** report findings and ask for a risk assessment: buy, negotiate, PPI first, or walk away.
 5. **Before money changes hands:** verify title, VIN match, and history report; get a professional PPI for anything expensive or complex.
-6. **After purchase:** hand off to the [Vehicle Maintenance Planner](../vehicle-maintenance-planner/) for a catch-up service plan.
+6. **Before you sign or pay a deposit:** go through [what to get in writing](https://shoka-jp.github.io/automotive-ai-skills/docs/before-you-sign.html): total price, when the contract begins, the cancellation fee as a sum, deposit, repairs, warranty, accident history and mileage, handover, and every spoken promise. The assistant offers this list before you sign and asks what the paper says about canceling. It does not judge what the law says. If there is trouble already, keep the papers and messages; in Japan, call the consumer hotline 188 before you pay more.
+7. **After purchase:** hand off to the [Vehicle Maintenance Planner](../vehicle-maintenance-planner/) for a catch-up service plan.
 
 ## Limitations
 
