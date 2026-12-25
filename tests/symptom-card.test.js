@@ -74,6 +74,7 @@ test('every word is there in both languages, and eight questions are asked, the 
     assert.equal(new Set(options.map(option => option.id)).size, options.length, id);
     for (const lang of LANGS) assert.equal(new Set(options.map(option => option[lang])).size, options.length, `${id}, ${lang}: no answer twice`);
   }
+  for (const step of words.steps.filter(step => step.parts)) { const ids = step.parts.flatMap(part => part.options.map(option => option.id)); assert.equal(new Set(ids).size, ids.length, `${step.id}: an id twice`); }
   // A question that waits for an answer waits for one that its own step has.
   for (const step of words.steps) for (const { needs } of [...step.parts || [], step.own || {}]) for (const id of needs || []) assert.ok(step.parts[0].options.some(option => option.id === id), id);
   // When the work was done, and what it was, is asked after each of them.
@@ -100,6 +101,19 @@ test('whoever taps something dangerous reads first: do not drive there, call', (
     }
   }
   assert.match(text({ picked: { strange: ['brakes', 'fuel'], light: ['battery', 'oil'], when: ['braking'] } }), /^工場まで運転しないで、電話してください。（ブレーキ、ガソリンのにおい、赤い警告灯）\n/, 'each reason once');
+});
+
+test('whoever writes it instead of tapping it is warned, too', () => {
+  const written = text => makeCard(words, { typed: { strange: text } }).danger?.ja.match(/（(.*)）/)[1];
+  for (const [text, why] of [['ブレーキを踏むとキーキー鳴る', 'ブレーキ'], ['ﾌﾞﾚｰｷが甘い', 'ブレーキ'], ['Squeaks when I BRAKE', 'ブレーキ'], ['ハンドルが重い', 'ハンドル'], ['煙が出た', '煙・焦げたにおい'], ['車内がガソリンくさい', 'ガソリンのにおい'],
+    ['it smells of fuel', 'ガソリンのにおい'], ['overheats on hills', 'オーバーヒート'], ['a red light came on, now it is flashing', '赤い警告灯、点滅する警告灯'], ['信号でエンスト', 'エンスト']]) assert.equal(written(text), why, text);
+  assert.match(makeCard(words, { typed: { guess: 'brake pads' } }).danger.ja, /（ブレーキ）$/);
+  // Everyday words that sound alike are no alarm.
+  for (const text of ['ガソリンを入れたあと', '燃費が悪い', 'fuel gauge does not move', '左の前からカタカタ', '赤い車です', 'rattles on bumps']) assert.equal(written(text), undefined, text);
+  // Whatever may be going on right now needs more than a call.
+  assert.deepEqual([['煙'], ['ガソリン臭い'], ['ブレーキ']].map(([text]) => makeCard(words, { typed: { strange: text } }).now), [true, true, false]);
+  assert.deepEqual(parts.flatMap(part => part.options.filter(option => option.now).map(option => option.id)), ['smoke', 'fuel']);
+  for (const { danger, words: list } of parts.flatMap(part => part.options)) assert.ok(!list || danger && list.every(word => word === word.toLowerCase()), 'words are compared in small letters');
 });
 
 test('the words about a danger are those of the other pages', () => {

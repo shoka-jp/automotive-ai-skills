@@ -23,7 +23,7 @@ const quoted = text => `「${text.replaceAll('「', '『').replaceAll('」', '�
 const isCode = text => /^[\w\s./-]*\d[\w\s./-]*$/.test(text);
 
 /**
- * The card for these answers: { danger, title, lines: [{ id, name, text }], typed, empty }. Each text is { ja, en }, or null if there is none.
+ * The card for these answers: { danger, now, title, lines: [{ id, name, text }], typed, empty }. Each text is { ja, en }, or null if there is none.
  * picked: { question: [ids of the answers] }; typed: { question: words }; car: { ja, en }, if it was chosen from the list; day: YYYY-MM-DD.
  */
 export function makeCard(words, { picked = {}, typed = {}, car = null, day = '' } = {}) {
@@ -47,9 +47,12 @@ export function makeCard(words, { picked = {}, typed = {}, car = null, day = '' 
   const lines = ORDER.map(id => ({ id, name: words.steps.find(step => step.id === id).name, text: text(id) || (id === 'ask' ? null : words.card.unknown) })).filter(line => line.text);
   if (own.guess) lines.push({ id: 'guess', name: words.guess.name, text: both(() => quote(own.guess)) });
 
-  const dangers = all.filter(answer => answer.danger);
+  // Whoever writes of the brakes instead of tapping them drives there with a neat card all the same. A word too many costs only a call.
+  const written = `${own.strange || ''} ${own.guess || ''}`.normalize('NFKC').toLowerCase();
+  const dangers = asked.flatMap(step => step.parts.flatMap(part => part.options)).filter(option => option.danger && (all.includes(option) || option.words?.some(word => written.includes(word))));
   return {
     danger: dangers.length ? both(lang => brackets(lang, words.card.danger[lang], [...new Set(dangers.map(answer => answer.danger[lang]))].join(lang === 'ja' ? '、' : ', '))) : null,
+    now: dangers.some(answer => answer.now),
     title: both(lang => brackets(lang, words.card.title[lang], day && words.card.day[lang].replace('DAY', lang === 'ja' ? day.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, '$1年$2月$3日') : day))),
     lines,
     typed: marks ? words.card.typed : null,

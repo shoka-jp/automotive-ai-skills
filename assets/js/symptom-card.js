@@ -43,7 +43,7 @@ function start({ makeCard, cardText }) {
 
   /** The warning at the upper edge of the screen. It is written anew only when it changes, because it is read out each time. True when it has just come. */
   function warn() {
-    const state = !card.danger ? '' : form.querySelector('[value=smoke]:checked, [value=fuel]:checked') ? 'now' : 'call', bar = $('danger');
+    const state = !card.danger ? '' : card.now ? 'now' : 'call', bar = $('danger');
     if ((bar.dataset.state || '') === state) return false;
     bar.dataset.state = state;
     bar.replaceChildren(...(state ? [$('danger-text').content.cloneNode(true)] : []));

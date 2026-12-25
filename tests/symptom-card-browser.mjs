@@ -16,7 +16,8 @@ const server = createServer(async (req, res) => {
   try {
     const path = resolve(root, decodeURIComponent(new URL(req.url, 'http://local').pathname).replace(/^\/automotive-ai-skills\//, ''));
     if (!path.startsWith(root + '/')) { res.writeHead(403).end(); return; }
-    res.writeHead(200, { 'Content-Type': `${types[extname(path)] || 'application/octet-stream'}; charset=utf-8` }).end(await readFile(path));
+    const file = await readFile(path); // before the answer begins: it can be missing
+    res.writeHead(200, { 'Content-Type': `${types[extname(path)] || 'application/octet-stream'}; charset=utf-8` }).end(file);
   } catch { res.writeHead(404).end(); }
 });
 await new Promise(done => server.listen(0, '127.0.0.1', done));
@@ -34,9 +35,12 @@ const EXAMPLES = {
   light: { car: 'dayz-b43w', code: '2020', taps: ['light battery', 'since yesterday', 'often always', 'work none', 'ask safe', 'ask recall'] },
 };
 
-/** A small phone with the page, without `isMobile`: that would print as wide as the phone, too. `asked` holds every address that the page asks for, `errors` every fault of the scripts. */
+/**
+ * A small phone with the page. Without `isMobile`, because that would print as wide as the phone, and with less motion, because a tap on a page that
+ * still moves hits what comes by. `asked` holds every address that the page asks for, `errors` every fault of the scripts.
+ */
 async function visit(lang, { prepare, ready = true, until = 'load', ...options } = {}) {
-  const context = await browser.newContext({ viewport: { width: 360, height: 640 }, hasTouch: true, permissions: ['clipboard-read', 'clipboard-write'], ...options });
+  const context = await browser.newContext({ viewport: { width: 360, height: 640 }, hasTouch: true, reducedMotion: 'reduce', permissions: ['clipboard-read', 'clipboard-write'], ...options });
   const page = await context.newPage(), asked = [], errors = [];
   page.on('request', request => asked.push(request.url()));
   page.on('pageerror', error => errors.push(error.message));
@@ -51,12 +55,19 @@ const tap = async (page, ...names) => { for (const name of names) await answer(p
 const fill = async (page, { car, code, taps }) => { await tap(page, ...taps); await page.selectOption('[name=car]', car); await page.fill('[name=own-code]', code); };
 const box = (page, selector) => page.locator(selector).first().boundingBox().then(({ y, height }) => ({ top: y, end: y + height }));
 const jump = (page, top) => page.evaluate(top => scrollTo({ top, behavior: 'instant' }), top);
-// site.css scrolls smoothly. The next step comes when the page stands still, as with a person.
+/** The next step comes when the page stands still, as with a person. */
 const still = page => page.evaluate(() => new Promise(done => { let last = -1, same = 0; const look = () => { same = scrollY === last ? same + 1 : 0; last = scrollY; if (same > 5) done(); else requestAnimationFrame(look); }; look(); }));
 const href = link => link.getAttribute('href').then(decodeURI);
 const plain = text => text.replace(/\s+/g, ' ').trim();
 const fits = page => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
-const stored = page => page.evaluate(() => [Object.keys(sessionStorage), Object.keys(localStorage), document.cookie, location.search + location.hash]);
+/** Whatever has to fit fits with the font of this machine and with a wide one, because every phone has its own. */
+async function withFonts(page, check) {
+  await check('its own font');
+  const wide = await page.addStyleTag({ content: '* { font-family: "DejaVu Sans", Verdana, sans-serif !important; }' });
+  await check('a wide font');
+  await wide.evaluate(node => node.remove());
+}
+const stored = page => page.evaluate(() => [Object.keys(sessionStorage), Object.keys(localStorage), document.cookie, location.search + location.hash.replace(/^#card$/, '')]);
 /** What stands on paper. The PDF is made by the browser itself; its pages are counted. */
 const sheets = async page => (await page.pdf({ format: 'A4', margin: { top: '12mm', bottom: '12mm', left: '12mm', right: '12mm' } })).toString('latin1').match(/\/Type\s*\/Page\b/g).length;
 const onPaper = async page => { await page.emulateMedia({ media: 'print' }); const seen = await page.locator('#card, #paper, #danger, #steps, .actions, .shell-header').evaluateAll(list => list.filter(node => node.getClientRects().length).map(node => node.id || node.className)); await page.emulateMedia({ media: null }); return seen; };
@@ -72,35 +83,39 @@ const contrast = (page, selector, edge = false) => page.locator(selector).first(
 try {
   await mkdir('browser-artifacts', { recursive: true });
   for (const lang of ['ja', 'en']) {
-    { // The first screen of a small phone: what this is, and the first answers to tap. Other fonts than ours need up to 60 px more.
+    { // The first screen of a small phone: what this is, and the first answers to tap.
       const { context, page, asked, errors } = await visit(lang);
       await page.screenshot({ path: `browser-artifacts/symptom-start-${lang}.png` });
-      for (const selector of ['h1', '.lead', '.jumps', '.question legend', '.answers label:nth-child(4)']) {
-        const { end } = await box(page, selector);
-        assert.ok(end <= 640 - 60, `${lang}: ${selector} ends at ${end} px`);
-      }
+      await withFonts(page, async font => {
+        const { end } = await box(page, '.answers label:nth-child(4)');
+        assert.ok(end <= 640, `${lang}: the first four answers end at ${end} px with ${font}`);
+      });
       assert.equal(await page.locator('.question').count(), 8);
       assert.deepEqual(await page.locator('#danger').evaluate(node => [node.textContent, node.getAttribute('role'), node.offsetHeight]), ['', 'alert', 0]);
       // Before anything is tapped there is no card, and what is printed is the empty form.
-      assert.deepEqual([await page.locator('#card').isVisible(), await page.locator('#empty').isVisible(), await page.locator('#copy').isVisible()], [false, true, false]);
+      assert.deepEqual([await page.locator('#lines').isVisible(), await page.locator('#empty').isVisible(), await page.locator('#copy').isVisible()], [false, true, false]);
+      await page.locator('.jumps a').tap();
+      await still(page);
+      assert.ok((await box(page, '#empty')).end <= 640, 'the way to the card is no dead end');
       assert.deepEqual(await onPaper(page), ['paper']);
-      assert.equal(await sheets(page), 1, `${lang}: the empty form is one sheet`);
+      await withFonts(page, async font => assert.equal(await sheets(page), 1, `${lang}: the empty form is one sheet with ${font}`));
       assert.deepEqual(await stored(page), [[], [], '', '']);
       // On paper there is a box for every answer, a star where the page would warn, and what a star means stands above them.
       const marks = await page.locator('#paper').evaluate(node => ({ boxes: node.querySelectorAll('li > i').length, stars: [...node.querySelectorAll('li')].filter(li => li.textContent.includes('★')).length, lines: node.querySelectorAll('.line > i').length, star: node.querySelector('.star').textContent }));
       const answers = await page.locator('#words').evaluate(node => JSON.parse(node.textContent).steps.flatMap(step => (step.parts || []).flatMap(part => part.options)).filter(option => !option.unknown));
-      assert.deepEqual([marks.boxes, marks.stars, marks.lines], [answers.length, answers.filter(option => option.danger).length, 5]);
+      assert.deepEqual([marks.boxes, marks.stars, marks.lines], [answers.length, answers.filter(option => option.danger).length, 6]);
       assert.ok(marks.stars === 13 && marks.star.includes('★に印をつけたら、工場まで運転しないで、電話してください。'));
 
       // Everything that one presses is large enough for a thumb and has a name; the questions that wait for an answer are open here.
       await tap(page, 'strange noise', 'strange start', 'work other');
       await page.selectOption('[name=car]', 'other');
-      const small = await page.locator('#steps :is(label, select, input[type=text]), .jumps > *, #result :is(button, summary), #danger a').evaluateAll(list => list.filter(node => node.getClientRects().length && !node.matches('.field')).map(node => [node.textContent.trim().slice(0, 20), node.getBoundingClientRect()]).filter(([, { width, height }]) => width < 44 || height < 44).map(([name, { width, height }]) => `${name}: ${width} x ${height}`));
+      const small = await page.locator('#steps :is(label, select, input[type=text]), .jumps > *, #result :is(button, summary, a), #danger a, .foot a').evaluateAll(list => list.filter(node => node.getClientRects().length && !node.matches('.field')).map(node => [node.textContent.trim().slice(0, 20), node.getBoundingClientRect()]).filter(([, { width, height }]) => width < 44 || height < 44).map(([name, { width, height }]) => `${name}: ${width} x ${height}`));
       assert.deepEqual(small, []);
       const names = await page.locator('#steps').evaluate(form => [...form.elements].filter(field => !field.matches('fieldset')).map(field => field.labels[0]?.textContent.trim()));
       assert.ok(names.length > 70 && names.every(Boolean), 'every field has a name');
-      for (const name of lang === 'ja' ? ['何がおかしいですか', 'どんな音ですか', 'いつからですか'] : ['What is strange?', 'What kind of noise?', 'Since when?']) assert.equal(await page.getByRole('group', { name }).count(), 1, `a screen reader names the question ${name}`);
+      for (const name of lang === 'ja' ? ['どんな症状ですか', 'どんな音ですか', 'いつからですか'] : ['What is strange?', 'What kind of noise?', 'Since when?']) assert.equal(await page.getByRole('group', { name }).count(), 1, `a screen reader names the question ${name}`);
       assert.equal(await page.getByRole('checkbox', { name: lang === 'ja' ? 'ブレーキの異常' : 'Brakes feel wrong', exact: true }).count(), 1);
+      assert.deepEqual(await page.locator('[aria-describedby]').evaluateAll(list => list.map(node => document.getElementById(node.getAttribute('aria-describedby')).textContent.length > 20)), [true, true]);
       assert.equal(await page.getByRole('radio', { name: lang === 'ja' ? '昨日から' : 'Yesterday', exact: true }).count(), 1);
       assert.ok(await fits(page));
       assert.equal(await page.locator('#card').evaluate(node => node.translate), false, 'a browser that translates the page leaves the Japanese for the workshop alone');
@@ -161,6 +176,16 @@ try {
         assert.equal(await page.locator('#danger').textContent(), '', `${danger} was a slip`);
         assert.equal(await page.locator('#alarm').isVisible(), false);
       }
+      // Somebody writes it instead of tapping it: the warning comes while they write, and the field stays where it is.
+      const field = page.locator('[name=own-strange]');
+      await field.scrollIntoViewIfNeeded();
+      await still(page);
+      const { y } = await field.boundingBox();
+      await field.fill(lang === 'ja' ? 'ブレーキを踏むと鳴る' : 'squeaks when I brake');
+      assert.equal(await page.locator('#danger strong').textContent(), DANGER[lang]);
+      assert.ok(Math.abs((await field.boundingBox()).y - y) <= 1);
+      await field.fill('');
+      assert.equal(await page.locator('#danger').textContent(), '');
       // A second danger does not have it read out again. It goes away where the card says the same.
       await tap(page, 'strange brakes');
       await page.evaluate(() => { window.read = 0; new MutationObserver(() => { window.read += 1; }).observe(document.getElementById('danger'), { childList: true, subtree: true }); });
@@ -186,12 +211,14 @@ try {
         await jump(page, 0);
         await page.locator('.jumps a').tap();
         await still(page);
-        const { top, end } = await box(page, '#card');
-        // With the English below each line the card is longer, and the warning is one line more.
-        assert.ok(top >= 0 && end <= (lang === 'ja' ? 640 - 60 : 640), `${lang}: ${name} goes from ${top} to ${end} px`);
+        assert.equal(await page.locator('#empty').isVisible(), false);
         await page.screenshot({ path: `browser-artifacts/symptom-card-${name}-${lang}.png` });
+        await withFonts(page, async font => {
+          const { top, end } = await box(page, '#card');
+          assert.ok(top >= 0 && end - top + 8 <= 640, `${lang}: the card ${name} is ${end - top} px high with ${font}`);
+          assert.equal(await sheets(page), 1, `${lang}: ${name} with ${font}`);
+        });
         assert.deepEqual(await onPaper(page), ['card']);
-        assert.equal(await sheets(page), 1, name);
         // Its text and the lines on the screen are the same.
         const text = (await page.locator('#copied').inputValue()).split('\n').filter(line => !line.startsWith(site));
         assert.equal(text.length, (lang === 'ja' ? 1 : 2) * (await page.locator('#card dl > div').count() + 1 + (name === 'mondays') + (name !== 'mondays')));
@@ -235,13 +262,13 @@ try {
       assert.deepEqual(await onPaper(page), ['card']);
       page.once('dialog', dialog => dialog.dismiss());
       await page.locator('#clear').click();
-      assert.equal(await page.locator('#card').isVisible(), true, 'thought better of it');
+      assert.equal(await page.locator('#lines').isVisible(), true, 'thought better of it');
       page.once('dialog', dialog => dialog.accept());
       await page.locator('#clear').click();
-      assert.deepEqual([await page.locator('#card').isVisible(), await page.locator('#danger').textContent(), await page.locator('#steps :checked:not(option)').count(), await page.locator('[name=own-strange]').inputValue(), (await stored(page))[0]], [false, '', 0, '', []]);
+      assert.deepEqual([await page.locator('#lines').isVisible(), await page.locator('#danger').textContent(), await page.locator('#steps :checked:not(option)').count(), await page.locator('[name=own-strange]').inputValue(), (await stored(page))[0]], [false, '', 0, '', []]);
       await page.reload();
       await page.locator('html.ready').waitFor();
-      assert.equal(await page.locator('#card').isVisible(), false);
+      assert.equal(await page.locator('#lines').isVisible(), false);
       assert.deepEqual(errors, []);
       await context.close();
     }
@@ -269,7 +296,7 @@ try {
     { // Without JavaScript, or when a script does not come: the form with every question as text, and nothing that cannot be used.
       const { context, page } = await visit(lang, { javaScriptEnabled: false, ready: false });
       assert.deepEqual([await page.locator('#steps').isVisible(), await page.locator('#result').isVisible(), await page.locator('main button:visible').count(), await page.locator('#paper .block').count()], [false, false, 0, 10]);
-      assert.ok((await box(page, '#paper .note')).end <= 640 - 60, 'the reason stands on the first screen');
+      assert.ok((await box(page, '#paper .note')).end <= 640, 'the reason stands on the first screen');
       assert.equal(await href(page.locator('.star a')), CALLS[lang]);
       assert.ok(await fits(page));
       assert.equal(await sheets(page), 1);
@@ -281,24 +308,25 @@ try {
         assert.equal(await own.page.locator('#steps').isVisible(), false, file);
         await own.context.close();
       }
-      // A connection so slow that nothing comes at all: after ten seconds.
-      const slow = await visit(lang, { ready: false, until: 'commit', prepare: page => page.route('**/symptom-card.js*', () => {}) });
+      // A very slow connection: the form comes after ten seconds. If the script comes after all, whatever was tapped before stands on the card.
+      let arrive;
+      const slow = await visit(lang, { ready: false, until: 'commit', prepare: page => page.route('**/symptom-card.js*', route => { arrive = () => route.continue(); }) });
       await slow.page.locator('footer').waitFor();
       assert.equal((await slow.page.locator('#paper').boundingBox()).height, 0);
       await slow.page.evaluate(() => { for (const waiting of document.getAnimations()) waiting.finish(); });
       assert.ok((await slow.page.locator('#paper').boundingBox()).height > 500);
+      await tap(slow.page, 'strange brakes');
+      await arrive();
+      await slow.page.locator('html.ready').waitFor();
+      assert.deepEqual([await slow.page.locator('#paper').isVisible(), (await slow.page.locator('#copied').inputValue()).startsWith(DANGER.ja), await slow.page.locator('#danger strong').textContent()], [false, true, DANGER[lang]]);
       await slow.context.close();
     }
     { // Text at 200 % leaves 180 px of a phone. A font that is wider than ours, the longest answers, forced colours, a keyboard.
       const { context, page } = await visit(lang, { viewport: { width: 180, height: 422 } });
-      const wide = '* { font-family: "DejaVu Sans", Verdana, sans-serif !important; }';
       const everywhere = async name => {
         for (const width of [180, 360]) {
           await page.setViewportSize({ width, height: 422 });
-          assert.ok(await fits(page), `${name} at ${width} px`);
-          const style = await page.addStyleTag({ content: wide });
-          assert.ok(await fits(page), `${name} at ${width} px with a wide font`);
-          await style.evaluate(node => node.remove());
+          await withFonts(page, async font => assert.ok(await fits(page), `${name} at ${width} px with ${font}`));
         }
         await page.setViewportSize({ width: 180, height: 422 });
       };
