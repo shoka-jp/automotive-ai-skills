@@ -297,6 +297,15 @@ class BeforeYouSign(unittest.TestCase):
         self.assertEqual(*(validate_repo.shared_facts(text, lang) for lang, text in self.texts.items()))
         self.assertEqual(*([len(part) for part in parts] for parts in self.points.values()))
 
+    def test_the_same_number_is_the_same_question(self):
+        for part, words in enumerate((
+                (('have to pay', '支払い'), ('cancel', 'やめる'), ('deposit', '申込金'), ('repairs', '直し'), ('warranty', '保証'), ('mileage', '走行距離'), ('papers', '書類'), ('promised', '約束')),
+                (('contract', '契約'), ('cancel', 'やめる'), ('price', '値段'), ('money', 'お金'), ('registers', '名義変更')))):
+            for i, lang in enumerate(('en', 'ja')):
+                self.assertEqual(len(self.points[lang][part]), len(words))
+                for pair, point in zip(words, self.points[lang][part]):
+                    self.assertIn(pair[i], point.split('<br>')[0])
+
     def test_each_point_is_a_question_with_a_sentence_for_the_paper(self):
         # One minute is enough for the list of the buyer, and both lists fit on one and a half screens of a phone.
         for lang, form, longest in (('en', r'\*\*[^*]+\?\*\*<br>On paper: .+', 160), ('ja', r'\*\*[^*]+。\*\*<br>書面：.+', 80)):
@@ -310,7 +319,8 @@ class BeforeYouSign(unittest.TestCase):
         for lang, words in (('en', ('not legal advice', '[188](tel:188)')), ('ja', ('法律の助言ではありません', '[188](tel:188)'))):
             for word in words:
                 self.assertIn(word, self.texts[lang])
-        self.assertNotRegex(''.join(self.texts.values()), r'(?i)cooling.off|クーリング|民法|契約法')
+        for lang, text in self.texts.items():  # the law is named once: this is no advice about it
+            self.assertEqual(len(re.findall(r'(?i)\blaws?\b|legal|cooling.off|法律|法令|民法|契約法|クーリング', text)), 1, lang)
 
 
 class Mistakes(unittest.TestCase):
