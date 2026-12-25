@@ -1,8 +1,8 @@
 {
   "about": "Made by scripts/copy_obd2_mcp.py from https://github.com/shoka-jp/obd2-mcp (MIT License). Do not edit.",
   "version": "0.10.0",
-  "commit": "87b7608f2074b8b377e8dbee88013ebc20629249",
-  "folder": "0.10.0-87b7608",
+  "commit": "d07ad835f346470adb7c3d26240c139dc85a6982",
+  "folder": "0.10.0-d07ad83",
   "files": {
     "adapter-note.js": "f955611b4470a62815680d0ebad952ddedfc57eac76cf0e8bc2a2eceb5119cde",
     "ble-layouts.js": "b29bfb5b240fd3823ee54bd6e86ea66374cf2e825d3e6a5bf1f3ca2ee6f7d8b5",
@@ -22,7 +22,7 @@
     "read-car.js": "2a2ea016fce7052ecbc9b688ddc9313d23decaed57724a726f7d8f9aecca475a",
     "readings.js": "fe1b1bc1b95d68f8b2cb0b8ffe86e8c3a9de395e7570508e5f2612ed0da0743a",
     "recording.js": "99525d461a2b5ac1e33b82d856cb890fbdebb65cc1b3e036b6b40d62b15e5ee9",
-    "report-text.js": "23f40c584f206a22db079be85190f6458cb3feb2d6e6b48f05b29a41d6cccca3",
+    "report-text.js": "382593a634a9ea67fc372b5dae0083777b9960176919081f1d71de1e37a5e687",
     "sensors.js": "d647ef3d068b565790ac7e9a9c5decbc735c7ecec021f6c1e2b20b2bf2b3fe41",
     "stream.js": "56c4b01e37ce19b01a07aee45d074e0535fd1018984012785ad14be77d98762a",
     "supported-pids.js": "2dfacaf7fea642182ac25b159205650c6d0038733f1066b9bb8ca1e08d890280",
@@ -34,5 +34,5 @@
     "LICENSE.txt": "8ac17a8065fc05213f46911c320e102d9d0b2a54fad9946773b26c08510ca138"
   },
   "fakes": "da2ce1109659d43d65cbd69664695bea9625c0bf05bc4905f1fb990039df64e5",
-  "form": "5017571c405f77141429ba91930afc9c4c842ace831c71f4585509c5dee5a4bd"
+  "form": "960ae61adcfb75d46331844d68491182029e047bf28f4a449a2c4c68beb37076"
 }
