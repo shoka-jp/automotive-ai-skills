@@ -156,8 +156,12 @@ const plain = words => String(words ?? '').normalize('NFKC').trim().toLowerCase(
 // A pattern for words of a name. A space, hyphen or dot stands for any or none of them: "NBOX", "Mitsubishi-Fuso", 三菱 ふそう.
 const spelled = words => plain(words).split(/[\s・-]+/).map(part => part.replace(/[^\p{L}\p{N}]/gu, '\\$&')).join('[\\s・-]*');
 
-// Typed names of cars with nothing but a battery. An e-POWER, a PHEV or an e:HEV has an engine, and none of the reviewed cars is electric.
-const ELECTRIC = /リーフ|サクラ|アリア|ミーブ|ソルテラ|テスラ|電気自動車|(?:^|[^a-z])(?:leaf|sakura|ariya|i-?miev|solterra|tesla|bz4x|electric|b?ev|n-(?:van|one) ?e:?)(?![a-z])/;
+// Typed names of cars with nothing but a battery. An e-POWER, a PHEV, an e:HEV or Mazda's Rotary-EV has an engine, and none of the reviewed
+// cars is electric. クローバーリーフ is an Alfa Romeo. A name that is missing here gets the questions for every car.
+const ELECTRIC = /(?:^|[^ー])リーフ|サクラ|さくら|アリア|ミーブ|miev|ソルテラ|テスラ|モデル ?[3ysx](?![a-z\d])|アイオニック|電気自動車|(?:honda|ホンダ)[\s・-]*e(?![a-z:])|(?:^|[^a-z])(?:leaf|sakura|ariya|solterra|tesla|model ?[3ysx](?!\d)|ioniq|byd|bz4x|e-?nv200|electric|b?ev|n[\s-]?(?:van|one)[\s-]?e:?)(?![a-z])/;
+const WITH_ENGINE = /ハイブリッド|hybrid|(?:^|[^a-z])[pm]?hev|phv|rotary|ロータリー|r-ev|シーライオン ?6|sealion ?6/;
+/** Whether the typed name is one of these. */
+export const isElectric = input => ELECTRIC.test(typedName(input)) && !WITH_ENGINE.test(typedName(input));
 
 // The maker with which a vehicle name starts, or null, and the rest of the name. A typed name can have the year in front ("2018
 // Toyota Prius", "平成30年式 トヨタ プリウス"), and Japanese needs no space after the maker. The longest spelling wins: 三菱ふそう
@@ -456,7 +460,7 @@ export function makeBrief(data, input, options = {}) {
   const skillPath = `skills/${workflow.skill}/${ja ? 'README.ja.html' : ''}`, abroad = input.market === 'other';
   // These two guides are for Japan: one has the phone numbers, the other the questions to show at a workshop there.
   const guide = abroad && ['symptom', 'estimate'].includes(workflow.id) ? undefined : workflow.guide?.[lang];
-  const checks = [...workflow.checks[lang], ...(!result.profile && ELECTRIC.test(typedName(input)) ? workflow.electric?.[lang] ?? [] : [])];
+  const checks = [...workflow.checks[lang], ...(!result.profile && isElectric(input) ? workflow.electric?.[lang] ?? [] : [])];
   const year = clean(input.year, 4);
   const historyLabel = ja ? 'エンジン・変速機・走行距離・履歴' : 'Engine, transmission, mileage, history';
   const history = noteLines(input.context, 1000);

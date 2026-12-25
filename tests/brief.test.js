@@ -259,8 +259,10 @@ test('a goal has the guide that fits, at the right place: what to get in writing
   assert.deepEqual(Object.values(data.workflows.find(({ id }) => id === 'sell').guide).map(({ title }) => title), ['Selling to a dealer', '店に車を売るとき']);
 });
 test('who buys an electric car is told to ask for the battery, and nobody else is', () => {
-  const electric = ['リーフ', '日産 サクラ 2023年', 'Nissan Leaf', 'nissan sakura', 'Ariya', 'eKクロスEV', 'eK X EV', 'i-MiEV', 'ミニキャブ・ミーブ', 'bZ4X', 'テスラ モデル3', 'Tesla Model Y', 'N-VAN e:', 'n-one e', 'ヒョンデ 電気自動車', 'Fiat 500 electric'];
-  const others = ['ノート e-POWER', 'アウトランダーPHEV', 'シビック e:HEV', 'ランサーエボ', 'Lancer Evo', 'Levorg', 'N-VAN', 'N-ONE', 'eKワゴン', 'eKクロス', 'マツダ3', 'Cleaford', ''];
+  const electric = ['リーフ', '日産 サクラ 2023年', 'Nissan Leaf', 'nissan sakura', 'Ariya', 'eKクロスEV', 'eK X EV', 'i-MiEV', 'ミニキャブ・ミーブ', 'bZ4X', 'テスラ モデル3', 'Tesla Model Y', 'N-VAN e:', 'n-one e', 'ヒョンデ 電気自動車', 'Fiat 500 electric',
+    '日産 さくら', 'e-NV200', 'ミニキャブMiEV', 'MINICAB-MiEV', 'Honda e', 'ホンダｅ', 'NVAN e:', 'モデル3', 'BYD ドルフィン', 'アイオニック5', 'Chevrolet Bolt EV', 'Electric car', '電気自動車'];
+  const others = ['ノート e-POWER', 'アウトランダーPHEV', 'シビック e:HEV', 'ランサーエボ', 'Lancer Evo', 'Levorg', 'N-VAN', 'N-ONE', 'eKワゴン', 'eKクロス', 'マツダ3', 'Cleaford', '',
+    'マツダ MX-30 ロータリーEV', 'MX-30 Rotary-EV', 'アウトランダー プラグインハイブリッドEV', 'アルファロメオ クローバーリーフ', 'ホンダ e:HEV', 'NV200 バネット', 'BYD シーライオン6', 'ミライース', 'ベンツ 500E'];
   const own = data.workflows.find(({ id }) => id === 'buy').electric;
   for (const lang of ['en', 'ja']) for (const vehicleName of [...electric, ...others]) for (const { id: task, checks } of data.workflows) {
     const made = makeBrief(data, { vehicle: 'other', vehicleName, market: 'Japan', task, lang }, options);
@@ -277,8 +279,8 @@ test('who buys an electric car is told to ask for the battery, and nobody else i
 test('who buys, sells or has an estimate finds out what to ask, in every text', () => {
   const asks = { buy: { en: [/total price/, /is it a contract already\? What does it cost to cancel/, /deposit/, /warranty/, /only spoken/], ja: [/支払総額/, /もう契約ですか？その後にやめると、いくらかかりますか/, /申込金/, /保証/, /口で聞いた約束/] },
     sell: { en: [/Selling to a dealer\?/, /on the phone or online/, /What does it cost to cancel/, /price still go down/, /When is the money paid/, /registers the new owner/], ja: [/店に売るとき/, /電話やネットでも/, /やめるといくらかかりますか/, /減額/, /お金はいつ/, /名義変更/] },
-    estimate: { en: [/safe to drive as it is\? If the workshop says no, do not drive it home/, /must be done, and which is only recommended/, /Is this the total/, /before they do the work/, /recall/, /guarantee/],
-      ja: [/このまま運転しても安全ですか？工場が「安全ではない」と言ったら、運転して帰らず/, /必ずやる作業と、おすすめの作業/, /これで全部の金額ですか/, /作業の前に、理由と金額/, /リコール/, /保証/] } };
+    estimate: { en: [/safe to drive as it is\? If the workshop says no, do not drive it home/, /is necessary, and which is only recommended/, /Never put off brakes, tires, steering or a fuel leak/, /Is this the total/, /wait for your answer before they do the work/, /recall/, /guarantee/],
+      ja: [/このまま運転しても安全ですか？工場が「安全ではない」と言ったら、運転して帰らず/, /必要な作業と、おすすめの作業/, /ブレーキ、タイヤ、ハンドル、燃料もれは、お金を理由に先に延ばさないでください/, /これで全部ですか/, /返事を待ってから作業/, /リコール/, /保証/] } };
   for (const { id: task } of data.workflows) for (const lang of ['en', 'ja']) for (const market of ['Japan', 'other']) {
     const { question, text, worksheetText } = makeBrief(data, { ...inputs, task, lang, market }, options);
     for (const output of [question, text, worksheetText]) for (const pattern of asks[task]?.[lang] ?? []) assert.match(output, pattern);

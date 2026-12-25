@@ -335,8 +335,8 @@ class BeforeYouSayYes(unittest.TestCase):
 
     def test_each_question_can_be_shown_and_read_out_and_asks_for_paper(self):
         for question, letters, english in self.questions['en']:
-            self.assertRegex(question, r'^\*\*[^*]+(?:書いてください|送ってください)。\*\*$')
-            self.assertRegex(letters, r'^\*[A-Z][^\u3040-\u30ff\u4e00-\u9fff]+(?:kaite|okutte) kudasai\.\*$')
+            self.assertRegex(question, r'^\*\*[^*]+(?:書いて|返事を待って)ください。\*\*$')
+            self.assertRegex(letters, r'^\*[A-Z][^\u3040-\u30ff\u4e00-\u9fff]+(?:kaite|henji o matte) kudasai\.\*$')
             self.assertRegex(english, r'^[A-Z]')
         # What else the page wants somebody to say has Latin letters, too.
         for sentence in re.findall(r'「[^」]+」(.*)', self.texts['en']):

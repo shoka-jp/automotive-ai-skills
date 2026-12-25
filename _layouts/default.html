@@ -65,6 +65,12 @@
     {%- assign body = body | remove: '<p>Example prompt for an evidence-based check:</p>' | remove: '<p>AIに渡す例（対象・完了を断定しないための質問）:</p>'
       | replace_first: '<div class="language-text highlighter-rouge">', first_question -%}
   {%- endif %}
+  {%- comment -%} The questions to show at a counter are Japanese on the English page, too. A phone then takes Japanese letters for them, not Chinese
+      ones, and a screen reader reads them out in Japanese. They are the first numbered list. {%- endcomment -%}
+  {%- if page.ask and pagelang != 'ja' -%}
+    {%- assign plain_list = body | split: '</ol>' | first -%}{%- assign marked_list = plain_list | replace: '<li><strong>', '<li><strong lang="ja">' -%}
+    {%- assign body = body | replace_first: plain_list, marked_list -%}
+  {%- endif %}
   <main class="doc{% if page.path contains 'cars/' or page.path contains 'data/known-issues/' %} names{% endif %}{% if page.urgent %} urgent{% endif %}{% if page.ask %} ask{% endif %}{% unless content contains '├──' %} wrap-text{% endunless %}">
     {%- if entry_cars %}
     {%- assign t = site.data.car_texts[pagelang] %}

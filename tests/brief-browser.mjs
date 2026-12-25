@@ -560,6 +560,17 @@ try {
         await visit.selectOption('#code', 'ZWR80G');
         await visit.fill('#year', '2016');
       }
+      // Of a typed name nothing goes along but that the car is electric: the seller has to see the questions about its battery.
+      await open('?task=buy&market=Japan');
+      await visit.selectOption('#vehicle', 'other');
+      await visit.fill('#vehicleName', ja ? '日産 リーフ 2018年' : 'Nissan Leaf 2018');
+      await make.tap();
+      await visit.locator('a[hreflang]:not([aria-current])').first().evaluate(node => node.click());
+      await visit.waitForFunction(from => document.documentElement.lang !== from && !document.getElementById('result')?.hidden && !location.hash, ja ? 'ja' : 'en');
+      assert.equal(await visit.inputValue('#vehicleName'), ja ? 'Electric car' : '電気自動車');
+      const { checks, electric } = data.workflows.find(({ id }) => id === 'buy'), theirs = ja ? 'en' : 'ja';
+      assert.deepEqual(await visit.locator('#workflow-checks li').allTextContents(), [...checks[theirs], ...electric[theirs]]);
+      assert.ok(!/leaf|2018|%E3/i.test(visit.url()), 'the address');
       // Back from a card returns to its line, also in a checklist that the link has opened.
       await open('?vehicle=nbox&task=buy&market=Japan');
       const line = visit.locator('#overview ol > li > a').nth(1);
@@ -1218,6 +1229,18 @@ try {
       await help.screenshot({ path: `browser-artifacts/car-stopped${suffix}-360.png` });
     }
   } finally { await roadside.close(); }
+  // The questions to show at a counter: nothing sticks out on a small phone, and on paper each page is one sheet.
+  for (const suffix of ['.ja', '']) {
+    await page.setViewportSize({ width: 360, height: 640 });
+    await page.goto(`${base}docs/before-you-say-yes${suffix}.html`);
+    assert.ok(await fits(), `before-you-say-yes${suffix}`);
+    assert.equal(await page.locator('main ol').first().locator('li > strong:first-child').count(), 6);
+    await enlarged(`before you say yes${suffix}`);
+    await page.emulateMedia({ media: 'print' });
+    const margin = '10mm', paper = await page.pdf({ format: 'A4', margin: { top: margin, right: margin, bottom: margin, left: margin } });
+    await page.emulateMedia({ media: 'screen' });
+    assert.equal(paper.toString('latin1').match(/\/Type \/Page\b/g)?.length, 1, `before-you-say-yes${suffix}: sheets of paper`);
+  }
   // The lookups of the makers: a small phone shows the whole table, and no phone number breaks.
   await page.setViewportSize({ width: 360, height: 640 });
   for (const suffix of ['', '.ja', '.es']) {

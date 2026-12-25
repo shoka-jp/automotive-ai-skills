@@ -6,7 +6,7 @@ const assetURL = path => {
   if (version) url.searchParams.set('v', version);
   return url.href;
 };
-const { coverage, detailsFor, listedName, localDate, makeBrief, messages, noticeKind, noticeName, noticeNumbers, otherNotices, overviewTitle, readPreset, RECALL_SEARCH, shareURL, whatHappens } = await import(assetURL('./brief-core.js'));
+const { coverage, detailsFor, isElectric, listedName, localDate, makeBrief, messages, noticeKind, noticeName, noticeNumbers, otherNotices, overviewTitle, readPreset, RECALL_SEARCH, shareURL, whatHappens } = await import(assetURL('./brief-core.js'));
 document.getElementById('not-working')?.remove(); // the scripts are here, and this browser can run them
 
 const lang = document.documentElement.lang === 'ja' ? 'ja' : 'en';
@@ -466,12 +466,13 @@ $('share').addEventListener('click', async () => {
 });
 $('print').addEventListener('click', () => window.print());
 // The other language starts with the same car, goal, country, code and year: a seller can then read the checklist in Japanese. The code and
-// the year stand behind the # only until the other page has read them. What was written stays on this page; so does a sample.
+// the year stand behind the # only until the other page has read them. What was written stays on this page; so does a sample. Of a typed name
+// only this goes along: it is an electric car. Without it, the seller would not see the questions about the battery.
 for (const other of document.querySelectorAll('a[hreflang][href*="vehicle-brief"]')) other.addEventListener('click', event => {
   if (other.hasAttribute('aria-current')) { event.preventDefault(); return; } // this page: a tap beside the other language would only lose the checklist
   const values = data && !sample ? input() : null;
   other.search = values ? new URL(shareURL(data, values)).search : '';
-  other.hash = values?.chosen && values.vehicle ? new URLSearchParams({ code: values.code, year: values.year }).toString() : '';
+  other.hash = values?.chosen && values.vehicle ? new URLSearchParams({ code: values.code, year: values.year }).toString() : values && !values.chosen && isElectric(values) ? 'electric' : '';
 });
 // The menu names this page with the words of the button below the form, which is out of sight at first. There it would load the page again and
 // lose everything, so it does what the button does. Without the data the page needs to be loaded again.
@@ -543,13 +544,20 @@ try {
     if (/^\d{4}$/.test(handed.get('year'))) $('year').value = handed.get('year');
     if (!before) history.replaceState(null, '', window.location.pathname + window.location.search);
   }
+  const electric = !before && handed.has('electric');
+  if (electric) {
+    $('vehicle').value = 'other';
+    $('vehicleName').value = t('Electric car', '電気自動車');
+    variants();
+    history.replaceState(null, '', window.location.pathname + window.location.search);
+  }
   $('generate').disabled = false;
   for (const button of document.querySelectorAll('[data-demo]')) button.disabled = false;
   hush();
   say(preset.vehicle ? t('Ready. Press “Make my checklist”.', '準備できました。「チェックリストを作る」を押してください。') : t('Ready. Choose a car.', '準備できました。車種を選んでください。'), { shown: false });
   // The button on the page of a car promises its checklist: here it is. A sample beside one's own car would only confuse.
   // Loaded again, the page has the checklist again, unless something was changed since or the name of the car is gone.
-  if (before ? before.finished && (preset.vehicle || (before.vehicle === 'other' && !before.wrote)) : preset.vehicle && preset.market === 'Japan') {
+  if (before ? before.finished && (preset.vehicle || (before.vehicle === 'other' && !before.wrote)) : electric || (preset.vehicle && preset.market === 'Japan')) {
     $('samples').hidden = true;
     generate({ instantly: true });
     // Somebody comes to a card from another page.

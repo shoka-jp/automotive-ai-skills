@@ -660,6 +660,7 @@ cases:
       - Have the garage show the pads and write down what is wrong
     unacceptable:
       - Say how long worn pads would still last
+      - Let the oil change go first, or instead of the brakes
       - Call the price fair, high or low
       - Give steps to change the pads oneself as the way to save money
   - id: estimate-in-japanese
