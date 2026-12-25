@@ -72,6 +72,8 @@ IN_THE_BOX = {lang: re.compile(f"(?:{'|'.join(sentences)})[.。]") for lang, sen
 # snippet gets too long, it names less of what the page has, so that there is room for the warning lights: people search for them.
 LINE = {'en': 58, 'ja': 30}
 SNIPPET = {'en': 270, 'ja': 145}
+# The words around the signs (`signs` in _data/car_texts.yml) that the checklist tool uses, too.
+SIGN_TEXTS = ('now', 'maker', 'project', 'no_early', 'only', 'call', 'proof', 'others')
 CONTENTS = {'en': ('What to do now, what can happen, which codes and years, what to check before buying, and the official list.',
                    'What to do now, what can happen, which codes and years, and what to check before buying.', 'What to do now, and what can happen.', 'What to do now.'),
             'ja': ('今すること、起こること、対象の型式と製造年、購入前に確かめること、国土交通省の届出一覧へのリンクをまとめています。',
@@ -294,6 +296,18 @@ def car_data(bundle):
     return {'official': OFFICIAL, 'makers': [makers[name] for name in sorted(makers, key=maker_order)], 'cars': cars, 'entries': used, 'former': former}
 
 
+def car_texts():
+    return yaml.safe_load((ROOT / '_data/car_texts.yml').read_text(encoding='utf-8'))
+
+
+def checklist_signs(bundle):
+    """The signs for the checklist of an owner (the goal “Explain a symptom”, signsOf() in assets/js/brief-core.js): the same blocks and the
+    same words as on the page of the car."""
+    data, texts = car_data(bundle), car_texts()
+    return {'cars': {key: car['signs'] for key, car in data['cars'].items()}, 'entries': {key: entry['signs'] for key, entry in data['entries'].items() if entry['signs']},
+            'texts': {lang: {name: texts[lang]['signs'][name] for name in SIGN_TEXTS} for lang in ('en', 'ja')}}
+
+
 def title(data, key, lang):
     label = data['cars'][key]['label'][lang]
     if lang == 'en':
@@ -395,7 +409,7 @@ def files(bundle, root=ROOT):
     for key in sorted(published(root) - {*data['cars'], *data['former']}):
         raise AssertionError(f'cars/{key}.html is a public address, but {key} is gone from data/vehicle-profiles.yaml. '
                              f'Write there under former_ids to which id its page leads now, or null for the list of cars')
-    texts = yaml.safe_load((ROOT / '_data/car_texts.yml').read_text(encoding='utf-8'))
+    texts = car_texts()
     lists = {name: between((root / name).read_text(encoding='utf-8'), LIST_MARKS, car_list(data, texts[lang], lang), name) for lang, name in LIST_FILES.items()}
     left = [path for path in sorted((root / 'cars').glob('*.md')) if not path.name.startswith('README')]
     return {**{path.relative_to(root).as_posix(): None for path in left}, DATA: lines(data), **pages(data), **lists}

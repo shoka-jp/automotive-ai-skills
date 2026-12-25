@@ -5492,21 +5492,17 @@
         "ja": "症状を整理する"
       },
       "request": {
-        "en": "Organize the observed symptom, ask focused follow-up questions, and explain which evidence would distinguish possible causes. Do not diagnose a failed part from a model match alone.",
-        "ja": "観察した症状を整理し、追加質問と原因の切り分けに必要な根拠を示してください。車種が一致しただけで故障部品を断定しないでください。"
+        "en": "Check for danger first. If the concern does not tell whether something under “When not to drive” at the top is the case, ask about it before anything else. Also ask for what is missing (what happens, since when, how often, when, which light, recent work), and say which inspection or measurement would tell the possible causes apart before a part is replaced. A symptom or a car that fits is no proof, so do not name a failed part.",
+        "ja": "最初に危険を確かめてください。いちばん上の「運転してはいけないとき」に当てはまるかどうかが相談から分からなければ、ほかの話より先に尋ねてください。足りないこと（何が起きるか、いつから、頻度、どんなとき、どの警告灯、最近の作業）も尋ね、部品を交換する前に、原因を見分ける点検や測定を挙げてください。症状や車種が合うだけでは証拠にならないので、故障した部品を断定しないでください。"
       },
       "checks": {
         "en": [
-          "What did you observe, when did it start, and is it constant or intermittent? Keep observations separate from guesses about the cause.",
-          "Under which conditions has it already occurred, such as temperature, speed or braking? Do not recreate a potentially unsafe symptom.",
-          "What recent repairs, warning messages or scanner readings can you document, including when they were recorded?",
-          "What inspection or measurement would confirm the cause before replacing parts? Ask a qualified professional about safety and the next step."
+          "What happens, since when, how often, and when? Which light was on, and what was done to the car last? Only what you saw or heard. Do not drive to try it out.",
+          "Before a part is replaced, ask the workshop which inspection or measurement shows that this part is the cause."
         ],
         "ja": [
-          "何を観察し、いつから、常時または時々起きていますか？原因の推測と、実際に見聞きしたことを分けてください。",
-          "温度・速度・制動時など、これまでどの条件で発生しましたか？危険が考えられる症状を再現するための運転はしないでください。",
-          "直近の修理・警告表示・診断機の値について、記録した日時とともに提示できる情報はありますか？",
-          "部品交換の前に、原因を確かめる点検や測定は何ですか？安全性と次の対応は専門家に確認してください。"
+          "何が、いつから、どのくらい、どんなときに起きますか？ついた警告灯と、最近した作業は何ですか？見たことと聞いたことだけを書き、確かめるために走らないでください。",
+          "部品を交換する前に、その部品が原因だと、どの点検や測定で分かるのかを工場に聞いてください。"
         ]
       }
     },
@@ -9229,5 +9225,5118 @@
         "tanto"
       ]
     }
-  ]
+  ],
+  "signs": {
+    "cars": {
+      "nbox": [
+        [
+          {
+            "entry": "honda-fuel-pump-recall-rework",
+            "sign": 0,
+            "numbers": [
+              "5823"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "JF3"
+                ],
+                "years": [
+                  [
+                    2017,
+                    2020
+                  ]
+                ]
+              },
+              {
+                "codes": [
+                  "JF4"
+                ],
+                "years": [
+                  [
+                    2017,
+                    2019
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "entry": "honda-fuel-pump-wrong-packing",
+            "sign": 0,
+            "numbers": [
+              "5667"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "JF4"
+                ],
+                "years": [
+                  [
+                    2017,
+                    2020
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "honda-n-series-egr-pipe",
+            "sign": 0,
+            "numbers": [
+              "5613"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "JF3",
+                  "JF4"
+                ],
+                "years": [
+                  [
+                    2017,
+                    2023
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "honda-nbox-jf3-jf4-fuel-pump",
+            "sign": 0,
+            "numbers": [
+              "5423"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "JF3",
+                  "JF4"
+                ],
+                "years": [
+                  [
+                    2017,
+                    2020
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      ],
+      "nbox-jf5": [
+        [
+          {
+            "entry": "honda-n-series-rear-axle-beam",
+            "sign": 0,
+            "numbers": [
+              "5927"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "JF6"
+                ],
+                "years": [
+                  [
+                    2026,
+                    2026
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "honda-n-series-egr-pipe",
+            "sign": 0,
+            "numbers": [
+              "5613"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "JF5",
+                  "JF6"
+                ],
+                "years": [
+                  [
+                    2023,
+                    2024
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "honda-nbox-jf5-jf6-vsa-brake-program",
+            "sign": 0,
+            "numbers": [
+              "改-711"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "JF5",
+                  "JF6"
+                ],
+                "years": [
+                  [
+                    2023,
+                    2024
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      ],
+      "wagon-r": [
+        [
+          {
+            "entry": "suzuki-wagon-r-mh23s-rear-wheel-speed-sensor",
+            "sign": 0,
+            "numbers": [
+              "4154"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "MH23S"
+                ],
+                "years": [
+                  [
+                    2008,
+                    2010
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "suzuki-wagon-r-mh23s-rear-wheel-speed-sensor",
+            "sign": 1,
+            "numbers": [
+              "4154"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "MH23S"
+                ],
+                "years": [
+                  [
+                    2008,
+                    2010
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "suzuki-wagon-r-mh23s-4wd-drive-shaft",
+            "sign": 0,
+            "numbers": [
+              "3992"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "MH23S"
+                ],
+                "years": [
+                  [
+                    2008,
+                    2009
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "suzuki-wagon-r-mh23s-ac-compressor-evaporator",
+            "sign": 0,
+            "numbers": [
+              "3162"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "MH23S"
+                ],
+                "years": [
+                  [
+                    2008,
+                    2008
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "suzuki-wagon-r-mh23s-ac-compressor-evaporator",
+            "sign": 1,
+            "numbers": [
+              "3765",
+              "3162"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "MH23S"
+                ],
+                "years": [
+                  [
+                    2008,
+                    2012
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "suzuki-wagon-r-mh23s-back-door-latch",
+            "sign": 0,
+            "numbers": [
+              "2673"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "MH23S"
+                ],
+                "years": [
+                  [
+                    2010,
+                    2010
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "suzuki-wagon-r-mh23s-evaporator-leak",
+            "sign": 0,
+            "numbers": [],
+            "rows": [
+              {
+                "codes": [
+                  "MH23S"
+                ],
+                "years": [
+                  [
+                    2008,
+                    2012
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      ],
+      "tanto": [
+        [
+          {
+            "entry": "daihatsu-tanto-la600s-brake-booster-corrosion",
+            "sign": 0,
+            "numbers": [
+              "4471"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "LA600S",
+                  "LA610S"
+                ],
+                "years": [
+                  [
+                    2013,
+                    2016
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "daihatsu-tanto-la600s-rear-brake-adjuster",
+            "sign": 0,
+            "numbers": [
+              "4470"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "LA600S",
+                  "LA610S"
+                ],
+                "years": [
+                  [
+                    2016,
+                    2017
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      ],
+      "serena": [
+        [
+          {
+            "entry": "nissan-serena-c26-alternator-pulley",
+            "sign": 0,
+            "numbers": [
+              "5379"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "C26",
+                  "NC26"
+                ],
+                "years": [
+                  [
+                    2010,
+                    2016
+                  ]
+                ]
+              },
+              {
+                "codes": [
+                  "FC26",
+                  "FNC26"
+                ],
+                "years": [
+                  [
+                    2011,
+                    2011
+                  ]
+                ]
+              },
+              {
+                "codes": [
+                  "FPC26",
+                  "FNPC26"
+                ],
+                "years": [
+                  [
+                    2015,
+                    2016
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "nissan-serena-c26-eco-motor-bearing",
+            "sign": 0,
+            "numbers": [
+              "5268"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "C26",
+                  "FC26"
+                ],
+                "years": [
+                  [
+                    2010,
+                    2012
+                  ]
+                ]
+              },
+              {
+                "codes": [
+                  "NC26",
+                  "FNC26"
+                ],
+                "years": [
+                  [
+                    2010,
+                    2016
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "nissan-serena-c26-hybrid-eco-motor-bearing",
+            "sign": 0,
+            "numbers": [
+              "5269"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "HC26",
+                  "HFC26"
+                ],
+                "years": [
+                  [
+                    2012,
+                    2016
+                  ]
+                ],
+                "version": "hybrid"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "nissan-serena-c26-fuel-sensor-pump",
+            "sign": 1,
+            "numbers": [
+              "3476",
+              "3248"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "C26",
+                  "NC26",
+                  "FNC26"
+                ],
+                "years": [
+                  [
+                    2010,
+                    2014
+                  ]
+                ]
+              },
+              {
+                "codes": [
+                  "FC26"
+                ],
+                "years": [
+                  [
+                    2010,
+                    2012
+                  ]
+                ]
+              },
+              {
+                "codes": [
+                  "HC26",
+                  "HFC26"
+                ],
+                "years": [
+                  [
+                    2012,
+                    2014
+                  ]
+                ],
+                "version": "hybrid"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "nissan-serena-c26-power-distributor",
+            "sign": 0,
+            "numbers": [
+              "4517",
+              "4164"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "C26",
+                  "NC26",
+                  "FNC26"
+                ],
+                "years": [
+                  [
+                    2010,
+                    2016
+                  ]
+                ]
+              },
+              {
+                "codes": [
+                  "FC26"
+                ],
+                "years": [
+                  [
+                    2010,
+                    2012
+                  ]
+                ]
+              },
+              {
+                "codes": [
+                  "FPC26",
+                  "FNPC26"
+                ],
+                "years": [
+                  [
+                    2015,
+                    2016
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "nissan-serena-c26-fuel-sensor-pump",
+            "sign": 0,
+            "numbers": [
+              "3476",
+              "2897"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "C26",
+                  "NC26",
+                  "FNC26"
+                ],
+                "years": [
+                  [
+                    2010,
+                    2014
+                  ]
+                ]
+              },
+              {
+                "codes": [
+                  "FC26"
+                ],
+                "years": [
+                  [
+                    2010,
+                    2012
+                  ]
+                ]
+              },
+              {
+                "codes": [
+                  "HC26",
+                  "HFC26"
+                ],
+                "years": [
+                  [
+                    2012,
+                    2014
+                  ]
+                ],
+                "version": "hybrid"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "nissan-serena-c26-hybrid-cvt-belt",
+            "sign": 0,
+            "numbers": [
+              "4770"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "HC26",
+                  "HFC26"
+                ],
+                "years": [
+                  [
+                    2012,
+                    2013
+                  ]
+                ],
+                "version": "hybrid"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "nissan-serena-c26-note-e12-start-button",
+            "sign": 0,
+            "numbers": [
+              "3595"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "C26",
+                  "NC26",
+                  "FNC26",
+                  "HC26",
+                  "HFC26"
+                ],
+                "years": [
+                  [
+                    2013,
+                    2013
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      ],
+      "cx5": [
+        [
+          {
+            "entry": "mazda-cx5-ke2-injector-seal-oil-strainer",
+            "sign": 0,
+            "numbers": [
+              "3997"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "KE2FW",
+                  "KE2AW"
+                ],
+                "years": [
+                  [
+                    2012,
+                    2016
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      ],
+      "86": [
+        [
+          {
+            "entry": "subaru-low-pressure-fuel-pump",
+            "sign": 0,
+            "numbers": [
+              "5434",
+              "4994"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "ZN6"
+                ],
+                "years": [
+                  [
+                    2012,
+                    2019
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "toyota-86-subaru-brz-valve-spring",
+            "sign": 0,
+            "numbers": [
+              "4361"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "ZN6"
+                ],
+                "years": [
+                  [
+                    2012,
+                    2013
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      ],
+      "brz": [
+        [
+          {
+            "entry": "subaru-low-pressure-fuel-pump",
+            "sign": 1,
+            "numbers": [
+              "5434",
+              "4994"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "ZC6"
+                ],
+                "years": [
+                  [
+                    2012,
+                    2020
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "subaru-brz-zc6-rear-spoiler-bolts",
+            "sign": 0,
+            "numbers": [
+              "5376"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "ZC6"
+                ],
+                "years": [
+                  [
+                    2012,
+                    2020
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "toyota-86-subaru-brz-valve-spring",
+            "sign": 0,
+            "numbers": [
+              "4361"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "ZC6"
+                ],
+                "years": [
+                  [
+                    2012,
+                    2013
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      ],
+      "stepwgn": [
+        [
+          {
+            "entry": "honda-stepwgn-nbox-plus-tailgate-stay",
+            "sign": 0,
+            "numbers": [
+              "改-558"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "RK1",
+                  "RK2",
+                  "RK5",
+                  "RK6"
+                ],
+                "years": [
+                  [
+                    2009,
+                    2015
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "honda-rk-stepwgn-cvt-judder",
+            "sign": 0,
+            "numbers": [],
+            "rows": [
+              {
+                "codes": [
+                  "RK1",
+                  "RK2",
+                  "RK5",
+                  "RK6"
+                ],
+                "years": [
+                  [
+                    2009,
+                    2015
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      ],
+      "aqua": [
+        [
+          {
+            "entry": "toyota-aqua-nhp10-brake-actuator",
+            "sign": 0,
+            "numbers": [],
+            "rows": [
+              {
+                "codes": [
+                  "NHP10"
+                ],
+                "years": [
+                  [
+                    2011,
+                    2021
+                  ]
+                ]
+              },
+              {
+                "codes": [
+                  "NHP10H"
+                ],
+                "years": [
+                  [
+                    2017,
+                    2021
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "toyota-aqua-voxy-sienta-hybrid-power-module",
+            "sign": 0,
+            "numbers": [
+              "4966"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "NHP10"
+                ],
+                "years": [
+                  [
+                    2020,
+                    2021
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter",
+            "sign": 0,
+            "numbers": [
+              "4522"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "NHP10",
+                  "NHP10H"
+                ],
+                "years": [
+                  [
+                    2018,
+                    2018
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      ],
+      "prius-50": [
+        [
+          {
+            "entry": "toyota-voxy-noah-sienta-prius-airbag-sensors",
+            "sign": 0,
+            "numbers": [
+              "4185"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "ZVW50",
+                  "ZVW51",
+                  "ZVW55"
+                ],
+                "years": [
+                  [
+                    2015,
+                    2015
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "toyota-prius-zvw50-engine-wiring",
+            "sign": 0,
+            "numbers": [
+              "4327"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "ZVW50",
+                  "ZVW51",
+                  "ZVW55"
+                ],
+                "years": [
+                  [
+                    2015,
+                    2018
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "toyota-prius-zvw50-parking-brake",
+            "sign": 0,
+            "numbers": [
+              "3905"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "ZVW50",
+                  "ZVW51",
+                  "ZVW55"
+                ],
+                "years": [
+                  [
+                    2015,
+                    2016
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      ],
+      "fit-gk-gp": [
+        [
+          {
+            "entry": "honda-idcd-first-gear-clutch",
+            "sign": 0,
+            "numbers": [],
+            "rows": [
+              {
+                "codes": [
+                  "GP5"
+                ],
+                "years": [
+                  [
+                    2013,
+                    2017
+                  ]
+                ],
+                "version": "hybrid"
+              },
+              {
+                "codes": [
+                  "GP6"
+                ],
+                "years": [
+                  [
+                    2014,
+                    2017
+                  ]
+                ],
+                "version": "hybrid"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "honda-idcd-dct-judder",
+            "sign": 1,
+            "numbers": [
+              "3391",
+              "3312",
+              "3278",
+              "3254"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "GP5"
+                ],
+                "years": [
+                  [
+                    2013,
+                    2014
+                  ]
+                ],
+                "version": "hybrid"
+              },
+              {
+                "codes": [
+                  "GP6"
+                ],
+                "years": [
+                  [
+                    2014,
+                    2014
+                  ]
+                ],
+                "version": "hybrid"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "honda-idcd-first-gear-clutch",
+            "sign": 1,
+            "numbers": [],
+            "rows": [
+              {
+                "codes": [
+                  "GP5"
+                ],
+                "years": [
+                  [
+                    2013,
+                    2017
+                  ]
+                ],
+                "version": "hybrid"
+              },
+              {
+                "codes": [
+                  "GP6"
+                ],
+                "years": [
+                  [
+                    2014,
+                    2017
+                  ]
+                ],
+                "version": "hybrid"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "honda-brake-operating-simulator",
+            "sign": 0,
+            "numbers": [
+              "改-693",
+              "改-683",
+              "改-661"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "GP5"
+                ],
+                "years": [
+                  [
+                    2013,
+                    2019
+                  ]
+                ],
+                "version": "hybrid"
+              },
+              {
+                "codes": [
+                  "GP6"
+                ],
+                "years": [
+                  [
+                    2014,
+                    2019
+                  ]
+                ],
+                "version": "hybrid"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "honda-fuel-pump-recall-rework",
+            "sign": 0,
+            "numbers": [
+              "5823"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "GK3",
+                  "GK4",
+                  "GK5",
+                  "GP5",
+                  "GP6"
+                ],
+                "years": [
+                  [
+                    2017,
+                    2019
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "honda-fit-gk-gp-fuel-pump",
+            "sign": 0,
+            "numbers": [
+              "5423"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "GK3",
+                  "GK4",
+                  "GK5",
+                  "GK6",
+                  "GP5",
+                  "GP6"
+                ],
+                "years": [
+                  [
+                    2017,
+                    2019
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "honda-rear-seat-belt-retractor",
+            "sign": 0,
+            "numbers": [
+              "4755"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "GK3",
+                  "GK4",
+                  "GK5",
+                  "GK6",
+                  "GP5",
+                  "GP6"
+                ],
+                "years": [
+                  [
+                    2019,
+                    2019
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "honda-idcd-dct-judder",
+            "sign": 2,
+            "numbers": [
+              "3457"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "GP5"
+                ],
+                "years": [
+                  [
+                    2013,
+                    2014
+                  ]
+                ],
+                "version": "hybrid"
+              },
+              {
+                "codes": [
+                  "GP6"
+                ],
+                "years": [
+                  [
+                    2014,
+                    2014
+                  ]
+                ],
+                "version": "hybrid"
+              }
+            ]
+          }
+        ]
+      ],
+      "freed-gb": [
+        [
+          {
+            "entry": "honda-idcd-first-gear-clutch",
+            "sign": 0,
+            "numbers": [],
+            "rows": [
+              {
+                "codes": [
+                  "GB7",
+                  "GB8"
+                ],
+                "years": [
+                  [
+                    2016,
+                    2017
+                  ]
+                ],
+                "version": "hybrid"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "honda-brake-operating-simulator",
+            "sign": 0,
+            "numbers": [
+              "改-693",
+              "改-683",
+              "改-661"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "GB7",
+                  "GB8"
+                ],
+                "years": [
+                  [
+                    2016,
+                    2022
+                  ]
+                ],
+                "version": "hybrid"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "honda-fuel-pump-recall-rework",
+            "sign": 0,
+            "numbers": [
+              "5823"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "GB5",
+                  "GB6",
+                  "GB7",
+                  "GB8"
+                ],
+                "years": [
+                  [
+                    2017,
+                    2019
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "honda-freed-gb5-gb8-fuel-pump",
+            "sign": 0,
+            "numbers": [
+              "5423"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "GB5",
+                  "GB6",
+                  "GB7",
+                  "GB8"
+                ],
+                "years": [
+                  [
+                    2017,
+                    2019
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "honda-stepwgn-freed-brake-master-cylinder",
+            "sign": 0,
+            "numbers": [
+              "4274"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "GB5",
+                  "GB6"
+                ],
+                "years": [
+                  [
+                    2016,
+                    2018
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      ],
+      "vezel-ru": [
+        [
+          {
+            "entry": "honda-idcd-first-gear-clutch",
+            "sign": 0,
+            "numbers": [],
+            "rows": [
+              {
+                "codes": [
+                  "RU3",
+                  "RU4"
+                ],
+                "years": [
+                  [
+                    2013,
+                    2018
+                  ]
+                ],
+                "version": "hybrid"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "honda-idcd-dct-judder",
+            "sign": 1,
+            "numbers": [
+              "3391",
+              "3312"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "RU3",
+                  "RU4"
+                ],
+                "years": [
+                  [
+                    2013,
+                    2014
+                  ]
+                ],
+                "version": "hybrid"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "honda-idcd-first-gear-clutch",
+            "sign": 1,
+            "numbers": [],
+            "rows": [
+              {
+                "codes": [
+                  "RU3",
+                  "RU4"
+                ],
+                "years": [
+                  [
+                    2013,
+                    2018
+                  ]
+                ],
+                "version": "hybrid"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "honda-brake-operating-simulator",
+            "sign": 0,
+            "numbers": [
+              "改-693",
+              "改-683",
+              "改-661"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "RU3",
+                  "RU4"
+                ],
+                "years": [
+                  [
+                    2013,
+                    2021
+                  ]
+                ],
+                "version": "hybrid"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "honda-fuel-pump-recall-rework",
+            "sign": 0,
+            "numbers": [
+              "5823"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "RU1",
+                  "RU2",
+                  "RU3",
+                  "RU4"
+                ],
+                "years": [
+                  [
+                    2017,
+                    2019
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "honda-vezel-ru-fuel-pump",
+            "sign": 0,
+            "numbers": [
+              "5423"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "RU1",
+                  "RU2",
+                  "RU3",
+                  "RU4"
+                ],
+                "years": [
+                  [
+                    2017,
+                    2019
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "honda-rear-seat-belt-retractor",
+            "sign": 0,
+            "numbers": [
+              "4755"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "RU1",
+                  "RU2",
+                  "RU3",
+                  "RU4"
+                ],
+                "years": [
+                  [
+                    2019,
+                    2019
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "honda-idcd-dct-judder",
+            "sign": 2,
+            "numbers": [
+              "3630",
+              "3457"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "RU3",
+                  "RU4"
+                ],
+                "years": [
+                  [
+                    2013,
+                    2014
+                  ]
+                ],
+                "version": "hybrid"
+              }
+            ]
+          }
+        ]
+      ],
+      "nwgn-jh": [
+        [
+          {
+            "entry": "honda-fuel-pump-recall-rework",
+            "sign": 0,
+            "numbers": [
+              "5823"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "JH1",
+                  "JH2"
+                ],
+                "years": [
+                  [
+                    2017,
+                    2019
+                  ]
+                ]
+              },
+              {
+                "codes": [
+                  "JH3",
+                  "JH4"
+                ],
+                "years": [
+                  [
+                    2019,
+                    2020
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "entry": "honda-fuel-pump-wrong-packing",
+            "sign": 0,
+            "numbers": [
+              "5667"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "JH4"
+                ],
+                "years": [
+                  [
+                    2019,
+                    2020
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "honda-n-series-rear-axle-beam",
+            "sign": 0,
+            "numbers": [
+              "5927"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "JH4"
+                ],
+                "years": [
+                  [
+                    2026,
+                    2026
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "honda-n-series-egr-pipe",
+            "sign": 0,
+            "numbers": [
+              "5613"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "JH3",
+                  "JH4"
+                ],
+                "years": [
+                  [
+                    2019,
+                    2024
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "honda-nwgn-jh-fuel-pump",
+            "sign": 0,
+            "numbers": [
+              "5423"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "JH1",
+                  "JH2"
+                ],
+                "years": [
+                  [
+                    2017,
+                    2017
+                  ]
+                ]
+              },
+              {
+                "codes": [
+                  "JH3",
+                  "JH4"
+                ],
+                "years": [
+                  [
+                    2019,
+                    2020
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      ],
+      "stepwgn-rp": [
+        [
+          {
+            "entry": "honda-brake-operating-simulator",
+            "sign": 0,
+            "numbers": [
+              "改-693",
+              "改-683",
+              "改-661"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "RP5"
+                ],
+                "years": [
+                  [
+                    2017,
+                    2021
+                  ]
+                ],
+                "version": "hybrid"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "honda-fuel-pump-recall-rework",
+            "sign": 0,
+            "numbers": [
+              "5823"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "RP1",
+                  "RP2",
+                  "RP3",
+                  "RP4",
+                  "RP5"
+                ],
+                "years": [
+                  [
+                    2017,
+                    2019
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "honda-stepwgn-rp-fuel-pump",
+            "sign": 0,
+            "numbers": [
+              "5423"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "RP1",
+                  "RP2",
+                  "RP3",
+                  "RP4",
+                  "RP5"
+                ],
+                "years": [
+                  [
+                    2017,
+                    2019
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "honda-stepwgn-nbox-plus-tailgate-stay",
+            "sign": 0,
+            "numbers": [
+              "改-614",
+              "改-558"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "RP1",
+                  "RP2",
+                  "RP3",
+                  "RP4"
+                ],
+                "years": [
+                  [
+                    2015,
+                    2018
+                  ]
+                ]
+              },
+              {
+                "codes": [
+                  "RP5"
+                ],
+                "years": [
+                  [
+                    2017,
+                    2018
+                  ]
+                ],
+                "version": "hybrid"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "honda-rear-seat-belt-retractor",
+            "sign": 0,
+            "numbers": [
+              "4755"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "RP1",
+                  "RP2",
+                  "RP3",
+                  "RP4",
+                  "RP5"
+                ],
+                "years": [
+                  [
+                    2019,
+                    2019
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "honda-stepwgn-freed-brake-master-cylinder",
+            "sign": 0,
+            "numbers": [
+              "4274"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "RP1",
+                  "RP2",
+                  "RP3",
+                  "RP4"
+                ],
+                "years": [
+                  [
+                    2015,
+                    2017
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      ],
+      "sienta-170": [
+        [
+          {
+            "entry": "toyota-aqua-nhp10-brake-actuator",
+            "sign": 0,
+            "numbers": [],
+            "rows": [
+              {
+                "codes": [
+                  "NHP170G"
+                ],
+                "years": [
+                  [
+                    2015,
+                    2022
+                  ]
+                ],
+                "version": "hybrid"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "toyota-voxy-noah-sienta-prius-airbag-sensors",
+            "sign": 0,
+            "numbers": [
+              "4264",
+              "4185"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "NSP170G",
+                  "NSP172G",
+                  "NCP175G",
+                  "NHP170G"
+                ],
+                "years": [
+                  [
+                    2015,
+                    2015
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "toyota-aqua-voxy-sienta-hybrid-power-module",
+            "sign": 0,
+            "numbers": [
+              "4966"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "NHP170G"
+                ],
+                "years": [
+                  [
+                    2021,
+                    2021
+                  ]
+                ],
+                "version": "hybrid"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter",
+            "sign": 0,
+            "numbers": [
+              "4522"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "NHP170G"
+                ],
+                "years": [
+                  [
+                    2018,
+                    2018
+                  ]
+                ],
+                "version": "hybrid"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "toyota-sienta-170-parking-brake-pillar-clip",
+            "sign": 0,
+            "numbers": [
+              "5416"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "NSP170G",
+                  "NSP172G",
+                  "NCP175G",
+                  "NHP170G"
+                ],
+                "years": [
+                  [
+                    2015,
+                    2021
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "toyota-sienta-nhp170g-cowl-louver-water",
+            "sign": 0,
+            "numbers": [
+              "5131",
+              "4521"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "NHP170G"
+                ],
+                "years": [
+                  [
+                    2015,
+                    2022
+                  ]
+                ],
+                "version": "hybrid"
+              }
+            ]
+          }
+        ]
+      ],
+      "voxy-noah-esquire-80": [
+        [
+          {
+            "entry": "toyota-aqua-nhp10-brake-actuator",
+            "sign": 0,
+            "numbers": [],
+            "rows": [
+              {
+                "codes": [
+                  "ZWR80G"
+                ],
+                "years": [
+                  [
+                    2013,
+                    2021
+                  ]
+                ],
+                "version": "hybrid"
+              },
+              {
+                "codes": [
+                  "ZWR80W"
+                ],
+                "years": [
+                  [
+                    2015,
+                    2021
+                  ]
+                ],
+                "version": "hybrid"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "toyota-voxy-noah-sienta-prius-airbag-sensors",
+            "sign": 0,
+            "numbers": [
+              "4185"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "ZRR80G",
+                  "ZRR80W",
+                  "ZRR85G",
+                  "ZRR85W",
+                  "ZWR80G"
+                ],
+                "years": [
+                  [
+                    2015,
+                    2015
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "toyota-voxy-noah-esquire-80-fuel-pump",
+            "sign": 0,
+            "numbers": [
+              "5404",
+              "4830",
+              "4683"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "ZRR80G",
+                  "ZRR80W",
+                  "ZRR85G",
+                  "ZRR85W",
+                  "ZWR80G"
+                ],
+                "years": [
+                  [
+                    2013,
+                    2021
+                  ]
+                ]
+              },
+              {
+                "codes": [
+                  "ZWR80W"
+                ],
+                "years": [
+                  [
+                    2015,
+                    2021
+                  ]
+                ],
+                "version": "hybrid"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "toyota-aqua-voxy-sienta-hybrid-power-module",
+            "sign": 0,
+            "numbers": [
+              "4966"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "ZWR80G",
+                  "ZWR80W"
+                ],
+                "years": [
+                  [
+                    2021,
+                    2021
+                  ]
+                ],
+                "version": "hybrid"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "toyota-voxy-noah-esquire-80-rear-seat-belts",
+            "sign": 0,
+            "numbers": [
+              "4625"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "ZRR80G",
+                  "ZRR80W",
+                  "ZRR85G",
+                  "ZRR85W"
+                ],
+                "years": [
+                  [
+                    2019,
+                    2019
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "toyota-voxy-noah-esquire-80-hybrid-pump-front-seats",
+            "sign": 0,
+            "numbers": [
+              "4567"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "ZWR80G"
+                ],
+                "years": [
+                  [
+                    2013,
+                    2018
+                  ]
+                ],
+                "version": "hybrid"
+              },
+              {
+                "codes": [
+                  "ZWR80W"
+                ],
+                "years": [
+                  [
+                    2015,
+                    2018
+                  ]
+                ],
+                "version": "hybrid"
+              },
+              {
+                "codes": [
+                  "ZRR80G",
+                  "ZRR80W",
+                  "ZRR85G",
+                  "ZRR85W"
+                ],
+                "years": [
+                  [
+                    2017,
+                    2018
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "toyota-voxy-noah-esquire-80-hybrid-pump-front-seats",
+            "sign": 1,
+            "numbers": [
+              "4567"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "ZWR80G"
+                ],
+                "years": [
+                  [
+                    2013,
+                    2018
+                  ]
+                ],
+                "version": "hybrid"
+              },
+              {
+                "codes": [
+                  "ZWR80W"
+                ],
+                "years": [
+                  [
+                    2015,
+                    2018
+                  ]
+                ],
+                "version": "hybrid"
+              }
+            ]
+          }
+        ]
+      ],
+      "spacia-mk53s": [
+        [
+          {
+            "entry": "suzuki-spacia-hustler-crank-pulley-bolt",
+            "sign": 0,
+            "numbers": [
+              "5843"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "MK53S"
+                ],
+                "years": [
+                  [
+                    2019,
+                    2020
+                  ],
+                  [
+                    2022,
+                    2023
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      ],
+      "spacia-mk54s": [
+        [
+          {
+            "entry": "suzuki-spacia-hustler-crank-pulley-bolt",
+            "sign": 0,
+            "numbers": [
+              "5843"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "MK54S"
+                ],
+                "years": [
+                  [
+                    2023,
+                    2025
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "suzuki-spacia-mk54s-mk94s-body-control-module",
+            "sign": 0,
+            "numbers": [
+              "5635"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "MK54S"
+                ],
+                "years": [
+                  [
+                    2024,
+                    2024
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      ],
+      "spacia-mk94s": [
+        [
+          {
+            "entry": "suzuki-spacia-mk54s-mk94s-body-control-module",
+            "sign": 0,
+            "numbers": [
+              "5635"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "MK94S"
+                ],
+                "years": [
+                  [
+                    2024,
+                    2024
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      ],
+      "spacia-base-mk33v": [
+        [
+          {
+            "entry": "suzuki-spacia-hustler-crank-pulley-bolt",
+            "sign": 0,
+            "numbers": [
+              "5843"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "MK33V"
+                ],
+                "years": [
+                  [
+                    2022,
+                    2025
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      ],
+      "hustler-mr52s": [
+        [
+          {
+            "entry": "suzuki-spacia-hustler-crank-pulley-bolt",
+            "sign": 0,
+            "numbers": [
+              "5843"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "MR52S"
+                ],
+                "years": [
+                  [
+                    2022,
+                    2025
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      ],
+      "note-e12-epower": [
+        [
+          {
+            "entry": "nissan-epower-blowby-hose",
+            "sign": 0,
+            "numbers": [
+              "5350"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "HE12"
+                ],
+                "years": [
+                  [
+                    2016,
+                    2020
+                  ]
+                ]
+              },
+              {
+                "codes": [
+                  "SNE12"
+                ],
+                "years": [
+                  [
+                    2018,
+                    2020
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "nissan-epower-vcm-cruise-control",
+            "sign": 0,
+            "numbers": [
+              "5352"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "HE12"
+                ],
+                "years": [
+                  [
+                    2017,
+                    2020
+                  ]
+                ]
+              },
+              {
+                "codes": [
+                  "SNE12"
+                ],
+                "years": [
+                  [
+                    2018,
+                    2020
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      ],
+      "serena-c27-epower": [
+        [
+          {
+            "entry": "nissan-epower-blowby-hose",
+            "sign": 0,
+            "numbers": [
+              "5350"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "HC27"
+                ],
+                "years": [
+                  [
+                    2018,
+                    2020
+                  ]
+                ]
+              },
+              {
+                "codes": [
+                  "HFC27"
+                ],
+                "years": [
+                  [
+                    2017,
+                    2021
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "nissan-serena-c27-epower-engine-harness",
+            "sign": 0,
+            "numbers": [
+              "5351"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "HC27"
+                ],
+                "years": [
+                  [
+                    2018,
+                    2021
+                  ]
+                ]
+              },
+              {
+                "codes": [
+                  "HFC27"
+                ],
+                "years": [
+                  [
+                    2017,
+                    2021
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "nissan-epower-vcm-cruise-control",
+            "sign": 0,
+            "numbers": [
+              "5352"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "HC27"
+                ],
+                "years": [
+                  [
+                    2018,
+                    2022
+                  ]
+                ]
+              },
+              {
+                "codes": [
+                  "HFC27"
+                ],
+                "years": [
+                  [
+                    2017,
+                    2022
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      ],
+      "kicks-p15": [
+        [
+          {
+            "entry": "nissan-epower-blowby-hose",
+            "sign": 0,
+            "numbers": [
+              "5350"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "P15"
+                ],
+                "years": [
+                  [
+                    2020,
+                    2022
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "nissan-epower-vcm-cruise-control",
+            "sign": 0,
+            "numbers": [
+              "5352"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "P15"
+                ],
+                "years": [
+                  [
+                    2020,
+                    2022
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      ],
+      "ek-wagon-b33w": [
+        [
+          {
+            "entry": "mitsubishi-ek-nissan-dayz-alternator-pulley",
+            "sign": 0,
+            "numbers": [
+              "5912"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "B33W",
+                  "B36W"
+                ],
+                "years": [
+                  [
+                    2019,
+                    2024
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "mitsubishi-ek-nissan-dayz-brake-booster-vacuum",
+            "sign": 0,
+            "numbers": [
+              "4956",
+              "4735"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "B33W",
+                  "B36W"
+                ],
+                "years": [
+                  [
+                    2019,
+                    2020
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      ],
+      "dayz-b43w": [
+        [
+          {
+            "entry": "mitsubishi-ek-nissan-dayz-alternator-pulley",
+            "sign": 0,
+            "numbers": [
+              "5912"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "B43W",
+                  "B46W"
+                ],
+                "years": [
+                  [
+                    2019,
+                    2024
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "mitsubishi-ek-nissan-dayz-brake-booster-vacuum",
+            "sign": 0,
+            "numbers": [
+              "4956",
+              "4735"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "B43W",
+                  "B46W"
+                ],
+                "years": [
+                  [
+                    2019,
+                    2020
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      ],
+      "forester-ske": [
+        [
+          {
+            "entry": "subaru-e-boxer-belt-tensioner",
+            "sign": 0,
+            "numbers": [
+              "5910"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "SKE"
+                ],
+                "years": [
+                  [
+                    2018,
+                    2025
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "subaru-low-pressure-fuel-pump",
+            "sign": 1,
+            "numbers": [
+              "5434"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "SKE"
+                ],
+                "years": [
+                  [
+                    2018,
+                    2019
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "subaru-forester-ske-xv-gte-rear-stabilizer-bolts",
+            "sign": 0,
+            "numbers": [
+              "4937"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "SKE"
+                ],
+                "years": [
+                  [
+                    2018,
+                    2019
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "subaru-forester-ske-xv-gte-pcv-valve",
+            "sign": 0,
+            "numbers": [
+              "4612"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "SKE"
+                ],
+                "years": [
+                  [
+                    2018,
+                    2018
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      ],
+      "xv-gte": [
+        [
+          {
+            "entry": "subaru-e-boxer-belt-tensioner",
+            "sign": 0,
+            "numbers": [
+              "5910"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "GTE"
+                ],
+                "years": [
+                  [
+                    2018,
+                    2023
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "subaru-low-pressure-fuel-pump",
+            "sign": 1,
+            "numbers": [
+              "5434"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "GTE"
+                ],
+                "years": [
+                  [
+                    2018,
+                    2019
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "subaru-forester-ske-xv-gte-rear-stabilizer-bolts",
+            "sign": 0,
+            "numbers": [
+              "4937"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "GTE"
+                ],
+                "years": [
+                  [
+                    2018,
+                    2019
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "subaru-forester-ske-xv-gte-pcv-valve",
+            "sign": 0,
+            "numbers": [
+              "4612"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "GTE"
+                ],
+                "years": [
+                  [
+                    2018,
+                    2018
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      ],
+      "crosstrek-gu": [
+        [
+          {
+            "entry": "subaru-e-boxer-belt-tensioner",
+            "sign": 0,
+            "numbers": [
+              "5910"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "GUD",
+                  "GUE"
+                ],
+                "years": [
+                  [
+                    2023,
+                    2026
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      ],
+      "rx8-se3p": [
+        [
+          {
+            "entry": "mazda-rx8-atenza-fuel-tank-pump-ring",
+            "sign": 0,
+            "numbers": [
+              "5013",
+              "3916"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "SE3P"
+                ],
+                "years": [
+                  [
+                    2003,
+                    2012
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "entry": "mazda-rx8-se3p-fuel-pump-ball-joint",
+            "sign": 0,
+            "numbers": [
+              "4045"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "SE3P"
+                ],
+                "years": [
+                  [
+                    2003,
+                    2008
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "mazda-rx8-atenza-gg-gy-takata-airbags",
+            "sign": 0,
+            "numbers": [],
+            "rows": [
+              {
+                "codes": [
+                  "SE3P"
+                ],
+                "years": [
+                  [
+                    2003,
+                    2008
+                  ]
+                ]
+              }
+            ],
+            "elsewhere": true
+          }
+        ]
+      ],
+      "cx7-er3p": [
+        [
+          {
+            "entry": "mazda-cx7-atenza-gh-takata-passenger-airbag",
+            "sign": 0,
+            "numbers": [
+              "3938"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "ER3P"
+                ],
+                "years": [
+                  [
+                    2006,
+                    2009
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      ],
+      "atenza-gg-gy": [
+        [
+          {
+            "entry": "mazda-rx8-atenza-fuel-tank-pump-ring",
+            "sign": 0,
+            "numbers": [
+              "5013"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "GG3P"
+                ],
+                "years": [
+                  [
+                    2005,
+                    2007
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "mazda-rx8-atenza-gg-gy-takata-airbags",
+            "sign": 0,
+            "numbers": [],
+            "rows": [
+              {
+                "codes": [
+                  "GG3P",
+                  "GG3S",
+                  "GGEP",
+                  "GGES",
+                  "GY3W",
+                  "GYEW"
+                ],
+                "years": [
+                  [
+                    2002,
+                    2007
+                  ]
+                ]
+              }
+            ],
+            "elsewhere": true
+          }
+        ]
+      ],
+      "atenza-gh": [
+        [
+          {
+            "entry": "mazda-rx8-atenza-fuel-tank-pump-ring",
+            "sign": 0,
+            "numbers": [
+              "5013"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "GH5AP",
+                  "GH5AS",
+                  "GH5AW"
+                ],
+                "years": [
+                  [
+                    2008,
+                    2012
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "mazda-cx7-atenza-gh-takata-passenger-airbag",
+            "sign": 0,
+            "numbers": [
+              "3938"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "GH5AP",
+                  "GH5AS",
+                  "GH5AW"
+                ],
+                "years": [
+                  [
+                    2008,
+                    2009
+                  ]
+                ]
+              },
+              {
+                "codes": [
+                  "GH5FP",
+                  "GH5FS",
+                  "GH5FW",
+                  "GHEFP",
+                  "GHEFS",
+                  "GHEFW"
+                ],
+                "years": [
+                  [
+                    2007,
+                    2009
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    "entries": {
+      "honda-nbox-jf3-jf4-fuel-pump": [
+        {
+          "from": "notice",
+          "en": {
+            "names": [
+              {
+                "name": "difficult starting"
+              },
+              {
+                "name": "failure to accelerate"
+              },
+              {
+                "name": "vibration"
+              },
+              {
+                "name": "stalling"
+              }
+            ],
+            "now": "Stop in a safe place and call a Honda dealer. Do not keep driving to see whether it happens again."
+          },
+          "ja": {
+            "names": [
+              {
+                "name": "エンジンがかかりにくい"
+              },
+              {
+                "name": "加速しない"
+              },
+              {
+                "name": "振動"
+              },
+              {
+                "name": "エンスト"
+              }
+            ],
+            "now": "安全な場所に止めて、ホンダの販売店に連絡してください。また起きるか確かめるために走り続けないでください。"
+          }
+        }
+      ],
+      "honda-n-series-egr-pipe": [
+        {
+          "from": "notice",
+          "en": {
+            "names": [
+              {
+                "name": "large vibration at idle"
+              },
+              {
+                "name": "failure to accelerate while driving"
+              },
+              {
+                "name": "the engine stops while driving"
+              }
+            ],
+            "now": "Honda asks owners to contact a dealer early. If the engine stops, brake harder than usual, hold the wheel firmly, stop somewhere safe and switch on the hazard lights."
+          },
+          "ja": {
+            "names": [
+              {
+                "name": "アイドリング時の大きな振動"
+              },
+              {
+                "name": "走行中に加速しない"
+              },
+              {
+                "name": "走行中にエンジンが止まる"
+              }
+            ],
+            "now": "ホンダは、早めに販売店へ連絡するよう求めています。エンジンが止まったら、いつもより強くブレーキを踏み、ハンドルをしっかり握って安全な場所に止め、ハザードランプをつけてください。"
+          }
+        }
+      ],
+      "honda-fuel-pump-wrong-packing": [
+        {
+          "from": "project",
+          "en": {
+            "names": [
+              {
+                "name": "a smell of gasoline"
+              },
+              {
+                "name": "fuel dripping under the car"
+              }
+            ],
+            "now": "Stop in a safe place, switch the engine off and get everyone out. Keep flames away, do not touch fuel parts and call a dealer or roadside assistance. With smoke, fire or a leak, get away and call 119."
+          },
+          "ja": {
+            "names": [
+              {
+                "name": "ガソリンの臭い"
+              },
+              {
+                "name": "車の下への燃料の滴り"
+              }
+            ],
+            "now": "安全な場所に止めてエンジンを切り、全員が降りてください。火気を遠ざけ、燃料系の部品に触らずに、販売店かロードサービスに連絡してください。煙や火、漏れがあれば、車から離れて119番に通報してください。"
+          }
+        }
+      ],
+      "honda-fuel-pump-recall-rework": [
+        {
+          "from": "project",
+          "en": {
+            "names": [
+              {
+                "name": "a smell of gasoline"
+              },
+              {
+                "name": "fuel dripping under the car"
+              }
+            ],
+            "now": "Stop in a safe place, switch the engine off and get everyone out. Keep flames away, do not touch fuel parts and call a dealer or roadside assistance. With smoke, fire or a leak, get away and call 119."
+          },
+          "ja": {
+            "names": [
+              {
+                "name": "ガソリンの臭い"
+              },
+              {
+                "name": "車の下への燃料の滴り"
+              }
+            ],
+            "now": "安全な場所に止めてエンジンを切り、全員が降りてください。火気を遠ざけ、燃料系の部品に触らずに、販売店かロードサービスに連絡してください。煙や火、漏れがあれば、車から離れて119番に通報してください。"
+          }
+        }
+      ],
+      "honda-nbox-jf5-jf6-vsa-brake-program": [
+        {
+          "from": "project",
+          "en": {
+            "names": [
+              {
+                "name": "the brake pedal needs more force than usual just after starting"
+              }
+            ],
+            "now": "Keep pressing it firmly, stop in a safe place and contact a Honda dealer."
+          },
+          "ja": {
+            "names": [
+              {
+                "name": "始動してすぐ、ブレーキペダルがいつもより重い"
+              }
+            ],
+            "now": "しっかり踏み続けて安全な場所に止め、ホンダの販売店に連絡してください。"
+          }
+        }
+      ],
+      "honda-n-series-rear-axle-beam": [
+        {
+          "from": "project",
+          "en": {
+            "names": [
+              {
+                "name": "the right rear wheel is visibly tilted"
+              },
+              {
+                "name": "the car suddenly becomes unstable"
+              }
+            ],
+            "now": "Stop in a safe place and arrange a tow. Do not drive on to check it."
+          },
+          "ja": {
+            "names": [
+              {
+                "name": "右後輪が目に見えて傾いている"
+              },
+              {
+                "name": "急に車が不安定になる"
+              }
+            ],
+            "now": "安全な場所に止めて、搬送を手配してください。確かめるために走り続けないでください。"
+          }
+        }
+      ],
+      "suzuki-wagon-r-mh23s-ac-compressor-evaporator": [
+        {
+          "from": "notice",
+          "en": {
+            "names": [
+              {
+                "name": "weaker cooling of the air conditioner"
+              }
+            ],
+            "now": "Leave the air conditioner off until a dealer has looked at it."
+          },
+          "ja": {
+            "names": [
+              {
+                "name": "エアコンの冷えが悪くなる"
+              }
+            ],
+            "now": "販売店で見てもらうまで、エアコンを切っておいてください。"
+          }
+        },
+        {
+          "from": "notice",
+          "en": {
+            "names": [
+              {
+                "name": "the engine stalls while the car is moving"
+              }
+            ],
+            "now": "Switch on the hazard lights, brake and steer firmly and stop in a safe place. Then switch the air conditioner off and call a dealer or roadside assistance before you drive on."
+          },
+          "ja": {
+            "names": [
+              {
+                "name": "走っている間にエンジンが止まる"
+              }
+            ],
+            "now": "ハザードランプをつけ、ブレーキもハンドルもしっかり操作して、安全な場所に止めてください。エアコンを切り、また走り出す前に、販売店かロードサービスに連絡してください。"
+          }
+        }
+      ],
+      "suzuki-wagon-r-mh23s-4wd-drive-shaft": [
+        {
+          "from": "notice",
+          "en": {
+            "names": [
+              {
+                "name": "unusual noise"
+              },
+              {
+                "name": "an oil leak"
+              },
+              {
+                "name": "weak acceleration"
+              }
+            ],
+            "now": "Stop in a safe place, on level ground if you can, set the parking brake firmly and call a dealer or roadside assistance.",
+            "only": "with four-wheel drive"
+          },
+          "ja": {
+            "names": [
+              {
+                "name": "異音"
+              },
+              {
+                "name": "オイル漏れ"
+              },
+              {
+                "name": "加速が鈍い"
+              }
+            ],
+            "now": "安全な場所に止めてください（できれば平らな所）。パーキングブレーキをしっかりかけて、販売店かロードサービスに連絡してください。",
+            "only": "四輪駆動車"
+          }
+        }
+      ],
+      "suzuki-wagon-r-mh23s-back-door-latch": [
+        {
+          "from": "notice",
+          "en": {
+            "names": [
+              {
+                "name": "the back door catches only when slammed"
+              },
+              {
+                "name": "the closed back door moves when you pull at it"
+              }
+            ],
+            "now": "Do not drive like that. Call a dealer, and do not let luggage lean against the door."
+          },
+          "ja": {
+            "names": [
+              {
+                "name": "バックドアを強く閉めないとかからない"
+              },
+              {
+                "name": "閉めたバックドアが、引くと動く"
+              }
+            ],
+            "now": "そのまま走らずに、販売店へ連絡してください。荷物をドアに寄りかからせないでください。"
+          }
+        }
+      ],
+      "suzuki-wagon-r-mh23s-rear-wheel-speed-sensor": [
+        {
+          "from": "notice",
+          "en": {
+            "names": [
+              {
+                "light": "abs",
+                "name": "ABS warning light",
+                "hint": "yellow letters “ABS”"
+              }
+            ],
+            "now": "Keep more distance, brake early and have a dealer check the car soon. If the red brake warning light comes on as well, stop in a safe place and do not drive on.",
+            "only": "with four-wheel drive"
+          },
+          "ja": {
+            "names": [
+              {
+                "light": "abs",
+                "name": "ABSの警告灯",
+                "hint": "黄色い「ABS」の文字"
+              }
+            ],
+            "now": "車間距離を長めにとって早めにブレーキをかけ、早めに販売店で点検を受けてください。赤いブレーキ警告灯も一緒についたら、安全な場所に止め、そのまま走らないでください。",
+            "only": "四輪駆動車"
+          }
+        },
+        {
+          "from": "notice",
+          "en": {
+            "names": [
+              {
+                "name": "the speedometer does not work"
+              }
+            ],
+            "now": "Drive no further than necessary and have a dealer check the car soon.",
+            "only": "with four-wheel drive"
+          },
+          "ja": {
+            "names": [
+              {
+                "name": "速度計が動かない"
+              }
+            ],
+            "now": "必要以上に走らず、早めに販売店で点検を受けてください。",
+            "only": "四輪駆動車"
+          }
+        }
+      ],
+      "suzuki-wagon-r-mh23s-evaporator-leak": [
+        {
+          "from": "notice",
+          "en": {
+            "names": [
+              {
+                "name": "poor cooling of the air conditioner"
+              }
+            ],
+            "now": "Have an air-conditioning specialist find the leak before you pay for a refill or a repair."
+          },
+          "ja": {
+            "names": [
+              {
+                "name": "エアコンの冷えが悪い"
+              }
+            ],
+            "now": "ガスの補充や修理を頼む前に、漏れている場所を専門業者に調べてもらってください。"
+          }
+        }
+      ],
+      "daihatsu-tanto-la600s-brake-booster-corrosion": [
+        {
+          "from": "notice",
+          "en": {
+            "names": [
+              {
+                "name": "the brake pedal needs unusually high effort"
+              },
+              {
+                "name": "a change in braking performance"
+              }
+            ],
+            "now": "Keep pressing the pedal firmly and stop in a safe place. Do not test the brakes again and again. Ask a workshop about safe transport before you drive the car."
+          },
+          "ja": {
+            "names": [
+              {
+                "name": "ブレーキペダルに普段より強い力が必要"
+              },
+              {
+                "name": "ブレーキの効き方が変わった"
+              }
+            ],
+            "now": "ペダルをしっかり踏み続けて、安全な場所に止めてください。ブレーキを何度も試さず、車を走らせる前に、安全な搬送方法を整備工場に相談してください。"
+          }
+        }
+      ],
+      "daihatsu-tanto-la600s-rear-brake-adjuster": [
+        {
+          "from": "project",
+          "en": {
+            "names": [
+              {
+                "name": "the brake pedal or the parking brake travels further than usual"
+              }
+            ],
+            "now": "Stop in a safe place, and have the brakes checked before you drive on."
+          },
+          "ja": {
+            "names": [
+              {
+                "name": "ブレーキペダルや駐車ブレーキがいつもより深く動く"
+              }
+            ],
+            "now": "安全な場所に止めて、走り続ける前に、ブレーキを点検してもらってください。"
+          }
+        }
+      ],
+      "nissan-serena-c26-fuel-sensor-pump": [
+        {
+          "from": "project",
+          "en": {
+            "names": [
+              {
+                "name": "a smell of fuel"
+              }
+            ],
+            "now": "Stop in a safe place, switch the engine off and get everyone out. Keep flames away and call a dealer or roadside assistance. With smoke, fire or a leak, get away from the car and call 119."
+          },
+          "ja": {
+            "names": [
+              {
+                "name": "燃料のにおい"
+              }
+            ],
+            "now": "安全な場所に止めてエンジンを切り、全員が降りてください。火気を遠ざけて、販売店かロードサービスに連絡してください。煙や火、漏れがあれば、車から離れて119番に通報してください。"
+          }
+        },
+        {
+          "from": "notice",
+          "en": {
+            "names": [
+              {
+                "light": "unnamed",
+                "name": "a warning light",
+                "hint": "not known which one"
+              },
+              {
+                "name": "the engine runs badly or stops in severe cold"
+              }
+            ],
+            "now": "If the engine stops on the road: hazard lights on, roll to the safest place, everyone out of the traffic, call roadside assistance. Have an open recall 3248 or 3476 done before you drive on."
+          },
+          "ja": {
+            "names": [
+              {
+                "light": "unnamed",
+                "name": "警告灯",
+                "hint": "どの警告灯かは不明"
+              },
+              {
+                "name": "厳しい寒さでエンジンが不調になる、止まる"
+              }
+            ],
+            "now": "路上でエンジンが止まったら、ハザードランプをつけて一番安全な場所に止め、全員が車の流れから離れて、ロードサービスを呼んでください。未実施のリコール3248・3476は、乗る前に修理を受けてください。"
+          }
+        }
+      ],
+      "nissan-serena-c26-note-e12-start-button": [
+        {
+          "from": "project",
+          "en": {
+            "names": [
+              {
+                "name": "the start button feels stiff or comes back slowly"
+              },
+              {
+                "name": "the engine stops while driving"
+              }
+            ],
+            "now": "If the button stays in, do not drive; have a dealer check it. If the engine stops on the road: hazard lights on, roll to the safest place, everyone out of the traffic, call roadside assistance."
+          },
+          "ja": {
+            "names": [
+              {
+                "name": "スタートボタンの動きが渋い、戻りが遅い"
+              },
+              {
+                "name": "走行中にエンジンが止まる"
+              }
+            ],
+            "now": "ボタンが戻らなければ、車を走らせず、販売店で点検を受けてください。路上でエンジンが止まったら、ハザードランプをつけて一番安全な場所に止め、全員が車の流れから離れて、ロードサービスを呼んでください。"
+          }
+        }
+      ],
+      "nissan-serena-c26-power-distributor": [
+        {
+          "from": "project",
+          "en": {
+            "names": [
+              {
+                "name": "a burning smell"
+              },
+              {
+                "name": "smoke"
+              }
+            ],
+            "now": "Stop in a safe place, switch the engine off, get everyone out and away from the car, and call the fire service (119). Do not open the bonnet."
+          },
+          "ja": {
+            "names": [
+              {
+                "name": "焦げたにおい"
+              },
+              {
+                "name": "煙"
+              }
+            ],
+            "now": "安全な場所に止めてエンジンを切り、全員が車から離れて、119番に通報してください。ボンネットは開けないでください。"
+          }
+        }
+      ],
+      "nissan-serena-c26-hybrid-cvt-belt": [
+        {
+          "from": "project",
+          "en": {
+            "names": [
+              {
+                "name": "the car loses drive on the road"
+              }
+            ],
+            "now": "Switch on the hazard lights, let the car roll to the safest place within reach, get everyone out of the traffic and call roadside assistance. Do not keep trying to drive on."
+          },
+          "ja": {
+            "names": [
+              {
+                "name": "走行中に車が進まなくなる"
+              }
+            ],
+            "now": "ハザードランプをつけ、惰性で行ける範囲の一番安全な場所に止めてください。全員が車の流れから離れて、ロードサービスを呼んでください。何度も走らせようとしないでください。"
+          }
+        }
+      ],
+      "nissan-serena-c26-eco-motor-bearing": [
+        {
+          "from": "notice",
+          "en": {
+            "names": [
+              {
+                "light": "charge",
+                "name": "charge warning light",
+                "hint": "red battery symbol"
+              },
+              {
+                "light": "idling_stop",
+                "name": "flashing idling-stop indicator"
+              },
+              {
+                "name": "unusual noise"
+              }
+            ],
+            "now": "Stop in a safe place and contact a Nissan dealer or roadside assistance. Do not keep restarting the engine to try it out.",
+            "only": "with idling stop"
+          },
+          "ja": {
+            "names": [
+              {
+                "light": "charge",
+                "name": "充電警告灯",
+                "hint": "赤いバッテリーのマーク"
+              },
+              {
+                "light": "idling_stop",
+                "name": "アイドリングストップ表示灯の点滅"
+              },
+              {
+                "name": "異音"
+              }
+            ],
+            "now": "安全な場所に止めて、日産の販売店かロードサービスに連絡してください。何度も始動し直して試さないでください。",
+            "only": "アイドリングストップ付きの車"
+          }
+        }
+      ],
+      "nissan-serena-c26-hybrid-eco-motor-bearing": [
+        {
+          "from": "notice",
+          "en": {
+            "names": [
+              {
+                "light": "charge",
+                "name": "charge warning light",
+                "hint": "red battery symbol"
+              },
+              {
+                "light": "idling_stop",
+                "name": "flashing idling-stop indicator"
+              },
+              {
+                "name": "unusual noise"
+              }
+            ],
+            "now": "Nissan asks owners to call a dealer and have the car checked soon. Once one of the two lights appears, stop in a safe place and do not drive on."
+          },
+          "ja": {
+            "names": [
+              {
+                "light": "charge",
+                "name": "充電警告灯",
+                "hint": "赤いバッテリーのマーク"
+              },
+              {
+                "light": "idling_stop",
+                "name": "アイドリングストップ表示灯の点滅"
+              },
+              {
+                "name": "異音"
+              }
+            ],
+            "now": "日産は、販売店に連絡して早めに診断を受けるよう求めています。どちらかの表示が出たら、安全な場所に止め、走り続けないでください。"
+          }
+        }
+      ],
+      "nissan-serena-c26-alternator-pulley": [
+        {
+          "from": "notice",
+          "en": {
+            "names": [
+              {
+                "light": "charge",
+                "name": "charge warning light",
+                "hint": "red battery symbol"
+              },
+              {
+                "name": "unusual noise"
+              },
+              {
+                "name": "a burning smell"
+              },
+              {
+                "name": "smoke"
+              }
+            ],
+            "now": "Stop in a safe place and call a dealer or roadside assistance. With smoke or a burning smell, switch the engine off, get everyone out and away from the car, call 119 and do not open the bonnet.",
+            "only": "without idling stop"
+          },
+          "ja": {
+            "names": [
+              {
+                "light": "charge",
+                "name": "充電警告灯",
+                "hint": "赤いバッテリーのマーク"
+              },
+              {
+                "name": "異音"
+              },
+              {
+                "name": "焦げたにおい"
+              },
+              {
+                "name": "煙"
+              }
+            ],
+            "now": "安全な場所に止めて、販売店かロードサービスに連絡してください。煙や焦げたにおいがあれば、エンジンを切り、全員が車から離れて119番に通報し、ボンネットは開けないでください。",
+            "only": "アイドリングストップのない車"
+          }
+        }
+      ],
+      "mazda-cx5-ke2-injector-seal-oil-strainer": [
+        {
+          "from": "notice",
+          "en": {
+            "names": [
+              {
+                "light": "unnamed",
+                "name": "a warning light",
+                "hint": "not known which one"
+              },
+              {
+                "name": "low oil pressure"
+              }
+            ],
+            "now": "Stop in a safe place and switch the engine off. If low oil pressure is suspected, do not start it again, and let a workshop decide about transport and testing."
+          },
+          "ja": {
+            "names": [
+              {
+                "light": "unnamed",
+                "name": "警告灯",
+                "hint": "どの警告灯かは不明"
+              },
+              {
+                "name": "油圧の低下"
+              }
+            ],
+            "now": "安全な場所に止めて、エンジンを切ってください。油圧の低下が疑われるときは、かけ直さず、搬送と点検を工場に相談してください。"
+          }
+        }
+      ],
+      "toyota-86-subaru-brz-valve-spring": [
+        {
+          "from": "notice",
+          "en": {
+            "names": [
+              {
+                "name": "engine noise"
+              },
+              {
+                "name": "rough running"
+              },
+              {
+                "name": "stalling"
+              }
+            ],
+            "now": "Stop in a safe place, and ask a dealer before you drive the car again."
+          },
+          "ja": {
+            "names": [
+              {
+                "name": "エンジンの異音"
+              },
+              {
+                "name": "エンジンの不調"
+              },
+              {
+                "name": "エンスト"
+              }
+            ],
+            "now": "安全な場所に止めて、また走らせる前に、販売店に相談してください。"
+          }
+        }
+      ],
+      "subaru-low-pressure-fuel-pump": [
+        {
+          "from": "notice",
+          "en": {
+            "names": [
+              {
+                "light": "engine",
+                "name": "engine warning light",
+                "hint": "yellow engine symbol"
+              },
+              {
+                "name": "hard starting"
+              },
+              {
+                "name": "poor acceleration"
+              },
+              {
+                "name": "stalling"
+              }
+            ],
+            "now": "Toyota asks owners to contact a dealer promptly. If the engine stalls, switch on the hazard lights, stop in a safe place and wait outside the guardrail."
+          },
+          "ja": {
+            "names": [
+              {
+                "light": "engine",
+                "name": "エンジン警告灯",
+                "hint": "黄色いエンジンのマーク"
+              },
+              {
+                "name": "エンジンがかかりにくい"
+              },
+              {
+                "name": "加速しない"
+              },
+              {
+                "name": "エンスト"
+              }
+            ],
+            "now": "トヨタは、早めに販売店へ連絡するよう求めています。エンストしたら、ハザードランプをつけて安全な場所に止め、ガードレールの外側で待ってください。"
+          }
+        },
+        {
+          "from": "notice",
+          "en": {
+            "names": [
+              {
+                "name": "hard starting"
+              },
+              {
+                "name": "no acceleration while driving"
+              },
+              {
+                "name": "vibration"
+              },
+              {
+                "name": "stalling"
+              }
+            ],
+            "now": "Subaru asks owners to drive as little as possible and to call a dealer. If the engine stalls, switch on the hazard lights, stop in a safe place and wait outside the guardrail."
+          },
+          "ja": {
+            "names": [
+              {
+                "name": "エンジンがかかりにくい"
+              },
+              {
+                "name": "走行中に加速しない"
+              },
+              {
+                "name": "振動"
+              },
+              {
+                "name": "エンスト"
+              }
+            ],
+            "now": "スバルは、できるだけ運転を控えて販売店へ連絡するよう求めています。エンストしたら、ハザードランプをつけて安全な場所に止め、ガードレールの外側で待ってください。"
+          }
+        }
+      ],
+      "subaru-brz-zc6-rear-spoiler-bolts": [
+        {
+          "from": "project",
+          "en": {
+            "names": [
+              {
+                "name": "the rear spoiler moves or rattles"
+              }
+            ],
+            "now": "Do not drive the car. Call a Subaru dealer."
+          },
+          "ja": {
+            "names": [
+              {
+                "name": "リヤスポイラーが動く、音がする"
+              }
+            ],
+            "now": "走らせずに、スバルの販売店へ連絡してください。"
+          }
+        }
+      ],
+      "honda-stepwgn-nbox-plus-tailgate-stay": [
+        {
+          "from": "project",
+          "en": {
+            "names": [
+              {
+                "name": "the tailgate does not stay up by itself"
+              },
+              {
+                "name": "a stay of the tailgate is loose or crooked"
+              }
+            ],
+            "now": "Do not use the tailgate or stand under it, and have a Honda dealer check it."
+          },
+          "ja": {
+            "names": [
+              {
+                "name": "テールゲートが開いたままにならない"
+              },
+              {
+                "name": "テールゲートのステーがぐらつく、曲がって見える"
+              }
+            ],
+            "now": "テールゲートを使わず、下にも立たないでください。ホンダの販売店で点検を受けてください。"
+          }
+        }
+      ],
+      "honda-rk-stepwgn-cvt-judder": [
+        {
+          "from": "project",
+          "en": {
+            "names": [
+              {
+                "name": "vibration (judder)"
+              }
+            ],
+            "now": "Note when it shakes, and find out which transmission the car has before you pay for a repair."
+          },
+          "ja": {
+            "names": [
+              {
+                "name": "振動（ジャダー）"
+              }
+            ],
+            "now": "いつ揺れるかを書き留めてください。修理を頼む前に、変速機の種類を確かめてください。"
+          }
+        }
+      ],
+      "toyota-aqua-nhp10-brake-actuator": [
+        {
+          "from": "notice",
+          "en": {
+            "names": [
+              {
+                "light": "brakes",
+                "name": "several brake warning lights",
+                "hint": "“!” in a circle"
+              },
+              {
+                "name": "a warning buzzer"
+              },
+              {
+                "name": "a changed braking response"
+              }
+            ],
+            "now": "Stop in a safe place and call a Toyota dealer or roadside assistance. Do not drive to try it out. With continued use, the braking assistance can weaken."
+          },
+          "ja": {
+            "names": [
+              {
+                "light": "brakes",
+                "name": "ブレーキ関連の複数の警告灯",
+                "hint": "丸に「！」のマーク"
+              },
+              {
+                "name": "警告音"
+              },
+              {
+                "name": "ブレーキの効き方が変わった"
+              }
+            ],
+            "now": "安全な場所に止めて、トヨタの販売店かロードサービスに電話してください。確かめるために走らないでください。使い続けると、ブレーキの補助が弱まるおそれがあります。"
+          }
+        }
+      ],
+      "toyota-aqua-nhp10-sienta-nhp170g-dc-dc-converter": [
+        {
+          "from": "notice",
+          "en": {
+            "names": [
+              {
+                "light": "unnamed",
+                "name": "a warning light",
+                "hint": "not known which one"
+              }
+            ],
+            "now": "Do not drive on. Stop in a safe place and call a Toyota dealer or roadside assistance. A new 12 V battery does not repair this fault."
+          },
+          "ja": {
+            "names": [
+              {
+                "light": "unnamed",
+                "name": "警告灯",
+                "hint": "どの警告灯かは不明"
+              }
+            ],
+            "now": "走り続けず、安全な場所に止めて、トヨタの販売店かロードサービスに連絡してください。補機バッテリー（12V）を交換しても、この不具合は直りません。"
+          }
+        }
+      ],
+      "toyota-aqua-voxy-sienta-hybrid-power-module": [
+        {
+          "from": "notice",
+          "en": {
+            "names": [
+              {
+                "light": "engine",
+                "name": "engine warning light",
+                "hint": "yellow engine symbol"
+              },
+              {
+                "name": "loss of drive power for a short time"
+              }
+            ],
+            "now": "Switch on the hazard lights, stop in a safe place and call a Toyota dealer, even if the power comes back."
+          },
+          "ja": {
+            "names": [
+              {
+                "light": "engine",
+                "name": "エンジン警告灯",
+                "hint": "黄色いエンジンのマーク"
+              },
+              {
+                "name": "短い間、動力がなくなる"
+              }
+            ],
+            "now": "ハザードランプをつけて安全な場所に止め、すぐに元に戻っても、トヨタの販売店に連絡してください。"
+          }
+        }
+      ],
+      "toyota-prius-zvw50-parking-brake": [
+        {
+          "from": "notice",
+          "en": {
+            "names": [
+              {
+                "name": "the parking brake does not hold the car"
+              }
+            ],
+            "now": "Park on level ground and always put the car in P. Do not try the brake on a slope. Have a professional check it."
+          },
+          "ja": {
+            "names": [
+              {
+                "name": "駐車ブレーキをかけても車が動く"
+              }
+            ],
+            "now": "平らな所に止めて、必ずPに入れてください。坂道で試さず、専門家の点検を受けてください。"
+          }
+        }
+      ],
+      "toyota-prius-zvw50-engine-wiring": [
+        {
+          "from": "project",
+          "en": {
+            "names": [
+              {
+                "name": "a burning smell"
+              },
+              {
+                "name": "smoke"
+              }
+            ],
+            "now": "Stop in a safe place, switch the car off, get everyone out and away from it, and call the fire service (119). Do not open the bonnet."
+          },
+          "ja": {
+            "names": [
+              {
+                "name": "焦げたにおい"
+              },
+              {
+                "name": "煙"
+              }
+            ],
+            "now": "安全な場所に止めて電源を切り、全員が車から離れて、119番に通報してください。ボンネットは開けないでください。"
+          }
+        }
+      ],
+      "toyota-voxy-noah-sienta-prius-airbag-sensors": [
+        {
+          "from": "notice",
+          "en": {
+            "names": [
+              {
+                "light": "airbag",
+                "name": "airbag warning light",
+                "hint": "red symbol of a person and an airbag"
+              }
+            ],
+            "now": "Have a Toyota dealer check the car at once. Until then, do not count on the airbags."
+          },
+          "ja": {
+            "names": [
+              {
+                "light": "airbag",
+                "name": "エアバッグ警告灯",
+                "hint": "赤い、人とエアバッグのマーク"
+              }
+            ],
+            "now": "すぐにトヨタの販売店で点検を受けてください。それまでは、エアバッグを当てにしないでください。"
+          }
+        }
+      ],
+      "honda-idcd-dct-judder": [
+        {
+          "from": "maker",
+          "en": {
+            "names": [
+              {
+                "light": "transmission_hot",
+                "name": "message “トランスミッション高温” (transmission hot)"
+              }
+            ],
+            "now": "Stop in a safe place, switch on the hazard lights and let the gearbox cool with the engine idling until the message goes out. Then have a Honda dealer check the car."
+          },
+          "ja": {
+            "names": [
+              {
+                "light": "transmission_hot",
+                "name": "「トランスミッション高温」の表示"
+              }
+            ],
+            "now": "安全な場所に止めてハザードランプをつけ、メッセージが消えるまで、エンジンをかけたまま冷やしてください。その後、ホンダの販売店で点検を受けてください。"
+          }
+        },
+        {
+          "from": "notice",
+          "en": {
+            "names": [
+              {
+                "light": "transmission_check",
+                "name": "message “トランスミッション点検” (check the transmission)"
+              },
+              {
+                "light": "transmission",
+                "name": "flashing transmission warning light"
+              },
+              {
+                "name": "all shift positions light up at once"
+              },
+              {
+                "name": "the car does not move off"
+              },
+              {
+                "name": "the car starts suddenly"
+              }
+            ],
+            "now": "Stop in a safe place, and call a Honda dealer before you drive on."
+          },
+          "ja": {
+            "names": [
+              {
+                "light": "transmission_check",
+                "name": "「トランスミッション点検」の表示"
+              },
+              {
+                "light": "transmission",
+                "name": "変速機の警告灯の点滅"
+              },
+              {
+                "name": "シフトの表示が全部点く"
+              },
+              {
+                "name": "発進できない"
+              },
+              {
+                "name": "急に発進する"
+              }
+            ],
+            "now": "安全な場所に止めてください。乗り続ける前に、ホンダの販売店に電話してください。"
+          }
+        },
+        {
+          "from": "notice",
+          "en": {
+            "names": [
+              {
+                "name": "the engine stops while driving"
+              }
+            ],
+            "now": "Switch on the hazard lights, let the car roll to the safest place within reach, get everyone out of the traffic and call roadside assistance."
+          },
+          "ja": {
+            "names": [
+              {
+                "name": "走行中にエンジンが止まる"
+              }
+            ],
+            "now": "ハザードランプをつけ、惰性で行ける範囲の一番安全な場所に止めてください。全員が車の流れから離れて、ロードサービスを呼んでください。"
+          }
+        }
+      ],
+      "honda-idcd-first-gear-clutch": [
+        {
+          "from": "maker",
+          "en": {
+            "names": [
+              {
+                "light": "transmission_hot",
+                "name": "message “トランスミッション高温” (transmission hot)"
+              }
+            ],
+            "now": "Stop in a safe place, switch on the hazard lights and let the gearbox cool with the engine idling until the message goes out. Then have a Honda dealer check the car."
+          },
+          "ja": {
+            "names": [
+              {
+                "light": "transmission_hot",
+                "name": "「トランスミッション高温」の表示"
+              }
+            ],
+            "now": "安全な場所に止めてハザードランプをつけ、メッセージが消えるまで、エンジンをかけたまま冷やしてください。その後、ホンダの販売店で点検を受けてください。"
+          }
+        },
+        {
+          "from": "notice",
+          "en": {
+            "names": [
+              {
+                "light": "transmission_check",
+                "name": "message “トランスミッション点検” (check the transmission)"
+              },
+              {
+                "name": "a flashing warning light"
+              },
+              {
+                "name": "the car does not move off"
+              }
+            ],
+            "now": "Stop in a safe place, call a Honda dealer and have the car checked, even if it drives normally again after a restart."
+          },
+          "ja": {
+            "names": [
+              {
+                "light": "transmission_check",
+                "name": "「トランスミッション点検」の表示"
+              },
+              {
+                "name": "警告灯の点滅"
+              },
+              {
+                "name": "発進できない"
+              }
+            ],
+            "now": "安全な場所に止めてください。電源を入れ直して普通に走れても、ホンダの販売店に電話して、点検を受けてください。"
+          }
+        }
+      ],
+      "honda-rear-seat-belt-retractor": [
+        {
+          "from": "project",
+          "en": {
+            "names": [
+              {
+                "name": "a rear seat belt does not lock when you pull it out with a quick jerk"
+              }
+            ],
+            "now": "Do not use that seat, and have a Honda dealer check the belt."
+          },
+          "ja": {
+            "names": [
+              {
+                "name": "後席のベルトをさっと引いてもロックしない"
+              }
+            ],
+            "now": "その席を使わず、ホンダの販売店で点検を受けてください。"
+          }
+        }
+      ],
+      "honda-fit-gk-gp-fuel-pump": [
+        {
+          "from": "notice",
+          "en": {
+            "names": [
+              {
+                "name": "difficult starting"
+              },
+              {
+                "name": "poor acceleration"
+              },
+              {
+                "name": "vibration"
+              },
+              {
+                "name": "stalling"
+              }
+            ],
+            "now": "Stop in a safe place and call a Honda dealer. Do not keep driving to see whether it happens again."
+          },
+          "ja": {
+            "names": [
+              {
+                "name": "エンジンがかかりにくい"
+              },
+              {
+                "name": "加速しない"
+              },
+              {
+                "name": "振動"
+              },
+              {
+                "name": "エンスト"
+              }
+            ],
+            "now": "安全な場所に止めて、ホンダの販売店に連絡してください。また起きるか確かめるために走り続けないでください。"
+          }
+        }
+      ],
+      "honda-brake-operating-simulator": [
+        {
+          "from": "notice",
+          "en": {
+            "names": [
+              {
+                "light": "unnamed",
+                "name": "a warning light",
+                "hint": "not known which one"
+              },
+              {
+                "name": "the brake pedal needs more force than usual"
+              },
+              {
+                "name": "the display asks for an inspection"
+              }
+            ],
+            "now": "Keep pressing the pedal firmly, stop in a safe place and switch on the hazard lights. Do not drive on; call a Honda dealer."
+          },
+          "ja": {
+            "names": [
+              {
+                "light": "unnamed",
+                "name": "警告灯",
+                "hint": "どの警告灯かは不明"
+              },
+              {
+                "name": "ブレーキペダルがいつもより重い"
+              },
+              {
+                "name": "点検を求める案内が画面に出る"
+              }
+            ],
+            "now": "ペダルをしっかり踏み続けて安全な場所に止め、ハザードランプをつけてください。そのまま走り続けず、ホンダの販売店に電話してください。"
+          }
+        }
+      ],
+      "honda-stepwgn-freed-brake-master-cylinder": [
+        {
+          "from": "project",
+          "en": {
+            "names": [
+              {
+                "name": "the brake pedal goes down further than usual"
+              },
+              {
+                "name": "the car slows down less than you expect"
+              }
+            ],
+            "now": "Keep pressing the pedal firmly, stop in a safe place and switch on the hazard lights. Do not drive on; call a Honda dealer or roadside assistance."
+          },
+          "ja": {
+            "names": [
+              {
+                "name": "ブレーキペダルがいつもより深く入る"
+              },
+              {
+                "name": "思ったより減速しない"
+              }
+            ],
+            "now": "しっかり踏み続けて安全な場所に止め、ハザードランプをつけてください。そのまま走らず、ホンダの販売店かロードサービスに連絡してください。"
+          }
+        }
+      ],
+      "honda-freed-gb5-gb8-fuel-pump": [
+        {
+          "from": "notice",
+          "en": {
+            "names": [
+              {
+                "name": "difficult starting"
+              },
+              {
+                "name": "poor acceleration"
+              },
+              {
+                "name": "vibration"
+              },
+              {
+                "name": "stalling"
+              }
+            ],
+            "now": "Stop in a safe place and call a Honda dealer. Do not keep driving to see whether it happens again."
+          },
+          "ja": {
+            "names": [
+              {
+                "name": "エンジンがかかりにくい"
+              },
+              {
+                "name": "加速しない"
+              },
+              {
+                "name": "振動"
+              },
+              {
+                "name": "エンスト"
+              }
+            ],
+            "now": "安全な場所に止めて、ホンダの販売店に連絡してください。また起きるか確かめるために走り続けないでください。"
+          }
+        }
+      ],
+      "honda-vezel-ru-fuel-pump": [
+        {
+          "from": "notice",
+          "en": {
+            "names": [
+              {
+                "name": "difficult starting"
+              },
+              {
+                "name": "poor acceleration"
+              },
+              {
+                "name": "vibration"
+              },
+              {
+                "name": "stalling"
+              }
+            ],
+            "now": "Stop in a safe place and call a Honda dealer. Do not keep driving to see whether it happens again."
+          },
+          "ja": {
+            "names": [
+              {
+                "name": "エンジンがかかりにくい"
+              },
+              {
+                "name": "加速しない"
+              },
+              {
+                "name": "振動"
+              },
+              {
+                "name": "エンスト"
+              }
+            ],
+            "now": "安全な場所に止めて、ホンダの販売店に連絡してください。また起きるか確かめるために走り続けないでください。"
+          }
+        }
+      ],
+      "honda-nwgn-jh-fuel-pump": [
+        {
+          "from": "notice",
+          "en": {
+            "names": [
+              {
+                "name": "difficult starting"
+              },
+              {
+                "name": "poor acceleration"
+              },
+              {
+                "name": "vibration"
+              },
+              {
+                "name": "stalling"
+              }
+            ],
+            "now": "Stop in a safe place and call a Honda dealer. Do not keep driving to see whether it happens again."
+          },
+          "ja": {
+            "names": [
+              {
+                "name": "エンジンがかかりにくい"
+              },
+              {
+                "name": "加速しない"
+              },
+              {
+                "name": "振動"
+              },
+              {
+                "name": "エンスト"
+              }
+            ],
+            "now": "安全な場所に止めて、ホンダの販売店に連絡してください。また起きるか確かめるために走り続けないでください。"
+          }
+        }
+      ],
+      "honda-stepwgn-rp-fuel-pump": [
+        {
+          "from": "notice",
+          "en": {
+            "names": [
+              {
+                "name": "difficult starting"
+              },
+              {
+                "name": "poor acceleration"
+              },
+              {
+                "name": "vibration"
+              },
+              {
+                "name": "stalling"
+              }
+            ],
+            "now": "Stop in a safe place and call a Honda dealer. Do not keep driving to see whether it happens again."
+          },
+          "ja": {
+            "names": [
+              {
+                "name": "エンジンがかかりにくい"
+              },
+              {
+                "name": "加速しない"
+              },
+              {
+                "name": "振動"
+              },
+              {
+                "name": "エンスト"
+              }
+            ],
+            "now": "安全な場所に止めて、ホンダの販売店に連絡してください。また起きるか確かめるために走り続けないでください。"
+          }
+        }
+      ],
+      "toyota-sienta-170-parking-brake-pillar-clip": [
+        {
+          "from": "notice",
+          "en": {
+            "names": [
+              {
+                "name": "the parking brake pedal feels loose or does not hold as before"
+              },
+              {
+                "name": "door locks or power sliding doors behave erratically"
+              },
+              {
+                "name": "damp footwells or water marks near the front pillars"
+              }
+            ],
+            "now": "Do not drive with a sliding door that opens by itself or a parking brake that does not hold. Get professional help."
+          },
+          "ja": {
+            "names": [
+              {
+                "name": "パーキングブレーキのペダルにガタがある、以前のように効かない"
+              },
+              {
+                "name": "ドアロックや電動スライドドアの動きが不安定"
+              },
+              {
+                "name": "足元やフロントピラー付近の湿り・水跡"
+              }
+            ],
+            "now": "勝手に開くスライドドアや、効かないパーキングブレーキのまま走らないでください。専門家の支援を受けてください。"
+          }
+        }
+      ],
+      "toyota-sienta-nhp170g-cowl-louver-water": [
+        {
+          "from": "notice",
+          "en": {
+            "names": [
+              {
+                "name": "abnormal noise from the engine, above all after heavy rain"
+              }
+            ],
+            "now": "Stop in a safe place, switch the car off and leave it off, because a hybrid starts its engine by itself. Then call a Toyota dealer or roadside assistance."
+          },
+          "ja": {
+            "names": [
+              {
+                "name": "エンジンの異音（とくに激しい雨のあと）"
+              }
+            ],
+            "now": "安全な場所に止めて電源を切り、入れ直さないでください（電源が入っていると、エンジンが自動でかかります）。トヨタの販売店かロードサービスに連絡してください。"
+          }
+        }
+      ],
+      "toyota-voxy-noah-esquire-80-fuel-pump": [
+        {
+          "from": "maker",
+          "en": {
+            "names": [
+              {
+                "light": "engine",
+                "name": "engine warning light",
+                "hint": "yellow engine symbol"
+              },
+              {
+                "name": "hard starting"
+              },
+              {
+                "name": "poor acceleration"
+              },
+              {
+                "name": "the car fails on the road"
+              }
+            ],
+            "now": "Contact a dealer promptly. If the car fails on the road, switch on the hazard lights and stop in a safe place such as the shoulder. On an expressway, everyone waits outside the guardrail."
+          },
+          "ja": {
+            "names": [
+              {
+                "light": "engine",
+                "name": "エンジン警告灯",
+                "hint": "黄色いエンジンのマーク"
+              },
+              {
+                "name": "エンジンがかかりにくい"
+              },
+              {
+                "name": "加速が悪い"
+              },
+              {
+                "name": "路上で走れなくなる"
+              }
+            ],
+            "now": "早めに販売店へ連絡してください。路上で走れなくなったら、ハザードランプをつけ、路肩などの安全な場所に止めてください。高速道路では、全員がガードレールの外側などで待ってください。"
+          }
+        }
+      ],
+      "toyota-voxy-noah-esquire-80-hybrid-pump-front-seats": [
+        {
+          "from": "notice",
+          "en": {
+            "names": [
+              {
+                "name": "the recliner lever of a front seat does not go back"
+              },
+              {
+                "name": "the backrest gives way when you lean on it"
+              }
+            ],
+            "now": "Do not drive the car until a dealer has repaired the seat."
+          },
+          "ja": {
+            "names": [
+              {
+                "name": "前席のリクライニングのレバーが元に戻らない"
+              },
+              {
+                "name": "寄りかかると背もたれが動く"
+              }
+            ],
+            "now": "販売店が座席を直すまで、車を走らせないでください。"
+          }
+        },
+        {
+          "from": "notice",
+          "en": {
+            "names": [
+              {
+                "name": "the engine stalls on the road"
+              }
+            ],
+            "now": "Switch on the hazard lights, stop in a safe place away from the traffic and call a Toyota dealer or roadside assistance."
+          },
+          "ja": {
+            "names": [
+              {
+                "name": "路上でエンストする"
+              }
+            ],
+            "now": "ハザードランプをつけ、車の流れから離れた安全な場所に止めて、トヨタの販売店かロードサービスに連絡してください。"
+          }
+        }
+      ],
+      "toyota-voxy-noah-esquire-80-rear-seat-belts": [
+        {
+          "from": "project",
+          "en": {
+            "names": [
+              {
+                "name": "a rear seat belt does not lock when you pull it out with a quick jerk"
+              }
+            ],
+            "now": "Do not use that seat, and have a Toyota dealer check the belt."
+          },
+          "ja": {
+            "names": [
+              {
+                "name": "後席のベルトをさっと引いてもロックしない"
+              }
+            ],
+            "now": "その席を使わず、トヨタの販売店で点検を受けてください。"
+          }
+        }
+      ],
+      "suzuki-spacia-hustler-crank-pulley-bolt": [
+        {
+          "from": "notice",
+          "en": {
+            "names": [
+              {
+                "name": "the engine stalls"
+              }
+            ],
+            "now": "Stop in a safe place and call a Suzuki dealer or roadside assistance. Do not keep driving to see whether it happens again."
+          },
+          "ja": {
+            "names": [
+              {
+                "name": "エンスト"
+              }
+            ],
+            "now": "安全な場所に止めて、スズキの販売店かロードサービスに連絡してください。また起きるか確かめるために走り続けないでください。"
+          }
+        }
+      ],
+      "suzuki-spacia-mk54s-mk94s-body-control-module": [
+        {
+          "from": "notice",
+          "en": {
+            "names": [
+              {
+                "name": "the engine does not start"
+              }
+            ],
+            "now": "Do not try one fix after another. Contact a Suzuki dealer."
+          },
+          "ja": {
+            "names": [
+              {
+                "name": "エンジンがかからない"
+              }
+            ],
+            "now": "自分で対処を重ねず、スズキの販売店に連絡してください。"
+          }
+        }
+      ],
+      "nissan-epower-blowby-hose": [
+        {
+          "from": "notice",
+          "en": {
+            "names": [
+              {
+                "name": "the motor stops while driving"
+              },
+              {
+                "name": "the engine does not start"
+              }
+            ],
+            "now": "Stop somewhere safe and call a Nissan dealer or roadside assistance. Do not keep driving to see whether it happens again."
+          },
+          "ja": {
+            "names": [
+              {
+                "name": "走行中にモーターが止まる"
+              },
+              {
+                "name": "エンジンがかからない"
+              }
+            ],
+            "now": "安全な場所に止めて、日産の販売店かロードサービスに連絡してください。確かめるために走り続けないでください。"
+          }
+        }
+      ],
+      "nissan-epower-vcm-cruise-control": [
+        {
+          "from": "project",
+          "en": {
+            "names": [
+              {
+                "name": "the car accelerates unintentionally just after cruise control ends"
+              }
+            ],
+            "now": "Brake and stop in a safe place. Do not use cruise control until a Nissan dealer has checked the car, and do not try to make it happen again."
+          },
+          "ja": {
+            "names": [
+              {
+                "name": "クルーズコントロールを終えた直後に、意図せず加速する"
+              }
+            ],
+            "now": "ブレーキを踏んで、安全な場所に止めてください。日産の販売店が点検するまで、クルーズコントロールを使わず、再現しようとしないでください。"
+          }
+        }
+      ],
+      "nissan-serena-c27-epower-engine-harness": [
+        {
+          "from": "notice",
+          "en": {
+            "names": [
+              {
+                "name": "the motor stops while driving"
+              }
+            ],
+            "now": "Stop somewhere safe and call a Nissan dealer or roadside assistance."
+          },
+          "ja": {
+            "names": [
+              {
+                "name": "走行中にモーターが止まる"
+              }
+            ],
+            "now": "安全な場所に止めて、日産の販売店かロードサービスに連絡してください。"
+          }
+        }
+      ],
+      "mitsubishi-ek-nissan-dayz-brake-booster-vacuum": [
+        {
+          "from": "project",
+          "en": {
+            "names": [
+              {
+                "name": "the brake pedal needs more force than usual"
+              }
+            ],
+            "now": "Keep pressing it firmly, stop in a safe place and contact a dealer or roadside assistance instead of driving on."
+          },
+          "ja": {
+            "names": [
+              {
+                "name": "ブレーキのペダルがいつもより重い"
+              }
+            ],
+            "now": "しっかり踏み続けて安全な場所に止め、そのまま走らずに、販売店かロードサービスに連絡してください。"
+          }
+        }
+      ],
+      "mitsubishi-ek-nissan-dayz-alternator-pulley": [
+        {
+          "from": "notice",
+          "en": {
+            "names": [
+              {
+                "light": "charge",
+                "name": "charge warning light",
+                "hint": "red battery symbol"
+              },
+              {
+                "name": "unusual noise"
+              }
+            ],
+            "now": "Stop in a safe place and contact a dealer or roadside assistance. Do not drive on to see whether it gets worse.",
+            "only": "without the hybrid system"
+          },
+          "ja": {
+            "names": [
+              {
+                "light": "charge",
+                "name": "充電警告灯",
+                "hint": "赤いバッテリーのマーク"
+              },
+              {
+                "name": "異音"
+              }
+            ],
+            "now": "安全な場所に止めて、販売店かロードサービスに連絡してください。様子を見るために走り続けないでください。",
+            "only": "ハイブリッドシステムのない車"
+          }
+        }
+      ],
+      "subaru-e-boxer-belt-tensioner": [
+        {
+          "from": "notice",
+          "en": {
+            "names": [
+              {
+                "light": "coolant",
+                "name": "coolant temperature warning light",
+                "hint": "red thermometer symbol"
+              }
+            ],
+            "now": "Stop in a safe place, follow the owner's manual for an overheating engine and contact a dealer or roadside assistance. Do not drive on."
+          },
+          "ja": {
+            "names": [
+              {
+                "light": "coolant",
+                "name": "水温警告灯",
+                "hint": "赤い温度計のマーク"
+              }
+            ],
+            "now": "安全な場所に止め、取扱説明書のオーバーヒートの説明に従い、販売店かロードサービスに連絡してください。走り続けないでください。"
+          }
+        }
+      ],
+      "subaru-forester-ske-xv-gte-pcv-valve": [
+        {
+          "from": "notice",
+          "en": {
+            "names": [
+              {
+                "name": "a lot of white smoke from the exhaust"
+              },
+              {
+                "name": "stalling"
+              }
+            ],
+            "now": "Stop in a safe place, switch the engine off and call a Subaru dealer or roadside assistance. Do not drive on."
+          },
+          "ja": {
+            "names": [
+              {
+                "name": "マフラーから多量の白煙が出る"
+              },
+              {
+                "name": "エンスト"
+              }
+            ],
+            "now": "安全な場所に止めてエンジンを切り、スバルの販売店かロードサービスに連絡してください。そのまま走り続けないでください。"
+          }
+        }
+      ],
+      "subaru-forester-ske-xv-gte-rear-stabilizer-bolts": [
+        {
+          "from": "notice",
+          "en": {
+            "names": [
+              {
+                "name": "unusual noise from the rear"
+              }
+            ],
+            "now": "Have a dealer or a workshop look at the car before you go on using it as usual."
+          },
+          "ja": {
+            "names": [
+              {
+                "name": "車の後ろからの異音"
+              }
+            ],
+            "now": "普段どおり乗り続ける前に、販売店か整備工場で見てもらってください。"
+          }
+        }
+      ],
+      "mazda-rx8-atenza-fuel-tank-pump-ring": [
+        {
+          "from": "project",
+          "en": {
+            "names": [
+              {
+                "name": "a smell of fuel"
+              }
+            ],
+            "now": "Stop in a safe place, switch the engine off and get everyone out. Keep flames away and call a dealer or roadside assistance. With smoke, fire or a leak, get away from the car and call 119."
+          },
+          "ja": {
+            "names": [
+              {
+                "name": "燃料のにおい"
+              }
+            ],
+            "now": "安全な場所に止めてエンジンを切り、全員が降りてください。火気を遠ざけて、販売店かロードサービスに連絡してください。煙や火、漏れがあれば、車から離れて119番に通報してください。"
+          }
+        }
+      ],
+      "mazda-rx8-se3p-fuel-pump-ball-joint": [
+        {
+          "from": "project",
+          "en": {
+            "names": [
+              {
+                "name": "a smell of fuel"
+              }
+            ],
+            "now": "Stop in a safe place, switch the engine off and get everyone out. Keep flames away and call a dealer or roadside assistance. With smoke, fire or a leak, get away from the car and call 119."
+          },
+          "ja": {
+            "names": [
+              {
+                "name": "燃料のにおい"
+              }
+            ],
+            "now": "安全な場所に止めてエンジンを切り、全員が降りてください。火気を遠ざけて、販売店かロードサービスに連絡してください。煙や火、漏れがあれば、車から離れて119番に通報してください。"
+          }
+        }
+      ],
+      "mazda-rx8-atenza-gg-gy-takata-airbags": [
+        {
+          "from": "notice",
+          "en": {
+            "names": [
+              {
+                "name": "a warning on the passenger's sun visor that the airbag does not work"
+              }
+            ],
+            "now": "Call a Mazda dealer before you go on using the car, and leave the front passenger seat empty until you know."
+          },
+          "ja": {
+            "names": [
+              {
+                "name": "助手席のサンバイザーに「エアバッグが作動しない」という警告がある"
+              }
+            ],
+            "now": "乗り続ける前にマツダの販売店へ電話し、分かるまでは助手席に人を乗せないでください。"
+          }
+        }
+      ],
+      "mazda-cx7-atenza-gh-takata-passenger-airbag": [
+        {
+          "from": "notice",
+          "en": {
+            "names": [
+              {
+                "name": "a warning on the passenger's sun visor that the airbag does not work"
+              }
+            ],
+            "now": "Call a Mazda dealer before you go on using the car, and leave the front passenger seat empty until you know."
+          },
+          "ja": {
+            "names": [
+              {
+                "name": "助手席のサンバイザーに「エアバッグが作動しない」という警告がある"
+              }
+            ],
+            "now": "乗り続ける前にマツダの販売店へ電話し、分かるまでは助手席に人を乗せないでください。"
+          }
+        }
+      ]
+    },
+    "texts": {
+      "en": {
+        "now": "What to do now",
+        "maker": "MAKER's advice",
+        "project": "this project's advice",
+        "no_early": "no early sign in the notice",
+        "only": "Only CARS.",
+        "call": "Before you pay for a repair or a new battery, call a MAKER dealer and ask whether a recall covers the car. If it does and the work is not done yet, the repair is free in Japan. Any other cause costs money, unless a warranty covers it.",
+        "proof": "A sign is no proof of a recall, and a car without any sign can be affected, too.",
+        "others": "Your warning light is not in this list? There can still be a recall. If a red light stays on, stop in a safe place and call a dealer or roadside assistance (this project's advice)."
+      },
+      "ja": {
+        "now": "今すること",
+        "maker": "MAKERの案内",
+        "project": "本プロジェクトの助言",
+        "no_early": "届出に前ぶれの記載なし",
+        "only": "CARSだけ。",
+        "call": "修理やバッテリーの交換を頼む前に、まずMAKERの販売店に電話して、リコールの対象かを聞いてください。対象で、まだ済んでいなければ、修理は無料です。ほかの原因なら、保証がないかぎり有料です。",
+        "proof": "症状だけで、リコールとは決まりません。症状がなくても、対象の車はあります。",
+        "others": "ここにない警告灯でも、リコールがないとは言えません。赤い警告灯が消えないときは、安全な場所に止めて、販売店かロードサービスに電話してください（本プロジェクトの助言）。"
+      }
+    }
+  }
 }

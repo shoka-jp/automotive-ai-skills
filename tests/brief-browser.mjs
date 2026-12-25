@@ -253,8 +253,9 @@ try {
       const { checks, guide } = data.workflows.find(({ id }) => id === task);
       assert.equal(await page.locator('#workflow-checks li').count(), checks[lang].length);
       // Whoever buys or sells finds what to get in writing right below the questions, and whose car does not go on finds whom to call before everything else.
-      assert.equal(await page.locator('#guide-link').isVisible(), Boolean(guide), task);
-      if (guide) assert.deepEqual(await page.locator(task === 'symptom' ? '#guide-link:has(+ #lookup)' : '#workflow-checks + #guide-link').evaluate(a => [a.textContent, a.getAttribute('href')]), [guide[lang].title + ' →', '../' + guide[lang].path]);
+      const guides = page.locator('#danger a[href*="/docs/"], #workflow-checks + #guide-link').filter({ visible: true });
+      assert.equal(await guides.count(), guide ? 1 : 0, task);
+      if (guide) assert.deepEqual(await guides.evaluate(a => [a.textContent, a.getAttribute('href')]), [(task === 'symptom' ? messages[lang].whom : guide[lang].title) + ' →', '../' + guide[lang].path]);
       questionSets.add(await page.locator('#workflow-checks').textContent());
       await page.click('#copy-checklist');
       const plain = await page.evaluate(() => navigator.clipboard.readText());
@@ -874,6 +875,122 @@ try {
     } finally {
       await phone.close();
     }
+  }
+  // The goal “Explain a symptom” is for the owner of a car, on a small phone: first when not to drive, then the signs that can go with a recall, and no word for a buyer.
+  for (const lang of ['en', 'ja']) {
+    const small = await browser.newContext({ viewport: { width: 360, height: 640 }, hasTouch: true, reducedMotion: 'reduce' }), ja = lang === 'ja';
+    try {
+      const own = await small.newPage(), site = 'https://shoka-jp.github.io/automotive-ai-skills/';
+      own.on('pageerror', e => errors.push(e.message));
+      const open = async (query, wanted = '#result') => {
+        await own.goto(base + `tools/vehicle-brief${ja ? '.ja' : ''}.html${query}`);
+        await own.locator(wanted).waitFor();
+      };
+      const today = await own.evaluate(() => { const now = new Date(); return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`; });
+      const expected = more => makeBrief(data, { vehicle: 'serena', market: 'Japan', task: 'symptom', chosen: true, lang, ...more }, { today });
+      const links = locator => locator.evaluateAll(list => list.map(a => [a.getAttribute('href'), a.target])), plain = text => text.replace(/\s+/g, ' ').trim();
+      await open('?vehicle=serena&task=symptom&market=Japan');
+      const brief = expected(), order = ['result-title', 'danger', 'result-scope', 'signs', 'lookup', 'card', 'workflow-checks', 'copy-checklist', 'copy', 'keep', 'overview', 'selection-status', 'more-sources', 'checklist-details', 'prompt-details'];
+      assert.deepEqual(await own.locator(order.map(id => '#' + id).join()).evaluateAll(nodes => nodes.map(node => node.id)), order);
+      // 1. When not to drive stands on the first screen, with 60 px to spare, also in a wide font, and the number can be pressed.
+      const [stop, guide] = [plain(await own.locator('#danger').innerText()), brief.guide]; // what one sees, not what is only there
+      for (const words of [brief.stop.whom, brief.stop.title, brief.stop.signs, brief.stop.call, brief.stop.now]) assert.ok(stop.includes(words), words);
+      assert.deepEqual(await links(own.locator('#danger a')), [['tel:119', ''], ['../' + guide.path, '']]);
+      // The link to whom to call ends the box, and it may use these 60 px.
+      const bottom = part => own.locator(part).evaluate(node => Math.round(node.getBoundingClientRect().bottom)), above = await own.locator('#result-title').evaluate(node => node.getBoundingClientRect().top);
+      const first = async (car, font) => { const [call, box] = [await bottom('#danger a[href^=tel]'), await bottom('#danger section')]; assert.ok(call <= 580 && box <= 640, `${car}, ${font} font: the number ends at ${call} px, the box at ${box} px`); };
+      const widen = () => own.addStyleTag({ content: '* { font-family: "DejaVu Sans", Verdana, sans-serif !important; }' });
+      const wide = await widen();
+      assert.ok(above >= 0);
+      await first('Serena', 'wide');
+      await own.setViewportSize({ width: 180, height: 640 });
+      // The panel hides what is too wide, so each part is measured, with the text in it.
+      assert.deepEqual(await own.locator('#danger *, #signs *, #questions *, #overview *').evaluateAll(nodes => nodes.filter(node => node.getBoundingClientRect().right > innerWidth || (node.clientWidth && node.scrollWidth > node.clientWidth + 1)).map(node => node.textContent)), [], 'on a phone set to 200 %');
+      await own.setViewportSize({ width: 360, height: 640 });
+      await wide.evaluate(node => node.remove());
+      await first('Serena', 'own');
+      // The Fit has the longest name, and with a year a second line about the notices for other cars.
+      await open('?vehicle=fit-gk-gp&task=symptom&market=Japan');
+      await own.fill('#year', '2018');
+      await own.click('#generate');
+      await first('Fit', 'own');
+      await widen();
+      await first('Fit', 'wide');
+      // 2. The signs, as in the copied text, and each notice leads to its entry. The checklist stays open. One sign of the RX-8 belongs to two notices.
+      const signs = own.locator('#signs li');
+      for (const vehicle of ['rx8-se3p', 'serena']) {
+        await open(`?vehicle=${vehicle}&task=symptom&market=Japan`);
+        const { signs: found, signNotes } = expected({ vehicle });
+        assert.deepEqual(await signs.locator('h4').allTextContents(), found.map(sign => sign.title));
+        for (const [i, { japanese, now, source, notices }] of found.entries()) {
+          const text = plain(await signs.nth(i).textContent());
+          for (const words of [japanese ?? '', now, source, ...notices.map(({ label, about }) => label + (ja ? '：' : ': ') + about)]) assert.ok(text.includes(words), words);
+          assert.deepEqual(await links(signs.nth(i).locator('a')), notices.map(({ path }) => ['../' + path, '_blank']));
+        }
+        assert.deepEqual(await own.locator('#signs section > p').allTextContents(), [messages[lang]['signs-first'], ...signNotes]);
+        assert.equal(await own.locator('#signs section > p:has(+ .sign-list)').innerText(), messages[lang]['signs-first'], 'before the first sign');
+        if (!ja) assert.equal(await own.locator('#signs [lang=ja]').count(), found.length, 'the Japanese names, to be shown at a dealer');
+      }
+      // 3. The recalls are lines that lead to the entries. What an entry tells a buyer to check is not on the page, open or folded.
+      assert.deepEqual(await links(own.locator('#overview ol > li > a')), brief.references.map(({ localized }) => ['../' + localized[lang].path, '_blank']));
+      assert.equal(await own.locator('.reference-card, #overview [aria-expanded], #overview .fold').count(), 0);
+      const told = async () => (await own.locator('#result').textContent()) + await own.locator('#output').inputValue() + await own.locator('#checklist-output').inputValue() + await own.locator('#concern').getAttribute('placeholder');
+      const buyer = ja ? /売主|購入|試乗|引き渡し|現車/ : /\bseller|\bbuy|purchas|test drive|\bviewing/i, everything = ja ? /全文つき/ : /with all details/;
+      assert.doesNotMatch(await told(), buyer);
+      assert.doesNotMatch(await own.locator('#download').textContent(), everything, 'the saved question has no full entries');
+      // 4. The questions begin with the symptom card. It opens beside the checklist, because its text comes back into the form.
+      assert.deepEqual(await links(own.locator('#questions a').first()), [['../' + brief.card.path, '_blank']]);
+      const [card] = await Promise.all([small.waitForEvent('page'), own.locator('#card a').click()]);
+      await card.waitForURL('**/' + brief.card.path);
+      await card.close();
+      // 5. The copied, the saved and the printed text, a shared link and the other language.
+      assert.deepEqual([await own.locator('#output').inputValue(), await own.locator('#checklist-output').inputValue(), await own.locator('#print-output').textContent()], [brief.question, brief.worksheetText, brief.worksheetText]);
+      await own.locator('#keep > summary').click();
+      await own.click('#share');
+      assert.equal(await own.locator('#share-value').inputValue(), `${site}tools/vehicle-brief${ja ? '.ja' : ''}.html?vehicle=serena&task=symptom&market=Japan`);
+      await own.emulateMedia({ media: 'print' });
+      assert.deepEqual(await own.locator('#danger, #signs, #questions, #overview').evaluateAll(nodes => nodes.map(node => [...node.querySelectorAll('*')].some(part => part.checkVisibility()))), [false, false, false, false], 'on paper only the text');
+      const margin = '15mm', sheets = (await own.pdf({ format: 'A4', margin: { top: margin, right: margin, bottom: margin, left: margin } })).toString('latin1').match(/\/Type \/Page\b/g).length;
+      assert.ok(sheets <= 4, `${sheets} sheets of A4 for the car with the most signs`); // 7 with the full entries, now 3, or 4 in a wide font
+      await own.emulateMedia({ media: null });
+      // Loaded again, the checklist is there again. With a code and a year only the signs are left that can go with it, or one sentence.
+      await own.selectOption('#vehicle', 'atenza-gh');
+      await own.selectOption('#code', 'GH5FW');
+      await own.fill('#year', '2011');
+      await own.click('#generate');
+      await own.reload();
+      await own.locator('#result').waitFor();
+      assert.deepEqual([await own.locator('#danger section').count(), await signs.count(), await own.locator('#signs section > p').allTextContents()], [1, 0, [messages[lang]['no-signs']]]);
+      // A car that is not in the list, and one from another country: the numbers and the card are for Japan.
+      await own.selectOption('#vehicle', 'other');
+      await own.click('#generate');
+      assert.deepEqual([await own.locator('#danger section').count(), await own.locator('#signs *').count(), await own.locator('#card a').count()], [1, 0, 1]);
+      await own.selectOption('#market', 'other');
+      await own.click('#generate');
+      assert.deepEqual([await own.locator('#danger section').count(), await own.locator('#danger a').count(), await own.locator('#card *').count()], [1, 0, 0]);
+      // Another goal has all of its own again: its words, its cards and its order.
+      await own.selectOption('#task', 'buy');
+      assert.match(await own.locator('#concern').getAttribute('placeholder'), buyer);
+      await own.selectOption('#market', 'Japan');
+      await own.selectOption('#vehicle', 'serena');
+      await own.fill('#year', '');
+      await own.click('#generate');
+      assert.match(await own.locator('#download').textContent(), everything);
+      assert.deepEqual(await own.locator('#danger *, #signs *, #card *').count(), 0);
+      assert.equal(await own.locator('.reference-card').count(), cardsFor('serena', '', ''));
+      assert.equal(await own.locator('#selection-status + #questions + #more-sources').count(), 1);
+      if (!ja) assert.match(await own.locator('#questions a[hreflang=ja]').textContent(), /seller/);
+      await own.click('#clear-inputs');
+      await own.selectOption('#task', 'symptom');
+      assert.doesNotMatch(await own.locator('#concern').getAttribute('placeholder'), buyer);
+      await own.click('#clear-inputs');
+      assert.match(await own.locator('#concern').getAttribute('placeholder'), buyer, 'cleared, the first goal is chosen again');
+      await open('?task=symptom', '#generate:enabled');
+      assert.doesNotMatch(await own.locator('#concern').getAttribute('placeholder'), buyer, 'a link with this goal and no car');
+      assert.deepEqual(errors, []);
+      await open('?vehicle=dayz-b43w&task=symptom&market=Japan');
+      await own.screenshot({ path: `browser-artifacts/symptom-${lang}-360.png` });
+    } finally { await small.close(); }
   }
   // The prepared date is the visitor's local date: 01:30 on 29 November in Tokyo is still 28 November in UTC.
   const tokyo = await browser.newContext({ timezoneId: 'Asia/Tokyo' });

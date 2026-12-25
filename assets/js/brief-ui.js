@@ -72,6 +72,18 @@ function place() {
   status.style.bottom = `${free(edge) ? edge : 8}px`;
 }
 
+// Who explains a symptom owns the car. What the page otherwise says to a buyer has other words then, also the example in the field for the concern.
+const isOwner = () => $('task').value === 'symptom';
+const forOwners = [
+  ['#concern', 'placeholder', t('e.g. The red battery light has been on since yesterday, and in the morning it squeaks.', '例：昨日から赤いバッテリーのマークがついたままで、朝はキーキー音もします。')],
+  ['#download', 'textContent', t('Save the question for an AI (text)', 'AIへの質問文を保存（テキスト）')], // for this goal it has no full references
+  ['.workflow-checklist a[hreflang]', 'textContent', 'Show the workshop this checklist in Japanese →'], // on the English page
+  ['.after-use p', 'textContent', t('Useful for your visit to the workshop?', '整備工場への相談に役立ちましたか？')],
+].map(([name, part, words]) => ({ node: document.querySelector(name), part, words })).filter(({ node }) => node).map(own => ({ ...own, usual: own.node[own.part] }));
+function wordsForOwners() {
+  for (const { node, part, words, usual } of forOwners) node[part] = isOwner() ? words : usual;
+}
+
 function input() {
   const values = { ...Object.fromEntries(new FormData(form)), lang };
   // The labels of the list name the generation, so a vehicle chosen there needs no model code.
@@ -190,6 +202,51 @@ function choose(car, values) {
   generate();
 }
 
+// Another page of this site, for an owner: the full entry of a notice, or the symptom card. The checklist stays open.
+const besides = (label, path) => Object.assign(link(label, '../' + path), { target: '_blank' });
+
+// A part of the checklist that is empty for the other goals: a box with its heading.
+function fill(id, title, className = '') {
+  const box = element('section', undefined, `workflow-checklist ${className}`), heading = element('h3', title);
+  heading.id = id + '-title';
+  box.setAttribute('aria-labelledby', heading.id);
+  box.append(heading);
+  $(id).replaceChildren(box);
+  return box;
+}
+
+// Before anything else: when not to drive, with the number that one can press, and the page for a car that does not go on.
+function danger({ stop, guide }) {
+  $('danger').replaceChildren();
+  if (!stop) return;
+  const box = fill('danger', stop.title, 'danger'), what = element('p', stop.signs + t(': ', '：')), now = element('p'), call = element('a', '119'), [before, after] = stop.now.split('119');
+  call.href = 'tel:119';
+  what.append(element('strong', stop.call));
+  now.append(before, ...(after ? [call, after] : []));
+  box.append(what, now, ...(guide ? [link(stop.whom + ' →', '../' + guide.path)] : []));
+}
+
+// The signs that can go with a recall, as on the page of the car: what to do now, and only then which notice it can be. Its link leads to the full entry.
+function signs({ signs: found, signNotes }) {
+  $('signs').replaceChildren();
+  if (!signNotes.length) return;
+  const box = fill('signs', messages[lang].signs), list = element('ul', undefined, 'sign-list');
+  for (const { title, japanese, now, source, notices } of found) {
+    const item = element('li'), advice = element('p');
+    item.append(element('h4', title));
+    if (japanese) item.append(Object.assign(element('p', japanese, 'muted'), { lang: 'ja' }));
+    advice.append(element('strong', data.signs.texts[lang].now + t(': ', '：')), now, element('small', t(` (${source})`, `（${source}）`)));
+    item.append(advice, ...notices.map(({ label, path, about }) => {
+      const line = element('p');
+      line.append(besides(label, path), t(': ', '：') + about);
+      return line;
+    }));
+    list.append(item);
+  }
+  // The maker can ask for less than the box above, such as “drive as little as possible” where the engine stalls.
+  box.append(...(found.length ? [element('p', messages[lang]['signs-first'], 'stays'), list] : []), ...signNotes.map(note => element('p', note)));
+}
+
 // The first step: the maker's page that tells what is still open on this one car.
 function lookup(result) {
   $('lookup').replaceChildren();
@@ -228,22 +285,24 @@ function overview(result) {
   const heading = element('h3', overviewTitle(result.references, lang));
   heading.id = 'overview-title';
   box.setAttribute('aria-labelledby', heading.id);
-  const list = element('ol', undefined, 'check-list');
+  const list = element('ol', undefined, 'check-list'), owner = Boolean(result.stop);
   for (const entry of result.references) {
-    const { title, advice } = entry.localized[lang], cars = coverage(entry, lang), line = element('a'), rest = element('div', undefined, 'fold'), item = element('li');
-    line.href = '#' + entry.id;
+    const { title, advice, path } = entry.localized[lang], cars = coverage(entry, lang), rest = element('div', undefined, 'fold'), item = element('li');
+    const line = owner ? besides('', path) : Object.assign(element('a'), { href: '#' + entry.id }); // what there is to check is written for buyers
     line.append(element('strong', noticeName(entry, lang)), ' ' + whatHappens(title), ...(cars ? [element('small', t('Cars: ', '対象：') + cars)] : []));
+    item.append(line);
+    list.append(item);
+    if (owner) continue;
     line.addEventListener('click', event => toggle(entry.id, event));
     rest.append(referenceCard(entry));
     rest.addEventListener('beforematch', () => fold(entry.id, false));
-    item.append(line, ...(advice ? [element('p', advice)] : []), rest);
-    list.append(item);
+    item.append(...(advice ? [element('p', advice)] : []), rest);
   }
   // A service campaign has no number, and some cars have only that.
   const look = result.references.some(entry => entry.notices.length) ? t("Look for each number in the lookup's answer and in the repair records. ", '検索の結果と作業記録で、下の番号を探します。') : '';
-  box.append(heading, element('p', look + t('Press a line to see everything there is to check.', '行を押すと、確かめることがすべて出ます。')), list);
+  box.append(heading, element('p', look + (owner ? t('Press a line to read the full entry.', '行を押すと、資料の全文が開きます。') : t('Press a line to see everything there is to check.', '行を押すと、確かめることがすべて出ます。'))), list);
   $('overview').append(box);
-  for (const { id } of result.references) fold(id, true);
+  if (!owner) for (const { id } of result.references) fold(id, true);
 }
 
 function pageLink(page) {
@@ -334,6 +393,15 @@ function referenceCard(entry) {
   return article;
 }
 
+// An owner is led to the symptom card first: it asks what a workshop has to know with taps, and this page can only ask in words. It opens in a new
+// tab, because its text comes back into the field for the concern.
+function symptomCard({ card }) {
+  $('card').replaceChildren();
+  if (!card) return;
+  $('card').append(besides(t('Make a symptom card →', '症状カードを作る →'), card.path), element('p', t('Tap what you know, and you get a short card in Japanese for the counter of a workshop. Copy it, paste it into “What needs checking?” above and make the checklist again: then the question for an AI has it, too.',
+    '分かるものだけ押すと、工場の受付で見せる短いカードができます。カードの文章をコピーし、上の「気になっていること」に貼り付けて作り直すと、AIへの質問文にも入ります。')));
+}
+
 // Below the questions: the ministry's list and the page of the car.
 function moreSources(result) {
   $('more-sources').replaceChildren();
@@ -353,6 +421,7 @@ function moreSources(result) {
 
 function generate({ instantly = false } = {}) {
   if (!form.reportValidity()) return;
+  wordsForOwners();
   try {
     const values = input();
     const today = localDate();
@@ -364,11 +433,11 @@ function generate({ instantly = false } = {}) {
     $('output').value = current.question; // a message for a free AI app; the saved file has everything
     updateChecklist();
     $('workflow-checks').replaceChildren(...current.checks.map(check => element('li', check)));
-    const { guide } = current;
-    $('guide-link').hidden = !guide;
+    const { guide, stop } = current;
+    $('guide-link').hidden = !guide || Boolean(stop); // whose car does not go on right now needs its guide before anything else
     if (guide) { $('guide-link').textContent = guide.title + ' →'; $('guide-link').href = '../' + guide.path; }
-    // Whose car does not go on right now needs its guide before anything else. The other guides belong to the questions.
-    if (current.workflow.id === 'symptom') $('lookup').before($('guide-link')); else $('workflow-checks').after($('guide-link'));
+    // The way to the symptom card stands above the buttons that copy: the question for an AI is better with it.
+    $(stop ? 'lookup' : 'selection-status').after($('questions'));
     $('workflow-link').href = `../skills/${current.workflow.skill}/${ja ? 'README.ja.html' : ''}`;
     $('result-title').textContent = current.profile?.label[lang] ?? (values.vehicleName.trim() || t('Your checklist', 'チェックリスト'));
     $('result-task').textContent = current.workflow.label[lang];
@@ -378,8 +447,11 @@ function generate({ instantly = false } = {}) {
     const count = current.references.length, omittedCount = current.omitted?.length ?? 0;
     $('reference-count').textContent = count ? t(`${count} notice${count > 1 ? 's' : ''}`, `リコールなど ${count}件`) +
       (omittedCount ? t(`, and ${omittedCount} for other codes or years`, `（ほかに、別の型式・年の${omittedCount}件）`) : '') : '';
+    danger(current);
     scope(current, values);
+    signs(current);
     lookup(current);
+    symptomCard(current);
     overview(current);
     moreSources(current);
     $('result').hidden = false;
@@ -399,7 +471,7 @@ function generate({ instantly = false } = {}) {
 }
 
 form.addEventListener('submit', event => { event.preventDefault(); generate(); });
-form.addEventListener('input', () => { if (untilInput) hush(); stale(); });
+form.addEventListener('input', () => { if (untilInput) hush(); wordsForOwners(); stale(); });
 $('vehicle').addEventListener('change', () => {
   // Whoever goes on from a sample with another car keeps nothing made up: the year alone would leave out recalls of that car.
   if (sample) for (const id of ['year', 'context', 'concern']) $(id).value = '';
@@ -482,10 +554,11 @@ for (const own of document.querySelectorAll('.shell-nav a')) if (own.pathname ==
   generate();
 });
 function clear() {
-  form.reset(); variants(); current = null; checklistWithoutNotes = undefined; sample = marketStated = false;
+  form.reset(); variants(); wordsForOwners(); current = null; checklistWithoutNotes = undefined; sample = marketStated = false;
   $('omit-notes').checked = false;
   $('result').hidden = true; $('empty').hidden = false; $('empty-text').textContent = firstStep;
-  $('output').value = ''; $('print-output').textContent = ''; $('lookup').replaceChildren(); $('overview').replaceChildren(); $('more-sources').replaceChildren();
+  $('output').value = ''; $('print-output').textContent = '';
+  for (const id of ['danger', 'signs', 'lookup', 'card', 'overview', 'more-sources']) $(id).replaceChildren();
   $('checklist-output').value = ''; $('workflow-checks').replaceChildren();
   $('share-value').value = ''; $('share-value').hidden = true; $('result-scope').replaceChildren();
   made = undefined; remember();
@@ -537,6 +610,7 @@ try {
   marketStated = before ? before.stated : preset.market !== 'unknown';
   variants();
   assumeMarket();
+  wordsForOwners();
   const handed = new URLSearchParams(before ?? window.location.hash.slice(1));
   if (handed.has('code')) {
     $('code').value = handed.get('code');

@@ -70,7 +70,9 @@ langs: {en: /tools/vehicle-brief.html, ja: /tools/vehicle-brief.ja.html}
         <div id="result" class="output-body" hidden>
           <h2 id="result-title" tabindex="-1"></h2>
           <div class="result-topline"><span id="result-task"></span><span id="reference-count"></span></div>
+          <div id="danger"></div>
           <div id="result-scope" class="result-scope"></div>
+          <div id="signs"></div>
           <div id="lookup"></div>
           <div class="result-actions">
             <button id="copy-checklist" class="brief-button primary" type="button">Copy the checklist</button>
@@ -91,8 +93,9 @@ langs: {en: /tools/vehicle-brief.html, ja: /tools/vehicle-brief.ja.html}
           </details>
           <div id="overview"></div>
           <div id="selection-status" class="selection-note"></div>
-          <section class="workflow-checklist" aria-labelledby="workflow-title">
+          <section id="questions" class="workflow-checklist" aria-labelledby="workflow-title">
             <h3 id="workflow-title">Questions for this visit</h3>
+            <div id="card"></div>
             <p>Questions to discuss, not inspection findings or a safety assessment.</p>
             <ol id="workflow-checks" class="check-list"></ol>
             <a id="guide-link" hidden></a>

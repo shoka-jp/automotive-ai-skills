@@ -299,8 +299,7 @@ def build():
 def files(data, root=ROOT):
     """{path: text} of the generated files, and {path: None} for one that has to go. _data/page_languages.json is not
     here, because it lists the pages that exist when these files are written."""
-    # The checklist tool does not show the signs, so every phone would load them for nothing.
-    bundle = json.dumps({name: part for name, part in data.items() if name != 'signs'}, ensure_ascii=False, indent=2) + '\n'
+    bundle = json.dumps({**data, 'signs': build_car_pages.checklist_signs(data)}, ensure_ascii=False, indent=2) + '\n'
     return {BUNDLE: bundle, **build_car_pages.files(data, root), **build_entry_lists.files(data, root), **build_recall_lookups.files(root)}
 
 
