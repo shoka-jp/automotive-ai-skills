@@ -14,7 +14,7 @@ urgent: true
 1. ハザードランプをつけ、動くうちに、できるだけ広い路肩に止めます。
 2. **全員、左側のドアから降りて、ガードレールの外に出ます。車の中で待たないでください。**
 3. **そこから電話します：[110番](tel:110)か#9910、または路肩の非常電話。** けが人や火事は[119番](tel:119)です。
-4. 保険会社やJAFは、その後です。先にそちらだけへ電話する間違いが多いと、警察の資料にあります。
+4. 保険会社やJAFへの電話は、その後です。
 
 - 雪で道路全体が止まっているときは、ここではなく[雪で動けない](#雪で動けない)を見てください。
 - 発炎筒（たいてい助手席の足元）か三角表示板は、運転していた人が、後ろから来る車に気をつけて車の後ろに置き、それから避難します。ガソリンのにおいがするときは、発炎筒を使わないでください。
@@ -92,7 +92,7 @@ urgent: true
 
 2026年12月25日に確かめました。日産と国土交通省のページは前に全文を読み、ほかは検索結果に出た文章を読みました。
 
-- 高速道路：[NEXCO東日本](https://www.driveplaza.com/safetydrive/happening/on_accident.html)、[NEXCO中日本](https://www.c-nexco.co.jp/safety/justincase/accident/)、[岡山県（警察の資料、PDF）](https://www.pref.okayama.jp/uploaded/life/923996_8844207_misc.pdf)、[日産](https://www.nissan.co.jp/RECALL/DATA/report5269.html)
+- 高速道路：[NEXCO東日本](https://www.driveplaza.com/safetydrive/happening/on_accident.html)、[NEXCO中日本](https://www.c-nexco.co.jp/safety/justincase/accident/)、[日産](https://www.nissan.co.jp/RECALL/DATA/report5269.html)
 - ブレーキとハンドル：[国土交通省](https://renrakuda.mlit.go.jp/renrakuda/carsafety002.html)
 - 電話と料金：[国民生活センター](https://www.kokusen.go.jp/mimamori/kmj_mailmag/kmj-support199.html)、[JAF（英語）](https://english.jaf.or.jp/call-road-service/call-jaf)、[ベストカー](https://bestcarweb.jp/money-insurance/1488414)
 - 雪：[トーヨータイヤ](https://ontheroad.toyotires.jp/howto/15827/)と[garage-mgr.com](https://garage-mgr.com/tips/snow-stuck-guide)。JAFと国土交通省の案内を伝える記事です。

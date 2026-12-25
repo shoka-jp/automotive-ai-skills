@@ -346,8 +346,8 @@ a:hover { color: var(--blue-deep); }
   margin: 0 0 1.6rem;
 }
 /* For somebody whose car does not go on right now. */
-.hero .now { margin: 0 0 1rem; }
-.hero .now a { display: inline-block; margin-right: 1.2rem; padding: 0.25rem 0; font-weight: 600; }
+.hero .now { margin: 0 0 1rem; font-size: 0.9rem; }
+.hero .now a { display: inline-block; margin-right: 1rem; padding: 0.3rem 0; font-weight: 600; }
 .hero .lang-row {
   font-family: var(--mono);
   font-size: 0.78rem;

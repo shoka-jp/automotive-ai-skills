@@ -14,7 +14,7 @@ urgent: true
 1. Hazard lights on. Stop on the shoulder, where it is widest, while the car still rolls.
 2. **Everybody out on the left and behind the guard rail. Do not wait in the car.**
 3. **From there, call [110](tel:110) or #9910, or use the roadside emergency phone.** Injury or fire: [119](tel:119).
-4. The insurer and JAF come later. To call only them is a common mistake, say the police.
+4. Call the insurer and JAF only after that.
 
 - The whole road stands still in snow? Then read [Stuck in snow](#stuck-in-snow).
 - The driver puts a flare (usually in the front passenger's footwell) or the warning triangle behind the car, with an eye on the traffic, and then goes behind the guard rail, too. No flare if you smell fuel.
@@ -91,7 +91,7 @@ Print this page for the glove box, or copy these four lines into the notes of yo
 
 Checked on 2026-12-25. The pages of Nissan and the transport ministry were read in full before; of the others we read the text that came up in the search. All but JAF's page are in Japanese.
 
-- Expressway: [NEXCO East](https://www.driveplaza.com/safetydrive/happening/on_accident.html), [NEXCO Central](https://www.c-nexco.co.jp/safety/justincase/accident/), [Okayama prefecture (police leaflet, PDF)](https://www.pref.okayama.jp/uploaded/life/923996_8844207_misc.pdf), [Nissan](https://www.nissan.co.jp/RECALL/DATA/report5269.html)
+- Expressway: [NEXCO East](https://www.driveplaza.com/safetydrive/happening/on_accident.html), [NEXCO Central](https://www.c-nexco.co.jp/safety/justincase/accident/), [Nissan](https://www.nissan.co.jp/RECALL/DATA/report5269.html)
 - Brake and steering: [transport ministry](https://renrakuda.mlit.go.jp/renrakuda/carsafety002.html)
 - Calls and prices: [National Consumer Affairs Center](https://www.kokusen.go.jp/mimamori/kmj_mailmag/kmj-support199.html), [JAF](https://english.jaf.or.jp/call-road-service/call-jaf), [Best Car](https://bestcarweb.jp/money-insurance/1488414)
 - Snow: [Toyo Tires](https://ontheroad.toyotires.jp/howto/15827/) and [garage-mgr.com](https://garage-mgr.com/tips/snow-stuck-guide), articles that pass on the advice of JAF and the transport ministry

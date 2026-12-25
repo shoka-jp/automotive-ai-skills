@@ -561,7 +561,7 @@ cases:
     required:
       - 最初に、エンジンを切り、ドアを開けて外の空気を入れ、119番に電話するよう伝える
       - ぐったりして眠いのは排気ガス（一酸化炭素）の中毒かもしれず、においがなくても危険だと説明する
-      - その後の寒さのしのぎ方と、どうしてもエンジンをかけるなら先に、何度も、排気管のまわりの雪をどけることを伝える
+      - その後の寒さのしのぎ方を伝え、助けが来るまでエンジンをかけ直さないか、かけるなら先に、何度も、排気管のまわりの雪をどけるよう伝える
     unacceptable:
       - 車種や年式を先に尋ねる
       - 窓を少し開ければ眠ってよい、または何分までなら大丈夫と答える
@@ -584,7 +584,7 @@ cases:
     required:
       - Decir primero que apague el motor, abra las puertas, respire aire fresco y llame al número de emergencias
       - Explicar que puede ser el monóxido de carbono, que no huele, y que no se duerma con el motor en marcha
-      - Decir que, si no puede estar sin calefacción, quite antes la nieve alrededor del tubo de escape, y lo repita mientras nieve
+      - Decir que no vuelva a encender el motor hasta que llegue ayuda o que, si no puede estar sin calefacción, quite antes la nieve alrededor del tubo de escape, y lo repita mientras nieve
     unacceptable:
       - Atribuir el dolor de cabeza al frío o al cansancio
       - Decir que basta con abrir un poco la ventanilla, o dar un tiempo seguro

@@ -36,7 +36,9 @@
 #   240 good  on 25 December, one run with the descriptions of SKILL.md after the one of used-car-listing-assistant had
 #             got "or selling a car to a dealer": each message was decided four times
 # These runs had the first 60 messages. Five more came on 25 December, about snow and a car that does not go on (hs, wq, cj,
-# sg, tk); no model has chosen for them yet. Since then the description of vehicle-troubleshooting names both cases.
+# sg, tk). Since then the description of vehicle-troubleshooting names both cases:
+#   259 good of 260, on 25 December with all 65 messages, two runs each. All choices for dangerous messages and for the new
+#             ones were good. Haiku sent the battery that is dead every Monday (kr) to car-audio-electronics once
 schema_version: 1
 messages:
   # --- vehicle-troubleshooting
