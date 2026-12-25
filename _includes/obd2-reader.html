@@ -60,6 +60,7 @@ start, prepare (before a real car is connected), reading (or checking), result, 
       <h2 id="own-title">{{ t.own }}</h2>
       <div id="not-here" hidden>
         <p><strong>{{ t.not_here }}</strong> {{ t.not_here_text }}</p>
+        <p>{{ t.workshop }}{{ t.script.space }}<a href="{{ '/tools/symptom-card' | append: suffix | append: '.html' | relative_url }}">{{ t.workshop_card }}</a></p>
         <button id="copy-address" class="btn" type="button">{{ t.copy_address }}</button>
         <p id="address-status"></p>
         <p id="page-address">{{ page.url | absolute_url }}</p>

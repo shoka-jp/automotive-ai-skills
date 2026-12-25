@@ -27,11 +27,13 @@ same questions as a form for a pen: it is what one sees without JavaScript, and 
 {%- comment -%} Stays at the upper edge of the screen once something dangerous was tapped. It is always here, because a screen reader reads out only what
 comes into a place that it knows. {%- endcomment %}
 <div id="danger" role="alert"></div>
-<template id="danger-text" data-help="{{ stopped | absolute_url }}"><p><strong>{{ words.card.danger[lang] }}</strong></p><p class="now">{{ t.now }}</p><p><a href="{{ whom | relative_url }}">{{ t.whom }} →</a></p></template>
+<template id="danger-text" data-help="{{ stopped | absolute_url }}"><p><strong>{{ words.card.danger[lang] }}</strong></p><p class="now">{{ t.now }}</p><p class="order">{{ t.order }}</p><p><a href="{{ whom | relative_url }}">{{ t.whom }} →</a></p></template>
 {% include site-header.html lang=lang langs=page.langs %}
 <main class="doc symptom">
   <h1>{{ t.title }}</h1>
   <p class="lead">{{ t.lead }}</p>
+  {%- comment -%} Before anything was tapped, and also when neither style nor script has come: somebody from a search may stand beside the road. {%- endcomment %}
+  <p class="stop">{{ t.stop }} <a href="{{ whom | relative_url }}">{{ t.call_now }}&nbsp;→</a></p>
   <p class="jumps"><button id="blank" type="button">{{ t.blank }}</button> <a href="#card">{{ t.to_card }}&nbsp;↓</a></p>
 
   <form id="steps" autocomplete="off">
@@ -103,6 +105,7 @@ comes into a place that it knows. {%- endcomment %}
     </p>
     <p id="status" role="status"></p>
     <details id="see" class="filled-only"><summary>{{ t.see }}</summary><textarea id="copied" rows="14" readonly aria-label="{{ t.see }}"></textarea></details>
+    <p id="for-ai" class="small filled-only">{{ t.for_ai }} <a href="{{ '/tools/vehicle-brief' | append: suffix | append: '.html' | relative_url }}?task=symptom">{{ t.checklist }}&nbsp;→</a></p>
     <p class="small filled-only">{{ t.keep }}</p>
     <p class="filled-only"><button id="clear" class="btn" type="button" data-sure="{{ t.sure }}">{{ t.clear }}</button></p>
   </section>

@@ -657,10 +657,10 @@ a:hover { color: var(--blue-deep); }
   .car-button::after { content: " " attr(href); font-weight: 400; overflow-wrap: anywhere; }
   .car-stopped a[href^="/"]::after { content: " https://shoka-jp.github.io" attr(href); font-weight: 400; overflow-wrap: anywhere; }
   /* One sheet of A4 for the glove box, with lines for a pen. What helps nobody on paper stays on the page, whose address stands at the top: the
-     sources, which are links, and the words about printing and about the English page. */
-  .doc.urgent h2:last-of-type, .doc.urgent h2:last-of-type ~ *, #before-a-trip + p, #出かける前に + p, .doc.urgent p:has(> a[href*="#four-questions"]) { display: none; }
+     sources, which are links, and the words about printing, the English page and the symptom card. */
+  .doc.urgent h2:last-of-type, .doc.urgent h2:last-of-type ~ *, #before-a-trip + p, #出かける前に + p, .doc.urgent p:has(> a[href*="#four-questions"]), .doc.urgent p:has(> a[href*="symptom-card"]) { display: none; }
   .doc.urgent { columns: 2; column-gap: 1.3rem; padding: 0; font-size: 0.74rem; line-height: 1.36; }
-  .doc.urgent:lang(en) { font-size: 0.7rem; }
+  .doc.urgent:lang(en) { font-size: 0.68rem; }
   .doc.urgent h1 { column-span: all; margin: 0 0 0.3rem; padding-bottom: 0.15rem; font-size: 1.15rem; }
   .doc.urgent h1 + p { display: none; }
   .doc.urgent h2 { margin: 0.5rem 0 0.15rem; padding-top: 0.2rem; font-size: 0.86rem; }

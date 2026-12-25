@@ -25,7 +25,7 @@ Yes — MIT licensed. Attribution is appreciated but the license only requires p
 
 ### Can this repository read my car directly?
 
-The skills are prompt frameworks and cannot connect to a vehicle by themselves. The companion [obd2-mcp](https://github.com/shoka-jp/obd2-mcp) project supplies MCP tools for diagnostic data. Start with the [hardware-free demo](./try-obd2-mcp.md) to inspect simulated responses before considering a vehicle connection.
+The skills are prompt frameworks and cannot connect to a vehicle by themselves. A [page in your browser](../tools/obd2-reader.html) reads trouble codes: a practice car at once, and your own with an adapter and Chrome on Android or a computer, which nobody has tried with a real adapter yet. For an AI that reads the car itself, the companion [obd2-mcp](https://github.com/shoka-jp/obd2-mcp) project supplies MCP tools. Start with the [hardware-free demo](./try-obd2-mcp.md) to inspect simulated responses before considering a vehicle connection.
 
 ### How is this different from other automotive skill collections?
 

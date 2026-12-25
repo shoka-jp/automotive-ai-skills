@@ -1,13 +1,13 @@
 ---
 title: "Car broke down in Japan? Whom to call, and what to ask before anybody comes"
-description: What to do in Japan when the car stops on an expressway, the battery is dead or the car is stuck in snow. Safety first, then whom to call in which order, four questions about the price in Japanese with Latin letters, and whom to ask if there is trouble with the bill.
+description: What to do in Japan when the car stops on an expressway, a red warning light comes on, the battery is dead or the car is stuck in snow. Safety first, then whom to call in which order, four questions about the price in Japanese with Latin letters, and whom to ask if there is trouble with the bill.
 urgent: true
 ---
 # Car broke down in Japan?
 
 **English** | [日本語](./car-stopped.ja.md)
 
-[Traffic passes me](#on-an-expressway) · [I am in a safe place](#whom-to-call) · [Stuck in snow](#stuck-in-snow) · [Trouble with the bill](#trouble-with-the-bill)
+[Traffic passes me](#on-an-expressway) · [I am in a safe place](#whom-to-call) · [Red light](#another-road-a-railway-crossing-a-red-warning-light) · [Stuck in snow](#stuck-in-snow) · [The bill](#trouble-with-the-bill)
 
 ## On an expressway
 
@@ -21,7 +21,7 @@ urgent: true
 - Do not stand in front of or behind the car, walk about on the shoulder or repair anything there. In the cold, take coats and blankets with you.
 - On the phone: 「高速道路で車が故障しました。」 *Kōsoku dōro de kuruma ga koshō shimashita.* (My car has broken down on the expressway.) They will ask where you are: say the road and the number on a kilometre sign that you can see from there, or what your map app shows.
 
-## On another road or a railway crossing
+## Another road, a railway crossing, a red warning light
 
 - **On a railway crossing:** everybody out at once, then press the emergency button there.
 - **On another road:** hazard lights on, stop in a wide place while the car still rolls, and wait away from the traffic. If the car blocks the road and is a danger, call [110](tel:110).
@@ -42,6 +42,10 @@ Once you are in a safe place, call in this order.
 4. **The maker of the car or a dealer**
 
 Nobody answers? Wait a moment and call again, rather than take the first advert of a web search.
+
+On the phone: 「車のエンジンがかかりません。」 *Kuruma no enjin ga kakarimasen.* (My engine does not start.)
+
+For anything else, make a [symptom card](../tools/symptom-card.html): it says in Japanese what is wrong, on the phone and to whoever comes.
 
 ## Four questions before anybody sets out
 

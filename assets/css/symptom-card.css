@@ -11,6 +11,7 @@
 .symptom h1:lang(ja) { word-break: keep-all; overflow-wrap: anywhere; }
 .symptom p { margin: 0.6rem 0 0; text-wrap: pretty; }
 .symptom .lead { margin: 0; }
+.symptom .stop { padding-left: 0.7rem; border-left: 4px solid var(--orange); color: var(--ink); line-height: 1.5; }
 .symptom .small, .symptom small { font-size: 0.875rem; line-height: 1.55; }
 .symptom :is(a, .jumps button) { overflow-wrap: anywhere; }
 .jumps { display: flex; flex-wrap: wrap; gap: 0 1.4rem; }
@@ -27,11 +28,13 @@ html { overflow-anchor: none; } /* the script keeps the tapped answer in its pla
 #danger strong { font-size: 1.125rem; }
 #danger .now { font-size: 0.9375rem; }
 #danger .now strong { font-size: inherit; }
+#danger .order { font-size: 0.875rem; }
+#danger .order a { display: inline-flex; align-items: center; min-height: 2.75rem; white-space: nowrap; }
 :is(#danger, #alarm) a { color: inherit; font-weight: 600; }
 :is(#danger, #alarm) p:last-child a { display: flex; align-items: center; min-height: 2.75rem; }
 #danger :focus-visible { outline-color: currentColor; }
 .at-card #danger { visibility: hidden; }
-.alarm { scroll-padding-top: 9rem; }
+.alarm { scroll-padding-top: 9.75rem; }
 /* With letters twice as large it would cover most of a phone: there the script brings the page up to it once. */
 @media (max-width: 18rem), (max-height: 20rem) { #danger:not(:empty) { position: static; } .alarm { scroll-padding-top: 0; } }
 
@@ -66,7 +69,7 @@ html { overflow-anchor: none; } /* the script keeps the tapped answer in its pla
 .filled #empty, html:not(.filled) :is(#lines, #recall, .filled-only), html:not(.alarm) #by-phone { display: none; }
 /* The card fits on the screen of a small phone, for the counter and for one screenshot. The link above brings its first line to the upper edge. */
 #card { margin-top: 0.6rem; border: 2px solid var(--rule-strong); background: var(--paper-raised); box-shadow: 4px 4px 0 var(--shadow); color: var(--ink); overflow-wrap: anywhere; scroll-margin-top: 0.5rem; }
-.alarm #card { scroll-margin-top: -8.5rem; }
+.alarm #card { scroll-margin-top: -9.25rem; }
 @media (max-width: 18rem), (max-height: 20rem) { .alarm #card { scroll-margin-top: 0.5rem; } }
 #card p, #card dd { margin: 0; color: inherit; }
 #alarm { padding: 0.5rem 0.75rem 0; background: var(--orange-text); color: var(--paper); line-height: 1.4; }
@@ -94,6 +97,7 @@ html { overflow-anchor: none; } /* the script keeps the tapped answer in its pla
 #status:empty { height: 0; margin: 0; overflow: hidden; }
 #see summary { width: fit-content; padding: 0.7rem 0; color: var(--blue); font-size: 0.875rem; cursor: pointer; }
 #see textarea { width: 100%; padding: 0.7rem; border: 1px solid var(--grease); background: var(--paper); color: var(--ink); font: 1rem/1.5 var(--body); resize: vertical; }
+.symptom #for-ai a { display: flex; align-items: center; min-height: 2.75rem; font-weight: 600; }
 .symptom .foot { margin-top: 2.2rem; color: var(--grease); }
 .symptom .foot a { display: inline-block; padding: 0.5rem 0; }
 
@@ -122,7 +126,7 @@ html:not(.js) :is(.jumps, #steps, #result) { display: none; }
 
 /* One sheet of A4: the card with room for notes, or, as long as nothing was tapped, the form. */
 @media print {
-  #danger, .jumps, #steps, #empty, #by-phone, .actions, #status, #see, .symptom :is(h1, h2, .lead, .small, .btn, .note, .foot):not(#paper-title) { display: none !important; }
+  #danger, .jumps, #steps, #empty, #by-phone, .actions, #status, #see, .symptom :is(h1, h2, .lead, .stop, .small, .btn, .note, .foot):not(#paper-title) { display: none !important; }
   .js:not(.filled) #result, .js.blank #result, .js.filled:not(.blank) #paper { display: none; }
   .js.blank #paper, .js:not(.filled) #paper { display: block; animation: none; }
   .symptom :is(.address, .for-paper) { display: block; font-size: 0.75rem; }

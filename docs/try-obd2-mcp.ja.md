@@ -52,7 +52,7 @@ node examples/mock-demo.mjs
 - [デモのソース](https://github.com/shoka-jp/obd2-mcp/blob/1dfdca13edf17c38b14a45a65fe44e173a55b7fc/examples/mock-demo.mjs)と[取得結果](https://github.com/shoka-jp/obd2-mcp/blob/1dfdca13edf17c38b14a45a65fe44e173a55b7fc/docs/demo-results.md)は、この手順の元になった実装を参照しています。
 - [成功したNode.js 22・24のCI](https://github.com/shoka-jp/obd2-mcp/actions/runs/40875682970)では、モックの動作と、生成したnpm配布ファイルのインストールを検証しています。
 - 実アダプタとの適合性、実車の診断精度、特定のAIアプリの画面上での動作を実証するものではありません。
-- [会話例](../examples/)は別の学習用シナリオで、このプログラムが生成した結果ではありません。
+- [会話例](../examples/README.ja.md)は別の学習用シナリオで、このプログラムが生成した結果ではありません。
 
 ## うまく動かないとき
 

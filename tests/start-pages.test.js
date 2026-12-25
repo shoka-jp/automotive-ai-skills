@@ -40,7 +40,8 @@ test('whoever must stop finds it in the first line, by the word "red"; no other 
     assert.match(first.below, stop);
     for (const { title, below } of others) assert.doesNotMatch(title + below, /\bred\b|flashing|smoke|赤|点滅|煙/i, title);
   }
-  // The page behind it says so, too.
+  // The page behind it says so, too, and its first line leads there: it begins with the expressway.
+  for (const [path, jump] of [['docs/car-stopped.md', /\n\[Traffic passes me\].* · \[Red light\]\(#[^)]*red-warning-light\) · /], ['docs/car-stopped.ja.md', /\n\[道路で止まった\].* · \[赤い警告灯\]\(#[^)]*赤い警告灯\) · /]]) assert.match(read(path), jump);
   assert.match(read('docs/car-stopped.md'), /\n- \*\*A red warning light stays on, or one flashes:\*\* stop in a safe place/);
   assert.match(read('docs/car-stopped.ja.md'), /\n- \*\*赤い警告灯が消えない、警告灯が点滅する：\*\* 動くうちに安全な場所に止め/);
 });

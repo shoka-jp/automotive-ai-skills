@@ -11,6 +11,7 @@ then which recall it can be, for which codes and build years. Use: {% include ca
 {%- capture stopped %}<a href="{{ s.stopped_url | relative_url }}">{{ s.stopped_page }}</a>{% endcapture %}
 <p class="car-stopped">{{ s.stopped | replace: 'PAGE', stopped }}</p>
 {%- if include.car.signs.size > 0 %}
+<p><strong>{{ s.first }}</strong><span class="car-note">{{ open }}{{ s.project }}{{ close }}</span></p>
 <ul>
 {%- for block in include.car.signs %}
 {%- assign first = block | first %}

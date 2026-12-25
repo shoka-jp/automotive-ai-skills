@@ -216,6 +216,13 @@ test('the words about a danger are those of the other pages', () => {
     assert.deepEqual(numbers, ['0570-00-8139', '119']);
     assert.ok(numbers.every(number => page.includes(`[${number}`)), file);
   }
+  // The warning itself has the number, because its link needs a connection. The insurance comes first, as on that page.
+  for (const [lang, insurance] of [['ja', '保険'], ['en', 'Insurer']]) {
+    const { order } = words.page[lang];
+    assert.deepEqual([order.match(/href="([^"]*)">[^<]*?(0[\d-]+)</).slice(1), order.indexOf(insurance)], [['tel:0570008139', '0570-00-8139'], 0], lang);
+  }
+  // Before anybody has tapped anything, one line sends whoever stands beside the road to the calls.
+  for (const [lang, stop] of [['ja', /^赤い警告灯、点滅、煙、ブレーキの異常は、先に車を止めます。$/], ['en', /^Red or flashing light, smoke, bad brakes\? Stop first\.$/]]) assert.match(words.page[lang].stop, stop);
   // The link of the warning leads to the order of the calls.
   for (const [file, heading] of [['docs/car-stopped.ja.md', '## 電話する順番\n'], ['docs/car-stopped.md', '## Whom to call\n']]) assert.ok(read(file).includes(heading), file);
 });
@@ -381,6 +388,12 @@ test('whatever somebody types gets onto its own line of the card', () => {
   for (const [id, text] of Object.entries({ strange: '「a whine」', work: '「in May」', ask: '「how long?」', guess: '「belt」', car: '「Alto」（HA36S、82000km）' })) assert.equal(lines.find(line => line.id === id).text.ja, text);
 });
 
+test('whoever wants to ask an AI finds the field of the checklist by its name', () => {
+  for (const [lang, file, open, close] of [['ja', 'tools/vehicle-brief.ja.html', '「', '」'], ['en', 'tools/vehicle-brief.html', '“', '”']]) {
+    const [, label] = /<label for="concern">([^<]+?) </.exec(read(file));
+    assert.ok(words.page[lang].for_ai.includes(open + label + close), `${file}: ${label}`);
+  }
+});
 test('half a page: the examples take at most twelve lines', () => {
   for (const [name, [answers, card]] of Object.entries(EXAMPLES)) {
     assert.equal(text(answers), card, name);

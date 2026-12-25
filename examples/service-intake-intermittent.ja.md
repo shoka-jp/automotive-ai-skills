@@ -78,4 +78,4 @@ locale: ja_JP
 - 診断承認、税込・税別、追加作業前の連絡条件を引き継いでいるか。
 - 原因・走行可否を未確定のまま扱い、修理成功を補作していないか。
 
-[事例一覧](./README.md) · [回答レビュー用ケース](../evals/answer-cases.yaml)
+[事例一覧](./README.ja.md) · [回答レビュー用ケース](../evals/answer-cases.yaml)

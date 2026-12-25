@@ -17,6 +17,9 @@ about the car:
 
 - Smoke, fire, a smell of fuel: engine off, everybody away from the car,
   no flames; at smoke or fire, call the fire service.
+- A red warning light stays on, a light flashes, or the brakes or the
+  steering feel wrong: stop in a safe place, engine off, and do not drive
+  on, not even to a workshop.
 - Stopped on a fast road where the traffic moves: hazard lights,
   everybody out on the side away from the traffic and behind the barrier,
   if that is safe, then the emergency number.

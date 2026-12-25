@@ -33,7 +33,7 @@ Sí. La licencia es MIT. Se agradece la atribución, pero la licencia solo exige
 
 ### ¿Puede este repositorio leer mi coche directamente?
 
-Las habilidades son marcos de prompts y no pueden conectarse a un vehículo por sí solas. El proyecto complementario [obd2-mcp](https://github.com/shoka-jp/obd2-mcp) aporta herramientas MCP para los datos de diagnóstico. Empieza por la [demostración sin hardware](./try-obd2-mcp.es.md) para ver respuestas simuladas antes de plantearte conectar un vehículo.
+Las habilidades son marcos de prompts y no pueden conectarse a un vehículo por sí solas. Una [página del navegador](../tools/obd2-reader.html) (en inglés) lee los códigos de avería (códigos de falla): un coche de práctica al momento, y el tuyo con un adaptador y Chrome en Android o en un ordenador (computadora), algo que nadie ha probado aún con un adaptador real. Para que una IA lea el coche, el proyecto complementario [obd2-mcp](https://github.com/shoka-jp/obd2-mcp) aporta herramientas MCP. Empieza por la [demostración sin hardware](./try-obd2-mcp.es.md) para ver respuestas simuladas antes de plantearte conectar un vehículo.
 
 ### ¿En qué se diferencia de otras colecciones de habilidades para automoción?
 
