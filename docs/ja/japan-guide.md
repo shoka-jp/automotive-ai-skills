@@ -29,7 +29,7 @@
 米国の多くの州より検査が厳格で、費用も大きな出費です。[車検前セルフチェックリスト](./shaken-checklist.md) を用意しています。ポイント:
 
 - 車検(検査)と24ヶ月点検(予防整備)は別物 — スキルの [Vehicle Maintenance Planner](../../skills/vehicle-maintenance-planner/README.ja.md) は後者の計画に有効です
-- 2021年10月以降に出た新型車(輸入車は2022年10月以降)は「OBD検査」も受けます。車検証の備考欄に「OBD検査対象」とあるかを見て、[車検前セルフチェックリスト](./shaken-checklist.md#obd検査対象の車だけ)で準備してください
+- 新しめの車の一部は「OBD検査」も受けます。年式だけでは分からないので、車検証の備考欄を見てください。「OBD検査対象」とあれば、[車検前セルフチェックリスト](./shaken-checklist.md#obd検査対象の車だけ)で準備できます
 - カスタマイズは常に「保安基準適合」「車検対応」を軸に検討してください([Vehicle Customization Advisor](../../skills/vehicle-customization-advisor/README.ja.md) に質問する際は「車検に通るか」を必ず添える)
 
 ### 軽自動車
