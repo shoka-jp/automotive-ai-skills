@@ -424,6 +424,7 @@ a:hover { color: var(--blue-deep); }
   font-size: clamp(1.4rem, 3vw, 1.9rem);
   letter-spacing: 0.02em;
   margin: 0;
+  overflow-wrap: anywhere; /* "investigate" at 200 %, when the narrow web font does not come */
 }
 .sec-head .count {
   font-family: var(--mono);
