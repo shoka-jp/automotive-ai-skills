@@ -64,7 +64,7 @@ If the demo runs in a terminal but the server does not start in Claude Desktop, 
 
 ## Use the data with an assistant
 
-Install the Claude Desktop extension from the [latest release](https://github.com/shoka-jp/obd2-mcp/releases/latest), type `/plugin install obd2-mcp --marketplace shoka-jp/obd2-mcp` in Claude Code, or read the [MCP client setup guide](https://github.com/shoka-jp/obd2-mcp/blob/main/docs/try-mock.md). Once a client is connected in mock mode, combine it with the [OBD-II Diagnostic Assistant](../skills/obd2-diagnostic-assistant/):
+Install the Claude Desktop extension from the [latest release](https://github.com/shoka-jp/obd2-mcp/releases/latest), type `/plugin install obd2-mcp --marketplace shoka-jp/obd2-mcp` in Claude Code (2.1.275 or later, with Git), or read the [MCP client setup guide](https://github.com/shoka-jp/obd2-mcp/blob/main/docs/try-mock.md). Once a client is connected in mock mode, combine it with the [OBD-II Diagnostic Assistant](../skills/obd2-diagnostic-assistant/):
 
 > Read the mock vehicle's codes, freeze frame and live data. Separate observations from hypotheses and list what still needs verification. Do not clear codes.
 

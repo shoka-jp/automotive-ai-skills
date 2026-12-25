@@ -66,7 +66,7 @@ Si la demostración funciona en una terminal pero el servidor no arranca en Clau
 
 ## Usar los datos con un asistente
 
-Instala la extensión para Claude Desktop desde la [última versión publicada](https://github.com/shoka-jp/obd2-mcp/releases/latest), escribe `/plugin install obd2-mcp --marketplace shoka-jp/obd2-mcp` en Claude Code, o lee la [introducción breve al vehículo simulado](https://github.com/shoka-jp/obd2-mcp/blob/main/docs/try-mock.es.md) de obd2-mcp para configurar un cliente MCP. Cuando tengas un cliente conectado en modo simulado, combínalo con el [OBD-II Diagnostic Assistant](../skills/obd2-diagnostic-assistant/README.es.md):
+Instala la extensión para Claude Desktop desde la [última versión publicada](https://github.com/shoka-jp/obd2-mcp/releases/latest), escribe `/plugin install obd2-mcp --marketplace shoka-jp/obd2-mcp` en Claude Code (2.1.275 o posterior, con Git), o lee la [introducción breve al vehículo simulado](https://github.com/shoka-jp/obd2-mcp/blob/main/docs/try-mock.es.md) de obd2-mcp para configurar un cliente MCP. Cuando tengas un cliente conectado en modo simulado, combínalo con el [OBD-II Diagnostic Assistant](../skills/obd2-diagnostic-assistant/README.es.md):
 
 > Lee los códigos, los datos congelados y los datos en vivo del vehículo simulado. Separa las observaciones de las hipótesis y enumera lo que aún hay que verificar. No borres los códigos.
 

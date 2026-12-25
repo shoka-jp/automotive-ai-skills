@@ -148,7 +148,7 @@ npx skills add shoka-jp/automotive-ai-skills
 
 **Claude Desktop：** [obd2-mcpの最新リリース](https://github.com/shoka-jp/obd2-mcp/releases/latest)から `.mcpb` ファイルをダウンロードして開くだけで導入できます。**Claude Code：** `/plugin install obd2-mcp --marketplace shoka-jp/obd2-mcp` と入力します（Claude Code 2.1.275以降。GitとNode.js 22または24も必要です）。**その他のMCPクライアント：** [始め方を選ぶ](https://github.com/shoka-jp/obd2-mcp/blob/main/README.ja.md#始め方を選ぶ) — `npx` でリリースパッケージを登録（Git不要）するか、ソースからビルドします。ガイド付きプロンプト `check_engine_light` は[OBD-II診断アシスタント](./skills/obd2-diagnostic-assistant/README.ja.md)と、`used_car_check` は[Used Car Inspector](./skills/used-car-inspector/README.ja.md)と組み合わせて使えます（[使い方](https://github.com/shoka-jp/obd2-mcp/blob/main/docs/used-car-check.md#日本語)）。
 
-**実車で使うとき：** アダプタを挿してイグニッションをONにし、Claudeに「つないで」と頼むだけです。ポート名は不要です。使えないアダプタもあるため（iPhone用として売られていることが多いBluetooth LE専用品は、Claude Desktopの拡張機能でもClaude Codeのプラグインでも使えません）、先に[アダプタの選び方](https://github.com/shoka-jp/obd2-mcp/blob/main/docs/adapters.md#日本語)を確認してください。
+**実車で使うとき：** アダプタを挿してイグニッションをONにし、Claudeに「つないで」と頼むだけです。ポート名は不要です。先に[アダプタの選び方](https://github.com/shoka-jp/obd2-mcp/blob/main/docs/adapters.md#日本語)を確認してください。iPhone用として売られていることが多いBluetooth LE専用品は、Claude Desktopの拡張機能でもClaude Codeのプラグインでも使えません。
 
 ### コマンドでチェックリストを作る
 
