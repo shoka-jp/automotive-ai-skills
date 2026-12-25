@@ -88,7 +88,7 @@ function cards(text, mark) {
 }
 /** Nothing of the car before may be left on the page. */
 function clear() {
-  for (const node of [...['report', 'copy-status', 'pass-status', 'result-car', 'moving', 'gap', 'fits', 'count', 'verdict-text', 'sent', 'table-status', 'record-status'].map($), ...all('#said p')]) node.replaceChildren();
+  for (const node of [...['report', 'copy-status', 'pass-status', 'result-car', 'moving', 'gap', 'fits', 'count', 'driving', 'verdict-text', 'sent', 'table-status', 'record-status'].map($), ...all('#said p')]) node.replaceChildren();
   $('copied').value = '';
   $('form').href = FORM;
   checked = null;
@@ -257,9 +257,9 @@ async function connect(work, again) {
     if (own === turn) problem(error.name === 'NotFoundError' && !/available/i.test(error.message) ? nothingChosen(way) : next(error));
   } finally { for (const button of buttons) button.disabled = false; }
 }
-/** Somebody has closed the dialog. Perhaps the adapter was not in the list: then the next one shows more, or it is of the other kind. */
+/** Somebody has closed the dialog. Perhaps the adapter was not in the list: then the next one shows more, or it is of the other kind, if this browser has that. */
 function nothingChosen(way) {
-  const text = way === 'near' && everything ? (ways.paired ? 'near_all' : 'near_only') : way;
+  const text = way === 'near' && everything ? (ways.paired ? 'near_all' : 'near_only') : way === 'paired' && !ways.near ? 'paired_only' : way;
   if (way === 'near') everything = true;
   return t.not_chosen[text];
 }
@@ -316,12 +316,18 @@ function checkOwn(adapter) {
 const PROGRAM = `obd2-mcp ${reader.dataset.version} in a browser`;
 /** What the check has found, with the next step, and what we would like to hear about it. Its owner sees that before the link takes it to GitHub. */
 function verdict(result, lines, device) {
-  const found = obd.verdict(result), easy = found === 'works' || found === 'no_adapter', said = say.firstSentence(obd.verdictText(result, lang));
+  const found = obd.verdict(result), said = say.firstSentence(obd.verdictText(result, lang)), lacking = say.lackingText(result.steps, t), moving = say.movingIn(lines, t);
+  // Nothing more to find out: the car can be read, or it is about the choice of the adapter. Otherwise it may take another adapter to find out.
+  const easy = found === 'works' || found === 'no_adapter' || lacking.enough;
   const table = say.tableOf(obd.renderCheck(result, { program: PROGRAM }), FORM);
   const fields = say.formFields(found, result.adapter, { version: reader.dataset.version, system: say.systemOf(navigator.userAgentData), device });
   const { address, whole } = say.formAddress(FORM, fields, table);
   checked = { found, table, record: `${lines.join('\n')}\n`, name: `${say.fileName('check', Date.now())}.txt` };
-  line($('verdict-text'), said);
+  if (moving) safe = -Infinity; // the answer about danger was for a car that stands
+  $('driving').hidden = !moving;
+  $('driving').textContent = moving;
+  line($('verdict-text'), { main: said.main, more: [lacking.text, !lacking.enough && said.more].filter(Boolean).join(t.space) });
+  $('other').hidden = easy;
   $('check-again').classList.toggle('btn-primary', !easy);
   $('read-now').classList.toggle('btn-primary', easy);
   $('read-now').textContent = $('read-now').dataset[found === 'no_adapter' ? 'choose' : 'read'];
@@ -331,7 +337,7 @@ function verdict(result, lines, device) {
   $('table-status').textContent = whole ? '' : t.table_apart;
   $('form').href = address;
   $('record').open = false;
-  $('status').textContent = said.main;
+  $('status').textContent = [moving, said.main].filter(Boolean).join(t.space);
   show('verdict', 'verdict-title');
 }
 
@@ -413,6 +419,7 @@ try {
   on('find-out', () => connect(checkOwn, true));
   on('why', () => { aim = checkOwn; go(PREPARE); }); // the page has just said to unplug the adapter: the four steps again
   on('check-again', () => connect(checkOwn, true));
+  on('other', () => { suspect = null; aim = checkOwn; prepare(); }); // a borrowed one: without this, the one of before would be asked again
   on('read-now', () => { if (checked.found !== 'no_adapter') return connect(readOwn, true); aim = readOwn; prepare(); }); // perhaps it is another device, or another kind
   on('stop', stop);
   on('again', () => { aim = readOwn; go(PREPARE); });

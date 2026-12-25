@@ -140,6 +140,7 @@
 .reader #learn { margin-top: 1.4rem; font-size: 0.9375rem; line-height: 1.6; }
 #verdict-text { padding: 0.8rem 1rem; border: 2px solid var(--rule-strong); background: var(--paper-raised); box-shadow: 4px 4px 0 var(--shadow); }
 #verdict-text strong { display: block; margin-bottom: 0.4rem; font-size: 1.0625rem; line-height: 1.5; }
+#other { margin-top: 0.6rem; }
 #tell { margin-bottom: 0; border-bottom: 0; }
 #tell details { margin-top: 0.4rem; }
 #tell details[open] { padding-bottom: 0.9rem; }

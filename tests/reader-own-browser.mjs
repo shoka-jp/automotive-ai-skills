@@ -289,8 +289,15 @@ try {
       };
       const android = { userAgent: 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Mobile Safari/537.36' };
       for (const [name, without, options, ways] of [['a computer', '', {}, ['usb', 'paired', 'near']], ['a computer without Bluetooth LE', 'bluetooth', {}, ['usb', 'paired']], ['a phone', '', android, ['paired', 'near']]]) {
-        const { context, list } = await shownWays(without, options);
+        const { context, page, list } = await shownWays(without, options);
         assert.deepEqual(list, ways, name);
+        if (without) { // the next step does not lead to a choice that is not there
+          await page.evaluate(() => { window.choose = async () => { throw new DOMException('No port selected by the user.', 'NotFoundError'); }; });
+          await press(page, '#way-paired');
+          await press(page, '#connect');
+          await shown(page, 'problem');
+          assert.equal(await text(page, 'problem-text'), await notChosen(page, 'paired_only'));
+        }
         await context.close();
       }
       // An older browser of a phone reaches only what needs no pairing. Whoever has the other kind reads that at the end.

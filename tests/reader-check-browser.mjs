@@ -10,9 +10,11 @@ import { adapter, address, base, choose, close, comeToTheButton, contrast, dialo
 const begun = Date.now();
 const texts = {
   ja: { ask: 'アダプタと車の、どちらが原因か調べる', silent: 'アダプタは応答しますが、車が答えません。', first: 'まずイグニッションをONにし', nobody: 'アダプタが応答しないため、車のことはまだ分かりません。', works: 'このアダプタは、この車で使えます。', state: '車の状態は、この結果からは分かりません。',
-    other: 'この機器は応答しましたが、OBD-IIアダプタの答え方ではありません。', unknown: 'この機器は、ここで使えるアダプタではないため、何も送っていません。', unplug: '走る前に、電源を切ってアダプタを抜いてください。', step: /^9つのうち\dつ目：/, stopped: /^読み取りを中止したので、結果はありません。/, checking: 'アダプタと車を調べています' },
+    other: 'この機器は応答しましたが、OBD-IIアダプタの答え方ではありません。', unknown: 'この機器は、ここで使えるアダプタではないため、何も送っていません。', unplug: '走る前に、電源を切ってアダプタを抜いてください。', step: /^9つのうち\dつ目：/, stopped: /^読み取りを中止したので、結果はありません。/, checking: 'アダプタと車を調べています',
+    moving: /^読み取りのとき、車が動いていました（時速32 km）。走りながら使わないでください。/, lacks: '読めなかったもの（一部だけのこともあります）：今の値。', enough: '車が自分でした検査の結果。レポートには使わない項目なので、このまま車を読み取れます。' },
   en: { ask: 'Find out whether it is the adapter or the car', silent: 'The adapter answers, but the car does not.', first: 'First switch the ignition on', nobody: 'The adapter does not answer, so nothing can be said about the car yet.', works: 'It works: this adapter and this car understand each other.', state: 'That says nothing about the state of the car.',
-    other: 'This device answers, but not like an OBD-II adapter.', unknown: 'This is no adapter that can be used here, so nothing was sent to it.', unplug: 'Before you drive off, switch off and unplug the adapter.', step: /^\d of 9: /, stopped: /^You stopped the reading, so there is no result\./, checking: 'Checking the adapter and the car' },
+    other: 'This device answers, but not like an OBD-II adapter.', unknown: 'This is no adapter that can be used here, so nothing was sent to it.', unplug: 'Before you drive off, switch off and unplug the adapter.', step: /^\d of 9: /, stopped: /^You stopped the reading, so there is no result\./, checking: 'Checking the adapter and the car',
+    moving: /^The car was moving \(32 km\/h\)\. Do not read while you drive\./, lacks: 'Missing, at least in part: values right now.', enough: 'results of the self-tests. The report does not need that, so you can read the car now.' },
 };
 // Settings of the adapter and requests that read, with those of the check: control modules (09, but not 0902, the chassis number) and self-tests (06).
 const HARMLESS = /^(?:AT[A-Z0-9@ ]+|01[0-9A-F]{2}|02[0-9A-F]{4}|03|07|0A|06[0-9A-F]{2}|09(?!02)[0-9A-F]{2})\d?$/;
@@ -79,6 +81,7 @@ try {
       await press(page, '#sent-see summary');
       const sent = await page.locator('#sent').innerText();
       for (const value of Object.values(fields)) assert.ok(sent.replace(/\s+/g, ' ').includes(value), `the page shows ${value}`);
+      assert.equal(await page.locator('#sent > ul:first-child > li').count(), Object.keys(fields).length, 'each field, also what stands in the table once more');
       assert.deepEqual([Object.keys(fields), await page.locator('#sent tbody tr').count()], [['result', 'version', 'install', 'os', ...(near ? ['connection'] : []), 'adapter'], 9]);
       if (near) assert.match(fields.connection, /^Bluetooth LE only/);
       assert.match(fields.version, /^\d+\.\d+\.\d+ \([0-9a-f]{7}\)$/);
@@ -111,6 +114,13 @@ try {
       await shown(page, 'result');
       assert.deepEqual([await dialogs(page), await visible(page, 'why'), (await text(page, 'said')).includes('P0420')], [2, false, true]);
       assert.deepEqual([await text(page, 'verdict-text'), await text(page, 'sent'), await page.locator('#form').getAttribute('href')], ['', '', 'https://github.com/shoka-jp/obd2-mcp/issues/new?template=hardware-report.yml'], 'nothing of the check is left');
+      // The car was read in full. Whoever begins again and closes the dialog has nothing to check: the button would ask the adapter of before.
+      await press(page, '#again');
+      await press(page, '#signs-no');
+      await page.evaluate(() => { window.choose = async () => { throw new DOMException('No port selected by the user.', 'NotFoundError'); }; });
+      await press(page, '#connect');
+      await shown(page, 'problem');
+      assert.equal(await visible(page, 'find-out'), false, 'after a complete reading');
       assert.deepEqual(asked.filter(url => !url.startsWith(base)), [], 'no other host is asked');
       await context.close();
     }
@@ -169,6 +179,41 @@ try {
       assert.equal(await visible(page, 'why'), false);
       await context.close();
     }
+    { // Whoever checks while driving reads that first, and is asked again before the next try: the answer was for a car that stands.
+      const { context, page } = await visit(lang, { prepare: dialog });
+      const next = async (button, answers, said) => { await says(page, answers); await press(page, button); await page.waitForFunction(said => document.getElementById('verdict-text').textContent.includes(said), said); await finding(page, said); };
+      const fail = async () => { await says(page, off); await press(page, '#connect'); await shown(page, 'problem'); };
+      await ready(page);
+      await comeToTheButton(page, '#own-start', way);
+      await plug(page, { way });
+      await fail();
+      await listen(page);
+      await next('#find-out', { '010D': '410D20' }, t.works);
+      assert.deepEqual(await page.locator('#verdict > :visible').evaluateAll(list => list.map(({ id }) => id).slice(0, 3)), ['verdict-title', 'driving', 'verdict-text']);
+      assert.match(await text(page, 'driving'), t.moving);
+      assert.match((await heard(page)).at(-1), t.moving);
+      await press(page, '#read-now');
+      assert.deepEqual([await visible(page, 'question'), await visible(page, 'connect'), await text(page, 'driving')], [true, false, '']);
+      await press(page, '#signs-no');
+      // What is missing has its name, so that somebody can see whether it is the same again. When the report does not need it, reading leads.
+      await fail();
+      await next('#find-out', { '010C': 'CAN ERROR' }, t.lacks);
+      assert.deepEqual([await leading(page), await visible(page, 'other'), await visible(page, 'driving')], [['check-again'], true, false]);
+      await next('#check-again', { '06': 'CAN ERROR' }, t.enough);
+      assert.deepEqual([await leading(page), await visible(page, 'other')], [['read-now'], false]);
+      // The advice for a silent car is a borrowed adapter. The browser still lets the page have the one of before, which is not in the car any more.
+      await next('#check-again', off, t.silent);
+      assert.deepEqual([await small(page), await fits(page)], [[], true]);
+      await page.evaluate(() => Object.assign(port, { busy: true, fails: 99 }));
+      await plug(page, { way });
+      const before = await dialogs(page);
+      await press(page, '#other');
+      assert.deepEqual([await focused(page), await visible(page, 'find-out'), await visible(page, 'connect'), await page.locator('[name=way]:checked').inputValue(), await dialogs(page)], ['prepare-title', true, false, way, before]);
+      await press(page, '#find-out');
+      assert.equal(await finding(page, 'a borrowed adapter'), t.works);
+      assert.deepEqual([await dialogs(page), (await adapter(page)).sent.length > 50], [before + 1, true], 'the borrowed one was asked');
+      await context.close();
+    }
     { // Another app has the adapter; a device that is no adapter; one that says strange things for so long that the address has no room. They are
       // asked again for some seconds, so time runs only when the test lets it.
       const { context, page } = await visit(lang, { prepare: withClock }), run = ms => page.clock.runFor(ms);
@@ -219,10 +264,10 @@ try {
       for (const next of ['check-again', 'read-now']) { await page.keyboard.press('Tab'); assert.equal(await focused(page), next); }
       for (const theme of ['dark', 'light']) {
         await page.evaluate(name => { document.documentElement.dataset.theme = name; }, theme);
-        for (const selector of ['#verdict-text strong', '#verdict-text', '#check-again', '#read-now', '#tell p', '#tell summary', '#sent li', '#sent td', '#sent tbody th', '#sent thead th', '#form', '#record-save']) assert.ok(await contrast(page, selector) >= 4.5, `${selector}, ${theme}: ${await contrast(page, selector)}`);
+        for (const selector of ['#verdict-text strong', '#verdict-text', '#check-again', '#read-now', '#other', '#tell p', '#tell summary', '#sent li', '#sent td', '#sent tbody th', '#sent thead th', '#form', '#record-save']) assert.ok(await contrast(page, selector) >= 4.5, `${selector}, ${theme}: ${await contrast(page, selector)}`);
       }
       await page.emulateMedia({ forcedColors: 'active' });
-      for (const selector of ['#verdict-text', '#check-again', '#read-now', '#form', '#sent']) assert.ok(await page.locator(selector).evaluate(node => parseFloat(getComputedStyle(node).borderTopWidth) > 0), `${selector} has an edge without colours`);
+      for (const selector of ['#verdict-text', '#check-again', '#read-now', '#other', '#form', '#sent']) assert.ok(await page.locator(selector).evaluate(node => parseFloat(getComputedStyle(node).borderTopWidth) > 0), `${selector} has an edge without colours`);
       await context.close();
     }
   }
@@ -287,10 +332,20 @@ try {
     await page.goBack();
     await run(30_000);
     assert.deepEqual([await visible(page, 'verdict'), await visible(page, 'start'), (await adapter(page)).state, await dialogs(page)], [false, true, 'closed', before]);
+    // Another app or a locked phone hides the page while it checks: the adapter is free, and both buttons are there for the next try.
+    await comeToTheButton(page, '#own-start', way);
+    await fail({ says: { '03': null } });
+    await press(page, '#find-out');
+    await run(3000);
+    assert.equal(await visible(page, 'reading'), true);
+    await page.evaluate(() => dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true })));
+    await run(5000);
+    assert.deepEqual([(await adapter(page)).state, await visible(page, 'reading'), await visible(page, 'connect'), await visible(page, 'find-out')], ['closed', false, true, true]);
+    await page.goBack();
     // A new start is a new first try.
     await comeToTheButton(page, '#own-start', way);
     assert.equal(await visible(page, 'find-out'), false);
     await context.close();
   }
-  console.log(`OK: is it the adapter or the car, in ${((Date.now() - begun) / 1000).toFixed(0)} s: findings, one dialog, what is sent, a table without room, the recording, stop, ten minutes later.`);
+  console.log(`OK: is it the adapter or the car, in ${((Date.now() - begun) / 1000).toFixed(0)} s: findings, one dialog, what is sent, a table without room, the recording, stop, ten minutes later, while driving, a borrowed adapter.`);
 } finally { await close(); }

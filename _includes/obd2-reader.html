@@ -184,9 +184,11 @@ start, prepare (before a real car is connected), reading (or checking), result, 
 
   <section id="verdict" aria-labelledby="verdict-title" hidden>
     <h2 id="verdict-title" tabindex="-1">{{ t.verdict }}</h2>
+    <p id="driving" class="gap" hidden></p>
     <p id="verdict-text"></p>
     <div class="actions">
       <p class="two"><button id="check-again" class="btn" type="button">{{ t.check_again }}</button> <button id="read-now" class="btn" type="button" data-read="{{ t.read_now }}" data-choose="{{ t.connect }}">{{ t.read_now }}</button></p>
+      <button id="other" class="btn" type="button">{{ t.check_other }}</button>
       <p class="small"><strong>{{ t.unplug }}</strong></p>
       <div id="tell" class="group" role="group" aria-labelledby="tell-title">
         <h3 id="tell-title">{{ t.report_it }}</h3>

@@ -22,8 +22,11 @@ function live({ sections }, name) {
   return typeof value === 'number' ? value : undefined;
 }
 
+const moved = (speed, t) => (speed > 0 ? fill(t.moving, { NUMBER: speed }) : '');
 /** Whoever reads the car while driving has to see this before anything else. */
-export const movingText = (report, t) => (live(report, 'vehicle_speed') > 0 ? fill(t.moving, { NUMBER: live(report, 'vehicle_speed') }) : '');
+export const movingText = (report, t) => moved(live(report, 'vehicle_speed'), t);
+/** The same for a check. Its result says how many values were read, but not which speed: that stands in the recording, behind the request 010D. */
+export const movingIn = (lines, t) => moved(Math.max(...lines.flatMap((line, i) => (/ > 010D/.test(lines[i - 1]) ? [...line.matchAll(/41 ?0D ?([\dA-F]{2})/gi)].map(([, speed]) => parseInt(speed, 16)) : []))), t);
 
 /**
  * What the owner of a real car can compare with the dashboard, because the adapter may be in another car. The question is about the time of
@@ -93,6 +96,17 @@ export function firstSentence(text) {
   return { main, more };
 }
 
+/**
+ * Which part a check could not read although the car answers; the sentence of obd2-mcp only says "the same part". A check asks for more than the
+ * report of the car holds. `enough`: only that is missing, so the car can be read, and nobody has to look for another adapter.
+ */
+export function lackingText(steps, t) {
+  const [, listed, ...rest] = steps, failed = rest.filter(({ error }) => error).map(({ name }) => name), needed = failed.filter(name => name in t.parts);
+  if (!failed.length || ![listed, ...rest].some(({ read }) => read)) return { text: '', enough: false };
+  const enough = !needed.length, text = fill(t.lacking, { LIST: (enough ? failed : needed).map(name => t.checks[name]).join(t.comma) });
+  return { text: enough ? text + t.space + t.lacking_extra : text, enough };
+}
+
 // The form for reports on real cars (hardware-report.yml of obd2-mcp) takes only its own words for these three, or its field stays empty.
 // tests/obd2-reader.test.js compares them with a copy of the form.
 const PARTLY = 'Partly worked: adapter connected, some readings failed / 一部動いた：アダプタには接続できたが一部取得できない';
@@ -127,8 +141,13 @@ export function formAddress(form, fields, table, most = 8000) {
   const whole = encodeURIComponent(all.href).length <= most;
   return { address: (whole ? all : few).href, whole };
 }
-/** The table for the form, without the line that says where to paste it. */
-export const tableOf = (text, form) => text.split('\n').filter(line => !line.includes(form)).join('\n').trim();
+/**
+ * The table for the form, without the line that says where to paste it. An error quotes the answer that could not be used. When that is one with
+ * trouble codes, they can be read from it, but the page says that they are not sent. So from the row of the codes on, where such an answer can
+ * also arrive late, its digits are left out. The request in quotes, a refusal (7F...) and a time hold no code.
+ */
+export const tableOf = (text, form) => text.split('\n').filter(line => !line.includes(form)).join('\n').trim()
+  .replace(/^(\| (?!Adapter|Supported|Live)[^|]+\| )(failed: .*)$/gm, (_, step, error) => step + error.replace(/"[^"]*"|\b(?!7F)[\dA-F]{2}(?: ?[\dA-F]){2,}\b(?! ms)/gi, part => (/^"|^\D+$/.test(part) ? part : '...')));
 /** The system and the browser with its first number, as far as the browser says so by itself. No model of a phone. */
 export function systemOf({ platform, brands = [] } = {}) {
   const real = brands.filter(({ brand }) => !/not.{0,3}a.{0,3}brand/i.test(brand)), { brand, version } = real.find(({ brand }) => brand !== 'Chromium') ?? real[0] ?? {};

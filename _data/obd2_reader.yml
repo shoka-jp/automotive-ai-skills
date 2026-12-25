@@ -72,7 +72,7 @@ en:
   danger_where: These numbers are for Japan. In another country, call the emergency number there.
   danger_back: Back to the question
   steps: Four steps before you connect
-  steps_fit: You need an adapter for “ELM327”, with a USB cable or with Bluetooth. WiFi ones do not work here.
+  steps_fit: You need an adapter for “ELM327”, with a USB cable (on a computer) or with Bluetooth. WiFi ones do not work here.
   four:
   - name: Park the car.
     text: In a safe place, in P, with the parking brake on. Never use this while driving.
@@ -165,6 +165,7 @@ en:
   delete: Delete the result
   verdict: Is it the adapter or the car?
   check_again: Check again
+  check_other: Check another adapter
   read_now: Read the car
   report_it: Send us this
   report_text: >-
@@ -174,8 +175,8 @@ en:
   sent_note: No chassis number and nothing about you. It says how many trouble codes there are, but not which.
   table_copy: Copy the table
   form_note: >-
-    The link takes this to GitHub inside its address. It is public only after you have sent the form there. Before that, you can change it,
-    and add which car it is. If the form opens empty, copy the table above and paste it there.
+    The link takes this to GitHub inside its address. It is public only after you have sent the form there. Before that, you can change it.
+    The form still asks which car it is, and what worked. If it opens empty, copy the table above and paste it there.
   form: Open the filled-in form on GitHub
   record: Add the recording, if something could not be read
   record_text: >-
@@ -206,16 +207,20 @@ en:
         No adapter was chosen. Connect again and choose yours: it is often called OBDII or V-LINK. If it is not in the list, plug it in, switch
         the ignition on, and pair it in the settings of this device. If the settings do not find it either, choose “One that has never asked
         for pairing” above.
+      paired_only: >-
+        No adapter was chosen. Connect again and choose yours: it is often called OBDII or V-LINK. If it is not in the list, plug it in, switch
+        the ignition on, and pair it in the settings of this device. If the settings do not find it either, it may be of the other kind
+        (Bluetooth LE), and this browser cannot reach such an adapter. Use Chrome on an Android phone.
       near: >-
         No adapter was chosen. If yours was not in the list, plug it in, switch the ignition on, and connect again: this time, the list shows
         all devices nearby. Adapters are often called OBDII or V-LINK. If the browser asks to use Bluetooth or the location, allow it, or the
         list stays empty.
       near_all: >-
         No adapter was chosen. If yours is not in the long list either, it probably needs a number: pair it in the settings of this device, and
-        then choose “One that needs a number for pairing” above.
+        then choose “One that needs a number for pairing” above. One that makes a WiFi network of its own cannot be used here.
       near_only: >-
         No adapter was chosen. If yours is not in the long list either, it probably needs a number for pairing, and this browser cannot reach
-        such an adapter. Update Chrome, or use Chrome or Edge on a computer.
+        such an adapter. Update Chrome, or use Chrome or Edge on a computer. One that makes a WiFi network of its own cannot be used here.
     your_car: Your car (TIME)
     kept: The result of your car (TIME) is still in this tab.
     deleted: The result is deleted.
@@ -241,6 +246,8 @@ en:
       read_readiness: the car's own self-tests
       read_ecu_info: the control modules
       read_monitor_tests: results of the self-tests
+    lacking: "Missing, at least in part: LIST."
+    lacking_extra: The report does not need that, so you can read the car now.
     sent:
       result: "Result:"
       version: "Version:"
@@ -341,7 +348,7 @@ ja:
   danger_where: 日本での番号です。
   danger_back: 質問に戻る
   steps: つなぐ前にすること、4つ
-  steps_fit: 使えるのは、「ELM327」対応の、USBかBluetoothのアダプタです。WiFiのものは、ここでは使えません。
+  steps_fit: 使えるのは、「ELM327」対応の、USB（パソコン用）かBluetoothのアダプタです。WiFiのものは、ここでは使えません。
   four:
   - name: 車を止めます。
     text: 安全な場所で、シフトをPに入れ、パーキングブレーキをかけます。走りながら使わないでください。
@@ -425,13 +432,14 @@ ja:
   delete: 結果を消す
   verdict: アダプタと車の、どちらが原因か
   check_again: もう一度調べる
+  check_other: 別のアダプタで調べる
   read_now: 車を読み取る
   report_it: この結果を知らせる
   report_text: どのアダプタがどの車で使えるかを知る手がかりになります。うまくいかなかった結果も役立ちます。GitHubで公開され、だれでも読めます。GitHubのアカウントが必要です。アカウントがないと、受け取れません。
   sent_see: 送る内容を見る
   sent_note: 車台番号や、あなたの情報は入りません。故障コードは件数だけで、どのコードかは入りません。
   table_copy: 表をコピー
-  form_note: リンクを開くと、この内容がアドレスに入ってGitHubに渡ります。公開されるのは、GitHubの画面で送信したあとです。その前に、内容を直したり、車種を書き足したりできます。フォームが空のまま開いたら、上の表をコピーして貼り付けてください。
+  form_note: リンクを開くと、この内容がアドレスに入ってGitHubに渡ります。公開されるのは、GitHubの画面で送信したあとです。その前に、内容を直せます。車種と、動いたことは、フォームに書き足してください。フォームが空のまま開いたら、上の表をコピーして貼り付けてください。
   form: 記入済みのフォームをGitHubで開く
   record: 読めなかったものがあれば、記録も付ける
   record_text: アダプタと車の返事が、すべて入っています。故障コード、センサーの値、制御ユニットの名前とソフトウェアの番号です。車台番号は入りません。これがあれば、あなたの車がなくても原因を調べられます。保存したファイルを、フォームに付けてください。付けると、これも公開されます。
@@ -455,9 +463,10 @@ ja:
     not_chosen:
       usb: アダプタが選ばれませんでした。もう一度つないで、アダプタを選んでください。コードでつなぐものは、一覧に「COM」と数字や「USB」とだけ出ることが多いです。一覧にないときは、コードをパソコンから抜いて、挿し直してください。
       paired: アダプタが選ばれませんでした。もう一度つないで、アダプタを選んでください。名前は「OBDII」や「V-LINK」が多いです。一覧にないときは、アダプタを挿し、イグニッションをONにして、端末の設定でペアリングしてください。設定でも見つからないときは、上で「ペアリングを求められたことがないもの」を選んでください。
+      paired_only: アダプタが選ばれませんでした。もう一度つないで、アダプタを選んでください。名前は「OBDII」や「V-LINK」が多いです。一覧にないときは、アダプタを挿し、イグニッションをONにして、端末の設定でペアリングしてください。設定でも見つからないときは、もう一つの種類（Bluetooth LE）かもしれません。このブラウザーは、そのアダプタにはつながりません。AndroidのスマートフォンのChromeを使ってください。
       near: アダプタが選ばれませんでした。一覧になかったときは、アダプタを挿し、イグニッションをONにして、もう一度つないでください。次は、近くの機器がすべて出ます。アダプタの名前は「OBDII」や「V-LINK」が多いです。ブラウザーがBluetoothや位置情報の許可を求めたら、許可してください。許可がないと、一覧は空のままです。
-      near_all: アダプタが選ばれませんでした。長い一覧にもないときは、番号の要るアダプタかもしれません。端末の設定でペアリングしてから、上で「ペアリングで番号を入れるもの」を選んでください。
-      near_only: アダプタが選ばれませんでした。長い一覧にもないときは、番号を入れてペアリングするアダプタかもしれません。このブラウザーは、そのアダプタにはつながりません。Chromeを更新するか、パソコンのChromeかEdgeを使ってください。
+      near_all: アダプタが選ばれませんでした。長い一覧にもないときは、番号の要るアダプタかもしれません。端末の設定でペアリングしてから、上で「ペアリングで番号を入れるもの」を選んでください。WiFiの電波を出すアダプタは、ここでは使えません。
+      near_only: アダプタが選ばれませんでした。長い一覧にもないときは、番号を入れてペアリングするアダプタかもしれません。このブラウザーは、そのアダプタにはつながりません。Chromeを更新するか、パソコンのChromeかEdgeを使ってください。WiFiの電波を出すアダプタは、ここでは使えません。
     your_car: あなたの車（TIME）
     kept: あなたの車の結果（TIME）が、このタブに残っています。
     deleted: 結果を消しました。
@@ -483,6 +492,8 @@ ja:
       read_readiness: 車が自分でする検査
       read_ecu_info: 制御ユニット
       read_monitor_tests: 車が自分でした検査の結果
+    lacking: 読めなかったもの（一部だけのこともあります）：LIST。
+    lacking_extra: レポートには使わない項目なので、このまま車を読み取れます。
     sent:
       result: 結果：
       version: バージョン：
