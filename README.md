@@ -29,7 +29,7 @@ This is also an open-source collection of **AI skills for automotive diagnostics
 
 Examples: [checklist for an N-BOX](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html?vehicle=nbox&task=buy&market=Japan) · [recalls of the N-BOX](https://shoka-jp.github.io/automotive-ai-skills/cars/nbox.html) · [日本語](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.ja.html)
 
-About to sign, or selling your car to a dealer? See [what to get in writing before you sign](./docs/before-you-sign.md).
+About to sign, or selling your car to a dealer? See [what to get in writing before you sign](./docs/before-you-sign.md). Your car came from Japan, and you live somewhere else? See [how to check its recalls from abroad](./docs/car-from-japan-abroad.md).
 
 [![Make a checklist in four steps: choose the car, see its recalls, get the questions to ask, take it along or ask an AI](./assets/vehicle-brief-overview.svg)](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html)
 

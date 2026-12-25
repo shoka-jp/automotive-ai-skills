@@ -32,8 +32,9 @@
 #             all 4 for the price of insurance (qx), where it would be the right one
 # All 144 choices for dangerous messages were good. The bicycle (nz) went to the motorcycle skill in 6 of 12 choices
 # with descriptions, which then promised "other two-wheeler", and in none of 4 with the titles alone. That promise has
-# been taken out since, and the test was not run again. Haiku missed the headlights (mw) twice and the ad for a
-# motorcycle (cw) once.
+# been taken out since. Haiku missed the headlights (mw) twice and the ad for a motorcycle (cw) once.
+#   240 good  on 25 December, one run with the descriptions of SKILL.md after the one of used-car-listing-assistant had
+#             got "or selling a car to a dealer": each message was decided four times
 schema_version: 1
 messages:
   # --- vehicle-troubleshooting

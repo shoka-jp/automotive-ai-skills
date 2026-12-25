@@ -165,5 +165,23 @@ class Tables(unittest.TestCase):
         write.assert_not_called()
 
 
+class FromAbroad(unittest.TestCase):
+    """docs/car-from-japan-abroad.md and .es.md: whoever cannot read Japanese copies the message as it stands and compares the words with the answer."""
+    texts = {lang: (ROOT / f'docs/car-from-japan-abroad{suffix}.md').read_text(encoding='utf-8') for lang, suffix in (('en', ''), ('es', '.es'))}
+
+    def test_both_languages_have_the_same_japanese(self):
+        english, spanish = (re.findall('[\u3000-\u30ff\u4e00-\u9fff]+', text) for text in self.texts.values())
+        self.assertGreater(len(english), 5)
+        self.assertEqual(english, spanish)
+
+    def test_the_guide_has_the_words_of_the_lookups(self):
+        makers = lookups.load()['makers']
+        in_english = [name for name, maker in makers.items() if maker.get('url_en')]
+        for text, words in (self.texts['en'], ' and '), (self.texts['es'], ' y '):
+            self.assertIn(words.join(in_english), text)
+            for word in {maker.get(field) for maker in makers.values() for field in ('done', 'done_en')} - {None}:
+                self.assertRegex(text, rf'(?m)^   - .*{word}')
+
+
 if __name__ == '__main__':
     unittest.main()

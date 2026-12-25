@@ -47,6 +47,8 @@ If you cannot use the page, call the number (free of charge in Japan) with the r
 - **Nothing found:** check the number again, because a typing error can give the same answer, or even show another car, as Honda warns. For the Otti, Pino, Clipper and some Atlas, Nissan asks for a second try with the last seven digits. Even then it is no proof that there is no recall: the lookup leaves out notices from before the year in the table, at some makers recalls of spare parts, and sometimes a notice of the same day. Where the table says “nothing”, a car that is not covered and a car that is already repaired get the same answer.
 - **Older repairs:** a repair before April 2026 may not show 実施済 in the lookup; then the workshop's record counts. A recall repaired up to 2020-10-31 also left a sticker with the recall number, usually near the striker of the driver's door. The sticker was for recalls, not for improvement measures or service campaigns. Until March 2026 the Japanese makers also marked the car, for example with paint beside the chassis number; the drawing of each notice shows where.
 
+**The car is outside Japan, or will be shipped?** See [how to check its recalls from abroad](./car-from-japan-abroad.md).
+
 ## If the maker is not in the table
 
 - **UD Trucks, motorcycles, or several Japanese makers on one page:** the [lookup of the association of repair shops](https://www.jaspa.or.jp/portals/recallsearch/index.html) (日本自動車整備振興会連合会). Choose the maker, then enter the chassis number.
