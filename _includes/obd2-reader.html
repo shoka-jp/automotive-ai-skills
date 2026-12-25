@@ -51,6 +51,8 @@ known about the copied reading code in _data/obd2_mcp.json. assets/js/obd2-reade
     <section id="own" aria-labelledby="own-title">
       <h2 id="own-title">{{ t.own }}</h2>
       <p>{{ t.own_text }}</p>
+      {%- comment -%} Whoever looks for a warning light may have one on right now: the signs of danger are those of the question for the AI. {%- endcomment %}
+      <p id="stop-first">{{ t.stop_first }}{{ t.script.space }}<a href="{{ '/docs/car-stopped' | append: suffix | append: '.html' | relative_url }}">{{ t.whom_to_call }}</a></p>
       <p>{{ t.own_adapter }}</p>
     </section>
     <section id="cars" aria-labelledby="cars-title">
@@ -92,6 +94,7 @@ known about the copied reading code in _data/obd2_mcp.json. assets/js/obd2-reade
       <details id="copy-see"><summary>{{ t.copy_see }}</summary><textarea id="copied" rows="14" readonly aria-label="{{ t.copy_see }}"></textarea></details>
       <button id="another" class="btn" type="button">{{ t.another }}</button>
     </div>
+    <p id="learn" hidden><strong>{{ t.learn }}</strong>{{ t.script.space }}<span></span></p>
     <div id="report" data-short="{{ t.mark_short }}"></div>
   </section>
 

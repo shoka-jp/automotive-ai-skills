@@ -47,26 +47,45 @@ test('three statements stand above the report of every practice car: light, code
     assert.equal(three.length, 3);
     assert.equal(all[0].trim(), lights[lang][light], id);
     assert.equal(count, id === 'healthy' ? '0' : '1', id);
-    if (codes[id]) assert.equal(three[1][0], lang === 'en' ? `One trouble code is stored: ${codes[id]}.` : `故障コードは1件です：${codes[id]}。`);
+    if (codes[id]) assert.deepEqual(three[1], lang === 'en' ? [`One trouble code is stored: ${codes[id]}.`, 'A code names the test that failed, not the part that is broken.'] : [`故障コードは1件です：${codes[id]}。`, 'コードが示すのは、異常が見つかった検査の名前です。こわれた部品の名前ではありません。']);
     for (const sentence of [...unseen[lang], proof[lang]]) assert.ok(all[2].includes(sentence), `${id} ${lang}: ${sentence}`);
     // Whoever reads "none" reads right below it that this is no proof.
     if (!codes[id]) assert.ok(all[2].startsWith(proof[lang]), id);
   }
   // The codes were cleared, but one stays. "None" alone would hide what a buyer has to know.
-  assert.deepEqual(told(readings.cleared, 'en').three[1], ['No trouble codes are stored. Codes that stay even after clearing: P0420.', 'Perhaps the codes were cleared or the car was repaired a short time ago. Find out why.']);
-  assert.deepEqual(told(readings.cleared, 'ja').three[1], ['故障コードは、記録されていません。消しても残るコードがあります：P0420。', '最近、コードを消したか、修理をしたのかもしれません。理由を確かめてください。']);
+  assert.deepEqual(told(readings.cleared, 'en').three[1], ['No trouble codes are stored. Codes that stay even after clearing: P0420.', 'Perhaps the codes were cleared or the car was repaired a short time ago. Find out why. The car has also not finished 3 of its own self-tests (see “Readiness monitors” below).']);
+  assert.deepEqual(told(readings.cleared, 'ja').three[1], ['故障コードは、記録されていません。消しても残るコードがあります：P0420。', '最近、コードを消したか、修理をしたのかもしれません。理由を確かめてください。車が自分でする検査も、3項目が終わっていません（下の「レディネスモニター」）。']);
+});
+test('what a practice car shows can be found in its report under the same words, and danger comes before reading', () => {
+  for (const id of MOCK_SCENARIOS) for (const lang of langs) {
+    const { learn } = words[lang].cars[id], report = renderReport(readings[id], lang);
+    for (const [, term] of learn.matchAll(lang === 'en' ? /“([^”]+)”/g : /「([^」]+)」/g)) assert.ok(report.includes(term), `${id} ${lang}: the report has no ${term}`);
+  }
+  assert.ok(renderReport(readings.cleared, 'en').includes('## Readiness monitors') && renderReport(readings.cleared, 'ja').includes('## レディネスモニター'));
+  assert.ok(words.en.cars.misfire.learn.endsWith('If the light of a real car flashes, do not read it first: stop where it is safe and switch the engine off.'));
+  assert.ok(words.ja.cars.misfire.learn.endsWith('本物の車で警告灯が点滅したら、読むより先に、安全な所に止めてエンジンを切ってください。'));
+  // The signs of danger are one list: on the start of the page and in the question for the AI.
+  for (const [lang, signs, stop] of [
+    ['en', ['a red light stays on', 'smoke, a smell of fuel, overheating, or something wrong with the brakes or the steering'], 'first stop where it is safe and switch the engine off.'],
+    ['ja', ['警告灯の点滅、消えない赤い警告灯、煙、ガソリンのにおい、オーバーヒート、ブレーキやハンドルの異常'], '先に安全な所に止めて、エンジンを切ってください。']]) {
+    for (const sign of signs) for (const text of [words[lang].stop_first, words[lang].script.question]) assert.ok(text.includes(sign), `${lang}: ${sign}`);
+    assert.ok(words[lang].stop_first.endsWith(stop), lang);
+  }
+  assert.match(words.en.stop_first, /^If a light is flashing,/);
+  assert.match(words.en.own_text, /not on an iPhone\.$/);
+  assert.match(words.ja.own_text, /iPhoneではできません。$/);
 });
 test('codes that the car did not give are never "none"', () => {
   const none = /No trouble codes are stored|記録されていません/, say = (codes, permanent) => langs.map(lang => told(withCodes(codes, permanent), lang));
   const cases = [
     [{ stored_dtcs: ['P0300', 'P0301', 'P0420'] }, '3', '3 trouble codes are stored: P0300, P0301, P0420.', '故障コードは3件です：P0300、P0301、P0420。'],
-    [{ stored_dtcs: null }, '?', 'The trouble codes could not be read. That does not mean that there are none.', '故障コードは、読めませんでした。「ない」という意味ではありません。'],
-    [{ error: 'Timeout waiting for adapter response to "03"' }, '?', 'The trouble codes could not be read. That does not mean that there are none.', '故障コードは、読めませんでした。「ない」という意味ではありません。'],
+    [{ stored_dtcs: null }, '?', 'The trouble codes could not be read. That does not mean that there are none.', '故障コードを読み取れませんでした。「ない」という意味ではありません。'],
+    [{ error: 'Timeout waiting for adapter response to "03"' }, '?', 'The trouble codes could not be read. That does not mean that there are none.', '故障コードを読み取れませんでした。「ない」という意味ではありません。'],
     // The car counts three codes and sends one.
-    [{ stored_dtcs: null, stored_dtcs_incomplete: ['P0420'], dtc_count: 3 }, '1', 'Not all trouble codes could be read. Known so far: P0420.', '故障コードを全部は読めませんでした。今分かっているもの：P0420。'],
+    [{ stored_dtcs: null, stored_dtcs_incomplete: ['P0420'], dtc_count: 3 }, '1', 'Not all trouble codes could be read. Known so far: P0420.', '故障コードを全部は読み取れませんでした。今分かっているもの：P0420。'],
     // Two control modules: one did not answer, or its answer could not be used.
-    [{ stored_dtcs: ['P0420'], modules: [{ address: '7E8', stored_dtcs: ['P0420'] }, { address: '7E9', stored_dtcs: null }] }, '1', 'Not all trouble codes could be read. Known so far: P0420.', '故障コードを全部は読めませんでした。今分かっているもの：P0420。'],
-    [{ error: 'Not every control module could be read', stored_dtcs: undefined, modules: [{ address: '7E8', stored_dtcs: ['P0301'] }, { address: '7E9', stored_dtcs: null, errors: { stored_dtcs: 'x' } }] }, '1', 'Not all trouble codes could be read. Known so far: P0301.', '故障コードを全部は読めませんでした。今分かっているもの：P0301。'],
+    [{ stored_dtcs: ['P0420'], modules: [{ address: '7E8', stored_dtcs: ['P0420'] }, { address: '7E9', stored_dtcs: null }] }, '1', 'Not all trouble codes could be read. Known so far: P0420.', '故障コードを全部は読み取れませんでした。今分かっているもの：P0420。'],
+    [{ error: 'Not every control module could be read', stored_dtcs: undefined, modules: [{ address: '7E8', stored_dtcs: ['P0301'] }, { address: '7E9', stored_dtcs: null, errors: { stored_dtcs: 'x' } }] }, '1', 'Not all trouble codes could be read. Known so far: P0301.', '故障コードを全部は読み取れませんでした。今分かっているもの：P0301。'],
   ];
   for (const [codes, count, ...expected] of cases) say(codes).forEach((found, i) => {
     assert.equal(found.three[1][0], expected[i]);
@@ -80,6 +99,12 @@ test('codes that the car did not give are never "none"', () => {
   assert.deepEqual([en.count, ja.count], ['2', '2']);
   for (const lists of [[{ pending_dtcs: null }], [{}, { error: 'Timeout waiting for adapter response to "0A"' }]]) assert.equal(say(...lists)[0].count, '?', 'no nought for a list that nobody has seen');
   assert.equal(say({}, { permanent_dtcs: null, note: 'The vehicle reported Mode 0A (permanent codes) as unsupported.' })[0].count, '0', 'older cars have no such list');
+  // One code stays after clearing, but nobody has seen the other list: that is no sign that somebody has cleared the codes.
+  for (const codes of [{ stored_dtcs: null }, { error: 'Timeout waiting for adapter response to "03"' }]) for (const { all, count } of say(codes, { permanent_dtcs: ['P0420'] })) {
+    assert.ok(all[1].includes('P0420'));
+    assert.equal(count, '1');
+    assert.doesNotMatch(all[1], /cleared or|コードを消したか|self-tests|検査も/);
+  }
   const dark = structuredClone(readings.healthy);
   for (const name of ['read_dtcs', 'read_readiness']) dark.sections[name] = { is_error: true, data: { error: 'Timeout waiting' } };
   assert.deepEqual([told(dark, 'en').light, told(dark, 'en').three[0][0]], ['unknown', 'Whether the check-engine light is on could not be read.']);
@@ -98,13 +123,13 @@ test('a connection that breaks, at whatever request: when the report lacks somet
       assert.equal(parts.length, 5);
       if (parts.includes('failed')) {
         assert.equal(en, `The connection broke. Only ${read} of 5 parts were read; the others are not “all right”.`, `${id}, after ${last} requests`);
-        assert.equal(ja, `途中で切れました。5つのうち${read}つしか読めていません。読めなかった所は「異常なし」ではありません。`);
+        assert.equal(ja, `途中で接続が切れました。5つのうち${read}つしか読めていません。読めなかった所は「異常なし」ではありません。`);
         seen.add(read);
         // The report says it, too, and the two numbers stand on one screen.
         assert.deepEqual(/^> \*\*Only (\d) of the (\d) parts/m.exec(text)?.slice(1), [String(read), '5'], `${id}, after ${last} requests`);
       } else if (plain(text) !== whole) {
         assert.equal(en, 'The connection broke. Some values were not read; they are not “all right”.', `${id}, after ${last} requests`);
-        assert.equal(ja, '途中で切れました。読めていない値があります。読めなかった所は「異常なし」ではありません。');
+        assert.equal(ja, '途中で接続が切れました。読めていない値があります。読めなかった所は「異常なし」ではありません。');
       } else assert.deepEqual([en, ja], ['', ''], `${id}, after ${last} requests: nothing is missing`);
     }
     assert.deepEqual([...seen].sort(), id === 'healthy' ? [1, 2, 3] : [1, 2, 3, 4], `${id}: a car without a freeze frame has one part less`);

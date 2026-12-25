@@ -32,13 +32,15 @@ export function plainWords({ sections }, t) {
   const about = (text, found) => fill(text, { NUMBER: found.length, LIST: found.join(t.comma) }), sure = whole('stored_dtcs');
   const main = !stored.length ? (sure ? t.codes_none : t.codes_unknown) : about(!sure ? t.codes_some : stored.length === 1 ? t.codes_one : t.codes_many, stored);
   const count = stored.length + once.length + kept.length;
+  // Only a list that was read and is empty is a sign that somebody has cleared the codes. Self-tests that have not run since are the other one.
+  const cleared = kept.length > 0 && kept.length === count && sure, open = Object.values(said(tests, 'readiness_monitors') ?? {}).filter(state => state === 'incomplete');
   return {
     light: light === undefined ? 'unknown' : light ? 'on' : 'off',
     // Nought only if every list of codes says so.
     count: count || (sure && whole('pending_dtcs') && !stay.is_error) ? String(count) : '?',
     three: [
       { main: [light === undefined ? t.light_unknown : light ? t.light_on : t.light_off], more: [] },
-      { main: [main, once.length && about(t.codes_once, once), kept.length && about(t.codes_stay, kept)], more: [stored.length || once.length ? t.code_is : kept.length && t.why_stay] },
+      { main: [main, once.length && about(t.codes_once, once), kept.length && about(t.codes_stay, kept)], more: cleared ? [t.why_stay, open.length && about(t.tests_open, open)] : [count && t.code_is] },
       stored.length || !sure ? { main: [t.engine_only], more: [t.not_seen, t.no_proof] } : { main: [t.no_proof], more: [t.engine_only, t.not_seen] },
     ].map(({ main, more }) => ({ main: main.filter(Boolean).join(t.space), more: more.filter(Boolean).join(t.space) })),
   };

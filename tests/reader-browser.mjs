@@ -27,9 +27,11 @@ const browser = await chromium.launch({ headless: true });
 const texts = {
   en: { mark: 'Practice data. This is not your car.', short: 'Practice', start: 'Read a practice car', another: 'Read another practice car', copy: 'Copy the text to ask an AI',
     unseen: 'It has not looked at brakes, airbags, tires or steering.', proof: 'No code does not mean no fault.', gap: 'The connection broke. Only 3 of 5 parts were read; the others are not “all right”.',
+    simulated: '> **Simulated data.** No real car was connected;', unread: 'Not read',
     steps: ['1 of 5: trouble codes', '2 of 5: codes that stay after clearing', '3 of 5: the moment the code was stored', "4 of 5: values right now", "5 of 5: the car's own self-tests"] },
-  ja: { mark: '練習用のデータです。あなたの車ではありません。', short: '練習用', start: '練習用の車を読む', another: '別の練習用の車を読む', copy: 'AIに聞く文章をコピー',
-    unseen: 'ブレーキ、エアバッグ、タイヤ、ハンドルは見ていません。', proof: 'コードがなくても、故障がないとは言えません。', gap: '途中で切れました。5つのうち3つしか読めていません。読めなかった所は「異常なし」ではありません。',
+  ja: { mark: '練習用のデータです。あなたの車ではありません。', short: '練習用', start: '練習用の車で試す', another: '別の練習用の車で試す', copy: 'AIに聞く文章をコピー',
+    unseen: 'ブレーキ、エアバッグ、タイヤ、ハンドルは見ていません。', proof: 'コードがなくても、故障がないとは言えません。', gap: '途中で接続が切れました。5つのうち3つしか読めていません。読めなかった所は「異常なし」ではありません。',
+    simulated: '> **模擬データです。** 実車には接続しておらず、', unread: '読み取れず',
     steps: ['5つのうち1つ目：故障コード', '5つのうち2つ目：消しても残るコード', '5つのうち3つ目：コードが出たときの様子', '5つのうち4つ目：今の値', '5つのうち5つ目：車が自分でする検査'] },
 };
 const lights = { catalyst: true, cleared: false, healthy: false, misfire: true, evap: true, diesel: true, lean: true, partial: true };
@@ -91,12 +93,13 @@ try {
       assert.equal(await source.getAttribute('href'), `https://github.com/shoka-jp/obd2-mcp/tree/${commit}`);
       for (const part of [version, commit.slice(0, 7)]) assert.ok((await source.textContent()).includes(part), part);
       // Every button has a name, and whatever one presses is large enough for a finger in a glove.
-      const cars = await page.locator('.cars li').evaluateAll(list => list.map(li => ({ id: li.id, name: li.querySelector('strong').textContent, lit: Boolean(li.querySelector('.lit')) })));
+      const cars = await page.locator('.cars li').evaluateAll(list => list.map(li => ({ id: li.id, name: li.querySelector('strong').textContent, lit: Boolean(li.querySelector('.lit')), learn: document.getElementById(li.querySelector('button').getAttribute('aria-describedby')).textContent })));
       assert.deepEqual(Object.fromEntries(cars.map(({ id, lit }) => [id, lit])), lights);
       for (const name of [t.start, ...cars.map(car => car.name)]) assert.equal(await page.getByRole('button', { name, exact: true }).count(), 1, name);
       const small = () => page.locator('main button:visible, main summary:visible').evaluateAll(list => list.filter(node => node.getBoundingClientRect().height < (node.matches('button') ? 48 : 44)).map(node => node.textContent.trim()));
       assert.deepEqual(await small(), []);
       await listen(page);
+      assert.equal(await page.getByRole('status').getAttribute('id'), 'status', 'what a screen reader reads out by itself');
       await start.tap();
       await shown(page, 'result');
       assert.deepEqual(await heard(page), t.steps, 'each part is announced once');
@@ -117,6 +120,7 @@ try {
       assert.equal(await cards.nth(2).evaluate(card => card.open), true);
       assert.ok(await cards.nth(2).getByRole('rowheader').count() >= 10, 'a table names its rows');
       assert.equal(await cards.nth(2).getByRole('columnheader').count(), 2);
+      assert.ok(report.includes(t.simulated), 'the report has the language of the page and says itself that no real car was read');
       const lines = report.split('\n').filter(line => line.trim() && !/^(?:---|\|[-|]+)$/.test(line)).map(line => plain(line.replace(/^(?:#+ |> |\s*- )/, '').replaceAll('**', '').replaceAll('|', ' ')));
       const written = plain(await page.locator('#report').evaluate(node => { const copy = node.cloneNode(true); copy.querySelectorAll('.tag').forEach(tag => tag.remove()); copy.querySelectorAll('*').forEach(inner => inner.append(' ')); return copy.textContent; }));
       let from = 0;
@@ -128,7 +132,7 @@ try {
       assert.ok(copied.startsWith(`${t.mark}\n\n`) && copied.includes('P0420'));
       assert.equal(await page.locator('#copy-see').evaluate(node => node.open), false);
       // Another car: nothing of the one before is left.
-      for (const { id, name, lit } of cars) {
+      for (const { id, name, lit, learn } of cars) {
         await page.getByRole('button', { name: t.another, exact: true }).tap();
         assert.equal(await focused(page), 'cars-title');
         assert.equal(await result.isVisible(), false);
@@ -138,6 +142,8 @@ try {
         assert.equal(await page.locator('#light').evaluate(node => node.classList.contains('lit')), lit, id);
         const said = await page.locator('#said').textContent();
         for (const sentence of [t.unseen, t.proof]) assert.ok(said.includes(sentence), `${id}: ${sentence}`);
+        assert.ok(learn.length > 20 && await page.locator('#learn').isVisible() && (await page.locator('#learn').textContent()).endsWith(learn), `${id}: what this car shows`);
+        if (id === 'partial') assert.ok(await page.locator('#report td', { hasText: t.unread }).first().isVisible(), 'a value that was not read is not folded away');
         assert.equal(await page.locator('#gap').isVisible(), false);
         assert.equal(await page.locator('#copy-status').textContent(), '');
         assert.equal((await page.locator('#copied').inputValue()).includes('P0420'), ['catalyst', 'cleared'].includes(id), id);
@@ -147,7 +153,8 @@ try {
       assert.deepEqual(asked.filter(url => !url.startsWith(base)), [], 'no other host is asked');
       assert.deepEqual(await page.evaluate(() => [localStorage.length, sessionStorage.length, document.cookie]), [0, 0, '']);
       assert.deepEqual(errors, []);
-      assert.match(await page.evaluate(() => fetch('https://example.com/').then(() => 'sent', error => error.name)), /TypeError/, 'the browser itself refuses other hosts');
+      // Such a request fails in a test anyway. What counts is that the page's own rules (Content-Security-Policy) refuse it before it is sent.
+      assert.equal(await page.evaluate(() => new Promise(done => { addEventListener('securitypolicyviolation', event => done(event.effectiveDirective)); fetch('https://example.com/').catch(() => setTimeout(done, 1000, 'nobody')); })), 'connect-src', 'who refuses other hosts');
       await context.close();
     }
     { // A connection that breaks: what was read stays, and the sentence stands above every value. The next reading has no trace of it.
@@ -156,6 +163,7 @@ try {
       await broken(page, 'catalyst', '010C'); // the first of the live values
       await shown(page, 'gap');
       assert.equal(await page.locator('#gap').textContent(), t.gap);
+      assert.equal(await page.locator('#learn').isVisible(), false);
       const tops = await page.locator('#mark, #gap, #said, #report').evaluateAll(list => list.map(node => node.getBoundingClientRect().top));
       assert.deepEqual(tops, [...tops].sort((a, b) => a - b));
       assert.ok((await page.locator('#copied').inputValue()).startsWith(`${t.mark}\n${t.gap}\n\n`));
@@ -186,6 +194,12 @@ try {
       assert.deepEqual(links, lang === 'ja' ? ['/automotive-ai-skills/tools/obd2-preview.ja.html', '/automotive-ai-skills/cars/README.ja.html'] : ['/automotive-ai-skills/tools/obd2-preview.html', '/automotive-ai-skills/cars/']);
       const { y, height } = await page.locator('#trouble-text').boundingBox();
       assert.ok(y + height <= 640, 'on the first screen');
+      // What to do when there is danger, on paper as well.
+      for (const media of ['screen', 'print']) { await page.emulateMedia({ media }); assert.ok(await page.locator('#stop-first').isVisible(), media); }
+      await page.emulateMedia({ media: 'screen' });
+      const help = await page.locator('#stop-first a').getAttribute('href');
+      assert.equal(help, `/automotive-ai-skills/docs/car-stopped${lang === 'ja' ? '.ja' : ''}.html`);
+      assert.ok(existsSync(resolve(root, help.replace('/automotive-ai-skills/', ''))), help);
       // The sample page works without it, too, and its first button leads here.
       await page.locator('#trouble a').first().click();
       assert.equal(await page.locator('main a.button').first().getAttribute('href'), `/automotive-ai-skills/tools/obd2-reader${lang === 'ja' ? '.ja' : ''}.html`);
@@ -194,7 +208,7 @@ try {
     for (const [file, late] of [['obd2-reader.js', true], ['readings.js', false], ['obd2-reader-core.js', false]]) { // A script does not come.
       const { context, page, start } = await visit(lang, { prepare: page => page.route(`**/${file}*`, route => route.abort()) });
       // When nothing of ours runs, the message comes after ten seconds.
-      if (late) await page.evaluate(() => { for (const waiting of document.getAnimations()) waiting.finish(); });
+      if (late) assert.deepEqual(await page.evaluate(() => document.getAnimations().map(waiting => { const { delay } = waiting.effect.getTiming(); waiting.finish(); return delay; })), [10_000]);
       await shown(page, 'trouble');
       assert.equal(await page.locator('main [data-car]:enabled:visible').count(), 0, `${file}: no button without a function`);
       if (!late) {

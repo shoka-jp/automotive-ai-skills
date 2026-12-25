@@ -45,14 +45,16 @@ function cards(text, mark) {
   const { title, above, parts, below } = say.cut(text);
   const label = () => { const tag = make('span', { className: 'tag' }, $('report').dataset.short); tag.dataset.mark = mark; return mark ? [' ', tag] : []; };
   const lines = list => say.blocks(list).map(draw);
+  // A value that was not read has no digit. Its table is open: nobody looks for something that is missing in a folded one.
+  const lacks = list => say.blocks(list).some(({ table }) => table?.rows.some(([, value]) => !/\d/.test(value)));
   return [make('h3', {}, title, ...label()), make('div', { className: 'small' }, ...lines(above)),
-    ...parts.map(({ title, lines: own }, i) => make('details', { className: 'part', open: !i || own.length < 6 },
+    ...parts.map(({ title, lines: own }, i) => make('details', { className: 'part', open: !i || own.length < 6 || lacks(own) },
       make('summary', {}, make('h4', {}, title), ...label()), ...lines(own))),
     make('div', { className: 'small' }, ...lines(below))];
 }
 
-/** The result of a reading. `mark` stands on everything that comes from a practice car. Exported for the tests, like read(). */
-export function result(report, { name = '', practice = false } = {}) {
+/** The result of a reading. `mark` stands on everything that comes from a practice car, `learn` is what this one shows. Exported for the tests, like read(). */
+export function result(report, { name = '', learn = '', practice = false } = {}) {
   const text = obd.renderReport(report, lang), gap = say.gapText(report, obd.partsOf(report), t), said = say.plainWords(report, t), mark = practice ? $('mark').textContent : '';
   $('result-car').textContent = name;
   $('mark').hidden = !practice;
@@ -62,6 +64,8 @@ export function result(report, { name = '', practice = false } = {}) {
   $('light').classList.toggle('unknown', said.light === 'unknown');
   $('count').textContent = said.count;
   all('#said p').forEach((node, i) => { const { main, more } = said.three[i]; node.replaceChildren(make('strong', {}, main), more && t.space + more); });
+  $('learn').hidden = !learn;
+  $('learn').querySelector('span').textContent = learn;
   $('report').replaceChildren(...cards(text, mark));
   $('copied').value = say.textForAI(text, t, { mark, gap });
   $('copy-see').open = false;
@@ -73,7 +77,7 @@ export function result(report, { name = '', practice = false } = {}) {
 const STOP = 280, still = matchMedia('(prefers-reduced-motion: reduce)');
 const wait = ms => new Promise(done => setTimeout(done, ms));
 /** Reads a car and shows each of its parts once. */
-export async function read(transport, { name, practice = false } = {}) {
+export async function read(transport, { name, learn, practice = false } = {}) {
   const own = ++turn, parts = [...$('steps').children];
   parts.forEach(part => { part.className = ''; });
   // Nothing of the car before may be left, whatever happens now.
@@ -91,7 +95,7 @@ export async function read(transport, { name, practice = false } = {}) {
   try {
     const { report, problem } = await obd.readCar(transport, { mock: practice, progress });
     if (!report) throw new Error(problem.error);
-    if (own === turn) result(report, { name, practice });
+    if (own === turn) result(report, { name, learn, practice });
   } catch (error) {
     console.error(error);
     if (own === turn) trouble(t.not_read);
@@ -103,7 +107,7 @@ export async function read(transport, { name, practice = false } = {}) {
 const practiceCar = () => obd.MOCK_SCENARIOS.find(id => `#${id}` === location.hash);
 function follow() {
   const id = practiceCar();
-  if (id) read(new obd.MockTransport(id), { name: $(`${id}-name`).textContent, practice: true });
+  if (id) read(new obd.MockTransport(id), { name: $(`${id}-name`).textContent, learn: $(`${id}-learn`).textContent, practice: true });
   else { turn += 1; show('start'); chosen?.focus(); }
 }
 

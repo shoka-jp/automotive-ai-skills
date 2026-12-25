@@ -1,5 +1,6 @@
 # The words of the page that reads a car (_includes/obd2-reader.html), by language. Both languages say the same: tests/obd2-reader.test.js
 # compares their fields. The text of the report itself comes from obd2-mcp. What stands under "script" goes to assets/js/obd2-reader.js.
+# "stop_first" and the first point of "question" name the same signs, and what "learn" quotes stands in the report of that car: the test compares both.
 
 # The practice cars of obd2-mcp in the order of the page, and whether the warning light of each one is on. The test stops when obd2-mcp
 # has another one, or when a light is wrong. The id is part of a public address (tools/obd2-reader.html#cleared), so keep it.
@@ -15,13 +16,16 @@ cars:
 
 en:
   title: Read a car's trouble codes in your browser
-  lead: No app, no account. What the page reads never leaves this device.
+  lead: No app, no account. The page does not send what it reads to anybody.
   start: Read a practice car
   start_note: Its warning light is on. More cars are below.
   own: And my own car?
   own_text: >-
-    Not yet. For now, this page reads practice cars only, on any phone. Your own car comes next: in Chrome on Android and in Chrome or Edge
-    on a computer, but not on an iPhone.
+    Not yet: practice cars only. Your own car comes next, in Chrome on Android and in Chrome or Edge on a computer, but not on an iPhone.
+  stop_first: >-
+    If a light is flashing, a red light stays on, or there is smoke, a smell of fuel, overheating, or something wrong with the brakes or the
+    steering, first stop where it is safe and switch the engine off.
+  whom_to_call: Whom to call in Japan, and what to ask
   own_adapter: Your own car will also need an adapter that plugs into it. Please do not buy one for this page yet.
   choose: Choose a practice car
   choose_text: They are all made up, and each one shows something different. Press one to read it.
@@ -30,7 +34,7 @@ en:
       name: Warning light on, catalyst code
       learn: The code names the test that failed. It does not say which part is broken.
     cleared:
-      name: Codes cleared a short time ago, as at a used-car viewing
+      name: Codes cleared a short time ago (a used car, for example)
       learn: The light is off. Still, one code stays after clearing, and some self-tests are not finished.
     healthy:
       name: No warning light, no codes
@@ -48,12 +52,13 @@ en:
       learn: On short trips only, the car may never get to burn off the soot in the filter.
     lean:
       name: Too little fuel for the air, mixture code
-      learn: The engine adds more fuel than usual to make up for it. You see how much.
+      learn: The engine adds more fuel than usual to make up for it. The “fuel trim” values under “Live data” show how much.
     partial:
       name: A car that does not answer everything
-      learn: “Not read” does not mean normal. Practice telling the two apart.
+      learn: “Not available” and “Not read” do not mean normal. See where they stand in the report.
   reading: Reading the practice car
   result: What was read
+  learn: "What this car shows:"
   mark: Practice data. This is not your car.
   mark_short: Practice
   copy: Copy the text to ask an AI
@@ -93,6 +98,7 @@ en:
     codes_once: "Detected once, not confirmed yet: LIST."
     codes_stay: "Codes that stay even after clearing: LIST."
     why_stay: Perhaps the codes were cleared or the car was repaired a short time ago. Find out why.
+    tests_open: The car has also not finished NUMBER of its own self-tests (see “Readiness monitors” below).
     code_is: A code names the test that failed, not the part that is broken.
     no_proof: No code does not mean no fault.
     engine_only: This looks mainly at the engine.
@@ -112,19 +118,22 @@ en:
 
 ja:
   title: 車の故障コードを<wbr>ブラウザーで見る
-  lead: アプリも会員登録もいりません。読んだ内容は、この端末の外に出ません。
-  start: 練習用の車を読む
+  lead: アプリも会員登録もいりません。読み取った内容は、どこにも送りません。
+  start: 練習用の車で試す
   start_note: 警告灯がついた車です。ほかの車は下で選べます。
   own: 自分の車は？
   own_text: >-
-    準備中です。今は練習用の車だけで、どのスマートフォンでも使えます。自分の車は、AndroidのChromeと、パソコンのChromeかEdgeで読めるようにします。iPhoneでは読めません。
-  own_adapter: 自分の車を読むには、車に挿すアダプタも必要です。このページのために買うのは、まだ待ってください。
+    今は練習用の車だけです。自分の車は、AndroidのChromeと、パソコンのChromeかEdgeで読み取れるように準備中です。iPhoneではできません。
+  stop_first: >-
+    警告灯の点滅、消えない赤い警告灯、煙、ガソリンのにおい、オーバーヒート、ブレーキやハンドルの異常があるときは、先に安全な所に止めて、エンジンを切ってください。
+  whom_to_call: 電話する順番と、来てもらう前に聞くこと
+  own_adapter: 自分の車を読み取るには、車に挿すアダプタも必要です。このページのために買うのは、まだ待ってください。
   choose: 練習用の車を選ぶ
-  choose_text: どれも架空の車で、それぞれ別のことが分かります。押すと読み取ります。
+  choose_text: どれも架空の車で、それぞれ別のことが分かります。押すと読み取りが始まります。
   cars:
     catalyst:
       name: 警告灯がついた車（触媒のコード）
-      learn: コードが示すのは、失敗した検査です。どの部品がこわれたかは分かりません。
+      learn: コードが示すのは、異常が見つかった検査の名前です。どの部品がこわれたかは分かりません。
     cleared:
       name: コードを消したばかりの車（中古車の下見など）
       learn: 警告灯は消えています。それでも、消しても残るコードと、終わっていない検査が見えます。
@@ -135,26 +144,27 @@ ja:
       name: エンジンがふるえる車（失火のコード）
       learn: コードの最後の数字は、うまく燃えていない気筒の番号です。本物の車で警告灯が点滅したら、読むより先に、安全な所に止めてエンジンを切ってください。
     evap:
-      name: 給油のあと警告灯がついた車（蒸気もれのコード）
+      name: 給油のあと警告灯がついた車（ガソリン蒸気もれのコード）
       learn: 給油口のキャップがゆるいだけのこともあります。お金のかからない確認から始める例です。
     diesel:
       name: ディーゼル車（すすのフィルターのコード）
       learn: 短い距離の運転ばかりだと、フィルターにたまったすすを燃やしきれないことがあります。
     lean:
       name: 燃料がうすいというコードの車
-      learn: エンジンが、燃料をふだんより多く足しています。どれだけ足しているかが見えます。
+      learn: エンジンが、燃料をふだんより多く足しています。どれだけ足しているかは、「ライブデータ」の「燃料補正」で分かります。
     partial:
       name: 一部しか答えない車
-      learn: 「読み取れず」は、正常という意味ではありません。見分ける練習になります。
-  reading: 練習用の車を読んでいます
+      learn: 「取得できず」と「読み取れず」は、正常という意味ではありません。レポートのどこにあるか、見てみてください。
+  reading: 練習用の車を読み取っています
   result: 読み取り結果
+  learn: この車で分かること：
   mark: 練習用のデータです。あなたの車ではありません。
   mark_short: 練習用
   copy: AIに聞く文章をコピー
   copy_text: 質問と、レポートの全文が入ります。ChatGPTやClaudeなどのAIアプリに貼り付けてください。
   copy_see: コピーされる文章を見る
-  another: 別の練習用の車を読む
-  code: 車を読む部分：
+  another: 別の練習用の車で試す
+  code: 読み取りに使っているプログラム：
   code_version: obd2-mcp VERSION（コミット COMMIT）
   code_license: MITライセンス
   feedback: 分かりにくい所があれば、GitHubで教えてください（公開されます。アカウントが必要です）
@@ -165,7 +175,7 @@ ja:
   reload: ページを読み込み直す
   script:
     not_loaded: 必要なものを読み込めませんでした。ページを読み込み直してください。それでも変わらないときは、ブラウザーが古いようです。
-    not_read: 練習用の車を読めませんでした。ページを読み込み直してください。
+    not_read: 練習用の車を読み取れませんでした。ページを読み込み直してください。
     step: ALLつのうちNUMBERつ目：PART
     parts:
       read_dtcs: 故障コード
@@ -173,21 +183,22 @@ ja:
       read_freeze_frame: コードが出たときの様子
       read_live_data: 今の値
       read_readiness: 車が自分でする検査
-    broke: 途中で切れました。
+    broke: 途中で接続が切れました。
     missing: ALLつのうちNUMBERつしか読めていません。読めなかった所は「異常なし」ではありません。
     missing_values: 読めていない値があります。読めなかった所は「異常なし」ではありません。
     light_on: エンジン警告灯は、ついています。
     light_off: エンジン警告灯は、消えています。
-    light_unknown: エンジン警告灯がついているかどうかは、読めませんでした。
+    light_unknown: エンジン警告灯がついているかどうかは、読み取れませんでした。
     codes_none: 故障コードは、記録されていません。
     codes_one: 故障コードは1件です：LIST。
     codes_many: 故障コードはNUMBER件です：LIST。
-    codes_some: 故障コードを全部は読めませんでした。今分かっているもの：LIST。
-    codes_unknown: 故障コードは、読めませんでした。「ない」という意味ではありません。
+    codes_some: 故障コードを全部は読み取れませんでした。今分かっているもの：LIST。
+    codes_unknown: 故障コードを読み取れませんでした。「ない」という意味ではありません。
     codes_once: 1回だけ検出され、まだ確定していないコード：LIST。
     codes_stay: 消しても残るコードがあります：LIST。
     why_stay: 最近、コードを消したか、修理をしたのかもしれません。理由を確かめてください。
-    code_is: コードが示すのは、失敗した検査です。こわれた部品の名前ではありません。
+    tests_open: 車が自分でする検査も、NUMBER項目が終わっていません（下の「レディネスモニター」）。
+    code_is: コードが示すのは、異常が見つかった検査の名前です。こわれた部品の名前ではありません。
     no_proof: コードがなくても、故障がないとは言えません。
     engine_only: ここで分かるのは、おもにエンジンのことです。
     not_seen: ブレーキ、エアバッグ、タイヤ、ハンドルは見ていません。
