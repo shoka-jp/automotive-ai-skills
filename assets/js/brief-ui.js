@@ -363,7 +363,7 @@ function generate({ instantly = false } = {}) {
     keep(true);
     $('output').value = current.question; // a message for a free AI app; the saved file has everything
     updateChecklist();
-    $('workflow-checks').replaceChildren(...current.workflow.checks[lang].map(check => element('li', check)));
+    $('workflow-checks').replaceChildren(...current.checks.map(check => element('li', check)));
     const { guide } = current;
     $('guide-link').hidden = !guide;
     if (guide) { $('guide-link').textContent = guide.title + ' →'; $('guide-link').href = '../' + guide.path; }

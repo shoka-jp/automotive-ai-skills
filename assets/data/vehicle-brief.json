@@ -5458,6 +5458,20 @@
           "サインの前に確かめます。支払総額、直すところと期限、納車日、保証（期間・距離・部品・修理代を払う人）は、注文書か契約書に書いてありますか？",
           "サインしたら、もう契約ですか？その後にやめると、いくらかかりますか？その金額、申込金が戻るかどうか、口で聞いた約束も書いてもらってください。"
         ]
+      },
+      "electric": {
+        "en": [
+          "Can the seller show a reading of the drive battery, with its date and the workshop or device that made it? The bars on the dashboard alone are not enough.",
+          "How long and how far does the maker's battery warranty still go, and does it pass to you? Read it on paper.",
+          "Has the car ever stood in flood water or sea water? A battery that was under water can catch fire long afterwards. Have the answer written into the contract.",
+          "Which charging cable comes with the car, and does it fit your socket or charger at home? Can they show you that the car charges before you pay?"
+        ],
+        "ja": [
+          "駆動用バッテリーの状態を測った記録はありますか？測った日と、測った店や機械の名前も確かめてください。メーターの目盛りだけでは足りません。",
+          "駆動用バッテリーのメーカー保証は、あと何年、何km残っていますか？買った人に引き継がれますか？保証書で確かめてください。",
+          "洪水や海水につかったことはありませんか？水につかったバッテリーは、時間がたってから燃えることがあります。答えを契約書に書いてもらってください。",
+          "充電ケーブルはどれが付きますか？家のコンセントや充電器で使えますか？払う前に、充電できるところを見せてもらえますか？"
+        ]
       }
     },
     {

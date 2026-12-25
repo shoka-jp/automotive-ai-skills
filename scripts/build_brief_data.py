@@ -43,7 +43,7 @@ FORMS = {
         'id': str, 'label': BOTH, 'aliases': [str], 'market': str, 'variants': [{**WINDOW, 'version?': str}], 'entry_ids': [str],
         'entry_windows?': dict, 'sisters?': [str], 'not?': [str]}]},
     'brief-workflows.yaml': {'schema_version': int, 'workflows': [{
-        'id': str, 'skill': str, 'guide?': str, 'label': BOTH, 'request': BOTH, 'checks': {'en': [str], 'ja': [str]}}]},
+        'id': str, 'skill': str, 'guide?': str, 'label': BOTH, 'request': BOTH, 'checks': {'en': [str], 'ja': [str]}, 'electric?': {'en': [str], 'ja': [str]}}]},
 }
 NEEDS = {str: 'a text (in quotes if it looks like a number)', int: 'a whole number (without quotes)', bool: 'true or false', list: 'a list', dict: 'fields with names'}
 
@@ -278,7 +278,8 @@ def build():
         for lang in ('en', 'ja'):
             name = 'README.ja.md' if lang == 'ja' else 'README.md'
             assert (ROOT / 'skills' / workflow['skill'] / name).is_file(), f"{workflow['id']}: skills/{workflow['skill']}/{name} does not exist"
-        assert len(workflow['checks']['en']) == len(workflow['checks']['ja']), f"{workflow['id']}: needs as many questions in Japanese as in English"
+        for questions in (workflow['checks'], workflow.get('electric')):
+            assert not questions or len(questions['en']) == len(questions['ja']), f"{workflow['id']}: needs as many questions in Japanese as in English"
     bundle = {'schema_version': 1, 'library_entry_count': len(rows), 'former_ids': cars.get('former_ids') or {}, 'profiles': [bundle_windows(p) for p in profiles],
               'workflows': [{**w, 'guide': guide(w['guide'], w['id'])} if 'guide' in w else w for w in workflows], 'recall_lookups': lookups, 'entries': entries}
     # The list of the checklist tool has the makers in the same order as the list of the pages.

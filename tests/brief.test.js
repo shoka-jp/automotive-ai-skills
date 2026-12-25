@@ -258,6 +258,22 @@ test('a goal has the guide that fits, at the right place: what to get in writing
   // Whoever sells a car lands at the part for sellers, and the link says so.
   assert.deepEqual(Object.values(data.workflows.find(({ id }) => id === 'sell').guide).map(({ title }) => title), ['Selling to a dealer', '店に車を売るとき']);
 });
+test('who buys an electric car is told to ask for the battery, and nobody else is', () => {
+  const electric = ['リーフ', '日産 サクラ 2023年', 'Nissan Leaf', 'nissan sakura', 'Ariya', 'eKクロスEV', 'eK X EV', 'i-MiEV', 'ミニキャブ・ミーブ', 'bZ4X', 'テスラ モデル3', 'Tesla Model Y', 'N-VAN e:', 'n-one e', 'ヒョンデ 電気自動車', 'Fiat 500 electric'];
+  const others = ['ノート e-POWER', 'アウトランダーPHEV', 'シビック e:HEV', 'ランサーエボ', 'Lancer Evo', 'Levorg', 'N-VAN', 'N-ONE', 'eKワゴン', 'eKクロス', 'マツダ3', 'Cleaford', ''];
+  const own = data.workflows.find(({ id }) => id === 'buy').electric;
+  for (const lang of ['en', 'ja']) for (const vehicleName of [...electric, ...others]) for (const { id: task, checks } of data.workflows) {
+    const made = makeBrief(data, { vehicle: 'other', vehicleName, market: 'Japan', task, lang }, options);
+    const wanted = task === 'buy' && electric.includes(vehicleName) ? own[lang] : [];
+    assert.deepEqual(made.checks, [...checks[lang], ...wanted], `${task} ${vehicleName}`);
+    for (const output of [made.question, made.text, made.worksheetText]) for (const check of own[lang]) assert.equal(output.includes(check), wanted.includes(check), `${task} ${vehicleName}`);
+  }
+  // The command line gives the name as the vehicle. A car of the list has an engine, whatever else somebody typed.
+  assert.ok(makeBrief(data, { vehicle: 'リーフ', market: 'Japan', task: 'buy', lang: 'ja' }, options).text.includes(own.ja[0]));
+  for (const { id } of data.profiles) assert.ok(!makeBrief(data, { vehicle: id, vehicleName: 'EV', market: 'Japan', task: 'buy', lang: 'ja' }, options).text.includes(own.ja[0]), id);
+  // No figure that somebody could take for a limit.
+  for (const check of Object.values(own).flat()) assert.doesNotMatch(check, /\d/);
+});
 test('who buys, sells or has an estimate finds out what to ask, in every text', () => {
   const asks = { buy: { en: [/total price/, /is it a contract already\? What does it cost to cancel/, /deposit/, /warranty/, /only spoken/], ja: [/支払総額/, /もう契約ですか？その後にやめると、いくらかかりますか/, /申込金/, /保証/, /口で聞いた約束/] },
     sell: { en: [/Selling to a dealer\?/, /on the phone or online/, /What does it cost to cancel/, /price still go down/, /When is the money paid/, /registers the new owner/], ja: [/店に売るとき/, /電話やネットでも/, /やめるといくらかかりますか/, /減額/, /お金はいつ/, /名義変更/] },

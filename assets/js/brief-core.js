@@ -156,6 +156,9 @@ const plain = words => String(words ?? '').normalize('NFKC').trim().toLowerCase(
 // A pattern for words of a name. A space, hyphen or dot stands for any or none of them: "NBOX", "Mitsubishi-Fuso", 三菱 ふそう.
 const spelled = words => plain(words).split(/[\s・-]+/).map(part => part.replace(/[^\p{L}\p{N}]/gu, '\\$&')).join('[\\s・-]*');
 
+// Typed names of cars with nothing but a battery. An e-POWER, a PHEV or an e:HEV has an engine, and none of the reviewed cars is electric.
+const ELECTRIC = /リーフ|サクラ|アリア|ミーブ|ソルテラ|テスラ|電気自動車|(?:^|[^a-z])(?:leaf|sakura|ariya|i-?miev|solterra|tesla|bz4x|electric|b?ev|n-(?:van|one) ?e:?)(?![a-z])/;
+
 // The maker with which a vehicle name starts, or null, and the rest of the name. A typed name can have the year in front ("2018
 // Toyota Prius", "平成30年式 トヨタ プリウス"), and Japanese needs no space after the maker. The longest spelling wins: 三菱ふそう
 // is not 三菱. A word of the list `not` behind the maker means another one ("BMW MINI", 日産ディーゼル): no lookup is better than a
@@ -453,6 +456,7 @@ export function makeBrief(data, input, options = {}) {
   const skillPath = `skills/${workflow.skill}/${ja ? 'README.ja.html' : ''}`, abroad = input.market === 'other';
   // These two guides are for Japan: one has the phone numbers, the other the questions to show at a workshop there.
   const guide = abroad && ['symptom', 'estimate'].includes(workflow.id) ? undefined : workflow.guide?.[lang];
+  const checks = [...workflow.checks[lang], ...(!result.profile && ELECTRIC.test(typedName(input)) ? workflow.electric?.[lang] ?? [] : [])];
   const year = clean(input.year, 4);
   const historyLabel = ja ? 'エンジン・変速機・走行距離・履歴' : 'Engine, transmission, mileage, history';
   const history = noteLines(input.context, 1000);
@@ -482,7 +486,7 @@ export function makeBrief(data, input, options = {}) {
       ...(lookup.phone ? [`- ${lookup.phone.label}${colon}${lookup.phone.number}`] : []), ...lookup.notes.map(note => `- ${note}`)] : []),
     '', ja ? '## 今回の確認事項' : '## Questions for this visit',
     ja ? '相談時に使う質問です。点検結果や安全性の判定ではありません。' : 'Questions to discuss, not inspection findings or a safety assessment.',
-    ...workflow.checks[lang].map((check, i) => `${i + 1}. ${check}`),
+    ...checks.map((check, i) => `${i + 1}. ${check}`),
     '', ...(guide ? [`${guide.title}: ${SITE}${guide.path}`] : []), `${ja ? '詳しい確認手順' : 'Full workflow'}: ${SITE}${skillPath}`,
   ];
   // Only somebody who has written something, or who asks about a symptom, can have told of a danger. Without one, an AI that was given
@@ -566,7 +570,7 @@ export function makeBrief(data, input, options = {}) {
   const worksheet = [`# ${ja ? '車両確認チェックリスト' : 'Vehicle checklist'}`, ...context(), ...checklist, ...references(false),
     '', ja ? 'このチェックリストは、入力と確認済みの資料を整理したものです。AI診断・公式の検索・実車点検はしていません。人に渡す前に個人情報を除いてください。' : 'This checklist organizes your input and existing references. It does not run an AI diagnosis, official eligibility lookup, or vehicle inspection. Remove personal information before sharing.',
     `Automotive AI Skills · ${REPO}`];
-  return { ...result, workflow, guide, lang, listed, hint, notes, lookup, official, page, text: lines.join('\n') + '\n', question: question(whatFits(result.references, lang, room)), worksheetText: worksheet.join('\n') + '\n' };
+  return { ...result, workflow, checks, guide, lang, listed, hint, notes, lookup, official, page, text: lines.join('\n') + '\n', question: question(whatFits(result.references, lang, room)), worksheetText: worksheet.join('\n') + '\n' };
 }
 
 // What a link can say about where the car was first sold.
