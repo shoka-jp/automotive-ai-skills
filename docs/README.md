@@ -6,6 +6,7 @@ Guides for getting the most out of the skills in this repository.
 |---|---|
 | [Getting Started](./getting-started.md) / [日本語](./getting-started.ja.md) / [Español](./getting-started.es.md) | From "I found this repository" to a productive AI-assisted session in about five minutes |
 | [Car broke down in Japan?](./car-stopped.md) / [日本語](./car-stopped.ja.md) | On an expressway, with a dead battery or stuck in snow: safety first, whom to call in which order, four questions to ask before anybody sets out (Japanese, Latin letters, English), and trouble with the bill |
+| [Before you say yes to an estimate](./before-you-say-yes.md) / [日本語](./before-you-say-yes.ja.md) | A repair or the inspection (車検) in Japan: six questions to show at the counter, in Japanese, Latin letters and English, and whom to ask if there is trouble |
 | [What to get in writing before you sign](./before-you-sign.md) / [日本語](./before-you-sign.ja.md) | Buying a used car, or selling yours to a dealer in Japan: questions to read out, each with a sentence for the paper, and whom to call if there is trouble |
 | [Car-free OBD-II MCP demo](./try-obd2-mcp.md) / [日本語](./try-obd2-mcp.ja.md) / [Español](./try-obd2-mcp.es.md) | Run the companion server with simulated data; compare freeze frame and live readings |
 | [Other automotive skill collections](./alternatives.md) / [日本語](./alternatives.ja.md) / [Español](./alternatives.es.md) | How this repository differs from engineering-standard suites and data-API skills, from their own descriptions |

@@ -5553,26 +5553,38 @@
     {
       "id": "estimate",
       "skill": "repair-estimate-reviewer",
+      "guide": {
+        "en": {
+          "title": "Before you say yes to an estimate",
+          "path": "docs/before-you-say-yes.html"
+        },
+        "ja": {
+          "title": "見積もりに「お願いします」と言う前に",
+          "path": "docs/before-you-say-yes.ja.html"
+        }
+      },
       "label": {
         "en": "Review an estimate",
         "ja": "修理見積もりを確認"
       },
       "request": {
-        "en": "List the estimate details needed to compare scope, parts, labor, diagnostic evidence, and totals. Do not invent a local fair price. Ask which work is authorized and distinguish recommendations from completed work.",
-        "ja": "作業範囲、部品、工賃、診断根拠、合計を比較するために必要な見積もり項目を整理してください。相場を捏造せず、承諾範囲と、提案・実施済み作業を区別してください。"
+        "en": "Ask first whether the workshop says that the car is safe to drive as it is. Then list what the estimate has to show to compare scope, parts, labor, evidence, and totals. Do not invent a local fair price. Keep necessary work, recommendations, and work that is already done apart.",
+        "ja": "最初に、このまま運転してよいと工場が言っているかを尋ねてください。そのうえで、作業範囲、部品、工賃、根拠、合計を比べるために、見積もりに必要な項目を整理してください。相場を捏造せず、必要な作業、おすすめの作業、実施済みの作業を分けてください。"
       },
       "checks": {
         "en": [
-          "What inspection finding or measurement supports each proposed repair? Which items are maintenance recommendations rather than diagnosed faults?",
-          "Are parts, quantities, unit prices, labor, other charges and tax treatment stated clearly enough to check the total?",
-          "Do alternative estimates cover the same work, parts condition, required follow-up work and warranty? Ask about possible shared labor instead of assuming a duplicate charge.",
-          "Which work has been authorized, which is only proposed, and which is completed? Ask the workshop to clarify unresolved scope and safety questions before deciding."
+          "Is the car safe to drive as it is? If the workshop says no, do not drive it home. Ask for a loan car or for a way to move it.",
+          "Which work must be done, and which is only recommended? What did they find or measure for each item, and can they show you?",
+          "Is this the total, with parts, labor, other charges and tax? If it gets more, will they tell you the reason and the price before they do the work?",
+          "Is any of this work free of charge under a recall or a warranty? What guarantee does the new work have, and for how long?",
+          "Do other estimates cover the same work, with new or used parts? Ask about labor that two items may share, and do not take it for a double charge."
         ],
         "ja": [
-          "各修理提案を裏付ける点検結果や測定値は何ですか？故障診断ではなく整備の推奨である項目はどれですか？",
-          "部品・数量・単価・工賃・諸費用・税の扱いは、合計を確認できる程度に明記されていますか？",
-          "別の見積もりと作業範囲・部品の状態・必要な付随作業・保証は同じですか？共通する工賃は二重請求と断定せず、工場に確認してください。",
-          "承諾済み・提案のみ・実施済みの作業はどれですか？判断の前に、未解決の作業範囲と安全上の疑問を工場に確認してください。"
+          "このまま運転しても安全ですか？工場が「安全ではない」と言ったら、運転して帰らず、代車や車を運ぶ方法を相談してください。",
+          "必ずやる作業と、おすすめの作業はどれですか？それぞれ、点検で何が見つかりましたか？実物か写真で見せてもらえますか？",
+          "部品・工賃・諸費用・税金も入れて、これで全部の金額ですか？増えるときは、作業の前に、理由と金額を連絡してもらえますか？",
+          "リコールや保証で無料になる作業はありませんか？今回の作業の保証は、いつまで、何が対象ですか？",
+          "ほかの見積もりと、作業の範囲や部品（新品・中古など）は同じですか？2つの作業に共通する工賃は、二重請求と決めつけず、工場に聞いてください。"
         ]
       }
     },

@@ -451,8 +451,8 @@ export function makeBrief(data, input, options = {}) {
   const unknown = ja ? '未確認' : 'Unknown';
   const market = ({ Japan: ja ? '日本' : 'Japan', other: ja ? '日本以外（どの国か確認）' : 'Outside Japan (find out which country)' })[input.market] ?? unknown;
   const skillPath = `skills/${workflow.skill}/${ja ? 'README.ja.html' : ''}`, abroad = input.market === 'other';
-  // The guide for a car that does not go on has the phone numbers of Japan.
-  const guide = workflow.id === 'symptom' && abroad ? undefined : workflow.guide?.[lang];
+  // These two guides are for Japan: one has the phone numbers, the other the questions to show at a workshop there.
+  const guide = abroad && ['symptom', 'estimate'].includes(workflow.id) ? undefined : workflow.guide?.[lang];
   const year = clean(input.year, 4);
   const historyLabel = ja ? 'エンジン・変速機・走行距離・履歴' : 'Engine, transmission, mileage, history';
   const history = noteLines(input.context, 1000);
@@ -497,8 +497,8 @@ export function makeBrief(data, input, options = {}) {
     ja ? '確認済み／申告のみ／不明を分け、根拠URLと確認日を添えてください。資料の一致から故障、対象、完了を断定しないでください。' : 'Separate verified facts, reports, and unknowns; give source URLs and check dates. A matching reference does not establish a fault, eligibility, or completion.',
     ja ? '未確認の数値・費用・故障率を作らず、安全に関わる実作業は専門家へ引き継いでください。' + (told ? '相談に危険な症状があれば、整備工場までも運転せずレッカーを呼ぶよう、最初に伝えてください。煙・火・焦げたにおいがあるときや高速道路上では、全員が車から離れるのが先です。' + towing : '')
       : 'Do not invent specifications, costs, or failure rates; defer safety-critical hands-on work to qualified professionals.' + (told ? ' If the user describes a dangerous symptom, first say not to drive, not even to a garage, but to call a tow truck. With smoke, fire or a burning smell, or on a motorway, everyone gets away from the car before that.' + towing : ''),
-    // Somebody who buys or sells can have written about a contract that is signed already.
-    ...(['buy', 'sell'].includes(workflow.id) && concern[0] ? [ja ? '契約やキャンセルの相談なら、書面に何と書いてあるかを尋ね、法律上どうなるかは判断しないでください。日本ですでに困っている人には、お金を払う前に消費者ホットライン188へ電話するよう伝えてください。'
+    // Somebody who buys, sells or has an estimate can have written about something that is signed already.
+    ...(['buy', 'sell', 'estimate'].includes(workflow.id) && concern[0] ? [ja ? '契約やキャンセルの相談なら、書面に何と書いてあるかを尋ね、法律上どうなるかは判断しないでください。日本ですでに困っている人には、お金を払う前に消費者ホットライン188へ電話するよう伝えてください。'
       : 'If the concern is about a contract or canceling it, ask what the paper says and do not judge what the law says. Tell somebody in Japan who is already in trouble to call the consumer hotline 188 before paying anything.'] : []),
     // In Japan the ministry's search goes by car, model code or date, not by chassis number. NHTSA in the USA has a lookup for the single car.
     ...(official ? [messages[lang]['no-vin-ai'], messages[lang]['official-ai']] : [messages[lang]['no-vin-ai-abroad']]),

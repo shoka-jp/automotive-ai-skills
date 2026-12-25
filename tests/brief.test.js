@@ -246,21 +246,23 @@ test('all six goals provide a human checklist with or without model references',
     }
   }
 });
-test('a goal has the guide that fits, at the right place: what to get in writing, or a car that does not go on', () => {
-  const site = 'https://shoka-jp.github.io/automotive-ai-skills/docs/', own = { buy: 'before-you-sign.html', symptom: 'car-stopped.html', sell: 'before-you-sign.html#selling' };
+test('a goal has the guide that fits, at the right place: what to get in writing, a car that does not go on, or an estimate', () => {
+  const site = 'https://shoka-jp.github.io/automotive-ai-skills/docs/', own = { buy: 'before-you-sign.html', symptom: 'car-stopped.html', estimate: 'before-you-say-yes.html', sell: 'before-you-sign.html#selling' };
   for (const { id: task } of data.workflows) for (const lang of ['en', 'ja']) for (const market of ['Japan', 'unknown', 'other']) {
     const { guide, question, text, worksheetText } = makeBrief(data, { ...inputs, task, lang, market }, options);
-    // The guide for a car that does not go on has the phone numbers of Japan.
-    const page = task === 'symptom' && market === 'other' ? undefined : own[task]?.replace('.html', lang === 'ja' ? '.ja.html' : '.html');
+    // The guides for a car that does not go on and for an estimate are for Japan.
+    const page = ['symptom', 'estimate'].includes(task) && market === 'other' ? undefined : own[task]?.replace('.html', lang === 'ja' ? '.ja.html' : '.html');
     assert.equal(guide?.path, page && 'docs/' + page, `${task} ${lang} ${market}`);
-    for (const output of [question, text, worksheetText]) assert.deepEqual(output.match(/^.*\/docs\/(?:before-you-sign|car-stopped).*$/gm) ?? [], page ? [`${guide.title}: ${site}${page}`] : [], `${task} ${lang} ${market}`);
+    for (const output of [question, text, worksheetText]) assert.deepEqual(output.match(/^.*\/docs\/(?:before-you-s|car-stopped).*$/gm) ?? [], page ? [`${guide.title}: ${site}${page}`] : [], `${task} ${lang} ${market}`);
   }
   // Whoever sells a car lands at the part for sellers, and the link says so.
   assert.deepEqual(Object.values(data.workflows.find(({ id }) => id === 'sell').guide).map(({ title }) => title), ['Selling to a dealer', '店に車を売るとき']);
 });
-test('who buys or sells finds out what to get in writing, in every text', () => {
+test('who buys, sells or has an estimate finds out what to ask, in every text', () => {
   const asks = { buy: { en: [/total price/, /is it a contract already\? What does it cost to cancel/, /deposit/, /warranty/, /only spoken/], ja: [/支払総額/, /もう契約ですか？その後にやめると、いくらかかりますか/, /申込金/, /保証/, /口で聞いた約束/] },
-    sell: { en: [/Selling to a dealer\?/, /on the phone or online/, /What does it cost to cancel/, /price still go down/, /When is the money paid/, /registers the new owner/], ja: [/店に売るとき/, /電話やネットでも/, /やめるといくらかかりますか/, /減額/, /お金はいつ/, /名義変更/] } };
+    sell: { en: [/Selling to a dealer\?/, /on the phone or online/, /What does it cost to cancel/, /price still go down/, /When is the money paid/, /registers the new owner/], ja: [/店に売るとき/, /電話やネットでも/, /やめるといくらかかりますか/, /減額/, /お金はいつ/, /名義変更/] },
+    estimate: { en: [/safe to drive as it is\? If the workshop says no, do not drive it home/, /must be done, and which is only recommended/, /Is this the total/, /before they do the work/, /recall/, /guarantee/],
+      ja: [/このまま運転しても安全ですか？工場が「安全ではない」と言ったら、運転して帰らず/, /必ずやる作業と、おすすめの作業/, /これで全部の金額ですか/, /作業の前に、理由と金額/, /リコール/, /保証/] } };
   for (const { id: task } of data.workflows) for (const lang of ['en', 'ja']) for (const market of ['Japan', 'other']) {
     const { question, text, worksheetText } = makeBrief(data, { ...inputs, task, lang, market }, options);
     for (const output of [question, text, worksheetText]) for (const pattern of asks[task]?.[lang] ?? []) assert.match(output, pattern);

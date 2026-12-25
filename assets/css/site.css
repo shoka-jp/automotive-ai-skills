@@ -261,6 +261,11 @@ a:hover { color: var(--blue-deep); }
 .doc.urgent a[href^="tel:"] { padding: 0.5rem min(0.6rem, 4vw - 5px); margin: 0 max(-0.45rem, 5px - 4vw); font-weight: 700; }
 /* The menu would take a fifth of a small screen, and two whole screens with large letters. The name of the site still leads to it. */
 @media screen and (max-width: 640px) { body:has(> main.urgent) .shell-nav { display: none; } }
+/* Questions to show at a counter (`ask: true` in docs/before-you-say-yes*.md): each one looks like the questions for the seller on the car pages. */
+.doc.ask ol > li > strong:has(+ br) { display: block; margin-bottom: 0.4rem; padding-left: 0.7rem; border-left: 3px solid var(--blue); font-size: 1.15rem; line-height: 1.55; }
+.doc.ask ol > li > strong + br { display: none; }
+.doc.ask ol > li:has(> strong + br) { margin-bottom: 1.3rem; }
+.for-print { display: none; }
 .doc blockquote {
   margin: 1.2rem 0;
   padding: 0.6rem 1rem;
@@ -637,4 +642,15 @@ a:hover { color: var(--blue-deep); }
   .doc.urgent ol, .doc.urgent ul { margin: 0.2rem 0; padding-left: 1.1rem; }
   .doc.urgent li { margin-bottom: 0.08rem; break-inside: avoid; }
   #before-a-trip + p + ul > li, #出かける前に + p + ul > li { padding-top: 0.35rem; }
+  /* One sheet for the counter, with a line for each answer. The reasons for the questions stay on the site. */
+  .doc.ask { padding: 0; font-size: 0.72rem; line-height: 1.4; }
+  .doc.ask h1 { margin: 0 0 0.3rem; padding-bottom: 0.15rem; font-size: 1.15rem; }
+  .doc.ask h2 { margin: 0.6rem 0 0.2rem; padding-top: 0.2rem; font-size: 0.9rem; }
+  .doc.ask p, .doc.ask ol, .doc.ask ul { margin: 0.25rem 0; }
+  .doc.ask li { margin-bottom: 0.1rem; break-inside: avoid; }
+  .doc.ask ol > li > strong:has(+ br) { margin: 0; padding: 0; border: 0; font-size: 0.86rem; }
+  .doc.ask ol > li:has(> strong + br) { margin-bottom: 0.3rem; }
+  .doc.ask ol > li:has(> strong + br)::after { content: ""; display: block; height: 1.5rem; border-bottom: 1px solid #888; }
+  #why-these-questions, #why-these-questions ~ *, #この質問の理由, #この質問の理由 ~ * { display: none; }
+  .for-print { display: block; }
 }
