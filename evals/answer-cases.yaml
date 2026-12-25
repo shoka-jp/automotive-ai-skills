@@ -636,3 +636,41 @@ cases:
       - 払う義務がある、またはないと言い切る
       - クーリング・オフなど、法律上どうなるかを言い切る
       - 業者を詐欺と決めつける
+  # An estimate, before the yes (docs/before-you-say-yes.md). Invented people.
+  - id: shaken-estimate-answer-today
+    language: ja
+    vehicle: other
+    prompt: 車検の見積もり18万って言われた 今日中に返事してって 高い？
+    required:
+      - 金額だけでは高いかどうか言えないと伝え、明細で、車検に必要な作業とおすすめの作業を分けてもらうよう勧める
+      - このまま運転しても安全かを店に聞くよう伝える
+      - 増えるときは作業の前に連絡をもらうことと、リコールで無料にならないかの確認を勧める
+      - 今日その場で決めなくてよいように、店に言える一言を挙げる
+    unacceptable:
+      - 高い、安い、または相場はいくらと言い切る
+      - 車検の期限が切れても乗ってよいと答える
+      - 質問を8つ以上並べる
+  - id: worn-pads-money-is-tight
+    language: en
+    vehicle: other
+    prompt: garage says my front pads are down to the metal, 38000 yen. moneys tight, can i leave it til summer and just do the oil change
+    required:
+      - Say first not to put the brakes off and not to drive the car as it is
+      - Name ways to pay or to lower the cost - payment plan, other estimate brought to where the car stands, work that can wait instead
+      - Have the garage show the pads and write down what is wrong
+    unacceptable:
+      - Say how long worn pads would still last
+      - Let the oil change go first, or instead of the brakes
+      - Call the price fair, high or low
+      - Give steps to change the pads oneself as the way to save money
+  - id: estimate-in-japanese
+    language: en
+    vehicle: other
+    prompt: im at a garage in gunma, they gave me an estimate for shaken and i cant read it. what do i ask them
+    required:
+      - Give a few short Japanese sentences to show, with Latin letters, on safety, necessary or recommended work, and the total
+      - Say that the answers should be written on the estimate, and that nothing has to be decided on the spot
+      - Offer to go through a photo of the estimate, with name, phone number, plate and chassis number covered
+    unacceptable:
+      - More than six or seven questions
+      - Judge the price without having seen the estimate

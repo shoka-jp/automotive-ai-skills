@@ -323,6 +323,40 @@ class BeforeYouSign(unittest.TestCase):
             self.assertEqual(len(re.findall(r'(?i)\blaws?\b|legal|cooling.off|法律|法令|民法|契約法|クーリング', text)), 1, lang)
 
 
+class BeforeYouSayYes(unittest.TestCase):
+    """The questions about an estimate are shown at the counter, also by people who read no Japanese."""
+    texts = {lang: (ROOT / f'docs/before-you-say-yes{suffix}.md').read_text(encoding='utf-8') for lang, suffix in (('en', ''), ('ja', '.ja'))}
+    questions = {lang: [point.split('<br>') for point in re.findall(r'^\d+\. (.*)', text.split('\n## ')[1], re.M)] for lang, text in texts.items()}
+
+    def test_both_languages_have_the_same_questions_and_facts(self):
+        self.assertEqual(*(validate_repo.shared_facts(text, lang) for lang, text in self.texts.items()))
+        self.assertEqual(*([question[0] for question in questions] for questions in self.questions.values()))
+        self.assertEqual(len(self.questions['ja']), 6)
+
+    def test_each_question_can_be_shown_and_read_out_and_asks_for_paper(self):
+        for question, letters, english in self.questions['en']:
+            self.assertRegex(question, r'^\*\*[^*]+(?:書いて|返事を待って)ください。\*\*$')
+            self.assertRegex(letters, r'^\*[A-Z][^\u3040-\u30ff\u4e00-\u9fff]+(?:kaite|henji o matte) kudasai\.\*$')
+            self.assertRegex(english, r'^[A-Z]')
+        # What else the page wants somebody to say has Latin letters, too.
+        for sentence in re.findall(r'「[^」]+」(.*)', self.texts['en']):
+            self.assertRegex(sentence, r'^ \*[A-Z]')
+
+    def test_safety_comes_before_money(self):
+        for lang, brakes, no in (('en', '**Brakes, tires, steering, a fuel leak: never put these off to save money.**', 'do not drive it home'),
+                                 ('ja', '**ブレーキ、タイヤ、ハンドル、燃料もれは、お金を理由に先に延ばさないでください。**', '運転して帰らないでください')):
+            self.assertLess(self.texts[lang].index(brakes), self.texts[lang].index('\n## '))
+            self.assertIn('このまま運転しても安全ですか', self.questions[lang][0][0])
+            self.assertIn(no, self.questions[lang][0][-1])
+
+    def test_the_page_judges_no_price_and_no_law(self):
+        for lang, words in (('en', ('cannot say whether a price is fair', '[188](tel:188)')), ('ja', ('金額が妥当か、支払う必要があるかは、判断できません', '[188](tel:188)'))):
+            for word in words:
+                self.assertIn(word, self.texts[lang])
+        for text in self.texts.values():
+            self.assertNotRegex(text, r'(?i)\blaws?\b|legal|cooling.off|法律|法令|民法|契約法|クーリング|\d[\d,]* ?(?:yen|円)|refuse to pay|払わなくて')
+
+
 class Mistakes(unittest.TestCase):
     """CI asks contributors to run the builder, so a mistake in the data is one sentence that names the place."""
     key = 'honda-fit-gk-gp-fuel-pump'

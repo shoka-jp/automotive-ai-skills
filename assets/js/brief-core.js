@@ -156,6 +156,13 @@ const plain = words => String(words ?? '').normalize('NFKC').trim().toLowerCase(
 // A pattern for words of a name. A space, hyphen or dot stands for any or none of them: "NBOX", "Mitsubishi-Fuso", 三菱 ふそう.
 const spelled = words => plain(words).split(/[\s・-]+/).map(part => part.replace(/[^\p{L}\p{N}]/gu, '\\$&')).join('[\\s・-]*');
 
+// Typed names of cars with nothing but a battery. An e-POWER, a PHEV, an e:HEV or Mazda's Rotary-EV has an engine, and none of the reviewed
+// cars is electric. クローバーリーフ is an Alfa Romeo. A name that is missing here gets the questions for every car.
+const ELECTRIC = /(?:^|[^ー])リーフ|サクラ|さくら|アリア|ミーブ|miev|ソルテラ|テスラ|モデル ?[3ysx](?![a-z\d])|アイオニック|電気自動車|(?:honda|ホンダ)[\s・-]*e(?![a-z:])|(?:^|[^a-z])(?:leaf|sakura|ariya|solterra|tesla|model ?[3ysx](?!\d)|ioniq|byd|bz4x|e-?nv200|electric|b?ev|n[\s-]?(?:van|one)[\s-]?e:?)(?![a-z])/;
+const WITH_ENGINE = /ハイブリッド|hybrid|(?:^|[^a-z])[pm]?hev|phv|rotary|ロータリー|r-ev|シーライオン ?6|sealion ?6/;
+/** Whether the typed name is one of these. */
+export const isElectric = input => ELECTRIC.test(typedName(input)) && !WITH_ENGINE.test(typedName(input));
+
 // The maker with which a vehicle name starts, or null, and the rest of the name. A typed name can have the year in front ("2018
 // Toyota Prius", "平成30年式 トヨタ プリウス"), and Japanese needs no space after the maker. The longest spelling wins: 三菱ふそう
 // is not 三菱. A word of the list `not` behind the maker means another one ("BMW MINI", 日産ディーゼル): no lookup is better than a
@@ -451,8 +458,9 @@ export function makeBrief(data, input, options = {}) {
   const unknown = ja ? '未確認' : 'Unknown';
   const market = ({ Japan: ja ? '日本' : 'Japan', other: ja ? '日本以外（どの国か確認）' : 'Outside Japan (find out which country)' })[input.market] ?? unknown;
   const skillPath = `skills/${workflow.skill}/${ja ? 'README.ja.html' : ''}`, abroad = input.market === 'other';
-  // The guide for a car that does not go on has the phone numbers of Japan.
-  const guide = workflow.id === 'symptom' && abroad ? undefined : workflow.guide?.[lang];
+  // These two guides are for Japan: one has the phone numbers, the other the questions to show at a workshop there.
+  const guide = abroad && ['symptom', 'estimate'].includes(workflow.id) ? undefined : workflow.guide?.[lang];
+  const checks = [...workflow.checks[lang], ...(!result.profile && isElectric(input) ? workflow.electric?.[lang] ?? [] : [])];
   const year = clean(input.year, 4);
   const historyLabel = ja ? 'エンジン・変速機・走行距離・履歴' : 'Engine, transmission, mileage, history';
   const history = noteLines(input.context, 1000);
@@ -482,7 +490,7 @@ export function makeBrief(data, input, options = {}) {
       ...(lookup.phone ? [`- ${lookup.phone.label}${colon}${lookup.phone.number}`] : []), ...lookup.notes.map(note => `- ${note}`)] : []),
     '', ja ? '## 今回の確認事項' : '## Questions for this visit',
     ja ? '相談時に使う質問です。点検結果や安全性の判定ではありません。' : 'Questions to discuss, not inspection findings or a safety assessment.',
-    ...workflow.checks[lang].map((check, i) => `${i + 1}. ${check}`),
+    ...checks.map((check, i) => `${i + 1}. ${check}`),
     '', ...(guide ? [`${guide.title}: ${SITE}${guide.path}`] : []), `${ja ? '詳しい確認手順' : 'Full workflow'}: ${SITE}${skillPath}`,
   ];
   // Only somebody who has written something, or who asks about a symptom, can have told of a danger. Without one, an AI that was given
@@ -497,8 +505,8 @@ export function makeBrief(data, input, options = {}) {
     ja ? '確認済み／申告のみ／不明を分け、根拠URLと確認日を添えてください。資料の一致から故障、対象、完了を断定しないでください。' : 'Separate verified facts, reports, and unknowns; give source URLs and check dates. A matching reference does not establish a fault, eligibility, or completion.',
     ja ? '未確認の数値・費用・故障率を作らず、安全に関わる実作業は専門家へ引き継いでください。' + (told ? '相談に危険な症状があれば、整備工場までも運転せずレッカーを呼ぶよう、最初に伝えてください。煙・火・焦げたにおいがあるときや高速道路上では、全員が車から離れるのが先です。' + towing : '')
       : 'Do not invent specifications, costs, or failure rates; defer safety-critical hands-on work to qualified professionals.' + (told ? ' If the user describes a dangerous symptom, first say not to drive, not even to a garage, but to call a tow truck. With smoke, fire or a burning smell, or on a motorway, everyone gets away from the car before that.' + towing : ''),
-    // Somebody who buys or sells can have written about a contract that is signed already.
-    ...(['buy', 'sell'].includes(workflow.id) && concern[0] ? [ja ? '契約やキャンセルの相談なら、書面に何と書いてあるかを尋ね、法律上どうなるかは判断しないでください。日本ですでに困っている人には、お金を払う前に消費者ホットライン188へ電話するよう伝えてください。'
+    // Somebody who buys, sells or has an estimate can have written about something that is signed already.
+    ...(['buy', 'sell', 'estimate'].includes(workflow.id) && concern[0] ? [ja ? '契約やキャンセルの相談なら、書面に何と書いてあるかを尋ね、法律上どうなるかは判断しないでください。日本ですでに困っている人には、お金を払う前に消費者ホットライン188へ電話するよう伝えてください。'
       : 'If the concern is about a contract or canceling it, ask what the paper says and do not judge what the law says. Tell somebody in Japan who is already in trouble to call the consumer hotline 188 before paying anything.'] : []),
     // In Japan the ministry's search goes by car, model code or date, not by chassis number. NHTSA in the USA has a lookup for the single car.
     ...(official ? [messages[lang]['no-vin-ai'], messages[lang]['official-ai']] : [messages[lang]['no-vin-ai-abroad']]),
@@ -566,7 +574,7 @@ export function makeBrief(data, input, options = {}) {
   const worksheet = [`# ${ja ? '車両確認チェックリスト' : 'Vehicle checklist'}`, ...context(), ...checklist, ...references(false),
     '', ja ? 'このチェックリストは、入力と確認済みの資料を整理したものです。AI診断・公式の検索・実車点検はしていません。人に渡す前に個人情報を除いてください。' : 'This checklist organizes your input and existing references. It does not run an AI diagnosis, official eligibility lookup, or vehicle inspection. Remove personal information before sharing.',
     `Automotive AI Skills · ${REPO}`];
-  return { ...result, workflow, guide, lang, listed, hint, notes, lookup, official, page, text: lines.join('\n') + '\n', question: question(whatFits(result.references, lang, room)), worksheetText: worksheet.join('\n') + '\n' };
+  return { ...result, workflow, checks, guide, lang, listed, hint, notes, lookup, official, page, text: lines.join('\n') + '\n', question: question(whatFits(result.references, lang, room)), worksheetText: worksheet.join('\n') + '\n' };
 }
 
 // What a link can say about where the car was first sold.
