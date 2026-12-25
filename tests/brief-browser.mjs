@@ -968,6 +968,9 @@ try {
       await own.selectOption('#market', 'other');
       await own.click('#generate');
       assert.deepEqual([await own.locator('#danger section').count(), await own.locator('#danger a').count(), await own.locator('#card *').count()], [1, 0, 0]);
+      // There no page says whom to call, so one sentence does, still on the first screen.
+      assert.equal(await own.locator('#danger strong').textContent(), `${brief.stop.call}${ja ? '' : ' '}${messages[lang]['whom-abroad']}`);
+      assert.ok(await bottom('#danger section') <= 640);
       // Another goal has all of its own again: its words, its cards and its order.
       await own.selectOption('#task', 'buy');
       assert.match(await own.locator('#concern').getAttribute('placeholder'), buyer);
