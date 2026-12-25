@@ -16,7 +16,7 @@ The engine can stop, because a failed bearing seal can lead to noise and to fail
 ## Symptoms an owner can detect
 
 - Engine-bay noise, a flashing idle-stop indicator, or a charging warning lamp are reasons to contact the Nissan workshop.
-- Record existing warnings rather than restarting repeatedly or assuming that disabling idle-stop resolves the underlying defect.
+- This project's advice: if one of these signs appears, stop in a safe place and contact a Nissan dealer or roadside assistance, because the notice describes a stopped engine and, under some conditions, a fire. Do not keep restarting the engine to try it out, and do not assume that switching idling stop off resolves the defect. Note the warnings that have appeared.
 
 ## Severity
 

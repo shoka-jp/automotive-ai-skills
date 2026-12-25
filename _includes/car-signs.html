@@ -8,6 +8,8 @@ then which recall it can be, for which codes and build years. Use: {% include ca
 {%- assign heading = s.title -%}{%- if include.car.signs.size == 0 -%}{%- assign heading = s.none_title -%}{%- endif -%}
 <section class="car-box car-signs" id="signs" aria-label="{{ heading | escape }}">
 <h2>{{ heading }}</h2>
+{%- capture stopped %}<a href="{{ s.stopped_url | relative_url }}">{{ s.stopped_page }}</a>{% endcapture %}
+<p class="car-stopped">{{ s.stopped | replace: 'PAGE', stopped }}</p>
 {%- if include.car.signs.size > 0 %}
 <ul>
 {%- for block in include.car.signs %}

@@ -26,7 +26,7 @@ NO_SIGN = {
 }
 # The steps that `now` can name. Both languages name the same ones, and the entry has each of them.
 STEPS = {
-    'stop': (r'\bstop (?:in|some|at|where)|safest place', r'(?:場所|所)に(?:止め|停め)'),
+    'stop': (r'\bstop (?:in|some|at|where)|safest place|\bpark on\b', r'(?:場所|所)に(?:止め|停め)'),
     'let the engine idle': (r'\bidling until|\bengine idling\b', r'エンジンをかけたまま'),
     'switch off': (r'\b(?:switch|leave)[^.,]*(?:engine|car|it) off\b', r'(?:エンジン|電源)を切'),
     'hazard lights': (r'hazard lights', r'ハザード'),

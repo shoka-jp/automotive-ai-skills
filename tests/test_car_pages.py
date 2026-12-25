@@ -466,6 +466,10 @@ class Pages(unittest.TestCase):
         self.assertEqual(set(texts['ja']['steps']) - set(texts['en']['steps']), set())
         # The same goes for the sentence with which somebody shows the Japanese name of a sign to a dealer.
         self.assertEqual(set(texts['en']['signs']) ^ set(texts['ja']['signs']), {'say', 'say_text'})
+        for lang, suffix in (('en', ''), ('ja', '.ja')):
+            signs = texts[lang]['signs']
+            self.assertEqual((signs['stopped'].count('PAGE'), signs['stopped_url']), (1, f'/docs/car-stopped{suffix}.html'))
+            self.assertIn(f"\n# {signs['stopped_page']}\n", (ROOT / f'docs/car-stopped{suffix}.md').read_text(encoding='utf-8'), 'the link has the title of the page')
         for key in ('number', 'records'):
             self.assertIn(f"「{texts['en']['steps'][key + '_say'].rstrip('。')}」と頼みます", texts['ja']['steps'][key + '_text'], 'both pages ask the seller with the same words')
         # Every word that a profile puts beside a code exists in both languages.

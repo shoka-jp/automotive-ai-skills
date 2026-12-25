@@ -13,6 +13,7 @@
 # the sentences for the seller (*_say) are in Japanese, to be shown on the phone. paper leads from the last step to docs/before-you-sign*.md.
 # abroad stands below the steps of the English pages and leads to docs/car-from-japan-abroad.md, for owners in other countries.
 # signs: the section for an owner whose car behaves strangely (_includes/car-signs.html), and the line at the top of the page that leads there.
+# stopped stands above the list, because whoever stands beside the road must not read through signs first; PAGE leads to docs/car-stopped*.md.
 # What a sign is, what to do now and who says so (MAKER or this project) comes from `signs` in data/known-issues/index.yaml. no_early stands
 # behind a notice whose pages name no early sign, elsewhere where none of the numbers of a reference is about the sign. The sentences from call
 # to others stand once below the list; signless names the numbers without a sign (NUMBERS). none_title and none are all that a car without any
@@ -82,6 +83,9 @@ en:
   signs:
     line: "Something wrong?"
     title: This sign may mean a recall
+    stopped: Stopped on the road, or smoke, fire or a smell of fuel? First read PAGE
+    stopped_page: Car broke down in Japan?
+    stopped_url: /docs/car-stopped.html
     now: What to do now
     maker: MAKER's advice
     project: this project's advice
@@ -173,6 +177,9 @@ ja:
   signs:
     line: 車の様子がおかしい？
     title: この症状、リコールかもしれません
+    stopped: 路上で止まったとき、煙や火、ガソリンのにおいがあるときは、先にPAGEを見てください。
+    stopped_page: 車が動かなくなったら
+    stopped_url: /docs/car-stopped.ja.html
     now: 今すること
     maker: MAKERの案内
     project: 本プロジェクトの助言

@@ -16,7 +16,7 @@ Several warning lights may remain on, and continued use can lead to a warning bu
 ## Symptoms an owner can detect
 
 - Persistent multiple brake-related warning lights, rather than the normal brief startup lamp check.
-- Record existing warnings and contact Toyota promptly. A buzzer or changed braking response needs professional assistance; do not perform a road test to reproduce it.
+- This project's advice: if these lights stay on, if a warning buzzer sounds or if the braking response has changed, stop in a safe place and call a Toyota dealer or roadside assistance. Do not drive to try it out: with continued use, the braking assistance can weaken. Note the warnings that have appeared.
 
 ## Severity
 

@@ -1101,6 +1101,8 @@ try {
         assert.ok(y + height <= 640, `${link}: “${await node.textContent()}” ends at ${y + height} px`);
       }
       assert.equal(await page.locator('#signs h3').count(), signs.length, link);
+      // Whoever stands beside the road is sent to the page for a stopped car, before any sign.
+      assert.deepEqual(await page.locator('#signs h2 + p a').evaluateAll(links => links.map(a => a.getAttribute('href'))), [`/automotive-ai-skills/docs/car-stopped${lang === 'ja' ? '.ja' : ''}.html`], link);
       await page.setViewportSize({ width: 390, height: 844 });
       assert.equal(await box.locator(':scope > ol + p > .btn-primary').count(), 1, 'the checklist comes after the steps');
       // One list has each model code once: its checklist, unless the car has only one code, and the list of the transport ministry.

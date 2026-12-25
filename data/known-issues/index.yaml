@@ -108,8 +108,8 @@ entries:
       - {en: the car does not move off, ja: 発進できない}
       - {en: the car starts suddenly, ja: 急に発進する}
       now:
-        en: Have a Honda dealer check the car before you drive on.
-        ja: 乗り続ける前に、ホンダの販売店で点検を受けてください。
+        en: Stop in a safe place, and call a Honda dealer before you drive on.
+        ja: 安全な場所に止めてください。乗り続ける前に、ホンダの販売店に電話してください。
       from: notice
       notices: ['3254', '3278', '3312', '3391']
     - other:
@@ -387,8 +387,8 @@ entries:
       other:
       - {en: unusual noise, ja: 異音}
       now:
-        en: Contact a Nissan dealer. Do not keep restarting the engine to try it out.
-        ja: 日産の販売店に相談してください。何度も始動し直して試さないでください。
+        en: Stop in a safe place and contact a Nissan dealer or roadside assistance. Do not keep restarting the engine to try it out.
+        ja: 安全な場所に止めて、日産の販売店かロードサービスに連絡してください。何度も始動し直して試さないでください。
       from: notice
       only: {en: with idling stop, ja: アイドリングストップ付きの車}
   - id: mazda-cx5-ke2-injector-seal-oil-strainer
@@ -452,10 +452,10 @@ entries:
     - lights: [brakes]
       other:
       - {en: a warning buzzer, ja: 警告音}
-      - {en: a changed braking response, ja: ブレーキの効き方の変化}
+      - {en: a changed braking response, ja: ブレーキの効き方が変わった}
       now:
-        en: Contact Toyota promptly, and do not drive to try it out. Driving on can weaken the braking assistance.
-        ja: 速やかにトヨタへ連絡し、確かめるために走らないでください。使い続けると、ブレーキの補助が弱まるおそれがあります。
+        en: Stop in a safe place and call a Toyota dealer or roadside assistance. Do not drive to try it out. With continued use, the braking assistance can weaken.
+        ja: 安全な場所に止めて、トヨタの販売店かロードサービスに電話してください。確かめるために走らないでください。使い続けると、ブレーキの補助が弱まるおそれがあります。
       from: notice
   - id: toyota-prius-zvw50-parking-brake
     title: Toyota Prius ZVW50/ZVW51/ZVW55 — parking brake cable recall (parking brake may stop working)
@@ -486,8 +486,8 @@ entries:
     - other:
       - {en: the parking brake does not hold the car, ja: 駐車ブレーキをかけても車が動く}
       now:
-        en: Do not try it on a slope. Have a professional check it.
-        ja: 坂道で試さず、専門家の点検を受けてください。
+        en: Park on level ground and always put the car in P. Do not try the brake on a slope. Have a professional check it.
+        ja: 平らな所に止めて、必ずPに入れてください。坂道で試さず、専門家の点検を受けてください。
       from: notice
   - id: honda-fit-gk-gp-fuel-pump
     title: Honda Fit GK3–GK6 / GP5–GP6 — low-pressure fuel pump recall (engine may stall while driving)
@@ -975,8 +975,8 @@ entries:
       - {en: a smell of gasoline, ja: ガソリンの臭い}
       - {en: fuel dripping under the car, ja: 車の下への燃料の滴り}
       now:
-        en: Stop driving and have a professional inspect the car. Do not look for the leak with a flame, and do not work on fuel parts yourself.
-        ja: 運転をやめて、専門家に点検してもらってください。火を使って漏れを探したり、燃料系の部品を自分で触ったりしないでください。
+        en: Stop in a safe place, switch the engine off and get everyone out. Keep flames away, do not touch fuel parts, and call a dealer or roadside assistance. With smoke or fire, get away and call 119.
+        ja: 安全な場所に止めてエンジンを切り、全員が降りてください。火気を遠ざけ、燃料系の部品に触らずに、販売店かロードサービスに連絡してください。煙や火が出たら、車から離れて119番に通報してください。
       from: project
   - id: honda-fuel-pump-wrong-packing
     title: Honda Odyssey, N-BOX JF4, N-WGN JH4 and others — wrong packing fitted during fuel-pump recall work (fuel may leak when the tank is full)
@@ -1008,8 +1008,8 @@ entries:
       - {en: a smell of gasoline, ja: ガソリンの臭い}
       - {en: fuel dripping under the car, ja: 車の下への燃料の滴り}
       now:
-        en: Stop driving and have a professional inspect the car. Do not look for the leak with a flame, and do not work on fuel parts yourself.
-        ja: 運転をやめて、専門家に点検してもらってください。火を使って漏れを探したり、燃料系の部品を自分で触ったりしないでください。
+        en: Stop in a safe place, switch the engine off and get everyone out. Keep flames away, do not touch fuel parts, and call a dealer or roadside assistance. With smoke or fire, get away and call 119.
+        ja: 安全な場所に止めてエンジンを切り、全員が降りてください。火気を遠ざけ、燃料系の部品に触らずに、販売店かロードサービスに連絡してください。煙や火が出たら、車から離れて119番に通報してください。
       from: project
   - id: subaru-low-pressure-fuel-pump
     title: Subaru BRZ ZC6, Toyota 86 ZN6, XV, Impreza, Forester and others — low-pressure fuel pump recall (engine may stall while driving)
@@ -1520,8 +1520,8 @@ entries:
       other:
       - {en: unusual noise, ja: 異音}
       now:
-        en: Nissan asks owners to call a dealer and have the car checked soon. Do not drive on once one of the two lights appears.
-        ja: 日産は、販売店に連絡して早めに診断を受けるよう求めています。どちらかの表示が出たら、走り続けないでください。
+        en: Nissan asks owners to call a dealer and have the car checked soon. Once one of the two lights appears, stop in a safe place and do not drive on.
+        ja: 日産は、販売店に連絡して早めに診断を受けるよう求めています。どちらかの表示が出たら、安全な場所に止め、走り続けないでください。
       from: notice
   - id: mazda-rx8-atenza-fuel-tank-pump-ring
     title: Mazda RX-8 SE3P and four-wheel-drive Atenza — recalls of the pump rings on the fuel tank (fuel leak, fire risk)
