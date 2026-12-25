@@ -117,7 +117,7 @@ test('whoever writes it instead of tapping it is warned, too', () => {
 });
 
 test('the words about a danger are those of the other pages', () => {
-  const plain = html => html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' '), markdown = path => read(path).replaceAll('**', '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1');
+  const plain = html => html.split(/<[^>]*>/).join('').replace(/\s+/g, ' '), markdown = path => read(path).replaceAll('**', '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1');
   for (const [lang, file, sentences] of [
     ['ja', 'docs/car-stopped.ja.md', ['エンジンを切り、全員が車から離れます。火を近づけないでください。', '煙や火、燃料の漏れは119番です。']],
     ['en', 'docs/car-stopped.md', ['engine off, everybody away from the car, no flames.', 'Smoke, fire or leaking fuel: call 119.']]]) {
