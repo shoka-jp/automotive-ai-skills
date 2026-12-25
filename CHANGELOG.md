@@ -9,7 +9,7 @@ invalidates existing links or skill usage patterns.
 
 ## [Unreleased]
 
-## [1.7.0] - 2026-12-23
+## [1.7.0] - 2026-12-25
 
 One page for each of 35 cars sold in Japan with the recalls this project has checked, a checklist tool that fits a phone, the recall lookups of 15 makers, and all 20 skills in Spanish as well.
 
