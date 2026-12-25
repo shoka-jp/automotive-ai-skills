@@ -170,7 +170,7 @@ export async function practise(transport, name, learn) {
 
 let running; // the reading or the check that is under way, to stop it
 let free = Promise.resolve(); // settled when the adapter of the one before is free again
-let suspect; // the adapter of a reading that failed or lacks something: it can be checked without a second dialog
+let suspect; // the adapter of a reading that failed or lacks something, { way, to, device }: it can be checked without a second dialog
 let aim = readOwn; // what the four steps lead to, or checkOwn
 let ticking, awake;
 
@@ -208,43 +208,76 @@ async function stayAwake() {
 }
 document.addEventListener('visibilitychange', () => { if (running && document.visibilityState === 'visible') stayAwake(); }); // hiding the page ends it
 
+// Two interfaces of the browser lead to an adapter. `ask` opens its dialog. `still` says whether the page may have the same device once more
+// without one. `reach` gives the transport of obd2-mcp for it, or beside that the reason why nobody answers there.
+const SERIAL = { // a cable, or classic Bluetooth after pairing
+  ask: () => navigator.serial.requestPort(),
+  still: async port => (await navigator.serial.getPorts()).includes(port), // one that was unplugged meanwhile is another one for the browser
+  async reach(port, signal) {
+    const found = await obd.probeSerial(port, { signal });
+    if (port.getInfo().bluetoothServiceClassId !== undefined) await wait(REST);
+    return { transport: new obd.WebSerialTransport(port, found.baudRate), nobody: found.problem && found.detail };
+  },
+  about: port => port.getInfo(),
+};
+const NEAR = { // Bluetooth LE, without pairing
+  ask: () => navigator.bluetooth.requestDevice(obd.bleRequest(everything)),
+  still: () => true,
+  reach: device => ({ transport: new obd.WebBluetoothTransport(device) }),
+  about: () => ({ le: true }),
+};
+// Many Bluetooth adapters do not take the next connection right after the last one (from memory, no real one has been tried).
+const REST = 1000;
+let everything = false; // the list shows all devices, not only those that look like an adapter: some have a name that nobody has foreseen
+
+// Only the ways that there are here. On Android, the serial interface reaches paired Bluetooth, but no cable (from memory).
+const ways = { usb: 'serial' in navigator && !/Android/.test(navigator.userAgent) && SERIAL, paired: 'serial' in navigator && SERIAL, near: 'bluetooth' in navigator && NEAR };
+const choices = all('[name=way]').filter(choice => ways[choice.value]);
+for (const choice of all('[name=way]')) choice.closest('label').hidden = choice.disabled = !choices.includes(choice);
+if (choices.length === 1) choices[0].checked = true;
+
 /**
  * Takes an adapter, and then does `work` with it. The dialog of the browser opens only right after a tap, so nothing that takes long may be waited
- * for before it. `again`: the adapter of the reading before needs no second dialog, as long as the browser lets the page have it. One that was
- * unplugged meanwhile is another one for the browser.
+ * for before it. `again`: the adapter of the reading before, if it is still of the kind that is chosen and the page may have it, needs no second
+ * dialog.
  */
 async function connect(work, again) {
   aim = work;
   if (!isSafe()) return prepare(); // the four steps, or what a check has found, have stood here for a while
   const own = turn, buttons = ['connect', 'find-out', 'check-again', 'read-now'].map($);
   for (const button of buttons) button.disabled = true; // a second tap opens no second dialog
-  $('problem').hidden = true;
+  const way = choices.find(({ checked }) => checked)?.value;
   try {
-    const port = again && (await navigator.serial.getPorts()).includes(suspect) ? suspect : await navigator.serial.requestPort();
-    if (own === turn) work(port);
+    const known = again && suspect && (!way || way === suspect.way) && await suspect.to.still(suspect.device);
+    if (!known && !way) return choices[0].reportValidity(); // the browser says that something has to be chosen, and goes there
+    $('problem').hidden = true;
+    const adapter = known ? suspect : { way, to: ways[way], device: await ways[way].ask() };
+    if (own === turn) work(adapter);
   } catch (error) {
-    if (own === turn) problem(error.name === 'NotFoundError' ? t.not_chosen : next(error));
+    if (own === turn) problem(error.name === 'NotFoundError' && !/available/i.test(error.message) ? nothingChosen(way) : next(error));
   } finally { for (const button of buttons) button.disabled = false; }
+}
+/** Somebody has closed the dialog. Perhaps the adapter was not in the list: then the next one shows more, or it is of the other kind. */
+function nothingChosen(way) {
+  const text = way === 'near' && everything ? (ways.paired ? 'near_all' : 'near_only') : way;
+  if (way === 'near') everything = true;
+  return t.not_chosen[text];
 }
 const next = (error, connection) => obd.nextStep(error.message, connection, { lang, where: 'page' });
 
-// Many Bluetooth adapters do not take the next connection right after the last one (from memory, no real one has been tried).
-const REST = 1000;
 /** `work` gets the adapter and whatever obd2-mcp takes beside it, or the reason why nobody answers there. It gives back what shows the end. */
-async function use(port, kind, work) {
+async function use(adapter, kind, work) {
   const own = begin(kind), { signal } = running = new AbortController(), before = free;
-  let done, transport;
+  let done, transport, nobody;
   free = new Promise(resolve => { done = resolve; });
-  suspect = port;
+  suspect = adapter;
   tell('step', t.connecting);
   news(t.still_connecting);
   stayAwake();
   try {
     await before;
-    const found = await obd.probeSerial(port, { signal });
-    if (port.getInfo().bluetoothServiceClassId !== undefined) await wait(REST);
-    transport = new obd.WebSerialTransport(port, found.baudRate);
-    const end = await work(transport, { signal, progress: (...step) => { if (own === turn) { part(...step); news(t.still); } } }, found.problem && found.detail);
+    ({ transport, nobody } = await adapter.to.reach(adapter.device, signal));
+    const end = await work(transport, { signal, progress: (...step) => { if (own === turn) { part(...step); news(t.still); } } }, nobody);
     if (own !== turn) return;
     end(); // before leave(): when it cannot be shown, that is a failure like any other
     leave();
@@ -255,8 +288,8 @@ async function use(port, kind, work) {
     problem(next(error, transport?.describe()));
   } finally { done(); }
 }
-function readOwn(port) {
-  use(port, 'own', async (transport, options, nobody) => {
+function readOwn(adapter) {
+  use(adapter, 'own', async (transport, options, nobody) => {
     if (nobody) throw new Error(nobody);
     const { report, problem } = await obd.readCar(transport, options);
     if (!report) throw new Error(problem.error);
@@ -273,11 +306,11 @@ function readOwn(port) {
 function stop() { leave(); problem(t.stopped); }
 
 /** Is it the adapter or the car? When nobody answers, the check says that itself. */
-function checkOwn(port) {
-  use(port, 'check', async (transport, options) => {
+function checkOwn(adapter) {
+  use(adapter, 'check', async (transport, options) => {
     const recording = new obd.Recording({ transport }, { program: PROGRAM }), result = await obd.checkCar({ transport: recording }, options);
     recording.end();
-    return () => verdict(result, recording.lines, port.getInfo());
+    return () => verdict(result, recording.lines, adapter.to.about(adapter.device));
   });
 }
 const PROGRAM = `obd2-mcp ${reader.dataset.version} in a browser`;
@@ -329,7 +362,7 @@ function follow() {
   const id = obd.MOCK_SCENARIOS.find(car => `#${car}` === location.hash), last = kept();
   leave();
   if (id) return practise(new obd.MockTransport(id), $(`${id}-name`).textContent, $(`${id}-learn`).textContent);
-  if (location.hash === PREPARE && 'serial' in navigator) return prepare();
+  if (location.hash === PREPARE && choices.length) return prepare();
   if (location.hash === RESULT && last) {
     try { return ownResult(last); } catch { return forget(); } // a page from before a deployment has kept it in another form
   }
@@ -354,11 +387,14 @@ function save(name, text, id) {
   tell(id, say.fill(t.saved, { NAME: name }));
 }
 
-// The second tap of somebody who taps twice must not press what has come to that place meanwhile.
+// The second tap of somebody who taps twice must not press what has come to that place meanwhile. What a label passes on to its choice is no
+// second tap.
 let tap = {};
 addEventListener('click', event => {
-  const { timeStamp: at, clientX: x, clientY: y } = event, twice = event.detail && at - tap.at < 500 && Math.hypot(x - tap.x, y - tap.y) < 30;
-  tap = { at, x, y };
+  const { timeStamp: at, clientX: x, clientY: y, target } = event;
+  if (tap.label?.control === target) return;
+  const twice = event.detail && at - tap.at < 500 && Math.hypot(x - tap.x, y - tap.y) < 30;
+  tap = { at, x, y, label: target.closest('label') };
   if (twice) { event.preventDefault(); event.stopPropagation(); }
 }, true);
 
@@ -377,7 +413,7 @@ try {
   on('find-out', () => connect(checkOwn, true));
   on('why', () => { aim = checkOwn; go(PREPARE); }); // the page has just said to unplug the adapter: the four steps again
   on('check-again', () => connect(checkOwn, true));
-  on('read-now', () => connect(readOwn, checked.found !== 'no_adapter')); // perhaps another device was chosen
+  on('read-now', () => { if (checked.found !== 'no_adapter') return connect(readOwn, true); aim = readOwn; prepare(); }); // perhaps it is another device, or another kind
   on('stop', stop);
   on('again', () => { aim = readOwn; go(PREPARE); });
   on('kept-show', () => go(RESULT));

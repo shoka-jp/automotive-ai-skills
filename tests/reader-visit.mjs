@@ -81,36 +81,40 @@ export async function fitsAtLarge(page, assert, name) {
 // ---------- Somebody's own car ----------
 
 /**
- * The dialog of the browser gives the adapter that plug() has put behind it, but only right after a tap, like the real one. The page may have an
- * adapter that was chosen there again, until it is unplugged. And the phone can send texts: `sent` has them, `refuse` is the error that comes
- * instead, `cannot` a phone that does not take such a text.
+ * The dialogs of the browser, for a serial port (a cable, or Bluetooth after pairing) and for a Bluetooth LE device. Both give the adapter that
+ * plug() has put behind them, but only right after a tap, like the real ones. The page may have a port that was chosen there again, until it is
+ * unplugged. `without`: an interface that this browser does not have. And the phone can send texts: `sent` has them, `refuse` is the error that
+ * comes instead, `cannot` a phone that does not take such a text.
  */
-export const dialog = page => page.addInitScript(() => {
+export const dialog = (page, without) => page.addInitScript(without => {
   window.sent = [];
   Object.defineProperty(Navigator.prototype, 'canShare', { configurable: true, value: () => !window.cannot });
   Object.defineProperty(Navigator.prototype, 'share', { configurable: true, value: async data => { if (window.refuse) throw new DOMException('no', window.refuse); sent.push(data); } });
   window.dialogs = 0;
   window.locks = [];
   const chosen = [];
-  Object.defineProperty(Navigator.prototype, 'serial', { configurable: true, value: { getPorts: async () => chosen.filter(port => !port.gone), requestPort: async () => {
+  window.asked = []; // what the page wants to see in the list of Bluetooth LE devices
+  const ask = async () => {
     if (!navigator.userActivation.isActive) throw new DOMException('Must be handling a user gesture to show a permission request.', 'SecurityError');
     window.dialogs += 1;
-    const port = await window.choose();
-    chosen.push(port);
-    return port;
-  } } });
+    const device = await window.choose();
+    chosen.push(device);
+    return device;
+  };
+  const interfaces = { serial: { requestPort: ask, getPorts: async () => chosen.filter(port => port.open && !port.gone) }, bluetooth: { requestDevice: async options => { asked.push(options); return ask(); } } };
+  for (const [name, value] of Object.entries(interfaces)) if (name === without) delete Navigator.prototype[name]; else Object.defineProperty(Navigator.prototype, name, { configurable: true, value });
   Object.defineProperty(Navigator.prototype, 'wakeLock', { configurable: true, value: { request: async () => { const lock = { on: true, release: async () => { lock.on = false; } }; locks.push(lock); return lock; } } });
-});
+}, without);
 /**
- * An adapter in a car. `says` changes the answers to some requests: a text, null for silence, the time in ms that the first answer takes, or both:
+ * An adapter in a car: a port, or for the way "near" a Bluetooth LE device. `says` changes the answers to some requests: a text, null for silence, the time in ms that the first answer takes, or both:
  * [ms, text]. A test can change it later: window.says. `choosing` and `closing`: how long somebody looks at the dialog, and how long the adapter
  * takes until it is free again.
  */
-export const plug = (page, { car = 'catalyst', says = {}, choosing = 0, closing = 0, ...port } = {}) => page.evaluate(async ([car, says, choosing, closing, port]) => {
-  const { FakeSerialPort } = await import(new URL('../made-up.js', location.href)), { MockTransport } = await import(document.getElementById('reader').dataset.code);
+export const plug = (page, { way, car = 'catalyst', says = {}, choosing = 0, closing = 0, ...port } = {}) => page.evaluate(async ([way, car, says, choosing, closing, port]) => {
+  const { FakeBluetoothDevice, FakeSerialPort } = await import(new URL('../made-up.js', location.href)), { MockTransport } = await import(document.getElementById('reader').dataset.code);
   const own = new MockTransport(car), wait = ms => new Promise(done => setTimeout(done, ms));
   window.says = says;
-  window.port = new FakeSerialPort({ piece: 7, ...port, answer: async command => {
+  window.port = new (way === 'near' ? FakeBluetoothDevice : FakeSerialPort)({ piece: 7, ...port, answer: async command => {
     const start = Object.keys(says).find(start => command.startsWith(start));
     let change = says[start];
     if (typeof change === 'number') { delete says[start]; await wait(change); }
@@ -120,19 +124,25 @@ export const plug = (page, { car = 'catalyst', says = {}, choosing = 0, closing 
   const { close } = window.port;
   if (closing) window.port.close = async () => { await wait(closing); return close.call(window.port); };
   window.choose = async () => { if (choosing) await wait(choosing); return window.port; };
-}, [car, says, choosing, closing, port]);
+}, [way, car, says, choosing, closing, port]);
 /** What obd2-mcp says about an error, in the language of the page. */
-export const nextStep = (page, error) => page.evaluate(async error => (await import(document.getElementById('reader').dataset.code)).nextStep(error, '', { lang: document.documentElement.lang, where: 'page' }), error);
-export const adapter = page => page.evaluate(() => { const { sent, opened, state, closed } = window.port; return { sent, opened, state, closed }; });
+export const nextStep = (page, error, connection = '') => page.evaluate(async ([error, connection]) => (await import(document.getElementById('reader').dataset.code)).nextStep(error, connection, { lang: document.documentElement.lang, where: 'page' }), [error, connection]);
+/** `opened`: the speeds at which a port was opened, or how often a Bluetooth LE device was connected. */
+export const adapter = page => page.evaluate(() => { const { sent, opened, connects, state, gatt } = window.port; return { sent, opened: opened ?? connects, state: state ?? (gatt.connected ? 'open' : 'closed') }; });
 export const text = (page, id) => page.locator(`#${id}`).textContent();
 export const visible = (page, id) => page.locator(`#${id}`).isVisible();
 export const kept = page => page.evaluate(() => [sessionStorage.length, localStorage.length, document.cookie]);
-/** From the start, or from a result, to the button that opens the dialog. The question comes first, every time: the car may have been driven meanwhile. */
-export async function comeToTheButton(page, from = '#own-start') {
+export const choose = (page, way) => press(page, `#way-${way}`);
+/**
+ * From the start, or from a result, to the button that opens the dialog, with the kind of adapter chosen. The question comes first, every time: the
+ * car may have been driven meanwhile.
+ */
+export async function comeToTheButton(page, from = '#own-start', way = 'paired') {
   await press(page, from);
   assert.deepEqual([await visible(page, 'question'), await visible(page, 'connect')], [true, false], 'first the question');
   await press(page, '#signs-no');
   await shown(page, 'connect');
+  await choose(page, way);
 }
 /** Nothing of a result: neither of a practice car nor of the car before. */
 export async function noValues(page, name) {

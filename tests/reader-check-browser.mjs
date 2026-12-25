@@ -5,14 +5,14 @@
  */
 import { readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
-import { adapter, address, base, close, comeToTheButton, contrast, dialog, fits, fitsAtLarge, focused, heard, kept, listen, noValues, plug, press, ready, shown, small, text, visible, visit } from './reader-visit.mjs';
+import { adapter, address, base, choose, close, comeToTheButton, contrast, dialog, fits, fitsAtLarge, focused, heard, kept, listen, noValues, plug, press, ready, shown, small, text, visible, visit } from './reader-visit.mjs';
 
 const begun = Date.now();
 const texts = {
   ja: { ask: 'アダプタと車の、どちらが原因か調べる', silent: 'アダプタは応答しますが、車が答えません。', first: 'まずイグニッションをONにし', nobody: 'アダプタが応答しないため、車のことはまだ分かりません。', works: 'このアダプタは、この車で使えます。', state: '車の状態は、この結果からは分かりません。',
-    other: 'この機器は応答しましたが、OBD-IIアダプタの答え方ではありません。', unplug: '走る前に、電源を切ってアダプタを抜いてください。', step: /^9つのうち\dつ目：/, stopped: /^読み取りを中止したので、結果はありません。/, checking: 'アダプタと車を調べています' },
+    other: 'この機器は応答しましたが、OBD-IIアダプタの答え方ではありません。', unknown: 'この機器は、ここで使えるアダプタではないため、何も送っていません。', unplug: '走る前に、電源を切ってアダプタを抜いてください。', step: /^9つのうち\dつ目：/, stopped: /^読み取りを中止したので、結果はありません。/, checking: 'アダプタと車を調べています' },
   en: { ask: 'Find out whether it is the adapter or the car', silent: 'The adapter answers, but the car does not.', first: 'First switch the ignition on', nobody: 'The adapter does not answer, so nothing can be said about the car yet.', works: 'It works: this adapter and this car understand each other.', state: 'That says nothing about the state of the car.',
-    other: 'This device answers, but not like an OBD-II adapter.', unplug: 'Before you drive off, switch off and unplug the adapter.', step: /^\d of 9: /, stopped: /^You stopped the reading, so there is no result\./, checking: 'Checking the adapter and the car' },
+    other: 'This device answers, but not like an OBD-II adapter.', unknown: 'This is no adapter that can be used here, so nothing was sent to it.', unplug: 'Before you drive off, switch off and unplug the adapter.', step: /^\d of 9: /, stopped: /^You stopped the reading, so there is no result\./, checking: 'Checking the adapter and the car' },
 };
 // Settings of the adapter and requests that read, with those of the check: control modules (09, but not 0902, the chassis number) and self-tests (06).
 const HARMLESS = /^(?:AT[A-Z0-9@ ]+|01[0-9A-F]{2}|02[0-9A-F]{4}|03|07|0A|06[0-9A-F]{2}|09(?!02)[0-9A-F]{2})\d?$/;
@@ -34,18 +34,19 @@ async function finding(page, name) {
 }
 
 try {
-  for (const lang of ['ja', 'en']) {
-    const t = texts[lang];
+  // Everything by both interfaces, each in one of the two languages, as in reader-own-browser.mjs.
+  for (const [lang, way] of [['ja', 'paired'], ['en', 'near']]) {
+    const t = texts[lang], near = way === 'near';
     { // The ignition is off. The reading fails, the check says why, and with the ignition on, the same page reads the car: one dialog in all.
       const { context, page, asked } = await visit(lang, { prepare: dialog });
       await ready(page);
-      await comeToTheButton(page);
+      await comeToTheButton(page, '#own-start', way);
       assert.equal(await visible(page, 'find-out'), false, 'not before the first try');
       await page.evaluate(() => { window.choose = async () => { throw new DOMException('No port selected by the user.', 'NotFoundError'); }; });
       await press(page, '#connect');
       await shown(page, 'problem');
       assert.equal(await visible(page, 'find-out'), false, 'no adapter was chosen: there is nothing to check');
-      await plug(page, { says: { ...off } });
+      await plug(page, { way, says: { ...off } });
       await press(page, '#connect');
       await shown(page, 'problem');
       const ask = page.getByRole('button', { name: t.ask, exact: true });
@@ -78,7 +79,8 @@ try {
       await press(page, '#sent-see summary');
       const sent = await page.locator('#sent').innerText();
       for (const value of Object.values(fields)) assert.ok(sent.replace(/\s+/g, ' ').includes(value), `the page shows ${value}`);
-      assert.deepEqual([Object.keys(fields), await page.locator('#sent tbody tr').count()], [['result', 'version', 'install', 'os', 'adapter'], 9]);
+      assert.deepEqual([Object.keys(fields), await page.locator('#sent tbody tr').count()], [['result', 'version', 'install', 'os', ...(near ? ['connection'] : []), 'adapter'], 9]);
+      if (near) assert.match(fields.connection, /^Bluetooth LE only/);
       assert.match(fields.version, /^\d+\.\d+\.\d+ \([0-9a-f]{7}\)$/);
       assert.ok(check.includes(fields.version) && fields.os.length > 3, fields.os);
       await press(page, '#table-copy');
@@ -115,8 +117,8 @@ try {
     { // A result that lacks parts: the button stands there. The question comes again, because the car may have been driven meanwhile.
       const { context, page, start } = await visit(lang, { prepare: dialog });
       await ready(page);
-      await comeToTheButton(page);
-      await plug(page, { loseAfter: 13 });
+      await comeToTheButton(page, '#own-start', way);
+      await plug(page, { way, loseAfter: 13 });
       await press(page, '#connect');
       await shown(page, 'result');
       const lacks = await text(page, 'gap');
@@ -126,11 +128,11 @@ try {
       await noValues(page, 'on the way to the check');
       await press(page, '#signs-no');
       assert.deepEqual([await focused(page), await visible(page, 'connect'), await visible(page, 'find-out')], ['ready-title', false, true], 'the four steps, and the one button that was asked for');
-      // The adapter was unplugged, so it is another one for the browser: a dialog, this time.
-      await plug(page);
+      // A port that was unplugged is another one for the browser: a dialog, this time. A Bluetooth LE device stays the same.
+      if (near) await page.evaluate(() => { port.adapter.loseAfter = Infinity; }); else await plug(page, { way });
       await press(page, '#find-out');
       assert.equal(await finding(page, 'after a result'), t.works);
-      assert.equal(await dialogs(page), 2);
+      assert.equal(await dialogs(page), near ? 1 : 2);
       // The result of before is not lost, and says again what it lacks. "Read again" means the reading. The answer to the question still holds:
       // the car has not been read since.
       await page.goBack();
@@ -144,10 +146,21 @@ try {
       await shown(page, 'result');
       await press(page, '#why');
       await press(page, '#signs-no');
+      await choose(page, way);
       await page.evaluate(() => { window.choose = async () => { throw new DOMException('No port selected by the user.', 'NotFoundError'); }; });
       await press(page, '#find-out');
       await shown(page, 'problem');
       assert.deepEqual([await visible(page, 'connect'), await visible(page, 'find-out')], [true, true]);
+      // Whoever has found out that theirs is of the other kind gets a dialog for that one, and not the adapter of before.
+      await plug(page, { way, says: { ...off } });
+      await press(page, '#connect');
+      await shown(page, 'problem');
+      const before = await dialogs(page), other = near ? 'paired' : 'near';
+      await choose(page, other);
+      await plug(page, { way: other });
+      await press(page, '#find-out');
+      assert.equal(await finding(page, 'of the other kind'), t.works);
+      assert.equal(await dialogs(page), before + 1);
       // A practice car has no adapter that could be the reason.
       await page.goto(address(lang));
       await ready(page);
@@ -161,10 +174,10 @@ try {
       const { context, page } = await visit(lang, { prepare: withClock }), run = ms => page.clock.runFor(ms);
       await ready(page);
       await page.clock.pauseAt(3600_000);
-      await comeToTheButton(page);
+      await comeToTheButton(page, '#own-start', way);
       const strange = 'ÿ'.repeat(400);
-      for (const [name, more, first, result] of [['busy', { busy: true, info: { usbVendorId: 0x1a86, usbProductId: 0x7523 } }, t.nobody], ['another device', { says: { '': 'login: ' } }, t.other], ['a strange one', { says: { '': strange } }, t.other]]) {
-        await plug(page, more);
+      for (const [name, more, first] of [['busy', near ? { fails: 99 } : { busy: true, info: { usbVendorId: 0x1a86, usbProductId: 0x7523 } }, t.nobody], ['another device', { says: { '': 'login: ' } }, t.other], ...(near ? [['headphones', { layout: null }, t.unknown]] : []), ['a strange one', { says: { '': strange } }, t.other]]) {
+        await plug(page, { way, ...more });
         await press(page, '#connect');
         await run(30_000);
         await shown(page, 'problem');
@@ -175,25 +188,23 @@ try {
         assert.deepEqual([await dialogs(page), await leading(page)], [before, ['read-now']], name);
         assert.ok((await adapter(page)).sent.every(command => command.startsWith('AT')), `${name}: nothing for a car goes to a device that is no adapter`);
         const { check, connection, adapter: names = '' } = await form(page);
-        if (name === 'busy') assert.deepEqual([connection, names], ['USB (serial)', 'USB 1A86:7523'], 'what the browser says about the cable');
+        if (name === 'busy' && !near) assert.deepEqual([connection, names], ['USB (serial)', 'USB 1A86:7523'], 'what the browser says about the cable');
+        if (name === 'headphones') assert.deepEqual((await adapter(page)).sent, []);
         assert.equal(check === undefined, name === 'a strange one', name);
         assert.ok(await fits(page), `${name}: whatever it says, the page is not wider than the screen`);
         assert.deepEqual([await page.locator('#sent-see').evaluate(node => node.open), await visible(page, 'table-status')], [!check, !check], `${name}: without room, the table is there to copy, and the page says so`);
         if (!check) { await press(page, '#table-copy'); await page.waitForFunction(() => navigator.clipboard.readText().then(copied => copied.startsWith('### obd2-mcp check') && copied.includes('¿Ã¿'))); }
-        // "Choose the adapter and read": with the dialog, because perhaps another device was chosen.
-        await plug(page, more);
+        // "Choose the adapter and read" leads to the four steps, because perhaps it is another device, or another kind. What was chosen stands there.
         await press(page, '#read-now');
-        await run(30_000);
-        await shown(page, 'problem');
-        assert.equal(await dialogs(page), before + 1, name);
+        assert.deepEqual([await focused(page), await visible(page, 'connect'), await visible(page, 'find-out'), await page.locator('[name=way]:checked').inputValue(), await dialogs(page)], ['prepare-title', true, false, way, before], name);
       }
       await context.close();
     }
     { // Text at 200 %, both themes, and a keyboard.
       const { context, page } = await visit(lang, { prepare: dialog, viewport: { width: 180, height: 422 }, colorScheme: 'dark' });
       await ready(page);
-      await comeToTheButton(page);
-      await plug(page, { says: { ...off, '01': [1500, 'UNABLE TO CONNECT'] } });
+      await comeToTheButton(page, '#own-start', way);
+      await plug(page, { way, says: { ...off, '01': [1500, 'UNABLE TO CONNECT'] } });
       await press(page, '#connect');
       await shown(page, 'problem');
       await fitsAtLarge(page, assert, 'both buttons');
@@ -215,26 +226,29 @@ try {
       await context.close();
     }
   }
-  { // Time stands still here until the test lets it run: nobody answers, "stop" in every state, somebody who leaves, and an answer that is too old.
-    const { context, page } = await visit('en', { prepare: withClock }), t = texts.en, run = ms => page.clock.runFor(ms);
+  for (const way of ['paired', 'near']) { // Time stands still here until the test lets it run: nobody answers, "stop" in every state, somebody who leaves, and an answer that is too old.
+    const { context, page } = await visit('en', { prepare: withClock }), t = texts.en, near = way === 'near', run = ms => page.clock.runFor(ms);
     await ready(page);
     await page.clock.pauseAt(3600_000);
-    await comeToTheButton(page);
-    const fail = async more => { await plug(page, { ...more, busy: true }); await press(page, '#connect'); await run(5000); await shown(page, 'problem'); await page.evaluate(() => { port.busy = false; }); };
+    await comeToTheButton(page, '#own-start', way);
+    /** An adapter that cannot be opened at first. The next time it does what `more` says. */
+    const fail = async ({ hangs = false, ...more }) => { await plug(page, { way, ...more, busy: true, fails: 99 }); await press(page, '#connect'); await run(5000); await shown(page, 'problem'); await page.evaluate(hangs => Object.assign(port, { busy: false, fails: 0, hangs }) && null, hangs); };
     // Nobody answers, at any speed: the page says for how long it has been trying, and the check says at the end that nobody is there.
     await fail({ says: { '': null } });
     await press(page, '#find-out');
     await shown(page, 'reading');
     await listen(page);
+    if (!near) { // a port is asked at each speed first
+      await run(8000);
+      assert.match(await text(page, 'still'), /^Still connecting \([78] s\)\.$/);
+      await run(4000);
+    }
     await run(8000);
-    assert.match(await text(page, 'still'), /^Still connecting \([78] s\)\.$/);
-    await run(12_000);
-    assert.deepEqual([await text(page, 'step'), /^Still working \(\d s\)/.test(await text(page, 'still'))], ['1 of 9: whether the adapter answers', true]);
+    assert.deepEqual([await text(page, 'step'), /^Still working \([5-8] s\)/.test(await text(page, 'still'))], ['1 of 9: whether the adapter answers', true]);
     await run(12_000);
     assert.equal(await finding(page, 'nobody'), t.nobody);
-    assert.equal((await heard(page)).filter(line => line.startsWith('Still')).length, 2, 'read out once for each step, not every second');
+    assert.equal((await heard(page)).filter(line => line.startsWith('Still')).length, near ? 1 : 2, 'read out once for each step, not every second');
     await press(page, '#read-now');
-    await press(page, '#stop');
     // "Stop" works at once, whatever the page is waiting for. Nothing is sent afterwards, and both buttons are there for the next try.
     for (const [name, more, ms] of [['it hangs', { hangs: true }, 3000], ['it looks for the speed', { says: { '': null } }, 5000], ['it waits for the car', { says: { '03': null } }, 4000]]) {
       await fail(more);
@@ -252,12 +266,12 @@ try {
     // Right after "stop": the same adapter is checked as soon as it is free. A Bluetooth one gets a moment between two connections.
     await fail({ says: { '03': 3000 }, closing: 1500, info: { bluetoothServiceClassId: '00001101-0000-1000-8000-00805f9b34fb' } });
     await press(page, '#find-out');
-    await run(6000);
+    await run(2500);
     await press(page, '#stop');
     await press(page, '#find-out');
     await run(20_000);
     assert.equal(await finding(page, 'after a stop'), t.works);
-    assert.match((await form(page)).connection, /^Bluetooth classic/);
+    assert.match((await form(page)).connection, near ? /^Bluetooth LE only/ : /^Bluetooth classic/);
     // Ten minutes later the car may stand somewhere else: the page asks again, and then comes to the check.
     const before = await dialogs(page);
     await run(11 * 60_000);
@@ -266,14 +280,15 @@ try {
     await press(page, '#signs-no');
     assert.deepEqual([await visible(page, 'find-out'), await visible(page, 'connect'), await dialogs(page)], [true, false, before]);
     // "Back" while it checks: the finding does not come any more, and the adapter is free.
+    await says(page, { '03': 5000 });
     await press(page, '#find-out');
-    await run(500);
+    await run(3000);
     assert.equal(await visible(page, 'reading'), true);
     await page.goBack();
     await run(30_000);
     assert.deepEqual([await visible(page, 'verdict'), await visible(page, 'start'), (await adapter(page)).state, await dialogs(page)], [false, true, 'closed', before]);
     // A new start is a new first try.
-    await comeToTheButton(page);
+    await comeToTheButton(page, '#own-start', way);
     assert.equal(await visible(page, 'find-out'), false);
     await context.close();
   }

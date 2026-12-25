@@ -100,17 +100,17 @@ const CHOICES = {
   result: { works: 'Worked: codes and live data were read / 動いた：コードとライブデータを取得できた', partly: PARTLY, adapter_lacks_commands: PARTLY,
     car_silent: 'Adapter connected, vehicle did not respond / アダプタには接続できたが車両が応答しない', no_adapter: 'Could not connect to the adapter / アダプタに接続できない' },
   install: 'In the browser / ブラウザーで',
-  connection: { usb: 'USB (serial)', classic: 'Bluetooth classic (serial port) / クラシックBluetooth（シリアル）' },
+  connection: { usb: 'USB (serial)', classic: 'Bluetooth classic (serial port) / クラシックBluetooth（シリアル）', le: 'Bluetooth LE only (ble:, experimental) / Bluetooth LE専用（ble:、実験的）' },
 };
 /**
  * What the page can fill in there: a list of [field, value]. It leaves out what it does not know, and the form asks the owner for that. `device`
- * is what the browser says about a serial port: a number for the chip of a USB cable, or that it is Bluetooth.
+ * is what the browser says about a serial port (a number for the chip of a USB cable, or that it is Bluetooth), or { le: true }.
  */
-export function formFields(found, adapter, { version, system, device: { usbVendorId, usbProductId = 0, bluetoothServiceClassId } }) {
+export function formFields(found, adapter, { version, system, device: { usbVendorId, usbProductId = 0, bluetoothServiceClassId, le } }) {
   const usb = usbVendorId !== undefined, chip = usb && `USB ${[usbVendorId, usbProductId].map(id => id.toString(16).toUpperCase().padStart(4, '0')).join(':')}`;
   return Object.entries({
     result: CHOICES.result[found], version, install: CHOICES.install, os: system,
-    connection: bluetoothServiceClassId !== undefined ? CHOICES.connection.classic : usb && CHOICES.connection.usb,
+    connection: le ? CHOICES.connection.le : bluetoothServiceClassId !== undefined ? CHOICES.connection.classic : usb && CHOICES.connection.usb,
     adapter: [adapter, chip].filter(Boolean).join(', '),
   }).filter(([, value]) => value);
 }

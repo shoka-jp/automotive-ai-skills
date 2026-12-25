@@ -8,8 +8,8 @@ import { readdirSync, readFileSync } from 'node:fs';
 const root = new URL('../', import.meta.url), copied = JSON.parse(readFileSync(new URL('_data/obd2_mcp.json', root), 'utf8'));
 const folder = new URL(`assets/obd2-mcp/${copied.folder}/`, root), names = Object.keys(copied.files), code = names.filter(name => name.endsWith('.js'));
 const read = name => readFileSync(new URL(name, folder), 'utf8');
-const { checkCar, MockTransport, MOCK_SCENARIOS, probeSerial, readCar, Recording, renderCheck, renderReport, verdict, VERSION, WebSerialTransport } = await import(new URL('browser.js', folder));
-const fixture = name => new URL(`tests/fixtures/obd2/${name}`, root), { FakeSerialPort } = await import(fixture('web-fakes.mjs'));
+const { checkCar, MockTransport, MOCK_SCENARIOS, probeSerial, readCar, Recording, renderCheck, renderReport, verdict, VERSION, WebBluetoothTransport, WebSerialTransport } = await import(new URL('browser.js', folder));
+const fixture = name => new URL(`tests/fixtures/obd2/${name}`, root), { FakeBluetoothDevice, FakeSerialPort } = await import(fixture('web-fakes.mjs'));
 
 test('the copy is whole, nobody has changed it, and its licence is with it', () => {
   assert.deepEqual(readdirSync(new URL('assets/obd2-mcp/', root)), [copied.folder], 'no older copy is left');
@@ -53,7 +53,10 @@ test('through a made-up adapter, too: only the adapter is asked who it is, and t
   assert.deepEqual([found.baudRate, [...new Set(port.sent)]], [38400, ['ATZ']]);
   const { report } = await readCar(new WebSerialTransport(port, found.baudRate));
   assert.deepEqual([report.simulated, port.state], [false, 'closed'], 'the report of a real car is not marked as practice, and the adapter is free again');
-  for (const command of port.sent) assert.match(command, HARMLESS);
+  // The same car by Bluetooth LE, in pieces of 20 characters, and after a first connection that failed.
+  const device = new FakeBluetoothDevice({ answer: command => car.sendRaw(command), fails: 1 }), { report: same } = await readCar(new WebBluetoothTransport(device));
+  assert.deepEqual([same.simulated, Object.keys(same.sections), device.gatt.connected, device.connects], [false, Object.keys(report.sections), false, 2]);
+  for (const command of [...port.sent, ...device.sent]) assert.match(command, HARMLESS);
 });
 test('the check reads a little more than a report, but clears nothing either, and says how many codes there are, not which', async () => {
   // Beside that: the control modules (09, not 0902) and the results of the self-tests (06).

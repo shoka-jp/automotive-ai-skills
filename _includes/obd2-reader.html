@@ -74,7 +74,7 @@ start, prepare (before a real car is connected), reading (or checking), result, 
       </ul>
     </section>
     {%- comment -%} Right here, so that nothing on the first screen moves later: whether this browser can reach an adapter at all. {%- endcomment %}
-    <script>document.querySelector('serial' in navigator ? '.own' : '#not-here').hidden = false;</script>
+    <script>document.querySelector('serial' in navigator || 'bluetooth' in navigator ? '.own' : '#not-here').hidden = false;</script>
     <section id="cars" aria-labelledby="cars-title">
       <h2 id="cars-title" tabindex="-1">{{ t.choose }}</h2>
       <p>{{ t.choose_text }}</p>
@@ -118,6 +118,14 @@ start, prepare (before a real car is connected), reading (or checking), result, 
           {%- if forloop.index == 2 %}<svg class="socket" viewBox="0 0 120 52" role="img" aria-label="{{ t.socket }}">{{ socket }}</svg>{% endif %}</p></li>
         {%- endfor %}
       </ol>
+      {%- comment -%} What an owner can see of the adapter. The script leaves out the ways that this browser does not have. {%- endcomment %}
+      <fieldset id="which">
+        <legend>{{ t.which }}</legend>
+        {%- for way in t.ways %}
+        <label><input type="radio" name="way" value="{{ way[0] }}" required aria-labelledby="way-{{ way[0] }}" aria-describedby="way-{{ way[0] }}-text">
+          <span><strong id="way-{{ way[0] }}">{{ way[1].name }}</strong> <span id="way-{{ way[0] }}-text" class="small">{{ way[1].text }}</span></span></label>
+        {%- endfor %}
+      </fieldset>
       <p class="experiment"><strong>{{ t.experiment }}</strong>{{ t.script.space }}{{ t.experiment_text }}</p>
       <div id="problem" class="note" role="alert" tabindex="-1" hidden>
         <p id="problem-text"></p>
