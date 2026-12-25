@@ -6,7 +6,7 @@ locale: es_ES
 ---
 # Prueba un servidor MCP de OBD-II sin coche
 
-**¿Prefieres empezar sin instalar nada?** [Explora la vista previa en el navegador](../tools/obd2-preview.html) (en inglés) y vuelve aquí cuando quieras ejecutar tú mismo las herramientas MCP.
+**¿Prefieres empezar sin instalar nada?** [Lee un coche de prácticas en el navegador](../tools/obd2-reader.html) (en inglés) y vuelve aquí cuando quieras ejecutar tú mismo las herramientas MCP.
 
 [English](./try-obd2-mcp.md) | [日本語](./try-obd2-mcp.ja.md) | **Español**
 

@@ -44,6 +44,6 @@ This list helps you not to forget a question. It cannot say whether a price is f
 We read this in search results on 2026-12-25 and have not opened the pages yet. They are in Japanese.
 
 - **How to order:** the workshop association of Ibaraki tells customers to have the necessary work explained, to get a rough estimate and have it explained item by item, to be told the reason and the cost before any extra work, to see the parts that were replaced, and to get a guarantee ([page](https://www.seibi.or.jp/mamechishiki_4.html)).
-- **What goes wrong:** the cases of the advice offices all over Japan from October to December 2024 include a shaken that cost more than its estimate ([association of Niigata](https://www.jaspa-niigata.or.jp/login/pdf_invest/R6-3kujyo.pdf)).
-- **Ask before, not after:** somebody had accepted an estimate, and the work was done. The office answered that it probably has to be paid ([cases of January to March 2025](https://www.jaspa-niigata.or.jp/login/pdf_invest/R6-4kujyo.pdf)).
+- **What goes wrong:** the cases of the advice offices all over Japan from October to December 2024 include a shaken that cost more than its estimate (association of Niigata, `www.jaspa-niigata.or.jp/login/pdf_invest/R6-3kujyo.pdf`).
+- **Ask before, not after:** somebody had accepted an estimate, and the work was done. The office answered that it probably has to be paid (cases of January to March 2025, `www.jaspa-niigata.or.jp/login/pdf_invest/R6-4kujyo.pdf`).
 - **No source yet:** everything else, such as not to drive an unsafe car home and not to put off brakes, tires, steering or a fuel leak. We wrote down what is generally known.

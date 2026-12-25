@@ -39,13 +39,13 @@ Algunas bibliotecas generales de habilidades incluyen unas pocas para propietari
 - **Ya usas una de las bibliotecas generales anteriores y solo necesitas un tema del coche**: puede bastarte la habilidad que trae, y puedes añadir habilidades de este repositorio para los temas que no tenga. Uses la que uses, comprueba los pasos críticos para la seguridad (frenos, airbags, dirección, sistemas de alto voltaje de vehículos eléctricos) con el manual de taller del fabricante o con un técnico cualificado.
 - **Redactas casos de seguridad, AMFE, análisis de ciberseguridad u otros entregables de ingeniería en un fabricante o proveedor**: las colecciones de ingeniería de la tabla están hechas para ese trabajo. Este repositorio no lo cubre.
 - **Estás creando una aplicación que necesita anuncios, datos de VIN o precios mediante una API**: encaja una habilidad de API de datos como la de Auto.dev. Las habilidades de este repositorio no llaman a ningún servicio externo; trabajan con lo que tú les cuentas y con los documentos que tú consultas.
-- **Quieres que la IA lea los códigos de avería y los datos en vivo de tu propio coche**: eso requiere una herramienta, no solo una habilidad. Consulta el servidor [obd2-mcp](https://github.com/shoka-jp/obd2-mcp/blob/main/docs/README.es.md) (guías breves en español) y su [comparación de servidores MCP de OBD-II](https://github.com/shoka-jp/obd2-mcp/blob/main/docs/alternatives.md) (en inglés y japonés).
+- **Quieres que la IA lea los códigos de avería y los datos en vivo de tu propio coche**: eso requiere una herramienta, no solo una habilidad. Para ver los códigos una vez y pegarlos en cualquier IA basta [una página en el navegador](../tools/obd2-reader.html) (en inglés), con un adaptador y Chrome o Edge; nadie la ha probado todavía con un adaptador real. Para que la IA lea el coche por sí misma, consulta el servidor [obd2-mcp](https://github.com/shoka-jp/obd2-mcp/blob/main/docs/README.es.md) (guías breves en español) y su [comparación de servidores MCP de OBD-II](https://github.com/shoka-jp/obd2-mcp/blob/main/docs/alternatives.md) (en inglés y japonés).
 
 Estos proyectos no se excluyen entre sí. Las habilidades son instrucciones en texto, así que puedes instalar una colección de ingeniería para el trabajo y estas habilidades para tu propio coche.
 
 ## Lo que este repositorio no hace
 
-- No se conecta a un vehículo, a una herramienta de diagnóstico ni a una base de datos de llamadas a revisión. Los códigos, los síntomas y los registros los aportas tú.
+- Las habilidades no se conectan a un vehículo, a una herramienta de diagnóstico ni a una base de datos de llamadas a revisión. Los códigos, los síntomas y los registros los aportas tú.
 - No sustituye al manual de taller del fabricante, a la consulta oficial de llamadas a revisión ni a un técnico cualificado. Lee el [aviso de seguridad](./safety-disclaimer.es.md).
 - No cubre normas de ingeniería de vehículos, homologación ni fabricación.
 

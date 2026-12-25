@@ -37,13 +37,13 @@ Some large general-purpose skill libraries include a few skills for car owners. 
 - **You already use one of the general libraries above and only need one car topic**: the car skill it ships may be enough, and you can add skills from this repository for the topics it does not have. Whichever you use, check safety-critical steps (brakes, airbags, steering, high-voltage EV systems) against the factory service manual or with a qualified technician.
 - **You write safety cases, FMEAs, cybersecurity analyses or other engineering deliverables at a car maker or supplier**: the engineering suites above are built for that work. This repository does not cover it.
 - **You are building an application that needs listings, VIN data or pricing through an API**: a data-API skill such as the Auto.dev one fits. The skills here do not call any external service; they work with what you tell them and with documents you look up yourself.
-- **You want the AI to read trouble codes and live data from your own car**: that needs a tool, not only a skill. See the companion [obd2-mcp server](https://github.com/shoka-jp/obd2-mcp) and its own [comparison of OBD-II MCP servers](https://github.com/shoka-jp/obd2-mcp/blob/main/docs/alternatives.md).
+- **You want the AI to read trouble codes and live data from your own car**: that needs a tool, not only a skill. To look at the codes once and paste them into any AI, [a page in the browser](../tools/obd2-reader.html) is enough, with an adapter and Chrome or Edge; nobody has tried it with a real adapter yet. For an AI that reads the car itself, see the companion [obd2-mcp server](https://github.com/shoka-jp/obd2-mcp) and its own [comparison of OBD-II MCP servers](https://github.com/shoka-jp/obd2-mcp/blob/main/docs/alternatives.md).
 
 These projects do not exclude each other. Skills are plain instructions, so you can install an engineering suite for work and these skills for your own car.
 
 ## What this repository does not do
 
-- It does not connect to a vehicle, a scan tool or a recall database. You supply the codes, symptoms and records.
+- The skills do not connect to a vehicle, a scan tool or a recall database. You supply the codes, symptoms and records.
 - It does not replace the factory service manual, an official recall lookup or a qualified technician. See the [safety disclaimer](./safety-disclaimer.md).
 - It does not cover vehicle engineering standards, homologation or manufacturing.
 

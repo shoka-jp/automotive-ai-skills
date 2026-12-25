@@ -6,7 +6,7 @@ locale: en_US
 ---
 # Try an OBD-II MCP server without a car
 
-**Prefer to start without installing anything?** [Explore the browser preview](../tools/obd2-preview.html), then return here when you want to run the MCP tools yourself.
+**Prefer to start without installing anything?** [Read a practice car in your browser](../tools/obd2-reader.html), then return here when you want to run the MCP tools yourself.
 
 [日本語](./try-obd2-mcp.ja.md) | [Español](./try-obd2-mcp.es.md)
 

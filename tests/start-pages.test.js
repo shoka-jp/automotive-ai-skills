@@ -1,0 +1,56 @@
+// "What brings you here?" on the start pages: README.md and README.ja.md, which are start pages on GitHub and on the site, and index.html.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+
+const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
+const site = 'https://shoka-jp.github.io/automotive-ai-skills/';
+/** The file behind a link, for every spelling: a file in the repository, a page of the site or a Liquid address. A part of the same page stays as it is. */
+const file = href => href.replace(site, '').replace(/^\.\//, '').replace(/\{\{ '\/(.*?)' \| relative_url \}\}/, '$1').replace(/^docs\/(.*)\.html/, 'docs/$1.md');
+/** The same place in both languages. */
+const place = href => file(href).replace(/^#(?:skills|スキル一覧)$/, 'skills').replace(/(?:\.ja)?\.(?:md|html)/, '');
+const line = ([, title, href, below]) => ({ to: place(href), title, below, href });
+/** The list of a README, in its order. It has to be the first part of the page. */
+const inReadme = (path, heading) => {
+  const [first] = read(path).split('\n## ').slice(1);
+  assert.ok(first.startsWith(`${heading}\n`), `${path}: the list by situation is not the first part`);
+  return first.split('\n').filter(text => text.startsWith('- ')).map(text => line(/^- \[\*\*(.+?)\*\*\]\((\S+)\)<br>(.+)$/.exec(text) ?? assert.fail(`${path}: ${text}`)));
+};
+const en = inReadme('README.md', 'What brings you here?'), ja = inReadme('README.ja.md', '困りごとから選ぶ');
+const [, section] = /<section id="situations"[^>]*>([\s\S]*?)<\/section>/.exec(read('index.html'));
+const landing = [...section.matchAll(/<a class="skill-card" href="([^"]+)"><h3>(.+?)<\/h3><p>(.+?)<\/p><\/a>/g)].map(([, href, title, below]) => line([, title, href, below]));
+
+test('the English list is the same on GitHub and on the landing page, where it stands before everything else', () => {
+  const said = list => list.map(({ to, title, below }) => [to, title, below]);
+  assert.ok(en.length <= 10, 'at most ten lines');
+  assert.equal(section.split('class="skill-card"').length - 1, landing.length, 'a card that this test cannot read');
+  assert.deepEqual(said(landing), said(en));
+  const page = read('index.html'), sections = [...page.matchAll(/<section id="([^"]+)"/g)].map(([, id]) => id);
+  assert.equal(sections[0], 'situations');
+  assert.match(section, /<h2 id="situations-title">What brings you here\?<\/h2>.*href="\{\{ '\/README\.ja\.html' \| relative_url \}\}#困りごとから選ぶ"/);
+});
+test('the Japanese list leads to the same pages in the same order; only a car that has left Japan is not in it', () => {
+  assert.deepEqual(ja.map(({ to }) => to), en.map(({ to }) => to).filter(to => to !== 'docs/car-from-japan-abroad'));
+});
+test('whoever must stop finds it in the first line, by the word "red"; no other line sends a red light to a form', () => {
+  for (const [list, red, stop] of [[en, /red warning light/, /^Stop in a safe place first, also with a flashing light, smoke or failing brakes\./], [ja, /赤い警告灯/, /^先に安全な所に止めます。点滅する警告灯、煙、ブレーキの異常も同じです。/]]) {
+    const [first, ...others] = list;
+    assert.equal(first.to, 'docs/car-stopped');
+    assert.match(first.title, red);
+    assert.match(first.below, stop);
+    for (const { title, below } of others) assert.doesNotMatch(title + below, /\bred\b|flashing|smoke|赤|点滅|煙/i, title);
+  }
+  // The page behind it says so, too.
+  assert.match(read('docs/car-stopped.md'), /\n- \*\*A red warning light stays on, or one flashes:\*\* stop in a safe place/);
+  assert.match(read('docs/car-stopped.ja.md'), /\n- \*\*赤い警告灯が消えない、警告灯が点滅する：\*\* 動くうちに安全な場所に止め/);
+});
+test('every line leads to a page that is there, in the language of its list, and to a goal that the checklist has', () => {
+  const goals = JSON.parse(read('assets/data/vehicle-brief.json')).workflows.map(({ id }) => id);
+  for (const [start, list, skills] of [['README.md', en, '#skills'], ['index.html', landing, '#skills'], ['README.ja.md', ja, '#スキル一覧']]) for (const { href, to } of list) {
+    if (to === 'skills') { assert.equal(href, skills, start); continue; }
+    const [path, goal] = file(href).split('?task=');
+    assert.equal(/\.ja\.(?:md|html)$/.test(path), list === ja, `${start} leads to a page in the other language: ${href}`);
+    assert.ok(existsSync(new URL('../' + path, import.meta.url)), `${start}: ${href}`);
+    if (goal) assert.ok(goals.includes(goal), `${start}: ${href}`);
+  }
+});

@@ -515,6 +515,9 @@ a:hover { color: var(--blue-deep); }
   margin: 0;
 }
 .skill-card p { font-size: 0.85rem; color: var(--ink-soft); margin: 0; flex-grow: 1; }
+/* What brings you here: sentences, not names */
+.doors { grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); }
+.doors h3 { font-family: inherit; font-size: 1rem; text-transform: none; letter-spacing: 0; color: var(--blue); text-decoration: underline; text-underline-offset: 0.15em; }
 .skill-card .langs {
   font-family: var(--mono);
   font-size: 0.65rem;

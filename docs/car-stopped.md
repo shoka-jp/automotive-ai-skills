@@ -25,6 +25,7 @@ urgent: true
 
 - **On a railway crossing:** everybody out at once, then press the emergency button there.
 - **On another road:** hazard lights on, stop in a wide place while the car still rolls, and wait away from the traffic. If the car blocks the road and is a danger, call [110](tel:110).
+- **A red warning light stays on, or one flashes:** stop in a safe place while the car still runs, engine off, then [Whom to call](#whom-to-call).
 - When the engine stops, the brake and the steering get very heavy. With much more force, both still work.
 
 ## Smoke, fire, a smell of fuel
