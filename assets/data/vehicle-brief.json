@@ -5463,6 +5463,16 @@
     {
       "id": "symptom",
       "skill": "vehicle-troubleshooting",
+      "guide": {
+        "en": {
+          "title": "Car broke down in Japan?",
+          "path": "docs/car-stopped.html"
+        },
+        "ja": {
+          "title": "車が動かなくなったら",
+          "path": "docs/car-stopped.ja.html"
+        }
+      },
       "label": {
         "en": "Explain a symptom",
         "ja": "症状を整理する"
@@ -5571,12 +5581,12 @@
       "skill": "used-car-listing-assistant",
       "guide": {
         "en": {
-          "title": "What to get in writing before you sign",
-          "path": "docs/before-you-sign.html"
+          "title": "Selling to a dealer",
+          "path": "docs/before-you-sign.html#selling"
         },
         "ja": {
-          "title": "サインの前に書いてもらうこと",
-          "path": "docs/before-you-sign.ja.html"
+          "title": "店に車を売るとき",
+          "path": "docs/before-you-sign.ja.html#selling"
         }
       },
       "label": {

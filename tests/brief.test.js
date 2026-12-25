@@ -246,17 +246,24 @@ test('all six goals provide a human checklist with or without model references',
     }
   }
 });
-test('who buys or sells finds out what to get in writing, in every text and with the guide', () => {
+test('a goal has the guide that fits, at the right place: what to get in writing, or a car that does not go on', () => {
+  const site = 'https://shoka-jp.github.io/automotive-ai-skills/docs/', own = { buy: 'before-you-sign.html', symptom: 'car-stopped.html', sell: 'before-you-sign.html#selling' };
+  for (const { id: task } of data.workflows) for (const lang of ['en', 'ja']) for (const market of ['Japan', 'unknown', 'other']) {
+    const { guide, question, text, worksheetText } = makeBrief(data, { ...inputs, task, lang, market }, options);
+    // The guide for a car that does not go on has the phone numbers of Japan.
+    const page = task === 'symptom' && market === 'other' ? undefined : own[task]?.replace('.html', lang === 'ja' ? '.ja.html' : '.html');
+    assert.equal(guide?.path, page && 'docs/' + page, `${task} ${lang} ${market}`);
+    for (const output of [question, text, worksheetText]) assert.deepEqual(output.match(/^.*\/docs\/(?:before-you-sign|car-stopped).*$/gm) ?? [], page ? [`${guide.title}: ${site}${page}`] : [], `${task} ${lang} ${market}`);
+  }
+  // Whoever sells a car lands at the part for sellers, and the link says so.
+  assert.deepEqual(Object.values(data.workflows.find(({ id }) => id === 'sell').guide).map(({ title }) => title), ['Selling to a dealer', '店に車を売るとき']);
+});
+test('who buys or sells finds out what to get in writing, in every text', () => {
   const asks = { buy: { en: [/total price/, /is it a contract already\? What does it cost to cancel/, /deposit/, /warranty/, /only spoken/], ja: [/支払総額/, /もう契約ですか？その後にやめると、いくらかかりますか/, /申込金/, /保証/, /口で聞いた約束/] },
     sell: { en: [/Selling to a dealer\?/, /on the phone or online/, /What does it cost to cancel/, /price still go down/, /When is the money paid/, /registers the new owner/], ja: [/店に売るとき/, /電話やネットでも/, /やめるといくらかかりますか/, /減額/, /お金はいつ/, /名義変更/] } };
-  for (const { id: task, guide } of data.workflows) for (const lang of ['en', 'ja']) for (const market of ['Japan', 'other']) {
+  for (const { id: task } of data.workflows) for (const lang of ['en', 'ja']) for (const market of ['Japan', 'other']) {
     const { question, text, worksheetText } = makeBrief(data, { ...inputs, task, lang, market }, options);
-    assert.equal(Boolean(guide), task in asks, task);
-    for (const output of [question, text, worksheetText]) {
-      const line = `\n${guide?.[lang].title}: https://shoka-jp.github.io/automotive-ai-skills/docs/before-you-sign${lang === 'ja' ? '.ja' : ''}.html\n`;
-      assert.equal(output.includes(line), task in asks, `${task} ${lang}`);
-      for (const pattern of asks[task]?.[lang] ?? []) assert.match(output, pattern);
-    }
+    for (const output of [question, text, worksheetText]) for (const pattern of asks[task]?.[lang] ?? []) assert.match(output, pattern);
     // Who writes about a contract gets an AI that leaves the law to the hotline. The checklist is for people, and without a concern there is nothing to say.
     const told = makeBrief(data, { ...inputs, task, lang, market, concern: '30 %' }, options), rule = /(?:do not judge what the law says|法律上どうなるかは判断しないでください).*188/;
     for (const output of [told.question, told.text]) assert.equal(rule.test(output), task in asks, `${task} ${lang}`);

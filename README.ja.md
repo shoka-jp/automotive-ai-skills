@@ -4,6 +4,8 @@
 
 車種を選ぶだけで、中古車を買う前のチェックリストと、ChatGPTやClaudeに貼り付ける質問文ができます。リコールの調べ方と、売主に聞くことも分かります。**無料・会員登録なし。**
 
+**今、車が動かない方：** [電話する順番](./docs/car-stopped.ja.md)
+
 <div class="cta-row">
 <a class="btn btn-primary" href="https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.ja.html">チェックリストを作る&nbsp;→</a>
 <a class="btn btn-ghost" href="https://shoka-jp.github.io/automotive-ai-skills/cars/README.ja.html">車種別のリコールを見る&nbsp;→</a>
@@ -92,6 +94,7 @@
 ## 日本のユーザー向けコンテンツ
 
 - 🚗 [車種別のリコールと購入前の確認点](https://shoka-jp.github.io/automotive-ai-skills/cars/README.ja.html) — 日本仕様の車のリコールなどを1車種1ページで。対象の製造年と、購入前に最初に確かめることも載せています。
+- 🆘 [車が動かなくなったら](./docs/car-stopped.ja.md) — 高速道路や旅行先での故障、バッテリー上がり、雪で動けないときに。電話する順番と、業者が出発する前に聞く4つのこと、請求で困ったときの相談先。印刷して車に入れておけます。
 - ✍️ [サインの前に書いてもらうこと](./docs/before-you-sign.ja.md) — 中古車を買うとき、店に車を売るときに読み上げる質問と、注文書や契約書に入れてもらう一文。困ったときの相談先も載せています。
 - 📗 [日本のユーザー向けガイド](./docs/ja/japan-guide.md) — 米国向け記述の読み替え表、軽自動車・国内中古車市場での使い方、用語対訳
 - ✅ [車検前セルフチェックリスト](./docs/ja/shaken-checklist.md) — 車検（継続検査）前の点検項目と、AIスキルとの組み合わせ方

@@ -21,6 +21,8 @@ This is a reminder, not legal advice. Show a dealer in Japan the [Japanese page]
 7. **When do I get the car, and with which papers?**<br>On paper: “Handover on (date) with registration, warranty and service records”
 8. **Can you write down what you have just promised, too?**<br>On paper: everything that was only spoken, such as “with four winter tires”
 
+<a id="selling"></a>
+
 ## Selling to a dealer
 
 Ask before you say yes, also on the phone or online. On the phone, say “Please send me the terms on paper or by email. I will answer when I have read them”, and hang up.

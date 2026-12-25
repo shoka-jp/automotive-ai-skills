@@ -4,6 +4,8 @@
 
 Buying a used car, or unsure about your own? Choose the car and get a checklist, plus a question to paste into ChatGPT, Claude or another AI. **Free, no account.**
 
+**Car broke down in Japan?** [Whom to call](./docs/car-stopped.md)
+
 <div class="cta-row">
 <a class="btn btn-primary" href="https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html">Make a checklist&nbsp;→</a>
 <a class="btn btn-ghost" href="https://shoka-jp.github.io/automotive-ai-skills/cars/">See recalls by car (Japan)&nbsp;→</a>

@@ -19,6 +19,7 @@ A cheaper total may cover different parts, labor, or follow-up work. This skill 
 - Compare written warranty terms and quote validity without inventing coverage.
 - Draft a short request for diagnostic findings, itemization, and an explicit authorization boundary.
 - Track quote revisions, conditional diagnostic credits, payments already made, remaining balances, and total spend without double-counting.
+- **The bill of a road service is far above its advert** — if the firm threatens the user or does not let them leave, the police come first (110 in Japan). Otherwise keep the bill, everything signed, the name of the firm and a picture of the advert, and sign nothing more. Before paying, ask the consumer office (in Japan the hotline 188) and the insurer; while nobody answers there, it is enough to tell the firm “I will ask for advice and then answer”. Do not say that the user has to pay or need not, do not judge what the law says, and do not call it fraud ([trouble with the bill](https://shoka-jp.github.io/automotive-ai-skills/docs/car-stopped.html#trouble-with-the-bill))
 
 ## Example Prompts
 

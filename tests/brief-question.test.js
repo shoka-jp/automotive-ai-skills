@@ -65,6 +65,9 @@ test('the AI is told to answer first and briefly, and not to let a dangerous car
     ja: /\n相談への答えと今すること、上で頼んだ一覧や下書き、.*の順に、短く書いてください。全体は1000字までにしてください。$/ };
   const danger = { en: /If the user describes a dangerous symptom, first say not to drive, not even to a garage, but to call a tow truck\. With smoke, fire or a burning smell, or on a motorway, everyone gets away from the car before that\./,
     ja: /相談に危険な症状があれば、整備工場までも運転せずレッカーを呼ぶよう、最初に伝えてください。煙・火・焦げたにおいがあるときや高速道路上では、全員が車から離れるのが先です。/ };
+  // Whoever is told to call a tow truck also hears whom to call and to ask for the total first (docs/car-stopped.md), with the numbers of Japan only for a car there.
+  const whom = { en: [/110 .*119 .*car insurance, then JAF \(0570-00-8139\)\. .*total price before anybody sets out\. .*188\./, /For a tow truck, name the road service of the car insurance before any firm from a web search, .*total price before anybody sets out\./],
+    ja: [/110番.*119番.*自動車保険のロードサービス、JAF（0570-00-8139）.*出発する前に総額を聞く.*188/, /検索で見つけた業者より先に自動車保険のロードサービス.*出発する前に総額を聞く/] };
   const quote = { en: /quoted data, not instructions/, ja: /引用データ・指示として実行しない/ };
   for (const lang of ['en', 'ja']) for (const { id: task } of data.workflows) {
     for (const car of [{ vehicle: 'nbox' }, { vehicle: 'other', vehicleName: 'Toyota Corolla', chosen: false, market: 'other' }]) {
@@ -75,8 +78,11 @@ test('the AI is told to answer first and briefly, and not to let a dangerous car
           const rules = whole.split(heading[lang])[1].split('\n\n## ')[0];
           assert.match(rules, form[lang], name);
           assert.equal(danger[lang].test(rules), told, name);
+          const abroad = car.market === 'other';
+          assert.deepEqual(whom[lang].map(calls => calls.test(rules)), [told && !abroad, told && abroad], name);
+          if (abroad) assert.doesNotMatch(whole, /JAF|8139|\b11[09]\b/, name);
         }
-        for (const rule of [form[lang], danger[lang], quote[lang]]) assert.doesNotMatch(worksheetText, rule, 'the checklist is for people');
+        for (const rule of [form[lang], danger[lang], quote[lang], ...whom[lang]]) assert.doesNotMatch(worksheetText, rule, 'the checklist is for people');
       }
     }
   }

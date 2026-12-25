@@ -4,6 +4,8 @@
 
 20 habilidades en español para consultar a ChatGPT, Claude u otra IA sobre tu coche: averías, mantenimiento, presupuestos de reparación o la compra de un coche usado. **Gratis y sin registro.**
 
+**¿El coche se te ha averiado en Japón?** [A quién llamar (en inglés)](./docs/car-stopped.md)
+
 <div class="cta-row">
 <a class="btn btn-primary" href="#habilidades-20">Elegir una habilidad&nbsp;→</a>
 <a class="btn btn-ghost" href="https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html">Crear una lista de comprobación (en inglés)&nbsp;→</a>
