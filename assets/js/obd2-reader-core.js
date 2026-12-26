@@ -22,9 +22,10 @@ function live({ sections }, name) {
   return typeof value === 'number' ? value : undefined;
 }
 
-const moved = (speed, t) => (speed > 0 ? fill(t.moving, { NUMBER: speed }) : '');
+/** `us`: in miles per hour, as the report beside it. A car that moves is never at nought. */
+const moved = (speed, t, us) => (speed > 0 ? fill(us ? t.moving_us : t.moving, { NUMBER: us ? Math.max(1, Math.round(speed / 1.609344)) : speed }) : '');
 /** Whoever reads the car while driving has to see this before anything else. */
-export const movingText = (report, t) => moved(live(report, 'vehicle_speed'), t);
+export const movingText = (report, t, us = false) => moved(live(report, 'vehicle_speed'), t, us);
 /** The same for a check. Its result says how many values were read, but not which speed: that stands in the recording, behind the request 010D. */
 export const movingIn = (lines, t) => moved(Math.max(...lines.flatMap((line, i) => (/ > 010D/.test(lines[i - 1]) ? [...line.matchAll(/41 ?0D ?([\dA-F]{2})/gi)].map(([, speed]) => parseInt(speed, 16)) : []))), t);
 

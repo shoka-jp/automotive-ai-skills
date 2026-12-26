@@ -165,6 +165,8 @@ en:
   save: Save as a file
   pass_text: This holds the date, the three statements above and the whole report, without the question for an AI.
   another: Read another practice car
+  units_us: Show US units (°F, mph, miles, psi)
+  units_metric: Show metric units (°C, km/h, km, kPa)
   again: Read again
   show: Show it
   delete_it: Delete it
@@ -233,6 +235,9 @@ en:
     kept: The result of your car (TIME) is still in this tab.
     deleted: The result is deleted.
     moving: The car was moving (NUMBER km/h). Do not read while you drive. Use this only when parked.
+    moving_us: The car was moving (NUMBER mph). Do not read while you drive. Use this only when parked.
+    units_now_us: The values are now in °F, mph, miles and psi.
+    units_now_metric: The values are now in °C, km/h, km and kPa.
     fits: Did your dashboard show the same during the reading?
     engine_runs: The engine runs at about NUMBER rpm.
     engine_off: The engine is off.
@@ -438,6 +443,8 @@ ja:
   save: ファイルに保存
   pass_text: 日時、上の3つの文、レポートの全文が入ります。AIへの質問は入りません。
   another: 別の練習用の車で試す
+  units_us: 米国の単位で表示（°F・mph・マイル・psi）
+  units_metric: メートル法で表示（°C・km/h・km・kPa）
   again: もう一度読み取る
   show: 見る
   delete_it: 消す
@@ -483,6 +490,9 @@ ja:
     kept: あなたの車の結果（TIME）が、このタブに残っています。
     deleted: 結果を消しました。
     moving: 読み取りのとき、車が動いていました（時速NUMBER km）。走りながら使わないでください。必ず車を止めてから使ってください。
+    moving_us: 読み取りのとき、車が動いていました（時速NUMBERマイル）。走りながら使わないでください。必ず車を止めてから使ってください。
+    units_now_us: 値を°F・mph・マイル・psiで表示しています。
+    units_now_metric: 値を°C・km/h・km・kPaで表示しています。
     fits: 読み取りのとき、メーターの表示も同じでしたか。
     engine_runs: エンジン回転数は、約NUMBER rpmです。
     engine_off: エンジンは、止まっています。

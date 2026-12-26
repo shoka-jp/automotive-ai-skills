@@ -15,6 +15,7 @@ const texts = {
   en: { mark: 'Practice data. This is not your car.', short: 'Practice', start: 'Read a practice car', another: 'Read another practice car', copy: 'Copy the text to ask an AI',
     unseen: 'It has not looked at brakes, airbags, tires or steering.', proof: 'No code does not mean no fault.', gap: 'The connection broke. Only 3 of 5 parts were read; the others are not “all right”.',
     simulated: '> **Simulated data.** No real car was connected;', unread: 'Not read',
+    us: 'Show US units (°F, mph, miles, psi)', metric: 'Show metric units (°C, km/h, km, kPa)', nowUs: 'The values are now in °F, mph, miles and psi.', nowMetric: 'The values are now in °C, km/h, km and kPa.',
     steps: ['1 of 5: trouble codes', '2 of 5: codes that stay after clearing', '3 of 5: the moment the code was stored', "4 of 5: values right now", "5 of 5: the car's own self-tests"] },
   ja: { mark: '練習用のデータです。あなたの車ではありません。', short: '練習用', start: '練習用の車で試す', another: '別の練習用の車で試す', copy: 'AIに聞く文章をコピー',
     unseen: 'ブレーキ、エアバッグ、タイヤ、ハンドルは見ていません。', proof: 'コードがなくても、故障がないとは言えません。', gap: '途中で接続が切れました。5つのうち3つしか読めていません。読めなかった所は「異常なし」ではありません。',
@@ -106,6 +107,30 @@ try {
       const title = await page.title();
       await press(page, '#print');
       assert.deepEqual([await page.evaluate(() => printed), await page.title()], [[name.replace('.txt', ''), 0], title]);
+      // Readers in the United States get °F and miles with one button, on the screen and in what they copy, save or send. The Japanese page
+      // has no such button. What was unfolded stays so, and the choice holds for the next car, but is kept nowhere.
+      const metricUnits = /°C|km\/h|\d ?km\b|kPa/, onScreen = () => page.locator('#report').textContent();
+      if (lang === 'ja') assert.equal(await page.locator('#units').count(), 0);
+      else {
+        const open = await cards.evaluateAll(list => list.map(card => card.open));
+        assert.ok(metricUnits.test(copied) && metricUnits.test(await onScreen()) && !/°F|mph/.test(copied));
+        await press(page, page.getByRole('button', { name: t.us, exact: true }));
+        const inUs = await page.locator('#copied').inputValue();
+        for (const text of [inUs, await onScreen()]) assert.ok(/\d°F/.test(text) && /\d mph/.test(text) && !metricUnits.test(text), text.slice(0, 400));
+        assert.ok(inUs.startsWith(`${t.mark}\n\n`) && inUs.includes('P0420') && inUs.split('\n').length === copied.split('\n').length, 'only the values change');
+        assert.deepEqual(await cards.evaluateAll(list => list.map(card => card.open)), open);
+        assert.deepEqual([await page.locator('#status').textContent(), await page.locator('#copy-status').textContent(), await page.locator('#pass-status').textContent()], [t.nowUs, '', '']);
+        assert.deepEqual([await focused(page), await page.locator('#units-switch').textContent()], ['units-switch', t.metric]);
+        assert.deepEqual(await small(page), []);
+        assert.ok(await fits(page));
+        const savingUs = page.waitForEvent('download');
+        await press(page, '#save');
+        const savedUs = (await readFile(await (await savingUs).path())).toString('utf8');
+        assert.ok(/\d mph/.test(savedUs) && !metricUnits.test(savedUs) && savedUs.startsWith(`\ufeff${t.mark}\r\n`), 'the file has the units of the screen');
+        await press(page, page.getByRole('button', { name: t.metric, exact: true }));
+        assert.deepEqual([await page.locator('#copied').inputValue(), await page.locator('#status').textContent()], [copied, t.nowMetric]);
+        await press(page, page.getByRole('button', { name: t.us, exact: true }));
+      }
       // Another car: nothing of the one before is left.
       for (const { id, name, lit, learn } of cars) {
         await press(page, page.getByRole('button', { name: t.another, exact: true }));
@@ -124,6 +149,7 @@ try {
         assert.equal((await page.locator('#copied').inputValue()).includes('P0420'), ['catalyst', 'cleared'].includes(id), id);
         assert.equal(page.url(), `${address(lang)}#${id}`, 'the address holds no code of the car');
         assert.ok(await fits(page), id);
+        if (lang === 'en') assert.ok(/\d°F/.test(await onScreen()) && !metricUnits.test(await page.locator('#copied').inputValue()) && await page.locator('#units-switch').textContent() === t.metric, `${id}: still in US units`);
       }
       assert.deepEqual(asked.filter(url => !url.startsWith(base)), [], 'no other host is asked');
       assert.deepEqual(await page.evaluate(() => [localStorage.length, sessionStorage.length, document.cookie]), [0, 0, '']);
