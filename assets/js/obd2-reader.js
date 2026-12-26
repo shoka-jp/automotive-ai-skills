@@ -19,6 +19,9 @@ let turn = 0; // the latest choice counts: whoever goes back while a car is bein
 let chosen; // the button that began the reading, to come back to it
 let pass; // what can be sent, saved or printed: { title, text, name }
 let checked; // what the last check has found, for the form and for a file: { found, table, record, name }
+// Metric, as the car says it, or "imperial" after the button below a result (English page only). It holds for this visit and is kept nowhere.
+let system = 'metric';
+let drawn; // the result on the screen, to write its values once more in the other units: { report, name, practice }
 // When somebody has answered that nothing is dangerous. The answer holds until the car has been read, for another try after a failure, and not
 // for long: whoever comes back after a drive, or has pressed the wrong button, is asked again.
 let safe = -Infinity;
@@ -102,12 +105,14 @@ const line = (node, { main, more }) => node.replaceChildren(make('strong', {}, m
 
 /** The result of a reading. The report says itself whether it is from a practice car; then the mark stands on everything that comes from it, and `learn` says what it shows. */
 function result(report, name, learn = '') {
-  const practice = Boolean(report.simulated), mark = practice ? $('mark').textContent : '', moving = say.movingText(report, t);
-  const text = obd.renderReport(report, lang), gap = say.gapText(report, obd.partsOf(report), t), said = say.plainWords(report, t);
+  const practice = Boolean(report.simulated), moving = say.movingText(report, t);
+  const gap = say.gapText(report, obd.partsOf(report), t), said = say.plainWords(report, t);
   const fits = !moving && say.fitsText(report, t);
   clear();
+  drawn = { report, name, practice };
   $('result-car').textContent = name;
-  for (const [id, box, words] of [['moving', 'moving', moving], ['gap', 'lacks', gap]]) { $(box).hidden = !words; $(id).textContent = words; }
+  $('lacks').hidden = !gap;
+  $('gap').textContent = gap;
   $('why').hidden = practice; // there is no adapter that could be the reason
   $('mark').hidden = $('another').hidden = !practice;
   $('now').hidden = $('own-actions').hidden = practice;
@@ -119,16 +124,34 @@ function result(report, name, learn = '') {
   all('#said p').forEach((node, i) => line(node, said.three[i]));
   $('learn').hidden = !learn;
   $('learn').querySelector('span').textContent = learn;
-  $('report').replaceChildren(...cards(text, mark));
-  $('copied').value = say.textForAI(text, t, { mark, gap });
   $('copy-see').open = false;
-  const at = Date.parse(report.started_at), first = practice ? [mark, name] : [say.fill(t.pass_title, { TIME: new Date(at).toLocaleString(lang, { dateStyle: 'long', timeStyle: 'short' }) })];
-  pass = { title: first[0], text: say.textToPass(text, t, { first, gap, three: said.three, address: $('page-address').textContent }), name: say.fileName(practice ? 'reading-practice' : 'reading', at) };
+  values();
   // Whoever has a phone that can send does not look for a file. At a computer, somebody attaches it to a mail.
   $('share').hidden = !navigator.share || !navigator.canShare?.({ title: pass.title, text: pass.text });
   $('save').hidden = !$('share').hidden && matchMedia('(pointer: coarse)').matches;
-  $('status').textContent = moving;
+  $('status').textContent = $('moving').textContent;
   show('result', 'result-title');
+}
+/** Everything of the result that holds a value with a unit: the speed of a car that moved, the report, and the texts to copy and to pass on. */
+function values() {
+  const { report, name, practice } = drawn, us = system === 'imperial', mark = practice ? $('mark').textContent : '';
+  const text = obd.renderReport(report, lang, system), gap = $('gap').textContent, moving = say.movingText(report, t, us);
+  $('moving').hidden = !moving;
+  $('moving').textContent = moving;
+  $('report').replaceChildren(...cards(text, mark));
+  $('copied').value = say.textForAI(text, t, { mark, gap });
+  const at = Date.parse(report.started_at), first = practice ? [mark, name] : [say.fill(t.pass_title, { TIME: new Date(at).toLocaleString(lang, { dateStyle: 'long', timeStyle: 'short' }) })];
+  pass = { title: first[0], text: say.textToPass(text, t, { first, gap, three: say.plainWords(report, t).three, address: $('page-address').textContent }), name: say.fileName(practice ? 'reading-practice' : 'reading', at) };
+  if ($('units-switch')) $('units-switch').textContent = $('units-switch').dataset[us ? 'metric' : 'us'];
+}
+/** The same result in the other units. What was unfolded stays so, and the button keeps its place under the finger. */
+function otherUnits() {
+  const open = all('#report details').map(part => part.open);
+  system = system === 'imperial' ? 'metric' : 'imperial';
+  values();
+  all('#report details').forEach((part, i) => { part.open = open[i]; });
+  for (const id of ['copy-status', 'pass-status']) $(id).replaceChildren(); // what was copied or saved before had the other units
+  $('status').textContent = system === 'imperial' ? t.units_now_us : t.units_now_metric;
 }
 
 /** A new reading begins, of a "practice" car or somebody's "own", or a "check": the one before is over, whatever happens now. */
@@ -456,6 +479,7 @@ try {
     }
   });
   on('print', () => print());
+  if ($('units-switch')) on('units-switch', otherUnits);
   on('save', () => save(`${pass.name}.txt`, say.forFile(pass.text), 'pass-status'));
   on('record-save', () => save(checked.name, checked.record, 'record-status'));
   addEventListener('popstate', follow);

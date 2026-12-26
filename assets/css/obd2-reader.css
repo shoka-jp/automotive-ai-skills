@@ -138,6 +138,7 @@
 #another, #own-actions { margin-top: 0.4rem; }
 #own-actions { display: grid; justify-items: start; gap: 0.6rem; width: 100%; }
 .reader #learn { margin-top: 1.4rem; font-size: 0.9375rem; line-height: 1.6; }
+.reader #units { margin: 1.1rem 0 0; }
 #verdict-text { padding: 0.8rem 1rem; border: 2px solid var(--rule-strong); background: var(--paper-raised); box-shadow: 4px 4px 0 var(--shadow); }
 #verdict-text strong { display: block; margin-bottom: 0.4rem; font-size: 1.0625rem; line-height: 1.5; }
 #other { margin-top: 0.6rem; }
@@ -174,7 +175,7 @@
 @media (max-width: 18em) { .said li, .cars button { grid-template-columns: minmax(0, 1fr); } .go .sign { display: none; } .doc.reader :is(th, td) { padding: 0.45rem 0.2rem; } .part { padding: 0 0.6rem; } .doc.reader #sent :is(th, td) { min-width: 0; } }
 @media (forced-colors: active) { .mark { background: none; } .lamp.lit svg { filter: none; } }
 @media print {
-  #reading, #now, #moving, .actions, .reader .foot { display: none; }
+  #reading, #now, #moving, #units, .actions, .reader .foot { display: none; }
   .address { display: block; font-size: 0.8rem; }
   .doc.reader h1 { margin: 0; padding: 0; border: 0; font-size: 1.1rem; }
   .reader section { margin-top: 0.6rem; }

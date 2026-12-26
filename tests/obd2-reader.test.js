@@ -150,6 +150,19 @@ test('a real car: "do not drive" comes first, and the owner can compare it with 
   const say = (what, report) => langs.map(lang => what(report, words[lang].script));
   assert.deepEqual(say(movingText, withValues('healthy', { vehicle_speed: 32 })), ['The car was moving (32 km/h). Do not read while you drive. Use this only when parked.', '読み取りのとき、車が動いていました（時速32 km）。走りながら使わないでください。必ず車を止めてから使ってください。']);
   for (const vehicle_speed of [0, undefined]) assert.deepEqual(say(movingText, withValues('healthy', { vehicle_speed })), ['', '']);
+  // In US units, the speed is in miles per hour, like the report below it. A car that crawls is not at nought.
+  const us = vehicle_speed => langs.map(lang => movingText(withValues('healthy', { vehicle_speed }), words[lang].script, true));
+  assert.deepEqual(us(32), ['The car was moving (20 mph). Do not read while you drive. Use this only when parked.', '読み取りのとき、車が動いていました（時速20マイル）。走りながら使わないでください。必ず車を止めてから使ってください。']);
+  assert.match(us(1)[0], /\(1 mph\)/);
+  for (const vehicle_speed of [0, undefined]) assert.deepEqual(us(vehicle_speed), ['', '']);
+  // The report of obd2-mcp in US units has no metric value left, for the button of the English page. The three statements have no unit.
+  for (const id of MOCK_SCENARIOS) {
+    const [metric, imperial] = [undefined, 'imperial'].map(system => renderReport(readings[id], 'en', system));
+    assert.match(metric, /°C/, id);
+    assert.match(imperial, /°F/, id);
+    assert.doesNotMatch(imperial, /°C|km\/h|\d ?km\b|kPa/, id);
+    assert.equal(imperial.split('\n').length, metric.split('\n').length, `${id}: the same lines`);
+  }
   const fits = report => say(fitsText, report).map(text => text && `${text.main} ${text.more}`);
   assert.deepEqual(fits(withValues('catalyst', { rpm: 763 })), ['Did your dashboard show the same during the reading? The check-engine light is on. The engine runs at about 750 rpm. If not, the adapter may be in another car. Then do not use this result.',
     '読み取りのとき、メーターの表示も同じでしたか。 エンジン警告灯は、ついています。エンジン回転数は、約750 rpmです。違っていたら、別の車に挿してあるアダプタにつながったのかもしれません。この結果は使わないでください。']);
