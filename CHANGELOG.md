@@ -13,6 +13,10 @@ invalidates existing links or skill usage patterns.
 
 - Page that reads a car, English: a button below a result shows the values in US units (°F, mph, miles, psi) and back in metric ones. It changes the report on the screen, the text to copy for an AI, what is sent, saved or printed, and the speed in the warning for a car that was moving. The page starts in metric units, as the car reports them, and the choice holds until the page is loaded again: it is kept nowhere. The Japanese page has no such button. Tried with the practice cars only.
 
+### Changed
+
+- obd2-mcp v0.11.0 is out: the car-free demo command (English, Japanese and Spanish) uses it, and the page that reads a car names this version in its report. The code with which the page reads a car is the same as before.
+
 ### Fixed
 
 - Page that reads a car: after a reading, and when no adapter was chosen, the link to tell us how it went led to the form for feedback on this project. That one asks neither for the adapter nor for the car. The link now leads to obd2-mcp's form for real adapters and cars. After a reading, the result, the version, the system and browser, the kind of connection if known and, with a cable, the number of its USB chip are filled in, and the page shows them. Where nothing was read, only the version and “In the browser” are.

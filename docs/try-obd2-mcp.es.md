@@ -21,7 +21,7 @@ Automotive AI Skills aporta marcos de prompts. obd2-mcp aporta herramientas que 
 Usa Node.js 22 o 24. Ejecuta directamente el paquete publicado, sin Git ni compilación:
 
 ```bash
-npm exec --yes --package=https://github.com/shoka-jp/obd2-mcp/releases/download/v0.10.0/obd2-mcp-0.10.0.tgz -- obd2-mcp --demo
+npm exec --yes --package=https://github.com/shoka-jp/obd2-mcp/releases/download/v0.11.0/obd2-mcp-0.11.0.tgz -- obd2-mcp --demo
 ```
 
 Añade `--summary` para obtener un resumen breve (en inglés), o `--summary --lang ja` para verlo en japonés. Añade `--scenario cleared` para ver un coche cuyos códigos se borraron hace poco, como al revisar un coche de segunda mano. Para compilar desde el código fuente:
