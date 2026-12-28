@@ -1148,15 +1148,15 @@ try {
       look: ({ length }) => (length > 6 ? 'look for the numbers of the notices below.' : `look for ${length > 1 ? 'these numbers' : 'this number'}: `), joiner: ', ', differ: 'Not every number concerns every car.',
       says: ['DONE means this repair is done.', 'A repair before April 2026 may not show DONE; then the record counts.',
         'The repair is free in Japan (some cars are not affected).', 'リコールなどの作業記録を見せてください'],
-      delays: { over_two_weeks: 'It can take two weeks or more to appear.', about_two_weeks: 'It can take about two weeks to appear.', month_end: 'The page knows the repairs up to the end of last month.' },
-      until: 'Until recall NUMBERS is done:' },
+      delays: { over_two_weeks: 'It can take two weeks or more to appear.', about_two_weeks: 'It can take about two weeks to appear.' },
+      until: 'Until recall NUMBERS is done or ruled out:' },
     ja: { name: 'この車のリコールを調べる', steps: [/車台番号/, /メーカーの検索/, /作業記録でも同じ番号/, /済んだと確かめられない番号があれば、MAKERの販売店/],
       phone: '電話で調べる場合：', answer: '結果の読み方 →', say: [],
       look: ({ length }) => (length > 6 ? '下のリコールなどの番号を探します。' : 'この番号を探します：'), joiner: '・', differ: '車によって、関係のない番号もあります。',
       says: ['「DONE」は、その修理が済んだという意味です。', '2026年4月より前の修理は「DONE」と出ないことがあり、そのときは記録が頼りです。',
         '修理は無料です（対象外の車もあります）。', 'リコールなどの作業記録を見せてください'],
-      delays: { over_two_weeks: '出るまで2週間以上かかることがあります。', about_two_weeks: '出るまで約2週間かかることがあります。', month_end: '先月末までの修理が反映されています。' },
-      until: 'リコール NUMBERS の修理が済むまで：' },
+      delays: { over_two_weeks: '出るまで2週間以上かかることがあります。', about_two_weeks: '出るまで約2週間かかることがあります。' },
+      until: 'リコール NUMBERS の修理が済むか、対象外と分かるまで：' },
   };
   // Both lists are Markdown, so that GitHub shows them (car_list in scripts/build_car_pages.py), with the whole address of each page. They
   // look like the one of the landing page (_includes/cars.html): the same cars in the same boxes, next to each other if there is room.
@@ -1203,12 +1203,13 @@ try {
       // The cards leave out what the box says for every notice (IN_THE_BOX in scripts/build_car_pages.py), so every box has to say it.
       const [said] = await text(box), { delay, done: word, done_en: english, unsaid } = makers[maker.en], done = lang === 'en' && english ? `“${english}”` : word; // the word on the linked page
       // Where the maker does not tell how a finished repair looks in its lookup, the box says that instead of the two sentences about the word.
-      const says = unsaid ? [data.recall_lookups.texts[lang].unsaid, ...words.says.slice(2)] : words.says;
+      // One that has neither recalls nor repairs of this month says so, because a new recall is missing there.
+      const says = [...(unsaid ? [data.recall_lookups.texts[lang].unsaid, ...words.says.slice(2)] : words.says), ...(delay === 'month_end' ? [data.recall_lookups.texts[lang].month_end] : [])];
       for (const sentence of [words.look(numbers), ...says]) assert.ok(said.includes(sentence.replace('DONE', done)), `${link}: the box does not say “${sentence}”`);
       // The numbers stand on a line of their own, so that one can compare them with the answer of the lookup.
       assert.deepEqual(await text(steps.nth(1).locator('.car-numbers')), numbers.length > 6 ? [] : [numbers.join(words.joiner)], link);
       assert.equal(said.includes(words.differ), differ, `${link}: not every number is for every code and year`);
-      assert.deepEqual(Object.keys(words.delays).filter(key => said.includes(words.delays[key])), delay ? [delay] : [], `${link}: how long ${done} can take, as far as the maker says it`);
+      assert.deepEqual(Object.keys(words.delays).filter(key => said.includes(words.delays[key])), delay in words.delays ? [delay] : [], `${link}: how long ${done} can take, as far as the maker says it`);
       // The second step has the link and phone number of the brief (_includes/recall-lookup.html and recallLookup() in brief-core.js).
       const { links: [lookup], phone } = makeBrief(data, { vehicle, market: 'Japan', task: 'buy', lang }).lookup;
       const second = await steps.nth(1).locator('a:not([href="#notices"])').evaluateAll(list => list.map(a => [a.textContent.replace(/\s+/g, ' ').trim(), a.getAttribute('href')]));
@@ -1218,17 +1219,18 @@ try {
       assert.deepEqual([await steps.nth(1).locator('a[href="#notices"]').count(), await page.locator('h2#notices').count()], [numbers.length > 6 ? 1 : 0, 1], link);
       assert.equal(second.at(-1)[0], words.answer);
       assert.match(second.at(-1)[1], new RegExp(`/docs/recall-lookups${lang === 'ja' ? '\\.ja' : ''}\\.html#`), 'what an answer means stands on one page only');
-      const button = await steps.nth(1).locator('.car-button').boundingBox();
-      assert.ok(button.y + button.height <= 844, `${link}: the lookup is on the first screen of a phone`);
+      const button = await steps.nth(1).locator('.car-button').boundingBox(), { signs, urgent = [] } = carPages.cars[vehicle];
+      // Advice that holds until the repair stands above it and takes its place, with a wide font also a few lines more.
+      assert.ok(button.y + button.height <= (urgent.length ? 844 * 1.25 : 844), `${link}: the lookup is on the first screen of a phone`);
       // For an owner whose car behaves strangely, one line leads to the signs. On a small phone it stands there together with the first step.
       await page.setViewportSize({ width: 360, height: 640 });
-      const { signs, urgent = [] } = carPages.cars[vehicle], strange = page.locator('.car-strange a[href="#signs"]');
+      const strange = page.locator('.car-strange a[href="#signs"]');
       assert.equal(await strange.count(), signs.length ? 1 : 0, link);
       // What has to be done until the repair, such as parking outdoors, comes before everything else, and then the first step can stand further down.
       const until = page.locator('h1 + .car-urgent');
       assert.deepEqual(await text(page.locator('.car-urgent')), urgent.map(own => `${words.until.replace('NUMBERS', own.numbers.join(words.joiner))} ${own[lang]}`), link);
       assert.equal(await until.count(), urgent.length ? 1 : 0, link);
-      for (const node of urgent.length ? [until, strange] : [strange, box.locator('h2'), steps.first().locator('strong').first()]) if (await node.count()) {
+      for (const node of urgent.length ? [until] : [strange, box.locator('h2'), steps.first().locator('strong').first()]) if (await node.count()) {
         const { y, height } = await node.boundingBox();
         assert.ok(y + height <= 640, `${link}: “${await node.textContent()}” ends at ${y + height} px`);
       }

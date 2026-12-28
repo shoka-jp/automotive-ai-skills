@@ -5591,14 +5591,14 @@
           "Has the owner checked this vehicle directly with the manufacturer using the VIN or chassis number privately? Record the source and check date, not the full identifier here.",
           "Is the notice a recall, an improvement measure (改善対策 in Japan), a service campaign or a warranty extension? Does the record describe an interim step or the final remedy?",
           "What vehicle-specific official result or repair record supports completion? Keep missing, conflicting or unavailable results marked as unverified.",
-          "For a car sold in Japan, does the maker's lookup say 実施済 (done) beside each notice? Some importers' lookups list only what is still open. For repairs since 2026-04-01 this word usually replaces the mark on the car. A recall repaired up to 2020-10-31 also left a sticker with its number, usually near the striker of the driver's door."
+          "For a car sold in Japan, does the maker's lookup say 実施済 (done) beside each notice? Some importers' lookups list only what is still open. For repairs since 2026-04-01 this word usually replaces the mark on the car; some importers still use a sticker. A recall repaired up to 2020-10-31 also left a sticker with its number, usually near the striker of the driver's door."
         ],
         "ja": [
           "どこで売られた車で、正確な仕様と製作日は何ですか？この車を扱うメーカーの公式の問い合わせ先はどこですか？",
           "所有者が、VIN・車台番号をメーカーの公式の検索に直接入力して確認しましたか？ここには番号を書かず、問い合わせ先と確認日を記録してください。",
           "届出はリコール・改善対策・サービスキャンペーン・保証延長のどれですか？記録は暫定措置と最終対策のどちらを示しますか？",
           "この車両の修理が済んだことを裏付ける、公式の検索の結果や作業記録はありますか？記録がない、食い違う、確かめられない場合は、未確認として残してください。",
-          "日本で販売された車なら、メーカーの検索で、届出ごとに「実施済」と出ますか？輸入車には、未実施の修理だけが出る検索もあります。2026年4月1日以降の修理は、原則として車の印ではなくこの表示で分かります。2020年10月31日までのリコールの修理では、届出番号の入ったステッカーも貼られました（代表的な位置は、運転席ドアの開口部にある金具の近く）。"
+          "日本で販売された車なら、メーカーの検索で、届出ごとに「実施済」と出ますか？輸入車には、未実施の修理だけが出る検索もあります。2026年4月1日以降の修理は、原則として車の印ではなくこの表示で分かります（輸入車では、ステッカーが貼られることもあります）。2020年10月31日までのリコールの修理では、届出番号の入ったステッカーも貼られました（代表的な位置は、運転席ドアの開口部にある金具の近く）。"
         ]
       }
     },
@@ -5715,6 +5715,7 @@
         "kinds": "It covers recalls and improvement measures, and service campaigns since YEAR.",
         "done": "Look at each notice on its own: DONE means that the maker has this one repair on record as done.",
         "open_only": "It lists only repairs that are still open.",
+        "month_end": "The page has recalls and repairs only up to the end of last month. A newer recall is missing there: ask by phone or at a dealer.",
         "unsaid": "The page does not say how it shows a finished repair. If a notice appears, ask a dealer whether the repair is done on this car.",
         "some_open_only": "The lookups of some importers list only repairs that are still open.",
         "nothing": "With a typing error in the number, the page can show another car or nothing. Old notices can be missing too, so nothing found is no proof that there is no recall.",
@@ -5731,6 +5732,7 @@
         "kinds": "リコール・改善対策と、YEAR年以降のサービスキャンペーンが分かります。",
         "done": "メーカーが国に出した届出ごとに見てください。「DONE」は、その届出の修理が済んだというメーカーの記録です。",
         "open_only": "まだ終わっていない修理だけが出ます。",
+        "month_end": "リコールも修理も、先月末までの分しか載っていません。それより新しいリコールは、電話か販売店で確かめてください。",
         "unsaid": "終わった修理がどう表示されるかは、ページに書かれていません。メーカーが国に出した届出が出てきたら、この車で修理が済んでいるかを、販売店に確かめてください。",
         "some_open_only": "輸入車では、まだ終わっていない修理だけが出る検索もあります。",
         "nothing": "番号を打ち間違えると、別の車の結果が出たり、何も出なかったりすることがあります。古い届出も出ないことがあるので、何も出なくてもリコールがない証明にはなりません。",
@@ -6045,9 +6047,7 @@
         "unsaid": true,
         "delay": "month_end",
         "phone": "0120-300-813",
-        "sources": [
-          "https://www.mlit.go.jp/report/press/content/002051368.pdf"
-        ],
+        "sources": [],
         "checked": "2026-12-28"
       },
       "Fiat": {
@@ -6059,9 +6059,7 @@
         "unsaid": true,
         "delay": "month_end",
         "phone": "0120-404-053",
-        "sources": [
-          "https://www.mlit.go.jp/report/press/content/002051368.pdf"
-        ],
+        "sources": [],
         "checked": "2026-12-28"
       },
       "Abarth": {
@@ -6073,16 +6071,18 @@
         "unsaid": true,
         "delay": "month_end",
         "phone": "0120-130-595",
-        "sources": [
-          "https://www.mlit.go.jp/report/press/content/002051368.pdf"
-        ],
+        "sources": [],
         "checked": "2026-12-28"
       },
       "Alfa Romeo": {
         "ja": "アルファロメオ",
         "also": [
           "アルファ ロメオ",
+          "アルファ",
           "Alfa"
+        ],
+        "not": [
+          "ード"
         ],
         "url": "https://fcagroup.recallinfo.net/Rinfo/search/index.php",
         "recalls": "2000-01",
@@ -6091,9 +6091,7 @@
         "unsaid": true,
         "delay": "month_end",
         "phone": "0120-779-159",
-        "sources": [
-          "https://www.mlit.go.jp/report/press/content/002051368.pdf"
-        ],
+        "sources": [],
         "checked": "2026-12-28"
       }
     }
@@ -9293,8 +9291,6 @@
       ],
       "source_urls": [
         "https://www.mlit.go.jp/report/press/content/002051368.pdf",
-        "https://www.mlit.go.jp/report/press/content/002051369.pdf",
-        "https://www.nhtsa.gov/press-releases/urgent-park-outside-warning-issued-1-million-jeeps",
         "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V363-5757.pdf"
       ],
       "last_verified": "2026-12-28",
@@ -9309,6 +9305,7 @@
           "issue": "The car can catch fire, even while it is parked and switched off. The power steering has an electric pump, and on some cars the connector that brings it the current was not joined properly at the factory. Then the electrical resistance in the connector rises, and the connector and the parts around it can overheat. The Japanese notice names a fire as the worst case. That it can also start in a parked car is the warning of the US safety authority, for the same fault on cars sold there.",
           "checks": [
             "Enter the chassis number in Jeep's recall lookup and look for recall 外-4285. Until the recall is done, park the car outdoors, away from buildings and other vehicles, as the US authority advises. If you are buying, have it done before you take the car.",
+            "The lookup has the state of the end of last month. So this recall, filed on 2026-12-23, may not appear there before January 2027. Until then, ask a Jeep dealer or call 0120-712-812.",
             "The lookup's page does not say how it shows a finished repair, but the car does: it gets a sticker for this recall near the striker of the driver's door, the metal loop in the door opening that the lock grips. Ask for the dealer record as well. It tells whether the connection was only checked, or the pump and the harness were replaced.",
             "Go by the chassis number and the import date. The model year and the year of first registration can differ from it.",
             "If the car was imported privately, Stellantis Japan's lookup does not know it. For a car built for the US, look for recall 26V363 with the VIN in the [lookup of the US authority](https://www.nhtsa.gov/recalls)."
@@ -9318,10 +9315,11 @@
         "ja": {
           "title": "ジープ ラングラー JL・グラディエーター JT（2020〜2025年輸入） — パワーステアリングポンプのリコール（コネクターの過熱による火災のおそれ）",
           "path": "data/known-issues/jeep-wrangler-jl-gladiator-power-steering-pump.ja.html",
-          "scope": "- **車種:** リコール外-4285（2026年12月23日届出）の対象は20,522台です。ラングラー アンリミテッド（4ドア）は、3BA-JL20L（12,437台）・3BA-JL36L（4,709台）・7BA-JL36L（584台）・3LA-JL20L（581台）・7BA-JL20L（400台）。ラングラー（2ドア）は、3BA-JL36S（464台）・7BA-JL36S（338台）・7BA-JL20S（100台）。グラディエーターは7BF-JT36（909台）です。アメリカのリコール26V363は、2021〜2025年モデルのラングラーとグラディエーター1,076,999台が対象です。\n- **エンジン/部位:** パワーステアリングの電動油圧ポンプと、その電源ハーネスをつなぐコネクター。\n- **生産時期:** 届出にあるのは製造日ではなく輸入日で、全体では2020年11月7日〜2025年3月24日です。JL20Lは2020年11月7日〜2025年3月24日、JL36Lは2020年11月7日〜2023年12月4日、JL36Sは2020年11月7日〜2023年7月24日、JL20Sは2024年8月11日〜2024年12月16日、JT36は2021年2月18日〜2024年3月4日。アメリカの対象車は、2020年6月24日〜2024年12月2日に作られています。車台番号の範囲には、対象でない車も含まれることがあります。\n- **仕向け:** 日本。同じ世代のラングラーでも、ABA-JL20LとABA-JL36Lの行はありません。旧型のラングラーJKの行もありません。個人などが並行輸入した車は、その車が作られた国のリコールの対象になることがあります。",
+          "scope": "- **車種:** リコール外-4285（2026年12月23日届出）の対象は20,522台です。ラングラー アンリミテッド（4ドア）は、3BA-JL20L（12,437台）・3BA-JL36L（4,709台）・7BA-JL36L（584台）・3LA-JL20L（581台）・7BA-JL20L（400台）。ラングラー（2ドア）は、3BA-JL36S（464台）・7BA-JL36S（338台）・7BA-JL20S（100台）。グラディエーターは7BF-JT36（909台）です。アメリカのリコール26V363は、2021〜2025年モデルのラングラーとグラディエーター1,076,999台が対象です。\n- **エンジン/部位:** パワーステアリングの電動油圧ポンプと、その電源ハーネスをつなぐコネクター。\n- **生産時期:** 届出にあるのは製造日ではなく輸入日で、全体では2020年11月7日〜2025年3月24日です。JL20Lは2020年11月7日〜2025年3月24日、JL36Lは2020年11月7日〜2023年12月4日、JL36Sは2020年11月7日〜2023年7月24日、JL20Sは2024年8月11日〜2024年12月16日、JT36は2021年2月18日〜2024年3月4日。アメリカの対象車は、2020年6月24日〜2024年12月2日に作られています。車台番号の範囲には、対象でない車も含まれることがあります。\n- **仕向け:** 日本。同じ世代のラングラーでも、ABA-JL20LとABA-JL36Lの行はありません。旧型のラングラーJKの行もありません。個人などが並行輸入した車は、もともと売られた国（アメリカ向けの車ならアメリカ）のリコールの対象になることがあります。",
           "issue": "車が燃えるおそれがあります。エンジンを切って止めている間でも起こりえます。パワーステアリングには電動のポンプがあり、そこへ電気を送るコネクターが、製造のときに正しくつながっていない車があります。すると、コネクターの電気抵抗が大きくなり、コネクターやまわりの部品が過熱します。日本の届出は、最悪の場合として火災を挙げています。止めている間にも燃えるおそれがあることは、アメリカで売られた車の同じ不具合について、アメリカの当局（NHTSA）が警告しています。",
           "checks": [
             "ジープのリコール対象検索に車台番号を入力し、リコール外-4285を探す。修理が済むまでは、建物やほかの車から離して、屋外に止める（アメリカの当局の助言）。買う前なら、引き渡しの前に済ませてもらう。",
+            "検索の内容は先月末の時点のものなので、2026年12月23日届出のこのリコールは、2027年1月になるまで出ないことがある。それまでは、ジープの販売店か電話（0120-712-812）で確かめる。",
             "終わった修理がどう表示されるかは、検索のページに書かれていない。車では、運転席ドアの開口部にある金具（ドアストライカー）の近くに貼られる、このリコールのステッカーで分かる。販売店の作業記録も見せてもらう。点検だけで済んだのか、ポンプとハーネスを取り替えたのかが分かる。",
             "車台番号と輸入日で判断する。モデル年や初度登録年は、輸入日とずれることがある。",
             "並行輸入の車は、Stellantisジャパンの検索には出てこない。アメリカ向けの車なら、[アメリカの当局の検索](https://www.nhtsa.gov/recalls)にVINを入力し、リコール26V363を探す。"
@@ -9330,8 +9328,8 @@
         }
       },
       "until_done": {
-        "en": "Park the car outdoors, away from buildings and other vehicles. The US authority asks US owners to do so, because the fire can start in a parked car.",
-        "ja": "建物やほかの車から離して、屋外に止めてください。止めている間にも燃えるおそれがあるため、アメリカの当局がオーナーに求めています。"
+        "en": "Park outdoors, away from buildings and other vehicles. The US authority asks this of US owners: a fire can start even in a parked car.",
+        "ja": "建物やほかの車から離して、屋外に止めてください。止めている間にも燃えるおそれがあるため、アメリカの当局が、アメリカのオーナーに求めています。"
       }
     }
   },
@@ -14664,8 +14662,7 @@
             "names": [
               {
                 "light": "steering_message",
-                "name": "message “Service Power Steering”",
-                "hint": "the power steering needs service"
+                "name": "message about the power steering"
               },
               {
                 "name": "the steering suddenly gets heavy"
@@ -14677,8 +14674,7 @@
             "names": [
               {
                 "light": "steering_message",
-                "name": "「Service Power Steering」の表示",
-                "hint": "パワーステアリングの点検が必要"
+                "name": "パワーステアリングについての表示"
               },
               {
                 "name": "ハンドルが急に重くなる"
@@ -14698,7 +14694,7 @@
                 "name": "smoke"
               }
             ],
-            "now": "Stop in a safe place, switch the car off, get everyone out and away from it, and call the fire service (119 in Japan). Do not open the bonnet."
+            "now": "Stop in a safe place, switch the car off, get everyone out and away from it, and call the fire service (119 in Japan). Do not open the hood."
           },
           "ja": {
             "names": [

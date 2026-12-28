@@ -17,8 +17,8 @@
 #   done        what the lookup shows for a finished repair; null: it lists only what is still open; done_en: what the one in url_en shows
 #   unsaid      true, beside done: null: the page does not say how it shows a finished repair, so nobody may read “still open” out of its answer
 #   done_since  repairs since this day are marked by this word in the lookup and no longer by a mark on the car
-#   delay       how long a finished repair can take to appear: over_two_weeks (two weeks or more), about_two_weeks, month_end (the page knows the
-#               repairs up to the end of last month); null: the maker does not say
+#   delay       how long a finished repair can take to appear: over_two_weeks (two weeks or more), about_two_weeks, month_end (the page has
+#               neither recalls nor repairs of this month); null: the maker does not say
 #   phone       the number that the maker names for questions, for people who cannot use the page
 #   suspended   the lookup is out of service since this day; the brief then tells to ask by phone or at a dealer
 
@@ -33,6 +33,7 @@ texts:
     kinds: "It covers recalls and improvement measures, and service campaigns since YEAR."
     done: "Look at each notice on its own: DONE means that the maker has this one repair on record as done."
     open_only: "It lists only repairs that are still open."
+    month_end: "The page has recalls and repairs only up to the end of last month. A newer recall is missing there: ask by phone or at a dealer."
     unsaid: "The page does not say how it shows a finished repair. If a notice appears, ask a dealer whether the repair is done on this car."
     some_open_only: "The lookups of some importers list only repairs that are still open."
     nothing: "With a typing error in the number, the page can show another car or nothing. Old notices can be missing too, so nothing found is no proof that there is no recall."
@@ -48,6 +49,7 @@ texts:
     kinds: "リコール・改善対策と、YEAR年以降のサービスキャンペーンが分かります。"
     done: "メーカーが国に出した届出ごとに見てください。「DONE」は、その届出の修理が済んだというメーカーの記録です。"
     open_only: "まだ終わっていない修理だけが出ます。"
+    month_end: "リコールも修理も、先月末までの分しか載っていません。それより新しいリコールは、電話か販売店で確かめてください。"
     unsaid: "終わった修理がどう表示されるかは、ページに書かれていません。メーカーが国に出した届出が出てきたら、この車で修理が済んでいるかを、販売店に確かめてください。"
     some_open_only: "輸入車では、まだ終わっていない修理だけが出る検索もあります。"
     nothing: "番号を打ち間違えると、別の車の結果が出たり、何も出なかったりすることがあります。古い届出も出ないことがあるので、何も出なくてもリコールがない証明にはなりません。"
@@ -262,7 +264,7 @@ makers:
     unsaid: true
     delay: month_end
     phone: 0120-300-813
-    sources: [https://www.mlit.go.jp/report/press/content/002051368.pdf]
+    sources: []
     checked: "2026-12-28"
   Fiat:
     ja: フィアット
@@ -273,7 +275,7 @@ makers:
     unsaid: true
     delay: month_end
     phone: 0120-404-053
-    sources: [https://www.mlit.go.jp/report/press/content/002051368.pdf]
+    sources: []
     checked: "2026-12-28"
   Abarth:
     ja: アバルト
@@ -284,11 +286,12 @@ makers:
     unsaid: true
     delay: month_end
     phone: 0120-130-595
-    sources: [https://www.mlit.go.jp/report/press/content/002051368.pdf]
+    sources: []
     checked: "2026-12-28"
   Alfa Romeo:
     ja: アルファロメオ
-    also: [アルファ ロメオ, Alfa] # not アルファ alone: アルファード
+    also: [アルファ ロメオ, アルファ, Alfa]
+    not: [ード] # アルファード is a Toyota
     url: https://fcagroup.recallinfo.net/Rinfo/search/index.php
     recalls: 2000-01
     campaigns: null
@@ -296,5 +299,5 @@ makers:
     unsaid: true
     delay: month_end
     phone: 0120-779-159
-    sources: [https://www.mlit.go.jp/report/press/content/002051368.pdf]
+    sources: []
     checked: "2026-12-28"

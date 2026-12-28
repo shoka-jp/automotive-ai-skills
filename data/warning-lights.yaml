@@ -19,8 +19,7 @@ lights:
   hint: {en: “!” in a circle, ja: 丸に「！」のマーク}
   in_text: {en: [multiple brake-related warning lights], ja: [ブレーキ関連の複数警告灯]}
 - id: steering_message
-  name: {en: message “Service Power Steering”, ja: 「Service Power Steering」の表示}
-  hint: {en: the power steering needs service, ja: パワーステアリングの点検が必要}
+  name: {en: message about the power steering, ja: パワーステアリングについての表示}
   in_text: {en: [Service Power Steering], ja: [Service Power Steering]}
 - id: airbag
   name: {en: airbag warning light, ja: エアバッグ警告灯}

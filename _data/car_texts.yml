@@ -5,8 +5,8 @@
 # lookup, what 「実施済」 means, that the repair is free, ask for the record (IN_THE_BOX in scripts/build_car_pages.py). So the box has to
 # keep saying it; tests/car-pages.test.js and tests/brief-browser.mjs stop when it does not. How to read an answer in full stands on
 # docs/recall-lookups*.md only. What differs from maker to maker comes from _data/recall_lookups.yml: MAKER is the name, DONE the word for a
-# finished repair in the lookup that the page links, SINCE the month since which the lookup shows this word, over_two_weeks,
-# about_two_weeks or month_end how long that can take. look_numbers introduces the numbers of the notices on the page, numbers in _data/cars.json (English:
+# finished repair in the lookup that the page links, SINCE the month since which the lookup shows this word, over_two_weeks or
+# about_two_weeks how long that can take. look_numbers introduces the numbers of the notices on the page, numbers in _data/cars.json (English:
 # look_number for a single one); if there are more than six, look stands there instead. differ follows if they are for different codes or
 # years. brief_code leads to the list of the model codes (codes), the one place of the page where each code stands with its two ways: the checklist for
 # this code only (code_brief; a car with a single code has no such link) and the list of the transport ministry (code_official). On the English pages
@@ -50,7 +50,7 @@ en:
     manufacturer_specification: Not a recall and no proof of a common fault.
   lead: Recalls and similar notices, checked with official sources. The list is not complete.
   lead_none: We have not checked a recall for this car yet. That does not mean that there is none.
-  until_done: "Until recall NUMBERS is done:"
+  until_done: "Until recall NUMBERS is done or ruled out:"
   steps:
     title: Check this car for recalls
     number: Get the chassis number.
@@ -67,7 +67,6 @@ en:
     not_done: "<span lang=\"ja\">未実施</span> means not done."
     over_two_weeks: It can take two weeks or more to appear.
     about_two_weeks: It can take about two weeks to appear.
-    month_end: The page knows the repairs up to the end of last month.
     nothing: With a typing error in the chassis number, the page can show another car or nothing. Nothing found is no proof that there is no recall.
     answer: How to read the answer
     answer_url: /docs/recall-lookups.html#how-to-read-the-answer
@@ -156,7 +155,7 @@ ja:
     manufacturer_specification: リコールではなく、多発故障の認定でもありません。
   lead: 公式の資料で内容を確かめた、この車のリコールなどです。すべてではありません。
   lead_none: この車のリコールは、まだ確認していません。リコールがないという意味ではありません。
-  until_done: リコール NUMBERS の修理が済むまで：
+  until_done: リコール NUMBERS の修理が済むか、対象外と分かるまで：
   steps:
     title: この車のリコールを調べる
     number: 車台番号を用意する。
@@ -170,7 +169,6 @@ ja:
     done: 「DONE」は、その修理が済んだという意味です。
     over_two_weeks: 出るまで2週間以上かかることがあります。
     about_two_weeks: 出るまで約2週間かかることがあります。
-    month_end: 先月末までの修理が反映されています。
     nothing: 車台番号を打ち間違えると、別の車の結果が出たり、何も出なかったりすることがあります。何も出なくても、リコールがない証明にはなりません。
     answer: 結果の読み方
     answer_url: /docs/recall-lookups.ja.html#結果の読み方

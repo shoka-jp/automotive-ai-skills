@@ -18,7 +18,7 @@ The car can catch fire, even while it is parked and switched off. The power stee
 - **Until the car has been checked, park it outdoors, away from buildings and other vehicles.** The US authority asks US owners to do so until the repair, because the fire can start in a parked car. The Japanese notice gives no advice on parking or driving for the time until the repair. Ask the dealer about both when you book.
 - The Japanese notice names no early sign. The US recall report says that some owners may lose the assistance of the power steering or get the message “Service Power Steering”. A car sold in Japan may show it in other words, and a fire can also come without any warning.
 - This project's advice: if the steering suddenly gets heavy or this message appears, stop in a safe place, switch the car off, and call a dealer or roadside assistance instead of driving on.
-- This project's advice: if there is a burning smell or smoke, stop in a safe place, switch the car off, get everyone out and away from it, and call the fire service (119 in Japan). Do not open the bonnet to look for the source.
+- This project's advice: if there is a burning smell or smoke, stop in a safe place, switch the car off, get everyone out and away from it, and call the fire service (119 in Japan). Do not open the hood to look for the source.
 
 ## Severity
 
@@ -36,6 +36,7 @@ The Japanese notice reports one defect and one accident. In the US, the authorit
 ## Buyer checklist
 
 - Enter the chassis number in Jeep's recall lookup and look for recall 外-4285. Until the recall is done, park the car outdoors, away from buildings and other vehicles, as the US authority advises. If you are buying, have it done before you take the car.
+- The lookup has the state of the end of last month. So this recall, filed on 2026-12-23, may not appear there before January 2027. Until then, ask a Jeep dealer or call 0120-712-812.
 - The lookup's page does not say how it shows a finished repair, but the car does: it gets a sticker for this recall near the striker of the driver's door, the metal loop in the door opening that the lock grips. Ask for the dealer record as well. It tells whether the connection was only checked, or the pump and the harness were replaced.
 - Go by the chassis number and the import date. The model year and the year of first registration can differ from it.
 - If the car was imported privately, Stellantis Japan's lookup does not know it. For a car built for the US, look for recall 26V363 with the VIN in the [lookup of the US authority](https://www.nhtsa.gov/recalls).

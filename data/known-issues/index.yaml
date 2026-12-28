@@ -2547,16 +2547,14 @@ entries:
       外-4285: '2026-12-23'
     source_urls:
     - https://www.mlit.go.jp/report/press/content/002051368.pdf
-    - https://www.mlit.go.jp/report/press/content/002051369.pdf
-    - https://www.nhtsa.gov/press-releases/urgent-park-outside-warning-issued-1-million-jeeps
     - https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V363-5757.pdf
     last_verified: '2026-12-28'
     files:
       en: jeep-wrangler-jl-gladiator-power-steering-pump.md
       ja: jeep-wrangler-jl-gladiator-power-steering-pump.ja.md
     until_done:
-      en: Park the car outdoors, away from buildings and other vehicles. The US authority asks US owners to do so, because the fire can start in a parked car.
-      ja: 建物やほかの車から離して、屋外に止めてください。止めている間にも燃えるおそれがあるため、アメリカの当局がオーナーに求めています。
+      en: "Park outdoors, away from buildings and other vehicles. The US authority asks this of US owners: a fire can start even in a parked car."
+      ja: 建物やほかの車から離して、屋外に止めてください。止めている間にも燃えるおそれがあるため、アメリカの当局が、アメリカのオーナーに求めています。
     signs:
     - lights: [steering_message]
       other:
@@ -2569,6 +2567,6 @@ entries:
       - {en: a burning smell, ja: 焦げたにおい}
       - {en: smoke, ja: 煙}
       now:
-        en: Stop in a safe place, switch the car off, get everyone out and away from it, and call the fire service (119 in Japan). Do not open the bonnet.
+        en: Stop in a safe place, switch the car off, get everyone out and away from it, and call the fire service (119 in Japan). Do not open the hood.
         ja: 安全な場所に止めて電源を切り、全員が車から離れて、119番に通報してください。ボンネットは開けないでください。
       from: project

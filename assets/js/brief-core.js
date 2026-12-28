@@ -2,10 +2,10 @@
 export const SITE = 'https://shoka-jp.github.io/automotive-ai-skills/';
 export const REPO = 'https://github.com/shoka-jp/automotive-ai-skills';
 
-// Japanese emissions/type prefixes printed before the chassis code (DBA-, 5BA-, 6AA-, 5BD-, ...).
+// Japanese emissions/type prefixes printed before the chassis code (DBA-, 5BA-, 6AA-, 7BF-, ...).
 // Explicit forms only, so names such as HR-V or CX-5 are never stripped. The two-letter prefixes of
 // older cars (LA-SE3P, UA-GG3P) count only before a letter: LA-600S still means the Daihatsu LA600S.
-const TYPE_PREFIX = /^(?:DBA|CBA|ABA|DAA|LDA|HBD|EBD|[3-6](?:BA|AA|DA|BD)|[LU]A(?=[-‐‑–—－][A-Z]))[-‐‑–—－]/i;
+const TYPE_PREFIX = /^(?:DBA|CBA|ABA|DAA|LDA|HBD|EBD|[3-7](?:BA|AA|DA|LA|BD|BF)|[LU]A(?=[-‐‑–—－][A-Z]))[-‐‑–—－]/i;
 
 export function normalize(value) {
   return String(value ?? '').normalize('NFKC').toLowerCase().replace(/[\s_‐‑–—-]+/g, '');
@@ -244,7 +244,7 @@ function recallLookup(data, { profile }, input, lang) {
   const links = maker ? [{ label: (english ? t.link_en : t.link).replace('MAKER', ja ? maker.ja : name), url: english || maker.url }]
     : [{ label: t.association, url: association.url }, { label: t.all, url: SITE + t.all_url.slice(1) }];
   const answer = maker?.suspended ? [t.suspended.replace('DATE', day(maker.suspended)).replace('CHECKED', day(maker.checked))]
-    : [...(maker?.done ? [t.kinds.replace('YEAR', maker.campaigns.slice(0, 4))] : []),
+    : [...(maker?.done ? [t.kinds.replace('YEAR', maker.campaigns.slice(0, 4))] : []), ...(maker?.delay === 'month_end' ? [t.month_end] : []),
       maker?.unsaid ? t.unsaid : maker && !maker.done ? t.open_only : t.done.replace('DONE', maker?.done ?? '実施済'), ...(maker ? [] : [t.some_open_only]), t.nothing];
   return { title: t.title, links, phone: maker?.phone ? { label: t.phone, number: maker.phone } : null, notes: [answer.join(ja ? '' : ' '), t.private], suspended: Boolean(maker?.suspended) };
 }

@@ -38,7 +38,7 @@ test('the maker is read from the start of a typed name', () => {
     ['2018 Toyota Prius', 'Toyota'], ['TOYOTA86', 'Toyota'], ['Lexus RX', 'Lexus'], ['レクサスRX', 'Lexus'], ['ニッサン ノート', 'Nissan'], ['Suzuki Wagon R MH23S', 'Suzuki'],
     ['三菱 デリカミニ', 'Mitsubishi'], ['三菱ふそう キャンター', 'Mitsubishi Fuso'], ['Mitsubishi Fuso Canter', 'Mitsubishi Fuso'], ['いすず ビッグホーン', 'Isuzu'], ['ベンツ C200', 'Mercedes-Benz'],
     ['mercedes benz C200', 'Mercedes-Benz'], ['ＢＭＷ 320i', 'BMW'], ['VW ゴルフ', 'Volkswagen'], ['Volkswagen Golf', 'Volkswagen'],
-    ['ジープ ラングラー', 'Jeep'], ['JEEP Renegade', 'Jeep'], ['フィアット 500', 'Fiat'], ['アバルト 595', 'Abarth'], ['アルファロメオ ジュリア', 'Alfa Romeo'], ['Alfa Giulia', 'Alfa Romeo'], ['クライスラー 300', 'Chrysler'],
+    ['ジープ ラングラー', 'Jeep'], ['JEEP Renegade', 'Jeep'], ['フィアット 500', 'Fiat'], ['アバルト 595', 'Abarth'], ['アルファロメオ ジュリア', 'Alfa Romeo'], ['Alfa Giulia', 'Alfa Romeo'], ['アルファ147', 'Alfa Romeo'], ['アルファ 156', 'Alfa Romeo'], ['クライスラー 300', 'Chrysler'],
     ['トヨタ アルファード', 'Toyota'], ['アルファード', null],
     ['  トヨタ ヤリス', 'Toyota'], ['昭和63年式 トヨタ カローラ', 'Toyota'], ['S63年 トヨタ カローラ', 'Toyota'], ['令和元年式の日産 リーフ', 'Nissan'], ['2015年製 ホンダ フィット', 'Honda'], ['1998年型 スバル フォレスター', 'Subaru'],
     // Fuso with a space, a hyphen, a dot or in other letters is not Mitsubishi.
@@ -77,8 +77,9 @@ test('the answer is explained as the maker gives it', () => {
   }
   // The page for Jeep, Fiat and others tells nothing about it. So the brief must not say that what appears there is still open.
   for (const [name, maker] of [['ジープ ラングラー', 'Jeep'], ['Fiat 500', 'Fiat'], ['アルファ・ロメオ ジュリア', 'Alfa Romeo']]) for (const lang of ['ja', 'en']) {
-    const { notes } = typed(name, lang, {}, having(maker, { done: null, unsaid: true })).lookup;
-    assert.equal(notes[0], texts[lang].unsaid + (lang === 'ja' ? '' : ' ') + texts[lang].nothing);
+    const { notes } = typed(name, lang, {}, having(maker, { done: null, unsaid: true, delay: 'month_end' })).lookup;
+    // It has nothing of this month either, so a new recall is no all-clear there.
+    assert.equal(notes[0], [texts[lang].month_end, texts[lang].unsaid, texts[lang].nothing].join(lang === 'ja' ? '' : ' '));
   }
   // Without a known maker the page behind the link can be one of a maker that has the word.
   assert.equal(typed('').lookup.notes[0], texts.ja.done.replace('DONE', '実施済') + texts.ja.some_open_only + texts.ja.nothing);

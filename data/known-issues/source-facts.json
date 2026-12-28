@@ -200,6 +200,20 @@
    "type:CT-1234"
   ]
  },
+ "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V363-5757.pdf": {
+  "digest": "c4f0770453e5e6a3",
+  "entries": [
+   "jeep-wrangler-jl-gladiator-power-steering-pump"
+  ],
+  "facts": [
+   "type:2021-2023",
+   "type:2021-2025",
+   "type:2021-2025MY",
+   "type:2127-0004",
+   "type:482-00",
+   "type:PE24-024"
+  ]
+ },
  "https://toyota.jp/recall/2016/1012.html": {
   "digest": "e7f6d7fa369091e1",
   "entries": [
@@ -6369,6 +6383,52 @@
    "type:UA-GGES",
    "type:UA-GY3W",
    "type:UA-GYEW"
+  ]
+ },
+ "https://www.mlit.go.jp/report/press/content/002051368.pdf": {
+  "digest": "da8cfcba33a02dd2",
+  "entries": [
+   "jeep-wrangler-jl-gladiator-power-steering-pump"
+  ],
+  "facts": [
+   "count:100",
+   "count:12437",
+   "count:20522",
+   "count:338",
+   "count:400",
+   "count:464",
+   "count:4709",
+   "count:581",
+   "count:584",
+   "count:909",
+   "date:2020-11-07",
+   "date:2021-02-18",
+   "date:2021-04-23",
+   "date:2022-01-05",
+   "date:2022-06-26",
+   "date:2022-08-25",
+   "date:2022-11-23",
+   "date:2023-06-12",
+   "date:2023-07-24",
+   "date:2023-12-04",
+   "date:2024-03-04",
+   "date:2024-08-11",
+   "date:2024-12-16",
+   "date:2025-03-14",
+   "date:2025-03-24",
+   "date:2026-12-23",
+   "defects:1",
+   "type:0120-712",
+   "type:03-5253",
+   "type:3BA-JL20L",
+   "type:3BA-JL36L",
+   "type:3BA-JL36S",
+   "type:3LA-JL20L",
+   "type:7BA-JL20L",
+   "type:7BA-JL20S",
+   "type:7BA-JL36L",
+   "type:7BA-JL36S",
+   "type:7BF-JT36"
   ]
  },
  "https://www.mlit.go.jp/report/press/content/R5434_ichiranhyou.pdf": {

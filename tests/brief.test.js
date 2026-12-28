@@ -1285,6 +1285,18 @@ test('Mazda recall 3877 (rear gate gas stays) joins the diesel CX-5 and six Aten
 // The makers show a finished repair in different ways over the years, for older notices too: up to 2020-10-31 a recall also left a
 // sticker with its number, up to 2026-03-31 there was paint or a coloured sticker of the maker, and since then there is only the
 // lookup. An entry that leaves one out makes a repaired car look like one with an open recall, or the other way round.
+test('every full model code that an entry names leads to this entry, as it stands on the registration certificate', () => {
+  let found = 0;
+  for (const profile of data.profiles) for (const id of profile.entry_ids) {
+    const scope = Object.values(data.entries[id].localized).map(text => text.scope).join('\n');
+    for (const code of new Set(profile.variants.map(own => own.code))) for (const [full] of scope.matchAll(new RegExp(`(?<![A-Z0-9])[A-Z0-9]{1,3}-${code}(?![A-Z0-9])`, 'g'))) {
+      const { status, references } = selectReferences(data, { vehicle: profile.id, code: full, market: 'Japan', chosen: true });
+      assert.ok(references.some(entry => entry.id === id), `${full} (${profile.id}, ${status}) does not lead to ${id}: is its prefix in TYPE_PREFIX (assets/js/brief-core.js)?`);
+      found++;
+    }
+  }
+  assert.ok(found >= 100, String(found));
+});
 test('every reviewed recall and improvement measure says how to tell a finished repair from an open one', () => {
   // The lookup of some importers does not tell how it shows a finished repair (unsaid in _data/recall_lookups.yml). Their notices say what the car gets.
   const unsaid = id => data.profiles.filter(own => own.entry_ids.includes(id)).some(own => data.recall_lookups.makers[makerOf(data, own.label.en)].unsaid);
