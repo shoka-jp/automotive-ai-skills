@@ -40,7 +40,7 @@ FORMS = {
     'known-issues/index.yaml': {'schema_version': int, 'entries': [{
         'id': str, 'title': str, 'make': str, 'platform': str, 'models': str, 'years': (str, int), 'severity': str, 'tags': [str], 'files': BOTH,
         'markets?': [str], 'evidence_type?': str, 'campaign_ids?': list, 'filed?': dict, 'source_urls?': [str], 'last_verified?': (str, datetime.date),
-        'signs?': list}]},
+        'signs?': list, 'until_done?': BOTH}]},
     'vehicle-profiles.yaml': {'schema_version': int, 'former_ids?': dict, 'profiles': [{
         'id': str, 'label': BOTH, 'aliases': [str], 'market': str, 'variants': [{**WINDOW, 'version?': str}], 'entry_ids': [str],
         'entry_windows?': dict, 'sisters?': [str], 'not?': [str]}]},
@@ -274,6 +274,14 @@ def build():
                 about, _ = build_car_pages.split_title(item['localized'][lang]['title'], path.name)
                 if advice := build_car_pages.for_card(item, lang, about):
                     item['localized'][lang]['advice'] = advice
+            if until := row.get('until_done'):
+                for lang, words in until.items():
+                    lost = build_signs.missing_words(words, texts[lang], lang)
+                    assert not lost, f"{key}: until_done: “{words}” is not in the words of {row['files'][lang]}, which does not have {', '.join(lost)}"
+                    assert len(words) <= build_signs.LONGEST[lang], f'{key}: until_done has {len(words)} characters in {lang}, more than {build_signs.LONGEST[lang]}'
+                item['until_done'] = until
+            # The top line of the page is the only place that an owner without any sign sees first.
+            assert until or 'park-outside' not in row['tags'], f'{key}: the tag park-outside needs until_done, the advice at the top of the page of the car'
             entries[key] = item
             assert 'signs' in row, f'{key}: signs is missing: what a driver can notice and has to do then, or [] if the text says that there is no sign'
             if row['signs']:

@@ -17,6 +17,8 @@
 #   years    only if the sign is about fewer build years than the notice, as with two faults under one number: the first and the last one, which
 #            both texts name. A year too many is better than a hidden recall, and the builder stops when a sign is left without any car
 #   only     another limit, such as "with four-wheel drive"
+# until_done (optional): what the owner of every car of the entry has to do until the repair, although nothing is to be noticed yet, such as parking
+# outdoors. It stands at the top of the page of the car, in at most 200 characters (100 in Japanese), in the words of the two texts and with who says so.
 schema_version: 1
 entries:
   - id: bmw-n20-timing-chain
@@ -2522,4 +2524,49 @@ entries:
       now:
         en: Stop in a safe place, switch the engine off, get everyone out and away from the car, and call the fire service (119 in Japan). Do not open the bonnet.
         ja: 安全な場所に止めてエンジンを切り、全員が車から離れて、119番に通報してください。ボンネットは開けないでください。
+      from: project
+  - id: jeep-wrangler-jl-gladiator-power-steering-pump
+    title: Jeep Wrangler JL and Gladiator JT imported 2020–2025 — power steering pump recall (connector may overheat, fire risk)
+    make: Jeep
+    platform: JL20L / JL20S / JL36L / JL36S / JT36
+    models: Wrangler JL20S / JL36S, Wrangler Unlimited JL20L / JL36L, Gladiator JT36
+    years: 2020-2025 (import years; code-specific subranges)
+    severity: critical
+    tags:
+    - electrical
+    - steering
+    - fire-risk
+    - park-outside
+    - recall
+    markets:
+    - Japan
+    evidence_type: recall
+    campaign_ids:
+    - 外-4285
+    filed:
+      外-4285: '2026-12-23'
+    source_urls:
+    - https://www.mlit.go.jp/report/press/content/002051368.pdf
+    - https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V363-5757.pdf
+    last_verified: '2026-12-28'
+    files:
+      en: jeep-wrangler-jl-gladiator-power-steering-pump.md
+      ja: jeep-wrangler-jl-gladiator-power-steering-pump.ja.md
+    until_done:
+      en: "Park outdoors, away from buildings and other vehicles. The US authority asks this of US owners: a fire can start even in a parked car."
+      ja: 建物やほかの車から離して、屋外に止めてください。止めている間にも燃えるおそれがあるため、アメリカの当局が、アメリカのオーナーに求めています。
+    signs:
+    - lights: [steering_message]
+      other:
+      - {en: the steering suddenly gets heavy, ja: ハンドルが急に重くなる}
+      now:
+        en: Stop in a safe place, switch the car off, and call a dealer or roadside assistance instead of driving on. Keep it outdoors, away from buildings and other vehicles.
+        ja: 安全な場所に止めて電源を切り、そのまま走らずに、販売店かロードサービスに連絡してください。建物やほかの車から離して、屋外に置いてください。
+      from: notice
+    - other:
+      - {en: a burning smell, ja: 焦げたにおい}
+      - {en: smoke, ja: 煙}
+      now:
+        en: Stop in a safe place, switch the car off, get everyone out and away from it, and call the fire service (119 in Japan). Do not open the hood.
+        ja: 安全な場所に止めて電源を切り、全員が車から離れて、119番に通報してください。ボンネットは開けないでください。
       from: project

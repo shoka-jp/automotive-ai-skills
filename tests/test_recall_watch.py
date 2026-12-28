@@ -363,6 +363,24 @@ class Matching(unittest.TestCase):
         self.assertEqual(rw.match_profiles(petrol, self.profiles), [])
         self.assertEqual(rw.indexed_campaigns(rw.repo_index())['4937'], ['subaru-forester-ske-xv-gte-rear-stabilizer-bolts'])
 
+    def test_jeep_4285_rows_match_the_wrangler_profile_only(self):
+        # Power steering pump: nine rows with import dates. The tables of this importer cannot be read yet, so the codes count in the text, too.
+        jeep = lambda code, start, end: {**self.row(code, start, end), 'maker': 'ジープ'}
+        rows = [jeep('3BA-JL20L', '2020-11-07', '2025-03-14'), jeep('3BA-JL36L', '2020-11-07', '2022-08-25'), jeep('3BA-JL36S', '2020-11-07', '2022-01-05'),
+                jeep('3LA-JL20L', '2022-11-23', '2023-06-12'), jeep('7BA-JL20L', '2024-08-11', '2025-03-24'), jeep('7BA-JL20S', '2024-08-11', '2024-12-16'),
+                jeep('7BA-JL36L', '2022-06-26', '2023-12-04'), jeep('7BA-JL36S', '2021-04-23', '2023-07-24'), jeep('7BF-JT36', '2021-02-18', '2024-03-04')]
+        wanted = {('wrangler-jl', code, True) for code in ('JL20L', 'JL20S', 'JL36L', 'JL36S', 'JT36')}
+        self.assertEqual({(h['profile'], h['code'], h['overlap']) for h in rw.match_profiles(rows, self.profiles)}, wanted)
+        self.assertEqual({h['code'] for h in rw.match_profiles([], self.profiles, '', 'ジープ 3BA-JL20L 「ラングラー アンリミテッド」 7BF-JT36')}, {'JL20L', 'JT36'})
+        self.assertEqual(rw.indexed_campaigns(rw.repo_index())['外-4285'], ['jeep-wrangler-jl-gladiator-power-steering-pump'])
+
+    def test_the_maker_of_each_profile_has_its_japanese_names(self):
+        # Without them no new notice of this maker would ever match the profile.
+        for profile in self.profiles:
+            maker = rw.profile_make(profile)
+            self.assertIn(maker, rw.MAKER_NAMES, profile['id'])
+            self.assertEqual(rw.makes_in(profile['label']['ja'].split(' ')[0]), {maker}, profile['id'])
+
     def test_daihatsu_4470_and_4471_rows_match_the_tanto_profile(self):
         # Rear drum brake adjuster (4470) and brake booster (4471): filed on the same day, for builds that follow on from each other.
         daihatsu = lambda code, start, end: {**self.row(code, start, end), 'maker': 'ダイハツ'}

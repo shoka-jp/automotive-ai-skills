@@ -31,12 +31,17 @@ Un aviso de llamada a revisión (recall) dice a qué coches puede afectar. Si a 
 | [BMW (en inglés)](https://rscjp-bmw.bmwgroup.com/recallsearchbmwweb/pages/recall_search.jsf)<br>[0120-954-018](tel:0120954018) | – | nada |
 | [Mercedes-Benz](https://www.mercedes-benz.jp/myservice/recall/search/index.html) | – | nada (unas 2 semanas) |
 | [Volkswagen](https://www.volkswagen.co.jp/ja/volkswagen/recall.html)<br>[0120-993-199](tel:0120993199) | – | fuera de servicio desde 2026-10-21 |
+| [Jeep](https://fcagroup.recallinfo.net/Rinfo/search/index.php)<br>[0120-712-812](tel:0120712812) | 2000 / – | no se indica (hasta fin del mes pasado) |
+| [Chrysler](https://fcagroup.recallinfo.net/Rinfo/search/index.php)<br>[0120-300-813](tel:0120300813) | 2000 / – | no se indica (hasta fin del mes pasado) |
+| [Fiat](https://fcagroup.recallinfo.net/Rinfo/search/index.php)<br>[0120-404-053](tel:0120404053) | 2000 / – | no se indica (hasta fin del mes pasado) |
+| [Abarth](https://fcagroup.recallinfo.net/Rinfo/search/index.php)<br>[0120-130-595](tel:0120130595) | 2000 / – | no se indica (hasta fin del mes pasado) |
+| [Alfa Romeo](https://fcagroup.recallinfo.net/Rinfo/search/index.php)<br>[0120-779-159](tel:0120779159) | 2000 / – | no se indica (hasta fin del mes pasado) |
 
-Leído en las páginas de los fabricantes: 2026-12-23.
+Leído en las páginas de los fabricantes: 2026-12-23 a 2026-12-28.
 
 <!-- table: end -->
 
-Los años indican desde cuándo se encuentran los avisos; «llamadas a revisión» incluye las medidas de mejora (改善対策) y «campañas» son las campañas de servicio (サービスキャンペーン). La última columna dice qué aparece tras la reparación y cuánto puede tardar. «–» significa que el fabricante no lo indica.
+Los años indican desde cuándo se encuentran los avisos; «llamadas a revisión» incluye las medidas de mejora (改善対策) y «campañas» son las campañas de servicio (サービスキャンペーン). La última columna dice qué aparece tras la reparación y cuánto puede tardar. «–» significa que el fabricante no lo indica. «No se indica» significa que la página no dice cómo muestra una reparación terminada: si aparece un aviso, pregunta a un concesionario si está hecha en este coche.
 
 Si no puedes usar la página, llama por teléfono (gratis en Japón) con el certificado a mano. La mayoría de las páginas están solo en japonés. Varios fabricantes tienen también una página pequeña en inglés, pero responde solo sobre las llamadas a revisión de los airbags Takata. La consulta de Subaru está cerrada de 4:00 a 6:00 de la mañana (hora de Japón) y la de Mercedes-Benz puede estarlo de 2:00 a 3:00.
 
@@ -44,7 +49,7 @@ Si no puedes usar la página, llama por teléfono (gratis en Japón) con el cert
 
 - **実施済 (hecha; «Completed» en la página inglesa de Nissan):** el fabricante tiene registrada como hecha la reparación de este aviso. Mira cada aviso por separado: uno antiguo ya hecho no resuelve uno posterior por el mismo defecto. En los coches reparados desde el 1 de abril de 2026 por una llamada a revisión o una medida de mejora, los fabricantes que muestran esta palabra la usan en lugar de una marca en el coche. Suzuki y Nissan mencionan algunas excepciones. Una reparación de las últimas semanas puede no aparecer todavía: pide el registro del taller.
 - **未実施 (no hecha), o un aviso sin 実施済:** da la reparación por pendiente, salvo que el registro del taller muestre que se hizo (mira «Reparaciones más antiguas» más abajo). Los concesionarios de la marca la hacen gratis. Pide al vendedor que la deje hecha en el concesionario antes de entregarte el coche.
-- **No aparece nada:** comprueba otra vez el número, porque un error al escribirlo puede dar la misma respuesta o incluso mostrar otro coche, como advierte Honda. Para el Otti, el Pino, el Clipper y algunos Atlas, Nissan pide probar otra vez con las siete últimas cifras. Ni siquiera entonces prueba que no haya ninguna llamada a revisión: la consulta no incluye avisos anteriores al año de la tabla ni, en algunos fabricantes, los de piezas de recambio, y a veces falta un aviso del mismo día. Donde la tabla dice «nada», un coche no afectado y uno ya reparado reciben la misma respuesta.
+- **No aparece nada:** comprueba otra vez el número, porque un error al escribirlo puede dar la misma respuesta o incluso mostrar otro coche, como advierte Honda. Para el Otti, el Pino, el Clipper y algunos Atlas, Nissan pide probar otra vez con las siete últimas cifras. Ni siquiera entonces prueba que no haya ninguna llamada a revisión: la consulta no incluye avisos anteriores al año de la tabla ni, en algunos fabricantes, los de piezas de recambio, y a veces falta un aviso del mismo día. En Jeep, Chrysler, Fiat, Abarth y Alfa Romeo faltan las llamadas a revisión de este mes. Donde la tabla dice «nada», un coche no afectado y uno ya reparado reciben la misma respuesta.
 - **Reparaciones más antiguas:** una reparación anterior a abril de 2026 puede no aparecer como 実施済 en la consulta; entonces cuenta el registro del taller. Un coche reparado por una llamada a revisión hasta el 31 de octubre de 2020 recibía además una pegatina con el número de esa llamada a revisión, normalmente cerca del cerradero de la puerta del conductor (la pieza del marco donde encaja el cierre). La pegatina era para las llamadas a revisión, no para las medidas de mejora ni las campañas de servicio. Hasta marzo de 2026 los fabricantes japoneses también marcaban el coche, por ejemplo con pintura junto al número de chasis; el dibujo de cada aviso muestra dónde.
 
 **¿El coche está fuera de Japón o lo van a embarcar?** Lee [cómo consultar sus llamadas a revisión desde el extranjero](./car-from-japan-abroad.es.md).
@@ -55,8 +60,9 @@ Si no puedes usar la página, llama por teléfono (gratis en Japón) con el cert
 - **Autobuses de FUSO BUS:** tienen una [consulta propia](https://www.fusobus.com/recall.html). Introduce allí el número de chasis; abarca los mismos años que la de Mitsubishi Fuso.
 - **smart:** usa la consulta de Mercedes-Benz de la tabla.
 - **Coches que faltan incluso en la consulta de su propia marca:** Honda nombra el Cherokee y los Crossroad, Horizon y Jazz que otros fabricaron para ella; Subaru, el Bighorn, el Leone Van y el Traviq. Pregunta por teléfono.
+- **Jeep, Chrysler, Fiat, Abarth y Alfa Romeo** comparten la página de la tabla. Solo tiene coches que importó la propia Stellantis Japan, y el número se escribe sin guion. No dice si incluye las medidas de mejora ni las campañas de servicio.
 - **MINI:** su [página de llamadas a revisión](https://www.mini.jp/ja_JP/home/service/recall/index.html) lleva a la consulta; teléfono 0120-971-313.
-- **Otros importadores:** el ministerio de transporte tiene una [lista de las páginas de los fabricantes](https://renrakuda.mlit.go.jp/renrakuda/recall-labelinfo.html), entre ellas Alpina, Bentley, Ford, GM, Porsche y Rolls-Royce. Audi, Volvo, Peugeot, Citroën, Fiat, Jeep y Renault no están en ella: pregunta a un concesionario o al importador.
+- **Otros importadores:** el ministerio de transporte tiene una [lista de las páginas de los fabricantes](https://renrakuda.mlit.go.jp/renrakuda/recall-labelinfo.html), entre ellas Alpina, Bentley, Ford, GM, Porsche y Rolls-Royce. Audi, Volvo, Peugeot, Citroën y Renault no están en ella: pregunta a un concesionario o al importador.
 - **Importado por particulares:** estas consultas son para coches que el fabricante o su importador vendió en Japón. Usa la consulta del país para el que se fabricó el coche.
 
 Para ver qué llamadas a revisión existen para un modelo, [crea una lista de comprobación](../tools/vehicle-brief.html) (en inglés) o usa la [búsqueda del ministerio](https://renrakuda.mlit.go.jp/renrakuda/recall-search.html) (en japonés). El [Vehicle Recall Checker](../skills/vehicle-recall-checker/README.es.md) ayuda a registrar lo que se comprobó.

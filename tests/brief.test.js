@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { localDate, makeBrief, messages, noticeName, RECALL_SEARCH, selectReferences, resolveProfile, shareURL, readPreset } from '../assets/js/brief-core.js';
+import { localDate, makeBrief, makerOf, messages, noticeName, RECALL_SEARCH, selectReferences, resolveProfile, shareURL, readPreset } from '../assets/js/brief-core.js';
 
 const data = JSON.parse(readFileSync(new URL('../assets/data/vehicle-brief.json', import.meta.url), 'utf8'));
 // The data with only these entries. A test about one notice uses it, so that the next notice for the same car does not break it.
@@ -1285,11 +1285,27 @@ test('Mazda recall 3877 (rear gate gas stays) joins the diesel CX-5 and six Aten
 // The makers show a finished repair in different ways over the years, for older notices too: up to 2020-10-31 a recall also left a
 // sticker with its number, up to 2026-03-31 there was paint or a coloured sticker of the maker, and since then there is only the
 // lookup. An entry that leaves one out makes a repaired car look like one with an open recall, or the other way round.
+test('every full model code that an entry names leads to this entry, as it stands on the registration certificate', () => {
+  let found = 0;
+  for (const profile of data.profiles) for (const id of profile.entry_ids) {
+    const scope = Object.values(data.entries[id].localized).map(text => text.scope).join('\n');
+    for (const code of new Set(profile.variants.map(own => own.code))) for (const [full] of scope.matchAll(new RegExp(`(?<![A-Z0-9])[A-Z0-9]{1,3}-${code}(?![A-Z0-9])`, 'g'))) {
+      const { status, references } = selectReferences(data, { vehicle: profile.id, code: full, market: 'Japan', chosen: true });
+      assert.ok(references.some(entry => entry.id === id), `${full} (${profile.id}, ${status}) does not lead to ${id}: is its prefix in TYPE_PREFIX (assets/js/brief-core.js)?`);
+      found++;
+    }
+  }
+  assert.ok(found >= 100, String(found));
+});
 test('every reviewed recall and improvement measure says how to tell a finished repair from an open one', () => {
+  // The lookup of some importers does not tell how it shows a finished repair (unsaid in _data/recall_lookups.yml). Their notices say what the car gets.
+  const unsaid = id => data.profiles.filter(own => own.entry_ids.includes(id)).some(own => data.recall_lookups.makers[makerOf(data, own.label.en)].unsaid);
   const rules = {
     'names the lookup of the maker': { en: [/\blookups?\b/], ja: [/検索/] },
-    'says that the lookup shows repairs since 2026-04-01 as done': { en: [/2026-04-01/, /"実施済み?" \(done\)/], ja: [/2026年4月1日/, /「実施済み?」/] },
-    'says that this repair leaves no mark on the car': { applies: notices => notices.every(([, date]) => date >= '2026-04-01'),
+    'says that the lookup does not tell it, and what the car gets': { applies: (notices, id) => unsaid(id),
+      en: [/\blookup's page does not say how it shows a finished repair\b/, /\bstickers?\b.*\bstriker\b/], ja: [/終わった修理がどう表示されるかは、検索のページに書かれていない/, /(?:金具|ドアストライカー).*ステッカー/] },
+    'says that the lookup shows repairs since 2026-04-01 as done': { applies: (notices, id) => !unsaid(id), en: [/2026-04-01/, /"実施済み?" \(done\)/], ja: [/2026年4月1日/, /「実施済み?」/] },
+    'says that this repair leaves no mark on the car': { applies: (notices, id) => !unsaid(id) && notices.every(([, date]) => date >= '2026-04-01'),
       en: [/leaves no mark on the car/], ja: [/車に目印が付かない/] },
     'describes the mark that the maker put on the car until March 2026': { applies: notices => notices.some(([, date]) => date < '2026-04-01'),
       en: [/\b(?:yellow|white|gold|silver|blue|red)\b/, /\b(?:paint|pen|stickers?)\b/], ja: [/黄|白|金色|銀色|青|赤/, /ペイント|ペン|ステッカー|シール/] },
@@ -1312,7 +1328,7 @@ test('every reviewed recall and improvement measure says how to tell a finished 
       continue;
     }
     for (const [rule, { applies = () => true, ...patterns }] of Object.entries(rules)) {
-      if (!applies(Object.entries(entry.filed))) continue;
+      if (!applies(Object.entries(entry.filed), id)) continue;
       for (const lang of ['en', 'ja']) {
         assert.ok(entry.localized[lang].checks.some(check => patterns[lang].every(pattern => pattern.test(check))), `${id} ${lang}: no point ${rule}`);
       }

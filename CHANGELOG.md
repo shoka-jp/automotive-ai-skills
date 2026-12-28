@@ -11,6 +11,8 @@ invalidates existing links or skill usage patterns.
 
 ### Added
 
+- Recall 外-4285 of 23 December 2026 (Jeep Wrangler JL and Gladiator JT36, 20,522 cars): a connector of the power steering pump can overheat, at worst with a fire. The US authority asks owners of the same cars to park outdoors, away from buildings, until the repair, because the fire can start in a parked car. The Japanese notice says nothing about parking, so the entry and the first line on the page of the car do, and name the source; the checklist has it with the recall. It is the first imported car with a page of its own.
+- Recall lookups: Jeep, Chrysler, Fiat, Abarth and Alfa Romeo, which share one page of Stellantis Japan. It has nothing of the current month and does not say how it shows a finished repair. So the checklist, the page of a car and the table say both: a recall that is only days old is missing there, and what appears there is not always still open.
 - Page that reads a car, English: a button below a result shows the values in US units (°F, mph, miles, psi) and back in metric ones. It changes the report on the screen, the text to copy for an AI, what is sent, saved or printed, and the speed in the warning for a car that was moving. The page starts in metric units, as the car reports them, and the choice holds until the page is loaded again: it is kept nowhere. The Japanese page has no such button. Tried with the practice cars only.
 
 ### Changed
@@ -19,6 +21,7 @@ invalidates existing links or skill usage patterns.
 
 ### Fixed
 
+- Checklist: the full model codes that begin with 7BA-, 7BF-, 3LA- or another newer prefix, as on the registration certificate, were refused although the car is in the list.
 - Page that reads a car: after a reading, and when no adapter was chosen, the link to tell us how it went led to the form for feedback on this project. That one asks neither for the adapter nor for the car. The link now leads to obd2-mcp's form for real adapters and cars. After a reading, the result, the version, the system and browser, the kind of connection if known and, with a cable, the number of its USB chip are filled in, and the page shows them. Where nothing was read, only the version and “In the browser” are.
 
 ## [1.8.0] - 2026-12-26

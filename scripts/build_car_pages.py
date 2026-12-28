@@ -278,6 +278,9 @@ def car_data(bundle):
             # Numbers without a sign that a driver could notice, and the names for the line at the top of the page.
             'signless': [number for number in listed['numbers'] if not any(number in item['numbers'] for block in blocks for item in block)],
             **({'line': {lang: line(sign_names(blocks, signs['entries'], lang), lang) for lang in LINE}} if blocks else {}),
+            # What has to be done until the repair, even without a sign: it stands above everything else.
+            **({'urgent': urgent} if (urgent := [{'numbers': [notice['id'] for notice in notices(item)], **entries[item['entry']]['until_done']}
+                                                for item in items if 'until_done' in entries[item['entry']]]) else {}),
             'related': family + same_car,
             'checked': ends(entries[item['entry']]['last_verified'] for item in items),
         }

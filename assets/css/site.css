@@ -604,6 +604,8 @@ a:hover { color: var(--blue-deep); }
 .car-box ul { list-style: none; margin: 0.3rem 0 0; padding: 0; }
 .car-button { font-weight: 600; padding: 0.3rem 0.6rem; border: 1px solid var(--blue); border-radius: 4px; text-decoration: none; }
 .car-button:hover { background: var(--card-hover); border-color: var(--orange); }
+/* What has to be done until the repair stands before anything else, because it holds without any sign. */
+.doc .car-urgent { margin: 0.6rem 0 0; padding: 0.6rem 0.8rem; border: 2px solid var(--orange); background: var(--paper-raised); color: var(--ink); line-height: 1.6; }
 /* For an owner whose car behaves strangely: on the first screen of a phone, without taking the place of the four steps. In the section to which
    it leads, whoever stands beside the road is sent on first. */
 .doc .car-strange, .doc .car-stopped { margin: 0.4rem 0 0; padding-left: 0.7rem; border-left: 4px solid var(--orange); font-size: 0.875rem; line-height: 1.55; }
