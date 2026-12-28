@@ -40,7 +40,7 @@ test('the first step is the lookup of the maker with the chassis number, in the 
   }
 });
 test('the first point says what to look for: every number of the entry, or the day on which a service campaign began', () => {
-  const known = new Set(notices.flatMap(([, entry]) => entry.campaign_ids.map(number => number.replace('改-', ''))));
+  const known = new Set(notices.flatMap(([, entry]) => entry.campaign_ids.map(number => number.replace(/^[改外]-/, ''))));
   const listed = text => [...new Set(text.match(/\d+/g))].filter(number => known.has(number)).sort();
   // The Accord CV3 has no profile, so no card shows its older measure. A later point names it.
   const later = { 'honda-brake-operating-simulator': ['改-662'] };
@@ -57,7 +57,7 @@ test('the first point says what to look for: every number of the entry, or the d
     const measure = entry.campaign_ids.some(number => number.startsWith('改-'));
     assert.deepEqual([/\blook for improvement measure \d/i.test(en), /改善対策\d/.test(ja)], [measure, measure], `${id}: recall or improvement measure`);
     for (const number of entry.campaign_ids) {
-      if (!later[id]?.includes(number)) assert.ok(listed(en).includes(number.replace('改-', '')), `${id}: ${number}`);
+      if (!later[id]?.includes(number)) assert.ok(listed(en).includes(number.replace(/^[改外]-/, '')), `${id}: ${number}`);
     }
   }
 });

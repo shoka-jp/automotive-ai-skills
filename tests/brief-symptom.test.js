@@ -107,7 +107,7 @@ test('no advice at a sign sounds like leave to drive where the first lines say n
 
 test('with a code and a year only the signs are left whose recall can apply, and without any one sentence says that this is no all-clear', () => {
   let left = 0, none = 0;
-  const number = { en: /(?<![\d-])(?:改-)?\d{3,4}(?=, \d|, 改| \()/g, ja: /(?<![\d-])(?:改-)?\d{3,4}(?=[・（])/g }, built = { en: /\((?:hybrids, )?built (\d{4})(?:–(\d{4}))?/, ja: /（(?:ハイブリッド車、)?(\d{4})(?:〜(\d{4}))?年製/ };
+  const number = { en: /(?<![\d-])(?:[改外]-)?\d{3,4}(?=, \d|, 改| \()/g, ja: /(?<![\d-])(?:[改外]-)?\d{3,4}(?=[・（])/g }, built = { en: /\((?:hybrids, )?built (\d{4})(?:–(\d{4}))?/, ja: /（(?:ハイブリッド車、)?(\d{4})(?:〜(\d{4}))?年製/ };
   for (const lang of LANGS) for (const profile of data.profiles) for (const { code, year } of each(profile)) {
     const { signs, items } = pages.cars[profile.id], covers = rows => rows.some(row => row.codes.includes(code) && row.years.some(([first, last]) => year >= first && year <= last + 1));
     const wanted = signs.flatMap(block => {

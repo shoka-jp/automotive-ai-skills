@@ -11,6 +11,9 @@ invalidates existing links or skill usage patterns.
 
 ### Added
 
+- Recall 外-4285 of 23 December 2026 (Jeep Wrangler JL and Gladiator JT36, 20,522 cars): a connector of the power steering pump can overheat, at worst with a fire. The US authority asks owners of the same cars to park outdoors, away from buildings, until the repair, because the fire can start in a parked car. The Japanese notice says nothing about parking, so the entry, the page of the car and the checklist do, and name the source. It is the first imported car with a page of its own.
+- Recall lookups: Jeep, Chrysler, Fiat, Abarth and Alfa Romeo, which share one page of Stellantis Japan. That page does not say how it shows a finished repair, so the checklist, the page of a car and the table say so instead of calling everything open that appears there.
+
 - Page that reads a car, English: a button below a result shows the values in US units (°F, mph, miles, psi) and back in metric ones. It changes the report on the screen, the text to copy for an AI, what is sent, saved or printed, and the speed in the warning for a car that was moving. The page starts in metric units, as the car reports them, and the choice holds until the page is loaded again: it is kept nowhere. The Japanese page has no such button. Tried with the practice cars only.
 
 ### Changed

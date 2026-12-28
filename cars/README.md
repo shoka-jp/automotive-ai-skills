@@ -94,6 +94,13 @@ Each car below has one page with the recalls and similar notices that we have ch
 - [Tanto LA600S/LA610S](https://shoka-jp.github.io/automotive-ai-skills/cars/tanto.html) <span>2013–2017</span>
 
 </div>
+<div class="res-block" markdown="1">
+
+### Jeep
+
+- [Wrangler JL / Gladiator JT36](https://shoka-jp.github.io/automotive-ai-skills/cars/wrangler-jl.html) <span>2020–2025</span>
+
+</div>
 </div>
 
 <!-- End of the list made by scripts/build_brief_data.py -->

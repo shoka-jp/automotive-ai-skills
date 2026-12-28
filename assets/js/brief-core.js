@@ -245,7 +245,7 @@ function recallLookup(data, { profile }, input, lang) {
     : [{ label: t.association, url: association.url }, { label: t.all, url: SITE + t.all_url.slice(1) }];
   const answer = maker?.suspended ? [t.suspended.replace('DATE', day(maker.suspended)).replace('CHECKED', day(maker.checked))]
     : [...(maker?.done ? [t.kinds.replace('YEAR', maker.campaigns.slice(0, 4))] : []),
-      maker && !maker.done ? t.open_only : t.done.replace('DONE', maker?.done ?? '実施済'), ...(maker ? [] : [t.some_open_only]), t.nothing];
+      maker?.unsaid ? t.unsaid : maker && !maker.done ? t.open_only : t.done.replace('DONE', maker?.done ?? '実施済'), ...(maker ? [] : [t.some_open_only]), t.nothing];
   return { title: t.title, links, phone: maker?.phone ? { label: t.phone, number: maker.phone } : null, notes: [answer.join(ja ? '' : ' '), t.private], suspended: Boolean(maker?.suspended) };
 }
 
@@ -276,7 +276,7 @@ export const messages = {
     hybrids: 'hybrids', 'not-hybrids': 'not the hybrids', 'some-codes': 'some model codes',
     details: 'The full entry linked below each one tells which cars and build dates it covers and describes the problem.',
     official: 'Official recall list (Japanese)',
-    'official-note': 'The transport ministry lists recalls and improvement measures for cars sold in Japan. Wait until rows appear or the page says 該当するリコール届出情報はありません (nothing found); before that it shows 0 件 (0 results). Check the model name in each row, because other vehicles with a similar code appear too. In the notice number, リ stands for a recall and 改 for an improvement measure. The first page shows ten rows, and recent notices may still be missing. Nothing found does not mean that there is no recall.',
+    'official-note': 'The transport ministry lists recalls and improvement measures for cars sold in Japan. Wait until rows appear or the page says 該当するリコール届出情報はありません (nothing found); before that it shows 0 件 (0 results). Check the model name in each row, because other vehicles with a similar code appear too. In the notice number, リ stands for a recall, 外 for a recall of an imported car and 改 for an improvement measure. The first page shows ten rows, and recent notices may still be missing. Nothing found does not mean that there is no recall.',
     'official-code': 'Notices for model code', 'official-search': 'Search with the full model code from the registration (with DBA- or similar)',
     'car-page': 'All checked notices for this car, with codes and build years',
     'official-ai': 'A fetched copy of the official recall list shows 0 件 (0 results) even when there are notices. Never take it for “no recalls”; ask the user to open the list.',
@@ -327,7 +327,7 @@ export const messages = {
     hybrids: 'ハイブリッド車', 'not-hybrids': 'ハイブリッド車以外', 'some-codes': '一部の型式',
     details: '対象の車と製造期間、問題の詳しい内容は、それぞれの「全文」のリンク先にあります。',
     official: '公式のリコール一覧',
-    'official-note': '日本で販売された車のリコールと改善対策は、国土交通省の一覧で確認できます。表が出るか「該当するリコール届出情報はありません」と出るまで待ってください（それまでは「0 件」と表示されます）。似た型式の別の車も載るので、通称名（車名）を確かめてください。届出番号の「リ」はリコール、「改」は改善対策です。1ページ目は10件までで、最近の届出はまだ載っていないことがあります。見つからなくても、リコールがないとは言えません。',
+    'official-note': '日本で販売された車のリコールと改善対策は、国土交通省の一覧で確認できます。表が出るか「該当するリコール届出情報はありません」と出るまで待ってください（それまでは「0 件」と表示されます）。似た型式の別の車も載るので、通称名（車名）を確かめてください。届出番号の「リ」はリコール、「外」は輸入車のリコール、「改」は改善対策です。1ページ目は10件までで、最近の届出はまだ載っていないことがあります。見つからなくても、リコールがないとは言えません。',
     'official-code': '型式ごとの届出一覧', 'official-search': '車検証の型式で検索（「DBA-」なども含めて入力）',
     'car-page': 'この車のリコールなどの一覧（型式・製造年つき）',
     'official-ai': '公式のリコール一覧は、取得しただけでは、届出があっても「0 件」に見えます。「リコールなし」と扱わず、利用者に開いて確かめてもらってください。',

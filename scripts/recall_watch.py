@@ -531,7 +531,7 @@ MAKER_NAMES = {
     'Honda': ('ホンダ', '本田', 'HONDA'), 'Toyota': ('トヨタ', 'TOYOTA'), 'Lexus': ('レクサス', 'LEXUS'),
     'Nissan': ('ニッサン', '日産', 'NISSAN'), 'Suzuki': ('スズキ', 'SUZUKI'), 'Daihatsu': ('ダイハツ', 'DAIHATSU'),
     'Mazda': ('マツダ', 'MAZDA'), 'Subaru': ('スバル', 'SUBARU'), 'Mitsubishi': ('ミツビシ', '三菱', 'MITSUBISHI'),
-    'Isuzu': ('いすゞ', 'イスズ', 'ISUZU'), 'Hino': ('日野', 'HINO'),
+    'Isuzu': ('いすゞ', 'イスズ', 'ISUZU'), 'Hino': ('日野', 'HINO'), 'Jeep': ('ジープ', 'JEEP'),
 }
 
 

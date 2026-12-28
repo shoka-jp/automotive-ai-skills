@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "library_entry_count": 74,
+  "library_entry_count": 75,
   "former_ids": {},
   "profiles": [
     {
@@ -5419,6 +5419,74 @@
           ]
         }
       }
+    },
+    {
+      "id": "wrangler-jl",
+      "label": {
+        "en": "Jeep Wrangler JL / Gladiator JT36",
+        "ja": "ジープ ラングラー JL系／グラディエーター JT36"
+      },
+      "aliases": [
+        "Wrangler JL",
+        "Wrangler Unlimited",
+        "Wrangler",
+        "Gladiator",
+        "ラングラー アンリミテッド",
+        "ラングラー JL",
+        "ラングラー",
+        "グラディエーター",
+        "JL20L",
+        "JL20S",
+        "JL36L",
+        "JL36S",
+        "JT36"
+      ],
+      "not": [
+        "JK",
+        "TJ",
+        "YJ"
+      ],
+      "market": "Japan",
+      "variants": [
+        {
+          "code": "JL20L",
+          "years": [
+            2020,
+            2025
+          ]
+        },
+        {
+          "code": "JL20S",
+          "years": [
+            2023,
+            2024
+          ]
+        },
+        {
+          "code": "JL36L",
+          "years": [
+            2020,
+            2023
+          ]
+        },
+        {
+          "code": "JL36S",
+          "years": [
+            2020,
+            2023
+          ]
+        },
+        {
+          "code": "JT36",
+          "years": [
+            2020,
+            2024
+          ]
+        }
+      ],
+      "entry_ids": [
+        "jeep-wrangler-jl-gladiator-power-steering-pump"
+      ]
     }
   ],
   "workflows": [
@@ -5647,6 +5715,7 @@
         "kinds": "It covers recalls and improvement measures, and service campaigns since YEAR.",
         "done": "Look at each notice on its own: DONE means that the maker has this one repair on record as done.",
         "open_only": "It lists only repairs that are still open.",
+        "unsaid": "The page does not say how it shows a finished repair. If a notice appears, ask a dealer whether the repair is done on this car.",
         "some_open_only": "The lookups of some importers list only repairs that are still open.",
         "nothing": "With a typing error in the number, the page can show another car or nothing. Old notices can be missing too, so nothing found is no proof that there is no recall.",
         "suspended": "This lookup has been out of service since DATE (as of CHECKED). Ask by phone or at a dealer.",
@@ -5662,6 +5731,7 @@
         "kinds": "リコール・改善対策と、YEAR年以降のサービスキャンペーンが分かります。",
         "done": "メーカーが国に出した届出ごとに見てください。「DONE」は、その届出の修理が済んだというメーカーの記録です。",
         "open_only": "まだ終わっていない修理だけが出ます。",
+        "unsaid": "終わった修理がどう表示されるかは、ページに書かれていません。メーカーが国に出した届出が出てきたら、この車で修理が済んでいるかを、販売店に確かめてください。",
         "some_open_only": "輸入車では、まだ終わっていない修理だけが出る検索もあります。",
         "nothing": "番号を打ち間違えると、別の車の結果が出たり、何も出なかったりすることがあります。古い届出も出ないことがあるので、何も出なくてもリコールがない証明にはなりません。",
         "suspended": "この検索はDATEから止まっています（CHECKED確認）。電話か販売店で確認してください。",
@@ -5951,6 +6021,80 @@
         "suspended": "2026-10-21",
         "sources": [],
         "checked": "2026-12-23"
+      },
+      "Jeep": {
+        "ja": "ジープ",
+        "url": "https://fcagroup.recallinfo.net/Rinfo/search/index.php",
+        "recalls": "2000-01",
+        "campaigns": null,
+        "done": null,
+        "unsaid": true,
+        "delay": "month_end",
+        "phone": "0120-712-812",
+        "sources": [
+          "https://www.mlit.go.jp/report/press/content/002051368.pdf"
+        ],
+        "checked": "2026-12-28"
+      },
+      "Chrysler": {
+        "ja": "クライスラー",
+        "url": "https://fcagroup.recallinfo.net/Rinfo/search/index.php",
+        "recalls": "2000-01",
+        "campaigns": null,
+        "done": null,
+        "unsaid": true,
+        "delay": "month_end",
+        "phone": "0120-300-813",
+        "sources": [
+          "https://www.mlit.go.jp/report/press/content/002051368.pdf"
+        ],
+        "checked": "2026-12-28"
+      },
+      "Fiat": {
+        "ja": "フィアット",
+        "url": "https://fcagroup.recallinfo.net/Rinfo/search/index.php",
+        "recalls": "2000-01",
+        "campaigns": null,
+        "done": null,
+        "unsaid": true,
+        "delay": "month_end",
+        "phone": "0120-404-053",
+        "sources": [
+          "https://www.mlit.go.jp/report/press/content/002051368.pdf"
+        ],
+        "checked": "2026-12-28"
+      },
+      "Abarth": {
+        "ja": "アバルト",
+        "url": "https://fcagroup.recallinfo.net/Rinfo/search/index.php",
+        "recalls": "2000-01",
+        "campaigns": null,
+        "done": null,
+        "unsaid": true,
+        "delay": "month_end",
+        "phone": "0120-130-595",
+        "sources": [
+          "https://www.mlit.go.jp/report/press/content/002051368.pdf"
+        ],
+        "checked": "2026-12-28"
+      },
+      "Alfa Romeo": {
+        "ja": "アルファロメオ",
+        "also": [
+          "アルファ ロメオ",
+          "Alfa"
+        ],
+        "url": "https://fcagroup.recallinfo.net/Rinfo/search/index.php",
+        "recalls": "2000-01",
+        "campaigns": null,
+        "done": null,
+        "unsaid": true,
+        "delay": "month_end",
+        "phone": "0120-779-159",
+        "sources": [
+          "https://www.mlit.go.jp/report/press/content/002051368.pdf"
+        ],
+        "checked": "2026-12-28"
       }
     }
   },
@@ -9139,6 +9283,56 @@
           "advice": "交換済みのインフレータの再リコール5920も探す。国土交通省もマツダも、未実施ならすぐに修理を受けるよう求めている。本プロジェクトの助言：その車をそれ以上走らせる前にマツダの販売店へ電話し、答えが出るまで助手席に人を乗せない。"
         }
       }
+    },
+    "jeep-wrangler-jl-gladiator-power-steering-pump": {
+      "id": "jeep-wrangler-jl-gladiator-power-steering-pump",
+      "severity": "critical",
+      "evidence_type": "recall",
+      "campaign_ids": [
+        "外-4285"
+      ],
+      "source_urls": [
+        "https://www.mlit.go.jp/report/press/content/002051368.pdf",
+        "https://www.mlit.go.jp/report/press/content/002051369.pdf",
+        "https://www.nhtsa.gov/press-releases/urgent-park-outside-warning-issued-1-million-jeeps",
+        "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V363-5757.pdf"
+      ],
+      "last_verified": "2026-12-28",
+      "filed": {
+        "外-4285": "2026-12-23"
+      },
+      "localized": {
+        "en": {
+          "title": "Jeep Wrangler JL and Gladiator JT imported 2020–2025 — power steering pump recall (connector may overheat, fire risk)",
+          "path": "data/known-issues/jeep-wrangler-jl-gladiator-power-steering-pump.html",
+          "scope": "- **Vehicles:** Recall 外-4285 (filed 2026-12-23) covers 20,522 cars. Wrangler Unlimited (four doors): 3BA-JL20L (12,437), 3BA-JL36L (4,709), 7BA-JL36L (584), 3LA-JL20L (581) and 7BA-JL20L (400). Wrangler (two doors): 3BA-JL36S (464), 7BA-JL36S (338) and 7BA-JL20S (100). Gladiator: 7BF-JT36 (909). In the US, recall 26V363 covers 1,076,999 Wranglers and Gladiators of the model years 2021 to 2025.\n- **Engines/components:** The electric-hydraulic pump of the power steering and its power supply harness, at the connector between them.\n- **Production window:** The notice gives import dates, not build dates: 2020-11-07 to 2025-03-24 overall. JL20L 2020-11-07 to 2025-03-24, JL36L 2020-11-07 to 2023-12-04, JL36S 2020-11-07 to 2023-07-24, JL20S 2024-08-11 to 2024-12-16, JT36 2021-02-18 to 2024-03-04. The US cars were built from 2020-06-24 to 2024-12-02. The chassis-number ranges can include cars that are not covered.\n- **Markets:** Japan. The types ABA-JL20L and ABA-JL36L of the same Wrangler generation have no row, nor does the older Wrangler JK. A car that somebody imported privately can fall under the recall of the country for which it was built.",
+          "issue": "The car can catch fire, even while it is parked and switched off. The power steering has an electric pump, and on some cars the connector that brings it the current was not joined properly at the factory. Then the electrical resistance in the connector rises, and the connector and the parts around it can overheat. The Japanese notice names a fire as the worst case. That it can also start in a parked car is the warning of the US safety authority, for the same fault on cars sold there.",
+          "checks": [
+            "Enter the chassis number in Jeep's recall lookup and look for recall 外-4285. Until the recall is done, park the car outdoors, away from buildings and other vehicles, as the US authority advises. If you are buying, have it done before you take the car.",
+            "The lookup's page does not say how it shows a finished repair, but the car does: it gets a sticker for this recall near the striker of the driver's door, the metal loop in the door opening that the lock grips. Ask for the dealer record as well. It tells whether the connection was only checked, or the pump and the harness were replaced.",
+            "Go by the chassis number and the import date. The model year and the year of first registration can differ from it.",
+            "If the car was imported privately, Stellantis Japan's lookup does not know it. For a car built for the US, look for recall 26V363 with the VIN in the [lookup of the US authority](https://www.nhtsa.gov/recalls)."
+          ],
+          "advice": "Until the recall is done, park the car outdoors, away from buildings and other vehicles, as the US authority advises. If you are buying, have it done before you take the car."
+        },
+        "ja": {
+          "title": "ジープ ラングラー JL・グラディエーター JT（2020〜2025年輸入） — パワーステアリングポンプのリコール（コネクターの過熱による火災のおそれ）",
+          "path": "data/known-issues/jeep-wrangler-jl-gladiator-power-steering-pump.ja.html",
+          "scope": "- **車種:** リコール外-4285（2026年12月23日届出）の対象は20,522台です。ラングラー アンリミテッド（4ドア）は、3BA-JL20L（12,437台）・3BA-JL36L（4,709台）・7BA-JL36L（584台）・3LA-JL20L（581台）・7BA-JL20L（400台）。ラングラー（2ドア）は、3BA-JL36S（464台）・7BA-JL36S（338台）・7BA-JL20S（100台）。グラディエーターは7BF-JT36（909台）です。アメリカのリコール26V363は、2021〜2025年モデルのラングラーとグラディエーター1,076,999台が対象です。\n- **エンジン/部位:** パワーステアリングの電動油圧ポンプと、その電源ハーネスをつなぐコネクター。\n- **生産時期:** 届出にあるのは製造日ではなく輸入日で、全体では2020年11月7日〜2025年3月24日です。JL20Lは2020年11月7日〜2025年3月24日、JL36Lは2020年11月7日〜2023年12月4日、JL36Sは2020年11月7日〜2023年7月24日、JL20Sは2024年8月11日〜2024年12月16日、JT36は2021年2月18日〜2024年3月4日。アメリカの対象車は、2020年6月24日〜2024年12月2日に作られています。車台番号の範囲には、対象でない車も含まれることがあります。\n- **仕向け:** 日本。同じ世代のラングラーでも、ABA-JL20LとABA-JL36Lの行はありません。旧型のラングラーJKの行もありません。個人などが並行輸入した車は、その車が作られた国のリコールの対象になることがあります。",
+          "issue": "車が燃えるおそれがあります。エンジンを切って止めている間でも起こりえます。パワーステアリングには電動のポンプがあり、そこへ電気を送るコネクターが、製造のときに正しくつながっていない車があります。すると、コネクターの電気抵抗が大きくなり、コネクターやまわりの部品が過熱します。日本の届出は、最悪の場合として火災を挙げています。止めている間にも燃えるおそれがあることは、アメリカで売られた車の同じ不具合について、アメリカの当局（NHTSA）が警告しています。",
+          "checks": [
+            "ジープのリコール対象検索に車台番号を入力し、リコール外-4285を探す。修理が済むまでは、建物やほかの車から離して、屋外に止める（アメリカの当局の助言）。買う前なら、引き渡しの前に済ませてもらう。",
+            "終わった修理がどう表示されるかは、検索のページに書かれていない。車では、運転席ドアの開口部にある金具（ドアストライカー）の近くに貼られる、このリコールのステッカーで分かる。販売店の作業記録も見せてもらう。点検だけで済んだのか、ポンプとハーネスを取り替えたのかが分かる。",
+            "車台番号と輸入日で判断する。モデル年や初度登録年は、輸入日とずれることがある。",
+            "並行輸入の車は、Stellantisジャパンの検索には出てこない。アメリカ向けの車なら、[アメリカの当局の検索](https://www.nhtsa.gov/recalls)にVINを入力し、リコール26V363を探す。"
+          ],
+          "advice": "修理が済むまでは、建物やほかの車から離して、屋外に止める（アメリカの当局の助言）。買う前なら、引き渡しの前に済ませてもらう。"
+        }
+      },
+      "until_done": {
+        "en": "Park the car outdoors, away from buildings and other vehicles. The US authority asks US owners to do so, because the fire can start in a parked car.",
+        "ja": "建物やほかの車から離して、屋外に止めてください。止めている間にも燃えるおそれがあるため、アメリカの当局がオーナーに求めています。"
+      }
     }
   },
   "makers": [
@@ -9223,6 +9417,13 @@
       "ja": "ダイハツ",
       "cars": [
         "tanto"
+      ]
+    },
+    {
+      "en": "Jeep",
+      "ja": "ジープ",
+      "cars": [
+        "wrangler-jl"
       ]
     }
   ],
@@ -12377,6 +12578,120 @@
             ]
           }
         ]
+      ],
+      "wrangler-jl": [
+        [
+          {
+            "entry": "jeep-wrangler-jl-gladiator-power-steering-pump",
+            "sign": 0,
+            "numbers": [
+              "外-4285"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "JL20L"
+                ],
+                "years": [
+                  [
+                    2020,
+                    2025
+                  ]
+                ]
+              },
+              {
+                "codes": [
+                  "JL20S"
+                ],
+                "years": [
+                  [
+                    2023,
+                    2024
+                  ]
+                ]
+              },
+              {
+                "codes": [
+                  "JL36L",
+                  "JL36S"
+                ],
+                "years": [
+                  [
+                    2020,
+                    2023
+                  ]
+                ]
+              },
+              {
+                "codes": [
+                  "JT36"
+                ],
+                "years": [
+                  [
+                    2020,
+                    2024
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "entry": "jeep-wrangler-jl-gladiator-power-steering-pump",
+            "sign": 1,
+            "numbers": [
+              "外-4285"
+            ],
+            "rows": [
+              {
+                "codes": [
+                  "JL20L"
+                ],
+                "years": [
+                  [
+                    2020,
+                    2025
+                  ]
+                ]
+              },
+              {
+                "codes": [
+                  "JL20S"
+                ],
+                "years": [
+                  [
+                    2023,
+                    2024
+                  ]
+                ]
+              },
+              {
+                "codes": [
+                  "JL36L",
+                  "JL36S"
+                ],
+                "years": [
+                  [
+                    2020,
+                    2023
+                  ]
+                ]
+              },
+              {
+                "codes": [
+                  "JT36"
+                ],
+                "years": [
+                  [
+                    2020,
+                    2024
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
       ]
     },
     "entries": {
@@ -14339,6 +14654,62 @@
               }
             ],
             "now": "乗り続ける前にマツダの販売店へ電話し、分かるまでは助手席に人を乗せないでください。"
+          }
+        }
+      ],
+      "jeep-wrangler-jl-gladiator-power-steering-pump": [
+        {
+          "from": "notice",
+          "en": {
+            "names": [
+              {
+                "light": "steering_message",
+                "name": "message “Service Power Steering”",
+                "hint": "the power steering needs service"
+              },
+              {
+                "name": "the steering suddenly gets heavy"
+              }
+            ],
+            "now": "Stop in a safe place, switch the car off, and call a dealer or roadside assistance instead of driving on. Keep it outdoors, away from buildings and other vehicles."
+          },
+          "ja": {
+            "names": [
+              {
+                "light": "steering_message",
+                "name": "「Service Power Steering」の表示",
+                "hint": "パワーステアリングの点検が必要"
+              },
+              {
+                "name": "ハンドルが急に重くなる"
+              }
+            ],
+            "now": "安全な場所に止めて電源を切り、そのまま走らずに、販売店かロードサービスに連絡してください。建物やほかの車から離して、屋外に置いてください。"
+          }
+        },
+        {
+          "from": "project",
+          "en": {
+            "names": [
+              {
+                "name": "a burning smell"
+              },
+              {
+                "name": "smoke"
+              }
+            ],
+            "now": "Stop in a safe place, switch the car off, get everyone out and away from it, and call the fire service (119 in Japan). Do not open the bonnet."
+          },
+          "ja": {
+            "names": [
+              {
+                "name": "焦げたにおい"
+              },
+              {
+                "name": "煙"
+              }
+            ],
+            "now": "安全な場所に止めて電源を切り、全員が車から離れて、119番に通報してください。ボンネットは開けないでください。"
           }
         }
       ]

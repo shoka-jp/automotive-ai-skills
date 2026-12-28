@@ -37,7 +37,7 @@
 
 <!-- Made by scripts/build_brief_data.py. Do not edit: change the entry or index.yaml, then run it again. -->
 
-[トヨタ](#トヨタ) · [日産](#日産) · [ホンダ](#ホンダ) · [マツダ](#マツダ) · [スバル](#スバル) · [スズキ](#スズキ) · [三菱](#三菱) · [ダイハツ](#ダイハツ)
+[トヨタ](#トヨタ) · [日産](#日産) · [ホンダ](#ホンダ) · [マツダ](#マツダ) · [スバル](#スバル) · [スズキ](#スズキ) · [三菱](#三菱) · [ダイハツ](#ダイハツ) · [ジープ](#ジープ)
 
 #### トヨタ
 
@@ -147,6 +147,12 @@
 |---|---|
 | タント LA600S/<wbr>LA610S、2016〜2017年製 | リコール 4470（2019年）：[後輪ドラムブレーキの自動調整機構のリコール（自動調整が働かなくなるおそれ）](./daihatsu-tanto-la600s-rear-brake-adjuster.ja.md)([EN](./daihatsu-tanto-la600s-rear-brake-adjuster.md)) |
 | タント LA600S/<wbr>LA610S、2013〜2016年製 | リコール 4471（2019年）：[ブレーキブースタの腐食のリコール（ブレーキの補助が弱まり、制動距離が延びるおそれ）](./daihatsu-tanto-la600s-brake-booster-corrosion.ja.md)([EN](./daihatsu-tanto-la600s-brake-booster-corrosion.md)) |
+
+#### ジープ
+
+| 車種 | 届出（届出年）と起こること |
+|---|---|
+| ラングラー JL・グラディエーター JT（2020〜2025年輸入）<br>JL20L, JL20S, JL36L, JL36S, JT36 | リコール 外-4285（2026年）：[パワーステアリングポンプのリコール（コネクターの過熱による火災のおそれ）](./jeep-wrangler-jl-gladiator-power-steering-pump.ja.md)([EN](./jeep-wrangler-jl-gladiator-power-steering-pump.md)) |
 
 <!-- End of the tables made by scripts/build_brief_data.py -->
 

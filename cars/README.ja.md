@@ -94,6 +94,13 @@
 - [タント LA600S/LA610S](https://shoka-jp.github.io/automotive-ai-skills/cars/tanto.ja.html) <span>2013〜2017</span>
 
 </div>
+<div class="res-block" markdown="1">
+
+### ジープ
+
+- [ラングラー JL系／グラディエーター JT36](https://shoka-jp.github.io/automotive-ai-skills/cars/wrangler-jl.ja.html) <span>2020〜2025</span>
+
+</div>
 </div>
 
 <!-- End of the list made by scripts/build_brief_data.py -->

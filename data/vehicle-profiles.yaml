@@ -2296,3 +2296,34 @@ profiles:
       years:
       - 2007
       - 2009
+- id: wrangler-jl
+  label:
+    en: Jeep Wrangler JL / Gladiator JT36
+    ja: ジープ ラングラー JL系／グラディエーター JT36
+  aliases:
+  - Wrangler JL
+  - Wrangler Unlimited
+  - Wrangler
+  - Gladiator
+  - ラングラー アンリミテッド
+  - ラングラー JL
+  - ラングラー
+  - グラディエーター
+  - JL20L
+  - JL20S
+  - JL36L
+  - JL36S
+  - JT36
+  not: [JK, TJ, YJ] # older Wranglers
+  market: Japan
+  variants:
+  # The rows of 外-4285 have import dates: JL20L 2020-11-07 to 2025-03-24, JL20S 2024-08-11 to 2024-12-16, JL36L 2020-11-07 to
+  # 2023-12-04, JL36S 2020-11-07 to 2023-07-24, JT36 2021-02-18 to 2024-03-04. A car can have been built in the year before its
+  # import, so JL20S and JT36 begin a year earlier here. The US cars with this fault were built from June 2020 on.
+  - {code: JL20L, years: [2020, 2025]}
+  - {code: JL20S, years: [2023, 2024]}
+  - {code: JL36L, years: [2020, 2023]}
+  - {code: JL36S, years: [2020, 2023]}
+  - {code: JT36, years: [2020, 2024]}
+  entry_ids:
+  - jeep-wrangler-jl-gladiator-power-steering-pump

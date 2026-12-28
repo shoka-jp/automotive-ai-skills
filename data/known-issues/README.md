@@ -37,7 +37,7 @@ Each table is sorted by car. The build years and the model codes cover all cars 
 
 <!-- Made by scripts/build_brief_data.py. Do not edit: change the entry or index.yaml, then run it again. -->
 
-[Toyota](#toyota) · [Nissan](#nissan) · [Honda](#honda) · [Mazda](#mazda) · [Subaru](#subaru) · [Suzuki](#suzuki) · [Mitsubishi](#mitsubishi) · [Daihatsu](#daihatsu)
+[Toyota](#toyota) · [Nissan](#nissan) · [Honda](#honda) · [Mazda](#mazda) · [Subaru](#subaru) · [Suzuki](#suzuki) · [Mitsubishi](#mitsubishi) · [Daihatsu](#daihatsu) · [Jeep](#jeep)
 
 #### Toyota
 
@@ -147,6 +147,12 @@ Each table is sorted by car. The build years and the model codes cover all cars 
 |---|---|
 | Tanto LA600S/<wbr>LA610S, built 2016–2017 | Recall 4470 (2019): [Rear drum brake adjuster recall (automatic adjustment may stop working)](./daihatsu-tanto-la600s-rear-brake-adjuster.md) ([日本語](./daihatsu-tanto-la600s-rear-brake-adjuster.ja.md)) |
 | Tanto LA600S/<wbr>LA610S, built 2013–2016 | Recall 4471 (2019): [Brake booster corrosion recall (brake assistance may weaken, longer stopping distance)](./daihatsu-tanto-la600s-brake-booster-corrosion.md) ([日本語](./daihatsu-tanto-la600s-brake-booster-corrosion.ja.md)) |
+
+#### Jeep
+
+| Car | Notice (year filed) and what can happen |
+|---|---|
+| Wrangler JL and Gladiator JT imported 2020–2025<br>JL20L, JL20S, JL36L, JL36S, JT36 | Recall 外-4285 (2026): [Power steering pump recall (connector may overheat, fire risk)](./jeep-wrangler-jl-gladiator-power-steering-pump.md) ([日本語](./jeep-wrangler-jl-gladiator-power-steering-pump.ja.md)) |
 
 <!-- End of the tables made by scripts/build_brief_data.py -->
 

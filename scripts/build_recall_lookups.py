@@ -23,8 +23,8 @@ PAGES = {'en': ROOT / 'docs/recall-lookups.md', 'ja': ROOT / 'docs/recall-lookup
 START, END = '<!-- table of _data/recall_lookups.yml: start -->', '<!-- table: end -->'
 
 REQUIRED = {'ja', 'url', 'recalls', 'campaigns', 'done', 'delay', 'phone', 'sources', 'checked'}
-OPTIONAL = {'also', 'not', 'url_en', 'done_en', 'done_since', 'suspended'}
-DELAYS = {None, 'over_two_weeks', 'about_two_weeks'}
+OPTIONAL = {'also', 'not', 'url_en', 'done_en', 'done_since', 'suspended', 'unsaid'}
+DELAYS = {None, 'over_two_weeks', 'about_two_weeks', 'month_end'}
 MONTH = re.compile(r'\d{4}-(0[1-9]|1[0-2])')
 PHONE = re.compile(r'0120-\d{6}|0120-\d{3}-\d{3}|0800-\d{3}-\d{4}')  # numbers that are free of charge in Japan
 # Words that the brief and the include replace. Liquid cannot replace a {word} in braces.
@@ -33,20 +33,20 @@ PLACEHOLDERS = {'link': {'MAKER'}, 'link_en': {'MAKER'}, 'kinds': {'YEAR'}, 'don
 WORDS = {
     'en': {
         'head': ['Lookup and phone', 'Recalls / campaigns since', 'Once repaired'], 'both': '{0} / {1}',
-        'link_en': '{maker} (in English)', 'since': '{0}', 'gone': 'nothing',
-        'over_two_weeks': '{0} (2+ weeks)', 'about_two_weeks': '{0} (about 2 weeks)',
+        'link_en': '{maker} (in English)', 'since': '{0}', 'gone': 'nothing', 'unsaid': 'not stated',
+        'over_two_weeks': '{0} (2+ weeks)', 'about_two_weeks': '{0} (about 2 weeks)', 'month_end': '{0} (as of the end of last month)',
         'suspended': 'out of service since {0}', 'read': "Read on the makers' pages: {0}.", 'to': ' to ',
     },
     'ja': {
         'head': ['検索ページと電話', 'リコールなど／サービスキャンペーン', '修理が終わると'], 'both': '{0}／{1}',
-        'link_en': '{maker}（英語）', 'since': '{0}年〜', 'gone': '出ない',
-        'over_two_weeks': '{0}・2週間〜', 'about_two_weeks': '{0}・約2週間',
+        'link_en': '{maker}（英語）', 'since': '{0}年〜', 'gone': '出ない', 'unsaid': '記載なし',
+        'over_two_weeks': '{0}・2週間〜', 'about_two_weeks': '{0}・約2週間', 'month_end': '{0}・先月末まで',
         'suspended': '{0}から停止中', 'read': 'メーカーのページを確認した日：{0}', 'to': '〜',
     },
     'es': {
         'head': ['Consulta y teléfono', 'Llamadas a revisión / campañas desde', 'Tras la reparación'], 'both': '{0} / {1}',
-        'link_en': '{maker} (en inglés)', 'since': '{0}', 'gone': 'nada',
-        'over_two_weeks': '{0} (2 semanas o más)', 'about_two_weeks': '{0} (unas 2 semanas)',
+        'link_en': '{maker} (en inglés)', 'since': '{0}', 'gone': 'nada', 'unsaid': 'no se indica',
+        'over_two_weeks': '{0} (2 semanas o más)', 'about_two_weeks': '{0} (unas 2 semanas)', 'month_end': '{0} (hasta fin del mes pasado)',
         'suspended': 'fuera de servicio desde {0}', 'read': 'Leído en las páginas de los fabricantes: {0}.', 'to': ' a ',
     },
 }
@@ -102,6 +102,8 @@ def problems(data: dict, profiles: list[dict]) -> list[str]:
             found.append(f'{name}: done_en is the word of the lookup in url_en for done, so it needs both')
         if maker['done'] and not maker['campaigns']:
             found.append(f'{name}: the brief tells since when service campaigns are included, so campaigns is needed beside done')
+        if 'unsaid' in maker and (maker['unsaid'] is not True or maker['done']):
+            found.append(f'{name}: unsaid is true or left out, and it needs done: null')
         if maker['delay'] not in DELAYS:
             found.append(f"{name}: delay '{maker['delay']}' is unknown")
         if maker['phone'] is not None and not PHONE.fullmatch(str(maker['phone'])):
@@ -155,7 +157,7 @@ def table(data: dict, lang: str) -> str:
         label, url, done = maker['ja'] if lang == 'ja' else name, maker['url'], maker['done']
         if lang != 'ja' and maker.get('url_en'):
             label, url, done = words['link_en'].format(maker=label), maker['url_en'], maker.get('done_en') or done
-        repaired = done or words['gone']
+        repaired = done or words['unsaid' if maker.get('unsaid') else 'gone']
         if maker['delay']:
             repaired = words[maker['delay']].format(repaired)
         if maker.get('suspended'):

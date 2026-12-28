@@ -31,12 +31,17 @@ Un aviso de llamada a revisión (recall) dice a qué coches puede afectar. Si a 
 | [BMW (en inglés)](https://rscjp-bmw.bmwgroup.com/recallsearchbmwweb/pages/recall_search.jsf)<br>[0120-954-018](tel:0120954018) | – | nada |
 | [Mercedes-Benz](https://www.mercedes-benz.jp/myservice/recall/search/index.html) | – | nada (unas 2 semanas) |
 | [Volkswagen](https://www.volkswagen.co.jp/ja/volkswagen/recall.html)<br>[0120-993-199](tel:0120993199) | – | fuera de servicio desde 2026-10-21 |
+| [Jeep](https://fcagroup.recallinfo.net/Rinfo/search/index.php)<br>[0120-712-812](tel:0120712812) | 2000 / – | no se indica (hasta fin del mes pasado) |
+| [Chrysler](https://fcagroup.recallinfo.net/Rinfo/search/index.php)<br>[0120-300-813](tel:0120300813) | 2000 / – | no se indica (hasta fin del mes pasado) |
+| [Fiat](https://fcagroup.recallinfo.net/Rinfo/search/index.php)<br>[0120-404-053](tel:0120404053) | 2000 / – | no se indica (hasta fin del mes pasado) |
+| [Abarth](https://fcagroup.recallinfo.net/Rinfo/search/index.php)<br>[0120-130-595](tel:0120130595) | 2000 / – | no se indica (hasta fin del mes pasado) |
+| [Alfa Romeo](https://fcagroup.recallinfo.net/Rinfo/search/index.php)<br>[0120-779-159](tel:0120779159) | 2000 / – | no se indica (hasta fin del mes pasado) |
 
-Leído en las páginas de los fabricantes: 2026-12-23.
+Leído en las páginas de los fabricantes: 2026-12-23 a 2026-12-28.
 
 <!-- table: end -->
 
-Los años indican desde cuándo se encuentran los avisos; «llamadas a revisión» incluye las medidas de mejora (改善対策) y «campañas» son las campañas de servicio (サービスキャンペーン). La última columna dice qué aparece tras la reparación y cuánto puede tardar. «–» significa que el fabricante no lo indica.
+Los años indican desde cuándo se encuentran los avisos; «llamadas a revisión» incluye las medidas de mejora (改善対策) y «campañas» son las campañas de servicio (サービスキャンペーン). La última columna dice qué aparece tras la reparación y cuánto puede tardar. «–» significa que el fabricante no lo indica. «No se indica» significa que la página no dice cómo muestra una reparación terminada: si aparece un aviso, pregunta a un concesionario si está hecha en este coche.
 
 Si no puedes usar la página, llama por teléfono (gratis en Japón) con el certificado a mano. La mayoría de las páginas están solo en japonés. Varios fabricantes tienen también una página pequeña en inglés, pero responde solo sobre las llamadas a revisión de los airbags Takata. La consulta de Subaru está cerrada de 4:00 a 6:00 de la mañana (hora de Japón) y la de Mercedes-Benz puede estarlo de 2:00 a 3:00.
 
@@ -55,8 +60,9 @@ Si no puedes usar la página, llama por teléfono (gratis en Japón) con el cert
 - **Autobuses de FUSO BUS:** tienen una [consulta propia](https://www.fusobus.com/recall.html). Introduce allí el número de chasis; abarca los mismos años que la de Mitsubishi Fuso.
 - **smart:** usa la consulta de Mercedes-Benz de la tabla.
 - **Coches que faltan incluso en la consulta de su propia marca:** Honda nombra el Cherokee y los Crossroad, Horizon y Jazz que otros fabricaron para ella; Subaru, el Bighorn, el Leone Van y el Traviq. Pregunta por teléfono.
+- **Jeep, Chrysler, Fiat, Abarth y Alfa Romeo** comparten la página de la tabla. Solo tiene coches que importó la propia Stellantis Japan, y el número se escribe sin guion.
 - **MINI:** su [página de llamadas a revisión](https://www.mini.jp/ja_JP/home/service/recall/index.html) lleva a la consulta; teléfono 0120-971-313.
-- **Otros importadores:** el ministerio de transporte tiene una [lista de las páginas de los fabricantes](https://renrakuda.mlit.go.jp/renrakuda/recall-labelinfo.html), entre ellas Alpina, Bentley, Ford, GM, Porsche y Rolls-Royce. Audi, Volvo, Peugeot, Citroën, Fiat, Jeep y Renault no están en ella: pregunta a un concesionario o al importador.
+- **Otros importadores:** el ministerio de transporte tiene una [lista de las páginas de los fabricantes](https://renrakuda.mlit.go.jp/renrakuda/recall-labelinfo.html), entre ellas Alpina, Bentley, Ford, GM, Porsche y Rolls-Royce. Audi, Volvo, Peugeot, Citroën y Renault no están en ella: pregunta a un concesionario o al importador.
 - **Importado por particulares:** estas consultas son para coches que el fabricante o su importador vendió en Japón. Usa la consulta del país para el que se fabricó el coche.
 
 Para ver qué llamadas a revisión existen para un modelo, [crea una lista de comprobación](../tools/vehicle-brief.html) (en inglés) o usa la [búsqueda del ministerio](https://renrakuda.mlit.go.jp/renrakuda/recall-search.html) (en japonés). El [Vehicle Recall Checker](../skills/vehicle-recall-checker/README.es.md) ayuda a registrar lo que se comprobó.

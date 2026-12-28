@@ -31,12 +31,17 @@ A recall notice tells which cars it can cover. Whether a repair is still open on
 | [BMW (in English)](https://rscjp-bmw.bmwgroup.com/recallsearchbmwweb/pages/recall_search.jsf)<br>[0120-954-018](tel:0120954018) | – | nothing |
 | [Mercedes-Benz](https://www.mercedes-benz.jp/myservice/recall/search/index.html) | – | nothing (about 2 weeks) |
 | [Volkswagen](https://www.volkswagen.co.jp/ja/volkswagen/recall.html)<br>[0120-993-199](tel:0120993199) | – | out of service since 2026-10-21 |
+| [Jeep](https://fcagroup.recallinfo.net/Rinfo/search/index.php)<br>[0120-712-812](tel:0120712812) | 2000 / – | not stated (as of the end of last month) |
+| [Chrysler](https://fcagroup.recallinfo.net/Rinfo/search/index.php)<br>[0120-300-813](tel:0120300813) | 2000 / – | not stated (as of the end of last month) |
+| [Fiat](https://fcagroup.recallinfo.net/Rinfo/search/index.php)<br>[0120-404-053](tel:0120404053) | 2000 / – | not stated (as of the end of last month) |
+| [Abarth](https://fcagroup.recallinfo.net/Rinfo/search/index.php)<br>[0120-130-595](tel:0120130595) | 2000 / – | not stated (as of the end of last month) |
+| [Alfa Romeo](https://fcagroup.recallinfo.net/Rinfo/search/index.php)<br>[0120-779-159](tel:0120779159) | 2000 / – | not stated (as of the end of last month) |
 
-Read on the makers' pages: 2026-12-23.
+Read on the makers' pages: 2026-12-23 to 2026-12-28.
 
 <!-- table: end -->
 
-The years tell from when on notices can be found; “recalls” includes improvement measures (改善対策), and “campaigns” are service campaigns (サービスキャンペーン). The last column has what appears after the repair, and how long that can take. “–” means that the maker does not say.
+The years tell from when on notices can be found; “recalls” includes improvement measures (改善対策), and “campaigns” are service campaigns (サービスキャンペーン). The last column has what appears after the repair, and how long that can take. “–” means that the maker does not say. “Not stated” means that the page does not tell how it shows a finished repair: if a notice appears, ask a dealer whether it is done on this car.
 
 If you cannot use the page, call the number (free of charge in Japan) with the registration certificate at hand. Most of the pages are in Japanese only. Several makers also have a small English page, but it answers only for the Takata airbag recalls. Subaru's lookup is closed from 4:00 to 6:00 in the morning (Japan time), and Mercedes-Benz's can be closed from 2:00 to 3:00.
 
@@ -55,8 +60,9 @@ If you cannot use the page, call the number (free of charge in Japan) with the r
 - **Buses of FUSO BUS:** they have a [lookup of their own](https://www.fusobus.com/recall.html). Enter the chassis number there; it covers the same years as the one of Mitsubishi Fuso.
 - **smart:** use the lookup of Mercedes-Benz in the table.
 - **Cars that are missing even in the lookup of their own brand:** Honda names the Cherokee and the Crossroad, Horizon and Jazz that others built for it, Subaru the Bighorn, Leone Van and Traviq. Ask by phone.
+- **Jeep, Chrysler, Fiat, Abarth and Alfa Romeo** share the page in the table. It has only cars that Stellantis Japan imported itself, and it takes the number without a hyphen.
 - **MINI:** its own [recall page](https://www.mini.jp/ja_JP/home/service/recall/index.html) leads to the lookup; phone 0120-971-313.
-- **Other importers:** the transport ministry keeps a [list of the makers' recall pages](https://renrakuda.mlit.go.jp/renrakuda/recall-labelinfo.html), among them Alpina, Bentley, Ford, GM, Porsche and Rolls-Royce. Audi, Volvo, Peugeot, Citroën, Fiat, Jeep and Renault are not in it: ask a dealer or the importer.
+- **Other importers:** the transport ministry keeps a [list of the makers' recall pages](https://renrakuda.mlit.go.jp/renrakuda/recall-labelinfo.html), among them Alpina, Bentley, Ford, GM, Porsche and Rolls-Royce. Audi, Volvo, Peugeot, Citroën and Renault are not in it: ask a dealer or the importer.
 - **Imported privately:** these lookups are for cars that the maker or its importer sold in Japan. Use the lookup of the country for which the car was built.
 
 To see which recalls exist for a model, [make a checklist](../tools/vehicle-brief.html) or use the [ministry's search](https://renrakuda.mlit.go.jp/renrakuda/recall-search.html). The [Vehicle Recall Checker](../skills/vehicle-recall-checker/) helps to record what was checked.
