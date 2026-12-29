@@ -15,6 +15,7 @@
 #   color    of the light, as a small square on its button
 #   star     of a question: a sentence that stands only on paper
 #   ring     of a light that is no danger by itself: without one, the page says below the card to call before the next drive ("ring" in "page")
+#   typed    of such a light: the words that do the same for somebody who writes instead of tapping
 #   short, wide   three answers beside each other on a phone, or only one
 # The id of an answer is unique in its step.
 
@@ -47,7 +48,7 @@ steps:
     - {id: leak, ja: 液がもれる, en: Something leaks}
     - {id: air, ja: エアコンの不調, en: Air conditioner or heater}
     - {id: electric, ja: ライト・窓など, en: 'Headlights, windows etc.'}
-    - {id: light, ja: 警告灯がついている, en: A warning light is on}
+    - {id: light, ja: 警告灯がついている, en: A warning light is on, ring: true}
     - {id: tires, ja: タイヤのパンク・傷み, en: A flat or damaged tire, danger: {ja: タイヤ, en: tires},
        words: [パンク, バースト, タイヤの空気が抜, タイヤの空気が減, ナットがゆる, ナットが緩, flat tire, flat tyre, tire is flat, tyre is flat, puncture, blowout, loose wheel, wheel is loose, lug nut, wheel nut]}
   - id: sound
@@ -120,7 +121,7 @@ steps:
   - id: light
     options:
     - {id: none, ja: ついていない, en: None, alone: true}
-    - {id: engine, ja: オレンジや黄色のエンジン, en: Orange or yellow engine, color: yellow, ring: true}
+    - {id: engine, ja: オレンジや黄色のエンジン, en: Orange or yellow engine, color: yellow, ring: true, typed: [警告灯, 警告ランプ, エンジンランプ, エンジンのランプ, エンジンマーク, エンジンのマーク, チェックランプ, チェックエンジン, engine light, check engine, engine warning, engine symbol, warning light, warning lamp]}
     - {id: yellow, ja: オレンジや黄色（ほか）, en: Orange or yellow (another one), color: yellow, ring: true}
     - {id: battery, ja: 赤いバッテリー, en: Red battery, color: red, danger: {ja: 赤い警告灯, en: a red warning light}}
     - {id: heat, ja: 赤い温度計, en: Red thermometer, color: red, danger: {ja: 赤い警告灯, en: a red warning light}}
@@ -226,10 +227,12 @@ steps:
 
 # A danger only together: a noise or shaking that began after a tire change can be a loose wheel, and an engine light with an engine that shakes or is
 # weak can be a misfire, which a flashing light would show as well. "all" of these answers and "any" of those,
-# each as "question answer". On paper nobody adds up answers: there, "star" says it below the question.
+# each as "question answer", or what somebody writes ("both"). On paper nobody adds up answers: there, "star" says it below the question.
 together:
 - {all: [work tires, work after], any: [strange noise, strange shake], danger: {ja: タイヤ交換のあと, en: after a tire change}}
-- {all: [light engine], any: [strange shake, strange power], danger: {ja: エンジンの警告灯とふるえ・加速の悪さ, en: the engine light with shaking or no power}}
+- {all: [light engine], any: [strange shake, strange power], danger: {ja: エンジンの警告灯とふるえ・加速の悪さ, en: the engine light with shaking or no power},
+   both: [[エンジン警告灯, エンジンの警告灯, エンジンランプ, エンジンのランプ, エンジンマーク, エンジンのマーク, チェックランプ, チェックエンジン, engine light, check engine, engine warning, engine symbol],
+     [ふるえ, 震え, 振動, ガタガタ, ガクガク, ブルブル, 加速し, 加速が悪, 力が出, 力がな, パワーが, 進まない, shak, shudder, vibrat, judder, runs rough, running rough, no power, loses power, lost power, loss of power, losing power, is weak, sluggish, won't accelerate, poor acceleration]]}
 
 # The seventh question has a list of the cars with a page of their own (_data/cars.json) and four fields.
 car:
