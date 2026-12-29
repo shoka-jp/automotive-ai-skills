@@ -363,7 +363,7 @@ a:hover { color: var(--blue-deep); }
 }
 /* For somebody whose car does not go on right now. */
 .hero .now { margin: 0 0 1rem; font-size: 0.9rem; }
-.hero .now a, .doc h1 ~ p > strong + a[href*="car-stopped"] { display: inline-block; margin-right: 0.7rem; padding: 0.3rem 0; font-weight: 600; }
+.hero .now a, .doc h1 ~ p > strong + a:is([href*="car-stopped"], [href*="car-does-not-start"]) { display: inline-block; margin-right: 0.7rem; padding: 0.3rem 0; font-weight: 600; }
 .doc h1 ~ p > strong + a[href*="car-stopped"] { padding: 0.6rem 0; } /* for a thumb: whoever needs it is beside a road. The landing page has no room for more */
 .hero .lang-row {
   font-family: var(--mono);
