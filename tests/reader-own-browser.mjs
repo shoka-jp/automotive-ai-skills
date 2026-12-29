@@ -81,9 +81,9 @@ try {
       await page.screenshot({ path: `browser-artifacts/reader-own-${lang}.png` });
       assert.equal(await focused(page), 'result-title');
       const lines = await page.locator('#result > :visible, #now > *').evaluateAll(list => list.map(node => [node.id || node.className, node.textContent.trim()]));
-      assert.deepEqual(lines.map(([id]) => id).slice(0, 6), ['result-title', 'now', 'unplug', 'light-now', 'fits', 'said']);
-      assert.ok(await visible(page, 'light-now'), 'the light is on: call before the next drive');
-      assert.ok(lines[2][1].startsWith(t.unplug) && lines[4][1].startsWith(t.compare), lines.join('\n'));
+      assert.deepEqual(lines.map(([id]) => id).slice(0, 7), ['result-title', 'now', 'unplug', 'light-now', 'light-stay', 'fits', 'said']);
+      assert.deepEqual([await visible(page, 'light-now'), await visible(page, 'light-stay')], [true, false], 'the light is on: call before the next drive');
+      assert.ok(lines[2][1].startsWith(t.unplug) && lines[5][1].startsWith(t.compare), lines.join('\n'));
       assert.deepEqual([await visible(page, 'mark'), await page.locator('#report .tag').count(), await visible(page, 'another'), await visible(page, 'again')], [false, 0, false, true]);
       const report = await page.locator('#copied').inputValue();
       assert.ok(report.includes('P0420') && !/Practice|練習用|made up|架空/.test(report));
@@ -361,7 +361,7 @@ try {
       const lines = async () => [await visible(page, 'light-now'), await visible(page, 'light-stay'), await visible(page, 'meanings')];
       await again(['P0171', 'P0217']);
       await page.locator('#meanings details').first().waitFor();
-      assert.deepEqual([await lines(), (await shown()).filter(name => name !== 'first')], [[false, true, true], ['P0217', 'P0171']]);
+      assert.deepEqual([await lines(), (await shown()).filter(name => name !== 'first')], [[false, true, true], ['P0217', 'P0171', 'P0420']]); // this car has P0420 among its permanent codes, too
       assert.ok((await text(page, 'light-stay')).startsWith('P0217'));
       await page.route(/tools\/trouble-codes/, route => route.abort());
       await again(['P0171', 'P0217']);

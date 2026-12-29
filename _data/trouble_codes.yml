@@ -1595,8 +1595,8 @@ groups:
   only: hybrid
   name: {ja: "走行用の大きな電池の弱り、過熱（ハイブリッドバッテリー）", en: "The large drive battery is weak or too hot (hybrid battery)"}
   stop:
-    ja: 赤い警告灯がついたとき、力が出なくなったとき、P0A7E（電池の熱くなりすぎ）のときは、安全な所に止めて、電源を切り、全員が降りて、ロードサービスを呼んでください。オレンジ色の線や部品には触らず、走行用の電池を開けないでください。高い電圧で、命にかかわります。
-    en: If a red warning light comes on, the car loses its power, or the code is P0A7E (battery too hot), stop where it is safe, switch the car off, get everybody out and call the road service. Do not touch orange cables or parts, and do not open the drive battery. The high voltage can kill.
+    ja: 赤い警告灯がついたとき、力が出なくなったとき、P0A7E（電池の熱くなりすぎ）のときは、安全な所に止めて、電源を切り、全員が降りて、ロードサービスを呼んでください。充電もしないでください。オレンジ色の線や部品には触らず、走行用の電池を開けないでください。高い電圧で、命にかかわります。
+    en: If a red warning light comes on, the car loses its power, or the code is P0A7E (battery too hot), stop where it is safe, switch the car off, get everybody out and call the road service. Do not charge it either. Do not touch orange cables or parts, and do not open the drive battery. The high voltage can kill.
   noticed:
     ja: モーターで走るための大きな電池を、車が調べました。その結果、電池が弱っているか、熱くなりすぎた、と判定しました。
     en: The car tested the large battery that drives its electric motor, and judged that it has become weak or too hot.
@@ -1611,8 +1611,8 @@ groups:
   - {ja: "電池を見張る部品や配線", en: "The parts that watch the battery, or their wiring"}
   - {ja: "年月や走行距離による電池の弱り", en: "A battery worn by age and mileage"}
   wait:
-    ja: 燃費が悪くなったり、走れる距離が短くなったり、力が出にくくなったりします。急に走れなくなることもあります。
-    en: The car uses more fuel, does not go as far, or has less power. It may also suddenly no longer drive.
+    ja: 燃費が悪くなったり、走れる距離が短くなったり、力が出にくくなったりします。急に走れなくなることもあります。熱すぎる電池は、火が出ることもあります。
+    en: The car uses more fuel, does not go as far, or has less power. It may also suddenly no longer drive. A battery that is too hot can even catch fire.
   ask:
   - {ja: "電池の区画ごとの電圧はいくつで、どの区画が弱いのですか。", en: "What is the voltage of each block of the battery, and which block is weak?"}
   - {ja: "電池を冷やす仕組みは、どうやって確かめましたか。", en: "How did you check the cooling of the battery?"}
@@ -1662,8 +1662,8 @@ groups:
     ja: 走行用の高い電圧の電気が、車体のほうへもれているおそれがある、と車が判断しました。
     en: The car found that the high voltage that drives it may be leaking to its body.
   free:
-  - ja: 車が水につかったり、事故にあったりしませんでしたか。あとから火が出ることがあります。電源を入れず、充電も移動もせず、離れて電話で伝えます。自分で原因を探さないでください。
-    en: Did the car stand in water, or was it in an accident? It can catch fire later. Do not switch it on, charge it or move it, stay away from it, and say so on the phone. Do not look for the cause yourself.
+  - ja: 水につかった車や、事故にあった車は、あとから火が出ることがあります。電源を入れず、充電も移動もせず、離れて電話で伝えます。自分で原因を探さないでください。
+    en: A car that stood in water or was in an accident can catch fire later. Do not switch it on, charge it or move it, stay away from it, and say so on the phone. Do not look for the cause yourself.
   - ja: 最近、エアコンの修理やガスの補充をしましたか。それが原因のこともあります。工場に伝えます。
     en: Was the air conditioner repaired or refilled lately? That work can be the cause. Tell the workshop.
   causes:
