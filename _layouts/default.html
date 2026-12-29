@@ -71,7 +71,7 @@
     {%- assign plain_list = body | split: '</ol>' | first -%}{%- assign marked_list = plain_list | replace: '<li><strong>', '<li><strong lang="ja">' -%}
     {%- assign body = body | replace_first: plain_list, marked_list -%}
   {%- endif %}
-  <main class="doc{% if page.path contains 'cars/' or page.path contains 'data/known-issues/' %} names{% endif %}{% if page.urgent %} urgent{% endif %}{% if page.ask %} ask{% endif %}{% unless content contains '├──' %} wrap-text{% endunless %}">
+  <main class="doc{% if page.path contains 'cars/' or page.path contains 'data/known-issues/' %} names{% endif %}{% if page.urgent %} urgent{% endif %}{% if page.ask %} ask{% endif %}{% if page.group %} codes{% endif %}{% unless content contains '├──' %} wrap-text{% endunless %}">
     {%- if entry_cars %}
     {%- assign t = site.data.car_texts[pagelang] %}
     {%- capture below_heading %}</h1>

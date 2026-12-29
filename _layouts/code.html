@@ -1,0 +1,48 @@
+---
+layout: default
+---
+{%- comment -%} The page of one group of trouble codes: codes/<id>.md has only front matter, made by scripts/build_code_pages.py. The words are in
+_data/trouble_codes.yml, the same as in the list on tools/trouble-codes*.html. It needs no script. {%- endcomment -%}
+{%- assign lang = 'en' -%}{%- assign suffix = '' -%}{%- if page.path contains '.ja.' -%}{%- assign lang = 'ja' -%}{%- assign suffix = '.ja' -%}{%- endif -%}
+{%- assign words = site.data.trouble_codes -%}{%- assign t = words.page[lang] -%}
+{%- assign found = words.groups | where: 'id', page.group -%}{%- assign group = found[0] -%}
+{%- if lang == 'ja' -%}{%- assign comma = '、' -%}{%- assign colon = '：' -%}{%- assign other = '' -%}{%- else -%}{%- assign comma = ', ' -%}{%- assign colon = ': ' -%}{%- assign other = '.ja' -%}{%- endif -%}
+{%- capture list -%}/tools/trouble-codes{{ suffix }}.html{%- endcapture -%}{%- capture counter -%}/codes/{{ page.group }}{{ other }}.html{%- endcapture -%}
+{%- assign list_name = t.title | strip_html -%}
+<link rel="stylesheet" href="{{ '/assets/css/trouble-codes.css' | relative_url }}?v={{ site.github.build_revision | default: 'local' }}">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+  {"@type": "ListItem", "position": 1, "name": {{ list_name | jsonify }}, "item": {{ list | absolute_url | jsonify }}},
+  {"@type": "ListItem", "position": 2, "name": {{ page.heading | jsonify }}}
+]}
+</script>
+<div class="one-code">
+<p class="small"><a href="{{ list | relative_url }}">{{ t.title }}</a></p>
+<h1>{{ page.heading | escape }}</h1>
+{%- if group.only %}
+<p class="only">{{ t.only[group.only] }}</p>
+{%- endif %}
+{%- if group.stop %}
+<p class="first"><strong>{{ t.stop_now }}{{ colon }}</strong>{{ group.stop[lang] }}</p>
+{%- endif %}
+<h2>{{ t.drive }}</h2>
+<ul>
+  {%- for one in t.light limit: 2 %}
+  <li><strong>{{ one.name }}</strong>{% if lang == 'en' %}&#32;{% endif %}{{ one.text }} <a href="{{ one.url | relative_url }}">{{ one.link }}&nbsp;→</a></li>
+  {%- endfor %}
+</ul>
+{% include trouble-code.html group=group lang=lang h='h2' counter=counter %}
+<h2>{{ t.next }}</h2>
+<ul>
+  {%- for step in t.steps %}
+  <li>{{ step.text }} <a href="{{ step.url | relative_url }}">{{ step.link }}&nbsp;→</a></li>
+  {%- endfor %}
+</ul>
+<h2>{{ t.shared_title }}</h2>
+<p>{{ page.numbers | join: comma }}</p>
+<p>{{ t.names_test }}</p>
+<p><a class="btn" href="{{ list | relative_url }}">{{ t.other_code }}&nbsp;→</a></p>
+<h2>{{ t.about }}</h2>
+<p class="small">{{ t.about_text }}</p>
+<p class="small"><a href="https://github.com/shoka-jp/automotive-ai-skills/issues/new?template=first-experience.yml">{{ t.feedback }}</a></p>
+</div>

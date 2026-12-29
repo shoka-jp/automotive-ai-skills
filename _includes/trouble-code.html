@@ -1,0 +1,27 @@
+{%- comment -%} One explanation of _data/trouble_codes.yml from what the car noticed to what not to order yet: in the list of all of them
+(_includes/trouble-codes.html) and on the page of its own (_layouts/code.html). When to stop stands above it, in another place on each of them.
+group, lang, h: h2 or h3, counter: the address of the same questions in the other language {%- endcomment -%}
+{%- assign group = include.group -%}{%- assign lang = include.lang -%}{%- assign h = include.h -%}{%- assign t = site.data.trouble_codes.page[lang] -%}
+{%- if lang == 'ja' -%}{%- assign comma = '、' -%}{%- assign colon = '：' -%}{%- else -%}{%- assign comma = ', ' -%}{%- assign colon = ': ' -%}{%- endif -%}
+<{{ h }}>{{ t.noticed }}</{{ h }}>
+<p>{{ group.noticed[lang] }}</p>
+{%- if group.each %}
+<ul class="each" aria-label="{{ t.each }}">
+  {%- for one in group.each %}
+  <li data-each="{{ one[0] }}"><strong>{{ one[0] | replace: '-', '–' | replace: ' ', comma }}{{ colon }}</strong>{{ one[1][lang] }}</li>
+  {%- endfor %}
+</ul>
+{%- endif %}
+<{{ h }}>{{ t.free }}</{{ h }}>
+<p class="small">{{ t.free_note }}</p>
+<ul>{% for one in group.free %}<li>{{ one[lang] }}</li>{% endfor %}</ul>
+<{{ h }}>{{ t.causes }}</{{ h }}>
+<ul>{% for one in group.causes %}<li>{{ one[lang] }}</li>{% endfor %}</ul>
+<{{ h }}>{{ t.wait }}</{{ h }}>
+<p>{{ group.wait[lang] }}</p>
+<{{ h }}>{{ t.ask }}</{{ h }}>
+<p class="small">{{ t.ask_note }}</p>
+<ul class="questions">{% for one in group.ask %}<li>{% if lang == 'ja' %}{% assign end = one.ja.size | minus: 1 %}「{{ one.ja | slice: 0, end }}」{% else %}“{{ one.en }}”{% endif %}</li>{% endfor %}</ul>
+<p class="small counter"><a href="{{ include.counter | relative_url }}" hreflang="{% if lang == 'ja' %}en{% else %}ja{% endif %}" target="_blank" rel="noopener">{{ t.counter }}&nbsp;→</a></p>
+<{{ h }}>{{ t.hold }}</{{ h }}>
+<p>{{ group.hold[lang] }}</p>

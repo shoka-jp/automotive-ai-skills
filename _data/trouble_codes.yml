@@ -5,6 +5,8 @@
 #   codes    single codes and ranges, separated by spaces. A code stands in one group only. Only codes whose meaning is the same on every make
 #            (SAE J2012, ISO 15031-6): P0..., P2..., P34 to P39..., U0...
 #            The groups stand in the order of their numbers, because the page lists them so
+#   known    (optional) the codes that people look for most, up to three, for the title of the page of this group (codes/<id>.html,
+#            scripts/build_code_pages.py). Without it these are the first two
 #   rank     with several codes at once, the smallest number is shown first: what is dangerous, then what can be the cause of the others.
 #            Codes without a group have 90, those of brakes and steering (chassis) 15: see explain in the script
 #   only     diesel or hybrid, when no other car has it
@@ -58,6 +60,9 @@ page:
     wait: If you wait
     ask: What to ask the workshop
     shared: "This explanation is for all of these codes:"
+    shared_title: This explanation is for all of these codes
+    own_page: This explanation on a page of its own, to share or print
+    other_code: Look up another code, or several
     ask_note: "If the answer is a number, also ask: “What should it be?” If they want to replace a part: “Which test showed that this part is the cause?”"
     counter: "In Japan? Show the questions in Japanese"
     hold: Do not pay for this yet
@@ -143,6 +148,9 @@ page:
     wait: 放っておくと
     ask: 整備工場で聞くこと
     shared: この説明は、次のコードに共通です：
+    shared_title: この説明が当てはまるコード
+    own_page: この説明だけのページ（共有・印刷に）
+    other_code: ほかのコードも調べる
     ask_note: 数字で答えてもらったら、「基準の値は、いくつですか」とも聞いてください。部品を換えると言われたら、「この部品が原因だと、どの点検で分かりましたか」と聞きます。
     counter: 海外の工場なら、英語の質問を見せる
     hold: 急いで頼まないほうがよいこと
@@ -205,6 +213,7 @@ page:
 groups:
 - id: timing-chain
   codes: P0008 P0009 P0016-P0019
+  known: P0016 P0017
   rank: 16
   name: {ja: "エンジンの2本の軸のずれ（タイミングチェーンなど）", en: "Two engine shafts out of step (timing chain and others)"}
   stop:
@@ -236,6 +245,7 @@ groups:
     en: A new engine, or a whole chain set. First have somebody look at the timing marks and see whether they are really off.
 - id: valve-timing
   codes: P0010-P0015 P0020-P0025 P2088-P2095
+  known: P0011 P0014
   rank: 42
   name: {ja: "エンジンの弁を動かす時期の異常（可変バルブタイミング）", en: "Timing of the engine's valves (variable valve timing)"}
   noticed:
@@ -266,6 +276,7 @@ groups:
     en: A timing chain, or the part at the end of the camshaft. The oil, the wiring and the valve that directs the oil come first. Sometimes an oil change is enough.
 - id: oxygen-heater
   codes: P0030-P0032 P0036-P0038 P0042-P0044 P0050-P0052 P0056-P0058 P0062-P0064 P0135 P0141 P0147 P0155 P0161 P0167
+  known: P0135 P0141
   rank: 50
   name: {ja: "酸素センサー（O2、A/F）を温めるヒーターの異常", en: "Heater of an oxygen sensor (O2 or air-fuel sensor)"}
   noticed:
@@ -296,6 +307,7 @@ groups:
     en: All oxygen sensors. The number of the code points to one of them.
 - id: fuel-pressure
   codes: P0087 P0088 P0190-P0194 P0230-P0233 P0627-P0629
+  known: P0087 P0190
   rank: 28
   name: {ja: "燃料の圧力の異常（燃料ポンプなど）", en: "Fuel pressure (fuel pump and others)"}
   stop:
@@ -329,6 +341,7 @@ groups:
     en: A new fuel pump. If a recall covers it, it is free. If not, have the pressure and the current to the pump measured first.
 - id: air-flow
   codes: P0100-P0104
+  known: P0101 P0102
   rank: 38
   name: {ja: "吸い込む空気の量を測るセンサーの異常（エアフローセンサー）", en: "Sensor for the amount of intake air (air flow sensor)"}
   stop:
@@ -359,6 +372,7 @@ groups:
     en: A new sensor. The hoses, the wiring and dirt on the sensor come first. They can bring up the same code.
 - id: manifold-pressure
   codes: P0105-P0109
+  known: P0106 P0107
   rank: 38
   name: {ja: "吸い込む空気の圧力を測るセンサーの異常（吸気圧センサー）", en: "Sensor for the pressure of the intake air (MAP sensor)"}
   stop:
@@ -388,6 +402,7 @@ groups:
     en: A new sensor. The hoses, the wiring and dirt on the sensor come first. They can bring up the same code.
 - id: intake-temperature
   codes: P0110-P0114
+  known: P0113 P0112
   rank: 52
   name: {ja: "吸い込む空気の温度を測るセンサーの異常（吸気温センサー）", en: "Sensor for the temperature of the intake air (IAT sensor)"}
   noticed:
@@ -412,6 +427,7 @@ groups:
     en: A new sensor. The connector and the wiring come first. On some cars, it is one part with the air flow sensor, and that costs more.
 - id: coolant-sensor
   codes: P0115-P0119
+  known: P0117 P0118
   rank: 35
   name: {ja: "冷却水の温度を測るセンサーの異常（水温センサー）", en: "Sensor for the coolant temperature (ECT sensor)"}
   stop:
@@ -441,6 +457,7 @@ groups:
     en: A new radiator or water pump. First have the reading of the sensor compared with the real temperature. Perhaps only the signal is wrong.
 - id: throttle
   codes: P0120-P0124 P0220-P0229 P0638 P0639 P2100-P2140
+  known: P0121 P0122 P2135
   rank: 26
   name: {ja: "アクセルペダルと空気の入り口の弁の異常（スロットル）", en: "Accelerator pedal and air valve of the engine (throttle)"}
   stop:
@@ -476,6 +493,7 @@ groups:
     en: A new throttle. First find out which signal is wrong. Cleaning, or a repair of the wiring, may be enough.
 - id: thermostat
   codes: P0125 P0126 P0128
+  known: P0128 P0125
   rank: 36
   name: {ja: "エンジンが温まるのが遅い（サーモスタット）", en: "The engine warms up too slowly (thermostat)"}
   noticed:
@@ -501,6 +519,7 @@ groups:
     en: A new temperature sensor alone. The coolant level and the thermostat come first.
 - id: oxygen-sensor
   codes: P0130-P0134 P0136-P0140 P0142-P0146 P0150-P0154 P0156-P0160 P0162-P0166 P2195-P2198 P2270-P2273
+  known: P0131 P0133 P0137
   rank: 50
   name: {ja: "酸素センサー（O2、A/F）の信号の異常", en: "Signal of an oxygen sensor (O2 or air-fuel sensor)"}
   noticed:
@@ -603,6 +622,7 @@ groups:
     en: The oxygen sensor (O2 or air-fuel sensor). It is the one that reports “too much fuel”, so a new one may change nothing.
 - id: injector
   codes: P0200-P0212 P0261-P0296
+  known: P0201 P0202
   rank: 32
   name: {ja: "燃料を吹く部品の異常（インジェクター）", en: "Injector (the part that sprays the fuel)"}
   stop:
@@ -696,6 +716,7 @@ groups:
     en: Replacing the transmission. The fluid and its cooler come first. They can be the cause.
 - id: turbo
   codes: P0234-P0250 P0299
+  known: P0299 P0234
   rank: 42
   name: {ja: "ターボが押し込む空気の圧力の異常（過給圧）", en: "Pressure of the air from the turbo (boost)"}
   stop:
@@ -731,6 +752,7 @@ groups:
 # No "only: diesel" here and in nox: some gasoline cars have a filter for soot or a NOx sensor, too, and the same codes.
 - id: misfire
   codes: P0300-P0312 P0313 P0314 P0316
+  known: P0300 P0301 P0302
   rank: 30
   name: {ja: "失火（エンジンの中の燃え残り。火事ではない）", en: "Misfire (the fuel does not burn properly)"}
   stop:
@@ -768,6 +790,7 @@ groups:
     en: 'All coils at once, before a test. They can be tested one by one. Spark plugs are different: they are usually changed as a set.'
 - id: knock
   codes: P0324-P0334
+  known: P0325 P0327
   rank: 55
   name: {ja: "ノッキングの音を聞き取るセンサーの異常（ノックセンサー）", en: "Sensor that listens for knocking (knock sensor)"}
   stop:
@@ -859,6 +882,7 @@ groups:
     en: A new timing chain or belt. The sensor and its wiring come first. They can bring up the same code.
 - id: ignition-coil
   codes: P0350-P0362
+  known: P0351 P0352
   rank: 32
   name: {ja: "点火コイルの電気の異常（プラグに電気を送る部品）", en: "Ignition coil (it feeds the spark plug)"}
   stop:
@@ -890,6 +914,7 @@ groups:
     en: All coils at once. Except for P0350, the number points to one coil. Have that one tested first.
 - id: glow
   codes: P0380-P0382 P0670-P0684
+  known: P0380 P0671
   rank: 55
   only: diesel
   name: {ja: "寒いときの始動を助ける部品の異常（グロープラグ）", en: "Parts that help the engine start in the cold (glow plugs)"}
@@ -919,6 +944,7 @@ groups:
     en: All glow plugs. First have them measured one by one. They can break off when they are taken out, so ask before the work what happens then.
 - id: egr
   codes: P0400-P0409
+  known: P0401 P0402
   rank: 44
   name: {ja: "排気の一部をエンジンに戻す仕組みの異常（EGR）", en: "System that sends some exhaust back into the engine (EGR)"}
   stop:
@@ -974,6 +1000,7 @@ groups:
     en: Pump and valve both together. First find out which of them does not work. One of them alone may be enough.
 - id: catalyst
   codes: P0420-P0423 P0430-P0433
+  known: P0420 P0430
   rank: 80
   name: {ja: "触媒の働きが弱い（排気をきれいにする部品）", en: "Catalytic converter works poorly"}
   noticed:
@@ -1005,6 +1032,7 @@ groups:
     en: The converter and the rear oxygen sensor, before a test has shown the cause. The converter is expensive, and a new one fails again if the first cause is still there.
 - id: evap-leak
   codes: P0440 P0442 P0455-P0457
+  known: P0455 P0456 P0442
   rank: 60
   name: {ja: "ガソリンの蒸気のもれ（給油キャップなど、EVAP）", en: "Fuel vapor leak (fuel cap and others, EVAP)"}
   stop:
@@ -1041,6 +1069,7 @@ groups:
     en: A fuel tank or a canister, before the place of the leak is known.
 - id: evap-valve
   codes: P0441 P0443-P0449 P0496-P0499
+  known: P0441 P0446
   rank: 60
   name: {ja: "ガソリンの蒸気をためる仕組みの弁の異常（EVAP）", en: "Valve of the system for fuel vapor (EVAP purge or vent)"}
   stop:
@@ -1074,6 +1103,7 @@ groups:
     en: All parts of the system. The valve alone may be enough.
 - id: fuel-level
   codes: P0460-P0464
+  known: P0461 P0463
   rank: 58
   name: {ja: "燃料の残りを測るセンサーの異常（燃料計）", en: "Sensor for the fuel level (fuel gauge)"}
   noticed:
@@ -1181,6 +1211,7 @@ groups:
     en: Large parts of the brakes, such as the ABS unit. The fuse, the bulbs and the switch come first. A repair there may be enough.
 - id: idle
   codes: P0505-P0509 P0511
+  known: P0505 P0506 P0507
   rank: 55
   name: {ja: "アイドリング（停車中のエンジンの回転）の異常", en: "Idle speed (how fast the engine turns when the car stops)"}
   stop:
@@ -1239,6 +1270,7 @@ groups:
     en: A new computer. First try the other key, and have the registration of the keys checked. A new key, or its registration, may be enough.
 - id: oil-pressure
   codes: P0520-P0524
+  known: P0520 P0521 P0524
   rank: 5
   name: {ja: "エンジンオイルの圧力の異常（油圧）", en: "Engine oil pressure out of range"}
   stop:
@@ -1271,6 +1303,7 @@ groups:
     en: A new sensor alone, or another engine, before the real pressure has been measured.
 - id: ac-pressure
   codes: P0530-P0534
+  known: P0530 P0532
   rank: 85
   name: {ja: "エアコンのガスの圧力の異常（冷媒）", en: "Pressure of the gas in the air conditioner (refrigerant)"}
   noticed:
@@ -1299,6 +1332,7 @@ groups:
     en: A refill and nothing else. If the leak is not repaired, the gas will go missing again.
 - id: voltage
   codes: P0560-P0563 P0620-P0622
+  known: P0562 P0563
   rank: 20
   name: {ja: "電圧の異常（バッテリーと充電）", en: "Voltage out of range (battery and charging)"}
   stop:
@@ -1331,6 +1365,7 @@ groups:
     en: Parts for the other codes. Put the voltage right first, and see which codes come back.
 - id: engine-computer
   codes: P0600-P0607 P0685-P0690
+  known: P0601 P0606
   rank: 24
   name: {ja: "エンジンのコンピューター（ECU）と、電源の異常", en: "Engine computer (ECU) and its power supply"}
   stop:
@@ -1397,6 +1432,7 @@ groups:
     en: A new starter. The battery, the relay and the wiring come first. They can be the cause, too.
 - id: transmission
   codes: P0700-P0702 P0705-P0718 P0720-P0723 P0725-P0728
+  known: P0700 P0715
   rank: 40
   name: {ja: "自動変速機のセンサーや制御の異常", en: "Sensors and control of the automatic transmission"}
   stop:
@@ -1432,6 +1468,7 @@ groups:
     en: Replacing the transmission. First have the codes in its control unit read, and the fluid, the wiring and the sensors checked.
 - id: gear-slip
   codes: P0729-P0736 P0740-P0744
+  known: P0730 P0741
   rank: 25
   name: {ja: "変速機の回転が合わない（すべりなど）", en: "Transmission speeds do not match (slipping and others)"}
   stop:
@@ -1467,6 +1504,7 @@ groups:
     en: Replacing the transmission. The fluid, the sensors and the valves come first. Also look whether it is still under warranty.
 - id: shift-solenoid
   codes: P0745-P0779
+  known: P0750 P0755
   rank: 45
   name: {ja: "変速機の油を切り替える弁の異常（ソレノイド）", en: "Valves for the fluid in the transmission (solenoids)"}
   stop:
@@ -1496,6 +1534,7 @@ groups:
     en: Replacing the transmission. A new valve, or the block with the valves, may be enough.
 - id: hybrid-battery
   codes: P0A7F P0A80
+  known: P0A80 P0A7F
   rank: 22
   only: hybrid
   name: {ja: "走行用の大きな電池の弱り（ハイブリッドバッテリー）", en: "The large drive battery has become weak (hybrid battery)"}
@@ -1556,6 +1595,7 @@ groups:
     en: A new inverter. The coolant, the pump and the fan come first. A repair there may be enough.
 - id: dpf
   codes: P2002 P2003 P2452-P2455 P2458 P2459 P2463
+  known: P2002 P2463
   rank: 46
   name: {ja: "排気のすすを取るフィルターの異常（DPF）", en: "Filter that catches the soot in the exhaust (DPF)"}
   stop:
@@ -1589,6 +1629,7 @@ groups:
     en: A new filter. It is expensive. First find out whether burning off the soot or cleaning is enough, and why there is so much soot.
 - id: nox
   codes: P2200-P2205 P20EE P204F P20E8 P203F
+  known: P20EE P2200
   rank: 48
   name: {ja: "排気の窒素酸化物（NOx）を減らす仕組みの異常", en: "System that reduces nitrogen oxides in the exhaust (NOx)"}
   noticed:

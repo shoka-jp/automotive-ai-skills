@@ -7,6 +7,7 @@
 - the tables by maker in data/known-issues/README.md and README.ja.md, and the numbers on the quality pages
   (scripts/build_entry_lists.py)
 - the table of the makers' recall lookups in docs/recall-lookups*.md (scripts/build_recall_lookups.py)
+- the page of each group of trouble codes, from _data/trouble_codes.yml: codes/ (scripts/build_code_pages.py)
 - _data/page_languages.json (scripts/build_page_languages.py)
 
     python scripts/build_brief_data.py           # after changing any of the sources
@@ -22,6 +23,7 @@ from pathlib import Path
 import yaml
 
 import build_car_pages
+import build_code_pages
 import build_entry_lists
 import build_page_languages
 import build_recall_lookups
@@ -308,7 +310,7 @@ def files(data, root=ROOT):
     """{path: text} of the generated files, and {path: None} for one that has to go. _data/page_languages.json is not
     here, because it lists the pages that exist when these files are written."""
     bundle = json.dumps({**data, 'signs': build_car_pages.checklist_signs(data)}, ensure_ascii=False, indent=2) + '\n'
-    return {BUNDLE: bundle, **build_car_pages.files(data, root), **build_entry_lists.files(data, root), **build_recall_lookups.files(root)}
+    return {BUNDLE: bundle, **build_car_pages.files(data, root), **build_entry_lists.files(data, root), **build_recall_lookups.files(root), **build_code_pages.files(root)}
 
 
 def differing(data, root):
