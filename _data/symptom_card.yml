@@ -111,7 +111,7 @@ steps:
 - id: light
   name: {ja: 警告灯, en: Light}
   ask: {ja: エンジンをかけても消えない警告灯は, en: 'Which warning light stays on after the engine has started?'}
-  star: {ja: エンジンのマークと、ふるえや加速の悪さが重なれば、★と同じです。, en: The engine light with shaking or poor acceleration counts as a ★.}
+  star: {ja: エンジンのマークと、ふるえや加速の悪さが重なれば、★と同じです。, en: The engine light with shaking or no power counts as a ★.}
   # The light for the seat belt and the airbag warning light both show a person. So the hint ends with: whatever stays on counts, and which answer that is.
   hint:
     ja: 赤い（！）は、駐車ブレーキをかけている間もつきます。シートベルトをした赤い人のマークは、全員が締めると消えます。消えない赤いマークは、必ず選んでください。エアバッグなど、人のマークは「赤（ほか・不明）」です。
@@ -229,7 +229,7 @@ steps:
 # each as "question answer". On paper nobody adds up answers: there, "star" says it below the question.
 together:
 - {all: [work tires, work after], any: [strange noise, strange shake], danger: {ja: タイヤ交換のあと, en: after a tire change}}
-- {all: [light engine], any: [strange shake, strange power], danger: {ja: エンジンの警告灯とふるえ・加速の悪さ, en: the engine light with shaking or poor acceleration}}
+- {all: [light engine], any: [strange shake, strange power], danger: {ja: エンジンの警告灯とふるえ・加速の悪さ, en: the engine light with shaking or no power}}
 
 # The seventh question has a list of the cars with a page of their own (_data/cars.json) and four fields.
 car:

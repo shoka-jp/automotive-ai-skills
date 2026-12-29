@@ -300,7 +300,7 @@ export const messages = {
     // The goal “Explain a symptom”, for the owner of a car. What is dangerous and what to do then has the words of the symptom card (_data/symptom_card.yml) and of
     // docs/car-stopped.md: change them together (tests/brief-symptom.test.js compares them). The other words about the signs come from the page of the car.
     danger: 'When not to drive',
-    dangers: 'Brakes or steering feel wrong, the engine stalls, smoke or a burning smell, a smell of fuel, overheating, flat or damaged tires, a noise or shaking after a tire change, a red warning light, a flashing light, the engine light with shaking or poor acceleration',
+    dangers: 'Brakes or steering feel wrong, the engine stalls, smoke or a burning smell, a smell of fuel, overheating, flat or damaged tires, a noise or shaking after a tire change, a red warning light, a flashing light, the engine light with shaking or no power',
     'do-not-drive': 'Do not drive, not even to the workshop. Call.',
     'right-now': 'If there is smoke or a smell right now: engine off, everybody away from the car, no flames. Smoke, fire or leaking fuel: call ',
     fire: '119 in Japan.', 'fire-abroad': 'the fire service.',

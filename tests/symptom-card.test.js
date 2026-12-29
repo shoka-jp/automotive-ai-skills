@@ -122,7 +122,7 @@ car: 車 = Car | どの車ですか = Which car is it?
 ask: 聞きたいこと = Questions | 工場に聞きたいことは = What do you want to know?
 ask ask: このまま運転しても安全ですか。 = Is it safe to drive as it is? | 作業の前に、合計の金額を教えてください。 = Please tell me the total before you begin any work. | 何日かかりますか。 = How many days will it take? | リコールも調べてください。 = Please check for recalls, too. | 答えを紙に書いてください。 = Please write your answers down.
 card: 症状カード = Symptom card | DAY記入 = filled in on DAY | 工場までも運転しないで、電話してください。 = Do not drive, not even to the workshop. Call. | 分からない = not known | 未記入 = not filled in | 警告灯がついている = A warning light is on | 「」の中は、本人が書いたままの言葉です。 = Words in 「」 are the owner’s own, as typed.
-together: タイヤ交換のあと = after a tire change | エンジンの警告灯とふるえ・加速の悪さ = the engine light with shaking or poor acceleration
+together: タイヤ交換のあと = after a tire change | エンジンの警告灯とふるえ・加速の悪さ = the engine light with shaking or no power
 paper: ★に印をつけたら、工場までも運転しないで、電話してください。 = If you tick anything with a ★, do not drive, not even to the workshop. Call. | 分かるものに印をつけます。印のない質問は「未記入」です。「ない」という意味ではありません。 = Tick what you know. No tick means “not filled in”, not “no”. | 記入日 = Date | 車（メーカー、車種、年式、走行距離） = Car (maker, model, year, mileage)`;
 test('each Japanese line says what its English one says', () => {
   const pair = ({ ja, en }) => `${ja} = ${en}`, reason = option => pair(option) + (option.danger ? ` [${pair(option.danger)}]` : '');
@@ -163,10 +163,10 @@ test('a noise or shaking since a tire change can be a loose wheel', () => {
   for (const calm of [['strange noise', 'work tires'], ['strange shake', 'work after'], ['strange shake', 'work oil', 'work after'], ['strange air', 'work tires', 'work after']]) assert.equal(danger(...calm), undefined, calm.join());
   for (const { all, any } of words.together) for (const id of [...all, ...any]) assert.ok(parts.some(part => part.options.some(option => `${part.id} ${option.id}` === id)), id);
   // An engine light with an engine that shakes or is weak can be a misfire. Each of them alone is none.
-  for (const what of ['strange shake', 'strange power']) assert.equal(danger(what, 'light engine'), `${DO_NOT_DRIVE.en} (the engine light with shaking or poor acceleration)`);
+  for (const what of ['strange shake', 'strange power']) assert.equal(danger(what, 'light engine'), `${DO_NOT_DRIVE.en} (the engine light with shaking or no power)`);
   for (const calm of [['light engine'], ['strange shake'], ['strange power', 'light yellow'], ['strange noise', 'light engine']]) assert.equal(danger(...calm), undefined, calm.join());
   // On paper nobody adds up answers: there it stands below the question.
-  assert.deepEqual(words.steps.find(step => step.id === 'light').star, { ja: 'エンジンのマークと、ふるえや加速の悪さが重なれば、★と同じです。', en: 'The engine light with shaking or poor acceleration counts as a ★.' });
+  assert.deepEqual(words.steps.find(step => step.id === 'light').star, { ja: 'エンジンのマークと、ふるえや加速の悪さが重なれば、★と同じです。', en: 'The engine light with shaking or no power counts as a ★.' });
   assert.deepEqual(words.steps.find(step => step.id === 'work').star, { ja: 'タイヤ交換のあとから音やふるえがあれば、★と同じです。', en: 'A noise or shaking since a tire change counts as a ★.' });
 });
 
