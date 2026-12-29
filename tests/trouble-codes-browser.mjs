@@ -2,12 +2,16 @@
  * The page that explains trouble codes (tools/trouble-codes*.html), in a real Jekyll build: node tests/trouble-codes-browser.mjs _site
  * tests/brief-browser.mjs starts this file at its end. What the explanations say is tested in trouble-codes.test.js.
  */
+import { spawnSync } from 'node:child_process';
 import { createServer } from 'node:http';
 import { mkdir, readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { extname, resolve } from 'node:path';
 import assert from 'node:assert/strict';
 
+const yaml = spawnSync('python3', ['-c', 'import json, sys, yaml; json.dump(yaml.safe_load(sys.stdin), sys.stdout)'], { input: await readFile(new URL('../_data/trouble_codes.yml', import.meta.url), 'utf8'), encoding: 'utf8', maxBuffer: 2 ** 24 });
+assert.equal(yaml.status, 0, yaml.stderr);
+const words = JSON.parse(yaml.stdout);
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const root = resolve(process.argv[2] || '_site'), begun = Date.now();
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml' };
@@ -49,6 +53,21 @@ try {
       await page.screenshot({ path: `browser-artifacts/trouble-codes-${lang}.png` });
       for (const id of ['h1', '#code', '#look button', '.examples']) { const { y, height } = await page.locator(id).boundingBox(); assert.ok(y + height <= 640, `${lang}: ${id} ends at ${y + height} px`); }
       assert.equal(await page.locator('#found').isVisible(), false);
+      // Every sentence stands below its own heading, whole, and in the language of the page.
+      const t = words.page[lang], said = text => (lang === 'ja' ? `「${text.replace(/。$/, '')}」` : `“${text}”`), all = list => list.map(one => one[lang]), colon = lang === 'ja' ? '：' : ': ';
+      const printed = new Map(await page.locator('#all > details').evaluateAll(cards => cards.map(card => {
+        const parts = {};
+        let heading = 'top';
+        for (const node of card.querySelectorAll('h3, h3 ~ p:not(.small), li, .first, .only')) {
+          if (node.matches('h3')) heading = node.textContent; else if (!node.closest('.each')) (parts[heading] ||= []).push(node.textContent.trim());
+        }
+        return [card.id, [card.querySelector('summary strong').textContent, parts]];
+      })));
+      for (const group of words.groups) {
+        const top = [...(group.only ? [t.only[group.only]] : []), ...(group.stop ? [t.stop_now + colon + group.stop[lang]] : [])];
+        assert.deepEqual(printed.get(group.id), [group.name[lang], { ...(top.length ? { top } : {}), [t.noticed]: [group.noticed[lang]], [t.free]: all(group.free), [t.causes]: all(group.causes), [t.wait]: [group.wait[lang]],
+          [t.ask]: all(group.ask).map(said), [t.hold]: [group.hold[lang]] }], `${lang}: ${group.id}`);
+      }
       assert.ok(await fits(page));
       assert.deepEqual(await small(page), []);
       const before = await list(page);
@@ -60,6 +79,7 @@ try {
       assert.equal(await page.locator('#cards .first').first().isVisible(), true, 'the danger is in sight');
       assert.match(await page.locator('#said').textContent(), /2/);
       assert.equal(page.url(), `${address(lang)}#P0420,P0430,P0300`);
+      assert.ok((await page.locator('.doc-langs a').evaluateAll(links => links.map(link => link.hash))).every(hash => hash === '#P0420,P0430,P0300'), 'the same codes in the other language, for the counter');
       assert.equal((await list(page)).length, before.length - 2, 'each explanation stands on the page once');
       await page.screenshot({ path: `browser-artifacts/trouble-codes-found-${lang}.png` });
       // One button copies a question for an AI with the codes in it. When the browser refuses, the text can be copied by hand.
@@ -75,6 +95,9 @@ try {
       await look(page, 'P1171');
       assert.deepEqual((await cards(page)).map(([code]) => code), ['P1171']);
       assert.equal(await page.locator('#cards > details').getAttribute('id'), 'maker');
+      await page.locator('#ai').tap();
+      await page.locator('#question').waitFor({ state: 'visible' });
+      assert.deepEqual((await page.locator('#question').inputValue()).match(/[PCBU]\d{4}/g), ['P1171'], 'the question is about these codes, not about those before');
       await look(page, 'P0999');
       assert.deepEqual([await page.locator('#cards > details').getAttribute('id'), await page.locator('#cards > details').isVisible()], ['unlisted', true]);
       // No code: a sentence, nothing else, and the list is as it was at the beginning.
@@ -99,6 +122,7 @@ try {
       assert.deepEqual([await page.locator('#cards').isVisible(), await page.locator('#all').isVisible(), await page.locator('#look').isVisible(), await page.locator('.stop').isVisible()], [true, false, false, true]);
       await page.emulateMedia({ media: 'screen' });
       assert.deepEqual(asked.filter(url => !url.startsWith(base)), [], 'no other host is asked');
+      assert.deepEqual(asked.filter(url => /[PCBU]\d{3}/i.test(url.split('#')[0])), [], 'and no address names a code');
       assert.deepEqual(await page.evaluate(() => [localStorage.length, sessionStorage.length, document.cookie]), [0, 0, '']);
       assert.deepEqual(errors, []);
       await context.close();
