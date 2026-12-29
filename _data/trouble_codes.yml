@@ -87,7 +87,7 @@ page:
     list_note: Press a line to open it.
     where: Only the light, and no code?
     light:
-    - {name: "The orange (yellow) engine light stays on:", text: "before the next drive, call your dealer or a workshop, and ask whether you may drive it there. No long trips until somebody has looked at it."}
+    - {name: "The orange (yellow) engine light stays on:", text: "before the next drive, call your dealer or a workshop, and ask whether you may drive it there. If they are closed, call a road service, such as that of your car insurance. No long trips until somebody has looked at it."}
     - {name: "It flashes, the engine shakes or is weak, or a red light is on, too:", text: "do not drive, not even to the workshop. Call the road service."}
     - {name: "It has gone out again:", text: "have the car looked at all the same. The code is often still stored."}
     where_text: A workshop can read the code. With an adapter, an Android phone or a computer can, too.
@@ -169,7 +169,7 @@ page:
     list_note: 行を押すと開きます。
     where: コードは分からず、警告灯だけついているとき
     light:
-    - {name: "オレンジ（黄色）のエンジンのマークがついたまま：", text: "次に乗る前に、販売店か整備工場に電話して、乗って行ってよいかを聞いてください。見てもらうまで、遠出はしません。"}
+    - {name: "オレンジ（黄色）のエンジンのマークがついたまま：", text: "次に乗る前に、販売店か整備工場に電話して、乗って行ってよいかを聞いてください。店が閉まっていたら、自動車保険などのロードサービスに電話してください。見てもらうまで、遠出はしないでください。"}
     - {name: "点滅する、ふるえる、力が出ない、赤い警告灯もついている：", text: "工場までも運転しないで、ロードサービスを呼んでください。"}
     - {name: "一度ついて、消えた：", text: "消えても、点検を受けてください。コードが残っていることがあります。"}
     where_text: コードは整備工場で読めます。アダプタがあれば、Androidのスマートフォンやパソコンでも読めます。

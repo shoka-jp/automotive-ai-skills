@@ -4,6 +4,8 @@
  * advice but the one to call. A question without an answer is "not filled in", and "not known" is only what the owner does not know: a
  * mechanic asks once more about the first and not about the second. The tests are in tests/symptom-card.test.js.
  */
+import { codesIn } from './trouble-codes-core.js';
+
 const ORDER = ['car', 'strange', 'since', 'often', 'when', 'light', 'work', 'ask'];
 const LANGS = ['ja', 'en'];
 const both = say => Object.fromEntries(LANGS.map(lang => [lang, say(lang)]));
@@ -50,6 +52,9 @@ export function makeCard(words, { picked = {}, typed = {}, car = null, day = '' 
     return [...tapped(first).map(answer => (answer.unknown ? words.card.unknown : both(lang => brackets(lang, answer[lang], of(answer).length && list(lang, of(answer).map(more => more[lang])))))),
       ...after.filter(({ to }) => to.length !== 1).flatMap(({ said }) => said)];
   };
+  // What somebody typed into the field for a code. Other words in it stay words. A code that is written elsewhere gets its link, too.
+  const ownCodes = codesIn(own.light ?? ''), onlyCodes = ownCodes.length > 0 && /^[\sA-FOPU\d,、。・;:/-]+$/.test(own.light.normalize('NFKC').toUpperCase());
+  const codes = [...new Set([...ownCodes, ...codesIn([own.strange, own.work, own.ask, own.guess].join(' '), { strict: true })])];
   let marks = false;
   const quote = text => { marks = true; return quoted(text); };
 
@@ -60,10 +65,10 @@ export function makeCard(words, { picked = {}, typed = {}, car = null, day = '' 
       const more = lang => [code, driven].filter(Boolean).join(lang === 'ja' ? '、' : ', ');
       return name ? both(lang => brackets(lang, name[lang], more(lang))) : more('ja') && both(more);
     }
-    const said = told(step(id)), extra = own[id] ? [quote(own[id])] : [];
+    const said = told(step(id)), extra = id === 'light' && ownCodes.length ? [...(onlyCodes ? [] : [quote(own.light)]), both(lang => `${words.card.codes[lang]} ${ownCodes.join(lang === 'ja' ? '、' : ', ')}`)] : own[id] ? [quote(own[id])] : [];
     // Somebody who tapped only a light has told what is strange.
     if (id === 'strange' && !said.length && !extra.length && step('light').parts.flatMap(tapped).some(light => !light.alone)) return words.card.light;
-    return said.length || extra.length ? both(lang => list(lang, [...said.map(answer => answer[lang]), ...extra])) : null;
+    return said.length || extra.length ? both(lang => list(lang, [...said, ...extra].map(answer => answer[lang] ?? answer))) : null;
   };
   // A question about the car without an answer is "not filled in". What the owner wants to know, and a guess, are left out when there is none, and so is
   // a question that another answer has settled: what happens all the time needs no "when".
@@ -73,7 +78,7 @@ export function makeCard(words, { picked = {}, typed = {}, car = null, day = '' 
 
   // Whoever writes of the brakes instead of tapping them drives there with a neat card all the same. A word too many costs only a call.
   // What was done to the car is left out: new brake pads are no danger. The apostrophe of a phone is a curly one.
-  const written = [own.strange, own.ask, own.guess].join(' ').normalize('NFKC').replace(/[‘’]/g, "'").toLowerCase();
+  const written = [own.strange, own.light, own.ask, own.guess].join(' ').normalize('NFKC').replace(/[‘’]/g, "'").toLowerCase();
   const says = word => new RegExp(/^\w/.test(word) ? `\\b${word}${word.length < 4 ? '\\b' : ''}` : word).test(written); // "installed" does not say "stall", nor "gasket" "gas"
   const tells = option => option.words?.some(says) || option.both?.every(list => list.some(says));
   const options = asked.flatMap(step => step.parts.flatMap(part => part.options));
@@ -86,6 +91,7 @@ export function makeCard(words, { picked = {}, typed = {}, car = null, day = '' 
     title: both(lang => brackets(lang, words.card.title[lang], day && words.card.day[lang].replace('DAY', lang === 'ja' ? day.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, '$1年$2月$3日') : day))),
     lines,
     typed: marks ? words.card.typed : null,
+    codes,
     empty: !all.length && !car && !Object.keys(own).length,
   };
 }

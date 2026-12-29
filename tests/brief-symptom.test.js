@@ -30,10 +30,12 @@ test('the first lines say when not to drive, in the words of the symptom card an
   assert.ok(dangers.length > 10);
   for (const lang of LANGS) {
     const { colon } = spelled[lang], call = symptomCard.card.danger[lang], now = plain(symptomCard.page[lang].now);
-    for (const input of [...lists, unknownCar, { ...unknownCar, market: 'unknown' }]) for (const [name, output] of outputs(make({ ...input, lang }))) {
-      const own = `${lang} ${name} ${input.vehicle}`, [title, heading] = output.split('\n\n'), first = parts(output)[messages[lang].danger].split('\n');
+    for (const [input, brief] of [...lists, unknownCar, { ...unknownCar, market: 'unknown' }].map(input => [input, make({ ...input, lang })])) for (const [name, output] of outputs(brief)) {
+      const own = `${lang} ${name} ${input.vehicle}`, [title, heading] = output.split('\n\n'), [danger, ...parking] = parts(output)[messages[lang].danger].split('\n\nUntil ').flatMap(part => part.split('\n\nリコール ')), first = danger.split('\n');
       assert.match(title, /^# [^\n]+$/, own);
       assert.ok(heading.startsWith(`## ${messages[lang].danger}\n`), `${own}: nothing but the title stands before it`);
+      // What the car needs until its repair, such as parking outdoors, comes right after it.
+      assert.equal(parking.length, brief.until.length, `${own}: ${parking}`);
       // Before anybody is told to look for the chassis number, or to read about the car.
       assert.ok(output.indexOf(call) < output.search(lang === 'ja' ? /車台番号|車両情報/ : /chassis number|Vehicle context/i), own);
       assert.ok(first[0].endsWith(colon + call), first[0]);

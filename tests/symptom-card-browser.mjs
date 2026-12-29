@@ -346,17 +346,24 @@ try {
       assert.ok(text.startsWith('症状カード（') && text.includes('エンジンがかからない'));
       await page.locator('#share').tap();
       assert.deepEqual(await page.evaluate(() => window.shared), [{ text }]);
+      // A trouble code that somebody was told: it stands on the card, and a link below leads to what it means.
+      assert.equal(await page.locator('#code-means').isVisible(), false);
+      await page.fill('[name=own-light]', 'p0171 Ｐ０３００');
+      const means = page.locator('#code-means a');
+      assert.deepEqual([await page.locator('#card .light dd').textContent().then(text => /故障コード P0171、P0300/.test(text)), await means.isVisible(), (await means.textContent()).includes(lang === 'ja' ? 'P0171、P0300' : 'P0171, P0300'), new URL(await means.evaluate(link => link.href)).hash], [true, true, true, '#P0171,P0300']);
+      await page.fill('[name=own-light]', '');
+      assert.equal(await page.locator('#code-means').isVisible(), false);
       // For an AI the question stands in front of the same card, and the card on the screen stays as it is.
-      const said = await page.locator('#status').textContent(), { question, ai_copied } = await page.locator('#words').evaluate((node, lang) => JSON.parse(node.textContent).page[lang], lang);
+      const { question, ai_copied, copied } = await page.locator('#words').evaluate((node, lang) => JSON.parse(node.textContent).page[lang], lang);
       await page.locator('#ai').tap();
-      await page.waitForFunction(said => document.getElementById('status').textContent !== said, said);
+      await page.waitForFunction(said => document.getElementById('status').textContent === said, ai_copied);
       assert.deepEqual([await page.evaluate(() => navigator.clipboard.readText()), await page.locator('#status').textContent()], [`${question}\n\n${text}`, ai_copied]);
       if (await page.locator('#share').isVisible()) {
         await page.locator('#share').tap();
         assert.deepEqual(await page.evaluate(() => window.shared.at(-1)), { text }, 'a workshop or the family gets no question for an AI');
       }
       await page.locator('#copy').tap();
-      await page.waitForFunction(said => document.getElementById('status').textContent === said, said);
+      await page.waitForFunction(said => document.getElementById('status').textContent === said, copied);
       assert.equal(await page.evaluate(() => navigator.clipboard.readText()), text, 'and the card can be copied alone again');
       // The browser does not let the page copy: the text is selected.
       await page.evaluate(() => { navigator.clipboard.writeText = async () => { throw new Error('refused'); }; });

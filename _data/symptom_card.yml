@@ -130,6 +130,11 @@ steps:
     - {id: red, ja: 赤（ほか・不明）, en: Red (another one or not sure), color: red, danger: {ja: 赤い警告灯, en: a red warning light},
        words: [赤い警告灯, 赤いランプ, 赤いマーク, 赤ランプ, 充電警告灯, 油圧警告灯, 水温警告灯, バッテリーランプ, バッテリーのランプ, バッテリー警告灯, オイルランプ, オイルのランプ, red warning, red lamp, red symbol, red light came, red light is on, red light on the dash, red light on my dash, battery light, battery warning, oil light, oil warning, oil pressure light]}
     - {id: flashes, ja: 点滅している, en: It flashes, danger: {ja: 点滅する警告灯, en: a flashing light}, words: [点滅, flashing, flashes, blinking, blinks]}
+  # Codes stand on the card as they are, in the form that a workshop knows. Below the card, a link leads to what they mean.
+  own:
+    name: {ja: 故障コードを言われていれば、その番号, en: 'Trouble code, if somebody has told you one'}
+    hint: {ja: 例：P0420, en: 'For example: P0420'}
+    length: 60
 
 - id: since
   name: {ja: いつから, en: Since when}
@@ -256,6 +261,7 @@ card:
   day: {ja: DAY記入, en: filled in on DAY}
   danger: {ja: 工場までも運転しないで、電話してください。, en: 'Do not drive, not even to the workshop. Call.'}
   unknown: {ja: 分からない, en: not known}
+  codes: {ja: 故障コード, en: Trouble code}
   blank: {ja: 未記入, en: not filled in}
   light: {ja: 警告灯がついている, en: A warning light is on}
   typed: {ja: 「」の中は、本人が書いたままの言葉です。, en: 'Words in 「」 are the owner’s own, as typed.'}
@@ -288,7 +294,7 @@ page:
       煙やにおいが今もあるときは、<strong>エンジンを切り、全員が車から離れます。火を近づけないでください。</strong>煙や火、燃料の漏れは<a href="tel:119">119番</a>です。
     card: あなたのカード
     empty: まだ何も押していません。今印刷すると、手書き用の用紙が出ます。
-    ring: 警告灯が消えないときは、次に乗る前に、販売店か整備工場に電話して、乗って行ってよいかを聞いてください。見てもらうまで、遠出はしません。点滅する、エンジンがふるえる、力が出ないときは、運転しないで電話してください。
+    ring: 警告灯が消えないときは、次に乗る前に、販売店か整備工場に電話して、乗って行ってよいかを聞いてください。店が閉まっていたら、自動車保険などのロードサービスに電話してください。見てもらうまで、遠出はしないでください。点滅する、エンジンがふるえる、力が出ないときは、運転しないで電話してください。
     recall: この車のリコールも聞いてください：
     recalls: メーカーのリコール対象検索
     by_phone: 電話で話すときも、レッカーの人に見せるときも、このカードを使えます。
@@ -307,6 +313,7 @@ page:
       足りないことは、推測しないで私に聞いてください。車台番号は聞かないでください。原因が確かめられるまで、部品の交換はすすめないでください。
     for_ai: リコールも確かめるなら、「コピー」を押し、チェックリストの上にある「気になっていること」に貼り付けて、「チェックリストを作る」を押してください。
     checklist: チェックリストを開く
+    code_means: CODESの意味、止まるべきとき、整備工場で聞くこと
     copied: コピーしました。メッセージに貼り付けて、店や家族に送れます。
     not_copied: このブラウザーではコピーできませんでした。下の文章を選んであるので、端末の操作でコピーしてください。
     keep: このタブを閉じると、カードは消えます。残すには、スクリーンショットを撮るか、コピーか印刷をしてください。
@@ -328,7 +335,7 @@ page:
       fuel: call <a href="tel:119">119</a>.
     card: Your card
     empty: You have not tapped anything yet. If you print now, you get a form to fill in by hand.
-    ring: 'A warning light stays on: before the next drive, call your dealer or a workshop, and ask whether you may drive it there. No long trips until somebody has looked at it. If it flashes, or the engine shakes or is weak, do not drive, and call.'
+    ring: 'A warning light stays on: before the next drive, call your dealer or a workshop, and ask whether you may drive it there. If they are closed, call a road service, such as that of your car insurance. No long trips until somebody has looked at it. If it flashes, or the engine shakes or is weak, do not drive, and call.'
     recall: 'Ask about the recalls of this car, too:'
     recalls: Recall lookups of the makers in Japan
     by_phone: The card also helps on the phone, and you can show it to the tow truck driver.
@@ -347,6 +354,7 @@ page:
       If something is missing, ask me and do not guess. Do not ask for the VIN or chassis number, and suggest no new part before the cause is confirmed.
     for_ai: To check the recalls, too, press “Copy”, paste the card under “What needs checking?” above the checklist, and press “Make my checklist”.
     checklist: Open the checklist
+    code_means: 'CODES: what it means, when to stop, and what to ask the workshop'
     copied: Copied. You can paste it into a message to the workshop or to your family.
     not_copied: This browser did not copy it. The text is selected below, so you can copy it yourself.
     keep: The card is gone when you close this tab. To keep it, take a screenshot, copy it or print it.
