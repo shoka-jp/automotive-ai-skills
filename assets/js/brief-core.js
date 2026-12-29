@@ -312,6 +312,8 @@ export const messages = {
     signs: 'Signs that can go with a recall of this car',
     'signs-first': 'If something under “When not to drive” above fits, that comes first: do not drive, even where the advice below is milder.',
     until: 'Until recall NUMBERS is done or ruled out:', // as at the top of the page of the car
+    'until-buyer': 'If you take this car home before recall NUMBERS is done or ruled out:',
+    'until-elsewhere': 'This model has a recall in Japan. Until you know that your car is repaired or not affected:',
     'no-signs': 'We know of no recall of this car with a sign that one can notice, but that does not mean that there is none.',
     elsewhere: 'This sign belongs to recalls whose numbers are not in this list.',
     'signs-ai': 'Compare the concern with the signs that can go with a recall of this car. If one is close, name the notice and what to do now, and say that only the chassis number shows whether it covers this car. If something under “When not to drive” fits, that comes first: say not to drive, even where the advice of the sign is milder. If none is close, do not say that there is no recall.',
@@ -359,11 +361,13 @@ export const messages = {
     'do-not-drive': '工場までも運転しないで、電話してください。',
     'right-now': '煙やにおいが今もあるときは、エンジンを切り、全員が車から離れます。火を近づけないでください。煙や火、燃料の漏れは',
     fire: '119番です。', 'fire-abroad': '消防に通報してください。',
-    ring: 'オレンジや黄色の警告灯が消えないとき：次に乗る前に、販売店か整備工場に電話して、乗って行ってよいかを聞いてください。店が休みなら、車の保険などのロードサービスに電話します。見てもらうまで、遠出はしません。',
+    ring: 'オレンジや黄色の警告灯が消えないとき：次に乗る前に、販売店か整備工場に電話して、乗って行ってよいかを聞いてください。店が閉まっていたら、自動車保険などのロードサービスに電話してください。見てもらうまで、遠出はしないでください。',
     whom: '電話する順番と、聞くこと', 'whom-abroad': 'それ以外は、まず自動車保険のロードサービスに電話してください。',
     signs: 'この車のリコールなどで出ることがある症状',
     'signs-first': '上の「運転してはいけないとき」に当てはまれば、下の「今すること」より、そちらが優先です。運転しないでください。',
     until: 'リコール NUMBERS の修理が済むか、対象外と分かるまで：',
+    'until-buyer': 'リコール NUMBERS の修理が済むか、対象外と分かる前に、この車を引き取るなら：',
+    'until-elsewhere': 'この車種は、日本でリコールになっています。あなたの車が修理済みか、対象外と分かるまで：',
     'no-signs': 'この車で、気づける症状のあるリコールは確認できていませんが、リコールがないという意味ではありません。',
     elsewhere: 'この症状は、ここに番号のないリコールのものです。',
     'signs-ai': '相談を「この車のリコールなどで出ることがある症状」と比べてください。近いものがあれば、届出と「今すること」を挙げ、この車が対象かは車台番号でしか分からないと伝えてください。「運転してはいけないとき」にも当てはまれば、「今すること」よりそちらを優先し、運転しないよう伝えてください。近いものがなくても、リコールがないとは言わないでください。',
@@ -583,9 +587,10 @@ export function makeBrief(data, input, options = {}) {
   const codes = written.length ? { label: say.codes.replace('CODES', written.join(ja ? '、' : ', ')), path: `tools/trouble-codes${ja ? '.ja' : ''}.html#${written.join(',')}` } : null;
   // An owner is told to call, also with a car that still goes. So the link says that it has whom to call, and not “Car broke down?”.
   const guideLine = guide ? [`${stop?.whom ?? guide.title}: ${SITE}${guide.path}`] : [];
-  // What such a car needs until the repair although nobody notices anything yet: one that can burn while it is parked stands outdoors. It comes
-  // before everything else, for a buyer, too.
-  const until = result.references.filter(entry => entry.until_done).map(entry => ({ title: say.until.replace('NUMBERS', entry.notices.map(({ id }) => id).join(ja ? '・' : ', ')), text: entry.until_done[lang] }));
+  // What such a car needs until the repair although nobody notices anything yet: one that can burn while it is parked stands outdoors. Only
+  // “When not to drive” comes before it. The same model from another country can have the same fault under another number, so its owner hears of it, too.
+  const sameModel = ['other-market', 'unknown-market'].includes(result.status) ? result.profile.entry_ids.map(id => ({ ...data.entries[id], notices: applying(result.profile, data.entries[id], selectedCode(result.profile, input), Number(input.year) || null)?.notices })).filter(({ notices }) => notices) : [];
+  const until = [...result.references, ...sameModel].filter(entry => entry.until_done).map(entry => ({ title: say[sameModel.length ? 'until-elsewhere' : workflow.id === 'buy' ? 'until-buyer' : 'until'].replace('NUMBERS', entry.notices.map(({ id }) => id).join(ja ? '・' : ', ')), text: entry.until_done[lang] }));
   const untilLines = until.flatMap(({ title, text }) => ['', `${title}${ja ? '' : ' '}${text}`]);
   const danger = stop ? ['', `## ${stop.title}`, `- ${stop.signs}${colon}${stop.call}`, `- ${stop.now}`, ...(stop.others ? [`- ${stop.others}`] : []), `- ${stop.ring}`, ...(guide ? [''] : []), ...guideLine] : [];
   const signList = signNotes.length ? ['', `## ${say.signs}`, ...(signs.length ? [say['signs-first']] : []), ...signs.flatMap(({ title, japanese, now, source, notices }) => [`- ${title}`, ...(japanese ? [`  ${japanese}`] : []),
@@ -668,7 +673,7 @@ export function makeBrief(data, input, options = {}) {
     ja ? 'これは、確認済みの資料と入力から組み立てた質問文です。AI診断、公式の検索、実車点検はしていません。個人情報を除いてから、選んだAIへ渡してください。' : 'This question was put together from reviewed references and your input. It is not an AI diagnosis, an official recall lookup or an inspection. Remove personal information before you paste it into an AI.',
     `Automotive AI Skills · ${REPO}`];
   const title = `# ${ja ? '車のチェックリストとAIへの質問文' : 'Vehicle checklist and question for an AI'}`;
-  const text = [title, ...untilLines, ...danger, ...forAI, ...signList, ...checklist, ...instructions, ...references(true), ...about].join('\n') + '\n';
+  const text = [title, ...danger, ...untilLines, ...forAI, ...signList, ...checklist, ...instructions, ...references(true), ...about].join('\n') + '\n';
   // The question to paste has all numbers, dates, links and rules too, but one heading for each reference, the codes and years of this car
   // instead of the scope, and of the rest as much as fits.
   const short = ({ points, issue, scope }, entry, i) => {
@@ -682,7 +687,7 @@ export function makeBrief(data, input, options = {}) {
     ...(kept.length ? ['', `### ${overviewTitle(result.references, lang)}`, messages[lang]['wide-years'], ...(all ? [] : [messages[lang]['short-ai']]), ...result.references.flatMap((entry, i) => short(kept[i], entry, i))] : []),
     ...notAttached(leftOut), ...about].join('\n') + '\n';
   const room = LONGEST[lang] - question(whatFits(result.references, lang, 0)).length;
-  const worksheet = [`# ${ja ? '車両確認チェックリスト' : 'Vehicle checklist'}`, ...untilLines, ...danger, ...context(), ...signList, ...checklist, ...references(false),
+  const worksheet = [`# ${ja ? '車両確認チェックリスト' : 'Vehicle checklist'}`, ...danger, ...untilLines, ...context(), ...signList, ...checklist, ...references(false),
     '', ja ? 'このチェックリストは、入力と確認済みの資料を整理したものです。AI診断・公式の検索・実車点検はしていません。人に渡す前に個人情報を除いてください。' : 'This checklist organizes your input and existing references. It does not run an AI diagnosis, official eligibility lookup, or vehicle inspection. Remove personal information before sharing.',
     `Automotive AI Skills · ${REPO}`];
   return { ...result, workflow, checks, guide, lang, listed, hint, notes, lookup, official, page, until, stop, signs, signNotes, card, codes, text,

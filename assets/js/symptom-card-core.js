@@ -53,7 +53,8 @@ export function makeCard(words, { picked = {}, typed = {}, car = null, day = '' 
       ...after.filter(({ to }) => to.length !== 1).flatMap(({ said }) => said)];
   };
   // What somebody typed into the field for a code. Other words in it stay words. A code that is written elsewhere gets its link, too.
-  const ownCodes = codesIn(own.light ?? ''), codes = [...new Set([...ownCodes, ...codesIn([own.strange, own.ask, own.guess].join(' '), { strict: true })])];
+  const ownCodes = codesIn(own.light ?? ''), onlyCodes = ownCodes.length > 0 && /^[\sA-FOPU\d,、。・;:/-]+$/.test(own.light.normalize('NFKC').toUpperCase());
+  const codes = [...new Set([...ownCodes, ...codesIn([own.strange, own.work, own.ask, own.guess].join(' '), { strict: true })])];
   let marks = false;
   const quote = text => { marks = true; return quoted(text); };
 
@@ -64,7 +65,7 @@ export function makeCard(words, { picked = {}, typed = {}, car = null, day = '' 
       const more = lang => [code, driven].filter(Boolean).join(lang === 'ja' ? '、' : ', ');
       return name ? both(lang => brackets(lang, name[lang], more(lang))) : more('ja') && both(more);
     }
-    const said = told(step(id)), extra = id === 'light' && ownCodes.length ? [both(lang => `${words.card.codes[lang]} ${ownCodes.join(lang === 'ja' ? '、' : ', ')}`)] : own[id] ? [quote(own[id])] : [];
+    const said = told(step(id)), extra = id === 'light' && ownCodes.length ? [...(onlyCodes ? [] : [quote(own.light)]), both(lang => `${words.card.codes[lang]} ${ownCodes.join(lang === 'ja' ? '、' : ', ')}`)] : own[id] ? [quote(own[id])] : [];
     // Somebody who tapped only a light has told what is strange.
     if (id === 'strange' && !said.length && !extra.length && step('light').parts.flatMap(tapped).some(light => !light.alone)) return words.card.light;
     return said.length || extra.length ? both(lang => list(lang, [...said, ...extra].map(answer => answer[lang] ?? answer))) : null;
@@ -77,7 +78,7 @@ export function makeCard(words, { picked = {}, typed = {}, car = null, day = '' 
 
   // Whoever writes of the brakes instead of tapping them drives there with a neat card all the same. A word too many costs only a call.
   // What was done to the car is left out: new brake pads are no danger. The apostrophe of a phone is a curly one.
-  const written = [own.strange, own.ask, own.guess].join(' ').normalize('NFKC').replace(/[‘’]/g, "'").toLowerCase();
+  const written = [own.strange, own.light, own.ask, own.guess].join(' ').normalize('NFKC').replace(/[‘’]/g, "'").toLowerCase();
   const says = word => new RegExp(/^\w/.test(word) ? `\\b${word}${word.length < 4 ? '\\b' : ''}` : word).test(written); // "installed" does not say "stall", nor "gasket" "gas"
   const tells = option => option.words?.some(says) || option.both?.every(list => list.some(says));
   const options = asked.flatMap(step => step.parts.flatMap(part => part.options));

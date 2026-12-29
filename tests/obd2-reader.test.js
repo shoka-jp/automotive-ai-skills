@@ -447,7 +447,7 @@ test('before an inspection: how many self-tests are open, the official limits wi
   const [epa, california] = words.en.soon_lines;
   assert.match(epa.text, /model years 1996 to 2000 may have up to two unfinished self-tests, 2001 and newer up to one\.$/);
   assert.match(epa.url, /\/40\/85\.2222$/);
-  assert.match(california.text, /Gasoline, 1996 to 1999: any one .*2000 and newer: only the one of the evaporative system \(EVAP\)\. Diesel, 1998 to 2006: none; 2007 and newer: only those of the particulate filter and the NMHC catalyst\. A permanent code fails a car of 2010 or newer, unless it has done 15 warm-ups and 200 miles since the codes were cleared\./);
+  assert.match(california.text, /Gasoline, 1996 to 1999: any one .*2000 and newer: only the one of the evaporative system \(EVAP\)\. Diesel, 1998 to 2006: none; 2007 and newer: only those of the particulate filter and the NMHC catalyst\. A code that stays after clearing \(a permanent code\) fails a car of 2010 or newer, unless it has done 15 warm-ups and 200 miles since the codes were cleared\./);
   assert.match(words.ja.soon_lines[1].text, /1つも終わっていない車も、不合格です。/, 'the ministry counts it so: mlit.go.jp/jidosha/content/002008190.pdf, 2026-06-24');
   assert.match(california.url, /^https:\/\/www\.bar\.ca\.gov\//);
 });

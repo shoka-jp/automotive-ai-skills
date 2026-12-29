@@ -3,13 +3,17 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
+import { messages } from '../assets/js/brief-core.js';
 import { cardText, makeCard, tidy } from '../assets/js/symptom-card-core.js';
 
 const root = new URL('../', import.meta.url), read = path => readFileSync(new URL(path, root), 'utf8');
 const toJSON = 'import json, sys, yaml; print(json.dumps(yaml.safe_load(open(sys.argv[1], encoding="utf-8"))))';
-const yaml = ['python3', 'python'].map(python => spawnSync(python, ['-c', toJSON, '_data/symptom_card.yml'], { cwd: root, encoding: 'utf8' })).find(run => !run.error);
-assert.equal(yaml.status, 0, yaml.stderr);
-const words = JSON.parse(yaml.stdout), { cars } = JSON.parse(read('_data/cars.json'));
+const load = path => {
+  const run = ['python3', 'python'].map(python => spawnSync(python, ['-c', toJSON, path], { cwd: root, encoding: 'utf8', maxBuffer: 1e8 })).find(run => !run.error);
+  assert.equal(run.status, 0, run.stderr);
+  return JSON.parse(run.stdout);
+};
+const words = load('_data/symptom_card.yml'), { cars } = JSON.parse(read('_data/cars.json'));
 const parts = words.steps.flatMap(step => step.parts || []), LANGS = ['ja', 'en'];
 const DO_NOT_DRIVE = { ja: '工場までも運転しないで、電話してください。', en: 'Do not drive, not even to the workshop. Call.' };
 const HELP = { ja: 'https://shoka-jp.github.io/automotive-ai-skills/docs/car-stopped.ja.html', en: 'https://shoka-jp.github.io/automotive-ai-skills/docs/car-stopped.html' };
@@ -121,7 +125,7 @@ work work: バッテリー交換 = New battery | ジャンプスタート = Jump
 car: 車 = Car | どの車ですか = Which car is it?
 ask: 聞きたいこと = Questions | 工場に聞きたいことは = What do you want to know?
 ask ask: このまま運転しても安全ですか。 = Is it safe to drive as it is? | 作業の前に、合計の金額を教えてください。 = Please tell me the total before you begin any work. | 何日かかりますか。 = How many days will it take? | リコールも調べてください。 = Please check for recalls, too. | 答えを紙に書いてください。 = Please write your answers down.
-card: 症状カード = Symptom card | DAY記入 = filled in on DAY | 工場までも運転しないで、電話してください。 = Do not drive, not even to the workshop. Call. | 分からない = not known | 故障コード = trouble code | 未記入 = not filled in | 警告灯がついている = A warning light is on | 「」の中は、本人が書いたままの言葉です。 = Words in 「」 are the owner’s own, as typed.
+card: 症状カード = Symptom card | DAY記入 = filled in on DAY | 工場までも運転しないで、電話してください。 = Do not drive, not even to the workshop. Call. | 分からない = not known | 故障コード = Trouble code | 未記入 = not filled in | 警告灯がついている = A warning light is on | 「」の中は、本人が書いたままの言葉です。 = Words in 「」 are the owner’s own, as typed.
 together: タイヤ交換のあと = after a tire change | エンジンの警告灯とふるえ・加速の悪さ = the engine light with shaking or no power
 paper: ★に印をつけたら、工場までも運転しないで、電話してください。 = If you tick anything with a ★, do not drive, not even to the workshop. Call. | 分かるものに印をつけます。印のない質問は「未記入」です。「ない」という意味ではありません。 = Tick what you know. No tick means “not filled in”, not “no”. | 記入日 = Date | 車（メーカー、車種、年式、走行距離） = Car (maker, model, year, mileage)`;
 test('each Japanese line says what its English one says', () => {
@@ -394,11 +398,21 @@ test('whatever somebody types gets onto its own line of the card', () => {
 
 test('a trouble code stands on the card as a workshop writes it, and leads to its explanation', () => {
   const line = (typed, picked = {}) => { const card = makeCard(words, { typed, picked }); return [card.lines.find(({ id }) => id === 'light').text, card.codes, Boolean(card.typed)]; };
-  assert.deepEqual(line({ light: 'p0171 ｐ０３００' }, { light: ['engine'] }), [{ ja: 'オレンジや黄色のエンジン、故障コード P0171、P0300', en: 'Orange or yellow engine · trouble code P0171, P0300' }, ['P0171', 'P0300'], false]);
-  assert.deepEqual(line({ light: '0420' }), [{ ja: '故障コード P0420', en: 'trouble code P0420' }, ['P0420'], false]);
+  assert.deepEqual(line({ light: 'p0171 ｐ０３００' }, { light: ['engine'] }), [{ ja: 'オレンジや黄色のエンジン、故障コード P0171、P0300', en: 'Orange or yellow engine · Trouble code P0171, P0300' }, ['P0171', 'P0300'], false]);
+  assert.deepEqual(line({ light: '0420' }), [{ ja: '故障コード P0420', en: 'Trouble code P0420' }, ['P0420'], false]);
   // Other words in this field stay the words of the owner. A code in another field gets its link, but no second place on the card.
   assert.deepEqual(line({ light: 'EPB' }), [{ ja: '「EPB」', en: '「EPB」' }, [], true]);
   assert.deepEqual(line({ strange: 'P0455と言われた', code: 'C200', km: '2015' }).slice(1), [['P0455'], true]);
+  assert.deepEqual(line({ light: 'P0171', work: 'P0420を消した' }, { work: ['codes'] }).slice(1), [['P0171', 'P0420'], true]);
+  // What somebody writes beside the code must not get lost, least of all a danger. The field is one for words like the others.
+  assert.deepEqual(line({ light: 'P0171 and it flashes' }), [{ ja: '「P0171 and it flashes」、故障コード P0171', en: '「P0171 and it flashes」 · Trouble code P0171' }, ['P0171'], true]);
+  for (const [typed, danger] of [['P0171 and it flashes', '点滅する警告灯'], ['赤いランプ P0520', '赤い警告灯'], ['the engine light is flashing', '点滅する警告灯'], ['P0217 smoke', '煙・焦げたにおい']]) {
+    assert.match(makeCard(words, { typed: { light: typed } }).danger?.ja ?? 'no warning', new RegExp(danger), typed);
+  }
+  assert.equal(makeCard(words, { typed: { light: 'エンジン警告灯 P0171' } }).ring, true);
+  // The page behind the link can say "stop", for example for the oil pressure. So the link says that it does.
+  assert.match(words.page.ja.code_means, /^CODESの.*止まるべきとき/);
+  assert.match(words.page.en.code_means, /^CODES: .*when to stop/);
 });
 
 test('whoever wants to ask an AI finds the field of the checklist and the button by their names', () => {
@@ -469,10 +483,10 @@ test('a light that stays on is no danger by itself, but somebody has to call bef
   for (const text of ['check engine light is on', 'エンジンの警告灯がついた']) assert.equal(makeCard(words, { typed: { strange: text } }).ring, true, text);
   for (const text of ['the engine light is on and the car shakes', 'エンジン警告灯がついて、加速しない']) assert.match(makeCard(words, { typed: { strange: text } }).danger.en, /the engine light with shaking or no power/, text);
   // The same steps wherever a light that stays on is named, also for a night, a Sunday or the days around New Year, when no workshop answers.
-  const others = ['_data/trouble_codes.yml', '_data/car_texts.yml', 'assets/js/brief-core.js'].map(read), reader = read('_data/obd2_reader.yml');
-  for (const [lang, first, last] of [['ja', '次に乗る前に、販売店か整備工場に電話して、乗って行ってよいかを聞いてください。店が休みなら、車の保険などのロードサービスに電話します。', '見てもらうまで、遠出はしません。'],
+  const [codes, carTexts, reader] = ['trouble_codes', 'car_texts', 'obd2_reader'].map(name => load(`_data/${name}.yml`));
+  for (const [lang, first, last] of [['ja', '次に乗る前に、販売店か整備工場に電話して、乗って行ってよいかを聞いてください。店が閉まっていたら、自動車保険などのロードサービスに電話してください。', '見てもらうまで、遠出はしないでください。'],
     ['en', 'before the next drive, call your dealer or a workshop, and ask whether you may drive it there. If they are closed, call a road service, such as that of your car insurance.', 'No long trips until somebody has looked at it.']]) {
-    for (const text of [words.page[lang].ring, reader, ...others]) assert.ok(text.includes(first), `${lang}: ${first}`);
-    for (const text of [words.page[lang].ring, ...others]) assert.ok(text.includes(last), `${lang}: ${last}`);
+    const places = { card: words.page[lang].ring, codes: codes.page[lang].light.map(({ text }) => text).join(' '), car: carTexts[lang].signs.ring, checklist: messages[lang].ring, reader: reader[lang].light_now };
+    for (const [place, text] of Object.entries(places)) for (const sentence of [first, last]) assert.ok(text.includes(sentence), `${lang}, ${place}: ${sentence}`);
   }
 });
