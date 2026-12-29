@@ -400,3 +400,37 @@ test('the question for the AI asks for danger first, then facts apart from guess
     assert.doesNotMatch(JSON.stringify({ ...page, script: '' }), OUR_WORDS);
   }
 });
+
+test('no code and no light, but self-tests that have not run: that is no all-clear', () => {
+  const sentence = { en: 'But the car has not finished 5 of its own self-tests.', ja: 'ただし、車が自分でする検査が、5項目終わっていません。' };
+  /** The healthy car after its battery was changed, or with something else that is not as it should be. */
+  const car = (open, change = () => {}) => {
+    const report = structuredClone(readings.healthy), { sections } = report;
+    for (const name of open) sections.read_readiness.data.readiness_monitors[name] = 'incomplete';
+    change(sections);
+    return report;
+  };
+  const five = ['catalyst', 'evaporative_system', 'oxygen_sensor', 'oxygen_sensor_heater', 'egr_system'];
+  for (const lang of langs) {
+    const t = words[lang].script, codes = report => plainWords(report, t).three[1];
+    const { main, more } = codes(car(five));
+    assert.ok(main.startsWith(t.codes_none) && main.endsWith(sentence[lang]), main);
+    assert.equal(more, t.tests_not_done_why);
+    assert.equal(plainWords(car(five), t).count, '0');
+    assert.match(more, lang === 'en' ? /battery change.*used car.*smog check.*read it again\.$/ : /バッテリー交換.*中古車.*車検.*もう一度読み取ってください。$/);
+    // Everything has run, or only the one of the fuel vapor has not, which hardly ever finishes on some cars: nothing to add.
+    for (const open of [[], ['evaporative_system']]) assert.doesNotMatch(JSON.stringify(codes(car(open))), lang === 'en' ? /self-tests/ : /自分でする検査/, open.join());
+    // With a code, or a light, that comes first. With a list that could not be read, nobody knows that there is none.
+    for (const change of [sections => { sections.read_dtcs.data.stored_dtcs = ['P0171']; }, sections => { sections.read_dtcs.data.mil_on = true; }, sections => { sections.read_permanent_dtcs = { is_error: true, data: {} }; }]) {
+      assert.ok(!codes(car(five, change)).main.includes(t.tests_not_done.split('NUMBER')[1].trim()));
+    }
+  }
+});
+test('a light that is on in a real car: call before the next drive, in the words of the page about codes; emergency numbers of other countries come first in English', () => {
+  assert.match(words.ja.light_now, /次に乗る前に、販売店か整備工場に電話して、乗って行ってよいかを聞いてください。.*運転しないで電話してください。$/);
+  assert.match(words.en.light_now, /before the next drive, call your dealer or a workshop, and ask whether you may drive it there\. .*do not drive, and call\.$/);
+  assert.match(words.en.danger_where, /^In the US and Canada, call 911\. In most of Europe, call 112\. .*for Japan\.$/);
+  for (const { call } of words.en.danger_calls) assert.match(call, /^In Japan: call /);
+  const page = readFileSync(new URL('_includes/obd2-reader.html', root), 'utf8');
+  assert.ok(page.indexOf("if include.lang == 'en' %}<p><strong>{{ t.danger_where }}") < page.indexOf('for call in t.danger_calls'), 'before the first button');
+});

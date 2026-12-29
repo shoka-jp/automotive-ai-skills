@@ -140,7 +140,8 @@ try {
       await tap(page, 'light engine', 'light none');
       assert.equal((await card()).light, 'ついていない');
       await tap(page, 'light yellow');
-      assert.equal((await card()).light, '黄色（ほか）');
+      assert.equal((await card()).light, 'オレンジや黄色（ほか）');
+      assert.ok(await page.locator('#ring').isVisible(), 'below the card: call before the next drive');
       await tap(page, 'sound squeal', 'where left');
       assert.equal((await card()).strange, '音がする（キーキー・キュルキュル、左）、エンジンがかからない');
       await tap(page, 'strange noise');
@@ -361,7 +362,7 @@ try {
       const { context, page } = await visit(lang, { javaScriptEnabled: false, ready: false });
       assert.deepEqual([await page.locator('#steps').isVisible(), await page.locator('#result').isVisible(), await page.locator('main button:visible').count(), await page.locator('#paper .block').count()], [false, false, 0, 12]);
       assert.ok((await box(page, '#paper .note')).end <= 640, 'the reason stands on the first screen');
-      assert.ok(await page.locator('.stop').isVisible() && await href(page.locator('.stop a')) === CALLS[lang]);
+      assert.ok(await page.locator('.stop').first().isVisible() && await href(page.locator('.stop a')) === CALLS[lang]);
       assert.equal(await href(page.locator('.star a')), CALLS[lang]);
       assert.ok(await fits(page));
       assert.equal(await sheets(page), 1);

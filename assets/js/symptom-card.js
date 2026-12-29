@@ -29,6 +29,7 @@ function start({ makeCard, cardText }) {
   function draw() {
     const { danger, title, lines, typed } = card;
     $('alarm').hidden = !danger;
+    $('ring').hidden = !card.ring;
     $('first').replaceChildren(...(danger ? texts(danger) : []));
     $('lines').replaceChildren(
       make('p', { className: 'made' }, ...texts(title)),

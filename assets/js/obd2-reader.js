@@ -120,6 +120,7 @@ function result(report, name, learn = '') {
   $('mark').hidden = $('another').hidden = !practice;
   $('now').hidden = $('own-actions').hidden = practice;
   $('fits').hidden = !fits;
+  $('light-now').hidden = said.light !== 'on';
   if (fits) line($('fits'), fits);
   $('light').classList.toggle('lit', said.light === 'on');
   $('light').classList.toggle('unknown', said.light === 'unknown');

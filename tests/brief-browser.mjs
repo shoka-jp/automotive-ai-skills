@@ -969,7 +969,7 @@ try {
       await own.click('#generate');
       assert.deepEqual([await own.locator('#danger section').count(), await own.locator('#danger a').count(), await own.locator('#card *').count()], [1, 0, 0]);
       // There no page says whom to call, so one sentence does, below the one on smoke and fire and still on the first screen.
-      assert.deepEqual([await own.locator('#danger strong').textContent(), (await own.locator('#danger p').allTextContents()).slice(1)], [brief.stop.call, [messages[lang]['right-now'] + messages[lang]['fire-abroad'], messages[lang]['whom-abroad']]]);
+      assert.deepEqual([await own.locator('#danger strong').textContent(), (await own.locator('#danger p').allTextContents()).slice(1)], [brief.stop.call, [messages[lang]['right-now'] + messages[lang]['fire-abroad'], messages[lang]['whom-abroad'], messages[lang].ring]]);
       assert.ok(await bottom('#danger section') <= 640);
       // Another goal has all of its own again: its words, its cards and its order.
       await own.selectOption('#task', 'buy');

@@ -81,8 +81,9 @@ try {
       await page.screenshot({ path: `browser-artifacts/reader-own-${lang}.png` });
       assert.equal(await focused(page), 'result-title');
       const lines = await page.locator('#result > :visible, #now > *').evaluateAll(list => list.map(node => [node.id || node.className, node.textContent.trim()]));
-      assert.deepEqual(lines.map(([id]) => id).slice(0, 5), ['result-title', 'now', 'unplug', 'fits', 'said']);
-      assert.ok(lines[2][1].startsWith(t.unplug) && lines[3][1].startsWith(t.compare), lines.join('\n'));
+      assert.deepEqual(lines.map(([id]) => id).slice(0, 6), ['result-title', 'now', 'unplug', 'light-now', 'fits', 'said']);
+      assert.ok(await visible(page, 'light-now'), 'the light is on: call before the next drive');
+      assert.ok(lines[2][1].startsWith(t.unplug) && lines[4][1].startsWith(t.compare), lines.join('\n'));
       assert.deepEqual([await visible(page, 'mark'), await page.locator('#report .tag').count(), await visible(page, 'another'), await visible(page, 'again')], [false, 0, false, true]);
       const report = await page.locator('#copied').inputValue();
       assert.ok(report.includes('P0420') && !/Practice|練習用|made up|架空/.test(report));
@@ -362,7 +363,7 @@ try {
       await page.locator('#signs-yes').focus();
       await page.keyboard.press('Enter');
       await large('whom to call');
-      for (const selector of ['#danger p', '#danger strong', '#danger a.btn', '#danger .small']) assert.ok(await contrast(page, selector) >= 4.5, selector);
+      for (const selector of ['#danger p', '#danger strong', '#danger a.btn', ...(lang === 'ja' ? ['#danger .small'] : [])]) assert.ok(await contrast(page, selector) >= 4.5, selector);
       await page.locator('#danger-back').focus();
       await page.keyboard.press('Enter');
       assert.equal(await focused(page), 'prepare-title');

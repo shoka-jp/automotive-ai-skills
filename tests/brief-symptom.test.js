@@ -23,6 +23,8 @@ const each = profile => profile.variants.flatMap(({ code, years: [first, last] }
 const spelled = { en: { comma: ', ', colon: ': ', stop: '. ', open: ' (', close: ')' }, ja: { comma: '、', colon: '：', stop: '。', open: '（', close: '）' } };
 
 test('the first lines say when not to drive, in the words of the symptom card and of the page for a car that does not go on', () => {
+  // An orange or yellow light alone is no danger, but somebody has to call before the next drive: the same on every page.
+  for (const lang of LANGS) for (const sentence of messages[lang].ring.split(/(?<=。)|(?<=: |\. )/).slice(1)) assert.ok([carTexts[lang].signs.ring, symptomCard.page[lang].ring].every(text => text.includes(sentence.trim())), sentence);
   const plain = html => html.split(/<[^>]*>/).join('').replace(/\s+/g, ' ').trim(), markdown = path => read(path).replaceAll('**', '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').toLowerCase();
   const dangers = [...symptomCard.steps.flatMap(step => step.parts ?? []).flatMap(part => part.options), ...symptomCard.together].flatMap(({ danger }) => danger ?? []);
   assert.ok(dangers.length > 10);
@@ -39,7 +41,8 @@ test('the first lines say when not to drive, in the words of the symptom card an
       // An English reader can be elsewhere, so the number of Japan says so.
       assert.equal(first[1], `- ${lang === 'ja' ? now : now.replace(/119\.$/, '119 in Japan.')}`, own);
       // “Call.” needs whom to call, also for a car that still goes: here the link, and not the sentence for other countries.
-      assert.equal(first.length, 4, own);
+      assert.equal(first[2], `- ${messages[lang].ring}`, `${own}: a light that stays on`);
+      assert.equal(first.length, 5, own);
       assert.equal(first.at(-1), `${symptomCard.page[lang].whom}: ${SITE}docs/car-stopped${lang === 'ja' ? '.ja' : ''}.html`, own);
       assert.doesNotMatch(output, /^## (?:First|まず)/m, `${own}: only when not to drive comes first`);
     }
@@ -52,7 +55,7 @@ test('the first lines say when not to drive, in the words of the symptom card an
       const [first, second, ...more] = parts(output)[messages[lang].danger].split('\n');
       assert.ok(first.endsWith(colon + call), `${name}: ${first}`);
       assert.match(second, /call the fire service\.$|消防に通報してください。$/, name);
-      assert.deepEqual(more, [`- ${whom}`], name);
+      assert.deepEqual(more, [`- ${whom}`, `- ${messages[lang].ring}`], name);
       assert.doesNotMatch(output, /\b11[09]\b|JAF|car-stopped|symptom-card/, name);
     }
   }

@@ -76,11 +76,13 @@ export function makeCard(words, { picked = {}, typed = {}, car = null, day = '' 
   const written = [own.strange, own.ask, own.guess].join(' ').normalize('NFKC').replace(/[‘’]/g, "'").toLowerCase();
   const says = word => new RegExp(/^\w/.test(word) ? `\\b${word}${word.length < 4 ? '\\b' : ''}` : word).test(written); // "installed" does not say "stall", nor "gasket" "gas"
   const tells = option => option.words?.some(says) || option.both?.every(list => list.some(says));
-  const beside = answer => has(...answer.split(' ')), alone = asked.flatMap(step => step.parts.flatMap(part => part.options)).filter(option => option.danger && (all.includes(option) || tells(option)));
-  const dangers = alone.length ? alone : words.together.filter(pair => pair.all.every(beside) && pair.any.some(beside)); // one reason less on a small screen
+  const options = asked.flatMap(step => step.parts.flatMap(part => part.options));
+  const beside = answer => has(...answer.split(' ')), alone = options.filter(option => option.danger && (all.includes(option) || tells(option)));
+  const dangers = alone.length ? alone : words.together.filter(pair => (pair.all.every(beside) && pair.any.some(beside)) || tells(pair)); // one reason less on a small screen
   return {
     danger: dangers.length ? both(lang => brackets(lang, words.card.danger[lang], [...new Set(dangers.map(answer => answer.danger[lang]))].join(lang === 'ja' ? '、' : ', '))) : null,
     now: dangers.some(answer => answer.now),
+    ring: !dangers.length && !has('light', 'none') && options.some(option => option.ring && (all.includes(option) || option.typed?.some(says))), // no danger by itself, but somebody has to call before the next drive
     title: both(lang => brackets(lang, words.card.title[lang], day && words.card.day[lang].replace('DAY', lang === 'ja' ? day.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, '$1年$2月$3日') : day))),
     lines,
     typed: marks ? words.card.typed : null,
