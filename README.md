@@ -2,7 +2,7 @@
 
 # 🚗 Automotive AI Skills
 
-Buying a used car, or unsure about your own? Choose the car and get a checklist, plus a question to paste into ChatGPT, Claude or another AI. **Free, no account.**
+A warning light, a trouble code, an estimate, a used car: see what to check and what to ask before you pay. You also get a question to paste into ChatGPT, Claude or another AI. **Free, no account.**
 
 **Car broke down in Japan, or a red warning light?** [Whom to call](./docs/car-stopped.md)
 
@@ -11,17 +11,7 @@ Buying a used car, or unsure about your own? Choose the car and get a checklist,
 <a class="btn btn-ghost" href="https://shoka-jp.github.io/automotive-ai-skills/cars/">See recalls by car (Japan)&nbsp;→</a>
 </div>
 
-This is also an open-source collection of **AI skills for automotive diagnostics, maintenance, repair, customization, and vehicle ownership** — for beginners and experienced mechanics alike. [Choose one of the 20 skills](#skills) or [install them](#installation) in Claude, Codex, Cursor, Copilot or Gemini CLI.
-
 **English** | [日本語](./README.ja.md) | [Español](./README.es.md)
-
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/shoka-jp/automotive-ai-skills/blob/main/LICENSE)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](./CONTRIBUTING.md)
-[![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-2.1-4baaaa.svg)](./CODE_OF_CONDUCT.md)
-[![CI](https://github.com/shoka-jp/automotive-ai-skills/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/shoka-jp/automotive-ai-skills/actions/workflows/ci.yml)
-[![Maintenance](https://img.shields.io/badge/Maintained%3F-yes-green.svg)](https://github.com/shoka-jp/automotive-ai-skills/graphs/commit-activity)
-
-📖 **Browse as a website:** [shoka-jp.github.io/automotive-ai-skills](https://shoka-jp.github.io/automotive-ai-skills/)
 
 ## What brings you here?
 
@@ -35,6 +25,18 @@ This is also an open-source collection of **AI skills for automotive diagnostics
 - [**I want to buy a used car**](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html?task=buy)<br>What to ask the seller, and what to look at.
 - [**I am about to sign for a car, or to sell mine to a dealer**](./docs/before-you-sign.md)<br>What to get in writing first, and whom to call if there is trouble afterwards.
 - [**I want to ask an AI**](#skills)<br>20 skills to paste into ChatGPT, Claude or another AI.
+
+**Outside Japan?** The [trouble codes](https://shoka-jp.github.io/automotive-ai-skills/tools/trouble-codes.html), [reading your own car](https://shoka-jp.github.io/automotive-ai-skills/tools/obd2-reader.html), the [checklist for a used car](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html?task=buy) and the [skills](#skills) work for cars everywhere. The recalls here are those of cars sold in Japan.
+
+This is also an open-source collection of **AI skills for automotive diagnostics, maintenance, repair, customization, and vehicle ownership** — for beginners and experienced mechanics alike. [Choose one of the 20 skills](#skills) or [install them](#installation) in Claude, Codex, Cursor, Copilot or Gemini CLI.
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/shoka-jp/automotive-ai-skills/blob/main/LICENSE)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](./CONTRIBUTING.md)
+[![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-2.1-4baaaa.svg)](./CODE_OF_CONDUCT.md)
+[![CI](https://github.com/shoka-jp/automotive-ai-skills/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/shoka-jp/automotive-ai-skills/actions/workflows/ci.yml)
+[![Maintenance](https://img.shields.io/badge/Maintained%3F-yes-green.svg)](https://github.com/shoka-jp/automotive-ai-skills/graphs/commit-activity)
+
+📖 **Browse as a website:** [shoka-jp.github.io/automotive-ai-skills](https://shoka-jp.github.io/automotive-ai-skills/)
 
 ## Make a checklist for your car
 

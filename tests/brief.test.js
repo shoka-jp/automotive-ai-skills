@@ -2358,3 +2358,16 @@ test('Suzuki recall 4154 (Wagon R MH23S rear wheel-speed sensor) asks for four-w
   assert.doesNotMatch(late.text, /Notice IDs: 4154/);
   assert.match(late.text, /### Not attached[\s\S]*\(notice 4154\)/);
 });
+
+test('a trouble code in the concern or the history leads to the page that explains it', () => {
+  const site = 'https://shoka-jp.github.io/automotive-ai-skills/tools/trouble-codes';
+  for (const [lang, page, words] of [['ja', `${site}.ja.html#P0171,P0300`, 'P0171、P0300の意味と、先に見られる所、工場で聞くこと'], ['en', `${site}.html#P0171,P0300`, 'P0171, P0300: what it means, what to look at first and what to ask']]) {
+    for (const task of ['symptom', 'buy', 'estimate']) {
+      const brief = makeBrief(data, { vehicle: 'GP5', task, lang, market: 'Japan', concern: 'エンジンの警告灯、P0171', context: '82000 km, p0300' }, { today: '2026-12-30' });
+      for (const text of [brief.worksheetText, brief.text]) assert.ok(text.includes(words) && text.includes(page), `${lang}, ${task}`);
+      assert.equal(brief.codes.path, page.replace('https://shoka-jp.github.io/automotive-ai-skills/', ''));
+    }
+    assert.equal(makeBrief(data, { vehicle: 'GP5', task: 'symptom', lang, market: 'Japan', concern: 'C200 のような音', context: '' }, { today: '2026-12-30' }).codes, null);
+    assert.equal(makeBrief(data, { vehicle: 'Chevrolet C1500', task: 'symptom', lang, market: 'other', concern: 'My C1500 shakes', context: '' }, { today: '2026-12-30' }).codes, null, 'the name of the car');
+  }
+});

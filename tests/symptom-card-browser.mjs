@@ -346,6 +346,18 @@ try {
       assert.ok(text.startsWith('症状カード（') && text.includes('エンジンがかからない'));
       await page.locator('#share').tap();
       assert.deepEqual(await page.evaluate(() => window.shared), [{ text }]);
+      // For an AI the question stands in front of the same card, and the card on the screen stays as it is.
+      const said = await page.locator('#status').textContent(), { question, ai_copied } = await page.locator('#words').evaluate((node, lang) => JSON.parse(node.textContent).page[lang], lang);
+      await page.locator('#ai').tap();
+      await page.waitForFunction(said => document.getElementById('status').textContent !== said, said);
+      assert.deepEqual([await page.evaluate(() => navigator.clipboard.readText()), await page.locator('#status').textContent()], [`${question}\n\n${text}`, ai_copied]);
+      if (await page.locator('#share').isVisible()) {
+        await page.locator('#share').tap();
+        assert.deepEqual(await page.evaluate(() => window.shared.at(-1)), { text }, 'a workshop or the family gets no question for an AI');
+      }
+      await page.locator('#copy').tap();
+      await page.waitForFunction(said => document.getElementById('status').textContent === said, said);
+      assert.equal(await page.evaluate(() => navigator.clipboard.readText()), text, 'and the card can be copied alone again');
       // The browser does not let the page copy: the text is selected.
       await page.evaluate(() => { navigator.clipboard.writeText = async () => { throw new Error('refused'); }; });
       await page.locator('#copy').tap();
@@ -355,7 +367,7 @@ try {
       await context.close();
       const without = await visit(lang, { prepare: page => page.addInitScript(() => { Object.defineProperty(navigator, 'share', { value: undefined }); window.print = undefined; }) });
       await tap(without.page, 'strange noise');
-      assert.deepEqual([await without.page.locator('#copy').isVisible(), await without.page.locator('#share, #print, #blank').evaluateAll(list => list.filter(node => node.getClientRects().length).length)], [true, 0], 'no dead button');
+      assert.deepEqual([await without.page.locator('#copy, #ai').evaluateAll(list => list.every(node => node.checkVisibility())), await without.page.locator('#share, #print, #blank').evaluateAll(list => list.filter(node => node.getClientRects().length).length)], [true, 0], 'no dead button');
       await without.context.close();
     }
     { // Without JavaScript, or when a script does not come: the form with every question as text, and nothing that cannot be used.

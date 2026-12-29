@@ -40,8 +40,10 @@ function start({ makeCard, cardText }) {
     recall.href = own ? `${recall.dataset.cars}${value}${recall.dataset.suffix}` : lookups;
     recall.textContent = own ? selectedOptions[0].dataset[lang] : recall.dataset.all;
     checklist.href = own ? `${address}&vehicle=${value}&market=Japan` : address;
-    $('copied').value = cardText(card, lang, $('danger-text').dataset.help);
+    $('copied').value = cardWords();
   }
+
+  const cardWords = () => cardText(card, lang, $('danger-text').dataset.help);
 
   /** The warning at the upper edge of the screen. It is written anew only when it changes, because it is read out each time. True when it has just come or
    * says more than before, but not when somebody takes smoke back and the brakes are left. */
@@ -106,21 +108,25 @@ function start({ makeCard, cardText }) {
     update(target);
     keep();
   });
-  $('copy').addEventListener('click', async () => {
+  // The field shows the text that was copied last: the card alone, or with the question for an AI in front of it.
+  const copy = async (text, copied) => {
     const field = $('copied');
+    field.value = text;
     try {
-      await navigator.clipboard.writeText(field.value);
-      say(t.copied);
+      await navigator.clipboard.writeText(text);
+      say(copied);
     } catch {
       $('see').open = true;
       field.focus();
       field.setSelectionRange(0, field.value.length);
       say(t.not_copied);
     }
-  });
+  };
+  $('copy').addEventListener('click', () => copy(cardWords(), t.copied));
+  $('ai').addEventListener('click', () => copy(`${t.question}\n\n${cardWords()}`, t.ai_copied));
   if (navigator.share) {
     $('share').hidden = false;
-    $('share').addEventListener('click', () => navigator.share({ text: $('copied').value }).catch(() => { /* closed without a choice */ }));
+    $('share').addEventListener('click', () => navigator.share({ text: cardWords() }).catch(() => { /* closed without a choice */ }));
   }
   // The empty form comes only when its own button was pressed; the menu of the browser and the button below the card print the card.
   let blank = false;

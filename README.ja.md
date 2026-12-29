@@ -2,7 +2,7 @@
 
 # 🚗 Automotive AI Skills（自動車AIスキル集）
 
-車種を選ぶだけで、中古車を買う前のチェックリストと、ChatGPTやClaudeに貼り付ける質問文ができます。リコールの調べ方と、売主に聞くことも分かります。**無料・会員登録なし。**
+警告灯、故障コード、見積もり、中古車。お金を払う前に、確かめることと聞くことが分かります。ChatGPTやClaudeに貼り付ける質問文も作れます。**無料・会員登録なし。**
 
 **車が動かない方・赤い警告灯がついた方：** [電話する順番](./docs/car-stopped.ja.md)
 
@@ -10,10 +10,6 @@
 <a class="btn btn-primary" href="https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.ja.html">チェックリストを作る&nbsp;→</a>
 <a class="btn btn-ghost" href="https://shoka-jp.github.io/automotive-ai-skills/cars/README.ja.html">車種別のリコールを見る&nbsp;→</a>
 </div>
-
-チェックリストは、どの車でも作れます。
-
-故障診断・整備・修理・カスタムなどを助ける[20のAIスキル](#スキル一覧)もあります。ClaudeやCodex、Cursor、Copilot、Gemini CLIに[インストール](#インストール)できます。
 
 [English](./README.md) | **日本語** | [Español](./README.es.md)
 
@@ -30,7 +26,11 @@
 - [**もうすぐ契約する・店に車を売る**](./docs/before-you-sign.ja.md)<br>サインの前に書いてもらうことと、契約の後で困ったときの相談先。
 - [**AIに相談したい**](#スキル一覧)<br>20のスキルから選んで、ChatGPTやClaudeに貼り付けます。
 
+故障診断・整備・修理・カスタムなどを助ける[20のAIスキル](#スキル一覧)もあります。ClaudeやCodex、Cursor、Copilot、Gemini CLIに[インストール](#インストール)できます。
+
 ## チェックリストを作る
+
+どの車でも作れます。
 
 1. 車種と目的を選びます。目的は、中古車の購入・症状・リコール記録・整備計画・見積もり・車の売却の6つです。
 2. 売主や整備工場に聞くことと、その車に合うリコールなどの資料を読みます。型式や製造年が分かれば、入力すると絞り込めます。

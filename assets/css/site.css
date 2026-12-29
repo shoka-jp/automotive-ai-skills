@@ -517,6 +517,9 @@ a:hover { color: var(--blue-deep); }
 .skill-card p { font-size: 0.85rem; color: var(--ink-soft); margin: 0; flex-grow: 1; }
 /* What brings you here: sentences, not names */
 .doors { grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); }
+/* The last line fills its row, whatever the number of lines. */
+@media (min-width: 645px) and (max-width: 945.98px) { .doors > :last-child:nth-child(odd) { grid-column: span 2; } }
+@media (min-width: 946px) { .doors > :last-child:nth-child(3n + 1) { grid-column: span 3; } .doors > :last-child:nth-child(3n + 2) { grid-column: span 2; } }
 .doors h3 { font-family: inherit; font-size: 1rem; text-transform: none; letter-spacing: 0; color: var(--blue); text-decoration: underline; text-underline-offset: 0.15em; }
 .skill-card .langs {
   font-family: var(--mono);
@@ -674,7 +677,7 @@ a:hover { color: var(--blue-deep); }
   #before-a-trip + p + ul > li, #出かける前に + p + ul > li { padding-top: 0.35rem; }
   /* One sheet for the counter, with a line for each answer, also with margins of half an inch. The point on AI, whose links nobody can press
      there, and the reasons for the questions stay on the site. The Japanese page is shorter and gets larger letters. */
-  .doc.ask { padding: 0; font-size: 0.72rem; line-height: 1.33; }
+  .doc.ask { padding: 0; font-size: 0.7rem; line-height: 1.32; }
   .doc.ask:lang(ja) { font-size: 0.8rem; line-height: 1.4; }
   .doc.ask h1 { margin: 0 0 0.3rem; padding-bottom: 0.15rem; font-size: 1.15rem; }
   .doc.ask h2 { margin: 0.6rem 0 0.2rem; padding-top: 0.2rem; font-size: 0.9rem; }
@@ -682,7 +685,7 @@ a:hover { color: var(--blue-deep); }
   .doc.ask li { margin-bottom: 0.1rem; break-inside: avoid; }
   .doc.ask ol:first-of-type > li { margin-bottom: 0.3rem; }
   .doc.ask ol:first-of-type > li > strong:first-child { margin: 0; padding: 0; border: 0; font-size: 1.19em; }
-  .doc.ask ol:first-of-type > li::after { content: ""; display: block; height: 1.5rem; border-bottom: 1px solid #888; }
+  .doc.ask ol:first-of-type > li::after { content: ""; display: block; height: 1.4rem; border-bottom: 1px solid #888; }
   .doc.ask:lang(ja) ol:first-of-type > li::after { height: 1.7rem; }
   .doc.ask ol:first-of-type + ul > li:last-child, #why-these-questions, #why-these-questions ~ *, #この質問の理由, #この質問の理由 ~ * { display: none; }
   .for-print { display: block; }

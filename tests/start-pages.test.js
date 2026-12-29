@@ -29,6 +29,28 @@ test('the English list is the same on GitHub and on the landing page, where it s
   assert.equal(sections[0], 'situations');
   assert.match(section, /<h2 id="situations-title">What brings you here\?<\/h2>.*href="\{\{ '\/README\.ja\.html' \| relative_url \}\}#困りごとから選ぶ"/);
 });
+test('above the list stand only what this is for, the danger line and the two buttons', () => {
+  // Somebody with a light on finds the list on the first or second screen of a small phone. What the project is comes below it.
+  for (const [path, cases] of [['README.md', /warning light, a trouble code, an estimate, a used car/], ['README.ja.md', /警告灯、故障コード、見積もり、中古車/]]) {
+    const [above, first] = read(path).split('\n## ');
+    assert.match(above, cases, path);
+    const parts = above.trim().split(/\n\n+/);
+    assert.equal(parts.length, 6, `${path}: logo, title, sentence, danger line, buttons, languages`);
+    assert.match(first, /MIT|スキル一覧|skills/, `${path}: what this is follows the list`);
+  }
+  const hero = read('index.html').split('id="situations"')[0];
+  assert.match(hero, /warning light, a trouble code, an estimate, a used car/);
+  assert.match(hero, /警告灯、故障コード、見積もり、中古車/);
+  assert.doesNotMatch(hero, /spec-plate|class="caution"|shields\.io/);
+});
+test('readers outside Japan are told what works for them, and only pages that do are named', () => {
+  const [outside] = read('README.md').split('\n').filter(text => text.startsWith('**Outside Japan?**')), card = /<p><strong>Outside Japan\?<\/strong>(.*?)<\/p>/.exec(section)[1];
+  const links = [...outside.matchAll(/\]\((\S+?)\)/g)].map(([, href]) => place(href).split('?')[0]), onSite = [...card.matchAll(/href="([^"]+)"/g)].map(([, href]) => place(href.replace(/(\}\})(.*)$/, '$1')).split('?')[0]);
+  assert.deepEqual(links, ['tools/trouble-codes', 'tools/obd2-reader', 'tools/vehicle-brief', 'skills']);
+  assert.deepEqual(onSite, links);
+  const plain = text => text.split(/<[^>]*>|\]\([^)]*\)|[[*]/).join('').replace('Outside Japan?', '').trim();
+  assert.equal(plain(card), plain(outside));
+});
 test('the Japanese list leads to the same pages in the same order; one page in each list exists in its language only', () => {
   const [only, others] = [['docs/car-from-japan-abroad', 'docs/ja/shaken-checklist'], list => list.map(({ to }) => to)];
   assert.deepEqual([others(en).includes(only[0]), others(ja).includes(only[1])], [true, true]);
@@ -46,6 +68,10 @@ test('whoever must stop finds it in the first line, by the word "red"; no other 
   for (const [path, jump] of [['docs/car-stopped.md', /\n\[Traffic passes me\].* · \[Red light\]\(#[^)]*red-warning-light\) · /], ['docs/car-stopped.ja.md', /\n\[道路で止まった\].* · \[赤い警告灯\]\(#[^)]*赤い警告灯\) · /]]) assert.match(read(path), jump);
   assert.match(read('docs/car-stopped.md'), /\n- \*\*A red warning light stays on, any warning light flashes, the engine light is on and the engine shakes or is weak, or the brakes or steering feel wrong:\*\* stop in a safe place/);
   assert.match(read('docs/car-stopped.ja.md'), /\n- \*\*赤い警告灯が消えない、警告灯が点滅する、エンジンの警告灯がついてふるえる・力が出ない、ブレーキやハンドルがおかしい：\*\* 動くうちに安全な場所に止め/);
+});
+test('the line for a used car opens the checklist for buyers, and the older sample page is not offered to search engines', () => {
+  for (const list of [en, landing, ja]) assert.equal(list.filter(({ href }) => /vehicle-brief(?:\.ja)?\.html.*\?task=buy$/.test(href)).length, 1);
+  for (const suffix of ['', '.ja']) { const page = read(`tools/obd2-preview${suffix}.html`); assert.match(page, /\nsitemap: false\n---/); assert.match(page, /<meta name="robots" content="noindex">/); }
 });
 test('every line leads to a page that is there, in the language of its list, and to a goal that the checklist has', () => {
   const goals = JSON.parse(read('assets/data/vehicle-brief.json')).workflows.map(({ id }) => id);

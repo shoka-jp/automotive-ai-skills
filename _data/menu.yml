@@ -12,7 +12,7 @@ en:
   - {text: Skills, url: /skills/}
   - {text: Docs, url: /docs/}
   - {text: Known issues, url: /data/known-issues/}
-  - {text: Examples, url: /examples/}
+  - {text: Trouble codes, url: /tools/trouble-codes.html}
   footer:
   - {text: Safety disclaimer, url: /docs/safety-disclaimer.html}
   - {text: Contributing, url: /CONTRIBUTING.html}
@@ -26,7 +26,7 @@ ja:
   - {text: 車種別のリコール, url: /cars/README.ja.html}
   - {text: 日本語ガイド, url: /docs/ja/}
   - {text: スキル, url: /skills/README.ja.html}
-  - {text: 会話の実例, url: /examples/README.ja.html}
+  - {text: 故障コード, url: /tools/trouble-codes.ja.html}
   footer:
   - {text: 安全に関する免責事項, url: /docs/safety-disclaimer.ja.html}
   - {text: 参加の方法（英日併記）, url: /CONTRIBUTING.html, hreflang: en}

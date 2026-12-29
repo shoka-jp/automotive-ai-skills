@@ -4,12 +4,15 @@ title: 車なしで体験するOBD-IIデータ
 description: インストール不要で、模擬故障コードと記録時・現在のデータを見比べ、整備相談メモを編集できる体験。
 lang: ja
 locale: ja_JP
+# Older sample page. The page that reads a car (obd2-reader) links it for browsers without modules; a search leads to that page.
+sitemap: false
 ---
 <!doctype html>
 <html lang="ja">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 {% include seo.html %}
+<meta name="robots" content="noindex">
 <link rel="icon" type="image/svg+xml" href="{{ '/assets/automotive-ai-skills-logo.svg' | relative_url }}">
 <link rel="stylesheet" href="{{ '/assets/css/obd2-preview.css' | relative_url }}?v={{ site.github.build_revision | default: '20261104-handover' }}">
 <link rel="alternate" hreflang="en" href="{{ '/tools/obd2-preview.html' | absolute_url }}">
