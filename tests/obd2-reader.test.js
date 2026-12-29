@@ -426,6 +426,29 @@ test('no code and no light, but self-tests that have not run: that is no all-cle
     }
   }
 });
+test('before an inspection: how many self-tests are open, the official limits with their pages, and never that a car will pass', () => {
+  const said = (change, lang) => { const report = structuredClone(readings.healthy), t = words[lang].script; change(report.sections); return [plainWords(report, t).soon, t]; };
+  const open = (...names) => sections => { for (const name of names) sections.read_readiness.data.readiness_monitors[name] = 'incomplete'; };
+  for (const lang of langs) {
+    const [three, t] = said(open('catalyst', 'evaporative_system', 'oxygen_sensor'), lang);
+    assert.equal(three, t.soon_open.replace('NUMBER', 3));
+    // The one of the fuel vapor counts here, although above it says nothing about cleared codes.
+    assert.equal(said(open('evaporative_system'), lang)[0], t.soon_one);
+    assert.equal(said(() => {}, lang)[0], t.soon_done);
+    assert.equal(said(sections => { sections.read_readiness = { is_error: true, data: {} }; }, lang)[0], t.soon_unknown);
+    const { soon_lines, soon_note } = words[lang], text = soon_lines.map(one => one.text).join(' ');
+    assert.match(soon_note, lang === 'en' ? /cannot tell you whether your car will pass/ : /車検に通るかどうかは分かりません/);
+    assert.doesNotMatch(text, /will pass|通ります|合格/);
+    assert.match(text, lang === 'en' ? /If the light is off, drive as usual/ : /警告灯が消えていれば、数日ふだんどおりに走って/, 'nobody is told to drive with the light on');
+    assert.match(text, lang === 'en' ? /Do not clear codes before the check\.$/ : /コードだけを消さないでください。$/);
+  }
+  // 40 CFR 85.2222(c)(2), and the table of California's Bureau of Automotive Repair (newsletter of 2025-10-15, page changed 2025-12-02).
+  const [epa, california] = words.en.soon_lines;
+  assert.match(epa.text, /model years 1996 to 2000 may have up to two unfinished self-tests, 2001 and newer up to one\.$/);
+  assert.match(epa.url, /\/40\/85\.2222$/);
+  assert.match(california.text, /Gasoline, 1996 to 1999: any one .*2000 and newer: only the one of the evaporative system \(EVAP\)\. Diesel, 1998 to 2006: none; 2007 and newer: only those of the particulate filter and the NMHC catalyst\./);
+  assert.match(california.url, /^https:\/\/www\.bar\.ca\.gov\//);
+});
 test('a light that is on in a real car: call before the next drive, in the words of the page about codes; emergency numbers of other countries come first in English', () => {
   assert.match(words.ja.light_now, /次に乗る前に、販売店か整備工場に電話して、乗って行ってよいかを聞いてください。.*運転しないで電話してください。$/);
   assert.match(words.en.light_now, /before the next drive, call your dealer or a workshop, and ask whether you may drive it there\. .*do not drive, and call\.$/);

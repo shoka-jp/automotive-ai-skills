@@ -168,6 +168,7 @@
 .part { margin: 0.8rem 0 0; padding: 0 1rem; border: 1px solid var(--rule); background: var(--paper-raised); }
 .part[open] { padding-bottom: 0.9rem; }
 #soon { margin-top: 0.4rem; }
+#soon li { margin-bottom: 0.5rem; }
 #soon summary { width: fit-content; padding: 0.7rem 0; color: var(--blue); font-size: 0.875rem; cursor: pointer; }
 #soon[open] { padding: 0 0.8rem 0.6rem; border: 1px solid var(--rule); background: var(--paper-raised); }
 .part summary { padding: 0.75rem 0; cursor: pointer; }
