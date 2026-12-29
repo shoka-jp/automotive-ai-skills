@@ -69,12 +69,12 @@ test('what a practice car shows can be found in its report under the same words,
   assert.ok(words.ja.cars.misfire.learn.endsWith('本物の車で警告灯が点滅したら、読むより先に、安全な所に止めてエンジンを切ってください。'));
   // The signs of danger are one list: on the start of the page and in the question for the AI.
   for (const [lang, signs, stop] of [
-    ['en', ['a red light stays on', 'smoke, a smell of fuel, overheating, or something wrong with the brakes or the steering'], 'first stop where it is safe and switch the engine off.'],
-    ['ja', ['警告灯の点滅、消えない赤い警告灯、煙、ガソリンのにおい、オーバーヒート、ブレーキやハンドルの異常'], '先に安全な所に止めて、エンジンを切ってください。']]) {
+    ['en', ['a warning light is flashing, a red light stays on, the engine stalls while driving or suddenly has no power, or there is smoke, a smell of fuel, a smell of exhaust gas inside the car, overheating, or something wrong with the brakes or the steering'], 'first stop where it is safe and switch the engine off.'],
+    ['ja', ['警告灯の点滅、消えない赤い警告灯、走行中のエンスト、急なパワー不足、煙、ガソリンや軽油のにおい、車内の排気ガスのにおい、オーバーヒート、ブレーキやハンドルの異常'], '先に安全な所に止めて、エンジンを切ってください。']]) {
     for (const sign of signs) for (const text of [words[lang].stop_first, words[lang].script.question]) assert.ok(text.includes(sign), `${lang}: ${sign}`);
     assert.ok(words[lang].stop_first.endsWith(stop), lang);
   }
-  assert.match(words.en.stop_first, /^If a light is flashing,/);
+  assert.match(words.en.stop_first, /^If a warning light is flashing,/, 'a turn signal flashes, too');
 });
 test('codes that the car did not give are never "none"', () => {
   const none = /No trouble codes are stored|記録されていません/, say = (codes, permanent) => langs.map(lang => told(withCodes(codes, permanent), lang));
@@ -180,7 +180,7 @@ test('a real car: "do not drive" comes first, and the owner can compare it with 
 test('what stands before the button keeps people safe, and says which adapter fits, in both languages', () => {
   const said = { en: [/parking brake/, /Never use this while driving/, /away from the pedals/, /engine can stay off/, /only outdoors/, /exhaust gas can kill/, /READY lit starts its engine by itself/, /without touching the brake/, /Close other apps/],
     ja: [/パーキングブレーキ/, /走りながら使わないで/, /ペダルのじゃまにならない/, /エンジンは止めたまま/, /屋外だけ/, /排気ガスが命にかかわります/, /READYが点灯していると、エンジンが自動でかかります/, /ブレーキを踏まずに/, /ほかのアプリは、閉じて/] };
-  const signs = { en: [/Smoke, a smell of fuel, or the engine overheats/, /flashes, or a red one stays on/, /brakes or the steering/, /stood in water up to its floor, even if it is dry/, /on a road or its shoulder/], ja: [/煙、ガソリンのにおい、オーバーヒート/, /点滅する警告灯.*消えない赤い警告灯/, /ブレーキやハンドル/, /床まで水につかった（今は乾いていても）/, /道路や路肩/] };
+  const signs = { en: [/Smoke, a smell of fuel, a smell of exhaust gas inside the car, or the engine overheats/, /flashes, or a red one stays on/, /brakes or the steering/, /stood in water up to its floor, even if it is dry/, /on a road or its shoulder/], ja: [/煙、ガソリンのにおい、車内の排気ガスのにおい、オーバーヒート/, /点滅する警告灯.*消えない赤い警告灯/, /ブレーキやハンドル/, /床まで水につかった（今は乾いていても）/, /道路や路肩/] };
   for (const lang of langs) {
     const t = words[lang], text = JSON.stringify(t.four);
     assert.equal(t.four.length, 4);
@@ -393,7 +393,7 @@ test('the question for the AI asks for danger first, then facts apart from guess
     const { question } = words[lang].script, lines = question.split('\n');
     order.forEach((point, i) => assert.match(lines[i + 1], point));
     for (const rule of never) assert.match(lines.at(-1), rule);
-    for (const sign of lang === 'en' ? ['flashing', 'red light', 'smoke', 'smell of fuel', 'overheating', 'brakes', 'steering'] : ['点滅', '赤い警告灯', '煙', 'ガソリンのにおい', 'オーバーヒート', 'ブレーキ', 'ハンドル']) assert.ok(lines[1].includes(sign), sign);
+    for (const sign of lang === 'en' ? ['flashing', 'red light', 'stalls', 'no power', 'smoke', 'smell of fuel', 'exhaust gas', 'overheating', 'brakes', 'steering'] : ['点滅', '赤い警告灯', 'エンスト', 'パワー不足', '煙', 'ガソリンや軽油のにおい', '排気ガス', 'オーバーヒート', 'ブレーキ', 'ハンドル']) assert.ok(lines[1].includes(sign), sign);
     // What an owner reads when something goes wrong has none of our words.
     const { question: asked, copied, not_copied, ...script } = words[lang].script, { copy_text, feedback, code, code_version, ...page } = words[lang];
     for (const text of Object.values(script).filter(value => typeof value === 'string')) assert.doesNotMatch(text, OUR_WORDS, text);

@@ -9,7 +9,7 @@ const root = new URL('../', import.meta.url);
 const toJSON = 'import json, sys, yaml; print(json.dumps([yaml.safe_load(open(path, encoding="utf-8")) for path in sys.argv[1:]]))';
 const yaml = ['python3', 'python'].map(python => spawnSync(python, ['-c', toJSON, '_data/trouble_codes.yml', '_data/obd2_reader.yml'], { cwd: root, encoding: 'utf8', maxBuffer: 1e8 })).find(run => !run.error);
 assert.equal(yaml.status, 0, yaml.stderr);
-const [{ examples, page, groups }, reader] = JSON.parse(yaml.stdout), LANGS = ['ja', 'en'];
+const [{ examples, page, groups }, reader] = JSON.parse(yaml.stdout), LANGS = ['ja', 'en'], include = readFileSync(new URL('_includes/trouble-codes.html', root), 'utf8');
 /** Every { ja, en } of a group with its place. */
 const pairs = (value, place = '') => (value && typeof value === 'object'
   ? typeof value.ja === 'string' ? [[place.trim(), value]] : Object.entries(value).flatMap(([key, inner]) => pairs(inner, `${place} ${key}`)) : []);
@@ -35,8 +35,18 @@ test('several codes: the urgent one first, one explanation for codes that lead t
   assert.deepEqual(found('P0420 P0171 P0174 P0300'), ['misfire P0300', 'lean P0171 P0174', 'catalyst P0420']);
   assert.deepEqual(found('P0456 P0217 P0420'), ['overheating P0217', 'evap-leak P0456', 'catalyst P0420']);
   assert.deepEqual(found('P0300 P0562'), ['voltage P0562', 'misfire P0300'], 'a low voltage can bring up the others');
-  assert.deepEqual(found('P1234 C1201 P0171'), ['lean P0171', 'maker P1234', 'chassis C1201']);
+  assert.deepEqual(found('P1234 C1201 P0171'), ['chassis C1201', 'lean P0171', 'maker P1234']);
+  assert.deepEqual(found('P0456 U0999 C1201 P0217'), ['overheating P0217', 'chassis C1201', 'evap-leak P0456', 'network U0999'], 'brakes and steering before a fuel cap');
   assert.deepEqual(found(''), []);
+  const [, own, others] = include.match(/if other\[0\] == 'chassis' %\}(\d+)\{% else %\}(\d+)\{% endif %\}/);
+  assert.deepEqual(explain(['C1201', 'U0999'], groups).map(({ rank }) => rank), [Number(own), Number(others)], 'the page prints the same ranks');
+});
+
+test('how to look without getting hurt stands below that heading of every group, once for all', () => {
+  assert.match(include, /<h3>\{\{ t\.free \}\}<\/h3>\s+<p class="small">\{\{ t\.free_note \}\}<\/p>\s+<ul>/);
+  for (const [lang, signs] of [['ja', ['駐車', '電源を切り', 'READY', '冷えて', 'ファン']], ['en', ['parked', 'switched off', 'READY', 'cold', 'fan']]]) {
+    for (const sign of signs) assert.ok(page[lang].free_note.includes(sign), `${lang}: ${sign}`);
+  }
 });
 
 test('a code without an explanation is never explained by guessing', () => {
@@ -77,18 +87,21 @@ test('the words of the explanations', () => {
       for (const [text, bad] of [[ja, /[¥￥]|\d円|法律|違法|義務|必ず|絶対|問題ありません|大丈夫|心配(?:ありません|いりません)|コードを消し|安心/], [en, /[$€£]|\blaw\b|\blegal|\balways\b|safe to drive|no problem|don't worry|\b(?:clear|erase|reset)\b[^.]*\bcode/i]]) assert.doesNotMatch(text, bad, at);
       assert.doesNotMatch(en, /[\u3000-\u9fff\uff00-\uffef]|\b(?:bonnet|petrol|tyre|colour|centre)\b/, at);
       if (/^(?:stop|noticed|wait|hold|free)/.test(place)) { assert.match(ja, /。$/, at); assert.match(en, /[.?]$/, at); }
+      // The page takes the last 。 of a question away, and leaves the one between two sentences.
       if (/^ask/.test(place)) { assert.match(ja, /か。$|か（.+）。$/, at); assert.match(en, /\?$/, at); }
       if (/^(?:name|causes|each)/.test(place)) { assert.doesNotMatch(ja, /。$/, at); assert.doesNotMatch(en, /\.$/, at); }
+      // In everyday Japanese, 失火 is a fire that somebody caused. Only a question for the workshop has this word alone.
+      if (ja.includes('失火') && !/^ask/.test(place)) assert.match(ja, /燃え残り/, at);
     }
-    // A card is one and a half screens of a phone. The page shows the first line of it on the result of a reading, so the name is short.
+    // A card of this length is two and a half screens of a small phone. The page shows the first line of it on the result of a reading, so the name is short.
     const length = pairs(group).reduce((sum, [, { ja }]) => sum + ja.length, 0);
-    assert.ok(length <= 620, `${group.id}: ${length} characters`);
+    assert.ok(length <= 560, `${group.id}: ${length} characters`);
     assert.ok(group.name.ja.length <= 30 && group.name.en.length <= 60, `${group.id}: its name`);
   }
 });
 
 test('danger first: it says to stop and to call, and never sends anybody to a workshop on their own wheels', () => {
-  for (const id of ['oil-pressure', 'overheating', 'voltage', 'misfire', 'rich', 'evap-leak']) assert.ok(groups.find(group => group.id === id).stop, id);
+  for (const id of ['oil-pressure', 'overheating', 'voltage', 'misfire', 'lean', 'rich', 'evap-leak', 'evap-valve']) assert.ok(groups.find(group => group.id === id).stop, id);
   for (const { id, stop, rank } of groups.filter(group => group.stop)) {
     assert.match(stop.ja, /ロードサービス|電話/, id);
     assert.match(stop.en, /\bcall\b|\bby phone\b/, id);
@@ -110,7 +123,12 @@ test('both languages of the page have the same parts, and the words of the page 
     assert.equal(t.stop, reader[lang].stop_first, 'the signs of danger are the same on both pages');
     assert.equal(t.whom, reader[lang].whom_to_call);
     assert.equal(t.names_test, reader[lang].script.code_is);
-    assert.equal(t.steps.length, 3);
+    const [signs] = t.stop.match(lang === 'en' ? /a warning light.+steering/ : /^.+異常/);
+    for (const question of [t.question, reader[lang].script.question]) assert.ok(question.includes(signs), `${lang}: the question for an AI has the same signs`);
+    // Before anybody pays: a recall, the maker's warranty, the counter and the estimate, in this order.
+    assert.equal(t.steps.length, 4);
+    assert.match(t.steps[1].text, lang === 'en' ? /8 years or 80,000 miles, whichever comes first.*5 years or 100,000 km, some models differ.*warranty booklet, and ask a dealer/ : /5年、走行10万kmまでです（車種で違います）。保証書.*販売店に聞きます/);
+    assert.match(t.steps[1].url, /^https:\/\/(?:www\.epa\.gov|toyota\.jp)\//, 'the source, not a page of ours');
     assert.equal(questionFor(['P0171', 'P0300'], t.question, ', ').match(/P0171, P0300/g).length, 1);
     assert.doesNotMatch(questionFor(['P0171'], t.question, ', '), /CODES/);
   }

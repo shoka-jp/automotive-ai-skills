@@ -36,8 +36,8 @@ async function visit(lang, { hash = '', ready = true, ...options } = {}) {
 }
 const look = async (page, typed) => { await page.fill('#code', typed); await page.press('#code', 'Enter'); };
 /** What is shown: [the codes in the heading of the card, is it open, the codes of the lines that are left]. */
-const cards = page => page.locator('#cards > details').evaluateAll(list => list.map(card => [card.querySelector('.numbers').textContent, card.open, [...card.querySelectorAll('[data-each]:not([hidden])')].map(line => line.dataset.each)]));
-const list = page => page.locator('#all > details').evaluateAll(all => all.map(card => [card.id, card.open, card.hidden, card.querySelector('.numbers').textContent, card.querySelectorAll('[data-each][hidden], .each[hidden]').length]));
+const cards = page => page.locator('#cards > details').evaluateAll(list => list.map(card => [card.querySelector('.numbers').textContent, card.open, [...card.querySelectorAll('[data-each]:not([hidden]) strong')].map(name => name.textContent.replace(/[:：]\s*$/, ''))]));
+const list = page => page.locator('#all > details').evaluateAll(all => all.map(card => [card.id, card.open, card.hidden, card.querySelector('.numbers').textContent, card.querySelectorAll('[data-each][hidden], .each[hidden]').length, ...[...card.querySelectorAll('[data-each] strong')].map(name => name.textContent)]));
 const fits = page => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
 const small = page => page.locator('main button:visible, main summary:visible, main input:visible, .examples a:visible').evaluateAll(all => all.filter(node => node.getBoundingClientRect().height < 44).map(node => node.textContent.trim()));
 
@@ -54,7 +54,7 @@ try {
       const before = await list(page);
       assert.ok(before.length >= 17 && before.every(([, open]) => !open));
       await look(page, 'p0420 Ｐ０４３０ P0300');
-      assert.deepEqual(await cards(page), [['P0300', true, ['P0300']], [`P0420${comma}P0430`, true, []]]);
+      assert.deepEqual(await cards(page), [['P0300', true, ['P0300']], [`P0420${comma}P0430`, true, ['P0430']]]);
       assert.equal(await page.evaluate(() => document.activeElement.id), 'found-title', 'the reading position is at the answer');
       assert.ok((await page.locator('#found-title').boundingBox()).y < 200, 'and so is the screen');
       assert.equal(await page.locator('#cards .first').first().isVisible(), true, 'the danger is in sight');
