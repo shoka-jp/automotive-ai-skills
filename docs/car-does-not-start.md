@@ -34,7 +34,7 @@ If the dashboard shows a message, do what it says first (such as “press the br
 
 ## What you hear
 
-- **Nothing, only clicking, or the engine turns slowly and weakly:** if the dashboard and the light inside are dim, too, it is often [a dead battery](#a-dead-battery). Switch off the lights, the heater and the radio, wait a minute, and try only once more.
+- **Nothing, only clicking, or the engine turns slowly and weakly:** if the dashboard and the light inside are dim, too, it is often [a dead battery](#a-dead-battery). Switch off the lights, the heater and the radio (on the road, leave the hazard lights on), wait a minute, and try only once more.
 - **The light inside is bright, but nothing happens, or there is one single click:** it may be the motor that turns the engine (starter), or a weak battery all the same. [Whom to call](./car-stopped.md#whom-to-call).
 - **The engine turns briskly but does not start:** it may be fuel, ignition or a sensor. On a cold morning, diesel can have thickened. Up to 10 seconds at a time, 30 seconds between, and stop after three tries. Still nothing? Call, and say: 「セルは回りますが、エンジンがかかりません。レッカー車をお願いします。」 *Seru wa mawarimasu ga, enjin ga kakarimasen. Rekkāsha o onegai shimasu.* (It turns but does not start. A tow truck, please.)
 - **A loud grinding or whining noise:** do not try again, and call.
@@ -55,7 +55,7 @@ Do not connect anything, and call, if
 - the battery is cracked, swollen, leaking or frozen, or smells of rotten eggs;
 - the only other car is a hybrid, an electric car or a truck (not a kei truck). A hybrid cannot help another car, and trucks have another voltage;
 - your own car is a hybrid or an electric car, and you do not find in the manual where to connect the 12 volts. Never touch orange cables or parts;
-- the engine has not started after three tries.
+- the engine has not started after three tries with the leads.
 
 If you connect them:
 

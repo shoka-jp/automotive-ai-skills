@@ -49,6 +49,10 @@ class ThePage(unittest.TestCase):
             self.assertIn('READY', text.split('\n1. ')[1].split('\n2. ')[0])  # a hybrid that is on makes no sound, and one more press switches it off
             self.assertNotRegex(text, r'(?i)jump|cable|hood|fuse|ケーブル|ボンネット|ヒューズ')
 
+    def test_the_hazard_lights_stay_on_beside_the_road(self):
+        for text, word in zip(self.both(SOUND), ('on the road, leave the hazard lights on', '道路の上なら、ハザードランプはつけたまま'), strict=True):
+            self.assertIn(word, text)  # behind “switch off the lights”
+
     def test_nobody_learns_the_order_of_the_leads_here(self):
         # Each car is different, and a mistake ruins it. The manual goes first, then the page of JAF with its pictures.
         for lang, manual in (('en', "the manual goes first"), ('ja', '説明書が先です')):
