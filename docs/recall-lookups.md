@@ -8,6 +8,8 @@ description: Where to enter the chassis number of a car sold in Japan to see its
 
 A recall notice tells which cars it can cover. Whether a repair is still open on one particular car is shown by the maker's lookup with the chassis number (車台番号). Before you buy a used car, do this first.
 
+**A car sold in the US?** The lookups below do not know it. Enter its 17-character VIN in the [lookup of the US authority](https://www.nhtsa.gov/recalls) (NHTSA) instead.
+
 1. **Get the chassis number.** It stands on the registration certificate (車検証). If the seller does not want to hand it out, ask to do the lookup together.
 2. **Open the lookup of the brand on the certificate (車名).** The brand counts, not the company that built the car: Suzuki's lookup, for example, leaves out cars of other brands.
 3. **Enter the number only there.** Keep it out of AI chats, listings and public posts.

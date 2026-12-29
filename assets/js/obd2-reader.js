@@ -93,7 +93,7 @@ function cards(text, mark) {
 }
 /** Nothing of the car before may be left on the page. */
 function clear() {
-  for (const node of [...['report', 'copy-status', 'pass-status', 'result-car', 'moving', 'gap', 'fits', 'count', 'driving', 'verdict-text', 'sent', 'tell-sent', 'table-status', 'record-status', 'meanings', 'soon-open'].map($), ...all('#said p')]) node.replaceChildren();
+  for (const node of [...['report', 'copy-status', 'pass-status', 'result-car', 'moving', 'gap', 'fits', 'count', 'driving', 'verdict-text', 'sent', 'tell-sent', 'table-status', 'record-status', 'meanings', 'light-stay', 'soon-open'].map($), ...all('#said p')]) node.replaceChildren();
   $('copied').value = '';
   $('meanings').hidden = true;
   $('form').href = FORM;
@@ -120,7 +120,12 @@ function result(report, name, learn = '') {
   $('mark').hidden = $('another').hidden = !practice;
   $('now').hidden = $('own-actions').hidden = practice;
   $('fits').hidden = !fits;
-  $('light-now').hidden = said.light !== 'on';
+  // A code that is by itself a reason not to drive: this line says so, also when the page about codes does not come (no reception beside the road),
+  // and also for a code that only stays in the memory after clearing: nobody knows whether the car was repaired, so the line speaks to both.
+  const { halt, stay } = $('light-stay').dataset, never = said.codes.filter(code => halt.split(' ').some(part => { const [from, to = from] = part.split('-'); return from <= code && code <= to; }));
+  $('light-stay').textContent = never.length ? stay.replace('CODES', never.join(t.comma)) : '';
+  $('light-stay').hidden = !never.length;
+  $('light-now').hidden = said.light !== 'on' || never.length > 0; // nobody reads both, and drives to the workshop
   if (fits) line($('fits'), fits);
   $('light').classList.toggle('lit', said.light === 'on');
   $('light').classList.toggle('unknown', said.light === 'unknown');
@@ -151,7 +156,7 @@ async function explainCodes(codes) {
   const own = drawn, place = $('meanings'); // not `turn`: with a real car, leave() comes right after the result
   const { cards, explain, fit } = (codes.length && await openBook()) || {};
   if (!cards || own !== drawn) return;
-  const groups = [...cards.values()].filter(({ dataset }) => dataset.codes).map(({ id, dataset }) => ({ id, codes: dataset.codes, rank: Number(dataset.rank) }));
+  const groups = [...cards.values()].filter(({ dataset }) => dataset.codes).map(({ id, dataset }) => ({ id, codes: dataset.codes, rank: Number(dataset.rank), halt: dataset.halt }));
   const dangers = new Set();
   place.replaceChildren(...explain(codes, groups).flatMap(({ id, codes: these }) => {
     const card = document.importNode(cards.get(id), true), danger = card.querySelector('.first');

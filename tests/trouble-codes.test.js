@@ -46,6 +46,10 @@ test('several codes: the urgent one first, one explanation for codes that lead t
   assert.deepEqual(found('P0300 P0562'), ['voltage P0562', 'misfire P0300'], 'a low voltage can bring up the others');
   assert.deepEqual(found('P1234 C1201 P0171'), ['chassis C1201', 'lean P0171', 'maker P1234']);
   assert.deepEqual(found('P0456 U0999 C1201 P0217'), ['overheating P0217', 'chassis C1201', 'evap-leak P0456', 'network U0999'], 'brakes and steering before a fuel cap');
+  // A code that is by itself a reason not to drive comes before the rest, although others of its group can wait.
+  assert.deepEqual(found('P0300 P0094 P0562 P2111'), ['throttle P2111', 'fuel-pressure P0094', 'voltage P0562', 'misfire P0300']);
+  assert.deepEqual(found('P0520 P0094'), ['fuel-pressure P0094', 'oil-pressure P0520'], 'also before a group that is urgent as a whole');
+  assert.deepEqual([explain(['P0087', 'P0093'], groups), explain(['P0087'], groups)].map(([{ halt }]) => Boolean(halt)), [true, false]);
   assert.deepEqual(found(''), []);
   const [, own, others] = include.match(/if other\[0\] == 'chassis' %\}(\d+)\{% else %\}(\d+)\{% endif %\}/);
   assert.deepEqual(explain(['C1201', 'U0999'], groups).map(({ rank }) => rank), [Number(own), Number(others)], 'the page prints the same ranks');
@@ -127,12 +131,12 @@ test('danger first: it says to stop and to call, and never sends anybody to a wo
     assert.match(stop.en, /road service/, id);
     assert.doesNotMatch(stop.ja, /工場(?!に電話)|販売店|運転して/, id); // a timing chain: ask by phone before the engine turns
     assert.doesNotMatch(stop.en, /(?<!ask a )workshop|garage|dealer|(?<!not |if you )\bdriv(?:e|ing) (?:it |the car )?(?:to|on|there)\b/i, id);
-    assert.ok(rank <= 60, id);
+    assert.ok(rank <= 80, id);
   }
   // What can ruin the engine or stop the car in traffic comes before everything else.
   const first = groups.filter(({ rank }) => rank <= 12).map(({ id }) => id);
   for (const id of ['oil-pressure', 'overheating']) assert.ok(first.includes(id), id);
-  assert.deepEqual(groups.filter(({ rank }) => rank <= 20).sort((a, b) => a.rank - b.rank).map(({ id }) => id), ['oil-pressure', 'overheating', 'transmission-heat', 'cooling-fan', 'timing-chain', 'brake-switch', 'voltage'], 'whoever moves one of them changes this line, too');
+  assert.deepEqual(groups.filter(({ rank }) => rank <= 20).sort((a, b) => a.rank - b.rank).map(({ id }) => id), ['high-voltage-leak', 'oil-pressure', 'overheating', 'oil-temperature', 'transmission-heat', 'cooling-fan', 'timing-chain', 'brake-switch', 'voltage'], 'whoever moves one of them changes this line, too');
 });
 
 test('both languages of the page have the same parts, and the words of the page that reads a car', () => {

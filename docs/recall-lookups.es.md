@@ -8,6 +8,8 @@ description: Dónde introducir el número de chasis de un coche vendido en Japó
 
 Un aviso de llamada a revisión (recall) dice a qué coches puede afectar. Si a un coche concreto le queda una reparación pendiente lo muestra la consulta del fabricante con el número de chasis (車台番号). Antes de comprar un coche usado, empieza por aquí.
 
+**¿Un coche vendido en EE. UU.?** Las consultas de abajo no lo conocen. Introduce su VIN de 17 caracteres en la [consulta de la autoridad estadounidense](https://www.nhtsa.gov/recalls) (NHTSA, en inglés).
+
 1. **Consigue el número de chasis.** Figura en el certificado de matriculación japonés (車検証). Si el vendedor no quiere darlo, pídele hacer la consulta juntos.
 2. **Abre la consulta de la marca que figura en el certificado (車名).** Cuenta la marca, no la empresa que fabricó el coche: la consulta de Suzuki, por ejemplo, no incluye coches de otras marcas.
 3. **Introduce el número solo allí.** No lo pongas en chats de IA, anuncios ni publicaciones.

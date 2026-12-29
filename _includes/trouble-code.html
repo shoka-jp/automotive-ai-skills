@@ -16,6 +16,7 @@ group, lang, h: h2 or h3, counter: the address of the same questions in the othe
 <p class="small">{{ t.free_note }}</p>
 <ul>{% for one in group.free %}<li>{{ one[lang] }}</li>{% endfor %}</ul>
 <{{ h }}>{{ t.causes }}</{{ h }}>
+<p class="small">{{ t.causes_note }}</p>
 <ul>{% for one in group.causes %}<li>{{ one[lang] }}</li>{% endfor %}</ul>
 <{{ h }}>{{ t.wait }}</{{ h }}>
 <p>{{ group.wait[lang] }}</p>
