@@ -439,7 +439,7 @@ test('before an inspection: how many self-tests are open, the official limits wi
     const { soon_lines, soon_note } = words[lang], text = soon_lines.map(one => one.text).join(' ');
     assert.match(soon_note, lang === 'en' ? /cannot tell you whether your car will pass/ : /車検に通るかどうかは分かりません/);
     assert.doesNotMatch(text, /will pass|通ります|合格/);
-    assert.match(text, lang === 'en' ? /If the light is off, drive as usual/ : /警告灯が消えていれば、数日ふだんどおりに走って/, 'nobody is told to drive with the light on');
+    assert.match(text, lang === 'en' ? /If the light is off, some days of normal driving/ : /警告灯が消えていれば、ふだんの運転を数日続ける/, 'nobody is told to drive with the light on');
     assert.match(text, lang === 'en' ? /Do not clear codes before the check\.$/ : /コードだけを消さないでください。$/);
   }
   // 40 CFR 85.2222(c)(2), and the table of California's Bureau of Automotive Repair (newsletter of 2025-10-15, page changed 2025-12-02).
