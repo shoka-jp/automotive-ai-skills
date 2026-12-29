@@ -59,7 +59,7 @@ page:
     free: What you can look at yourself, for nothing
     free_note: "Only when parked away from traffic, with the car switched off (on a hybrid, READY must be out) and cold. Keep hands and sleeves away from the fan: it can start by itself."
     causes: Usual causes
-    causes_note: What costs little to put right stands first, not what is most likely.
+    causes_note: What costs little to put right stands first, and what is rare stands last. The order does not show what is most likely.
     wait: If you wait
     ask: What to ask the workshop
     shared: "This explanation is for all of these codes:"
@@ -148,7 +148,7 @@ page:
     free: お金をかけずに、自分で見られること
     free_note: 安全な駐車場所で、車の電源を切り（ハイブリッド車はREADYも消えたか確かめ）、冷えてから見ます。ファンは急に回ることがあるので、手や袖を近づけないでください。
     causes: よくある原因
-    causes_note: お金のかからないものから並べました。多い順ではありません。
+    causes_note: お金のかからないものから並べ、まれなものは最後に置きました。多い順ではありません。
     wait: 放っておくと
     ask: 整備工場で聞くこと
     shared: この説明は、次のコードに共通です：
@@ -331,12 +331,12 @@ groups:
   free:
   - ja: 先に、リコールを調べます。日本では、いくつものメーカーが燃料ポンプをリコールしています。
     en: First look up the recalls of your car. In Japan, several makers have recalled fuel pumps.
-  - ja: 燃料が残り少ないまま走っていませんでしたか。給油の直後からではありませんか。レシートの燃料が違えば（軽自動車もガソリン）、エンジンをかけずに電話で相談します。
+  - ja: 燃料が残り少ないまま走りましたか。給油の直後からではありませんか。レシートの燃料が違えば（軽自動車もガソリン）、エンジンをかけずに電話で相談します。
     en: Did you drive with almost no fuel in the tank? Did it begin right after refueling? If the receipt shows the wrong fuel (a Japanese kei car takes gasoline, too), do not start the engine, and ask by phone what to do.
   causes:
   - {ja: "燃料の不足、種類の違う燃料、寒さで固まった軽油", en: "Too little fuel, the wrong fuel, or diesel that has thickened in the cold"}
   - {ja: "ヒューズ切れ、リレー（電気のスイッチ）、配線", en: "A blown fuse, a relay (an electric switch) or the wiring"}
-  - {ja: "燃料フィルターのつまり", en: "A clogged fuel filter"}
+  - {ja: "燃料フィルターのつまり、燃料のもれ", en: "A clogged fuel filter, or a fuel leak"}
   - {ja: "燃料の圧力センサー", en: "The fuel pressure sensor"}
   - {ja: "燃料ポンプや、圧力を調整する弁", en: "The fuel pump, or the valve that controls the pressure"}
   wait:
@@ -468,11 +468,11 @@ groups:
   codes: P0120-P0124 P0220-P0229 P0638 P0639 P2100-P2140
   known: P0121 P0122 P2135
   rank: 26
-  halt: P2111
+  halt: P2105 P2111
   name: {ja: "アクセルペダルと空気の入り口の弁の異常（スロットル）", en: "Accelerator pedal and air valve of the engine (throttle)"}
   stop:
-    ja: エンジンの回転が勝手に上がるときは、先に、ブレーキを強く踏み、レバーをNにします。安全な所に止めて、エンジンを切り、ロードサービスを呼んでください。進みにくいとき、エンストしたとき、P2111のときも、走らずに呼びます。
-    en: If the engine speeds up by itself, first press the brake hard and put the lever in N. Then stop where it is safe, switch the engine off and call the road service. If the car hardly moves, the engine stalls or the code is P2111, do not drive, and call, too.
+    ja: エンジンの回転が勝手に上がるときは、先に、ブレーキを強く踏み、レバーをNにします。安全な所に止めて、エンジンを切り、ロードサービスを呼んでください。進みにくいとき、エンストしたとき、P2105かP2111のときも、走らずに呼びます。
+    en: If the engine speeds up by itself, first press the brake hard and put the lever in N. Then stop where it is safe, switch the engine off and call the road service. If the car hardly moves, the engine stalls or the code is P2105 or P2111, do not drive, and call, too.
   noticed:
     ja: アクセルペダルか、スロットル（エンジンに空気を入れる弁）の位置を伝える信号に異常があったか、この弁が指示どおりに動きませんでした。
     en: Something was wrong with the signals for the position of the accelerator pedal or of the throttle (the valve that lets air into the engine), or this valve did not move as it was told.
@@ -484,7 +484,7 @@ groups:
   free:
   - ja: 運転席のマットがアクセルペダルに当たっていませんか。当たるなら、外します。
     en: Does the floor mat touch the accelerator pedal? If so, take it out.
-  - ja: 最近、バッテリーの交換や、スロットルの掃除をしましたか。そのあとに、このコードが出る車もあります。工場に伝えます。
+  - ja: 最近、バッテリーの交換やスロットルの掃除をしましたか。そのあとにこのコードが出る車もあります。工場に伝えます。
     en: Was the battery changed, or the throttle cleaned lately? On some cars, this code can come up after that. Tell the workshop.
   causes:
   - {ja: "12ボルトのバッテリーの弱り", en: "A weak 12-volt battery"}
@@ -493,13 +493,13 @@ groups:
   - {ja: "アクセルペダルのセンサー", en: "The sensor at the accelerator pedal"}
   - {ja: "スロットルそのもの", en: "The throttle itself"}
   wait:
-    ja: 車が自分で力を抑えたり、エンストしたりすることがあります。合流や追い越しの途中では、危険です。
+    ja: 車が自分で力を抑えたり、エンストしたりすることがあります。合流や追い越しの途中では危険です。
     en: The car may limit its power by itself, or stall. That is dangerous while you join traffic or pass another car.
   ask:
   - {ja: "異常があるのは、ペダルの信号と、スロットルの信号の、どちらですか。", en: "Which signal is wrong, that of the pedal or that of the throttle?"}
   - {ja: "配線とコネクターは、どうやって確かめましたか。", en: "How did you check the wiring and the connector?"}
   hold:
-    ja: スロットルの交換。先に、異常のある信号を確かめます。掃除や、配線の修理だけで直ることがあります。
+    ja: スロットルの交換。先に、異常のある信号を確かめます。掃除や配線の修理だけで直ることがあります。
     en: A new throttle. First find out which signal is wrong. Cleaning, or a repair of the wiring, may be enough.
 - id: thermostat
   codes: P0125 P0126 P0128
@@ -767,34 +767,34 @@ groups:
     ja: ターボの交換。先に、ホース、弁、センサーを確かめます。そこが原因でも、同じコードが出ることがあります。
     en: A new turbo. The hoses, the valve and the sensor come first. They can bring up the same code.
 
-# No "only: diesel" here and in nox: some gasoline cars have a filter for soot or a NOx sensor, too, and the same codes.
 - id: oil-temperature
   codes: P0298
   rank: 9
   halt: P0298
   name: {ja: "エンジンオイルの熱くなりすぎ", en: "Engine oil too hot"}
   stop:
-    ja: このコードなら、安全な所に止めて、エンジンを切り、走らずに、ロードサービスを呼んでください。オイルの注ぎ口は、冷えるまで数時間、開けないでください。熱いオイルで、やけどをします。
-    en: With this code, stop where it is safe, switch the engine off, do not drive on, and call the road service. Do not open the oil filler until everything is cold, which takes hours; hot oil burns the skin.
+    ja: このコードなら、安全な所に止めて、エンジンを切り、走らずに、ロードサービスを呼んでください。ボンネット、オイルの注ぎ口、冷却水のキャップは、冷えるまで数時間、開けないでください。熱いオイルや熱湯で、やけどをします。
+    en: With this code, stop where it is safe, switch the engine off, do not drive on, and call the road service. Do not open the hood, the oil filler or the cap of the coolant until everything is cold, which takes hours; hot oil and boiling water can burn you.
   noticed:
     ja: エンジンオイルの温度が、エンジンをこわすおそれのある高さまで上がりました。
     en: The engine oil became so hot that the engine could be ruined.
   free:
-  - ja: 冷えてから、オイルの量を、差してある棒（レベルゲージ）で見ます。下限より少なければ、電話で伝えます。
-    en: Once everything is cold, check the oil level on the dipstick. If it is below the lower mark, say so on the phone.
+  - ja: 冷えてから、オイルの量を、差してある棒（レベルゲージ）で見ます。棒のない車では、見るためにエンジンをかけないでください。冷却水の量も、半透明のタンクの目盛りで見ます。どちらかが下限より少なければ、エンジンをかけずに電話で相談します。
+    en: Once everything is cold, check the oil level on the dipstick. If your car has none, do not start the engine to look. Check the coolant, too, at the marks of its see-through tank. If one of them is below the lower mark, do not start the engine, and ask by phone what to do.
   - ja: 重い物を引く、長い坂を上るなど、エンジンに負担のかかる走り方をしましたか。工場に伝えます。
     en: Did the engine have to work hard, such as towing or a long hill? Tell the workshop.
   causes:
+  - {ja: "長い上り坂、重い荷物、けん引", en: "A long climb, a heavy load, or towing"}
   - {ja: "オイルの不足や劣化", en: "Too little oil, or old oil"}
   - {ja: "冷却水の不足", en: "Too little coolant"}
-  - {ja: "オイルを冷やす部品のつまり（オイルクーラー）", en: "A clogged part that cools the oil (oil cooler)"}
   - {ja: "温度センサーや配線", en: "The temperature sensor or its wiring"}
+  - {ja: "オイルを冷やす部品のつまり（オイルクーラー）", en: "A clogged part that cools the oil (oil cooler)"}
   wait:
-    ja: 熱くなりすぎたオイルは、エンジンの中を守れません。短い時間でも、エンジンがこわれることがあります。
-    en: Oil that is too hot does not protect the inside of the engine. The engine can be ruined in a short time.
+    ja: 熱くなりすぎたオイルは、エンジンの中を守れません。短い時間でも、エンジンがこわれることがあります。冷えて普通に走れても、原因は残っています。
+    en: Oil that is too hot does not protect the inside of the engine. The engine can be ruined in a short time. Even if the car drives normally after it has cooled down, the cause is still there.
   ask:
   - {ja: "オイルの温度は、何度まで上がっていましたか。", en: "How hot did the oil get?"}
-  - {ja: "熱くなった原因は、どうやって確かめましたか。", en: "How did you find out why it became so hot?"}
+  - {ja: "いまの油圧はいくつで、オイルを冷やす部品（オイルクーラー）は、どうやって調べましたか。", en: "What is the oil pressure now, and how did you check the part that cools the oil (oil cooler)?"}
   hold:
     ja: オイル交換だけで終わりにすること。熱くなった理由が分からなければ、また起きます。
     en: An oil change and leaving it at that. If nobody knows why the oil became so hot, it will happen again.
@@ -1588,17 +1588,18 @@ groups:
     ja: 変速機の交換。弁か、弁の入った部品だけで直ることがあります。
     en: Replacing the transmission. A new valve, or the block with the valves, may be enough.
 - id: hybrid-battery
-  codes: P0A7F P0A80
+  codes: P0A7E P0A7F P0A80
   known: P0A80 P0A7F
   rank: 22
+  halt: P0A7E
   only: hybrid
-  name: {ja: "走行用の大きな電池の弱り（ハイブリッドバッテリー）", en: "The large drive battery has become weak (hybrid battery)"}
+  name: {ja: "走行用の大きな電池の弱り、過熱（ハイブリッドバッテリー）", en: "The large drive battery is weak or too hot (hybrid battery)"}
   stop:
-    ja: 赤い警告灯がついたときや、力が出なくなったときは、安全な所に止めて、電源を切り、ロードサービスを呼んでください。オレンジ色の線や部品には触らず、走行用の電池を開けないでください。高い電圧で、命にかかわります。
-    en: If a red warning light comes on, or the car loses its power, stop where it is safe, switch the car off and call the road service. Do not touch orange cables or parts, and do not open the drive battery. The high voltage can kill.
+    ja: 赤い警告灯がついたとき、力が出なくなったとき、P0A7E（電池の熱くなりすぎ）のときは、安全な所に止めて、電源を切り、全員が降りて、ロードサービスを呼んでください。オレンジ色の線や部品には触らず、走行用の電池を開けないでください。高い電圧で、命にかかわります。
+    en: If a red warning light comes on, the car loses its power, or the code is P0A7E (battery too hot), stop where it is safe, switch the car off, get everybody out and call the road service. Do not touch orange cables or parts, and do not open the drive battery. The high voltage can kill.
   noticed:
-    ja: モーターで走るための大きな電池を、車が調べました。その結果、電池が弱っている、と判定しました。
-    en: The car tested the large battery that drives its electric motor, and judged that it has become weak.
+    ja: モーターで走るための大きな電池を、車が調べました。その結果、電池が弱っているか、熱くなりすぎた、と判定しました。
+    en: The car tested the large battery that drives its electric motor, and judged that it has become weak or too hot.
   free:
   - ja: 保証書（メンテナンスノート）で、走行用の電池の保証を見ます。ほかの部品より長いことがあります。
     en: Look up the warranty on the drive battery in the warranty booklet. It can be longer than on other parts.
@@ -1653,32 +1654,34 @@ groups:
   rank: 4
   halt: P0AA6
   only: hybrid
-  name: {ja: "高い電圧の電気のもれ（絶縁の異常）", en: "High voltage may leak to the body of the car (isolation)"}
+  name: {ja: "高い電圧がもれているおそれ（絶縁の異常）", en: "High voltage may leak to the body of the car (isolation)"}
   stop:
-    ja: このコードなら、安全な所に止めて、電源を切り、READYの表示が消えたことを確かめて、走らずに、ロードサービスを呼んでください。オレンジ色の線や部品には触らず、走行用の電池を開けないでください。高い電圧で、命にかかわります。
-    en: With this code, stop where it is safe, switch the car off, see that READY is out, do not drive on, and call the road service. Do not touch orange cables or parts, and do not open the drive battery. The high voltage can kill.
+    ja: このコードなら、安全な所に止めて、電源を切り、READYの表示が消えたことを確かめて、走らずに、ロードサービスを呼んでください。充電もしないでください。オレンジ色の線や部品には触らず、走行用の電池を開けないでください。高い電圧で、命にかかわります。
+    en: With this code, stop where it is safe, switch the car off, see that READY is out, do not drive on, and call the road service. Do not charge it either. Do not touch orange cables or parts, and do not open the drive battery. The high voltage can kill.
   noticed:
     ja: 走行用の高い電圧の電気が、車体のほうへもれているおそれがある、と車が判断しました。
     en: The car found that the high voltage that drives it may be leaking to its body.
   free:
-  - ja: 車には触らずに、思い出します。深い水の中を走ったり、事故にあったりしませんでしたか。電話で伝えます。
-    en: Think back, without touching the car. Did it drive through deep water, or was it in an accident? Say so on the phone.
-  - ja: 最近、エアコンの修理やガスの補充をしましたか。その作業が原因のこともあります。
-    en: Was the air conditioner repaired or refilled lately? That work can be the cause.
+  - ja: 車が水につかったり、事故にあったりしませんでしたか。あとから火が出ることがあります。電源を入れず、充電も移動もせず、離れて電話で伝えます。自分で原因を探さないでください。
+    en: Did the car stand in water, or was it in an accident? It can catch fire later. Do not switch it on, charge it or move it, stay away from it, and say so on the phone. Do not look for the cause yourself.
+  - ja: 最近、エアコンの修理やガスの補充をしましたか。それが原因のこともあります。工場に伝えます。
+    en: Was the air conditioner repaired or refilled lately? That work can be the cause. Tell the workshop.
   causes:
-  - {ja: "エアコンの電動コンプレッサー（合わないオイルや水）", en: "The electric compressor of the air conditioner (wrong oil, or water)"}
   - {ja: "高い電圧の線やコネクターに入った水", en: "Water in a cable or a connector of the high voltage"}
+  - {ja: "エアコンの電動コンプレッサー（合わないオイルや水）", en: "The electric compressor of the air conditioner (wrong oil, or water)"}
+  - {ja: "電気のヒーター（おもに電気自動車）", en: "The electric heater (mostly in electric cars)"}
   - {ja: "モーターや、その油の傷み", en: "The motor or its fluid"}
-  - {ja: "走行用の電池の中の液もれ", en: "A leak inside the drive battery"}
+  - {ja: "走行用の電池の中の液もれ", en: "Fluid that has leaked inside the drive battery"}
   wait:
-    ja: 一度電源を切ると、走れる状態（READY）にならなくなる車もあります。もう1か所でも電気がもれると、感電するおそれがあります。
-    en: Some cars no longer get ready to drive once they have been switched off. If the voltage leaks in a second place, too, somebody can get an electric shock.
+    ja: 次に電源を入れたとき、走れる状態（READY）にならないことがあります。もう1か所でも電気がもれると、感電するおそれがあります。
+    en: The next time you switch it on, the car may not get ready to drive. If the voltage leaks in a second place, too, somebody can get an electric shock.
   ask:
   - {ja: "絶縁の抵抗は、いくつでしたか。", en: "What was the insulation resistance?"}
   - {ja: "どの部品を切り離すと、もれがなくなりましたか。", en: "Which part did you have to disconnect before the leak was gone?"}
   hold:
     ja: 走行用の電池の交換。先に、もれている部品を、1つずつ切り離して確かめてもらいます。専門の講習を受けた人の作業です。
     en: A new drive battery. First have the leaking part found by disconnecting one after another. That is work for people with special training.
+# No "only: diesel" here and in nox: some gasoline cars have a filter for soot or a NOx sensor, too, and the same codes.
 - id: dpf
   codes: P2002 P2003 P2452-P2455 P2458 P2459 P2463
   known: P2002 P2463

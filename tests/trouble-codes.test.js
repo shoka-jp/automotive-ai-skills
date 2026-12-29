@@ -47,7 +47,8 @@ test('several codes: the urgent one first, one explanation for codes that lead t
   assert.deepEqual(found('P1234 C1201 P0171'), ['chassis C1201', 'lean P0171', 'maker P1234']);
   assert.deepEqual(found('P0456 U0999 C1201 P0217'), ['overheating P0217', 'chassis C1201', 'evap-leak P0456', 'network U0999'], 'brakes and steering before a fuel cap');
   // A code that is by itself a reason not to drive comes before the rest, although others of its group can wait.
-  assert.deepEqual(found('P0300 P0094 P0562 P2111'), ['fuel-pressure P0094', 'throttle P2111', 'voltage P0562', 'misfire P0300']);
+  assert.deepEqual(found('P0300 P0094 P0562 P2111'), ['throttle P2111', 'fuel-pressure P0094', 'voltage P0562', 'misfire P0300']);
+  assert.deepEqual(found('P0520 P0094'), ['fuel-pressure P0094', 'oil-pressure P0520'], 'also before a group that is urgent as a whole');
   assert.deepEqual([explain(['P0087', 'P0093'], groups), explain(['P0087'], groups)].map(([{ halt }]) => Boolean(halt)), [true, false]);
   assert.deepEqual(found(''), []);
   const [, own, others] = include.match(/if other\[0\] == 'chassis' %\}(\d+)\{% else %\}(\d+)\{% endif %\}/);

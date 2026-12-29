@@ -59,8 +59,8 @@ export function explain(codes, groups) {
     if (!shown.has(id)) shown.set(id, { id, known: Boolean(group), rank: group?.rank ?? (id === 'chassis' ? 15 : 90), codes: [] });
     const one = shown.get(id);
     one.codes.push(code);
-    // By itself a reason not to drive: it comes first, whatever the rest of its group is about, and nobody reads beside it to ask whether they may drive.
-    if (group?.halt && expand(group.halt).includes(code)) Object.assign(one, { halt: true, rank: Math.min(one.rank, 10) });
+    // By itself a reason not to drive: it comes before all others, whatever the rest of its group is about.
+    if (group?.halt && expand(group.halt).includes(code)) Object.assign(one, { halt: true, rank: group.rank / 100 });
   }
   return [...shown.values()].sort((a, b) => a.rank - b.rank);
 }

@@ -23,7 +23,7 @@ const texts = {
     steps: ['5つのうち1つ目：故障コード', '5つのうち2つ目：消しても残るコード', '5つのうち3つ目：コードが出たときの様子', '5つのうち4つ目：今の値', '5つのうち5つ目：車が自分でする検査'] },
 };
 // What stands below the statements for each practice car: a danger first, then a line for the code, which opens.
-const meanings = { catalyst: ['P0420'], cleared: ['P0420'], healthy: [], misfire: ['first', 'P0301'], evap: ['first', 'P0456'], diesel: ['first', 'P2463'], lean: ['first', 'P0171'], partial: ['P0128'] };
+const meanings = { catalyst: ['first', 'P0420'], cleared: ['first', 'P0420'], healthy: [], misfire: ['first', 'P0301'], evap: ['first', 'P0456'], diesel: ['first', 'P2463'], lean: ['first', 'P0171'], partial: ['first', 'P0128'] };
 const lights = { catalyst: true, cleared: false, healthy: false, misfire: true, evap: true, diesel: true, lean: true, partial: true };
 
 /** Reads a practice car whose connection breaks at a request, through the same function as the buttons. */
@@ -64,11 +64,11 @@ try {
       assert.deepEqual(await heard(page), t.steps, 'each part is announced once');
       assert.equal(await focused(page), 'result-title');
       await page.screenshot({ path: `browser-artifacts/reader-result-${lang}.png` });
-      // The mark comes first, then the three statements, what the code means, and the button, all on the first screen of the result. The
-      // words of the button are still on it, and its edge may be a little below: that depends on the font.
-      const at = await page.locator('#result-title, #mark, #said, #meanings, #copy').evaluateAll(list => list.map(node => { const { top, bottom } = node.getBoundingClientRect(); return [node.id, top, bottom]; }));
-      assert.deepEqual(at.map(([id]) => id), ['result-title', 'mark', 'said', 'meanings', 'copy']);
-      assert.ok(at.every(([id, top, bottom], i) => top >= (i ? at[i - 1][2] : 0) && bottom <= (id === 'copy' ? 640 + 28 : 640)), JSON.stringify(at));
+      // The mark comes first, then the three statements and the danger that this code can go with, all on the first screen of the result. What
+      // the code means and the button to copy are one swipe further, never more: the danger may take their place, and nothing else.
+      const at = await page.locator('#result-title, #mark, #said, #meanings .first, #meanings details, #copy').evaluateAll(list => list.map(node => { const { top, bottom } = node.getBoundingClientRect(); return [node.id || node.className, Math.round(top), Math.round(bottom)]; }));
+      assert.deepEqual(at.map(([id]) => id), ['result-title', 'mark', 'said', 'first', 'code', 'copy']);
+      assert.ok(at.every(([id, top, bottom], i) => top >= (i ? at[i - 1][2] : 0) && (i > 3 ? bottom <= 640 + 280 : top <= 640 - 60 && (i === 3 || bottom <= 640))), `${lang}: ${JSON.stringify(at)}`);
       // The explanation opens, says that it is no result of this reading, and leads to all others. It is on no paper and in no text to pass on.
       const card = page.locator('#meanings details');
       assert.deepEqual([await card.count(), await card.evaluate(node => node.open), await card.locator('.numbers').textContent()], [1, false, 'P0420']);
@@ -88,7 +88,7 @@ try {
       const cards = page.locator('#report details');
       assert.deepEqual(await cards.evaluateAll(list => list.map(card => card.open)), [true, false, false, true]);
       assert.deepEqual(await page.locator('#report .tag').allTextContents(), Array(5).fill(t.short));
-      await cards.nth(2).locator('summary').tap();
+      await press(page, cards.nth(2).locator('summary'));
       assert.equal(await cards.nth(2).evaluate(card => card.open), true);
       assert.ok(await cards.nth(2).getByRole('rowheader').count() >= 10, 'a table names its rows');
       assert.equal(await cards.nth(2).getByRole('columnheader').count(), 2);

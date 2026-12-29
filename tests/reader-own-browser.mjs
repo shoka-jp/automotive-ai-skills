@@ -351,6 +351,23 @@ try {
       const dangers = await page.locator('#meanings > .first').allTextContents();
       assert.equal(new Set(dangers).size, dangers.length, 'the same danger is not said twice');
       assert.deepEqual(asked.filter(url => /[PCBU]\d{4}/i.test(url.replace(/\?v=[\da-f]+$/, ''))), []);
+      // P0217 is by itself a reason not to drive. Nobody reads beside it to ask whether they may drive to the workshop, also where the page about
+      // codes does not come (no reception beside the road). After another reading, the line for the light is back.
+      const again = codes => page.evaluate(codes => {
+        const kept = JSON.parse(sessionStorage.getItem('obd2-reader')), { data } = kept.report.sections.read_dtcs;
+        for (const from of [data, ...(data.modules ?? [])]) if (from.stored_dtcs) from.stored_dtcs = codes;
+        sessionStorage.setItem('obd2-reader', JSON.stringify(kept));
+      }, codes).then(() => page.reload()).then(() => page.locator('#result').waitFor());
+      const lines = async () => [await visible(page, 'light-now'), await visible(page, 'light-stay'), await visible(page, 'meanings')];
+      await again(['P0171', 'P0217']);
+      await page.locator('#meanings details').first().waitFor();
+      assert.deepEqual([await lines(), (await shown()).filter(name => name !== 'first')], [[false, true, true], ['P0217', 'P0171']]);
+      assert.ok((await text(page, 'light-stay')).startsWith('P0217'));
+      await page.route(/tools\/trouble-codes/, route => route.abort());
+      await again(['P0171', 'P0217']);
+      assert.deepEqual(await lines(), [false, true, false], 'without the page about codes');
+      await again(['P0171']);
+      assert.deepEqual([await lines(), await text(page, 'light-stay')], [[true, false, false], '']);
       await context.close();
     }
     { // Text at 200 %, both themes, and a keyboard.
