@@ -16,10 +16,12 @@ export function expand(codes) {
 /**
  * The codes in what somebody typed or pasted, each one once, in their order. People write p0171, Ｐ０１７１, "P 0171", PO171 with the letter O, P171 or
  * only 0171, leave out the space (P0171P0300), and some readers put the kind of failure behind it (P0171-00, P0171:16). Numbers without a letter count only when no code has one:
- * a year or a mileage in the same text is no code.
+ * a year or a mileage in the same text is no code. `strict` is for a text about something else, such as a concern: only whole codes, because C200
+ * is a car and B230F an engine.
  */
-export function codesIn(text) {
+export function codesIn(text, { strict = false } = {}) {
   const plain = text.normalize('NFKC').toUpperCase(), found = [];
+  if (strict) return [...new Set([...plain.matchAll(/(?<![A-Z\d])(?:[PU][0-3][\dA-F]{3}|[CB][0-3]\d{3})(?![\dA-Z])/g)].map(([code]) => code))];
   const add = (letter, digits) => {
     const code = letter + digits.replaceAll('O', '0').padStart(4, '0');
     if (/^[PCBU][0-3][\dA-F]{3}$/.test(code) && !found.includes(code)) found.push(code);

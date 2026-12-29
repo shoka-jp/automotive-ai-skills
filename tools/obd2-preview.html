@@ -4,12 +4,15 @@ title: Explore sample OBD-II car data without installing anything
 description: Explore simulated trouble codes and readings, then edit a workshop note. No car, account or installation required.
 lang: en
 locale: en_US
+# Older sample page. The page that reads a car (obd2-reader) links it for browsers without modules; a search leads to that page.
+sitemap: false
 ---
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 {% include seo.html %}
+<meta name="robots" content="noindex">
 <link rel="icon" type="image/svg+xml" href="{{ '/assets/automotive-ai-skills-logo.svg' | relative_url }}">
 <link rel="stylesheet" href="{{ '/assets/css/obd2-preview.css' | relative_url }}?v={{ site.github.build_revision | default: '20261104-handover' }}">
 <link rel="alternate" hreflang="en" href="{{ '/tools/obd2-preview.html' | absolute_url }}">

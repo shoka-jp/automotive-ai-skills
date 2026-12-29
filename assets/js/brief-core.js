@@ -1,4 +1,6 @@
 /** Deterministic reference selection and prompt assembly; no AI or network calls. */
+import { codesIn } from './trouble-codes-core.js';
+
 export const SITE = 'https://shoka-jp.github.io/automotive-ai-skills/';
 export const REPO = 'https://github.com/shoka-jp/automotive-ai-skills';
 
@@ -299,6 +301,7 @@ export const messages = {
     'invalid-year': 'Enter a four-digit year from 1900 to 2100, or leave it blank. If you do not know the production year, use the year of first registration, not the model year.',
     // The goal “Explain a symptom”, for the owner of a car. What is dangerous and what to do then has the words of the symptom card (_data/symptom_card.yml) and of
     // docs/car-stopped.md: change them together (tests/brief-symptom.test.js compares them). The other words about the signs come from the page of the car.
+    codes: 'What CODES means, what to look at first and what to ask',
     danger: 'When not to drive',
     dangers: 'Brakes or steering feel wrong, the engine stalls, smoke or a burning smell, a smell of fuel, overheating, flat or damaged tires, a noise or shaking after a tire change, a red warning light, a flashing light, the engine light with shaking or no power',
     'do-not-drive': 'Do not drive, not even to the workshop. Call.',
@@ -349,6 +352,7 @@ export const messages = {
     'code-mismatch': 'この型式は、選んだ車種の一覧にありません。世代と型式を確かめてください。それまで資料は載せません。',
     'outside-years': '入力した年の車は、確認済みの資料の対象外なので、資料は載せていません。故障やリコールがないという意味ではありません。',
     'invalid-year': '年は1900〜2100の西暦4桁で入力するか、空欄にしてください。製造年が分からなければ、モデル年ではなく初度登録年を入力してください。',
+    codes: 'CODESの意味と、先に見られる所、工場で聞くこと',
     danger: '運転してはいけないとき',
     dangers: 'ブレーキやハンドルの異常、エンスト、煙・焦げたにおい、ガソリンのにおい、オーバーヒート、タイヤのパンクや傷み、タイヤ交換のあとからの音やふるえ、赤い警告灯、点滅する警告灯、エンジンの警告灯とふるえ・加速の悪さ',
     'do-not-drive': '工場までも運転しないで、電話してください。',
@@ -571,6 +575,9 @@ export function makeBrief(data, input, options = {}) {
   const signNotes = signs.length ? [signWords.call.replace('MAKER', result.profile.label[lang].split(' ')[0]), signWords.proof, signWords.others] : owner && result.status === 'candidate' ? [say['no-signs']] : [];
   // It asks with taps what a workshop has to know, better than questions here can. It is made for the counter of a workshop in Japan.
   const card = owner && !abroad ? { label: say.card, path: `tools/symptom-card${ja ? '.ja' : ''}.html` } : null;
+  // A trouble code that somebody has written: what it means, what to look at first and what to ask stands on a page of its own.
+  const written = codesIn([...concern, ...history].join('\n'), { strict: true });
+  const codes = written.length ? { label: say.codes.replace('CODES', written.join(ja ? '、' : ', ')), path: `tools/trouble-codes${ja ? '.ja' : ''}.html#${written.join(',')}` } : null;
   // An owner is told to call, also with a car that still goes. So the link says that it has whom to call, and not “Car broke down?”.
   const guideLine = guide ? [`${stop?.whom ?? guide.title}: ${SITE}${guide.path}`] : [];
   const danger = stop ? ['', `## ${stop.title}`, `- ${stop.signs}${colon}${stop.call}`, `- ${stop.now}`, ...(stop.others ? [`- ${stop.others}`] : []), `- ${stop.ring}`, ...(guide ? [''] : []), ...guideLine] : [];
@@ -581,7 +588,7 @@ export function makeBrief(data, input, options = {}) {
       ...(lookup.phone ? [`- ${lookup.phone.label}${colon}${lookup.phone.number}`] : []), ...lookup.notes.map(note => `- ${note}`)] : []),
     '', ja ? '## 今回の確認事項' : '## Questions for this visit',
     ja ? '相談時に使う質問です。点検結果や安全性の判定ではありません。' : 'Questions to discuss, not inspection findings or a safety assessment.',
-    ...(card ? [`${card.label}${colon}${SITE}${card.path}`] : []), ...checks.map((check, i) => `${i + 1}. ${check}`),
+    ...(card ? [`${card.label}${colon}${SITE}${card.path}`] : []), ...(codes ? [`${codes.label}${colon}${SITE}${codes.path}`] : []), ...checks.map((check, i) => `${i + 1}. ${check}`),
     '', ...(owner ? [] : guideLine), `${ja ? '詳しい確認手順' : 'Full workflow'}: ${SITE}${skillPath}`,
   ];
   // Only somebody who has written something, or who asks about a symptom, can have told of a danger. Without one, an AI that was given
@@ -671,7 +678,7 @@ export function makeBrief(data, input, options = {}) {
   const worksheet = [`# ${ja ? '車両確認チェックリスト' : 'Vehicle checklist'}`, ...danger, ...context(), ...signList, ...checklist, ...references(false),
     '', ja ? 'このチェックリストは、入力と確認済みの資料を整理したものです。AI診断・公式の検索・実車点検はしていません。人に渡す前に個人情報を除いてください。' : 'This checklist organizes your input and existing references. It does not run an AI diagnosis, official eligibility lookup, or vehicle inspection. Remove personal information before sharing.',
     `Automotive AI Skills · ${REPO}`];
-  return { ...result, workflow, checks, guide, lang, listed, hint, notes, lookup, official, page, stop, signs, signNotes, card, text,
+  return { ...result, workflow, checks, guide, lang, listed, hint, notes, lookup, official, page, stop, signs, signNotes, card, codes, text,
     question: owner ? text : question(whatFits(result.references, lang, room)), worksheetText: worksheet.join('\n') + '\n' };
 }
 

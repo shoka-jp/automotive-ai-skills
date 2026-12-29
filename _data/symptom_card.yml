@@ -293,9 +293,18 @@ page:
     share: 共有
     print: 印刷
     see: コピーされる文章を見る
-    for_ai: AIに聞くときは、コピーして、チェックリストの上にある「気になっていること」に貼り付け、「チェックリストを作る」を押してください。質問文ができます。一覧にある車なら、リコールも入ります。
+    ai: AIに聞く文章をコピー
+    ai_copied: 質問をつけてコピーしました。ChatGPTやClaudeなどのAIアプリに貼り付けてください。
+    question: |-
+      これは、私の車の症状のメモです。短く、やさしい言葉で、この順に答えてください。
+      1. 危険：いま運転してはいけないことがあれば、最初に。警告灯の点滅、消えない赤い警告灯、煙、ガソリンのにおい、オーバーヒート、ブレーキやハンドルの異常がないかを、私に聞いてください。
+      2. 考えられる原因を3つまで。推測だと書いてください。
+      3. 自分で確かめられること：工具を使わず、止めた車でできることだけ。
+      4. 整備工場への質問を2つ：原因が分かる数値か検査について。
+      足りないことは、推測しないで私に聞いてください。車台番号は聞かないでください。原因が確かめられるまで、部品の交換はすすめないでください。
+    for_ai: リコールも確かめるなら、「コピー」を押し、チェックリストの上にある「気になっていること」に貼り付けて、「チェックリストを作る」を押してください。
     checklist: チェックリストを開く
-    copied: コピーしました。メッセージやAIアプリに貼り付けられます。
+    copied: コピーしました。メッセージに貼り付けて、店や家族に送れます。
     not_copied: このブラウザーではコピーできませんでした。下の文章を選んであるので、端末の操作でコピーしてください。
     keep: このタブを閉じると、カードは消えます。残すには、スクリーンショットを撮るか、コピーか印刷をしてください。
     clear: 全部消す
@@ -324,9 +333,18 @@ page:
     share: Share
     print: Print
     see: See the text that is copied
-    for_ai: 'To ask an AI, copy the card, paste it under “What needs checking?” above the checklist, and press “Make my checklist”. That makes a question, with the recalls if the car is in the list.'
+    ai: Copy a question for an AI
+    ai_copied: Copied, with a question in front. Paste it into ChatGPT, Claude or another AI app.
+    question: |-
+      This is a note about a problem with my car. Please answer briefly, in plain words and in this order:
+      1. Danger: anything that means I should not drive now. Ask me whether a light is flashing, a red light stays on, or there is smoke, a smell of fuel, overheating, or something wrong with the brakes or the steering.
+      2. Up to three possible causes, marked as guesses.
+      3. What I can check myself: only without tools and with the car parked.
+      4. Two questions for the workshop: a value or a test that shows the cause.
+      If something is missing, ask me and do not guess. Do not ask for the VIN or chassis number, and suggest no new part before the cause is confirmed.
+    for_ai: To check the recalls, too, press “Copy”, paste the card under “What needs checking?” above the checklist, and press “Make my checklist”.
     checklist: Open the checklist
-    copied: Copied. You can paste it into a message or an AI app.
+    copied: Copied. You can paste it into a message to the workshop or to your family.
     not_copied: This browser did not copy it. The text is selected below, so you can copy it yourself.
     keep: The card is gone when you close this tab. To keep it, take a screenshot, copy it or print it.
     clear: Clear everything

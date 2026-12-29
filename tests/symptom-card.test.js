@@ -398,6 +398,14 @@ test('whoever wants to ask an AI finds the field of the checklist and the button
     for (const name of [label, press]) assert.ok(words.page[lang].for_ai.includes(open + name + close), `${file}: ${name}`);
   }
 });
+test('the question for an AI asks for danger first, and for no number of the car', () => {
+  const points = LANGS.map(lang => words.page[lang].question.split('\n').filter(text => /^\d\. /.test(text)));
+  assert.deepEqual(points.map(list => list.length), [4, 4]);
+  assert.match(points[LANGS.indexOf('ja')][0], /^1\. 危険：.*最初に.*点滅.*赤い警告灯.*煙.*ガソリンのにおい.*オーバーヒート.*ブレーキやハンドル/);
+  assert.match(points[LANGS.indexOf('en')][0], /^1\. Danger: .*should not drive now.*flashing.*red light.*smoke.*smell of fuel.*overheating.*brakes or the steering/);
+  assert.match(words.page.ja.question, /車台番号は聞かないで/);
+  assert.match(words.page.en.question, /Do not ask for the VIN or chassis number/);
+});
 test('half a page: the examples take at most twelve lines', () => {
   for (const [name, [answers, card]] of Object.entries(EXAMPLES)) {
     assert.equal(text(answers), card, name);

@@ -91,6 +91,8 @@ details { font-size: 14px; } summary { cursor: pointer; color: var(--blue); font
 :is(#danger, #signs, #card):lang(ja) { word-break: auto-phrase; }
 .workflow-checklist.danger { margin: 12px 0; padding: 14px clamp(8px, 4vw, 16px); border-color: var(--orange); border-left-width: 4px; background: var(--caution-b); }
 .workflow-checklist.danger > p { margin: 0 0 8px; font-size: 15px; line-height: 1.6; color: var(--ink); }
+#code-link:empty { display: none; }
+#code-link a { display: inline-block; padding: 6px 0; font-size: 15px; font-weight: 650; }
 #danger > .ring { margin: 0 0 12px; font-size: 15px; line-height: 1.6; color: var(--ink); }
 .danger strong, .danger > a, #card > a { display: block; } .danger > a, #card > a { padding: 6px 0; font-size: 15px; font-weight: 650; }
 .workflow-checklist > .stays { font-size: 14px; line-height: 1.65; color: var(--ink); }

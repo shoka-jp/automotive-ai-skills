@@ -48,40 +48,20 @@ description: >-
         <a href="{{ '/README.es.html' | relative_url }}" hreflang="es" lang="es">Español</a>
       </p>
       <h1>Automotive<span class="line2">AI Skills</span></h1>
-      <p class="lede">Buying a used car, or unsure about your own? Choose the car and get a checklist, plus a question to paste into ChatGPT, Claude or another AI. Free, no account.</p>
+      <p class="lede">A warning light, a trouble code, an estimate, a used car: see what to check and what to ask before you pay. Free, no account.</p>
       <p class="now"><a href="{{ '/docs/car-stopped.html' | relative_url }}">Broke down in Japan? →</a> <a href="{{ '/docs/car-stopped.ja.html' | relative_url }}" hreflang="ja" lang="ja">車が動かない方 →</a></p>
       <div class="cta-row">
         <a class="btn btn-primary" href="{{ '/tools/vehicle-brief.html' | relative_url }}">Make a checklist →</a>
         <a class="btn btn-ghost" href="{{ '/cars/' | relative_url }}">See recalls by car (Japan) →</a>
       </div>
       <div class="hero-ja" lang="ja">
-        <p>中古車のチェックリストと、ChatGPTなどに貼る質問を作れます。無料・会員登録なし。</p>
+        <p>警告灯、故障コード、見積もり、中古車。お金を払う前に、確かめることと聞くことが分かります。無料・会員登録なし。</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="{{ '/tools/vehicle-brief.ja.html' | relative_url }}" hreflang="ja">チェックリストを作る →</a>
           <a class="btn btn-ghost" href="{{ '/cars/README.ja.html' | relative_url }}" hreflang="ja">車種別のリコールを見る →</a>
         </div>
       </div>
-      <p class="eyebrow">Open-source prompt frameworks · Workflows with explicit limits</p>
-      <div class="spec-plate" role="table" aria-label="Project specifications">
-        <table>
-          <tr>
-            <td><span class="k">Skills</span><span class="v">20</span></td>
-            <td><span class="k">Languages</span><span class="v">EN · JA · ES</span></td>
-            <td><span class="k">License</span><span class="v">MIT</span></td>
-            <td><span class="k">Install</span><span class="v orange">NONE</span></td>
-          </tr>
-        </table>
-      </div>
-      <p>This is also an open-source collection of AI skills for diagnostics, maintenance and repair. <a href="#skills">Choose one of the 20 skills</a> or <a href="{{ '/README.html' | relative_url }}#installation">install them</a> in Claude, Codex, Cursor, Copilot or Gemini CLI.</p>
-      <div class="cta-row">
-        <a class="btn btn-ghost" href="https://github.com/shoka-jp/automotive-ai-skills">☆ Star on GitHub</a>
-      </div>
-      <p><a href="#support">Help improve these projects / <span lang="ja">一緒に改善する</span> →</a></p>
     </section>
-  </div>
-
-  <div class="caution">
-    <p class="inner"><span class="tag">⚠ Caution</span>AI-recalled specs are estimates — verify torque values and capacities against factory documentation. Brakes, steering, SRS, fuel, and EV high-voltage work belong to professionals. <a href="{{ '/docs/safety-disclaimer.html' | relative_url }}">Full safety disclaimer</a></p>
   </div>
 
   <div class="landing">
@@ -99,8 +79,16 @@ description: >-
         <a class="skill-card" href="{{ '/docs/before-you-sign.html' | relative_url }}"><h3>I am about to sign for a car, or to sell mine to a dealer</h3><p>What to get in writing first, and whom to call if there is trouble afterwards.</p></a>
         <a class="skill-card" href="#skills"><h3>I want to ask an AI</h3><p>20 skills to paste into ChatGPT, Claude or another AI.</p></a>
       </div>
+      <p><strong>Outside Japan?</strong> The <a href="{{ '/tools/trouble-codes.html' | relative_url }}">trouble codes</a>, <a href="{{ '/tools/obd2-reader.html' | relative_url }}">reading your own car</a>, the <a href="{{ '/tools/vehicle-brief.html' | relative_url }}?task=buy">checklist for a used car</a> and the <a href="#skills">skills</a> work for cars everywhere. The recalls here are those of cars sold in Japan.</p>
     </section>
 
+  </div>
+
+  <div class="caution">
+    <p class="inner"><span class="tag">⚠ Caution</span>AI-recalled specs are estimates — verify torque values and capacities against factory documentation. Brakes, steering, SRS, fuel, and EV high-voltage work belong to professionals. <a href="{{ '/docs/safety-disclaimer.html' | relative_url }}">Full safety disclaimer</a></p>
+  </div>
+
+  <div class="landing">
     <section id="brief" aria-labelledby="brief-section-title">
       <div class="sec-head"><h2 id="brief-section-title">From vehicle details to useful questions</h2><span class="count">Free · No account</span></div>
       <div class="beside-drawing">
@@ -143,6 +131,26 @@ description: >-
           <p>Run the cheapest discriminating test, report back, narrow down. Confirm the diagnosis before buying parts, and check specs against the factory manual.</p>
         </div>
       </div>
+    </section>
+
+    <section id="project" aria-labelledby="project-title">
+      <div class="sec-head"><h2 id="project-title">About this project</h2><span class="count">Open source · MIT</span></div>
+      <p class="eyebrow">Open-source prompt frameworks · Workflows with explicit limits</p>
+      <div class="spec-plate" role="table" aria-label="Project specifications">
+        <table>
+          <tr>
+            <td><span class="k">Skills</span><span class="v">20</span></td>
+            <td><span class="k">Languages</span><span class="v">EN · JA · ES</span></td>
+            <td><span class="k">License</span><span class="v">MIT</span></td>
+            <td><span class="k">Install</span><span class="v orange">NONE</span></td>
+          </tr>
+        </table>
+      </div>
+      <p>This is also an open-source collection of AI skills for diagnostics, maintenance and repair. <a href="#skills">Choose one of the 20 skills</a> or <a href="{{ '/README.html' | relative_url }}#installation">install them</a> in Claude, Codex, Cursor, Copilot or Gemini CLI.</p>
+      <div class="cta-row">
+        <a class="btn btn-ghost" href="https://github.com/shoka-jp/automotive-ai-skills">☆ Star on GitHub</a>
+      </div>
+      <p><a href="#support">Help improve these projects / <span lang="ja">一緒に改善する</span> →</a></p>
     </section>
 
     <section id="skills">

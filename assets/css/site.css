@@ -517,6 +517,9 @@ a:hover { color: var(--blue-deep); }
 .skill-card p { font-size: 0.85rem; color: var(--ink-soft); margin: 0; flex-grow: 1; }
 /* What brings you here: sentences, not names */
 .doors { grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); }
+/* The last line fills its row, whatever the number of lines. */
+@media (min-width: 645px) and (max-width: 945.98px) { .doors > :last-child:nth-child(odd) { grid-column: span 2; } }
+@media (min-width: 946px) { .doors > :last-child:nth-child(3n + 1) { grid-column: span 3; } .doors > :last-child:nth-child(3n + 2) { grid-column: span 2; } }
 .doors h3 { font-family: inherit; font-size: 1rem; text-transform: none; letter-spacing: 0; color: var(--blue); text-decoration: underline; text-underline-offset: 0.15em; }
 .skill-card .langs {
   font-family: var(--mono);

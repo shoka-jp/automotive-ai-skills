@@ -29,6 +29,28 @@ test('the English list is the same on GitHub and on the landing page, where it s
   assert.equal(sections[0], 'situations');
   assert.match(section, /<h2 id="situations-title">What brings you here\?<\/h2>.*href="\{\{ '\/README\.ja\.html' \| relative_url \}\}#困りごとから選ぶ"/);
 });
+test('above the list stand only what this is for, the danger line and the two buttons', () => {
+  // Somebody with a light on finds the list on the first screen of a phone. What the project is comes below it.
+  for (const [path, cases] of [['README.md', /warning light, a trouble code, an estimate, a used car/], ['README.ja.md', /警告灯、故障コード、見積もり、中古車/]]) {
+    const [above, first] = read(path).split('\n## ');
+    assert.match(above, cases, path);
+    const parts = above.trim().split(/\n\n+/);
+    assert.equal(parts.length, 6, `${path}: logo, title, sentence, danger line, buttons, languages`);
+    assert.match(first, /MIT|スキル一覧|skills/, `${path}: what this is follows the list`);
+  }
+  const hero = read('index.html').split('id="situations"')[0];
+  assert.match(hero, /warning light, a trouble code, an estimate, a used car/);
+  assert.match(hero, /警告灯、故障コード、見積もり、中古車/);
+  assert.doesNotMatch(hero, /spec-plate|class="caution"|shields\.io/);
+});
+test('readers outside Japan are told what works for them, and only pages that do are named', () => {
+  const [outside] = read('README.md').split('\n').filter(text => text.startsWith('**Outside Japan?**')), card = /<p><strong>Outside Japan\?<\/strong>(.*?)<\/p>/.exec(section)[1];
+  const links = [...outside.matchAll(/\]\((\S+?)\)/g)].map(([, href]) => place(href).split('?')[0]), onSite = [...card.matchAll(/href="([^"]+)"/g)].map(([, href]) => place(href.replace(/(\}\})(.*)$/, '$1')).split('?')[0]);
+  assert.deepEqual(links, ['tools/trouble-codes', 'tools/obd2-reader', 'tools/vehicle-brief', 'skills']);
+  assert.deepEqual(onSite, links);
+  const plain = text => text.replace(/<[^>]+>|\]\([^)]*\)|[[*]/g, '').replace('Outside Japan?', '').trim();
+  assert.equal(plain(card), plain(outside));
+});
 test('the Japanese list leads to the same pages in the same order; one page in each list exists in its language only', () => {
   const [only, others] = [['docs/car-from-japan-abroad', 'docs/ja/shaken-checklist'], list => list.map(({ to }) => to)];
   assert.deepEqual([others(en).includes(only[0]), others(ja).includes(only[1])], [true, true]);
