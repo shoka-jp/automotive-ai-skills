@@ -89,5 +89,6 @@ export async function cardsOf(address) {
   const page = new DOMParser().parseFromString(await answer.text(), 'text/html');
   const cards = new Map([...page.querySelectorAll('details.code')].map(card => [card.id, card]));
   if (!cards.size) throw new Error(`${address}: another page`); // of a WiFi that wants a sign-in
+  for (const link of page.querySelectorAll('.own-page')) link.remove(); // below a reading nothing leads to an address that names the fault
   return cards;
 }

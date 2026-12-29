@@ -46,7 +46,7 @@ details.code p { margin-top: 0.25rem; }
 details.code ul { margin-top: 0.25rem; padding-left: 1.2rem; }
 details.code li { margin-top: 0.2rem; }
 #stop-first .first, .codes .one-code .first { margin: 0.6rem 0 0; }
-:is(#cards, #meanings) .own-page { display: none; } /* whoever has typed a code is not led to an address that names it */
+#cards .own-page { display: none; } /* whoever has typed a code is not led to an address that names it */
 details.code .first { margin: 0.8rem 0.9rem 0; }
 :is(details.code, #stop-first, .one-code) .first { padding: 0.6rem 0.8rem; border-left: 4px solid var(--orange); background: var(--caution-b); color: var(--ink); }
 details.code .only { margin-top: 0.7rem; font-weight: 600; color: var(--ink); }
