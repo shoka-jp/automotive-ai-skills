@@ -49,14 +49,14 @@ test('several codes: the urgent one first, one explanation for codes that lead t
   // A code that is by itself a reason not to drive comes before the rest, although others of its group can wait.
   assert.deepEqual(found('P0300 P0094 P0562 P2111'), ['throttle P2111', 'fuel-pressure P0094', 'voltage P0562', 'misfire P0300']);
   assert.deepEqual(found('P0520 P0094'), ['fuel-pressure P0094', 'oil-pressure P0520'], 'also before a group that is urgent as a whole');
-  assert.deepEqual([explain(['P0087', 'P0093'], groups), explain(['P0087'], groups)].map(([{ halt }]) => Boolean(halt)), [true, false]);
+  assert.deepEqual([explain(['P0087', 'P0093'], groups), explain(['P0087'], groups)].map(([{ halt }]) => halt), [['P0093'], undefined]);
   assert.deepEqual(found(''), []);
   const [, own, others] = include.match(/if other\[0\] == 'chassis' %\}(\d+)\{% else %\}(\d+)\{% endif %\}/);
   assert.deepEqual(explain(['C1201', 'U0999'], groups).map(({ rank }) => rank), [Number(own), Number(others)], 'the page prints the same ranks');
 });
 
 test('how to look without getting hurt stands below that heading of every group, once for all', () => {
-  assert.match(readFileSync(new URL('_includes/trouble-code.html', root), 'utf8'), /<\{\{ h \}\}>\{\{ t\.free \}\}<\/\{\{ h \}\}>\s+<p class="small">\{\{ t\.free_note \}\}<\/p>\s+<ul>/);
+  assert.match(readFileSync(new URL('_includes/trouble-code.html', root), 'utf8'), /\{% else %\}\{\{ t\.free \}\}\{% endif %\}<\/\{\{ h \}\}>\s+<p class="small">.+\{% else %\}\{\{ t\.free_note \}\}\{% endif %\}<\/p>\s+<ul>/);
   for (const [lang, signs] of [['ja', ['駐車', '電源を切り', 'READY', '冷えて', 'ファン']], ['en', ['parked', 'switched off', 'READY', 'cold', 'fan']]]) {
     for (const sign of signs) assert.ok(page[lang].free_note.includes(sign), `${lang}: ${sign}`);
   }
@@ -78,7 +78,7 @@ test('each group is complete, in both languages, and each code stands in one gro
     ids.add(id);
     assert.ok(Number.isInteger(rank) && rank > 0 && rank < 90, `${id}: rank`);
     assert.ok([undefined, 'diesel', 'hybrid'].includes(only), `${id}: only`);
-    assert.deepEqual(Object.keys(group).filter(key => !['id', 'codes', 'known', 'rank', 'halt', 'only', 'name', 'stop', 'noticed', 'each', 'free', 'causes', 'wait', 'ask', 'hold'].includes(key)), [], id);
+    assert.deepEqual(Object.keys(group).filter(key => !['id', 'codes', 'known', 'rank', 'halt', 'away', 'only', 'name', 'stop', 'noticed', 'each', 'free', 'causes', 'wait', 'ask', 'hold'].includes(key)), [], id);
     for (const [name, least, most] of [['free', 1, 3], ['causes', 2, 6], ['ask', 1, 2]]) assert.ok(group[name].length >= least && group[name].length <= most, `${id}: ${group[name].length} × ${name}`);
     for (const name of ['name', 'noticed', 'wait', 'hold']) assert.ok(group[name]?.ja && group[name]?.en, `${id}: ${name}`);
     for (const code of expand(codes)) {

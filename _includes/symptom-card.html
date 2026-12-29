@@ -44,6 +44,9 @@ comes into a place that it knows. {%- endcomment %}
       {%- if step.hint %}
       <p id="hint-{{ step.id }}" class="small">{{ step.hint[lang] }}</p>
       {%- endif %}
+      {%- if step.help %}
+      <p class="small help"><a href="{{ step.help.url | append: suffix | append: '.html' | relative_url }}">{{ step.help[lang] }}&nbsp;→</a></p>
+      {%- endif %}
       {%- for part in step.parts %}
       {%- capture needs %}{% for id in part.needs %}[value={{ id }}]:checked{% unless forloop.last %}, {% endunless %}{% endfor %}{% endcapture %}
       {%- if part.name %}

@@ -9,6 +9,7 @@
 #   unknown  the owner does not know it, and the card says so. A question that nobody answered is "not filled in" there. Neither is ever "no"
 #   needs    the question shows only after one of these answers. On paper it always stands there. The card has its answer in brackets behind that one,
 #            so it has none itself; after two of them, such as a noise and a leak at the front, it stands at the end, for both
+#   help     of a step: a page that may solve it at once, as a link below the question. An answer that opens a page would lose the card
 #   settles  after this answer another question has nothing to add: without an answer, that one has no line on the card
 #   join     two answers that name one place together: the card has this word instead of the two. With a third one of them it stays a list
 #   one      only one answer is possible
@@ -23,6 +24,7 @@ steps:
 - id: strange
   name: {ja: 症状, en: Symptom}
   ask: {ja: どんな症状ですか, en: 'What is strange?'}
+  help: {ja: エンジンがかからない方は、先に1分で確かめる, en: 'Does not start? Check this first', url: /docs/car-does-not-start}
   parts:
   - id: strange
     options:

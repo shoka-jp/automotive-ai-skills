@@ -12,8 +12,8 @@ group, lang, h: h2 or h3, counter: the address of the same questions in the othe
   {%- endfor %}
 </ul>
 {%- endif %}
-<{{ h }}>{{ t.free }}</{{ h }}>
-<p class="small">{{ t.free_note }}</p>
+<{{ h }}>{% if group.away %}{{ t.away }}{% else %}{{ t.free }}{% endif %}</{{ h }}>
+<p class="small">{% if group.away %}{{ t.away_note }}{% else %}{{ t.free_note }}{% endif %}</p>
 <ul>{% for one in group.free %}<li>{{ one[lang] }}</li>{% endfor %}</ul>
 <{{ h }}>{{ t.causes }}</{{ h }}>
 <p class="small">{{ t.causes_note }}</p>
