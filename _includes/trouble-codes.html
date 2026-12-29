@@ -86,6 +86,7 @@ those of the typed codes up. The page that reads a car takes them from here, too
       <h3>{{ t.ask }}</h3>
       <p class="small">{{ t.ask_note }}</p>
       <ul class="questions">{% for one in group.ask %}<li>{% if lang == 'ja' %}{% assign end = one.ja.size | minus: 1 %}「{{ one.ja | slice: 0, end }}」{% else %}“{{ one.en }}”{% endif %}</li>{% endfor %}</ul>
+      <p class="small counter"><a href="{% if lang == 'ja' %}{{ page.langs.en | relative_url }}{% else %}{{ page.langs.ja | relative_url }}{% endif %}#{{ group.id }}" hreflang="{% if lang == 'ja' %}en{% else %}ja{% endif %}" target="_blank" rel="noopener">{{ t.counter }}&nbsp;→</a></p>
       <h3>{{ t.hold }}</h3>
       <p>{{ group.hold[lang] }}</p>
       <p class="small numbers-all">{{ t.shared }} {{ group.codes | replace: '-', '–' | replace: ' ', comma }}</p>

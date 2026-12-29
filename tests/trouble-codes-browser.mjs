@@ -79,6 +79,12 @@ try {
       assert.equal(await page.locator('#cards .first').first().isVisible(), true, 'the danger is in sight');
       assert.match(await page.locator('#said').textContent(), /2/);
       assert.equal(page.url(), `${address(lang)}#P0420,P0430,P0300`);
+      // Somebody who reads English at a counter in Japan shows the same questions in Japanese, and the other way round.
+      const other = lang === 'ja' ? 'en' : 'ja', [counter] = await Promise.all([context.waitForEvent('page'), page.locator('#cards .counter a').first().tap()]);
+      await counter.locator('html[data-ready=codes]').waitFor();
+      assert.equal(counter.url(), `${address(other)}#misfire`);
+      assert.deepEqual(await counter.locator('details[open]').evaluateAll(list => list.map(({ id }) => id)), ['misfire']);
+      await counter.close();
       assert.ok((await page.locator('.doc-langs a').evaluateAll(links => links.map(link => link.hash))).every(hash => hash === '#P0420,P0430,P0300'), 'the same codes in the other language, for the counter');
       assert.equal((await list(page)).length, before.length - 2, 'each explanation stands on the page once');
       await page.screenshot({ path: `browser-artifacts/trouble-codes-found-${lang}.png` });

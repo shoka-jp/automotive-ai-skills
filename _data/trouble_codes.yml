@@ -59,6 +59,7 @@ page:
     ask: What to ask the workshop
     shared: "This explanation is for all of these codes:"
     ask_note: "If the answer is a number, also ask: “What should it be?”"
+    counter: "In Japan? Show the questions in Japanese"
     hold: Do not pay for this yet
     only: {diesel: Diesel cars only, hybrid: Hybrid and electric cars only}
     next: Before you pay
@@ -140,6 +141,7 @@ page:
     ask: 整備工場で聞くこと
     shared: この説明は、次のコードに共通です：
     ask_note: 数字で答えてもらったら、「基準の値は、いくつですか」とも聞いてください。
+    counter: 海外の工場なら、英語の質問を見せる
     hold: まだお金をかけないもの
     only: {diesel: ディーゼル車だけ, hybrid: ハイブリッド車と電気自動車だけ}
     next: お金を払う前に
