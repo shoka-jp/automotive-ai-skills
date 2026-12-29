@@ -351,6 +351,10 @@ try {
       await page.locator('#ai').tap();
       await page.waitForFunction(said => document.getElementById('status').textContent !== said, said);
       assert.deepEqual([await page.evaluate(() => navigator.clipboard.readText()), await page.locator('#status').textContent()], [`${question}\n\n${text}`, ai_copied]);
+      if (await page.locator('#share').isVisible()) {
+        await page.locator('#share').tap();
+        assert.deepEqual(await page.evaluate(() => window.shared.at(-1)), { text }, 'a workshop or the family gets no question for an AI');
+      }
       await page.locator('#copy').tap();
       await page.waitForFunction(said => document.getElementById('status').textContent === said, said);
       assert.equal(await page.evaluate(() => navigator.clipboard.readText()), text, 'and the card can be copied alone again');
