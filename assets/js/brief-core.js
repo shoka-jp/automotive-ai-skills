@@ -678,7 +678,7 @@ export function makeBrief(data, input, options = {}) {
       ...(points < checks.length ? [`- ${messages[lang]['more-points'].replace('NUMBER', checks.length - points)}`] : []),
       ...(issue ? ['', issue] : []), ...(scope ? ['', scope] : []), ...(issue ? [''] : []), ...links(entry)];
   };
-  const question = ({ kept, all }) => [title, ...forAI, ...checklist, ...instructions, ...selection, ...ministry,
+  const question = ({ kept, all }) => [title, ...untilLines, ...forAI, ...checklist, ...instructions, ...selection, ...ministry,
     ...(kept.length ? ['', `### ${overviewTitle(result.references, lang)}`, messages[lang]['wide-years'], ...(all ? [] : [messages[lang]['short-ai']]), ...result.references.flatMap((entry, i) => short(kept[i], entry, i))] : []),
     ...notAttached(leftOut), ...about].join('\n') + '\n';
   const room = LONGEST[lang] - question(whatFits(result.references, lang, 0)).length;

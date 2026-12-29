@@ -2379,7 +2379,7 @@ test('a car that can burn while it is parked: what to do until the repair stands
     for (const task of ['symptom', 'buy', 'recall']) {
       const brief = makeBrief(data, { vehicle: wrangler.id, task, lang, market: 'Japan' }, { today: '2026-12-30' });
       assert.equal(brief.until.length, 1);
-      for (const text of [brief.text, brief.worksheetText]) assert.ok(text.split('\n').slice(1).find(line => line.trim()).startsWith(title + (lang === 'ja' ? '' : ' ') + first), `${lang}, ${task}`);
+      for (const text of [brief.question, brief.text, brief.worksheetText]) assert.ok(text.split('\n').slice(1).find(line => line.trim()).startsWith(title + (lang === 'ja' ? '' : ' ') + first), `${lang}, ${task}`);
     }
     // Another car has nothing of the kind, and neither has a Wrangler that the recall does not cover.
     assert.deepEqual(makeBrief(data, { vehicle: 'GP5', task: 'symptom', lang, market: 'Japan' }, { today: '2026-12-30' }).until, []);
