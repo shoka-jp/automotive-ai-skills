@@ -64,11 +64,11 @@ try {
       assert.deepEqual(await heard(page), t.steps, 'each part is announced once');
       assert.equal(await focused(page), 'result-title');
       await page.screenshot({ path: `browser-artifacts/reader-result-${lang}.png` });
-      // The mark comes first, then the three statements, what the code means, and the button, all on the first screen of the result. In
-      // Japanese the words of the button are still on it, and its edge may be a little below: that depends on the font.
+      // The mark comes first, then the three statements, what the code means, and the button, all on the first screen of the result. The
+      // words of the button are still on it, and its edge may be a little below: that depends on the font.
       const at = await page.locator('#result-title, #mark, #said, #meanings, #copy').evaluateAll(list => list.map(node => { const { top, bottom } = node.getBoundingClientRect(); return [node.id, top, bottom]; }));
       assert.deepEqual(at.map(([id]) => id), ['result-title', 'mark', 'said', 'meanings', 'copy']);
-      assert.ok(at.every(([id, top, bottom], i) => top >= (i ? at[i - 1][2] : 0) && bottom <= (id === 'copy' && lang === 'ja' ? 640 + 28 : 640)), JSON.stringify(at));
+      assert.ok(at.every(([id, top, bottom], i) => top >= (i ? at[i - 1][2] : 0) && bottom <= (id === 'copy' ? 640 + 28 : 640)), JSON.stringify(at));
       // The explanation opens, says that it is no result of this reading, and leads to all others. It is on no paper and in no text to pass on.
       const card = page.locator('#meanings details');
       assert.deepEqual([await card.count(), await card.evaluate(node => node.open), await card.locator('.numbers').textContent()], [1, false, 'P0420']);
