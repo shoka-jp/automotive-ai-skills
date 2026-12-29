@@ -562,7 +562,7 @@ groups:
 - id: catalyst
   codes: P0420-P0423 P0430-P0433
   rank: 80
-  name: {ja: "触媒の働きが弱い（排気をきれいにする部品）", en: "Catalytic converter does not clean enough"}
+  name: {ja: "触媒の働きが弱い（排気をきれいにする部品）", en: "Catalytic converter works poorly"}
   noticed:
     ja: 触媒の働きが基準より弱い、と車が判定しました。多くの車は、触媒の前と後ろにある酸素センサーの動きを比べます。温度で調べるディーゼル車もあります。
     en: The car judged that the catalytic converter cleans the exhaust less than it should. Most cars compare the oxygen sensors before and behind it; some diesels go by the temperature.
