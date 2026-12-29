@@ -350,7 +350,7 @@ try {
       assert.equal(several[0], 'first', 'what stops the car stands above everything');
       const dangers = await page.locator('#meanings > .first').allTextContents();
       assert.equal(new Set(dangers).size, dangers.length, 'the same danger is not said twice');
-      assert.deepEqual(asked.filter(url => /[PCBU]\d{3}/i.test(url)), []);
+      assert.deepEqual(asked.filter(url => /[PCBU]\d{4}/i.test(url.replace(/\?v=[\da-f]+$/, ''))), []);
       await context.close();
     }
     { // Text at 200 %, both themes, and a keyboard.

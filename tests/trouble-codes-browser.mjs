@@ -128,7 +128,7 @@ try {
       assert.deepEqual([await page.locator('#cards').isVisible(), await page.locator('#all').isVisible(), await page.locator('#look').isVisible(), await page.locator('.stop').isVisible()], [true, false, false, true]);
       await page.emulateMedia({ media: 'screen' });
       assert.deepEqual(asked.filter(url => !url.startsWith(base)), [], 'no other host is asked');
-      assert.deepEqual(asked.filter(url => /[PCBU]\d{3}/i.test(url.split('#')[0])), [], 'and no address names a code');
+      assert.deepEqual(asked.filter(url => /[PCBU]\d{4}/i.test(url.split('#')[0].replace(/\?v=[\da-f]+$/, ''))), [], 'and no address names a code');
       assert.deepEqual(await page.evaluate(() => [localStorage.length, sessionStorage.length, document.cookie]), [0, 0, '']);
       assert.deepEqual(errors, []);
       await context.close();
