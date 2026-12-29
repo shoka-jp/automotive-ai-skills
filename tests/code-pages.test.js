@@ -22,7 +22,7 @@ test('whoever types a code gets the same group as on its page', () => {
   assert.equal(groups.length, pages.length);
   for (const { group, numbers } of pages) for (const code of numbers) assert.deepEqual(explain(codesIn(code), groups).map(({ id }) => id), [group], code);
   // The list leads to each page, so that a search engine finds them. Below a typed code there is no such link: its address names the fault.
-  assert.match(include, /<p class="small own-page"><a href="\{\{ '\/codes\/' \| append: group\.id \| append: suffix \| append: '\.html' \| relative_url \}\}">/);
+  assert.match(include, /<p class="small own-page"><a href="\{\{ '\/codes\/' \| append: group\.id \| append: suffix \| append: '\.html' \| relative_url \}\}" aria-label=/);
   assert.match(read('assets/css/trouble-codes.css'), /:is\(#cards, #meanings\) \.own-page \{ display: none; \}/);
 });
 

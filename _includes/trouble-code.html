@@ -19,7 +19,7 @@ group, lang, h: h2 or h3, counter: the address of the same questions in the othe
 <ul>{% for one in group.causes %}<li>{{ one[lang] }}</li>{% endfor %}</ul>
 <{{ h }}>{{ t.wait }}</{{ h }}>
 <p>{{ group.wait[lang] }}</p>
-<{{ h }}>{{ t.ask }}</{{ h }}>
+<{{ h }}{% if h == 'h2' %} id="ask"{% endif %}>{{ t.ask }}</{{ h }}>
 <p class="small">{{ t.ask_note }}</p>
 <ul class="questions">{% for one in group.ask %}<li>{% if lang == 'ja' %}{% assign end = one.ja.size | minus: 1 %}「{{ one.ja | slice: 0, end }}」{% else %}“{{ one.en }}”{% endif %}</li>{% endfor %}</ul>
 <p class="small counter"><a href="{{ include.counter | relative_url }}" hreflang="{% if lang == 'ja' %}en{% else %}ja{% endif %}" target="_blank" rel="noopener">{{ t.counter }}&nbsp;→</a></p>

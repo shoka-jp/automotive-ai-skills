@@ -7,7 +7,7 @@ _data/trouble_codes.yml, the same as in the list on tools/trouble-codes*.html. I
 {%- assign words = site.data.trouble_codes -%}{%- assign t = words.page[lang] -%}
 {%- assign found = words.groups | where: 'id', page.group -%}{%- assign group = found[0] -%}
 {%- if lang == 'ja' -%}{%- assign comma = '、' -%}{%- assign colon = '：' -%}{%- assign other = '' -%}{%- else -%}{%- assign comma = ', ' -%}{%- assign colon = ': ' -%}{%- assign other = '.ja' -%}{%- endif -%}
-{%- capture list -%}/tools/trouble-codes{{ suffix }}.html{%- endcapture -%}{%- capture counter -%}/codes/{{ page.group }}{{ other }}.html{%- endcapture -%}
+{%- capture list -%}/tools/trouble-codes{{ suffix }}.html{%- endcapture -%}{%- capture counter -%}/codes/{{ page.group }}{{ other }}.html#ask{%- endcapture -%}
 {%- assign list_name = t.title | strip_html -%}
 <link rel="stylesheet" href="{{ '/assets/css/trouble-codes.css' | relative_url }}?v={{ site.github.build_revision | default: 'local' }}">
 <script type="application/ld+json">
@@ -29,12 +29,13 @@ _data/trouble_codes.yml, the same as in the list on tools/trouble-codes*.html. I
 <ul>
   {%- comment -%} With a code that is by itself a reason not to drive, nobody reads to ask whether they may drive to the workshop. {%- endcomment %}
   {%- if group.halt == group.codes %}{% assign lines = 1 %}{% else %}{% assign lines = 2 %}{% endif %}
+  {%- if group.halt and lines == 2 %}
+  <li><strong>{{ group.halt | replace: ' ', comma }}{{ colon }}</strong>{{ t.light[0].text }}</li>
+  {%- endif %}
   {%- for one in t.light limit: lines %}
   <li><strong>{{ one.name }}</strong>{% if lang == 'en' %}&#32;{% endif %}{{ one.text }} <a href="{{ one.url | relative_url }}">{{ one.link }}&nbsp;→</a></li>
   {%- endfor %}
 </ul>
-{%- assign estimate = t.steps | last %}
-<p>{{ estimate.text }} <a href="{{ estimate.url | relative_url }}">{{ estimate.link }}&nbsp;→</a></p>
 {% include trouble-code.html group=group lang=lang h='h2' counter=counter %}
 <h2>{{ t.next }}</h2>
 <ul>

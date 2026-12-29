@@ -14,9 +14,9 @@ WORDS = '_data/trouble_codes.yml'
 FOLDER = 'codes'
 SAYS = {
     'en': {'and': ', ', 'colon': ': ', 'space': ' ', 'title': '{heading}. May I drive, and what to ask', 'more': ' and others',
-           'description': '{numbers}: {noticed} When to stop, what to look at for nothing, usual causes, and what to ask the workshop.'},
+           'description': '{numbers}: {noticed} When not to drive, what to look at for nothing, usual causes, and what to ask the workshop.'},
     'ja': {'and': '・', 'colon': '：', 'space': '', 'title': '{heading}。乗ってよいか、工場で聞くこと', 'more': 'など',
-           'description': '{numbers}。{noticed}止まるべきとき、お金をかけずに見られる所、よくある原因、整備工場で聞くことが分かります。'},
+           'description': '{numbers}。{noticed}運転してはいけないとき、お金をかけずに見られる所、よくある原因、整備工場で聞くことが分かります。'},
 }
 
 
@@ -53,7 +53,8 @@ def pages(groups):
 
 
 def files(root=ROOT):
-    """{path: text} of the pages, and {path: None} for a page that has to go."""
+    """{path: text} of the pages. A page whose group is gone stops the builder: somebody has its address."""
     made = pages(yaml.safe_load((root / WORDS).read_text(encoding='utf-8'))['groups'])
     left = {path.relative_to(root).as_posix() for path in (root / FOLDER).glob('*.md')} - set(made)
-    return {**dict.fromkeys(sorted(left)), **made}
+    assert not left, f"{', '.join(sorted(left))}: people and search engines have this address, so keep the id of the group"
+    return made

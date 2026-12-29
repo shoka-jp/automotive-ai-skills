@@ -81,7 +81,7 @@ those of the typed codes up. The page that reads a car takes them from here, too
       {%- capture counter %}{% if lang == 'ja' %}{{ page.langs.en }}{% else %}{{ page.langs.ja }}{% endif %}#{{ group.id }}{% endcapture %}
       {% include trouble-code.html group=group lang=lang h='h3' counter=counter %}
       <p class="small numbers-all">{{ t.shared }} {{ group.codes | replace: '-', '–' | replace: ' ', comma }}</p>
-      <p class="small own-page"><a href="{{ '/codes/' | append: group.id | append: suffix | append: '.html' | relative_url }}">{{ t.own_page }}&nbsp;→</a></p>
+      <p class="small own-page"><a href="{{ '/codes/' | append: group.id | append: suffix | append: '.html' | relative_url }}" aria-label="{{ t.own_page }}{{ colon }}{{ group.name[lang] | escape }}">{{ t.own_page }}&nbsp;→</a></p>
     </details>
     {%- endfor %}
     {%- for other in t.others %}

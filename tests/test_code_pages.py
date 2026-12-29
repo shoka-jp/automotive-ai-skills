@@ -54,15 +54,17 @@ class CodePages(unittest.TestCase):
         with self.assertRaisesRegex(AssertionError, 'catalyst: known'):
             builder.pages([group])
 
-    def test_a_page_whose_group_is_gone_has_to_go(self):
+    def test_the_address_of_a_group_stays(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             (root / '_data').mkdir()
             (root / 'codes').mkdir()
             (root / builder.WORDS).write_text(yaml.safe_dump({'groups': [GROUPS['lean']]}, allow_unicode=True), encoding='utf-8')
             (root / 'codes/old.md').write_text('', encoding='utf-8')
-            files = builder.files(root)
-        self.assertEqual({name: text is None for name, text in files.items()}, {'codes/old.md': True, 'codes/lean.md': False, 'codes/lean.ja.md': False})
+            with self.assertRaisesRegex(AssertionError, 'codes/old.md: people and search engines have this address'):
+                builder.files(root)
+            (root / 'codes/old.md').unlink()
+            self.assertEqual(sorted(builder.files(root)), ['codes/lean.ja.md', 'codes/lean.md'])
 
     def test_the_pages_in_the_repository_are_up_to_date(self):
         for name, text in builder.files().items():

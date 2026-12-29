@@ -75,9 +75,10 @@ try {
         const [[, title, { [t.drive]: drive, [t.next]: next, [t.shared_title]: codes, [t.about]: _, ...rest }]] = await parts(await text(own[i]), 'h2');
         assert.ok(title.endsWith(colon + group.name[lang]), title);
         assert.deepEqual(rest, said_there, own[i]);
-        // Two lines and the way to the questions for an estimate. With a code that is by itself a reason not to drive, the milder line is not there.
-        assert.deepEqual([drive.length, next.length], [group.halt === group.codes ? 2 : 3, t.steps.length], own[i]);
-        assert.equal(drive.some(line => line.startsWith(t.light[1].name)), group.halt !== group.codes, own[i]);
+        // With a code that is by itself a reason not to drive, the milder line is not there. If the group has others, too, a line names the one that is.
+        const halts = expand(group.halt ?? '').filter(Boolean), some = halts.length > 0 && group.halt !== group.codes;
+        assert.deepEqual(drive.map(line => line.split(/[：:]/)[0]), [...(some ? [halts.join(comma)] : []), t.light[0].name.slice(0, -1), ...(group.halt === group.codes ? [] : [t.light[1].name.slice(0, -1)])], own[i]);
+        assert.equal(next.length, t.steps.length, own[i]);
         for (const code of expand(group.codes)) assert.ok(codes[0].includes(code), `${own[i]}: ${code}`);
       }
       assert.ok(await fits(page));
