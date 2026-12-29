@@ -943,6 +943,14 @@ try {
       const [card] = await Promise.all([small.waitForEvent('page'), own.locator('#card a').click()]);
       await card.waitForURL('**/' + brief.card.path);
       await card.close();
+      // A trouble code in the concern leads to what it means, in a tab of its own, and the link goes with the code.
+      const concern = await own.locator('#concern').inputValue();
+      await own.fill('#concern', 'P0171');
+      await own.click('#generate');
+      assert.deepEqual(await links(own.locator('#code-link a')), [[`../tools/trouble-codes${ja ? '.ja' : ''}.html#P0171`, '_blank']]);
+      await own.fill('#concern', concern);
+      await own.click('#generate');
+      assert.equal(await own.locator('#code-link a').count(), 0);
       // 5. The copied, the saved and the printed text, a shared link and the other language.
       assert.deepEqual([await own.locator('#output').inputValue(), await own.locator('#checklist-output').inputValue(), await own.locator('#print-output').textContent()], [brief.question, brief.worksheetText, brief.worksheetText]);
       await own.locator('#keep > summary').click();

@@ -14,6 +14,9 @@ export function expand(codes) {
   });
 }
 
+/** The matches that have none of these characters right before them. A look-behind would do it, but Safari before 16.4 refuses a file that has one. */
+const apart = (text, pattern, before) => [...text.matchAll(pattern)].filter(({ index }) => !before.test(text[index - 1] ?? ''));
+
 /**
  * The codes in what somebody typed or pasted, each one once, in their order. People write p0171, Ｐ０１７１, "P 0171", PO171 with the letter O, P171 or
  * only 0171, leave out the space (P0171P0300), and some readers put the kind of failure behind it (P0171-00, P0171:16). Numbers without a letter count only when no code has one:
@@ -23,14 +26,14 @@ export function expand(codes) {
 export function codesIn(text, { strict = false } = {}) {
   // P0171/0174: the letter stands only before the first one.
   const plain = text.normalize('NFKC').toUpperCase().replace(/([PCBU])([\dO][\dA-FO]{3})((?:\/[\dO][\dA-FO]{3})+)(?![\dA-Z])/g, (_, letter, one, more) => letter + one + more.replaceAll('/', ` ${letter}`)), found = [];
-  if (strict) return [...new Set([...plain.matchAll(/(?<![A-Z\d])(?:[PU][0-3][\dA-F]{3}|[CB][0-3]\d{3})(?![\dA-Z])/g)].map(([code]) => code))];
+  if (strict) return [...new Set(apart(plain, /(?:[PU][0-3][\dA-F]{3}|[CB][0-3]\d{3})(?![\dA-Z])/g, /[A-Z\d]/).map(([code]) => code))];
   const add = (letter, digits) => {
     const code = letter + digits.replaceAll('O', '0').padStart(4, '0');
     if (/\d/.test(digits) && /^[PCBU][0-3][\dA-F]{3}$/.test(code) && !found.includes(code)) found.push(code); // the word "code" has the shape, too
   };
-  for (const [, letter, digits, short] of plain.matchAll(/(?<![A-Z])(?:([PCBU])[ -]?([\dO][\dA-FO]{3})|P[ -]?([1-9][\dA-F]{2}))(?=[PCBU][\dO][\dA-FO]{3}|[^\dA-Z]|$)/g)) add(letter ?? 'P', digits ?? short);
+  for (const [, letter, digits, short] of apart(plain, /(?:([PCBU])[ -]?([\dO][\dA-FO]{3})|P[ -]?([1-9][\dA-F]{2}))(?=[PCBU][\dO][\dA-FO]{3}|[^\dA-Z]|$)/g, /[A-Z]/)) add(letter ?? 'P', digits ?? short);
   if (!found.length && /^[\s\dA-FO,、。・;:/-]+$/.test(plain)) {
-    for (const [digits] of plain.matchAll(/(?<![A-Z\d])(?:[\dO][\dA-FO]{3}|[1-9][\dA-F]{2})(?![\dA-Z])/g)) add('P', digits);
+    for (const [digits] of apart(plain, /(?:[\dO][\dA-FO]{3}|[1-9][\dA-F]{2})(?![\dA-Z])/g, /[A-Z\d]/)) add('P', digits);
   }
   return found;
 }

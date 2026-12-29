@@ -301,7 +301,7 @@ export const messages = {
     'invalid-year': 'Enter a four-digit year from 1900 to 2100, or leave it blank. If you do not know the production year, use the year of first registration, not the model year.',
     // The goal “Explain a symptom”, for the owner of a car. What is dangerous and what to do then has the words of the symptom card (_data/symptom_card.yml) and of
     // docs/car-stopped.md: change them together (tests/brief-symptom.test.js compares them). The other words about the signs come from the page of the car.
-    codes: 'What CODES means, what to look at first and what to ask',
+    codes: 'CODES: what it means, what to look at first and what to ask',
     danger: 'When not to drive',
     dangers: 'Brakes or steering feel wrong, the engine stalls, smoke or a burning smell, a smell of fuel, overheating, flat or damaged tires, a noise or shaking after a tire change, a red warning light, a flashing light, the engine light with shaking or no power',
     'do-not-drive': 'Do not drive, not even to the workshop. Call.',
@@ -576,7 +576,8 @@ export function makeBrief(data, input, options = {}) {
   // It asks with taps what a workshop has to know, better than questions here can. It is made for the counter of a workshop in Japan.
   const card = owner && !abroad ? { label: say.card, path: `tools/symptom-card${ja ? '.ja' : ''}.html` } : null;
   // A trouble code that somebody has written: what it means, what to look at first and what to ask stands on a page of its own.
-  const written = codesIn([...concern, ...history].join('\n'), { strict: true });
+  // A car can have such a name, too: the Chevrolet C1500, the Mazda B2200.
+  const written = codesIn([...concern, ...history].join('\n'), { strict: true }).filter(code => !String(input.vehicle ?? '').toUpperCase().includes(code));
   const codes = written.length ? { label: say.codes.replace('CODES', written.join(ja ? '、' : ', ')), path: `tools/trouble-codes${ja ? '.ja' : ''}.html#${written.join(',')}` } : null;
   // An owner is told to call, also with a car that still goes. So the link says that it has whom to call, and not “Car broke down?”.
   const guideLine = guide ? [`${stop?.whom ?? guide.title}: ${SITE}${guide.path}`] : [];
