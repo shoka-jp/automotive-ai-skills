@@ -76,8 +76,8 @@ class ThePage(unittest.TestCase):
     def test_exhaust_gas_and_a_red_light_once_the_engine_runs(self):
         for text in self.both(RUNS):
             self.assertRegex(text.strip().split('\n')[0], '^[*][*](?:Do not let the engine run in a garage|車庫の中や、雪に埋まったままで)')  # before “do not switch it off”
-        for text, words in zip(self.both(RUNS), (('red battery light', 'do not drive, and call', 'buried in snow', 'Exhaust gas can kill'),
-                                                 ('赤い電池のマーク', '走らないで電話', '雪に埋まった', '排気ガスは、命にかかわります')), strict=True):
+        for text, words in zip(self.both(RUNS), (('red battery light', 'do not drive, and call', 'brake lights come on', 'buried in snow', 'Exhaust gas can kill'),
+                                                 ('赤い電池のマーク', '走らないで電話', 'ブレーキランプがつくか', '雪に埋まった', '排気ガスは、命にかかわります')), strict=True):
             for word in words:
                 self.assertIn(word, text)
 

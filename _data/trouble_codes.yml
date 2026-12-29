@@ -60,7 +60,7 @@ page:
     free: What you can look at yourself, for nothing
     free_note: "Only when parked away from traffic, with the car switched off (on a hybrid, READY must be out) and cold. Keep hands and sleeves away from the fan: it can start by itself."
     away: Do not look for the cause yourself
-    away_note: Do not touch the car. Say on the phone what fits.
+    away_note: Do not open the hood, and do not touch anything orange. Say on the phone what fits.
     causes: Usual causes
     causes_note: What costs little to put right stands first, and what is rare stands last. The order does not show what is most likely.
     wait: If you wait
@@ -152,7 +152,7 @@ page:
     free: お金をかけずに、自分で見られること
     free_note: 安全な駐車場所で、車の電源を切り（ハイブリッド車はREADYも消えたか確かめ）、冷えてから見ます。ファンは急に回ることがあるので、手や袖を近づけないでください。
     away: 自分では調べないでください
-    away_note: 車には触らず、当てはまることを、電話で伝えます。
+    away_note: ボンネットを開けず、オレンジ色の線や部品には触らず、当てはまることを、電話で伝えます。
     causes: よくある原因
     causes_note: お金のかからないものから並べ、まれなものは最後に置きました。多い順ではありません。
     wait: 放っておくと

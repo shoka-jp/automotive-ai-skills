@@ -11,7 +11,7 @@ urgent: true
 
 ## When not to try again
 
-- **On the road:** first [make the place safe](./car-stopped.md).
+- **On the road:** first [get to a safe place](./car-stopped.md).
 - **A smell of fuel, of something burning or of rotten eggs, or smoke:** everybody away from the car. Smoke, fire or leaking fuel: call the fire service ([119](tel:119) in Japan).
 - **It stood in water or was in an accident:** do not try again. [Whom to call in Japan](./car-stopped.md#whom-to-call). A hybrid or an electric car can catch fire later: do not charge or move it, and call from a distance.
 - **It stalled while driving, a red warning light or a rattle made you stop, or it got the wrong fuel:** do not try again, and call.
@@ -44,7 +44,7 @@ urgent: true
 
 > **バッテリーが上がったようです。エンジンがかかりません。ジャンプスタートをお願いします。**<br>*Batterī ga agatta yō desu. Enjin ga kakarimasen. Janpu sutāto o onegai shimasu.*<br>I think my battery is dead. The engine does not start. I need a jump start.
 
-Is it a hybrid? Say so: 「ハイブリッド車です。」 *Haiburiddo-sha desu.* At home or in a parking lot there is no hurry. Do not call the first advert that a search shows ([what to ask before anybody sets out](./car-stopped.md#four-questions-before-anybody-sets-out)).
+Is it a hybrid or an electric car? Say so: 「ハイブリッド車です。」 *Haiburiddo-sha desu.* 「電気自動車です。」 *Denki jidōsha desu.* At home or in a parking lot there is no hurry. Do not call the first advert that a search shows ([what to ask before anybody sets out](./car-stopped.md#four-questions-before-anybody-sets-out)).
 
 **With jump leads and another car, look at a picture and keep to the order.** A mistake can make sparks or ruin the electronics of the car. The order stands in the owner's manual (in Japanese under バッテリーがあがったとき) and, in Japanese, on [a page of JAF](https://jaf.or.jp/common/kuruma-qa/category-trouble/subcategory-support/faq267). Where to connect is different on each car, so the manual goes first.
 
@@ -60,7 +60,7 @@ If you connect them:
 - Both cars in P or neutral, with the parking brake on. Nobody stands between them.
 - No cigarettes, no flames, and keep your face away. A battery gives off a gas that burns easily.
 - The ends of the leads must not touch each other.
-- The last end of the black lead goes to metal on the engine of the same car, away from the dead battery, and not to its −.
+- The last end of the black lead goes to the car with the dead battery, but not to its −: take metal on the engine of the same car, away from the battery.
 - Take the leads off in the reverse order.
 
 ## Once it runs
@@ -68,7 +68,7 @@ If you connect them:
 **Do not let the engine run in a garage or while the car is buried in snow.** Exhaust gas can kill.
 
 1. **If the red battery light stays on, or any other red light once the parking brake is off, do not drive, and call.** The car can stop while you drive.
-2. **Was it only the pedal, the key or the steering? Then you need no workshop.** Replace the battery of the key soon.
+2. **Was it only the pedal, the key or the steering? Then you need no workshop.** Replace the battery of the key soon. If pressing the brake harder was what helped, have somebody look before you drive whether the brake lights come on. If they do not, do not drive, and call.
 3. **After a jump start, or if the engine turned slowly and weakly, do not switch it off. Drive to a workshop or a dealer, and have the battery and the alternator tested.** Once it is off, it may not start again. If they are closed, go home, or where it does not matter if the car does not start.
 4. Tell them: a light left on, the last drive, the age of the battery, a dash cam added later.
 
