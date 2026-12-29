@@ -44,9 +44,6 @@ comes into a place that it knows. {%- endcomment %}
       {%- if step.hint %}
       <p id="hint-{{ step.id }}" class="small">{{ step.hint[lang] }}</p>
       {%- endif %}
-      {%- if step.help %}
-      <p class="small help"><a href="{{ step.help.url | append: suffix | append: '.html' | relative_url }}">{{ step.help[lang] }}&nbsp;→</a></p>
-      {%- endif %}
       {%- for part in step.parts %}
       {%- capture needs %}{% for id in part.needs %}[value={{ id }}]:checked{% unless forloop.last %}, {% endunless %}{% endfor %}{% endcapture %}
       {%- if part.name %}
@@ -55,6 +52,9 @@ comes into a place that it knows. {%- endcomment %}
       <div class="answers{% if part.short %} short{% elsif part.wide %} wide{% endif %}">
         {%- for option in part.options %}
         <label><input type="{% if part.one %}radio{% else %}checkbox{% endif %}" name="{{ part.id }}" value="{{ option.id }}"{% if option.alone %} data-alone{% endif %}><span>{% if option.color %}<i class="{{ option.color }}"></i>{% endif %}{{ option[lang] | replace: 'スタート', '<wbr>スタート' }}</span></label>
+        {%- if option.help %}
+        <a class="help" href="{{ option.help.url | append: suffix | append: '.html' | relative_url }}">{{ option.help[lang] }}&nbsp;→</a>
+        {%- endif %}
         {%- endfor %}
       </div>
       {%- if part.name %}</fieldset>{% endif %}
