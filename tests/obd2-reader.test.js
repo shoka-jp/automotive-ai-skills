@@ -442,11 +442,12 @@ test('before an inspection: how many self-tests are open, the official limits wi
     assert.match(text, lang === 'en' ? /If the light is off, some days of normal driving/ : /警告灯が消えていれば、ふだんの運転を数日続ける/, 'nobody is told to drive with the light on');
     assert.match(text, lang === 'en' ? /Do not clear codes before the check\.$/ : /コードだけを消さないでください。$/);
   }
-  // 40 CFR 85.2222(c)(2), and the table of California's Bureau of Automotive Repair (newsletter of 2025-10-15, page changed 2025-12-02).
+  // 40 CFR 85.2222(c)(2), and the standards of California's Bureau of Automotive Repair (newsletter of 2025-10-15, page changed 2025-12-02, and its OBD Test Reference).
   const [epa, california] = words.en.soon_lines;
   assert.match(epa.text, /model years 1996 to 2000 may have up to two unfinished self-tests, 2001 and newer up to one\.$/);
   assert.match(epa.url, /\/40\/85\.2222$/);
-  assert.match(california.text, /Gasoline, 1996 to 1999: any one .*2000 and newer: only the one of the evaporative system \(EVAP\)\. Diesel, 1998 to 2006: none; 2007 and newer: only those of the particulate filter and the NMHC catalyst\./);
+  assert.match(california.text, /Gasoline, 1996 to 1999: any one .*2000 and newer: only the one of the evaporative system \(EVAP\)\. Diesel, 1998 to 2006: none; 2007 and newer: only those of the particulate filter and the NMHC catalyst\. A permanent code fails a car of 2010 or newer, unless it has done 15 warm-ups and 200 miles since the codes were cleared\./);
+  assert.match(words.ja.soon_lines[1].text, /1つも終わっていない車も、不合格です。/, 'the ministry counts it so: mlit.go.jp/jidosha/content/002008190.pdf, 2026-06-24');
   assert.match(california.url, /^https:\/\/www\.bar\.ca\.gov\//);
 });
 test('a light that is on in a real car: call before the next drive, in the words of the page about codes; emergency numbers of other countries come first in English', () => {

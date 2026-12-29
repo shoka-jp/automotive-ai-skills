@@ -163,9 +163,9 @@ en:
   - text: "With the check-engine light on, a car fails. In states that follow the rule of the EPA, model years 1996 to 2000 may have up to two unfinished self-tests, 2001 and newer up to one."
     link: The rule (40 CFR 85.2222)
     url: https://www.law.cornell.edu/cfr/text/40/85.2222
-  - text: "California has limits of its own. Gasoline, 1996 to 1999: any one may be unfinished; 2000 and newer: only the one of the evaporative system (EVAP). Diesel, 1998 to 2006: none; 2007 and newer: only those of the particulate filter and the NMHC catalyst. Stricter limits can come for some cars."
-    link: The table of its Bureau of Automotive Repair
-    url: https://www.bar.ca.gov/arsc/newsletters/newsletter/fall-2025/new-obd-readiness-monitor-regulations-explained
+  - text: "California has limits of its own. Gasoline, 1996 to 1999: any one may be unfinished; 2000 and newer: only the one of the evaporative system (EVAP). Diesel, 1998 to 2006: none; 2007 and newer: only those of the particulate filter and the NMHC catalyst. A permanent code fails a car of 2010 or newer, unless it has done 15 warm-ups and 200 miles since the codes were cleared. Stricter limits can come for some cars."
+    link: The standards of its Bureau of Automotive Repair
+    url: https://www.bar.ca.gov/obd-test-reference
   - text: "A new battery, a repair or cleared codes start all self-tests again. If the light is off, some days of normal driving, in the city and on the highway, usually finish them. Then read the car once more. Do not clear codes before the check."
   soon_note: Each state has its own rules, and this page cannot tell you whether your car will pass.
   light_now: "The engine light is on: before the next drive, call your dealer or a workshop, and ask whether you may drive it there. If they are closed, call a road service, such as that of your car insurance. If it flashes, or the engine shakes or is weak, do not drive, and call."
@@ -466,7 +466,7 @@ ja:
   - text: エンジン警告灯がついたままの車は、車検に通りません。
     link: 車検の前に、自分で確かめられる所
     url: /docs/ja/shaken-checklist.html
-  - text: 車検証の備考に「OBD検査対象」とある車は、決められた故障コードも調べられます。いつも点検に出している整備工場に、車検の数週間前に確かめてもらえるか、聞いてください。
+  - text: 車検証の備考に「OBD検査対象」とある車は、決められた故障コードも調べられます。車が自分でする検査が1つも終わっていない車も、不合格です。いつも点検に出している整備工場に、車検の数週間前に確かめてもらえるか、聞いてください。
     link: OBD検査の対象かを確かめる
     url: /docs/ja/shaken-checklist.html#obd検査対象の車だけ
   - text: バッテリーの交換、修理、コードの消去のあとは、車が自分でする検査がやり直しになります。警告灯が消えていれば、ふだんの運転を数日続けるうちに、たいてい終わります。そのあと、もう一度読み取ってください。車検の前に、コードだけを消さないでください。
