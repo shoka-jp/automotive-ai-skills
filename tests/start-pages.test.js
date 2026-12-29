@@ -45,8 +45,8 @@ test('above the list stand only what this is for, the danger line and the two bu
 });
 test('readers outside Japan are told what works for them, and only pages that do are named', () => {
   const [outside] = read('README.md').split('\n').filter(text => text.startsWith('**Outside Japan?**')), card = /<p><strong>Outside Japan\?<\/strong>(.*?)<\/p>/.exec(section)[1];
-  const links = [...outside.matchAll(/\]\((\S+?)\)/g)].map(([, href]) => place(href).split('?')[0]), onSite = [...card.matchAll(/href="([^"]+)"/g)].map(([, href]) => place(href.replace(/(\}\})(.*)$/, '$1')).split('?')[0]);
-  assert.deepEqual(links, ['tools/trouble-codes', 'tools/obd2-reader', 'tools/vehicle-brief', 'skills']);
+  const links = [...outside.matchAll(/\]\((\S+?)\)/g)].map(([, href]) => place(href).split('?')[0]), onSite = [...card.matchAll(/href="([^"]+)"/g)].map(([, href]) => place(href.replace(/(\}\})\?.*$/, '$1').replace(/^(.*\}\})(#.*)$/, (_, page, part) => `${file(page)}${part}`)).split('?')[0]);
+  assert.deepEqual(links, ['tools/trouble-codes#where', 'tools/trouble-codes', 'tools/obd2-reader', 'tools/vehicle-brief', 'skills']);
   assert.deepEqual(onSite, links);
   const plain = text => text.split(/<[^>]*>|\]\([^)]*\)|[[*]/).join('').replace('Outside Japan?', '').trim();
   assert.equal(plain(card), plain(outside));
@@ -65,9 +65,9 @@ test('whoever must stop finds it in the first line, by the word "red"; no other 
     for (const { title, below } of others) assert.doesNotMatch(title + below, /\bred\b|flashing|smoke|赤|点滅|煙/i, title);
   }
   // The page behind it says so, too, and its first line leads there: it begins with the expressway.
-  for (const [path, jump] of [['docs/car-stopped.md', /\n\[Traffic passes me\].* · \[Red light\]\(#[^)]*red-warning-light\) · /], ['docs/car-stopped.ja.md', /\n\[道路で止まった\].* · \[赤い警告灯\]\(#[^)]*赤い警告灯\) · /]]) assert.match(read(path), jump);
-  assert.match(read('docs/car-stopped.md'), /\n- \*\*A red warning light stays on, any warning light flashes, the engine light is on and the engine shakes or is weak, or the brakes or steering feel wrong:\*\* stop in a safe place/);
-  assert.match(read('docs/car-stopped.ja.md'), /\n- \*\*赤い警告灯が消えない、警告灯が点滅する、エンジンの警告灯がついてふるえる・力が出ない、ブレーキやハンドルがおかしい：\*\* 動くうちに安全な場所に止め/);
+  for (const [path, jump] of [['docs/car-stopped.md', /\n\[Traffic passes me\].* · \[Red light\]\(#a-red-warning-light\) · \[Orange light\]\(#an-orange-warning-light\) · /], ['docs/car-stopped.ja.md', /\n\[道路で止まった\].* · \[赤い警告灯\]\(#赤い警告灯\) · \[オレンジの警告灯\]\(#オレンジの警告灯\) · /]]) assert.match(read(path), jump);
+  assert.match(read('docs/car-stopped.md'), /\n\d\. \*\*A red warning light stays on, any warning light flashes, the engine light is on and the engine shakes or is weak, or the brakes or steering feel wrong:\*\* do not drive on/);
+  assert.match(read('docs/car-stopped.ja.md'), /\n\d\. \*\*赤い警告灯が消えない、警告灯が点滅する、エンジンの警告灯がついてふるえる・力が出ない、ブレーキやハンドルがおかしい：\*\* 工場までも運転しないで/);
 });
 test('the line for a used car opens the checklist for buyers, and the older sample page is not offered to search engines', () => {
   for (const list of [en, landing, ja]) assert.equal(list.filter(({ href }) => /vehicle-brief(?:\.ja)?\.html.*\?task=buy$/.test(href)).length, 1);

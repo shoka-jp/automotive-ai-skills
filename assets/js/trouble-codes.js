@@ -3,7 +3,7 @@
  * and puts them back into the list for the next question. Nothing is sent. The codes stand behind the # of the address, which stays in the
  * browser, so that somebody can send the page to the family with the code in it.
  */
-const { codesIn, explain, fit, questionFor } = await import(`./trouble-codes-core.js${new URL(import.meta.url).search}`);
+const { codesIn, expand, explain, fit, questionFor } = await import(`./trouble-codes-core.js${new URL(import.meta.url).search}`);
 const $ = id => document.getElementById(id), t = JSON.parse($('words').textContent);
 const all = [...document.querySelectorAll('details.code')], groups = all.filter(({ dataset }) => dataset.codes).map(({ id, dataset }) => ({ id, codes: dataset.codes, rank: Number(dataset.rank) }));
 const field = $('code'), names = new Map(all.flatMap(card => [...card.querySelectorAll('.numbers, [data-each] strong')]).map(node => [node, node.textContent])), places = new Map(all.map((card, i) => [card, all[i + 1]])), hidden = all.filter(card => card.hidden);
@@ -15,7 +15,7 @@ function reset() {
     $('all').insertBefore(card, places.get(card) ?? null);
     card.open = false;
     card.hidden = hidden.includes(card);
-    for (const line of card.querySelectorAll('.each, [data-each]')) line.hidden = false;
+    for (const line of card.querySelectorAll('.each, [data-each], .first')) line.hidden = false;
   }
   for (const [node, text] of names) node.textContent = text;
 }
@@ -32,9 +32,16 @@ function show(codes) {
     fit(card, own, t.comma);
     return card;
   }));
+  // When to stop with this very code stands above everything else, and not a screen further down in its card. With several codes it is that of the most urgent one.
+  const urgent = $('cards').querySelector('.first');
+  $('stop-first').replaceChildren(...(urgent ? [urgent.cloneNode(true)] : []));
+  if (urgent) urgent.hidden = true;
+  // Some codes are by themselves a reason not to drive. Then nobody reads below it to ask whether they may drive to the workshop.
+  $('only-orange').hidden = found.some(({ id, codes: own }) => { const { halt } = $(id).dataset; return halt && own.some(code => expand(halt).includes(code)); });
   $('found').hidden = !found.length;
-  $('found-title').textContent = codes.join(t.comma);
-  for (const link of document.querySelectorAll('.doc-langs a')) link.hash = codes.join(','); // the Japanese page is the one for the counter
+  const [only, ...others] = $('cards').children;
+  $('found-title').textContent = codes.join(t.comma) + (only && !others.length ? t.colon + only.querySelector('summary strong').textContent : ''); // the answer first; the names of several stand on their cards
+  for (const link of document.querySelectorAll('.doc-langs a, #next a[href*="symptom-card"]')) link.hash = codes.join(','); // the Japanese page is the one for the counter, and the card has a field for the codes
   $('question').hidden = true;
   $('ai-said').textContent = '';
   $('said').textContent = !found.length ? '' : found.length === 1 ? t.shown_one : t.shown_many.replace('NUMBER', found.length);

@@ -45,13 +45,16 @@ details.code > :last-child { margin-bottom: 0.9rem; }
 details.code p { margin-top: 0.25rem; }
 details.code ul { margin-top: 0.25rem; padding-left: 1.2rem; }
 details.code li { margin-top: 0.2rem; }
-details.code .first { margin: 0.8rem 0.9rem 0; padding: 0.6rem 0.8rem; border-left: 4px solid var(--orange); background: var(--caution-b); color: var(--ink); }
+#stop-first .first { margin: 0.6rem 0 0; }
+details.code .first { margin: 0.8rem 0.9rem 0; }
+:is(details.code, #stop-first) .first { padding: 0.6rem 0.8rem; border-left: 4px solid var(--orange); background: var(--caution-b); color: var(--ink); }
 details.code .only { margin-top: 0.7rem; font-weight: 600; color: var(--ink); }
 details.code .numbers-all { margin-top: 0.9rem; color: var(--grease); overflow-wrap: anywhere; }
 
-:is(#next, #where) ul { margin: 0.4rem 0 0; padding-left: 1.2rem; }
-:is(#next, #where) li { margin-top: 0.4rem; }
-#next a, #where a, .stop a { display: inline-block; padding: 0.25rem 0; }
+.doc #drive { margin: 0.6rem 0 0; font: 700 1rem/1.45 var(--body); letter-spacing: 0; text-transform: none; color: var(--ink); }
+:is(#found > ul, #next ul, #where ul) { margin: 0.4rem 0 0; padding-left: 1.2rem; }
+:is(#found > ul, #next, #where) li { margin-top: 0.4rem; }
+:is(#found > ul, #found > p, #next, #where, .stop) a { display: inline-block; padding: 0.25rem 0; }
 .codes .go { display: grid; justify-items: start; gap: 0.4rem; margin-top: 1rem; }
 .codes textarea { width: 100%; margin-top: 0.6rem; padding: 0.6rem; border: 1px solid var(--grease); background: var(--paper-raised); color: var(--ink); font: 0.875rem/1.5 var(--body); }
 

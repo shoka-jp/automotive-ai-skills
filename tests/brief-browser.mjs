@@ -1139,7 +1139,9 @@ try {
     }
     // Whose car does not go on right now finds the way there, too.
     const now = await page.locator('main p > a[href*="car-stopped"], .hero .now a').all();
-    assert.equal(now.length, start ? 1 : 2, start);
+    assert.equal(now.length, 2, start);
+    // A red light first, straight to what to do. The landing page has both languages and no room for it; there the page behind it says it in its first line.
+    if (start) assert.ok(decodeURI(await now[0].getAttribute('href')).endsWith(start === 'README.ja.html' ? '#赤い警告灯' : '#a-red-warning-light'), start);
     for (const line of now) {
       const { y, height } = await line.boundingBox();
       assert.ok(y + height <= 844, `${start || 'index.html'}: ${await line.textContent()} ends at ${y + height} px, below the first phone screen`);
@@ -1412,6 +1414,12 @@ try {
       }
       await help.setViewportSize({ width: 360, height: 640 });
       await help.screenshot({ path: `browser-artifacts/car-stopped${suffix}-360.png` });
+      // For the glove box: both sides of one sheet, in letters for a dark car, and with the sentences for the phone.
+      await help.emulateMedia({ media: 'print' });
+      const margin = '10mm', paper = await help.pdf({ format: 'A4', margin: { top: margin, right: margin, bottom: margin, left: margin } });
+      assert.equal(paper.toString('latin1').match(/\/Type \/Page\b/g)?.length, 2, `car-stopped${suffix}: pages of paper`);
+      assert.ok(await help.locator('main li').first().evaluate(node => parseFloat(getComputedStyle(node).fontSize) * 0.75) >= 9.5, `car-stopped${suffix}: letters of 9.5 points`);
+      await help.emulateMedia({ media: 'screen' });
     }
   } finally { await roadside.close(); }
   // The questions to show at a counter: nothing sticks out on a small phone, and on paper each page is one sheet.

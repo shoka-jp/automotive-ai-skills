@@ -76,7 +76,16 @@ try {
       assert.deepEqual(await cards(page), [['P0300', true, ['P0300']], [`P0420${comma}P0430`, true, ['P0430']]]);
       assert.equal(await page.evaluate(() => document.activeElement.id), 'found-title', 'the reading position is at the answer');
       assert.ok((await page.locator('#found-title').boundingBox()).y < 200, 'and so is the screen');
-      assert.equal(await page.locator('#cards .first').first().isVisible(), true, 'the danger is in sight');
+      // When to stop with the most urgent of these codes stands right below the heading, once, and not a screen further down in its card.
+      const urgent = await page.locator('#stop-first .first').boundingBox();
+      assert.ok(urgent.y < 260 && urgent.y + urgent.height <= 640, `the danger is in sight: ${urgent.y} px`);
+      assert.deepEqual([await page.locator('#stop-first .first').textContent(), await page.locator('#misfire .first').isVisible()], [`${t.stop_now}${colon}${words.groups.find(({ id }) => id === 'misfire').stop[lang]}`, false]);
+      // May I drive? That stands above every explanation, in the words of the list for a light without a code. The way to the card takes the codes along.
+      const drive = await page.locator('#found > ul > li').evaluateAll(list => list.map(node => node.textContent.trim())), without = await page.locator('#where li').evaluateAll(list => list.map(node => node.textContent.trim()));
+      assert.deepEqual([drive.length, drive, await page.locator('#found > ul').isVisible()], [2, without.slice(0, 2), true]);
+      for (const [i, line] of without.entries()) assert.ok(line.startsWith(`${t.light[i].name}${lang === 'en' ? ' ' : ''}${t.light[i].text}`), line); // Liquid prints no block that holds only a space
+      assert.equal(await page.locator('#found-title').textContent(), `P0420${comma}P0430${comma}P0300`, 'the names of several stand on their cards');
+      assert.equal(new URL(await page.locator('#next a[href*="symptom-card"]').evaluate(link => link.href)).hash, '#P0420,P0430,P0300');
       assert.match(await page.locator('#said').textContent(), /2/);
       assert.equal(page.url(), `${address(lang)}#P0420,P0430,P0300`);
       // Somebody who reads English at a counter in Japan shows the same questions in Japanese, and the other way round.
@@ -97,9 +106,15 @@ try {
       await page.locator('#ai').tap();
       await page.locator('#question').waitFor({ state: 'visible' });
       assert.equal(await page.locator('#question').inputValue(), question);
+      // With a code that is by itself a reason not to drive, nobody reads to ask whether they may drive to the workshop; with its neighbor they do.
+      for (const [code, milder] of [['P0217', false], ['P0171', true], ['P0171 P0524', false], ['P0520', true]]) {
+        await look(page, code);
+        assert.equal(await page.locator('#only-orange').isVisible(), milder, code);
+      }
       // Codes that nobody can explain here say so, and no other card is left from before.
       await look(page, 'P1171');
       assert.deepEqual((await cards(page)).map(([code]) => code), ['P1171']);
+      assert.equal(await page.locator('#found-title').textContent(), `P1171${colon}${t.others.maker.name}`, 'the answer to “what does it mean?” is the first thing there');
       assert.equal(await page.locator('#cards > details').getAttribute('id'), 'maker');
       await page.locator('#ai').tap();
       await page.locator('#question').waitFor({ state: 'visible' });
@@ -109,6 +124,7 @@ try {
       // No code: a sentence, nothing else, and the list is as it was at the beginning.
       for (const wrong of ['2019年', '']) {
         await look(page, wrong);
+        assert.equal(new URL(await page.locator('#next a[href*="symptom-card"]').evaluate(link => link.href)).hash, '', 'and no code goes along');
         assert.equal(await page.locator('#found').isVisible(), false);
         assert.ok((await page.locator('#said').textContent()).includes('P0420'));
         assert.deepEqual(await list(page), before);
@@ -121,8 +137,9 @@ try {
       }
       // Somebody has no code, only the light: one tap leads to what to do, and from there to whom to call.
       await page.locator('.only-light').tap();
-      assert.ok((await page.locator('#where').boundingBox()).y < 640 && await page.locator('#where li').count() === 3);
-      assert.equal(await page.locator('#where li a').getAttribute('href'), await page.locator('.stop a').getAttribute('href'));
+      assert.ok((await page.locator('#where').boundingBox()).y < 640 && await page.locator('#where li').count() === 4);
+      assert.equal(await page.locator('#where li a').first().getAttribute('href'), await page.locator('.stop a').getAttribute('href'), 'danger first, and whom to call');
+      assert.match(decodeURI(await page.locator('#where li a').nth(1).getAttribute('href')), lang === 'ja' ? /car-stopped\.ja\.html#オレンジの警告灯$/ : /car-stopped\.html#an-orange-warning-light$/);
       // On paper: the answer, not the field and not the whole list.
       await page.emulateMedia({ media: 'print' });
       assert.deepEqual([await page.locator('#cards').isVisible(), await page.locator('#all').isVisible(), await page.locator('#look').isVisible(), await page.locator('.stop').isVisible()], [true, false, false, true]);

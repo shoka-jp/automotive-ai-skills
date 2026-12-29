@@ -4,7 +4,7 @@
 
 A warning light, a trouble code, an estimate, a used car: see what to check and what to ask before you pay. You also get a question to paste into ChatGPT, Claude or another AI. **Free, no account.**
 
-**Car broke down in Japan, or a red warning light?** [Whom to call](./docs/car-stopped.md)
+**A red warning light?** [What to do now](./docs/car-stopped.md#a-red-warning-light)<br>**Broke down in Japan?** [Whom to call](./docs/car-stopped.md)
 
 <div class="cta-row">
 <a class="btn btn-primary" href="https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html">Make a checklist&nbsp;→</a>
@@ -26,7 +26,7 @@ A warning light, a trouble code, an estimate, a used car: see what to check and 
 - [**I am about to sign for a car, or to sell mine to a dealer**](./docs/before-you-sign.md)<br>What to get in writing first, and whom to call if there is trouble afterwards.
 - [**I want to ask an AI**](#skills)<br>20 skills to paste into ChatGPT, Claude or another AI.
 
-**Outside Japan?** The [trouble codes](https://shoka-jp.github.io/automotive-ai-skills/tools/trouble-codes.html), [reading your own car](https://shoka-jp.github.io/automotive-ai-skills/tools/obd2-reader.html), the [checklist for a used car](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html?task=buy) and the [skills](#skills) work for cars everywhere. The recalls here are those of cars sold in Japan.
+**Outside Japan?** A smog check soon? [What has to be finished before it](https://shoka-jp.github.io/automotive-ai-skills/tools/trouble-codes.html#where). The [trouble codes](https://shoka-jp.github.io/automotive-ai-skills/tools/trouble-codes.html), [reading your own car](https://shoka-jp.github.io/automotive-ai-skills/tools/obd2-reader.html), the [checklist for a used car](https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html?task=buy) and the [skills](#skills) work for cars everywhere. The recalls here are those of cars sold in Japan.
 
 This is also an open-source collection of **AI skills for automotive diagnostics, maintenance, repair, customization, and vehicle ownership** — for beginners and experienced mechanics alike. [Choose one of the 20 skills](#skills) or [install them](#installation) in Claude, Codex, Cursor, Copilot or Gemini CLI.
 

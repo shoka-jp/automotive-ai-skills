@@ -4,7 +4,8 @@
  * advice but the one to call. A question without an answer is "not filled in", and "not known" is only what the owner does not know: a
  * mechanic asks once more about the first and not about the second. The tests are in tests/symptom-card.test.js.
  */
-import { codesIn } from './trouble-codes-core.js';
+import { codesIn, expand } from './trouble-codes-core.js';
+export { codesIn }; // for the page, which gets codes in its address
 
 const ORDER = ['car', 'strange', 'since', 'often', 'when', 'light', 'work', 'ask'];
 const LANGS = ['ja', 'en'];
@@ -83,7 +84,9 @@ export function makeCard(words, { picked = {}, typed = {}, car = null, day = '' 
   const tells = option => option.words?.some(says) || option.both?.every(list => list.some(says));
   const options = asked.flatMap(step => step.parts.flatMap(part => part.options));
   const beside = answer => has(...answer.split(' ')), alone = options.filter(option => option.danger && (all.includes(option) || tells(option)));
-  const dangers = alone.length ? alone : words.together.filter(pair => (pair.all.every(beside) && pair.any.some(beside)) || tells(pair)); // one reason less on a small screen
+  // Some codes are by themselves a reason not to drive. What was done to the car (own.work) can be long ago, so a code there is none.
+  const now = [...new Set([...ownCodes, ...codesIn([own.strange, own.ask, own.guess].join(' '), { strict: true })])], halts = now.filter(code => expand(words.halt).includes(code)), byCode = halts.length ? [{ danger: both(lang => `${words.card.codes[lang]} ${halts.join(lang === 'ja' ? '、' : ', ')}`) }] : [];
+  const dangers = alone.length ? [...alone, ...byCode] : [...byCode, ...words.together.filter(pair => (pair.all.every(beside) && pair.any.some(beside)) || tells(pair))]; // one reason less on a small screen
   return {
     danger: dangers.length ? both(lang => brackets(lang, words.card.danger[lang], [...new Set(dangers.map(answer => answer.danger[lang]))].join(lang === 'ja' ? '、' : ', '))) : null,
     now: dangers.some(answer => answer.now),

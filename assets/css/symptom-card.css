@@ -92,7 +92,8 @@ html { overflow-anchor: none; } /* the script keeps the tapped answer in its pla
 :root:lang(en) #card dt { line-height: 1.56; }
 :root:lang(en) #card .made { padding: 0.2rem 0.75rem; line-height: 1.4; }
 #recall, #code-means { font-weight: 600; }
-:is(#recall, #code-means) a { display: inline-block; padding: 0.6rem 0; }
+:is(#recall, #code-means, #ring, #ring-here) a { display: inline-block; padding: 0.6rem 0; }
+#by-phone a { display: inline-block; padding: 0.75rem 0; }
 .actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(6rem, 100%), 1fr)); gap: 0.6rem; }
 .symptom .actions .btn { padding: 0.7rem 0.4rem; }
 .actions #ai { grid-column: 1 / -1; } /* its name is long, and a row is as high as its highest button */

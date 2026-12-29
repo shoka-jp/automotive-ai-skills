@@ -39,6 +39,17 @@ those of the typed codes up. The page that reads a car takes them from here, too
 
   <section id="found" aria-labelledby="found-title" hidden>
     <h2 id="found-title" tabindex="-1"></h2>
+    {%- comment -%} The danger of the most urgent code, from its card. Then what counts for every code: a code alone does not say whether one may
+    drive, and not every explanation has a danger of its own. {%- endcomment %}
+    <div id="stop-first"></div>
+    <h3 id="drive">{{ t.drive }}</h3>
+    <ul aria-labelledby="drive">
+      {%- for one in t.light limit: 2 %}
+      <li{% if forloop.last %} id="only-orange"{% endif %}><strong>{{ one.name }}</strong>{% if lang == 'en' %}&#32;{% endif %}{{ one.text }} <a href="{{ one.url | relative_url }}">{{ one.link }}&nbsp;→</a></li>
+      {%- endfor %}
+    </ul>
+    {%- assign estimate = t.steps | last %}
+    <p>{{ estimate.text }} <a href="{{ estimate.url | relative_url }}">{{ estimate.link }}&nbsp;→</a></p>
     <p class="small">{{ t.names_test }}</p>
     <div id="cards"></div>
     <p class="go"><button id="ai" class="btn" type="button">{{ t.ai }}</button> <span class="small">{{ t.ai_note }}</span></p>
@@ -59,7 +70,7 @@ those of the typed codes up. The page that reads a car takes them from here, too
     <h2 id="all-title">{{ t.list }}</h2>
     <p class="small">{{ t.list_note }} {{ t.names_test }}</p>
     {%- for group in words.groups %}{% assign codes = group.codes | split: ' ' %}
-    <details class="code" id="{{ group.id }}" data-codes="{{ group.codes }}" data-rank="{{ group.rank }}">
+    <details class="code" id="{{ group.id }}" data-codes="{{ group.codes }}" data-rank="{{ group.rank }}"{% if group.halt %} data-halt="{{ group.halt }}"{% endif %}>
       <summary><span class="numbers">{% for one in codes limit: 2 %}{{ one | replace: '-', '–' }}{% unless forloop.last %}{{ comma }}{% endunless %}{% endfor %}{% if codes.size > 2 %} …{% endif %}</span> <strong>{{ group.name[lang] }}</strong></summary>
       {%- if group.only %}
       <p class="only">{{ t.only[group.only] }}</p>
@@ -107,7 +118,7 @@ those of the typed codes up. The page that reads a car takes them from here, too
     <h2 id="where-title">{{ t.where }}</h2>
     <ul>
       {%- for one in t.light %}
-      <li><strong>{{ one.name }}</strong>{% if lang == 'en' %} {% endif %}{{ one.text }}{% if forloop.index == 2 %} <a href="{{ whom | relative_url }}">{{ t.whom }}&nbsp;→</a>{% endif %}</li>
+      <li><strong>{{ one.name }}</strong>{% if lang == 'en' %}&#32;{% endif %}{{ one.text }}{% if one.url %} <a href="{{ one.url | relative_url }}">{{ one.link }}&nbsp;→</a>{% endif %}</li>
       {%- endfor %}
     </ul>
     <p>{{ t.where_text }} <a href="{{ '/tools/obd2-reader' | append: suffix | append: '.html' | relative_url }}">{{ t.where_link }}&nbsp;→</a></p>
@@ -127,7 +138,7 @@ those of the typed codes up. The page that reads a car takes them from here, too
     <a href="https://github.com/shoka-jp/automotive-ai-skills">github.com/shoka-jp/automotive-ai-skills</a>
   </div>
 </footer>
-<script type="application/json" id="words">{"shown_one": {{ t.shown_one | jsonify }}, "shown_many": {{ t.shown_many | jsonify }}, "not_a_code": {{ t.not_a_code | jsonify }}, "empty": {{ t.empty | jsonify }}, "copied": {{ t.copied | jsonify }}, "not_copied": {{ t.not_copied | jsonify }}, "question": {{ t.question | jsonify }}, "comma": {{ comma | jsonify }}}</script>
+<script type="application/json" id="words">{"shown_one": {{ t.shown_one | jsonify }}, "shown_many": {{ t.shown_many | jsonify }}, "not_a_code": {{ t.not_a_code | jsonify }}, "empty": {{ t.empty | jsonify }}, "copied": {{ t.copied | jsonify }}, "not_copied": {{ t.not_copied | jsonify }}, "question": {{ t.question | jsonify }}, "comma": {{ comma | jsonify }}, "colon": {{ colon | jsonify }}}</script>
 <script type="module" src="{{ '/assets/js/trouble-codes.js' | relative_url }}{{ version }}"></script>
 </body>
 </html>

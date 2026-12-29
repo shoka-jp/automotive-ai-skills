@@ -7,6 +7,8 @@
 #            The groups stand in the order of their numbers, because the page lists them so
 #   rank     with several codes at once, the smallest number is shown first: what is dangerous, then what can be the cause of the others.
 #            Codes without a group have 90, those of brakes and steering (chassis) 15: see explain in the script
+#   halt     (optional) codes of the group that are by themselves a reason not to drive: with one of them, nobody reads “only the orange light: ask
+#            whether you may drive it there”. stop says so in words, and the symptom card warns (halt in _data/symptom_card.yml)
 #   only     diesel or hybrid, when no other car has it
 #   name     what the car found, not a broken part, in the words of an owner; the word of the workshop in brackets
 #   stop     (optional) when this code can go with a danger. It stands first, and says to stop, to switch off and to call
@@ -49,7 +51,7 @@ page:
     shown_many: NUMBER explanations are shown below, the most urgent first. Codes that this page cannot explain stand last, but they may be urgent, too. One fault can bring up several codes.
     not_a_code: That is not a trouble code. It has one letter (P, C, B or U) and four digits or letters, such as P0420.
     empty: Type a code first, such as P0420.
-    stop_now: Stop first
+    stop_now: When to stop
     noticed: What the car noticed
     each: What this code adds
     free: What you can look at yourself, for nothing
@@ -58,14 +60,15 @@ page:
     wait: If you wait
     ask: What to ask the workshop
     shared: "This explanation is for all of these codes:"
-    ask_note: "If the answer is a number, also ask: “What should it be?”"
+    ask_note: "If the answer is a number, also ask: “What should it be?” If they want to replace a part: “Which test showed that this part is the cause?”"
     counter: "In Japan? Show the questions in Japanese"
     hold: Do not pay for this yet
     only: {diesel: Diesel cars only, hybrid: Hybrid and electric cars only}
     next: Before you pay
     steps:
+    - {text: "Bought it used a short time ago? Call the seller before you order a repair, and ask whether the warranty of the sale covers it.", link: If the seller does not help, url: "/docs/before-you-sign.html#trouble-already"}
     - {text: "Is there a recall on your car? The repair of a recall is free.", link: "Sold in Japan: look up the chassis number", url: /docs/recall-lookups.html}
-    - text: "Is the car still under warranty? In the US, the emissions warranty for the catalytic converter and the engine computer runs for 8 years or 80,000 miles, whichever comes first. In Japan, Toyota and Nissan cover parts of the engine and the exhaust for 5 years or 100,000 km, some models differ. Look into the warranty booklet, and ask a dealer."
+    - text: "Is the car still under warranty? In the US, the emissions warranty for the catalytic converter and the engine computer runs for 8 years or 80,000 miles, whichever comes first. In Japan, Toyota and Nissan cover parts of the engine and the exhaust for 5 years or 100,000 km, some models differ. A car bought used may need the warranty transferred first (保証継承). Look into the warranty booklet, and ask a dealer."
       link: The US rule (EPA, PDF)
       url: https://www.epa.gov/sites/default/files/2013-08/documents/420f09048.pdf
     - {text: "You need words for the workshop?", link: Make a symptom card in Japanese and English, url: /tools/symptom-card.html}
@@ -86,10 +89,12 @@ page:
     list: The codes explained here
     list_note: Press a line to open it.
     where: Only the light, and no code?
+    drive: May I drive?
     light:
-    - {name: "The orange (yellow) engine light stays on:", text: "before the next drive, call your dealer or a workshop, and ask whether you may drive it there. If they are closed, call a road service, such as that of your car insurance. No long trips until somebody has looked at it."}
-    - {name: "It flashes, the engine shakes or is weak, or a red light is on, too:", text: "do not drive, not even to the workshop. Call the road service."}
+    - {name: "A flashing or a red light, a stall, overheating, shaking, no power, smoke, a smell of fuel, or something wrong with the brakes or the steering:", text: "do not drive, not even to the workshop. Call the road service.", link: Whom to call in Japan, url: "/docs/car-stopped.html#whom-to-call"}
+    - {name: "Nothing above fits, and only the orange (yellow) engine light is on:", text: "before the next drive, call your dealer or a workshop, and ask whether you may drive it there. If they are closed, call a road service, such as that of your car insurance. No long trips until somebody has looked at it.", link: "In Japan: what to say", url: "/docs/car-stopped.html#an-orange-warning-light"}
     - {name: "It has gone out again:", text: "have the car looked at all the same. The code is often still stored."}
+    - {name: "No light, but a smog check soon:", text: "after a new battery, a repair or cleared codes, the car first has to finish its own self-tests. Some days of normal driving, in the city and on the highway, usually finish them. Where the rule of the EPA applies, a car of 2001 or newer may have one unfinished; California has limits of its own. Let a workshop check before you go.", link: The rule (40 CFR 85.2222), url: "https://www.law.cornell.edu/cfr/text/40/85.2222"}
     where_text: A workshop can read the code. With an adapter, an Android phone or a computer can, too.
     where_link: Read the codes in your browser
     about: About these explanations
@@ -131,7 +136,7 @@ page:
     shown_many: 下にNUMBER件の説明があります。急ぐものから順に並べました。説明のないコードは最後に出ますが、急がないという意味ではありません。1つの故障で、いくつもコードが出ることがあります。
     not_a_code: 故障コードの形ではありません。P0420のように、英字1つ（P、C、B、U）と、4けたの数字か英字です。
     empty: 先に、P0420のような番号を入れてください。
-    stop_now: 先に止まる
+    stop_now: すぐに車を止めるとき
     noticed: 車が気づいたこと
     each: この番号で分かること
     free: お金をかけずに、自分で見られること
@@ -140,18 +145,19 @@ page:
     wait: 放っておくと
     ask: 整備工場で聞くこと
     shared: この説明は、次のコードに共通です：
-    ask_note: 数字で答えてもらったら、「基準の値は、いくつですか」とも聞いてください。
+    ask_note: 数字で答えてもらったら、「基準の値は、いくつですか」とも聞いてください。部品を換えると言われたら、「この部品が原因だと、どの点検で分かりましたか」と聞きます。
     counter: 海外の工場なら、英語の質問を見せる
-    hold: まだお金をかけないもの
+    hold: 急いで頼まないほうがよいこと
     only: {diesel: ディーゼル車だけ, hybrid: ハイブリッド車と電気自動車だけ}
     next: お金を払う前に
     steps:
+    - {text: 買ったばかりの中古車なら、修理を頼む前に、買った店に電話してください。「保証付き」で買ったなら、保証で直せるかを聞いてください。, link: 話が進まないとき, url: "/docs/before-you-sign.ja.html#困ったとき"}
     - {text: リコールではありませんか。リコールの修理は無料です。, link: 車台番号でリコールを調べる, url: /docs/recall-lookups.ja.html}
-    - text: "メーカーの保証が残っていませんか。トヨタや日産では、エンジンや排気の装置の保証は、新車の登録から5年、走行10万kmまでです（車種で違います）。保証書（メンテナンスノート）を見て、販売店に聞きます。"
+    - text: "メーカーの保証が残っていませんか。トヨタや日産では、エンジンや排気の装置の保証は、新車の登録から5年、走行10万kmまでです（車種で違います）。中古で買った車でも、手続き（保証継承）をすれば、引き継げることがあります。保証書（メンテナンスノート）を見て、販売店に聞いてください。"
       link: トヨタの保証書の例（PDF）
       url: https://toyota.jp/maintenance_note/t111_w101/pdf/w101_web_warranty_2210.pdf
     - {text: 工場でうまく説明できるか不安なら、, link: 症状カードを作る, url: /tools/symptom-card.ja.html}
-    - {text: もう見積もりがあるなら、, link: 「はい」と言う前に聞く6つのこと, url: /docs/before-you-say-yes.ja.html}
+    - {text: もう見積もりがあるなら、, link: 「お願いします」と言う前に聞く6つのこと, url: /docs/before-you-say-yes.ja.html}
     ai: AIに聞く文章をコピー
     ai_note: ChatGPTやClaudeなどのAIアプリに貼り付けて、かっこの中に車のことを書いてください。
     copied: コピーしました。AIアプリに貼り付けてください。
@@ -168,10 +174,12 @@ page:
     list: このページで説明しているコード
     list_note: 行を押すと開きます。
     where: コードは分からず、警告灯だけついているとき
+    drive: 乗っても大丈夫？
     light:
-    - {name: "オレンジ（黄色）のエンジンのマークがついたまま：", text: "次に乗る前に、販売店か整備工場に電話して、乗って行ってよいかを聞いてください。店が閉まっていたら、自動車保険などのロードサービスに電話してください。見てもらうまで、遠出はしないでください。"}
-    - {name: "点滅する、ふるえる、力が出ない、赤い警告灯もついている：", text: "工場までも運転しないで、ロードサービスを呼んでください。"}
+    - {name: "警告灯が点滅する、赤い警告灯がついた、ふるえる、力が出ない、エンスト、オーバーヒート、煙、燃料のにおい、ブレーキやハンドルの異常：", text: "工場までも運転しないで、ロードサービスを呼んでください。", link: 電話する順番, url: "/docs/car-stopped.ja.html#電話する順番"}
+    - {name: "上のどれにも当てはまらず、オレンジ（黄色）のエンジンのマークだけがついている：", text: "次に乗る前に、販売店か整備工場に電話して、乗って行ってよいかを聞いてください。店が閉まっていたら、自動車保険などのロードサービスに電話してください。見てもらうまで、遠出はしないでください。", link: 電話での聞き方, url: "/docs/car-stopped.ja.html#オレンジの警告灯"}
     - {name: "一度ついて、消えた：", text: "消えても、点検を受けてください。コードが残っていることがあります。"}
+    - {name: "警告灯はついていないが、車検が近い：", text: "バッテリーを換えたり、コードを消したりしたばかりなら、車が自分でする検査が終わっていないことがあります。数日ふだんどおりに走ってから、終わっているかを整備工場で見てもらってください。", link: 車検の前に見る所, url: /docs/ja/shaken-checklist.html}
     where_text: コードは整備工場で読めます。アダプタがあれば、Androidのスマートフォンやパソコンでも読めます。
     where_link: ブラウザーで故障コードを見る
     about: この説明について
@@ -200,10 +208,11 @@ groups:
 - id: timing-chain
   codes: P0008 P0009 P0016-P0019
   rank: 16
+  halt: P0008 P0009 P0016-P0019
   name: {ja: "エンジンの2本の軸のずれ（タイミングチェーンなど）", en: "Two engine shafts out of step (timing chain and others)"}
   stop:
-    ja: エンジンをかけずに、先に、整備工場に電話で相談してください。走行中なら、安全な所に止めて、エンジンを切り、ロードサービスを呼んでください。チェーンやベルトがずれていると、エンジンを回すだけで、こわれるおそれがあります。
-    en: Do not start the engine; ask a workshop by phone first. If you are on the road, stop where it is safe, switch the engine off and call the road service. If the chain or the belt has jumped, just running the engine can ruin it.
+    ja: このコードなら、エンジンをかけずに、整備工場に電話で相談してください。走行中なら、安全な所に止めて、エンジンを切り、ロードサービスを呼んでください。チェーンやベルトがずれていると、エンジンを回すだけで、こわれるおそれがあります。
+    en: With this code, do not start the engine; ask a workshop by phone first. If you are on the road, stop where it is safe, switch the engine off and call the road service. If the chain or the belt has jumped, just running the engine can ruin it.
   noticed:
     ja: 車は、エンジンの2本の軸（クランクシャフトとカムシャフト）の位置を、センサーで比べています。その位置が合いませんでした。多くの車では、チェーンかベルトが2本をつないでいます。
     en: With its sensors, the car compares the positions of two shafts of the engine (crankshaft and camshaft). They did not match. On most cars, a chain or a belt joins the two.
@@ -554,13 +563,13 @@ groups:
   - {ja: "燃料の圧力の低下（ポンプ、フィルター）", en: "Low fuel pressure (pump, filter)"}
   - {ja: "インジェクターのつまり（燃料を吹く部品）", en: "A clogged injector (it sprays the fuel)"}
   wait:
-    ja: そのまま走ると、燃え残った燃料が触媒（排気をきれいにする部品）で燃え、熱で傷めることがあります。
-    en: If you drive on, unburnt fuel can burn in the catalytic converter, the part that cleans the exhaust, and ruin it.
+    ja: エンジンの中で燃え残りが出ると、その燃料が触媒（排気をきれいにする部品）で燃え、熱で傷めることがあります。
+    en: If the engine begins to misfire, unburnt fuel burns in the catalytic converter, the part that cleans the exhaust, and can ruin it.
   ask:
   - {ja: "燃料補正の値は、アイドリングと、回転を上げたときで、いくつですか。", en: "What are the fuel trims at idle and at a higher engine speed?"}
   - {ja: "余分な空気を吸う所がないかは、どうやって確かめましたか。", en: "How did you check for places where extra air gets in?"}
   hold:
-    ja: 酸素センサー（O2、A/Fセンサー）。「燃料がうすい」と伝えている側なので、換えても直らないことがあります。
+    ja: 酸素センサー（O2、A/Fセンサー）。「燃料がうすい」と知らせている部品なので、換えても直らないことがあります。
     en: The oxygen sensor (O2 or air-fuel sensor). It is the one that reports “too little fuel”, so a new one may change nothing.
 - id: rich
   codes: P0172 P0175 P2178 P2180 P2188 P2190 P2192 P2194
@@ -593,15 +602,15 @@ groups:
   - {ja: "燃料補正の値は、アイドリングと、回転を上げたときで、いくつですか。", en: "What are the fuel trims at idle and at a higher engine speed?"}
   - {ja: "燃料の圧力は、いくつでしたか。エンジンを切っても、保たれますか。", en: "What was the fuel pressure, and does it hold after the engine is switched off?"}
   hold:
-    ja: 酸素センサー（O2、A/Fセンサー）。「燃料が濃い」と伝えている側なので、換えても直らないことがあります。
+    ja: 酸素センサー（O2、A/Fセンサー）。「燃料が濃い」と知らせている部品なので、換えても直らないことがあります。
     en: The oxygen sensor (O2 or air-fuel sensor). It is the one that reports “too much fuel”, so a new one may change nothing.
 - id: injector
   codes: P0200-P0212 P0261-P0296
   rank: 32
   name: {ja: "燃料を吹く部品の異常（インジェクター）", en: "Injector (the part that sprays the fuel)"}
   stop:
-    ja: エンジン警告灯が点滅するときや、車が激しくふるえるときは、枯れ草のない安全な所に止めて（車の下が熱いため）、エンジンを切り、ロードサービスを呼んでください。
-    en: If the check-engine light flashes, or the car shakes hard, stop where it is safe, but not on dry grass (the car is hot underneath), switch the engine off and call the road service.
+    ja: エンジン警告灯が点滅するときや、車がふるえるときは、枯れ草のない安全な所に止めて（車の下が熱いため）、エンジンを切り、ロードサービスを呼んでください。
+    en: If the check-engine light flashes, or the car shakes, stop where it is safe, but not on dry grass (the car is hot underneath), switch the engine off and call the road service.
   noticed:
     ja: インジェクターに流れる電気に異常があったか、1つのシリンダー（燃料を燃やす筒）の力が、ほかとそろっていませんでした。
     en: Something was wrong with the current of an injector, or one cylinder (where the fuel burns) was stronger or weaker than the others.
@@ -630,10 +639,11 @@ groups:
 - id: overheating
   codes: P0217
   rank: 8
+  halt: P0217
   name: {ja: "エンジンの熱くなりすぎ（オーバーヒート）", en: "Engine too hot (overheating)"}
   stop:
-    ja: 安全な所に止めて、エンジンを切ってください。ボンネットと冷却水のキャップは、冷えるまで数時間、開けないでください。熱湯がふき出します。走らずに、ロードサービスを呼んでください。
-    en: Stop where it is safe and switch the engine off. Do not open the hood or the cap of the coolant until everything is cold, which takes hours; boiling water can shoot out. Do not drive on, and call the road service.
+    ja: このコードなら、安全な所に止めて、エンジンを切り、走らずに、ロードサービスを呼んでください。ボンネットと冷却水のキャップは、冷えるまで数時間、開けないでください。熱湯がふき出します。
+    en: With this code, stop where it is safe, switch the engine off, do not drive on, and call the road service. Do not open the hood or the cap of the coolant until everything is cold, which takes hours; boiling water can shoot out.
   noticed:
     ja: 冷却水の温度が、エンジンをこわすおそれのある高さまで上がりました。
     en: The coolant became so hot that it can damage the engine.
@@ -661,10 +671,11 @@ groups:
 - id: transmission-heat
   codes: P0218
   rank: 12
+  halt: P0218
   name: {ja: "変速機の油の熱くなりすぎ", en: "Transmission fluid too hot"}
   stop:
-    ja: 走り続けないで、安全な所に止めて、エンジンを切り、ロードサービスを呼んでください。ただし、取扱説明書に「エンジンをかけたまま冷ます」とある車では、そのとおりにします。煙が出たら、エンジンを切り、全員が車から離れて、先に消防（日本では119番）に電話してください。
-    en: Do not drive on. Stop where it is safe, switch the engine off and call the road service. But if the owner's manual says to let the engine run while the transmission cools down, do that. If there is smoke, switch the engine off, get everybody away from the car and call the fire service first (119 in Japan).
+    ja: このコードなら、走り続けないで、安全な所に止めて、エンジンを切り、ロードサービスを呼んでください。ただし、取扱説明書に「エンジンをかけたまま冷ます」とある車では、そのとおりにします。煙が出たら、エンジンを切り、全員が車から離れて、先に消防（日本では119番）に電話してください。
+    en: With this code, do not drive on. Stop where it is safe, switch the engine off and call the road service. But if the owner's manual says to let the engine run while the transmission cools down, do that. If there is smoke, switch the engine off, get everybody away from the car and call the fire service first (119 in Japan).
   noticed:
     ja: 変速機の中の油が、決まった温度より熱くなりました。
     en: The fluid in the transmission became hotter than it should.
@@ -728,8 +739,8 @@ groups:
   rank: 30
   name: {ja: "失火（エンジンの中の燃え残り。火事ではない）", en: "Misfire (the fuel does not burn properly)"}
   stop:
-    ja: エンジン警告灯が点滅するときや、車が激しくふるえるときは、枯れ草のない安全な所に止めて（車の下が熱いため）、エンジンを切り、ロードサービスを呼んでください。
-    en: If the check-engine light flashes, or the car shakes hard, stop where it is safe, but not on dry grass (the car is hot underneath), switch the engine off and call the road service.
+    ja: エンジン警告灯が点滅するときや、車がふるえるときは、枯れ草のない安全な所に止めて（車の下が熱いため）、エンジンを切り、ロードサービスを呼んでください。
+    en: If the check-engine light flashes, or the car shakes, stop where it is safe, but not on dry grass (the car is hot underneath), switch the engine off and call the road service.
   noticed:
     ja: 燃料を燃やす筒（シリンダー）で、きちんと燃えない回がありました。
     en: In a cylinder, where the fuel burns, it did not burn properly every time.
@@ -856,8 +867,8 @@ groups:
   rank: 32
   name: {ja: "点火コイルの電気の異常（プラグに電気を送る部品）", en: "Ignition coil (it feeds the spark plug)"}
   stop:
-    ja: エンジン警告灯が点滅するときや、車が激しくふるえるときは、枯れ草のない安全な所に止めて（車の下が熱いため）、エンジンを切り、ロードサービスを呼んでください。
-    en: If the check-engine light flashes, or the car shakes hard, stop where it is safe, but not on dry grass (the car is hot underneath), switch the engine off and call the road service.
+    ja: エンジン警告灯が点滅するときや、車がふるえるときは、枯れ草のない安全な所に止めて（車の下が熱いため）、エンジンを切り、ロードサービスを呼んでください。
+    en: If the check-engine light flashes, or the car shakes, stop where it is safe, but not on dry grass (the car is hot underneath), switch the engine off and call the road service.
   noticed:
     ja: 点火コイルに流れる電気に異常がありました。点火コイルは、点火プラグに電気を送り、燃料に火をつけさせる部品です。
     en: Something was wrong with the current of an ignition coil. The coil feeds the spark plug, which lights the fuel.
@@ -1234,6 +1245,7 @@ groups:
 - id: oil-pressure
   codes: P0520-P0524
   rank: 5
+  halt: P0524
   name: {ja: "エンジンオイルの圧力の異常（油圧）", en: "Engine oil pressure out of range"}
   stop:
     ja: エンジンをかけても赤い油圧警告灯（油さしのマーク）が消えない、大きな音がする、またはP0524のときは、すぐ安全な所に止めて、エンジンを切ってください。もう一度かけずに、ロードサービスを呼んでください。油圧がないと、短い時間でもエンジンがこわれることがあります。

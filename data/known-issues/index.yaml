@@ -18,7 +18,7 @@
 #            both texts name. A year too many is better than a hidden recall, and the builder stops when a sign is left without any car
 #   only     another limit, such as "with four-wheel drive"
 # until_done (optional): what the owner of every car of the entry has to do until the repair, although nothing is to be noticed yet, such as parking
-# outdoors. It stands at the top of the page of the car, in at most 200 characters (100 in Japanese), in the words of the two texts and with who says so.
+# outdoors. It stands at the top of the page of the car, in at most 230 characters (120 in Japanese), in the words of the two texts and with who says so.
 schema_version: 1
 entries:
   - id: bmw-n20-timing-chain
@@ -2553,8 +2553,8 @@ entries:
       en: jeep-wrangler-jl-gladiator-power-steering-pump.md
       ja: jeep-wrangler-jl-gladiator-power-steering-pump.ja.md
     until_done:
-      en: "Park outdoors, away from buildings and other vehicles. The US authority asks this of US owners: a fire can start even in a parked car."
-      ja: 建物やほかの車から離して、屋外に止めてください。止めている間にも燃えるおそれがあるため、アメリカの当局が、アメリカのオーナーに求めています。
+      en: "Park outdoors, away from buildings and other vehicles. The US authority asks this of owners: a fire can start in a parked car. Built for the US? See 26V363 at nhtsa.gov/recalls."
+      ja: 建物やほかの車から離して、屋外に止めてください。止めている間にも燃えるおそれがあり、アメリカの当局がオーナーに求めています。アメリカ向けの車は、nhtsa.gov/recallsで26V363を探します。
     signs:
     - lights: [steering_message]
       other:

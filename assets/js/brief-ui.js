@@ -217,17 +217,16 @@ function fill(id, title, className = '') {
 
 /** What the car needs until the repair of a recall although nobody notices anything yet, such as parking outdoors. */
 function untilDone({ until }) {
-  $('until').replaceChildren(...until.map(({ title, text }) => { const box = element('p', '', 'workflow-checklist danger'); box.append(element('strong', title), text); return box; }));
+  $('until').replaceChildren(...until.map(({ title, text }) => { const box = element('p', '', 'workflow-checklist danger'); box.append(element('strong', title), ...text.split(/(nhtsa\.gov\/recalls)/).map((part, i) => (i % 2 ? link(part, `https://www.${part}`) : part))); return box; }));
 }
 
 // Before anything else: when not to drive, with the number that one can press, and the page for a car that does not go on.
 function danger({ stop, guide }) {
   $('danger').replaceChildren();
   if (!stop) return;
-  const box = fill('danger', stop.title, 'danger'), what = element('p', stop.signs + t(': ', '：')), now = element('p'), call = element('a', '119'), [before, after] = stop.now.split('119');
-  call.href = 'tel:119';
+  const box = fill('danger', stop.title, 'danger'), what = element('p', stop.signs + t(': ', '：')), now = element('p');
   what.append(element('strong', stop.call));
-  now.append(before, ...(after ? [call, after] : []));
+  now.append(...stop.now.split(/\b(119|911|112)\b/).map((part, i) => (i % 2 ? Object.assign(element('a', part), { href: `tel:${part}` }) : part)));
   box.append(what, now, ...(stop.others ? [element('p', stop.others)] : []), ...(guide ? [link(stop.whom + ' →', '../' + guide.path)] : []));
   $('danger').append(element('p', stop.ring, 'ring')); // below the box, which has to fit on the first screen
 }

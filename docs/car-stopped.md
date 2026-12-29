@@ -7,7 +7,7 @@ urgent: true
 
 **English** | [日本語](./car-stopped.ja.md)
 
-[Traffic passes me](#on-an-expressway) · [I am in a safe place](#whom-to-call) · [Red light](#another-road-a-railway-crossing-a-red-warning-light) · [Stuck in snow](#stuck-in-snow) · [The bill](#trouble-with-the-bill)
+[Traffic passes me](#on-an-expressway) · [I am in a safe place](#whom-to-call) · [Red light](#a-red-warning-light) · [Orange light](#an-orange-warning-light) · [Stuck in snow](#stuck-in-snow) · [The bill](#trouble-with-the-bill)
 
 ## On an expressway
 
@@ -21,12 +21,30 @@ urgent: true
 - Do not stand in front of or behind the car, walk about on the shoulder or repair anything there. In the cold, take coats and blankets with you.
 - On the phone: 「高速道路で車が故障しました。」 *Kōsoku dōro de kuruma ga koshō shimashita.* (My car has broken down on the expressway.) They will ask where you are: say the road and the number on a kilometre sign that you can see from there, or what your map app shows.
 
-## Another road, a railway crossing, a red warning light
+## Another road, a railway crossing
 
 - **On a railway crossing:** everybody out at once, then press the emergency button there.
 - **On another road:** hazard lights on, stop in a wide place while the car still rolls, and wait away from the traffic. If the car blocks the road and is a danger, call [110](tel:110).
-- **A red warning light stays on, any warning light flashes, the engine light is on and the engine shakes or is weak, or the brakes or steering feel wrong:** stop in a safe place while the car still runs, engine off. Do not drive on, not even to a workshop: [Whom to call](#whom-to-call). The light with a skidding car that flashes on a slippery road is no fault.
 - When the engine stops, the brake and the steering get very heavy. With much more force, both still work.
+
+## A red warning light
+
+1. Hazard lights on. Stop in a safe place as soon as you can. Do not drive home first.
+2. **Switch the engine off at once. Do not start it again, not to look and not for the heater.** If you do not know the symbol, take one photo just before you switch off. On a hybrid or an electric car, switch the power off and see that READY is out.
+3. On an expressway, everybody then gets out on the left and behind the guard rail: [On an expressway](#on-an-expressway).
+4. **A red warning light stays on, any warning light flashes, the engine light is on and the engine shakes or is weak, or the brakes or steering feel wrong:** do not drive on, not even to a workshop: [Whom to call](#whom-to-call).
+
+- Cold? Put on coats and blankets, or wait in a building nearby. If neither is possible, call [110](tel:110) before anybody gets too cold.
+- The light for a parking brake that is still on, a seat belt or an open door goes out when you put that right where you have stopped (lever in P, foot on the brake pedal).
+- The light with a skidding car that flashes on a slippery road is no fault.
+
+## An orange warning light
+
+An orange or yellow light, such as the engine, stays on: call before the next drive, even if the car seems to run as usual. JAF advises against driving with the engine light on, and asks you to call ([its page, in Japanese](https://jaf.or.jp/common/car-trouble-qa/warning-lamp/yellow/faq11)). **If it flashes, or the engine shakes or is weak, do not drive at all:** [Whom to call](#whom-to-call).
+
+1. **Ask your dealer or a workshop:** 「オレンジ色のエンジン警告灯が消えません。そちらまで乗って行ってよいですか。」 *Orenji-iro no enjin keikokutō ga kiemasen. Sochira made notte itte yoi desu ka?* (The orange engine light stays on. May I drive it to you?)
+2. **Closed? Ask the road service of the car insurance or JAF ([0570-00-8139](tel:0570008139)):** 「乗ってよいか、見てもらえますか。」 *Notte yoi ka, mite moraemasu ka?* (Can somebody check whether I may drive?)
+3. No long trips until somebody has looked at it. Take a train or another car.
 
 ## Smoke, fire, a smell of fuel
 
@@ -40,12 +58,21 @@ Once you are in a safe place, call in this order.
 
 1. **A rental or shared car:** the company that it belongs to
 2. **The road service of the car insurance:** the number is on the policy or in the app. If you cannot find it, ask whoever pays the insurance.
-3. **JAF, the automobile club:** [0570-00-8139](tel:0570008139) or #8139, every day, 24 hours. Not a member? You can call, too, and pay. Free interpreting in 14 languages: say which one you need.
+3. **JAF, the automobile club:** [0570-00-8139](tel:0570008139) or #8139, every day, 24 hours. Not a member? You can call, too, and pay. Free interpreting in 14 languages: 「英語の通訳をお願いします。」 *Eigo no tsūyaku o onegai shimasu.* (An English interpreter, please.) You can also ask for help in JAF's app, which sends your location.
 4. **The maker of the car or a dealer**
 
 Nobody answers? Wait a moment and call again, rather than take the first advert of a web search.
 
-On the phone: 「車のエンジンがかかりません。」 *Kuruma no enjin ga kakarimasen.* (My engine does not start.)
+## On the phone
+
+Say what is wrong, where you are, and what you need, in this order.
+
+- 「エンジンの警告灯が点滅して、車がふるえます。運転できません。」 *Enjin no keikokutō ga tenmetsu shite, kuruma ga furuemasu. Unten dekimasen.* (The engine light flashes and the car shakes. I cannot drive it.)
+- 「赤い警告灯が消えません。」 *Akai keikokutō ga kiemasen.* (A red warning light stays on.)
+- 「車のエンジンがかかりません。」 *Kuruma no enjin ga kakarimasen.* (My engine does not start.)
+- 「（店の名前）の駐車場にいます。」 *(Name of the shop) no chūshajō ni imasu.* (I am in the parking lot of …)
+- 「小さい子どもが一緒です。」 *Chiisai kodomo ga issho desu.* (I have a small child with me.)
+- 「レッカー車をお願いします。」 *Rekkāsha o onegai shimasu.* (A tow truck, please.)
 
 For anything else, make a [symptom card](../tools/symptom-card.html): it shows whoever comes, in Japanese, what is wrong.
 
@@ -87,19 +114,20 @@ A case: a dead battery, an advert “from 1,980 yen”, a signed form with an em
 
 Print this page for the glove box, or copy these four lines into the notes of your phone. Keep them out of AI chats.
 
-- Phone number of the insurance's road service: ＿＿＿＿＿＿＿＿＿＿＿＿
-- Insurance contract number: ＿＿＿＿＿＿＿＿＿＿＿＿
-- License plate: ＿＿＿＿＿＿＿＿＿＿＿＿
+- Phone number of the insurance's road service: <span class="pen">＿＿＿＿＿＿＿＿＿＿＿＿</span>
+- Insurance contract number: <span class="pen">＿＿＿＿＿＿＿＿＿＿＿＿</span>
+- License plate: <span class="pen">＿＿＿＿＿＿＿＿＿＿＿＿</span>
 - Does it come when I am stuck in snow? (ask them): yes · no
 
 **In the car:** warning triangle and flare. In winter also a shovel, a blanket and warm clothes.
 
 ## Sources
 
-Checked on 2026-12-25. The pages of Nissan and the transport ministry were read in full before; of the others we read the text that came up in the search. All but JAF's page are in Japanese.
+Checked on 2026-12-25. The pages of Nissan and the transport ministry were read in full before; of the others we read the text that came up in the search. All but JAF's page on calls are in Japanese.
 
 - Expressway: [NEXCO East](https://www.driveplaza.com/safetydrive/happening/on_accident.html), [NEXCO Central](https://www.c-nexco.co.jp/safety/justincase/accident/), [Nissan](https://www.nissan.co.jp/RECALL/DATA/report5269.html)
 - Brake and steering: [transport ministry](https://renrakuda.mlit.go.jp/renrakuda/carsafety002.html)
+- JAF on the [engine light](https://jaf.or.jp/common/car-trouble-qa/warning-lamp/yellow/faq11) and on [its app](https://jaf.or.jp/common/car-trouble-qa/warning-lamp/yellow/faq16) (search results of 2026-12-30)
 - Calls and prices: [National Consumer Affairs Center](https://www.kokusen.go.jp/mimamori/kmj_mailmag/kmj-support199.html), [JAF](https://english.jaf.or.jp/call-road-service/call-jaf), [Best Car](https://bestcarweb.jp/money-insurance/1488414)
 - Snow: [Toyo Tires](https://ontheroad.toyotires.jp/howto/15827/) and [garage-mgr.com](https://garage-mgr.com/tips/snow-stuck-guide), articles that pass on the advice of JAF and the transport ministry
 - Everything else has no source yet, such as railway crossings, smoke and fuel, how to say where you are, feeling ill, hybrids and electric cars, rental cars. We wrote down what is generally known.

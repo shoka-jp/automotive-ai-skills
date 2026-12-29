@@ -4,7 +4,8 @@ same questions as a form for a pen: it is what one sees without JavaScript, and 
 {%- assign words = site.data.symptom_card -%}{%- assign lang = include.lang -%}{%- assign t = words.page[lang] -%}{%- assign suffix = '' -%}{%- if lang == 'ja' -%}{%- assign suffix = '.ja' -%}{%- endif -%}
 {%- capture version -%}?v={{ site.github.build_revision | default: 'local' }}{%- endcapture -%}
 {%- capture stopped -%}/docs/car-stopped{{ suffix }}.html{%- endcapture -%}{%- capture lookups -%}/docs/recall-lookups{{ suffix }}.html{%- endcapture -%}
-{%- if lang == 'ja' -%}{%- assign whom = stopped | append: '#電話する順番' -%}{%- else -%}{%- assign whom = stopped | append: '#whom-to-call' -%}{%- endif -%}
+{%- if lang == 'ja' -%}{%- assign whom = stopped | append: '#電話する順番' -%}{%- assign orange = stopped | append: '#オレンジの警告灯' -%}{%- assign phone = stopped | append: '#電話で言うこと' -%}
+{%- else -%}{%- assign whom = stopped | append: '#whom-to-call' -%}{%- assign orange = stopped | append: '#an-orange-warning-light' -%}{%- assign phone = stopped | append: '#on-the-phone' -%}{%- endif -%}
 <!DOCTYPE html>
 <html lang="{{ lang }}">
 <head>
@@ -55,6 +56,10 @@ comes into a place that it knows. {%- endcomment %}
       </div>
       {%- if part.name %}</fieldset>{% endif %}
       {%- endfor %}
+      {%- if step.id == 'light' %}
+      {%- comment -%} What to do with a light that is no danger by itself, right where it was tapped. Always here, for the same reason as #danger. {%- endcomment %}
+      <div id="ring-here" role="status"></div>
+      {%- endif %}
       {%- if step.id == 'car' %}
       <label class="field"><span class="unseen">{{ words.car.choose[lang] }}</span>
         <select name="car">
@@ -95,11 +100,11 @@ comes into a place that it knows. {%- endcomment %}
       <p id="empty" lang="{{ lang }}" translate="yes">{{ t.empty }}</p>
       <div id="lines"></div>
     </div>
-    <p id="ring" class="stop" hidden>{{ t.ring }}</p>
+    <p id="ring" class="stop" hidden>{{ t.ring }} <a href="{{ orange | relative_url }}">{{ t.ring_link }}&nbsp;→</a></p>
     <p id="recall">{{ t.recall }} <a href="{{ lookups | relative_url }}" data-cars="{{ '/cars/' | relative_url }}" data-suffix="{{ suffix }}.html" data-all="{{ t.recalls }}">{{ t.recalls }}</a></p>
     <p id="code-means" hidden><a href="{{ '/tools/trouble-codes' | append: suffix | append: '.html' | relative_url }}" target="_blank" rel="noopener"></a></p>
     <p class="notes for-paper">{{ words.paper.notes.ja }}{% if lang == 'en' %} {{ words.paper.notes.en }}{% endif %}<i></i><i></i><i></i><i></i></p>
-    <p id="by-phone" class="small">{{ t.by_phone }}</p>
+    <p id="by-phone" class="small">{{ t.by_phone }} <a href="{{ phone | relative_url }}">{{ t.by_phone_link }}&nbsp;→</a></p>
     <p class="actions">
       <button id="copy" class="btn btn-primary filled-only" type="button">{{ t.copy }}</button>
       <button id="share" class="btn filled-only" type="button" hidden>{{ t.share }}</button>
