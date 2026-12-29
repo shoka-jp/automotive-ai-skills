@@ -83,6 +83,9 @@ class ThePage(unittest.TestCase):
             red, orange = self.sections[lang][RED][1], self.sections[lang][ORANGE][1]
             self.assertIn(stay, self.steps[lang][RED][-1])
             self.assertIn('READY', self.steps[lang][RED][1])
+            # The start pages lead straight here, past the expressway: nobody waits in a car on the shoulder. And nobody gets cold because of “engine off”.
+            self.assertRegex(self.steps[lang][RED][2], r'(?:behind the guard rail.*\(#on-an-expressway\)|ガードレールの外.*\(#高速道路で止まったら\))')
+            self.assertRegex(self.points[lang][RED][0], r'^(?:Cold\?|寒いとき).*\(tel:110\)')
             # “It still runs, so I can get home” is what somebody hears easily. And whoever has switched the engine off must not start it again,
             # to see whether the light is still there or to keep warm.
             self.assertRegex(self.steps[lang][RED][0], r'Do not drive home first|家や工場まで走らないでください')

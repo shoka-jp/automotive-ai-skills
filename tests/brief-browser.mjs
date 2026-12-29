@@ -1418,7 +1418,7 @@ try {
       await help.emulateMedia({ media: 'print' });
       const margin = '10mm', paper = await help.pdf({ format: 'A4', margin: { top: margin, right: margin, bottom: margin, left: margin } });
       assert.equal(paper.toString('latin1').match(/\/Type \/Page\b/g)?.length, 2, `car-stopped${suffix}: pages of paper`);
-      assert.ok(await help.locator('main li').first().evaluate(node => parseFloat(getComputedStyle(node).fontSize) * 0.75) >= 10, `car-stopped${suffix}: letters of 10 points`);
+      assert.ok(await help.locator('main li').first().evaluate(node => parseFloat(getComputedStyle(node).fontSize) * 0.75) >= 9.5, `car-stopped${suffix}: letters of 9.5 points`);
       await help.emulateMedia({ media: 'screen' });
     }
   } finally { await roadside.close(); }

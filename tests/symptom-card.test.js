@@ -417,6 +417,8 @@ test('a trouble code stands on the card as a workshop writes it, and leads to it
   for (const code of halts) assert.match(makeCard(words, { typed: { light: code } }).danger.ja, new RegExp(`運転しないで.*故障コード ${code}`), code);
   assert.match(makeCard(words, { picked: { light: ['engine'] }, typed: { light: 'P0171 P0217' } }).danger.en, /^Do not drive.* \(Trouble code P0217\)$/);
   assert.equal(makeCard(words, { typed: { light: 'P0520' } }).danger, null);
+  assert.equal(makeCard(words, { picked: { work: ['other'] }, typed: { work: 'P0217, thermostat' } }).danger, null, 'what was repaired');
+  assert.match(makeCard(words, { picked: { strange: ['shake'], work: ['tires', 'after'] }, typed: { light: 'P0217' } }).danger.ja, /故障コード P0217、タイヤ交換のあと/, 'no reason hides another one');
   // The page behind the link can say "stop", for example for the oil pressure. So the link says that it does.
   assert.match(words.page.ja.code_means, /^CODESの.*止まるべきとき/);
   assert.match(words.page.en.code_means, /^CODES: .*when to stop/);
