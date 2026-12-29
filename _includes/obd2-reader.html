@@ -193,6 +193,12 @@ start, prepare (before a real car is connected), reading (or checking), result, 
         </details>
       </div>
     </div>
+    {%- comment -%} What an inspection accepts: numbers with their official pages, and never whether this car passes. {%- endcomment %}
+    <details id="soon"><summary>{{ t.soon }}</summary>
+      <p id="soon-open"></p>
+      <ul>{% for one in t.soon_lines %}<li>{{ one.text }}{% if one.url %} <a href="{{ one.url | relative_url }}">{{ one.link }}&nbsp;→</a>{% endif %}</li>{% endfor %}</ul>
+      <p class="small">{{ t.soon_note }}</p>
+    </details>
     <p id="learn" hidden><strong>{{ t.learn }}</strong>{{ t.script.space }}<span></span></p>
     {%- comment -%} Miles and °F for readers in the United States. The Japanese page has no such button: its cars show km and °C. {%- endcomment %}
     {% if include.lang == 'en' %}<p id="units"><button id="units-switch" class="btn" type="button" data-us="{{ t.units_us }}" data-metric="{{ t.units_metric }}">{{ t.units_us }}</button></p>{% endif %}
