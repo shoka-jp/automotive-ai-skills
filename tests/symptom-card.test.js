@@ -452,9 +452,11 @@ test('a light that stays on is no danger by itself, but somebody has to call bef
   const ring = (...ids) => makeCard(words, { picked: ids.reduce((all, id) => { const [part, option] = id.split(' '); (all[part] ||= []).push(option); return all; }, {}) }).ring;
   for (const on of [['light engine'], ['light yellow'], ['light engine', 'strange noise']]) assert.equal(ring(...on), true, on.join());
   for (const off of [[], ['light none'], ['strange noise'], ['light engine', 'light battery'], ['light engine', 'strange shake']]) assert.equal(ring(...off), false, off.join()); // the last two: the warning says more
-  // The same steps as on the page about trouble codes.
-  const codes = read('_data/trouble_codes.yml');
-  for (const [lang, sentences] of [['ja', ['次に乗る前に、販売店か整備工場に電話して、乗って行ってよいかを聞いてください。', '見てもらうまで、遠出はしません。']], ['en', ['before the next drive, call your dealer or a workshop, and ask whether you may drive it there.', 'No long trips until somebody has looked at it.']]]) {
-    for (const sentence of sentences) for (const text of [words.page[lang].ring, codes]) assert.ok(text.includes(sentence), `${lang}: ${sentence}`);
+  // The same steps wherever a light that stays on is named, also for a night, a Sunday or the days around New Year, when no workshop answers.
+  const others = ['_data/trouble_codes.yml', '_data/car_texts.yml', 'assets/js/brief-core.js'].map(read), reader = read('_data/obd2_reader.yml');
+  for (const [lang, first, last] of [['ja', '次に乗る前に、販売店か整備工場に電話して、乗って行ってよいかを聞いてください。店が休みなら、車の保険などのロードサービスに電話します。', '見てもらうまで、遠出はしません。'],
+    ['en', 'before the next drive, call your dealer or a workshop, and ask whether you may drive it there. If they are closed, call a road service, such as that of your car insurance.', 'No long trips until somebody has looked at it.']]) {
+    for (const text of [words.page[lang].ring, reader, ...others]) assert.ok(text.includes(first), `${lang}: ${first}`);
+    for (const text of [words.page[lang].ring, ...others]) assert.ok(text.includes(last), `${lang}: ${last}`);
   }
 });

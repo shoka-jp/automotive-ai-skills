@@ -285,7 +285,7 @@ page:
       煙やにおいが今もあるときは、<strong>エンジンを切り、全員が車から離れます。火を近づけないでください。</strong>煙や火、燃料の漏れは<a href="tel:119">119番</a>です。
     card: あなたのカード
     empty: まだ何も押していません。今印刷すると、手書き用の用紙が出ます。
-    ring: 警告灯が消えないときは、次に乗る前に、販売店か整備工場に電話して、乗って行ってよいかを聞いてください。見てもらうまで、遠出はしません。点滅する、エンジンがふるえる、力が出ないときは、運転しないで電話してください。
+    ring: 警告灯が消えないときは、次に乗る前に、販売店か整備工場に電話して、乗って行ってよいかを聞いてください。店が休みなら、車の保険などのロードサービスに電話します。見てもらうまで、遠出はしません。点滅する、エンジンがふるえる、力が出ないときは、運転しないで電話してください。
     recall: この車のリコールも聞いてください：
     recalls: メーカーのリコール対象検索
     by_phone: 電話で話すときも、レッカーの人に見せるときも、このカードを使えます。
@@ -325,7 +325,7 @@ page:
       fuel: call <a href="tel:119">119</a>.
     card: Your card
     empty: You have not tapped anything yet. If you print now, you get a form to fill in by hand.
-    ring: 'A warning light stays on: before the next drive, call your dealer or a workshop, and ask whether you may drive it there. No long trips until somebody has looked at it. If it flashes, or the engine shakes or is weak, do not drive, and call.'
+    ring: 'A warning light stays on: before the next drive, call your dealer or a workshop, and ask whether you may drive it there. If they are closed, call a road service, such as that of your car insurance. No long trips until somebody has looked at it. If it flashes, or the engine shakes or is weak, do not drive, and call.'
     recall: 'Ask about the recalls of this car, too:'
     recalls: Recall lookups of the makers in Japan
     by_phone: The card also helps on the phone, and you can show it to the tow truck driver.

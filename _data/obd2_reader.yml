@@ -168,7 +168,7 @@ en:
     url: https://www.bar.ca.gov/arsc/newsletters/newsletter/fall-2025/new-obd-readiness-monitor-regulations-explained
   - text: "A new battery, a repair or cleared codes start all self-tests again. If the light is off, drive as usual for some days, in the city and on the highway, and read the car once more. Do not clear codes before the check."
   soon_note: Each state has its own rules, and this page cannot tell you whether your car will pass.
-  light_now: "The engine light is on: before the next drive, call your dealer or a workshop, and ask whether you may drive it there. If it flashes, or the engine shakes or is weak, do not drive, and call."
+  light_now: "The engine light is on: before the next drive, call your dealer or a workshop, and ask whether you may drive it there. If they are closed, call a road service, such as that of your car insurance. If it flashes, or the engine shakes or is weak, do not drive, and call."
   meanings: What the code means
   meanings_more: What to do
   meanings_note: This is general knowledge about the code, not a result of this reading.
@@ -471,7 +471,7 @@ ja:
     url: /docs/ja/shaken-checklist.html#obd検査対象の車だけ
   - text: バッテリーの交換、修理、コードの消去のあとは、車が自分でする検査がやり直しになります。警告灯が消えていれば、数日ふだんどおりに走ってから、もう一度読み取ってください。車検の前に、コードだけを消さないでください。
   soon_note: このページでは、車検に通るかどうかは分かりません。
-  light_now: エンジン警告灯がついています。次に乗る前に、販売店か整備工場に電話して、乗って行ってよいかを聞いてください。点滅する、エンジンがふるえる、力が出ないときは、運転しないで電話してください。
+  light_now: エンジン警告灯がついています。次に乗る前に、販売店か整備工場に電話して、乗って行ってよいかを聞いてください。店が休みなら、車の保険などのロードサービスに電話します。点滅する、エンジンがふるえる、力が出ないときは、運転しないで電話してください。
   meanings: コードの意味
   meanings_more: 何をすればいい？
   meanings_note: コードについての一般的な説明です。この車を調べた結果ではありません。
