@@ -57,8 +57,8 @@ class ThePage(unittest.TestCase):
             self.assertIn(JAF, text)
             self.assertIn('バッテリーがあがったとき', text)
             self.assertNotRegex(text, r'^\d+\. ')
-        for text, words in zip(self.both(BATTERY), (('cracked', 'frozen', 'hybrid cannot help', 'trucks', 'orange cables', 'three tries', 'parking brake', 'stands between', 'burns easily', 'must not touch each other', 'the same car', 'not to its −', 'reverse order'),
-                                                    ('割れている', '凍っている', 'ほかの車を助けられません', 'トラック', 'オレンジ色', '3回', '駐車ブレーキ', '間に立ちません', '燃えやすいガス', '触れさせません', '同じ車', '－ではなく', '逆の順番')), strict=True):
+        for text, words in zip(self.both(BATTERY), (('cracked', 'frozen', 'hybrid cannot help', 'trucks', 'orange cables', 'three tries', 'parking brake', 'stands between', 'burns easily', 'fan and the belts', 'must not touch each other', 'the same car', 'not to its −', 'reverse order'),
+                                                    ('割れている', '凍っている', 'ほかの車を助けられません', 'トラック', 'オレンジ色', '3回', '駐車ブレーキ', '間に立ちません', '燃えやすいガス', 'ファンやベルト', '触れさせません', '同じ車', '－ではなく', '逆の順番')), strict=True):
             for word in words:
                 self.assertIn(word, text)
 
@@ -78,8 +78,8 @@ class ThePage(unittest.TestCase):
     def test_exhaust_gas_and_a_red_light_once_the_engine_runs(self):
         for text in self.both(RUNS):
             self.assertRegex(text.strip().split('\n')[0], '^[*][*](?:Do not let the engine run in a garage|車庫の中や、雪に埋まったままで)')  # before “do not switch it off”
-        for text, words in zip(self.both(RUNS), (('red battery light', 'do not drive, and call', 'brake lights come on', 'buried in snow', 'Exhaust gas can kill'),
-                                                 ('赤い電池のマーク', '走らないで電話', 'ブレーキランプがつくか', '雪に埋まった', '排気ガスは、命にかかわります')), strict=True):
+        for text, words in zip(self.both(RUNS), (('red battery light', 'do not drive, and call', 'brake lights come on', 'switch it off to refuel', 'buried in snow', 'Exhaust gas can kill'),
+                                                 ('赤い電池のマーク', '走らないで電話', 'ブレーキランプがつくか', '給油するときは切ります', '雪に埋まった', '排気ガスは、命にかかわります')), strict=True):
             for word in words:
                 self.assertIn(word, text)
 

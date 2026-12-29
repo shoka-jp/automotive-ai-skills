@@ -34,7 +34,7 @@ If the dashboard shows a message, do what it says first (such as “press the br
 
 ## What you hear
 
-- **Nothing, only clicking, or the engine turns slowly and weakly:** if the dashboard and the light inside are dim, too, it is often [a dead battery](#a-dead-battery).
+- **Nothing, only clicking, or the engine turns slowly and weakly:** if the dashboard and the light inside are dim, too, it is often [a dead battery](#a-dead-battery). Switch off the lights, the heater and the radio, wait a minute, and try only once more.
 - **The light inside is bright, but nothing happens, or there is one single click:** it may be the motor that turns the engine (starter), or a weak battery all the same. [Whom to call](./car-stopped.md#whom-to-call).
 - **The engine turns briskly but does not start:** it may be fuel, ignition or a sensor. On a cold morning, diesel can have thickened. Up to 10 seconds at a time, 30 seconds between, and stop after three tries. Still nothing? Call, and say: 「セルは回りますが、エンジンがかかりません。レッカー車をお願いします。」 *Seru wa mawarimasu ga, enjin ga kakarimasen. Rekkāsha o onegai shimasu.* (It turns but does not start. A tow truck, please.)
 - **A loud grinding or whining noise:** do not try again, and call.
@@ -61,6 +61,7 @@ If you connect them:
 
 - Both cars in P or neutral, with the parking brake on. Nobody stands between them.
 - No cigarettes, no flames, and keep your face away. A battery gives off a gas that burns easily.
+- Keep leads, sleeves, scarves and hair away from the fan and the belts. They turn the moment the engine starts.
 - The ends of the leads must not touch each other.
 - The last end of the black lead goes to the car with the dead battery, but not to its −: take metal on the engine of the same car, away from the battery.
 - Take the leads off in the reverse order.
@@ -71,7 +72,7 @@ If you connect them:
 
 1. **If the red battery light stays on, or any other red light once the parking brake is off, do not drive, and call.** The car can stop while you drive.
 2. **Was it only the pedal, the key or the steering? Then you need no workshop.** Replace the battery of the key soon. If pressing the brake harder was what helped, have somebody look before you drive whether the brake lights come on. If they do not, do not drive, and call.
-3. **After a jump start, or if the engine turned slowly and weakly, do not switch it off. Drive to a workshop or a dealer, and have the battery and the alternator tested.** Once it is off, it may not start again. If they are closed, go home, or where it does not matter if the car does not start.
+3. **After a jump start, or if the engine turned slowly and weakly, do not switch it off. Drive to a workshop or a dealer, and have the battery and the alternator tested.** Once it is off, it may not start again, but do switch it off to refuel. If they are closed, go home, or where it does not matter if the car does not start.
 4. Tell them: a light left on, the last drive, the age of the battery, a dash cam added later.
 
 ## Before you pay for a new battery
