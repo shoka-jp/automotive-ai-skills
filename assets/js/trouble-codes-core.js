@@ -43,12 +43,13 @@ export function kindOf(code) {
 /**
  * What to show for these codes: [{ id, codes }], the most urgent first and otherwise in the order in which they were typed. `groups` is a list of
  * { id, codes, rank }; codes is the text of the data file. Codes of one group share one explanation, and so do those of one kind without a group.
+ * Nobody can say how urgent those are, so they stand last, except the brakes and the steering: only what stops the car at once comes before them.
  */
 export function explain(codes, groups) {
   const shown = new Map();
   for (const code of codes) {
     const group = groups.find(one => expand(one.codes).includes(code)), id = group?.id ?? kindOf(code);
-    if (!shown.has(id)) shown.set(id, { id, known: Boolean(group), rank: group?.rank ?? 90, codes: [] });
+    if (!shown.has(id)) shown.set(id, { id, known: Boolean(group), rank: group?.rank ?? (id === 'chassis' ? 15 : 90), codes: [] });
     shown.get(id).codes.push(code);
   }
   return [...shown.values()].sort((a, b) => a.rank - b.rank);
@@ -58,11 +59,16 @@ export function explain(codes, groups) {
 export const questionFor = (codes, text, comma) => text.replaceAll('CODES', codes.join(comma)).trim() + '\n';
 
 /**
- * Makes a card of the page (details.code) speak of these codes only: their numbers in its heading, and no line about another code of its group.
+ * Makes a card of the page (details.code) speak of these codes only: their numbers in its heading and before a line that is about some of them,
+ * and no line about another code of its group.
  */
 export function fit(card, codes, comma) {
   card.querySelector('.numbers').textContent = codes.join(comma);
-  for (const line of card.querySelectorAll('[data-each]')) line.hidden = !expand(line.dataset.each).some(code => codes.includes(code));
+  for (const line of card.querySelectorAll('[data-each]')) {
+    const own = expand(line.dataset.each).filter(code => codes.includes(code)), name = line.querySelector('strong');
+    line.hidden = !own.length;
+    if (own.length) name.textContent = own.join(comma) + /[:：]\s*$/.exec(name.textContent)[0];
+  }
   for (const list of card.querySelectorAll('.each')) list.hidden = !list.querySelector('[data-each]:not([hidden])');
 }
 
