@@ -43,7 +43,7 @@ urgent: true
 An orange or yellow light, such as the engine, stays on: call before the next drive, even if the car seems to run as usual. JAF advises against driving with the engine light on, and asks you to call ([its page, in Japanese](https://jaf.or.jp/common/car-trouble-qa/warning-lamp/yellow/faq11)). **If it flashes, or the engine shakes or is weak, do not drive at all:** [Whom to call](#whom-to-call).
 
 1. **Ask your dealer or a workshop:** 「オレンジ色のエンジン警告灯が消えません。そちらまで乗って行ってよいですか。」 *Orenji-iro no enjin keikokutō ga kiemasen. Sochira made notte itte yoi desu ka?* (The orange engine light stays on. May I drive it to you?)
-2. **Closed? Ask the road service of the car insurance or [JAF (0570-00-8139)](tel:0570008139):** 「乗ってよいか、見てもらえますか。」 *Notte yoi ka, mite moraemasu ka?* (Can somebody check whether I may drive?)
+2. **Closed? Ask the road service of the car insurance or JAF ([0570-00-8139](tel:0570008139)):** 「乗ってよいか、見てもらえますか。」 *Notte yoi ka, mite moraemasu ka?* (Can somebody check whether I may drive?)
 3. No long trips until somebody has looked at it. Take a train or another car.
 
 ## Smoke, fire, a smell of fuel
