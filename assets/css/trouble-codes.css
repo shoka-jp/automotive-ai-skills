@@ -60,7 +60,7 @@ details.code .numbers-all { margin-top: 0.9rem; color: var(--grease); overflow-w
 .codes textarea { width: 100%; margin-top: 0.6rem; padding: 0.6rem; border: 1px solid var(--grease); background: var(--paper-raised); color: var(--ink); font: 0.875rem/1.5 var(--body); }
 
 /* The page of one group (_layouts/code.html) has the same parts, open, with headings of the first order below its title. */
-.one-code h1 { overflow-wrap: anywhere; }
+.doc.codes .one-code h1 { margin: 0.1rem 0 0.4rem; padding-bottom: 0.3rem; font-size: clamp(1.4rem, 4.6vw, 2.1rem); overflow-wrap: anywhere; }
 .doc.codes .one-code h2 { margin: 1.4rem 0 0; }
 .one-code ul { margin: 0.4rem 0 0; padding-left: 1.2rem; }
 .one-code li { margin-top: 0.4rem; }
