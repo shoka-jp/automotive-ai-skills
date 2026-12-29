@@ -1,0 +1,58 @@
+/**
+ * Which explanation belongs to a trouble code. No page and no network, so tests/trouble-codes.test.js runs it in Node. The explanations are in
+ * _data/trouble_codes.yml; the page (tools/trouble-codes*.html) has all of them, each with its codes in data-codes.
+ */
+
+/** 'P0300-P0312 P0316' as a list. A range counts in ordinary numbers, so it never holds a code with a letter, such as P030A. */
+export function expand(codes) {
+  return codes.trim().split(/\s+/).flatMap(part => {
+    const [first, last] = part.split('-');
+    if (!last) return [first];
+    const from = Number(first.slice(1)), to = Number(last.slice(1));
+    return Array.from({ length: to - from + 1 }, (_, i) => first[0] + String(from + i).padStart(4, '0'));
+  });
+}
+
+/**
+ * The codes in what somebody typed or pasted, each one once, in their order. People write p0171, Ｐ０１７１, "P 0171", PO171 with the letter O, P171 or
+ * only 0171, leave out the space (P0171P0300), and some readers put the kind of failure behind it (P0171-00, P0171:16). Numbers without a letter count only when no code has one:
+ * a year or a mileage in the same text is no code.
+ */
+export function codesIn(text) {
+  const plain = text.normalize('NFKC').toUpperCase(), found = [];
+  const add = (letter, digits) => {
+    const code = letter + digits.replaceAll('O', '0').padStart(4, '0');
+    if (/^[PCBU][0-3][\dA-F]{3}$/.test(code) && !found.includes(code)) found.push(code);
+  };
+  for (const [, letter, digits] of plain.matchAll(/(?<![A-Z])([PCBU])[ -]?([\dO][\dA-FO]{2,3})(?![\dA-OQ-TV-Z])/g)) add(letter, digits);
+  if (!found.length && /^[\s\dA-FO,、。・;:/-]+$/.test(plain)) {
+    for (const [digits] of plain.matchAll(/(?<![A-Z\d])[\dO][\dA-FO]{2,3}(?![\dA-Z])/g)) add('P', digits);
+  }
+  return found;
+}
+
+/**
+ * What can be said about a code that no group has: "maker" (each maker gives this number a meaning of its own), "chassis" (brakes, steering and
+ * the like), "body" (airbags, doors, air conditioner and the like), "network" (talk between control modules) or "unlisted".
+ */
+export function kindOf(code) {
+  const maker = code[0] === 'P' ? /^P(1|3[0-3])/.test(code) : /^.[12]/.test(code);
+  return { C: 'chassis', B: 'body' }[code[0]] ?? (maker ? 'maker' : code[0] === 'U' ? 'network' : 'unlisted');
+}
+
+/**
+ * What to show for these codes: [{ id, codes }], the most urgent first and otherwise in the order in which they were typed. `groups` is a list of
+ * { id, codes, rank }; codes is the text of the data file. Codes of one group share one explanation, and so do those of one kind without a group.
+ */
+export function explain(codes, groups) {
+  const shown = new Map();
+  for (const code of codes) {
+    const group = groups.find(one => expand(one.codes).includes(code)), id = group?.id ?? kindOf(code);
+    if (!shown.has(id)) shown.set(id, { id, known: Boolean(group), rank: group?.rank ?? 90, codes: [] });
+    shown.get(id).codes.push(code);
+  }
+  return [...shown.values()].sort((a, b) => a.rank - b.rank);
+}
+
+/** The question for an AI, with the codes in it. What the owner knows about the car goes into the empty brackets. */
+export const questionFor = (codes, text, comma) => text.replaceAll('CODES', codes.join(comma)).trim() + '\n';

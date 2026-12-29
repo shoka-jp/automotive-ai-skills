@@ -1,0 +1,122 @@
+{%- comment -%} What a trouble code means, once for both languages (tools/trouble-codes*.html). Words and explanations are in _data/trouble_codes.yml.
+All explanations stand in the page, closed, so it works without a script and a search engine finds them; assets/js/trouble-codes.js brings
+those of the typed codes up. The page that reads a car takes them from here, too (assets/js/obd2-reader.js), so it needs data-codes, data-rank and data-each. {%- endcomment -%}
+{%- assign words = site.data.trouble_codes -%}{%- assign lang = include.lang -%}{%- assign t = words.page[lang] -%}{%- assign suffix = '' -%}{%- if lang == 'ja' -%}{%- assign suffix = '.ja' -%}{%- endif -%}
+{%- capture version -%}?v={{ site.github.build_revision | default: 'local' }}{%- endcapture -%}
+{%- capture stopped -%}/docs/car-stopped{{ suffix }}.html{%- endcapture -%}
+{%- if lang == 'ja' -%}{%- assign whom = stopped | append: '#電話する順番' -%}{%- assign comma = '、' -%}{%- assign colon = '：' -%}{%- else -%}{%- assign whom = stopped | append: '#whom-to-call' -%}{%- assign comma = ', ' -%}{%- assign colon = ': ' -%}{%- endif -%}
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  {% include seo.html %}
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": {{ t.title | strip_html | jsonify }}, "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web browser", "isAccessibleForFree": true, "inLanguage": "{{ lang }}", "url": "{{ page.url | absolute_url }}", "author": {"@type": "Person", "name": "Sho Kamakura", "url": "https://github.com/shoka-jp"}, "codeRepository": "https://github.com/shoka-jp/automotive-ai-skills"}</script>
+  <link rel="alternate" hreflang="en" href="{{ page.langs.en | absolute_url }}">
+  <link rel="alternate" hreflang="ja" href="{{ page.langs.ja | absolute_url }}">
+  <link rel="alternate" hreflang="x-default" href="{{ page.langs.en | absolute_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/trouble-codes.css' | relative_url }}{{ version }}">
+  <link rel="icon" type="image/svg+xml" href="{{ '/assets/automotive-ai-skills-logo.svg' | relative_url }}">
+  <link rel="modulepreload" href="{{ '/assets/js/trouble-codes-core.js' | relative_url }}{{ version }}">
+  {% include theme-init.html %}
+</head>
+<body>
+{% include site-header.html lang=lang langs=page.langs %}
+<main class="doc codes">
+  <h1>{{ t.title }}</h1>
+  <p class="lead">{{ t.lead }}</p>
+  <form id="look" autocomplete="off" hidden>
+    <label for="code">{{ t.field }}</label>
+    <div class="row"><input id="code" type="text" maxlength="200" autocapitalize="characters" spellcheck="false" enterkeyhint="search" aria-describedby="hint"> <button class="btn btn-primary" type="submit">{{ t.look_up }}</button></div>
+    <p id="hint" class="small">{{ t.hint }}</p>
+    <p id="said" role="status"></p>
+  </form>
+  <p class="examples">{{ t.try }}{% for one in words.examples %} <a href="#{{ one.group }}" data-code="{{ one.code }}">{{ one.code }}</a>{% endfor %}</p>
+  {%- comment -%} Whoever looks for a code may have a light on right now. {%- endcomment %}
+  <p class="stop">{{ t.stop }} <a href="{{ whom | relative_url }}">{{ t.whom }}&nbsp;→</a></p>
+
+  <section id="found" aria-labelledby="found-title" hidden>
+    <h2 id="found-title" tabindex="-1"></h2>
+    <p class="small">{{ t.names_test }}</p>
+    <div id="cards"></div>
+    <p class="go"><button id="ai" class="btn" type="button">{{ t.ai }}</button> <span class="small">{{ t.ai_note }}</span></p>
+    <p id="ai-said" role="status"></p>
+    <textarea id="question" rows="12" readonly hidden aria-label="{{ t.ai }}"></textarea>
+  </section>
+
+  <section id="next" aria-labelledby="next-title">
+    <h2 id="next-title">{{ t.next }}</h2>
+    <ul>
+      {%- for step in t.steps %}
+      <li>{{ step.text }} <a href="{{ step.url | relative_url }}">{{ step.link }}&nbsp;→</a></li>
+      {%- endfor %}
+    </ul>
+  </section>
+
+  <section id="all" aria-labelledby="all-title">
+    <h2 id="all-title">{{ t.list }}</h2>
+    <p class="small">{{ t.list_note }} {{ t.names_test }}</p>
+    {%- for group in words.groups %}{% assign codes = group.codes | split: ' ' %}
+    <details class="code" id="{{ group.id }}" data-codes="{{ group.codes }}" data-rank="{{ group.rank }}">
+      <summary><span class="numbers">{% for one in codes limit: 2 %}{{ one | replace: '-', '–' }}{% unless forloop.last %}{{ comma }}{% endunless %}{% endfor %}{% if codes.size > 2 %} …{% endif %}</span> <strong>{{ group.name[lang] }}</strong></summary>
+      {%- if group.only %}
+      <p class="only">{{ t.only[group.only] }}</p>
+      {%- endif %}
+      {%- if group.stop %}
+      <p class="first"><strong>{{ t.stop_now }}{{ colon }}</strong>{{ group.stop[lang] }}</p>
+      {%- endif %}
+      <h3>{{ t.noticed }}</h3>
+      <p>{{ group.noticed[lang] }}</p>
+      {%- if group.each %}
+      <ul class="each" aria-label="{{ t.each }}">
+        {%- for one in group.each %}
+        <li data-each="{{ one[0] }}"><strong>{{ one[0] | replace: '-', '–' | replace: ' ', comma }}{{ colon }}</strong>{{ one[1][lang] }}</li>
+        {%- endfor %}
+      </ul>
+      {%- endif %}
+      <h3>{{ t.free }}</h3>
+      <ul>{% for one in group.free %}<li>{{ one[lang] }}</li>{% endfor %}</ul>
+      <h3>{{ t.causes }}</h3>
+      <ul>{% for one in group.causes %}<li>{{ one[lang] }}</li>{% endfor %}</ul>
+      <h3>{{ t.wait }}</h3>
+      <p>{{ group.wait[lang] }}</p>
+      <h3>{{ t.ask }}</h3>
+      <ul class="said">{% for one in group.ask %}<li>{% if lang == 'ja' %}「{{ one.ja | remove: '。' }}」{% else %}“{{ one.en }}”{% endif %}</li>{% endfor %}</ul>
+      <h3>{{ t.hold }}</h3>
+      <p>{{ group.hold[lang] }}</p>
+      <p class="small numbers-all">{{ group.codes | replace: '-', '–' | replace: ' ', comma }}</p>
+    </details>
+    {%- endfor %}
+    {%- for other in t.others %}
+    <details class="code" id="{{ other[0] }}" data-codes="" data-rank="90"{% if other[0] == 'unlisted' %} hidden{% endif %}>
+      <summary><span class="numbers">{% case other[0] %}{% when 'maker' %}P1…{{ comma }}P30–P33…{% when 'chassis' %}C…{% when 'body' %}B…{% when 'network' %}U…{% endcase %}</span> <strong>{{ other[1].name }}</strong></summary>
+      <p>{{ other[1].text }}</p>
+    </details>
+    {%- endfor %}
+  </section>
+
+  <section id="where" aria-labelledby="where-title">
+    <h2 id="where-title">{{ t.where }}</h2>
+    <p>{{ t.where_text }} <a href="{{ '/tools/obd2-reader' | append: suffix | append: '.html' | relative_url }}">{{ t.where_link }}&nbsp;→</a></p>
+  </section>
+  <section id="about" aria-labelledby="about-title">
+    <h2 id="about-title">{{ t.about }}</h2>
+    <p class="small">{{ t.about_text }}</p>
+    <p class="small"><a href="https://github.com/shoka-jp/automotive-ai-skills/issues/new?template=first-experience.yml">{{ t.feedback }}</a></p>
+  </section>
+</main>
+<footer class="shell-footer">
+  <div class="bar">
+    <span><a href="https://github.com/shoka-jp/automotive-ai-skills/blob/main/LICENSE">MIT License</a> © 2026 Sho Kamakura</span>
+    {%- for link in shell.footer %}
+    <a href="{{ link.url | relative_url }}"{% if link.hreflang %} hreflang="{{ link.hreflang }}"{% endif %}>{{ link.text }}</a>
+    {%- endfor %}
+    <a href="https://github.com/shoka-jp/automotive-ai-skills">github.com/shoka-jp/automotive-ai-skills</a>
+  </div>
+</footer>
+<script type="application/json" id="words">{"shown_one": {{ t.shown_one | jsonify }}, "shown_many": {{ t.shown_many | jsonify }}, "not_a_code": {{ t.not_a_code | jsonify }}, "empty": {{ t.empty | jsonify }}, "copied": {{ t.copied | jsonify }}, "not_copied": {{ t.not_copied | jsonify }}, "question": {{ t.question | jsonify }}, "comma": {{ comma | jsonify }}}</script>
+<script type="module" src="{{ '/assets/js/trouble-codes.js' | relative_url }}{{ version }}"></script>
+</body>
+</html>
