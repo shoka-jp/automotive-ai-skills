@@ -3,7 +3,7 @@
 [hidden] { display: none !important; }
 .codes { padding-bottom: 0; }
 @media (max-width: 560px) { .doc.codes { padding-top: 1rem; } } /* the field and the examples are on the first screen, also with a wide font */
-.doc.codes h1 { font-size: clamp(1.55rem, 5vw, 2.3rem); text-transform: none; line-height: 1.25; margin-bottom: 0.7rem; }
+.doc.codes h1 { font-size: clamp(1.55rem, 5vw, 2.3rem); text-transform: none; line-height: 1.25; margin-bottom: 0.5rem; }
 .doc.codes h2 { margin: 0; padding: 0; border: 0; font: 700 1.25rem/1.4 var(--body); letter-spacing: 0; text-transform: none; }
 .doc.codes h2::before { content: none; }
 /* Japanese breaks between phrases, where the browser knows them. */
@@ -16,7 +16,7 @@
 .codes section { margin: 1.6rem 0 0; }
 .codes #found-title:focus { outline: none; } /* it only takes the reading position */
 
-#look { margin-top: 1rem; }
+#look { margin-top: 0.8rem; }
 #look label { display: block; font-weight: 700; color: var(--ink); }
 .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.5rem; margin-top: 0.3rem; }
 .row input { width: 100%; min-height: 3rem; padding: 0.5rem 0.7rem; border: 2px solid var(--rule-strong); border-radius: 0; background: var(--paper-raised); color: var(--ink); font: 600 1.125rem/1.4 var(--mono); }
@@ -27,7 +27,7 @@
 .codes #hint { margin-top: 0.3rem; }
 .codes #said { font-weight: 600; color: var(--ink); }
 .codes #said:empty, #ai-said:empty { display: none; }
-.examples { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; }
+.codes .examples { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; margin-top: 0.2rem; }
 .examples a { display: inline-flex; align-items: center; min-height: 2.75rem; font: 600 1rem/1.4 var(--mono); }
 .codes .examples .only-light { font-family: var(--body); }
 .codes .stop { padding-left: 0.7rem; border-left: 4px solid var(--orange); color: var(--ink); line-height: 1.5; }
@@ -56,6 +56,6 @@ details.code .numbers-all { margin-top: 0.9rem; color: var(--grease); overflow-w
 .codes textarea { width: 100%; margin-top: 0.6rem; padding: 0.6rem; border: 1px solid var(--grease); background: var(--paper-raised); color: var(--ink); font: 0.875rem/1.5 var(--body); }
 
 @media print {
-  #look, .examples, .go, #all, #where, .codes textarea { display: none !important; }
+  #look, .examples, .go, #all > :not(details[open]), #where, .codes textarea { display: none !important; }
   details.code { break-inside: avoid; }
 }

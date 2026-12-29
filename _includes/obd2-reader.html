@@ -165,7 +165,7 @@ start, prepare (before a real car is connected), reading (or checking), result, 
       <li><span class="sign" id="count" aria-hidden="true"></span><p></p></li>
       <li><span class="sign" aria-hidden="true">?</span><p></p></li>
     </ul>
-    {%- comment -%} One line for each code; it opens. The explanations come from the page about trouble codes, the note goes to the end of each. {%- endcomment %}
+    {%- comment -%} One line for each explanation; it opens. The explanations come from the page about trouble codes, the note goes to the end of each. {%- endcomment %}
     {%- capture meanings -%}{{ '/tools/trouble-codes' | append: suffix | append: '.html' | relative_url }}{%- endcapture %}
     <div id="meanings" role="group" aria-label="{{ t.meanings }}" data-page="{{ meanings }}" data-more="{{ t.meanings_more }}" hidden></div>
     <template id="meaning-note"><p class="small">{{ t.meanings_note }}{{ t.script.space }}<a href="{{ meanings }}">{{ t.meanings_all }}&nbsp;→</a></p></template>

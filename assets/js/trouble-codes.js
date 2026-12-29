@@ -11,7 +11,7 @@ let shown = [];
 
 /** Every card goes back to its place in the list, closed, with all its lines and its own numbers. */
 function reset() {
-  for (const card of all.toReversed()) {
+  for (const card of [...all].reverse()) {
     $('all').insertBefore(card, places.get(card) ?? null);
     card.open = false;
     card.hidden = hidden.includes(card);
@@ -34,6 +34,7 @@ function show(codes) {
   }));
   $('found').hidden = !found.length;
   $('found-title').textContent = codes.join(t.comma);
+  for (const link of document.querySelectorAll('.doc-langs a')) link.hash = codes.join(','); // the Japanese page is the one for the counter
   $('question').hidden = true;
   $('ai-said').textContent = '';
   $('said').textContent = !found.length ? '' : found.length === 1 ? t.shown_one : t.shown_many.replace('NUMBER', found.length);
@@ -51,6 +52,7 @@ $('look').addEventListener('submit', event => {
   const codes = codesIn(field.value);
   if (codes.length) { field.value = codes.join(' '); field.blur(); go(codes); return; }
   show([]);
+  history.replaceState(null, '', location.pathname + location.search);
   $('said').textContent = field.value.trim() ? t.not_a_code : t.empty;
 });
 for (const link of document.querySelectorAll('[data-code]')) {
@@ -64,7 +66,9 @@ $('ai').addEventListener('click', async () => {
 
 /** An address can name codes (#P0171,P0300) or a group (#lean). */
 function follow() {
-  const name = decodeURIComponent(location.hash.slice(1)), card = all.find(({ id }) => id === name), codes = card ? [] : codesIn(name);
+  let name = location.hash.slice(1);
+  try { name = decodeURIComponent(name); } catch { /* a % that belongs to nothing: as it is */ }
+  const card = all.find(({ id }) => id === name), codes = card ? [] : codesIn(name);
   if (codes.length) { field.value = codes.join(' '); show(codes); $('found').scrollIntoView(); }
   if (card) { card.open = true; card.scrollIntoView(); }
 }
