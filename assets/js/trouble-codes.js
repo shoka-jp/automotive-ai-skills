@@ -33,7 +33,8 @@ function show(codes) {
     return card;
   }));
   $('found').hidden = !found.length;
-  $('found-title').textContent = codes.join(t.comma);
+  const [only, ...others] = $('cards').children;
+  $('found-title').textContent = codes.join(t.comma) + (only && !others.length ? t.colon + only.querySelector('summary strong').textContent : ''); // the answer first; the names of several stand on their cards
   for (const link of document.querySelectorAll('.doc-langs a, #next a[href*="symptom-card"]')) link.hash = codes.join(','); // the Japanese page is the one for the counter, and the card has a field for the codes
   $('question').hidden = true;
   $('ai-said').textContent = '';

@@ -89,8 +89,8 @@ page:
     where: Only the light, and no code?
     drive: May I drive?
     light:
-    - {name: "The engine light flashes, the engine shakes or is weak, or a red light is on, too:", text: "do not drive, not even to the workshop. Call the road service.", link: "Whom to call in Japan, and what to ask", url: "/docs/car-stopped.html#whom-to-call"}
-    - {name: "None of these, only the orange (yellow) engine light stays on:", text: "before the next drive, call your dealer or a workshop, and ask whether you may drive it there. If they are closed, call a road service, such as that of your car insurance. No long trips until somebody has looked at it.", link: "In Japan: whom to call, and what to say", url: "/docs/car-stopped.html#an-orange-warning-light"}
+    - {name: "The engine light flashes, the engine shakes or is weak, or a red light is on, too:", text: "do not drive, not even to the workshop. Call the road service.", link: Whom to call in Japan, url: "/docs/car-stopped.html#whom-to-call"}
+    - {name: "None of these, only the orange (yellow) engine light stays on:", text: "before the next drive, call your dealer or a workshop, and ask whether you may drive it there. If they are closed, call a road service, such as that of your car insurance. No long trips until somebody has looked at it.", link: "In Japan: what to say", url: "/docs/car-stopped.html#an-orange-warning-light"}
     - {name: "It has gone out again:", text: "have the car looked at all the same. The code is often still stored."}
     - {name: "No light, but a smog check soon:", text: "after a new battery, a repair or cleared codes, the car first has to finish its own self-tests. Drive as usual for some days, in the city and on the highway, and have it read whether they are finished before you go.", link: What the test accepts, url: "/tools/obd2-reader.html#soon"}
     where_text: A workshop can read the code. With an adapter, an Android phone or a computer can, too.
@@ -174,8 +174,8 @@ page:
     where: コードは分からず、警告灯だけついているとき
     drive: 乗ってもよいか
     light:
-    - {name: "エンジンの警告灯が点滅する、ふるえる、力が出ない、赤い警告灯もついている：", text: "工場までも運転しないで、ロードサービスを呼んでください。", link: 電話する順番と、来てもらう前に聞くこと, url: "/docs/car-stopped.ja.html#電話する順番"}
-    - {name: "どれでもなく、オレンジ（黄色）のエンジンのマークだけがついている：", text: "次に乗る前に、販売店か整備工場に電話して、乗って行ってよいかを聞いてください。店が閉まっていたら、自動車保険などのロードサービスに電話してください。見てもらうまで、遠出はしないでください。", link: 電話する相手と、言う言葉, url: "/docs/car-stopped.ja.html#オレンジの警告灯"}
+    - {name: "エンジンの警告灯が点滅する、ふるえる、力が出ない、赤い警告灯もついている：", text: "工場までも運転しないで、ロードサービスを呼んでください。", link: 電話する順番, url: "/docs/car-stopped.ja.html#電話する順番"}
+    - {name: "どれでもなく、オレンジ（黄色）のエンジンのマークだけがついている：", text: "次に乗る前に、販売店か整備工場に電話して、乗って行ってよいかを聞いてください。店が閉まっていたら、自動車保険などのロードサービスに電話してください。見てもらうまで、遠出はしないでください。", link: 電話で聞く言葉, url: "/docs/car-stopped.ja.html#オレンジの警告灯"}
     - {name: "一度ついて、消えた：", text: "消えても、点検を受けてください。コードが残っていることがあります。"}
     - {name: "ついていないが、車検が近い：", text: "バッテリーを換えたり、コードを消したりしたばかりなら、車が自分でする検査が終わっていないことがあります。数日ふだんどおりに走ってから、終わっているかを整備工場で見てもらってください。", link: 車検の前に見る所, url: /docs/ja/shaken-checklist.html}
     where_text: コードは整備工場で読めます。アダプタがあれば、Androidのスマートフォンやパソコンでも読めます。

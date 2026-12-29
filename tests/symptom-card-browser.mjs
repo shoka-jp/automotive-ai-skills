@@ -91,7 +91,7 @@ try {
         const { end } = await box(page, '.answers label:nth-child(4)');
         assert.ok(end <= 640, `${lang}: the first four answers end at ${end} px with ${font}`);
       });
-      assert.equal(await href(page.locator('.stop a')), CALLS[lang], 'before anything is tapped');
+      assert.equal(await href(page.locator('.stop a').first()), CALLS[lang], 'before anything is tapped');
       assert.equal(await page.locator('.question').count(), 8);
       assert.deepEqual(await page.locator('#danger').evaluate(node => [node.textContent, node.getAttribute('role'), node.offsetHeight]), ['', 'alert', 0]);
       // Before anything is tapped there is no card, and what is printed is the empty form.
@@ -142,6 +142,9 @@ try {
       await tap(page, 'light yellow');
       assert.equal((await card()).light, 'オレンジや黄色（ほか）');
       assert.ok(await page.locator('#ring').isVisible(), 'below the card: call before the next drive');
+      const [here, there] = await page.locator('#ring-here p, #ring').evaluateAll(list => list.map(node => [node.textContent, node.querySelector('a').href]));
+      assert.deepEqual(here, there, 'and right below the buttons of the lights, where it was tapped');
+      assert.match(decodeURI(here[1]), lang === 'ja' ? /car-stopped\.ja\.html#オレンジの警告灯$/ : /car-stopped\.html#an-orange-warning-light$/);
       await tap(page, 'sound squeal', 'where left');
       assert.equal((await card()).strange, '音がする（キーキー・キュルキュル、左）、エンジンがかからない');
       await tap(page, 'strange noise');
@@ -377,11 +380,27 @@ try {
       assert.deepEqual([await without.page.locator('#copy, #ai').evaluateAll(list => list.every(node => node.checkVisibility())), await without.page.locator('#share, #print, #blank').evaluateAll(list => list.filter(node => node.getClientRects().length).length)], [true, 0], 'no dead button');
       await without.context.close();
     }
+    { // From the page about trouble codes: its codes come along into their field, beside what stands there already, and leave the address.
+      const { context, page, errors } = await visit(lang);
+      await tap(page, 'strange noise');
+      await page.fill('[name=own-light]', 'P0420');
+      await page.goto(`${page.url().replace('symptom-card', 'trouble-codes')}#P0420,P0171`);
+      await page.locator('html[data-ready=codes]').waitFor();
+      await page.locator('#next a[href*="symptom-card"]').tap();
+      for (const time of ['there', 'loaded again']) {
+        await page.locator('html.ready').waitFor();
+        assert.deepEqual([await page.inputValue('[name=own-light]'), new URL(page.url()).hash, await page.locator('[name=strange][value=noise]').isChecked()], ['P0420 P0171', '', true], time);
+        assert.match(await page.locator('#card .light dd').textContent(), /故障コード P0420、P0171/);
+        await page.reload();
+      }
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
     { // Without JavaScript, or when a script does not come: the form with every question as text, and nothing that cannot be used.
       const { context, page } = await visit(lang, { javaScriptEnabled: false, ready: false });
       assert.deepEqual([await page.locator('#steps').isVisible(), await page.locator('#result').isVisible(), await page.locator('main button:visible').count(), await page.locator('#paper .block').count()], [false, false, 0, 12]);
       assert.ok((await box(page, '#paper .note')).end <= 640, 'the reason stands on the first screen');
-      assert.ok(await page.locator('.stop').first().isVisible() && await href(page.locator('.stop a')) === CALLS[lang]);
+      assert.ok(await page.locator('.stop').first().isVisible() && await href(page.locator('.stop a').first()) === CALLS[lang]);
       assert.equal(await href(page.locator('.star a')), CALLS[lang]);
       assert.ok(await fits(page));
       assert.equal(await sheets(page), 1);
