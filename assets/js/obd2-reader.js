@@ -151,9 +151,10 @@ async function explainCodes(codes) {
   const own = drawn, place = $('meanings'); // not `turn`: with a real car, leave() comes right after the result
   const { cards, explain, fit } = (codes.length && await openBook()) || {};
   if (!cards || own !== drawn) return;
-  const groups = [...cards.values()].filter(({ dataset }) => dataset.codes).map(({ id, dataset }) => ({ id, codes: dataset.codes, rank: Number(dataset.rank) }));
+  const groups = [...cards.values()].filter(({ dataset }) => dataset.codes).map(({ id, dataset }) => ({ id, codes: dataset.codes, rank: Number(dataset.rank), halt: dataset.halt })), found = explain(codes, groups);
   const dangers = new Set();
-  place.replaceChildren(...explain(codes, groups).flatMap(({ id, codes: these }) => {
+  if (found.some(({ halt }) => halt)) $('light-now').hidden = true; // this code says not to drive, so nobody reads to ask whether they may drive to the workshop
+  place.replaceChildren(...found.flatMap(({ id, codes: these }) => {
     const card = document.importNode(cards.get(id), true), danger = card.querySelector('.first');
     card.removeAttribute('id'); // the practice cars have names like these
     card.hidden = false;

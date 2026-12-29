@@ -46,7 +46,7 @@ test('above the list stand only what this is for, the danger line and the two bu
 test('readers outside Japan are told what works for them, and only pages that do are named', () => {
   const [outside] = read('README.md').split('\n').filter(text => text.startsWith('**Outside Japan?**')), card = /<p><strong>Outside Japan\?<\/strong>(.*?)<\/p>/.exec(section)[1];
   const links = [...outside.matchAll(/\]\((\S+?)\)/g)].map(([, href]) => place(href).split('?')[0]), onSite = [...card.matchAll(/href="([^"]+)"/g)].map(([, href]) => place(href.replace(/(\}\})\?.*$/, '$1').replace(/^(.*\}\})(#.*)$/, (_, page, part) => `${file(page)}${part}`)).split('?')[0]);
-  assert.deepEqual(links, ['tools/trouble-codes#where', 'tools/trouble-codes', 'tools/obd2-reader', 'tools/vehicle-brief', 'skills', 'https://www.nhtsa.gov/recalls']);
+  assert.deepEqual(links, ['tools/trouble-codes#inspection', 'tools/trouble-codes', 'tools/obd2-reader', 'tools/vehicle-brief', 'skills', 'https://www.nhtsa.gov/recalls']);
   assert.deepEqual(onSite, links);
   const plain = text => text.split(/<[^>]*>|\]\([^)]*\)|[[*]/).join('').replace('Outside Japan?', '').trim();
   assert.equal(plain(card), plain(outside));

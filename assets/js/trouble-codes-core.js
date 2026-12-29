@@ -49,7 +49,7 @@ export function kindOf(code) {
 
 /**
  * What to show for these codes: [{ id, codes }], the most urgent first and otherwise in the order in which they were typed. `groups` is a list of
- * { id, codes, rank }; codes is the text of the data file. Codes of one group share one explanation, and so do those of one kind without a group.
+ * { id, codes, rank, halt }; codes and halt are the texts of the data file. Codes of one group share one explanation, and so do those of one kind without a group.
  * Nobody can say how urgent those are, so they stand last, except the brakes and the steering: only what stops the car at once comes before them.
  */
 export function explain(codes, groups) {
@@ -57,7 +57,10 @@ export function explain(codes, groups) {
   for (const code of codes) {
     const group = groups.find(one => expand(one.codes).includes(code)), id = group?.id ?? kindOf(code);
     if (!shown.has(id)) shown.set(id, { id, known: Boolean(group), rank: group?.rank ?? (id === 'chassis' ? 15 : 90), codes: [] });
-    shown.get(id).codes.push(code);
+    const one = shown.get(id);
+    one.codes.push(code);
+    // By itself a reason not to drive: it comes first, whatever the rest of its group is about, and nobody reads beside it to ask whether they may drive.
+    if (group?.halt && expand(group.halt).includes(code)) Object.assign(one, { halt: true, rank: Math.min(one.rank, 10) });
   }
   return [...shown.values()].sort((a, b) => a.rank - b.rank);
 }

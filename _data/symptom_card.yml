@@ -241,7 +241,7 @@ together:
      [ふるえ, 震え, 振動, ガタガタ, ガクガク, ブルブル, 加速し, 加速が悪, 力が出, 力がな, パワーが, 進まない, shak, shudder, vibrat, judder, runs rough, running rough, no power, loses power, lost power, loss of power, losing power, is weak, sluggish, won't accelerate, poor acceleration]]}
 
 # Trouble codes that are by themselves a reason not to drive: halt of _data/trouble_codes.yml. Whoever writes one gets the warning.
-halt: P0008 P0009 P0016-P0019 P0217 P0218 P0524
+halt: P0008 P0009 P0016-P0019 P0093 P0094 P2111 P0217 P0218 P0298 P0524 P0AA6
 
 # The seventh question has a list of the cars with a page of their own (_data/cars.json) and four fields.
 car:

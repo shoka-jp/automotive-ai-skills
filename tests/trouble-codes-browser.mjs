@@ -153,6 +153,9 @@ try {
       assert.ok((await page.locator('#where').boundingBox()).y < 640 && await page.locator('#where li').count() === 4);
       assert.equal(await page.locator('#where li a').first().getAttribute('href'), await page.locator('.stop a').getAttribute('href'), 'danger first, and whom to call');
       assert.match(decodeURI(await page.locator('#where li a').nth(1).getAttribute('href')), lang === 'ja' ? /car-stopped\.ja\.html#オレンジの警告灯$/ : /car-stopped\.html#an-orange-warning-light$/);
+      // The start page leads straight to the line on an inspection.
+      await page.evaluate(() => { location.hash = '#inspection'; });
+      assert.ok((await page.locator('#inspection').boundingBox()).y < 300 && (await page.locator('#inspection').textContent()).startsWith(t.light[3].name));
       // On paper: the answer, not the field and not the whole list.
       await page.emulateMedia({ media: 'print' });
       assert.deepEqual([await page.locator('#cards').isVisible(), await page.locator('#all').isVisible(), await page.locator('#look').isVisible(), await page.locator('.stop').isVisible()], [true, false, false, true]);
