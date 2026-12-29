@@ -45,9 +45,11 @@ those of the typed codes up. The page that reads a car takes them from here, too
     <h3 id="drive">{{ t.drive }}</h3>
     <ul aria-labelledby="drive">
       {%- for one in t.light limit: 2 %}
-      <li><strong>{{ one.name }}</strong>{% if lang == 'en' %}&#32;{% endif %}{{ one.text }} <a href="{{ one.url | relative_url }}">{{ one.link }}&nbsp;→</a></li>
+      <li{% if forloop.last %} id="only-orange"{% endif %}><strong>{{ one.name }}</strong>{% if lang == 'en' %}&#32;{% endif %}{{ one.text }} <a href="{{ one.url | relative_url }}">{{ one.link }}&nbsp;→</a></li>
       {%- endfor %}
     </ul>
+    {%- assign estimate = t.steps | last %}
+    <p>{{ estimate.text }} <a href="{{ estimate.url | relative_url }}">{{ estimate.link }}&nbsp;→</a></p>
     <p class="small">{{ t.names_test }}</p>
     <div id="cards"></div>
     <p class="go"><button id="ai" class="btn" type="button">{{ t.ai }}</button> <span class="small">{{ t.ai_note }}</span></p>
@@ -68,7 +70,7 @@ those of the typed codes up. The page that reads a car takes them from here, too
     <h2 id="all-title">{{ t.list }}</h2>
     <p class="small">{{ t.list_note }} {{ t.names_test }}</p>
     {%- for group in words.groups %}{% assign codes = group.codes | split: ' ' %}
-    <details class="code" id="{{ group.id }}" data-codes="{{ group.codes }}" data-rank="{{ group.rank }}">
+    <details class="code" id="{{ group.id }}" data-codes="{{ group.codes }}" data-rank="{{ group.rank }}"{% if group.halt %} data-halt="{{ group.halt }}"{% endif %}>
       <summary><span class="numbers">{% for one in codes limit: 2 %}{{ one | replace: '-', '–' }}{% unless forloop.last %}{{ comma }}{% endunless %}{% endfor %}{% if codes.size > 2 %} …{% endif %}</span> <strong>{{ group.name[lang] }}</strong></summary>
       {%- if group.only %}
       <p class="only">{{ t.only[group.only] }}</p>

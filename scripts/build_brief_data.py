@@ -280,7 +280,8 @@ def build():
                 for lang, words in until.items():
                     lost = build_signs.missing_words(words, texts[lang], lang)
                     assert not lost, f"{key}: until_done: “{words}” is not in the words of {row['files'][lang]}, which does not have {', '.join(lost)}"
-                    assert len(words) <= build_signs.LONGEST[lang], f'{key}: until_done has {len(words)} characters in {lang}, more than {build_signs.LONGEST[lang]}'
+                    longest = {'en': 230, 'ja': 120}[lang]
+                    assert len(words) <= longest, f'{key}: until_done has {len(words)} characters in {lang}, more than {longest}'
                 item['until_done'] = until
             # The top line of the page is the only place that an owner without any sign sees first.
             assert until or 'park-outside' not in row['tags'], f'{key}: the tag park-outside needs until_done, the advice at the top of the page of the car'

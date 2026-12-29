@@ -5,6 +5,7 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { messages } from '../assets/js/brief-core.js';
 import { cardText, makeCard, tidy } from '../assets/js/symptom-card-core.js';
+import { expand } from '../assets/js/trouble-codes-core.js';
 
 const root = new URL('../', import.meta.url), read = path => readFileSync(new URL(path, root), 'utf8');
 const toJSON = 'import json, sys, yaml; print(json.dumps(yaml.safe_load(open(sys.argv[1], encoding="utf-8"))))';
@@ -112,7 +113,7 @@ strange starter (かけようとすると = When you try to start it): 何も反
 strange feel (ブレーキの感じは = How do the brakes feel?): ペダルがふかふか・奥まで入る = The pedal is soft or goes far down [ブレーキ = brakes] | ペダルが重い = The pedal is hard [ブレーキ = brakes] | 効きが悪い = They brake poorly [ブレーキ = brakes] | 踏むと車が片側に寄る = The car pulls to one side [ブレーキ = brakes] | 踏むと音やふるえが出る = Noise or shaking when braking [ブレーキ = brakes]
 strange liquid (もれた液の色は = Color of the leak): 水のように透明 = Clear like water | 緑かピンクか赤 = Green, pink or red | 茶色か黒 = Brown or black
 strange where (場所は（運転席から見て） = Where, seen from the driver’s seat?): 前 = Front | 左 = Left | 右 = Right | 後ろ = Rear | 車の下 = Under the car | 車の中 = Inside the car | 左前 = Front left | 右前 = Front right | 左後ろ = Rear left | 右後ろ = Rear right
-light: 警告灯 = Light | エンジンをかけても消えない警告灯は = Which warning light stays on after the engine has started?
+light: 警告灯 = Light | エンジンがかかっているときに、ついたままだった警告灯は = Which warning light stayed on while the engine was running?
 light light: ついていない = None | オレンジや黄色のエンジン = Orange or yellow engine | オレンジや黄色（ほか） = Orange or yellow (another one) | 赤いバッテリー = Red battery [赤い警告灯 = a red warning light] | 赤い温度計 = Red thermometer [赤い警告灯 = a red warning light] | 赤い油さし = Red oil can [赤い警告灯 = a red warning light] | 赤い（！） = Red (!) [赤い警告灯 = a red warning light] | 赤（ほか・不明） = Red (another one or not sure) [赤い警告灯 = a red warning light] | 点滅している = It flashes [点滅する警告灯 = a flashing light]
 since: いつから = Since when | いつからですか = Since when?
 since since: 今日から = Today | 昨日から = Yesterday | 数日前から = A few days ago | 数週間前から = A few weeks ago | 1か月以上前から = More than a month ago | 分からない = I do not know
@@ -410,6 +411,12 @@ test('a trouble code stands on the card as a workshop writes it, and leads to it
     assert.match(makeCard(words, { typed: { light: typed } }).danger?.ja ?? 'no warning', new RegExp(danger), typed);
   }
   assert.equal(makeCard(words, { typed: { light: 'エンジン警告灯 P0171' } }).ring, true);
+  // Some codes are by themselves a reason not to drive: the same ones as on the page about codes.
+  const halts = load('_data/trouble_codes.yml').groups.flatMap(({ halt }) => (halt ? expand(halt) : []));
+  assert.deepEqual(expand(words.halt), halts);
+  for (const code of halts) assert.match(makeCard(words, { typed: { light: code } }).danger.ja, new RegExp(`運転しないで.*故障コード ${code}`), code);
+  assert.match(makeCard(words, { picked: { light: ['engine'] }, typed: { light: 'P0171 P0217' } }).danger.en, /^Do not drive.* \(Trouble code P0217\)$/);
+  assert.equal(makeCard(words, { typed: { light: 'P0520' } }).danger, null);
   // The page behind the link can say "stop", for example for the oil pressure. So the link says that it does.
   assert.match(words.page.ja.code_means, /^CODESの.*止まるべきとき/);
   assert.match(words.page.en.code_means, /^CODES: .*when to stop/);

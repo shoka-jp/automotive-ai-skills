@@ -77,18 +77,20 @@ class ThePage(unittest.TestCase):
         # The same sentences for the phone in both languages, and the same light sends nobody to a workshop on their own wheels.
         said = {lang: [re.match(r'「([^」]+)」', point)[1] for point in self.points[lang][PHONE]] for lang in ('en', 'ja')}
         self.assertEqual(said['en'], said['ja'])
-        self.assertEqual(len(said['ja']), 5)
+        self.assertEqual(len(said['ja']), 6)
         for lang, stay, first, jaf in (('en', 'do not drive on, not even to a workshop', 'call before the next drive', 'advises against driving'),
                                        ('ja', '工場までも運転しないで', '次に乗る前に電話します', '走らずに呼ぶよう案内しています')):
             red, orange = self.sections[lang][RED][1], self.sections[lang][ORANGE][1]
             self.assertIn(stay, self.steps[lang][RED][-1])
             self.assertIn('READY', self.steps[lang][RED][1])
-            # Whoever has switched the engine off must not start it again to see whether the light is still there.
-            self.assertRegex(self.steps[lang][RED][1], r'do not start it again|かけ直さないでください')
+            # “It still runs, so I can get home” is what somebody hears easily. And whoever has switched the engine off must not start it again,
+            # to see whether the light is still there or to keep warm.
+            self.assertRegex(self.steps[lang][RED][0], r'Do not drive home first|家や工場まで走らないでください')
+            self.assertRegex(self.steps[lang][RED][1], r'^\*\*(?:Switch the engine off at once\. Do not start it again, not to look and not for the heater|すぐにエンジンを切ります。確かめるためでも、暖房のためでも、かけ直さないでください)')
             self.assertIn(first, orange)
             # Links lead straight here, past the red light: what makes the orange one as urgent stands here, too.
-            self.assertRegex(orange.split('\n1. ')[0], r'flashes, or the engine shakes or is weak, do not drive at all|点滅する、エンジンがふるえる、力が出ないときは、運転しないでください')
-            self.assertIn(jaf, self.steps[lang][ORANGE][1])
+            self.assertRegex(orange.split('\n1. ')[0], r'flashes, or the engine shakes or is weak, do not drive at all|点滅する、エンジンがふるえる、力が出ないときは、運転しないで')
+            self.assertIn(jaf, orange.split('\n1. ')[0])
             self.assertIn('(tel:0570008139)', self.steps[lang][ORANGE][1])
             self.assertNotRegex(orange, r'大丈夫|問題ありません|safe|no problem')
             self.assertEqual(re.findall(r'「([^」]+)」', orange), ['オレンジ色のエンジン警告灯が消えません。そちらまで乗って行ってよいですか。', '乗ってよいか、見てもらえますか。'])
@@ -230,7 +232,7 @@ class OneAnswer(unittest.TestCase):
         self.assertLess(template.index('{{ s.first }}'), template.index('{{ s.now }}'))
 
     def test_the_page_says_it_too_and_begins_the_calls_with_110_and_119(self):
-        for lang, words, before in (('en', ('any warning light flashes', 'switch the engine off', 'not even to a workshop', 'brakes or steering'), 'On an expressway, first'),
+        for lang, words, before in (('en', ('any warning light flashes', 'Switch the engine off', 'not even to a workshop', 'brakes or steering'), 'On an expressway, first'),
                                     ('ja', ('警告灯が点滅する', 'エンジンを切り', '工場までも運転しないで', 'ブレーキやハンドル'), '高速道路では、先に')):
             for word in words:
                 self.assertIn(word, '\n'.join(ThePage.steps[lang][RED]))

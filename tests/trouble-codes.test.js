@@ -74,7 +74,7 @@ test('each group is complete, in both languages, and each code stands in one gro
     ids.add(id);
     assert.ok(Number.isInteger(rank) && rank > 0 && rank < 90, `${id}: rank`);
     assert.ok([undefined, 'diesel', 'hybrid'].includes(only), `${id}: only`);
-    assert.deepEqual(Object.keys(group).filter(key => !['id', 'codes', 'known', 'rank', 'only', 'name', 'stop', 'noticed', 'each', 'free', 'causes', 'wait', 'ask', 'hold'].includes(key)), [], id);
+    assert.deepEqual(Object.keys(group).filter(key => !['id', 'codes', 'known', 'rank', 'halt', 'only', 'name', 'stop', 'noticed', 'each', 'free', 'causes', 'wait', 'ask', 'hold'].includes(key)), [], id);
     for (const [name, least, most] of [['free', 1, 3], ['causes', 2, 6], ['ask', 1, 2]]) assert.ok(group[name].length >= least && group[name].length <= most, `${id}: ${group[name].length} × ${name}`);
     for (const name of ['name', 'noticed', 'wait', 'hold']) assert.ok(group[name]?.ja && group[name]?.en, `${id}: ${name}`);
     for (const code of expand(codes)) {
@@ -85,6 +85,10 @@ test('each group is complete, in both languages, and each code stands in one gro
       assert.deepEqual(explain([code], groups).map(one => [one.id, one.codes]), [[id, [code]]], code);
     }
     for (const some of Object.keys(each)) for (const code of expand(some)) assert.equal(seen.get(code), id, `${id}: each ${code}`);
+    // A code that is by itself a reason not to drive: the words say so, and with it nobody reads to ask whether they may drive to the workshop.
+    const halts = group.halt ? expand(group.halt) : [], alone = /^このコードなら/.test(group.stop?.ja ?? '');
+    for (const code of halts) assert.ok(seen.get(code) === id && (alone ? /^With this code/.test(group.stop.en) : group.stop.ja.includes(code) && group.stop.en.includes(code)), `${id}: ${code}`);
+    assert.equal(alone, halts.length === expand(codes).length, `${id}: halt has to name all of its codes, or stop has to name them`);
   }
   for (const { code, group } of examples) assert.equal(seen.get(code), group);
 });
@@ -158,7 +162,7 @@ test('both languages of the page have the same parts, and the words of the page 
     assert.match(light[1].text, call);
     assert.deepEqual(light.map(({ url }) => url?.split('#')[0].replace('.ja', '')), ['/docs/car-stopped.html', '/docs/car-stopped.html', undefined, lang === 'ja' ? '/docs/ja/shaken-checklist.html' : 'https://www.law.cornell.edu/cfr/text/40/85.2222']);
     // The same signs as in the checklist and on the card: whoever has one of them must not end up at “only the orange light”.
-    for (const sign of lang === 'ja' ? ['点滅', 'エンスト', 'オーバーヒート', 'ふるえ', '力不足', '赤い警告灯', '煙', '燃料のにおい', 'ブレーキやハンドル'] : ['flashing', 'stall', 'overheating', 'shaking', 'no power', 'red light', 'smoke', 'smell of fuel', 'brakes or the steering']) assert.ok(light[0].name.includes(sign), `${lang}: ${sign}`);
+    for (const sign of lang === 'ja' ? ['点滅', 'エンスト', 'オーバーヒート', 'ふるえる', '力が出ない', '赤い警告灯', '煙', '燃料のにおい', 'ブレーキやハンドル'] : ['flashing', 'stall', 'overheating', 'shaking', 'no power', 'red light', 'smoke', 'smell of fuel', 'brakes or the steering']) assert.ok(light[0].name.includes(sign), `${lang}: ${sign}`);
     // No light is no proof for an inspection either: the self-tests of the car.
     assert.match(light[3].text, lang === 'ja' ? /自分でする検査が終わっていない/ : /has to finish its own self-tests/);
     assert.doesNotMatch(JSON.stringify(light), /大丈夫|問題ありません|you can drive|safe/);

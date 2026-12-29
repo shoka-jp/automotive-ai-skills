@@ -20,7 +20,7 @@ _data/cars.json from the reviewed entries and profiles; the words are in _data/c
 {%- endunless %}
 {%- for own in car.urgent %}
 {%- assign open = own.numbers | join: t.joiner %}
-<p class="car-urgent"><strong>{{ t.until_done | replace: 'NUMBERS', open }}</strong> {{ own[lang] | escape }}</p>
+<p class="car-urgent"><strong>{{ t.until_done | replace: 'NUMBERS', open }}</strong> {{ own[lang] | escape | replace: 'nhtsa.gov/recalls', '<a href="https://www.nhtsa.gov/recalls">nhtsa.gov/recalls</a>' }}</p>
 {%- endfor %}
 {%- if car.line %}
 <p class="car-strange"><a href="#signs"><strong>{{ t.signs.line }}</strong> {{ car.line[lang] | slice: 0 | upcase | escape }}{{ car.line[lang] | slice: 1, 200 | escape }}&nbsp;↓</a></p>

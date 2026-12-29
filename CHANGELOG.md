@@ -22,7 +22,8 @@ invalidates existing links or skill usage patterns.
 - Symptom card: a button copies the card with a question for an AI in front of it: danger first, up to three guesses, what one can check without tools, and two questions for the workshop. Until now this took a way through the checklist.
 - [Car broke down in Japan?](docs/car-stopped.md) / [車が動かなくなったら](docs/car-stopped.ja.md): a part of its own for a red warning light (engine off at once; the lights for the parking brake, a seat belt and an open door) and one for an orange light that stays on: whom to call before the next drive, what to say, and that JAF asks to be called for it. Five sentences to read out on the phone, in Latin letters on the English page; until now the only one there was “My engine does not start.”
 - Page about trouble codes: whoever has bought the car used a short time ago reads to call the seller before a repair. A line for a car without a light, but with an inspection or a smog check soon: the self-tests after a new battery or cleared codes.
-- Symptom card: “Please check whether a warranty covers it” is one of the questions for the workshop.
+- Symptom card: “Please check whether a warranty covers it” is one of the questions for the workshop. A trouble code that is by itself a reason not to drive, such as P0217 (engine too hot), brings the warning.
+- Start pages: the line for whoever must stop leads straight to what to do with a red warning light.
 - Symptom card: a field for a trouble code that somebody was told, for example at another workshop. It stands on the card as a workshop writes it (故障コード P0171), and a link below the card leads to what it means.
 
 ### Changed
@@ -35,6 +36,8 @@ invalidates existing links or skill usage patterns.
 ### Fixed
 
 - Page about trouble codes: the explanation of a code did not say whether one may drive, and three of them asked only for a car that shakes “hard” to stop, less strict than the symptom card and the checklist. Two lines now stand above every explanation: a flashing light, shaking, no power or a red light, do not drive; only the orange light, call before the next drive.
+- Symptom card: “Which warning light stays on after the engine has started?” made somebody who had switched off because of a red light start the engine again. The question is now which light stayed on while the engine was running, and says not to start it again to look.
+- Page of the Jeep Wrangler and its checklist: an owner of a car built for the US reads where to look it up (26V363 at nhtsa.gov/recalls); the lookup in Japan does not know it.
 - [Before you say yes to an estimate](docs/before-you-say-yes.md): “get estimates for the same work” compared prices for a part that may not be the cause. With a trouble code, the second workshop now gets the code and what the owner noticed, and looks for the cause.
 - Checklist: an English reader who has not said where the car was first sold reads the numbers for the US, Canada and Europe beside the one for Japan.
 - Checklist: what the owner of a car has to do until the repair of a recall, although nobody notices anything yet, now stands at its top, as on the page of the car; only “When not to drive” comes before it. So far that is the Jeep Wrangler of recall 外-4285, which can catch fire while it is parked: park it outdoors. Until now the checklist had this only in the entry of the recall further down. The owner of the same model from another country reads it, too.

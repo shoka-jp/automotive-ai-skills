@@ -111,12 +111,12 @@ steps:
 
 - id: light
   name: {ja: 警告灯, en: Light}
-  ask: {ja: エンジンをかけても消えない警告灯は, en: 'Which warning light stays on after the engine has started?'}
+  ask: {ja: エンジンがかかっているときに、ついたままだった警告灯は, en: 'Which warning light stayed on while the engine was running?'}
   star: {ja: エンジンのマークと、ふるえや加速の悪さが重なれば、★と同じです。, en: The engine light with shaking or no power counts as a ★.}
   # The light for the seat belt and the airbag warning light both show a person. So the hint ends with: whatever stays on counts, and which answer that is.
   hint:
-    ja: 赤い（！）は、駐車ブレーキをかけている間もつきます。シートベルトをした赤い人のマークは、全員が締めると消えます。消えない赤いマークは、必ず選んでください。エアバッグなど、人のマークは「赤（ほか・不明）」です。
-    en: The red (!) is also on while the parking brake is on. The red person with a seat belt goes out when all seat belts are fastened. Choose every red light that stays on. If it shows a person, like the airbag light, choose “Red (another one or not sure)”.
+    ja: もうエンジンを切ったなら、思い出して選んでください。確かめるために、かけ直さないでください。赤い（！）は、駐車ブレーキをかけている間もつきます。シートベルトをした赤い人のマークは、全員が締めると消えます。消えない赤いマークは、必ず選んでください。エアバッグなど、人のマークは「赤（ほか・不明）」です。
+    en: Engine already off? Choose from memory. Do not start it again to look. The red (!) is also on while the parking brake is on. The red person with a seat belt goes out when all seat belts are fastened. Choose every red light that stays on. If it shows a person, like the airbag light, choose “Red (another one or not sure)”.
   parts:
   - id: light
     options:
@@ -239,6 +239,9 @@ together:
 - {all: [light engine], any: [strange shake, strange power], danger: {ja: エンジンの警告灯とふるえ・加速の悪さ, en: the engine light with shaking or no power},
    both: [[エンジン警告灯, エンジンの警告灯, エンジンランプ, エンジンのランプ, エンジンマーク, エンジンのマーク, チェックランプ, チェックエンジン, engine light, check engine, engine warning, engine symbol],
      [ふるえ, 震え, 振動, ガタガタ, ガクガク, ブルブル, 加速し, 加速が悪, 力が出, 力がな, パワーが, 進まない, shak, shudder, vibrat, judder, runs rough, running rough, no power, loses power, lost power, loss of power, losing power, is weak, sluggish, won't accelerate, poor acceleration]]}
+
+# Trouble codes that are by themselves a reason not to drive: halt of _data/trouble_codes.yml. Whoever writes one gets the warning.
+halt: P0008 P0009 P0016-P0019 P0217 P0218 P0524
 
 # The seventh question has a list of the cars with a page of their own (_data/cars.json) and four fields.
 car:

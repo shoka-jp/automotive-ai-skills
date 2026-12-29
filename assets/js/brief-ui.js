@@ -217,7 +217,7 @@ function fill(id, title, className = '') {
 
 /** What the car needs until the repair of a recall although nobody notices anything yet, such as parking outdoors. */
 function untilDone({ until }) {
-  $('until').replaceChildren(...until.map(({ title, text }) => { const box = element('p', '', 'workflow-checklist danger'); box.append(element('strong', title), text); return box; }));
+  $('until').replaceChildren(...until.map(({ title, text }) => { const box = element('p', '', 'workflow-checklist danger'); box.append(element('strong', title), ...text.split(/(nhtsa\.gov\/recalls)/).map((part, i) => (i % 2 ? link(part, `https://www.${part}`) : part))); return box; }));
 }
 
 // Before anything else: when not to drive, with the number that one can press, and the page for a car that does not go on.

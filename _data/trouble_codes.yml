@@ -9,6 +9,8 @@
 #            scripts/build_code_pages.py). Without it these are the first two
 #   rank     with several codes at once, the smallest number is shown first: what is dangerous, then what can be the cause of the others.
 #            Codes without a group have 90, those of brakes and steering (chassis) 15: see explain in the script
+#   halt     (optional) codes of the group that are by themselves a reason not to drive: with one of them, nobody reads “only the orange light: ask
+#            whether you may drive it there”. stop says so in words, and the symptom card warns (halt in _data/symptom_card.yml)
 #   only     diesel or hybrid, when no other car has it
 #   name     what the car found, not a broken part, in the words of an owner; the word of the workshop in brackets
 #   stop     (optional) when this code can go with a danger. It stands first, and says to stop, to switch off and to call
@@ -95,7 +97,7 @@ page:
     drive: May I drive?
     light:
     - {name: "A flashing or a red light, a stall, overheating, shaking, no power, smoke, a smell of fuel, or something wrong with the brakes or the steering:", text: "do not drive, not even to the workshop. Call the road service.", link: Whom to call in Japan, url: "/docs/car-stopped.html#whom-to-call"}
-    - {name: "None of these, only the orange (yellow) engine light:", text: "before the next drive, call your dealer or a workshop, and ask whether you may drive it there. If they are closed, call a road service, such as that of your car insurance. No long trips until somebody has looked at it.", link: "In Japan: what to say", url: "/docs/car-stopped.html#an-orange-warning-light"}
+    - {name: "Nothing above fits, and only the orange (yellow) engine light is on:", text: "before the next drive, call your dealer or a workshop, and ask whether you may drive it there. If they are closed, call a road service, such as that of your car insurance. No long trips until somebody has looked at it.", link: "In Japan: what to say", url: "/docs/car-stopped.html#an-orange-warning-light"}
     - {name: "It has gone out again:", text: "have the car looked at all the same. The code is often still stored."}
     - {name: "No light, but a smog check soon:", text: "after a new battery, a repair or cleared codes, the car first has to finish its own self-tests. Some days of normal driving, in the city and on the highway, usually finish them. Where the rule of the EPA applies, a car of 2001 or newer may have one unfinished; California has limits of its own. Let a workshop check before you go.", link: The rule (40 CFR 85.2222), url: "https://www.law.cornell.edu/cfr/text/40/85.2222"}
     where_text: A workshop can read the code. With an adapter, an Android phone or a computer can, too.
@@ -180,12 +182,12 @@ page:
     list: このページで説明しているコード
     list_note: 行を押すと開きます。
     where: コードは分からず、警告灯だけついているとき
-    drive: 乗ってもよいか
+    drive: 乗っても大丈夫？
     light:
-    - {name: "警告灯の点滅、赤い警告灯、エンスト、オーバーヒート、ふるえ、力不足、煙、燃料のにおい、ブレーキやハンドルの異常がある：", text: "工場までも運転しないで、ロードサービスを呼んでください。", link: 電話する順番, url: "/docs/car-stopped.ja.html#電話する順番"}
-    - {name: "どれもなく、オレンジ（黄色）のエンジンのマークだけがついている：", text: "次に乗る前に、販売店か整備工場に電話して、乗って行ってよいかを聞いてください。店が閉まっていたら、自動車保険などのロードサービスに電話してください。見てもらうまで、遠出はしないでください。", link: 電話での聞き方, url: "/docs/car-stopped.ja.html#オレンジの警告灯"}
+    - {name: "警告灯が点滅する、赤い警告灯がついた、ふるえる、力が出ない、エンスト、オーバーヒート、煙、燃料のにおい、ブレーキやハンドルの異常：", text: "工場までも運転しないで、ロードサービスを呼んでください。", link: 電話する順番, url: "/docs/car-stopped.ja.html#電話する順番"}
+    - {name: "上のどれにも当てはまらず、オレンジ（黄色）のエンジンのマークだけがついている：", text: "次に乗る前に、販売店か整備工場に電話して、乗って行ってよいかを聞いてください。店が閉まっていたら、自動車保険などのロードサービスに電話してください。見てもらうまで、遠出はしないでください。", link: 電話での聞き方, url: "/docs/car-stopped.ja.html#オレンジの警告灯"}
     - {name: "一度ついて、消えた：", text: "消えても、点検を受けてください。コードが残っていることがあります。"}
-    - {name: "ついていないが、車検が近い：", text: "バッテリーを換えたり、コードを消したりしたばかりなら、車が自分でする検査が終わっていないことがあります。数日ふだんどおりに走ってから、終わっているかを整備工場で見てもらってください。", link: 車検の前に見る所, url: /docs/ja/shaken-checklist.html}
+    - {name: "警告灯はついていないが、車検が近い：", text: "バッテリーを換えたり、コードを消したりしたばかりなら、車が自分でする検査が終わっていないことがあります。数日ふだんどおりに走ってから、終わっているかを整備工場で見てもらってください。", link: 車検の前に見る所, url: /docs/ja/shaken-checklist.html}
     where_text: コードは整備工場で読めます。アダプタがあれば、Androidのスマートフォンやパソコンでも読めます。
     where_link: ブラウザーで故障コードを見る
     about: この説明について
@@ -215,6 +217,7 @@ groups:
   codes: P0008 P0009 P0016-P0019
   known: P0016 P0017
   rank: 16
+  halt: P0008 P0009 P0016-P0019
   name: {ja: "エンジンの2本の軸のずれ（タイミングチェーンなど）", en: "Two engine shafts out of step (timing chain and others)"}
   stop:
     ja: このコードなら、エンジンをかけずに、整備工場に電話で相談してください。走行中なら、安全な所に止めて、エンジンを切り、ロードサービスを呼んでください。チェーンやベルトがずれていると、エンジンを回すだけで、こわれるおそれがあります。
@@ -656,6 +659,7 @@ groups:
 - id: overheating
   codes: P0217
   rank: 8
+  halt: P0217
   name: {ja: "エンジンの熱くなりすぎ（オーバーヒート）", en: "Engine too hot (overheating)"}
   stop:
     ja: このコードなら、安全な所に止めて、エンジンを切り、走らずに、ロードサービスを呼んでください。ボンネットと冷却水のキャップは、冷えるまで数時間、開けないでください。熱湯がふき出します。
@@ -687,6 +691,7 @@ groups:
 - id: transmission-heat
   codes: P0218
   rank: 12
+  halt: P0218
   name: {ja: "変速機の油の熱くなりすぎ", en: "Transmission fluid too hot"}
   stop:
     ja: このコードなら、走り続けないで、安全な所に止めて、エンジンを切り、ロードサービスを呼んでください。ただし、取扱説明書に「エンジンをかけたまま冷ます」とある車では、そのとおりにします。煙が出たら、エンジンを切り、全員が車から離れて、先に消防（日本では119番）に電話してください。
@@ -1272,6 +1277,7 @@ groups:
   codes: P0520-P0524
   known: P0520 P0521 P0524
   rank: 5
+  halt: P0524
   name: {ja: "エンジンオイルの圧力の異常（油圧）", en: "Engine oil pressure out of range"}
   stop:
     ja: エンジンをかけても赤い油圧警告灯（油さしのマーク）が消えない、大きな音がする、またはP0524のときは、すぐ安全な所に止めて、エンジンを切ってください。もう一度かけずに、ロードサービスを呼んでください。油圧がないと、短い時間でもエンジンがこわれることがあります。

@@ -75,7 +75,9 @@ try {
         const [[, title, { [t.drive]: drive, [t.next]: next, [t.shared_title]: codes, [t.about]: _, ...rest }]] = await parts(await text(own[i]), 'h2');
         assert.ok(title.endsWith(colon + group.name[lang]), title);
         assert.deepEqual(rest, said_there, own[i]);
-        assert.deepEqual([drive.length, next.length], [2, t.steps.length], own[i]);
+        // Two lines and the way to the questions for an estimate. With a code that is by itself a reason not to drive, the milder line is not there.
+        assert.deepEqual([drive.length, next.length], [group.halt === group.codes ? 2 : 3, t.steps.length], own[i]);
+        assert.equal(drive.some(line => line.startsWith(t.light[1].name)), group.halt !== group.codes, own[i]);
         for (const code of expand(group.codes)) assert.ok(codes[0].includes(code), `${own[i]}: ${code}`);
       }
       assert.ok(await fits(page));
@@ -116,6 +118,11 @@ try {
       await page.locator('#ai').tap();
       await page.locator('#question').waitFor({ state: 'visible' });
       assert.equal(await page.locator('#question').inputValue(), question);
+      // With a code that is by itself a reason not to drive, nobody reads to ask whether they may drive to the workshop; with its neighbor they do.
+      for (const [code, milder] of [['P0217', false], ['P0171', true], ['P0171 P0524', false], ['P0520', true]]) {
+        await look(page, code);
+        assert.equal(await page.locator('#only-orange').isVisible(), milder, code);
+      }
       // Codes that nobody can explain here say so, and no other card is left from before.
       await look(page, 'P1171');
       assert.deepEqual((await cards(page)).map(([code]) => code), ['P1171']);

@@ -27,10 +27,14 @@ _data/trouble_codes.yml, the same as in the list on tools/trouble-codes*.html. I
 {%- endif %}
 <h2>{{ t.drive }}</h2>
 <ul>
-  {%- for one in t.light limit: 2 %}
+  {%- comment -%} With a code that is by itself a reason not to drive, nobody reads to ask whether they may drive to the workshop. {%- endcomment %}
+  {%- if group.halt == group.codes %}{% assign lines = 1 %}{% else %}{% assign lines = 2 %}{% endif %}
+  {%- for one in t.light limit: lines %}
   <li><strong>{{ one.name }}</strong>{% if lang == 'en' %}&#32;{% endif %}{{ one.text }} <a href="{{ one.url | relative_url }}">{{ one.link }}&nbsp;→</a></li>
   {%- endfor %}
 </ul>
+{%- assign estimate = t.steps | last %}
+<p>{{ estimate.text }} <a href="{{ estimate.url | relative_url }}">{{ estimate.link }}&nbsp;→</a></p>
 {% include trouble-code.html group=group lang=lang h='h2' counter=counter %}
 <h2>{{ t.next }}</h2>
 <ul>

@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 import build_brief_data as builder  # noqa: E402
 import build_entry_lists as lists  # noqa: E402
+import build_code_pages  # noqa: E402
 import build_recall_lookups  # noqa: E402
 import test_car_pages  # noqa: E402
 import validate_repo  # noqa: E402
@@ -117,6 +118,8 @@ def library(rows, **readme):
         index = [{k: v for k, v in entry.items() if k != 'headings'} for entry in rows]
         (issues / 'index.yaml').write_text(yaml.safe_dump({'entries': index}, allow_unicode=True), encoding='utf-8')
         (issues / 'source-facts.json').write_text('{}', encoding='utf-8')
+        (root / '_data').mkdir()
+        (root / build_code_pages.WORDS).write_text('groups: []\n', encoding='utf-8')
         for lang, name in (('en', 'README.md'), ('ja', 'README.ja.md')):
             by_hand = readme.get(lang, f'| [old](./{"old.md" if lang == "en" else "old.ja.md"}) |')
             (issues / name).write_text(f'# Title\n\n{by_hand}\n\n{lists.START}\n\nold tables\n\n{lists.END}\n\nLast words.\n', encoding='utf-8')
