@@ -890,7 +890,7 @@ try {
       const expected = more => makeBrief(data, { vehicle: 'serena', market: 'Japan', task: 'symptom', chosen: true, lang, ...more }, { today });
       const links = locator => locator.evaluateAll(list => list.map(a => [a.getAttribute('href'), a.target])), plain = text => text.replace(/\s+/g, ' ').trim();
       await open('?vehicle=serena&task=symptom&market=Japan');
-      const brief = expected(), order = ['result-title', 'danger', 'result-scope', 'signs', 'lookup', 'card', 'workflow-checks', 'copy-checklist', 'copy', 'keep', 'overview', 'selection-status', 'more-sources', 'checklist-details', 'prompt-details'];
+      const brief = expected(), order = ['result-title', 'danger', 'until', 'result-scope', 'signs', 'lookup', 'card', 'workflow-checks', 'copy-checklist', 'copy', 'keep', 'overview', 'selection-status', 'more-sources', 'checklist-details', 'prompt-details'];
       assert.deepEqual(await own.locator(order.map(id => '#' + id).join()).evaluateAll(nodes => nodes.map(node => node.id)), order);
       // 1. When not to drive stands on the first screen, with 60 px to spare, also in a wide font, and the number can be pressed.
       const [stop, guide] = [plain(await own.locator('#danger').innerText()), brief.guide]; // what one sees, not what is only there
@@ -910,10 +910,16 @@ try {
       await wide.evaluate(node => node.remove());
       await first('Serena', 'own');
       assert.equal(await own.locator('#until p').count(), 0);
-      // A car that can burn while it is parked: what to do until the repair stands above everything, for a buyer, too.
+      // A car that can burn while it is parked: what to do until the repair stands above everything, for a buyer, too, but below when not to drive.
       await open('?vehicle=wrangler-jl&task=buy&market=Japan');
-      assert.match(await own.locator('#until').textContent(), ja ? /^リコール 外-4285 の修理が済むか、.*屋外に止めてください/ : /^Until recall 外-4285 is done .*Park outdoors/);
+      assert.match(await own.locator('#until').textContent(), ja ? /^リコール 外-4285 の修理が済むか、.*引き取るなら：.*屋外に止めてください/ : /^If you take this car home before recall 外-4285 .*Park outdoors/);
       assert.ok(await bottom('#until p') <= 640);
+      await open('?vehicle=wrangler-jl&task=symptom&market=Japan');
+      await first('Wrangler', 'own');
+      assert.match(await own.locator('#until').textContent(), ja ? /^リコール 外-4285 の修理が済むか、対象外と分かるまで：.*屋外に/ : /^Until recall 外-4285 is done .*Park outdoors/);
+      await own.selectOption('#market', 'other');
+      await own.click('#generate');
+      assert.match(await own.locator('#until').textContent(), ja ? /^この車種は、日本でリコールになっています。.*屋外に/ : /^This model has a recall in Japan\. .*Park outdoors/);
       // The Fit has the longest name, and with a year a second line about the notices for other cars.
       await open('?vehicle=fit-gk-gp&task=symptom&market=Japan');
       await own.fill('#year', '2018');

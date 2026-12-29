@@ -262,7 +262,7 @@ card:
   day: {ja: DAY記入, en: filled in on DAY}
   danger: {ja: 工場までも運転しないで、電話してください。, en: 'Do not drive, not even to the workshop. Call.'}
   unknown: {ja: 分からない, en: not known}
-  codes: {ja: 故障コード, en: trouble code}
+  codes: {ja: 故障コード, en: Trouble code}
   blank: {ja: 未記入, en: not filled in}
   light: {ja: 警告灯がついている, en: A warning light is on}
   typed: {ja: 「」の中は、本人が書いたままの言葉です。, en: 'Words in 「」 are the owner’s own, as typed.'}
@@ -295,7 +295,7 @@ page:
       煙やにおいが今もあるときは、<strong>エンジンを切り、全員が車から離れます。火を近づけないでください。</strong>煙や火、燃料の漏れは<a href="tel:119">119番</a>です。
     card: あなたのカード
     empty: まだ何も押していません。今印刷すると、手書き用の用紙が出ます。
-    ring: 警告灯が消えないときは、次に乗る前に、販売店か整備工場に電話して、乗って行ってよいかを聞いてください。店が休みなら、車の保険などのロードサービスに電話してください。見てもらうまで、遠出はしないでください。点滅する、エンジンがふるえる、力が出ないときは、運転しないで電話してください。
+    ring: 警告灯が消えないときは、次に乗る前に、販売店か整備工場に電話して、乗って行ってよいかを聞いてください。店が閉まっていたら、自動車保険などのロードサービスに電話してください。見てもらうまで、遠出はしないでください。点滅する、エンジンがふるえる、力が出ないときは、運転しないで電話してください。
     recall: この車のリコールも聞いてください：
     recalls: メーカーのリコール対象検索
     ring_link: 電話する相手と、言う言葉
@@ -316,7 +316,7 @@ page:
       足りないことは、推測しないで私に聞いてください。車台番号は聞かないでください。原因が確かめられるまで、部品の交換はすすめないでください。
     for_ai: リコールも確かめるなら、「コピー」を押し、チェックリストの上にある「気になっていること」に貼り付けて、「チェックリストを作る」を押してください。
     checklist: チェックリストを開く
-    code_means: CODESの意味と、整備工場で聞くこと
+    code_means: CODESの意味、止まるべきとき、整備工場で聞くこと
     copied: コピーしました。メッセージに貼り付けて、店や家族に送れます。
     not_copied: このブラウザーではコピーできませんでした。下の文章を選んであるので、端末の操作でコピーしてください。
     keep: このタブを閉じると、カードは消えます。残すには、スクリーンショットを撮るか、コピーか印刷をしてください。
@@ -359,7 +359,7 @@ page:
       If something is missing, ask me and do not guess. Do not ask for the VIN or chassis number, and suggest no new part before the cause is confirmed.
     for_ai: To check the recalls, too, press “Copy”, paste the card under “What needs checking?” above the checklist, and press “Make my checklist”.
     checklist: Open the checklist
-    code_means: What CODES means, and what to ask the workshop
+    code_means: 'CODES: what it means, when to stop, and what to ask the workshop'
     copied: Copied. You can paste it into a message to the workshop or to your family.
     not_copied: This browser did not copy it. The text is selected below, so you can copy it yourself.
     keep: The card is gone when you close this tab. To keep it, take a screenshot, copy it or print it.

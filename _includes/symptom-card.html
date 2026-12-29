@@ -80,7 +80,7 @@ comes into a place that it knows. {%- endcomment %}
       {%- endif %}
       {%- if step.own %}{% assign own = step.own %}
       {%- capture needs %}{% for id in own.needs %}[value={{ id }}]:checked{% unless forloop.last %}, {% endunless %}{% endfor %}{% endcapture %}
-      <label class="field"{% if own.needs %} data-needs="{{ needs }}" hidden{% endif %}><span>{{ own.name[lang] }}{% if own.hint %} <small>{{ own.hint[lang] }}</small>{% endif %}</span><input type="text" name="own-{{ step.id }}" maxlength="{{ own.length }}"{% if own.needs %} disabled{% endif %}></label>
+      <label class="field"{% if own.needs %} data-needs="{{ needs }}" hidden{% endif %}><span>{{ own.name[lang] }}{% if own.hint %} <small>{{ own.hint[lang] }}</small>{% endif %}</span><input type="text" name="own-{{ step.id }}" maxlength="{{ own.length }}"{% if own.needs %} disabled{% endif %}{% if step.id == 'light' %} autocapitalize="characters" spellcheck="false"{% endif %}></label>
       {%- endif %}
       {%- if forloop.last %}
       <label class="field"><span>{{ words.guess.ask[lang] }}</span><input type="text" name="own-guess" maxlength="{{ words.guess.length }}"></label>

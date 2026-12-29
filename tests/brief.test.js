@@ -2372,17 +2372,23 @@ test('a trouble code in the concern or the history leads to the page that explai
   }
 });
 
-test('a car that can burn while it is parked: what to do until the repair stands before everything else, in the words of its page', () => {
+test('a car that can burn while it is parked: what to do until the repair stands before everything but “When not to drive”, in the words of its page', () => {
   const texts = readFileSync(new URL('../_data/car_texts.yml', import.meta.url), 'utf8'), wrangler = data.profiles.find(({ id }) => /wrangler/.test(id));
-  for (const [lang, title, first] of [['ja', 'リコール 外-4285 の修理が済むか、対象外と分かるまで：', '建物やほかの車から離して、屋外に止めてください。'], ['en', 'Until recall 外-4285 is done or ruled out:', 'Park outdoors, away from buildings and other vehicles.']]) {
+  for (const [lang, title, buyer, elsewhere, first] of [
+    ['ja', 'リコール 外-4285 の修理が済むか、対象外と分かるまで：', 'リコール 外-4285 の修理が済むか、対象外と分かる前に、この車を引き取るなら：', 'この車種は、日本でリコールになっています。あなたの車が修理済みか、対象外と分かるまで：', '建物やほかの車から離して、屋外に止めてください。'],
+    ['en', 'Until recall 外-4285 is done or ruled out:', 'If you take this car home before recall 外-4285 is done or ruled out:', 'This model has a recall in Japan. Until you know that your car is repaired or not affected:', 'Park outdoors, away from buildings and other vehicles.']]) {
     assert.ok(texts.includes(title.replace('外-4285', 'NUMBERS')), 'as at the top of the page of the car');
-    for (const task of ['symptom', 'buy', 'recall']) {
-      const brief = makeBrief(data, { vehicle: wrangler.id, task, lang, market: 'Japan' }, { today: '2026-12-30' });
+    // A buyer has no car to park yet. The owner of the same model from another country hears of it, too, without the number of the recall in Japan.
+    for (const [task, market, own] of [['symptom', 'Japan', title], ['recall', 'Japan', title], ['buy', 'Japan', buyer], ['symptom', 'other', elsewhere], ['buy', 'other', elsewhere], ['recall', 'unknown', elsewhere]]) {
+      const brief = makeBrief(data, { vehicle: wrangler.id, task, lang, market }, { today: '2026-12-30' }), said = own + (lang === 'ja' ? '' : ' ') + first;
       assert.equal(brief.until.length, 1);
-      for (const text of [brief.question, brief.text, brief.worksheetText]) assert.ok(text.split('\n').slice(1).find(line => line.trim()).startsWith(title + (lang === 'ja' ? '' : ' ') + first), `${lang}, ${task}`);
+      for (const text of [brief.question, brief.text, brief.worksheetText]) {
+        const above = text.slice(0, text.indexOf(`\n${said}`)).split('\n').filter(line => line.trim());
+        assert.ok(text.includes(`\n${said}`) && (task === 'symptom' ? above[1] === `## ${messages[lang].danger}` && above.length <= 7 : above.length === 1), `${lang}, ${task}, ${market}: ${above.join(' | ')}`);
+      }
     }
     // Another car has nothing of the kind, and neither has a Wrangler that the recall does not cover.
     assert.deepEqual(makeBrief(data, { vehicle: 'GP5', task: 'symptom', lang, market: 'Japan' }, { today: '2026-12-30' }).until, []);
-    assert.deepEqual(makeBrief(data, { vehicle: wrangler.id, year: '2008', task: 'symptom', lang, market: 'Japan' }, { today: '2026-12-30' }).until, []);
+    for (const market of ['Japan', 'other']) assert.deepEqual(makeBrief(data, { vehicle: wrangler.id, year: '2008', task: 'symptom', lang, market }, { today: '2026-12-30' }).until, []);
   }
 });

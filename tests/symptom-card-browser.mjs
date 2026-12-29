@@ -348,9 +348,9 @@ try {
       assert.deepEqual(await page.evaluate(() => window.shared), [{ text }]);
       // A trouble code that somebody was told: it stands on the card, and a link below leads to what it means.
       assert.equal(await page.locator('#code-means').isVisible(), false);
-      await page.fill('[name=own-light]', 'p0171');
+      await page.fill('[name=own-light]', 'p0171 Ｐ０３００');
       const means = page.locator('#code-means a');
-      assert.deepEqual([await page.locator('#card .light dd').textContent().then(text => /故障コード P0171/.test(text)), await means.isVisible(), (await means.textContent()).includes('P0171'), new URL(await means.evaluate(link => link.href)).hash], [true, true, true, '#P0171']);
+      assert.deepEqual([await page.locator('#card .light dd').textContent().then(text => /故障コード P0171、P0300/.test(text)), await means.isVisible(), (await means.textContent()).includes(lang === 'ja' ? 'P0171、P0300' : 'P0171, P0300'), new URL(await means.evaluate(link => link.href)).hash], [true, true, true, '#P0171,P0300']);
       await page.fill('[name=own-light]', '');
       assert.equal(await page.locator('#code-means').isVisible(), false);
       // For an AI the question stands in front of the same card, and the card on the screen stays as it is.
