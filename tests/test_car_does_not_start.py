@@ -42,6 +42,8 @@ class ThePage(unittest.TestCase):
                 self.assertIn(word, text)
 
     def test_the_first_minute_needs_no_tools_and_no_money(self):
+        for text, first in zip(self.both(MINUTE), ('If the dashboard shows a message, do what it says first', 'メーターに文字が出ていれば、先にそのとおりにします'), strict=True):
+            self.assertTrue(text.strip().startswith(first), text[:80])  # the cheapest check of all
         for text in self.both(MINUTE):
             self.assertEqual(len(re.findall(r'^\d\. \*\*', text, re.M)), 5)
             self.assertIn('READY', text.split('\n1. ')[1].split('\n2. ')[0])  # a hybrid that is on makes no sound, and one more press switches it off
@@ -98,13 +100,13 @@ class TheSkill(unittest.TestCase):
     """An AI with the skill asked for make, model and year first. What helps at once and what is dangerous comes before that, in the facts of the page."""
     SAYS = {
         'en': ('- **A car that does not start**', ('before any question about the car', 'smoke', 'smell of fuel', 'rotten eggs', 'everybody away from the car first', 'stood in water', 'neither charged nor moved', 'wrong fuel', 'stalled', 'open the garage door', 'exhaust gas can kill',
-               'only the checks that fit', 'harder than usual', 'neutral', 'against the start button', 'metal key', 'steering wheel', '12-volt', 'spare key', 'fuel gauge', 'three tries of ten seconds', 'grinding', 'ask it together with the first check', 'READY on',
+               'only the checks that fit', 'message on the dashboard before all others', 'the fire service', 'neither from memory nor from a web page', 'harder than usual', 'neutral', 'against the start button', 'metal key', 'steering wheel', '12-volt', 'spare key', 'fuel gauge', 'three tries of ten seconds', 'grinding', 'ask it together with the first check', 'READY on',
                "owner's manual", 'cannot help another car', 'frozen', 'orange cables', 'red battery light', 'parking brake', 'brake lights')),
         'ja': ('- **エンジンがかからない**', ('車種などを尋ねる前に', '煙', '燃料・こげた・くさった卵', '全員が車から離れる', '水につかった', '充電も移動もしない', '違う燃料', '走っている途中で止まった', '先にシャッターを開け', '排気ガスは命にかかわる',
-               '相手の話に合う確認だけ', 'いつもより強く踏み', 'ニュートラル', 'ボタンに当てる', '金属の鍵', 'ハンドル', '12ボルト', '予備のキー', '燃料計', '1回10秒、3回', 'ガガガ', '最初の確認といっしょに尋ねる', 'READYがついていれば',
+               '相手の話に合う確認だけ', 'メーターに文字が出ていれば', '消防が先', '記憶でも、ウェブのページからも教えない', 'いつもより強く踏み', 'ニュートラル', 'ボタンに当てる', '金属の鍵', 'ハンドル', '12ボルト', '予備のキー', '燃料計', '1回10秒、3回', 'ガガガ', '最初の確認といっしょに尋ねる', 'READYがついていれば',
                '取扱説明書', 'ほかの車を助けられない', '凍った', 'オレンジ色の線', '赤い電池のマーク', '駐車ブレーキ', 'ブレーキランプ')),
         'es': ('- **El coche no arranca**', ('antes de preguntar nada sobre el coche', 'humo', 'olor a combustible', 'huevos podridos', 'todos lejos del coche', 'en el agua', 'ni se carga ni se mueve', 'combustible equivocado', 'se caló', 'abrir la puerta del garaje', 'los gases de escape pueden matar',
-               'solo las comprobaciones que encajan', 'más fuerza de lo normal', 'punto muerto', 'botón de arranque', 'llave metálica', 'volante', '12 voltios', 'llave de repuesto', 'indicador de combustible', 'tres intentos de diez segundos', 'metal que roza', 'junto con la primera comprobación', 'READY encendido',
+               'solo las comprobaciones que encajan', 'el mensaje del salpicadero', 'los bomberos', 'ni de memoria ni de una página web', 'más fuerza de lo normal', 'punto muerto', 'botón de arranque', 'llave metálica', 'volante', '12 voltios', 'llave de repuesto', 'indicador de combustible', 'tres intentos de diez segundos', 'metal que roza', 'junto con la primera comprobación', 'READY encendido',
                'manual del coche', 'no puede ayudar a otro coche', 'congelada', 'cables naranjas', 'testigo rojo de la batería', 'freno de mano', 'luces de freno')),
     }
 

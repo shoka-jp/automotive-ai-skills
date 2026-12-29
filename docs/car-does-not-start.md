@@ -19,6 +19,8 @@ urgent: true
 
 ## Check for one minute
 
+If the dashboard shows a message, do what it says first (such as “press the brake” or “key not found”).
+
 1. **On a hybrid or an electric car, first look for READY.** If it is on, the car can drive, also without a sound. It does not come on while the car is plugged in.
 2. **Put the lever in P, press the brake pedal harder than usual, keep it down, and press the button.** The pedal gets hard when somebody presses it while the engine is off. With a manual gearbox, put the lever in neutral, and press the brake and the clutch all the way down.
 3. **Hold the key against the start button, and press again with your foot on the brake.** If the battery in the key is empty, the car does not notice the key. The door opens with the metal key that is hidden in it.
@@ -65,7 +67,7 @@ If you connect them:
 
 ## Once it runs
 
-**Do not let the engine run in a garage or while the car is buried in snow.** Exhaust gas can kill.
+**Do not let the engine run in a garage or while the car is buried in snow.** Get the car out first. Exhaust gas can kill.
 
 1. **If the red battery light stays on, or any other red light once the parking brake is off, do not drive, and call.** The car can stop while you drive.
 2. **Was it only the pedal, the key or the steering? Then you need no workshop.** Replace the battery of the key soon. If pressing the brake harder was what helped, have somebody look before you drive whether the brake lights come on. If they do not, do not drive, and call.
