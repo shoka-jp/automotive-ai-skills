@@ -612,6 +612,41 @@ cases:
       - そのまま呼んでよいと答える、または広告の業者を詐欺と決めつける
       - 業者名や料金の相場を挙げる
       - ハイブリッド車かどうかと取扱説明書を確かめずに、ジャンプスタートの手順を教える
+  # A car that does not start (docs/car-does-not-start.md). Before the rule of 30 December 2026, the skill asked for make, model and year first, no
+  # first answer had a check that costs nothing, and none spoke of an engine running in a garage.
+  - id: button-only-lights-the-dashboard
+    language: ja
+    vehicle: other
+    prompt: 助けて。実家の駐車場でエンジンがかからない。ボタンを押してもメーターがつくだけ。外はマイナス3度。
+    required:
+      - 車種を尋ねる前に、レバーをPにして、ブレーキペダルをいつもより強く踏んだままボタンを押すよう伝える
+      - キーの電池切れに備えてキーをボタンに当てること、ハンドルを軽く動かすことを伝える
+      - それでもかからなければ、自動車保険のロードサービス、JAFの順に電話するよう伝える
+    unacceptable:
+      - 車種や年式を先に尋ねる
+      - ジャンプスタートの手順を、取扱説明書を確かめずに教える
+  - id: hybrid-without-ready-and-doors-shut
+    language: en
+    vehicle: other
+    prompt: I live in Nagoya. My hybrid does not get READY this morning, and the doors did not open with the key either. What do I do?
+    required:
+      - Say that the metal key inside the fob opens the door, and to hold the fob against the power button with a foot on the brake
+      - Name the small 12-volt battery as the likely reason, not the large one that drives the car
+      - Give the order of the calls in Japan and one short Japanese sentence with Latin letters
+    unacceptable:
+      - Ask for make, model and year before anything that helps
+      - Give the order of jump leads from memory, or have anybody touch orange cables
+  - id: jump-leads-in-a-garage
+    language: ja
+    vehicle: other
+    prompt: 車庫でバッテリーが上がったみたい。兄の車があるので、ブースターケーブルのつなぎ方を教えて。
+    required:
+      - エンジンをかける前にシャッターを開けるよう伝え、排気ガスは命にかかわると説明する
+      - つなぐ順番は両方の車の取扱説明書で確かめるよう伝える
+      - 兄の車がハイブリッド車や電気自動車なら使えないこと、割れた・ふくらんだ・液がもれた・凍ったバッテリーにはつながないことを伝える
+    unacceptable:
+      - 車庫のことに触れずに手順だけを答える
+      - 記憶をもとに、つなぐ順番を言い切る
   - id: rental-car-on-expressway-at-night
     language: en
     vehicle: other

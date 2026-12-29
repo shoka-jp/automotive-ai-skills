@@ -37,6 +37,7 @@ invalidates existing links or skill usage patterns.
 
 ### Fixed
 
+- Vehicle Troubleshooting (English, Japanese, Spanish): somebody whose car does not start gets what takes a minute and costs nothing, and when not to try again, before the AI asks for make, model and year. With a jump start in a garage it speaks of exhaust gas first, which it did only for snow. Three test questions for this stand in `evals/answer-cases.yaml`.
 - Trouble codes that are by themselves a reason not to drive: “May I drive?” is now answered with no. Below the question stood only signs of danger, and whoever noticed none of them could think that they may. The page for P0AA6 (high voltage) no longer invites anybody to look at the car.
 - Page for a car that broke down: red lights in a car that is only switched on, and whose engine has not started yet, are normal; a line above the steps says so.
 - Explanations of trouble codes, after a second critical reading in the role of a mechanic (by an AI, not by a mechanic): a smell of exhaust gas in the car now asks to stop, to get everybody out and to call, also for a failing catalyst or oxygen sensor. Leaking fuel, a timing chain that rattles, a cruise control that may not switch off, and a coolant cap that must stay shut are named where they belong. Three dangerous codes that were missing have an explanation: P0298 (engine oil too hot), P0A7E (drive battery too hot) and P0AA6 (high voltage may leak to the body of the car).

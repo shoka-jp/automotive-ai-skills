@@ -93,5 +93,27 @@ class ThePage(unittest.TestCase):
             self.assertIn(link, read(path), path)
 
 
+
+class TheSkill(unittest.TestCase):
+    """An AI with the skill asked for make, model and year first. What helps at once and what is dangerous comes before that, in the facts of the page."""
+    SAYS = {
+        'en': ('- **A car that does not start**', ('before any question about the car', 'smell of fuel', 'rotten eggs', 'smoke', 'water', 'an accident', 'stall while driving', 'red warning light', 'wrong fuel', 'garage', 'exhaust gas can kill', 'READY already on',
+               'in neutral', 'harder than usual', 'against the start button', 'metal key', 'steering wheel', 'fuel gauge', 'spare key', 'Only then ask', '12-volt', 'three tries of ten seconds', "owner's manual", 'cannot help another car', 'frozen', 'red battery light')),
+        'ja': ('- **エンジンがかからない**', ('車種などを尋ねる前に', '燃料やこげたにおい', 'くさった卵', '煙', '水につかった', '事故', '走っている途中で止まった', '赤い警告灯', '違う燃料', '車庫の中', '排気ガスは命にかかわる', 'READYがもうついていないか',
+               'ニュートラル', 'いつもより強く踏む', 'ボタンに当てる', '金属の鍵', 'ハンドル', '燃料計', '予備のキー', 'そのあとで尋ねる', '12ボルト', '1回10秒、3回', '取扱説明書', 'ほかの車を助けられない', '凍った', '赤い電池のマーク')),
+        'es': ('- **El coche no arranca**', ('antes de preguntar nada sobre el coche', 'huele a combustible', 'huevos podridos', 'humo', 'agua', 'accidente', 'en marcha', 'testigo rojo', 'combustible equivocado', 'garaje', 'los gases de escape pueden matar', 'READY ya está encendido',
+               'punto muerto', 'más fuerza de lo normal', 'botón de arranque', 'llave metálica', 'volante', 'indicador de combustible', 'llave de repuesto', 'Solo entonces preguntar', '12 voltios', 'tres intentos de diez segundos', 'manual del coche', 'no puede ayudar a otro coche', 'congelada', 'testigo rojo de la batería')),
+    }
+
+    def test_help_and_danger_come_before_the_questions(self):
+        for lang, (start, words) in self.SAYS.items():
+            lines = [line for line in read(f'skills/vehicle-troubleshooting/README{"" if lang == "en" else "." + lang}.md').split('\n') if line.startswith(start)]
+            self.assertEqual(len(lines), 1, lang)
+            for word in words:
+                self.assertIn(word, lines[0], lang)
+            self.assertIn(f'docs/car-does-not-start{".ja" if lang == "ja" else ""}.html)', lines[0], lang)
+        self.assertIn('does not start', read('skills/vehicle-troubleshooting/SKILL.md').split('\n---\n')[0])
+
+
 if __name__ == '__main__':
     unittest.main()
