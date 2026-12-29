@@ -49,6 +49,10 @@ class ThePage(unittest.TestCase):
             self.assertIn('READY', text.split('\n1. ')[1].split('\n2. ')[0])  # a hybrid that is on makes no sound, and one more press switches it off
             self.assertNotRegex(text, r'(?i)jump|cable|hood|fuse|ケーブル|ボンネット|ヒューズ')
 
+    def test_the_hazard_lights_stay_on_beside_the_road(self):
+        for text, word in zip(self.both(SOUND), ('on the road, leave the hazard lights on', '道路の上なら、ハザードランプはつけたまま'), strict=True):
+            self.assertIn(word, text)  # behind “switch off the lights”
+
     def test_nobody_learns_the_order_of_the_leads_here(self):
         # Each car is different, and a mistake ruins it. The manual goes first, then the page of JAF with its pictures.
         for lang, manual in (('en', "the manual goes first"), ('ja', '説明書が先です')):
@@ -57,8 +61,8 @@ class ThePage(unittest.TestCase):
             self.assertIn(JAF, text)
             self.assertIn('バッテリーがあがったとき', text)
             self.assertNotRegex(text, r'^\d+\. ')
-        for text, words in zip(self.both(BATTERY), (('cracked', 'frozen', 'hybrid cannot help', 'trucks', 'orange cables', 'three tries', 'parking brake', 'stands between', 'burns easily', 'must not touch each other', 'the same car', 'not to its −', 'reverse order'),
-                                                    ('割れている', '凍っている', 'ほかの車を助けられません', 'トラック', 'オレンジ色', '3回', '駐車ブレーキ', '間に立ちません', '燃えやすいガス', '触れさせません', '同じ車', '－ではなく', '逆の順番')), strict=True):
+        for text, words in zip(self.both(BATTERY), (('cracked', 'frozen', 'hybrid cannot help', 'trucks', 'orange cables', 'three tries', 'parking brake', 'stands between', 'burns easily', 'fan and the belts', 'must not touch each other', 'the same car', 'not to its −', 'reverse order'),
+                                                    ('割れている', '凍っている', 'ほかの車を助けられません', 'トラック', 'オレンジ色', '3回', '駐車ブレーキ', '間に立ちません', '燃えやすいガス', 'ファンやベルト', '触れさせません', '同じ車', '－ではなく', '逆の順番')), strict=True):
             for word in words:
                 self.assertIn(word, text)
 
@@ -78,8 +82,8 @@ class ThePage(unittest.TestCase):
     def test_exhaust_gas_and_a_red_light_once_the_engine_runs(self):
         for text in self.both(RUNS):
             self.assertRegex(text.strip().split('\n')[0], '^[*][*](?:Do not let the engine run in a garage|車庫の中や、雪に埋まったままで)')  # before “do not switch it off”
-        for text, words in zip(self.both(RUNS), (('red battery light', 'do not drive, and call', 'brake lights come on', 'buried in snow', 'Exhaust gas can kill'),
-                                                 ('赤い電池のマーク', '走らないで電話', 'ブレーキランプがつくか', '雪に埋まった', '排気ガスは、命にかかわります')), strict=True):
+        for text, words in zip(self.both(RUNS), (('red battery light', 'do not drive, and call', 'brake lights come on', 'switch it off to refuel', 'buried in snow', 'Exhaust gas can kill'),
+                                                 ('赤い電池のマーク', '走らないで電話', 'ブレーキランプがつくか', '給油するときは切ります', '雪に埋まった', '排気ガスは、命にかかわります')), strict=True):
             for word in words:
                 self.assertIn(word, text)
 
