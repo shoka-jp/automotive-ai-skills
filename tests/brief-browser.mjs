@@ -909,6 +909,11 @@ try {
       await own.setViewportSize({ width: 360, height: 640 });
       await wide.evaluate(node => node.remove());
       await first('Serena', 'own');
+      assert.equal(await own.locator('#until p').count(), 0);
+      // A car that can burn while it is parked: what to do until the repair stands above everything, for a buyer, too.
+      await open('?vehicle=wrangler-jl&task=buy&market=Japan');
+      assert.match(await own.locator('#until').textContent(), ja ? /^リコール 外-4285 の修理が済むか、.*屋外に止めてください/ : /^Until recall 外-4285 is done .*Park outdoors/);
+      assert.ok(await bottom('#until p') <= 640);
       // The Fit has the longest name, and with a year a second line about the notices for other cars.
       await open('?vehicle=fit-gk-gp&task=symptom&market=Japan');
       await own.fill('#year', '2018');

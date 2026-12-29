@@ -2371,3 +2371,18 @@ test('a trouble code in the concern or the history leads to the page that explai
     assert.equal(makeBrief(data, { vehicle: 'Chevrolet C1500', task: 'symptom', lang, market: 'other', concern: 'My C1500 shakes', context: '' }, { today: '2026-12-30' }).codes, null, 'the name of the car');
   }
 });
+
+test('a car that can burn while it is parked: what to do until the repair stands before everything else, in the words of its page', () => {
+  const texts = readFileSync(new URL('../_data/car_texts.yml', import.meta.url), 'utf8'), wrangler = data.profiles.find(({ id }) => /wrangler/.test(id));
+  for (const [lang, title, first] of [['ja', 'リコール 外-4285 の修理が済むか、対象外と分かるまで：', '建物やほかの車から離して、屋外に止めてください。'], ['en', 'Until recall 外-4285 is done or ruled out:', 'Park outdoors, away from buildings and other vehicles.']]) {
+    assert.ok(texts.includes(title.replace('外-4285', 'NUMBERS')), 'as at the top of the page of the car');
+    for (const task of ['symptom', 'buy', 'recall']) {
+      const brief = makeBrief(data, { vehicle: wrangler.id, task, lang, market: 'Japan' }, { today: '2026-12-30' });
+      assert.equal(brief.until.length, 1);
+      for (const text of [brief.text, brief.worksheetText]) assert.ok(text.split('\n').slice(1).find(line => line.trim()).startsWith(title + (lang === 'ja' ? '' : ' ') + first), `${lang}, ${task}`);
+    }
+    // Another car has nothing of the kind, and neither has a Wrangler that the recall does not cover.
+    assert.deepEqual(makeBrief(data, { vehicle: 'GP5', task: 'symptom', lang, market: 'Japan' }, { today: '2026-12-30' }).until, []);
+    assert.deepEqual(makeBrief(data, { vehicle: wrangler.id, year: '2008', task: 'symptom', lang, market: 'Japan' }, { today: '2026-12-30' }).until, []);
+  }
+});

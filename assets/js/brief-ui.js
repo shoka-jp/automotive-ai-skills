@@ -216,6 +216,11 @@ function fill(id, title, className = '') {
 }
 
 // Before anything else: when not to drive, with the number that one can press, and the page for a car that does not go on.
+/** What the car needs until the repair of a recall although nobody notices anything yet, such as parking outdoors. */
+function untilDone({ until }) {
+  $('until').replaceChildren(...until.map(({ title, text }) => { const box = element('p', '', 'workflow-checklist danger'); box.append(element('strong', title), text); return box; }));
+}
+
 function danger({ stop, guide }) {
   $('danger').replaceChildren();
   if (!stop) return;
@@ -449,6 +454,7 @@ function generate({ instantly = false } = {}) {
     const count = current.references.length, omittedCount = current.omitted?.length ?? 0;
     $('reference-count').textContent = count ? t(`${count} notice${count > 1 ? 's' : ''}`, `リコールなど ${count}件`) +
       (omittedCount ? t(`, and ${omittedCount} for other codes or years`, `（ほかに、別の型式・年の${omittedCount}件）`) : '') : '';
+    untilDone(current);
     danger(current);
     scope(current, values);
     signs(current);
