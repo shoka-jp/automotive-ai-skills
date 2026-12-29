@@ -98,7 +98,7 @@ function clear() {
   $('meanings').hidden = true;
   $('form').href = FORM;
   $('tell-how').href = $('tell-nothing').href;
-  checked = null;
+  checked = drawn = null;
 }
 const FORM = $('form').href;
 /** What the page can fill in there, and the same as a list: its owner sees that before a link takes it to GitHub. */
@@ -144,11 +144,11 @@ function result(report, name, learn = '') {
 let book;
 const openBook = () => (book ??= import(codesCore).then(async shared => ({ ...shared, cards: await shared.cardsOf($('meanings').dataset.page) }))
   .catch(error => { console.error(error); book = undefined; }));
-/** Below the three sentences: one line for each code, which opens. A danger stands above its line, and once. Only on the screen, for the owner. */
+/** Below the three sentences: one line for each explanation, which opens. A danger stands above its line, and once. Only on the screen, for the owner. */
 async function explainCodes(codes) {
-  const own = turn, place = $('meanings');
+  const own = drawn, place = $('meanings'); // not `turn`: with a real car, leave() comes right after the result
   const { cards, explain, fit } = (codes.length && await openBook()) || {};
-  if (!cards || own !== turn) return;
+  if (!cards || own !== drawn) return;
   const groups = [...cards.values()].filter(({ dataset }) => dataset.codes).map(({ id, dataset }) => ({ id, codes: dataset.codes, rank: Number(dataset.rank) }));
   const dangers = new Set();
   place.replaceChildren(...explain(codes, groups).flatMap(({ id, codes: these }) => {

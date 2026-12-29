@@ -21,6 +21,7 @@ test('people write a code in many ways', () => {
     ['0171', ['P0171']], ['171', ['P0171']], ['420 430', ['P0420', 'P0430']], ['0171、0300', ['P0171', 'P0300']], ['P0171-00 P0300:16', ['P0171', 'P0300']],
     ['P0171P0300', ['P0171', 'P0300']], ['P0171, P0300, P0171', ['P0171', 'P0300']], ['P20EE', ['P20EE']], ['P0A80 P0171', ['P0A80', 'P0171']], ['u0100 C1201 b1234', ['U0100', 'C1201', 'B1234']],
     ['コードは P0420 と P0171、2019年式 走行 123456km', ['P0420', 'P0171']], ['P0420 Catalyst System Efficiency Below Threshold (Bank 1)', ['P0420']],
+    ['Code P0420', ['P0420']], ['Trouble code: P0171, P0300', ['P0171', 'P0300']], ['OBD', []], ['ベンツ C200 P0420', ['P0420']], ['P0171C1201', ['P0171', 'C1201']], ['P042', []],
     ['2019年', []], ['P9999', []], ['P01710', []], ['P0171B', []], ['xP0171', []], ['エンジン警告灯', []], ['', []], ['   ', []],
   ]) assert.deepEqual(codesIn(typed), codes, typed);
 });
@@ -28,6 +29,7 @@ test('people write a code in many ways', () => {
 test('a range counts in ordinary numbers', () => {
   assert.deepEqual(expand('P0300-P0303 P0316'), ['P0300', 'P0301', 'P0302', 'P0303', 'P0316']);
   assert.deepEqual(expand('P20EE U0100'), ['P20EE', 'U0100']);
+  assert.throws(() => expand('P0A7F-P0A80'), /no range/, 'and says so instead of giving nothing');
 });
 
 test('several codes: the urgent one first, one explanation for codes that lead to the same steps', () => {
@@ -73,6 +75,7 @@ test('each group is complete, in both languages, and each code stands in one gro
       assert.notEqual(kindOf(code), 'maker', `${code} means something else on each make`);
       assert.ok(!seen.has(code), `${code} stands in ${seen.get(code)} and ${id}`);
       seen.set(code, id);
+      assert.deepEqual(explain([code], groups).map(one => [one.id, one.codes]), [[id, [code]]], code);
     }
     for (const some of Object.keys(each)) for (const code of expand(some)) assert.equal(seen.get(code), id, `${id}: each ${code}`);
   }
@@ -109,6 +112,10 @@ test('danger first: it says to stop and to call, and never sends anybody to a wo
     assert.match(stop.en, /\bstop\b|switch the engine off|do not (?:start|drive)/i, id);
     assert.doesNotMatch(stop.ja, /ゆっくり|近くの(?:整備)?工場まで/, id);
     assert.doesNotMatch(stop.en, /slowly|to the nearest/i, id);
+    assert.match(stop.ja, /ロードサービス/, id);
+    assert.match(stop.en, /road service/, id);
+    assert.doesNotMatch(stop.ja, /工場|販売店|運転して/, id);
+    assert.doesNotMatch(stop.en, /workshop|garage|dealer|(?<!not )\bdriv(?:e|ing) (?:it |the car )?(?:to|on|there)\b/i, id);
     assert.ok(rank <= 60, id);
   }
   // What can ruin the engine or stop the car in traffic comes before everything else.
