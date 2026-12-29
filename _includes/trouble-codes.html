@@ -44,6 +44,7 @@ those of the typed codes up. The page that reads a car takes them from here, too
     <div id="stop-first"></div>
     <h3 id="drive">{{ t.drive }}</h3>
     <ul aria-labelledby="drive">
+      <li id="never" data-text="{{ t.never }}" hidden></li>
       {%- for one in t.light limit: 2 %}
       <li{% if forloop.last %} id="only-orange"{% endif %}><strong>{{ one.name }}</strong>{% if lang == 'en' %}&#32;{% endif %}{{ one.text }} <a href="{{ one.url | relative_url }}">{{ one.link }}&nbsp;→</a></li>
       {%- endfor %}

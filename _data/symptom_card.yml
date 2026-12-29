@@ -9,6 +9,7 @@
 #   unknown  the owner does not know it, and the card says so. A question that nobody answered is "not filled in" there. Neither is ever "no"
 #   needs    the question shows only after one of these answers. On paper it always stands there. The card has its answer in brackets behind that one,
 #            so it has none itself; after two of them, such as a noise and a leak at the front, it stands at the end, for both
+#   help     of an answer: a page that may solve it at once. Once this answer is tapped, the link stands right below its row
 #   settles  after this answer another question has nothing to add: without an answer, that one has no line on the card
 #   join     two answers that name one place together: the card has this word instead of the two. With a third one of them it stays a list
 #   one      only one answer is possible
@@ -28,7 +29,8 @@ steps:
     options:
     - {id: noise, ja: 音がする, en: A noise}
     - {id: shake, ja: ふるえる, en: It shakes}
-    - {id: start, ja: エンジンがかからない, en: The engine does not start}
+    - {id: start, ja: エンジンがかからない, en: The engine does not start,
+       help: {ja: 電話の前に、1分で確かめること, en: What to check for one minute before you call, url: /docs/car-does-not-start}}
     - {id: stall, ja: エンストする, en: The engine stalls, danger: {ja: エンスト, en: the engine stalls},
        words: [エンスト, エンジンが止まる, エンジンが止まった, エンジンが止まって, エンジンが止まり, エンジンが急に止, エンジンが突然止, エンジンが切れ, エンジンが落ち, stall, engine dies, engine died, engine just dies, engine stops, engine stopped, engine cuts, engine shuts, engine quits, car cuts out, it cuts out, car cut out, it cut out]}
     - {id: brakes, ja: ブレーキの異常, en: Brakes feel wrong, danger: {ja: ブレーキ, en: brakes},

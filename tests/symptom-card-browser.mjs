@@ -84,11 +84,24 @@ const contrast = (page, selector, edge = false) => page.locator(selector).first(
 try {
   await mkdir('browser-artifacts', { recursive: true });
   for (const lang of ['ja', 'en']) {
+    { // The engine does not start: a link to what one can check before a call stands right below the tapped row, and goes with the answer.
+      const { context, page } = await visit(lang), help = page.locator('.answers .help'), answer = page.locator('.answers label', { has: page.locator('[name=strange][value=start]') }), next = page.locator('.answers label', { has: page.locator('[name=strange][value=stall]') });
+      assert.equal(await help.isVisible(), false);
+      await answer.tap();
+      const [tapped, beside, link] = [await answer.boundingBox(), await next.boundingBox(), await help.boundingBox()];
+      assert.ok(link.y >= tapped.y + tapped.height && link.y < tapped.y + tapped.height + 20 && link.height >= 44, `${lang}: ${JSON.stringify([tapped, link])}`);
+      assert.equal(beside.y, tapped.y, 'the answer beside it stays where it was');
+      assert.equal(await help.getAttribute('href'), `/automotive-ai-skills/docs/car-does-not-start${lang === 'ja' ? '.ja' : ''}.html`);
+      await page.waitForTimeout(400); // two taps at one place in a short time are one gesture to the browser
+      await answer.tap();
+      assert.equal(await help.isVisible(), false);
+      await context.close();
+    }
     { // The first screen of a small phone: what this is, and the first answers to tap.
       const { context, page, asked, errors } = await visit(lang);
       await page.screenshot({ path: `browser-artifacts/symptom-start-${lang}.png` });
       await withFonts(page, async font => {
-        const { end } = await box(page, '.answers label:nth-child(4)');
+        const { end } = await box(page, ':nth-match(.answers label, 4)');
         assert.ok(end <= 640, `${lang}: the first four answers end at ${end} px with ${font}`);
       });
       assert.equal(await href(page.locator('.stop a').first()), CALLS[lang], 'before anything is tapped');

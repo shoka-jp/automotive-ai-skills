@@ -60,7 +60,7 @@ export function explain(codes, groups) {
     const one = shown.get(id);
     one.codes.push(code);
     // By itself a reason not to drive: it comes before all others, whatever the rest of its group is about.
-    if (group?.halt && expand(group.halt).includes(code)) Object.assign(one, { halt: true, rank: group.rank / 100 });
+    if (group?.halt && expand(group.halt).includes(code)) Object.assign(one, { halt: [...(one.halt ?? []), code], rank: group.rank / 100 });
   }
   return [...shown.values()].sort((a, b) => a.rank - b.rank);
 }

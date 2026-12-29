@@ -18,6 +18,7 @@
 #   each     (optional) what one code of the group adds
 #   free     what an owner can see or remember without tools, without money and without danger: engine off and cold, nothing to loosen
 #            but the fuel cap, nothing under the car. How to do it safely says free_note of the page below this heading, once for all groups
+#   away     (optional) true where nobody may look at all: another heading and note stand above free, and free has only what to say on the phone
 #   causes   usual causes, never "the" cause. What costs little stands first
 #   wait     what can happen to somebody who does nothing. Never that it is safe to drive on
 #   ask      questions to read out at the workshop: a value or a test, not an opinion
@@ -58,6 +59,8 @@ page:
     each: What this code adds
     free: What you can look at yourself, for nothing
     free_note: "Only when parked away from traffic, with the car switched off (on a hybrid, READY must be out) and cold. Keep hands and sleeves away from the fan: it can start by itself."
+    away: Do not look for the cause yourself
+    away_note: Do not open the hood, and do not touch anything orange. Say on the phone what fits.
     causes: Usual causes
     causes_note: What costs little to put right stands first, and what is rare stands last. The order does not show what is most likely.
     wait: If you wait
@@ -96,6 +99,7 @@ page:
     list_note: Press a line to open it.
     where: Only the light, and no code?
     drive: May I drive?
+    never: No. With this code, do not drive, not even to the workshop, even if you notice nothing else. Call the road service.
     light:
     - {name: "A flashing or a red light, a stall, overheating, shaking, no power, smoke, a smell of fuel, a smell of exhaust gas inside the car, or something wrong with the brakes or the steering:", text: "do not drive, not even to the workshop. Call the road service. With smoke or a smell, switch the engine off and first get everybody away from the car.", link: Whom to call in Japan, url: "/docs/car-stopped.html#whom-to-call"}
     - {name: "Nothing above fits, and only the orange (yellow) engine light is on:", text: "before the next drive, call your dealer or a workshop, and ask whether you may drive it there. If they are closed, call a road service, such as that of your car insurance. No long trips until somebody has looked at it.", link: "In Japan: what to say", url: "/docs/car-stopped.html#an-orange-warning-light"}
@@ -147,6 +151,8 @@ page:
     each: この番号で分かること
     free: お金をかけずに、自分で見られること
     free_note: 安全な駐車場所で、車の電源を切り（ハイブリッド車はREADYも消えたか確かめ）、冷えてから見ます。ファンは急に回ることがあるので、手や袖を近づけないでください。
+    away: 自分では調べないでください
+    away_note: ボンネットを開けず、オレンジ色の線や部品には触らず、当てはまることを、電話で伝えます。
     causes: よくある原因
     causes_note: お金のかからないものから並べ、まれなものは最後に置きました。多い順ではありません。
     wait: 放っておくと
@@ -185,6 +191,7 @@ page:
     list_note: 行を押すと開きます。
     where: コードは分からず、警告灯だけついているとき
     drive: 乗っても大丈夫？
+    never: いいえ。このコードのときは、ほかに異常がなくても、工場までも運転しないで、ロードサービスを呼んでください。
     light:
     - {name: "警告灯が点滅する、赤い警告灯がついた、ふるえる、力が出ない、エンスト、オーバーヒート、煙、燃料のにおい、車内の排気ガスのにおい、ブレーキやハンドルの異常：", text: "工場までも運転しないで、ロードサービスを呼んでください。煙やにおいがあれば、エンジンを切り、先に全員が車から離れます。", link: 電話する順番, url: "/docs/car-stopped.ja.html#電話する順番"}
     - {name: "上のどれにも当てはまらず、オレンジ（黄色）のエンジンのマークだけがついている：", text: "次に乗る前に、販売店か整備工場に電話して、乗って行ってよいかを聞いてください。店が閉まっていたら、自動車保険などのロードサービスに電話してください。見てもらうまで、遠出はしないでください。", link: 電話での聞き方, url: "/docs/car-stopped.ja.html#オレンジの警告灯"}
@@ -1653,6 +1660,7 @@ groups:
   codes: P0AA6
   rank: 4
   halt: P0AA6
+  away: true
   only: hybrid
   name: {ja: "高い電圧がもれているおそれ（絶縁の異常）", en: "High voltage may leak to the body of the car (isolation)"}
   stop:
@@ -1662,8 +1670,8 @@ groups:
     ja: 走行用の高い電圧の電気が、車体のほうへもれているおそれがある、と車が判断しました。
     en: The car found that the high voltage that drives it may be leaking to its body.
   free:
-  - ja: 水につかった車や、事故にあった車は、あとから火が出ることがあります。電源を入れず、充電も移動もせず、離れて電話で伝えます。自分で原因を探さないでください。
-    en: A car that stood in water or was in an accident can catch fire later. Do not switch it on, charge it or move it, stay away from it, and say so on the phone. Do not look for the cause yourself.
+  - ja: 水につかった車や、事故にあった車は、あとから火が出ることがあります。電源を入れず、充電も移動もせず、離れて電話で伝えます。
+    en: A car that stood in water or was in an accident can catch fire later. Do not switch it on, charge it or move it, stay away from it, and say so on the phone.
   - ja: 最近、エアコンの修理やガスの補充をしましたか。それが原因のこともあります。工場に伝えます。
     en: Was the air conditioner repaired or refilled lately? That work can be the cause. Tell the workshop.
   causes:

@@ -68,7 +68,7 @@ try {
       const own = await page.locator('#all .own-page a').evaluateAll(links => links.map(link => link.href));
       for (const [i, group] of words.groups.entries()) {
         const top = [...(group.only ? [t.only[group.only]] : []), ...(group.stop ? [t.stop_now + colon + group.stop[lang]] : [])];
-        const said_there = { ...(top.length ? { top } : {}), [t.noticed]: [group.noticed[lang]], [t.free]: all(group.free), [t.causes]: all(group.causes), [t.wait]: [group.wait[lang]], [t.ask]: all(group.ask).map(said), [t.hold]: [group.hold[lang]] };
+        const said_there = { ...(top.length ? { top } : {}), [t.noticed]: [group.noticed[lang]], [group.away ? t.away : t.free]: all(group.free), [t.causes]: all(group.causes), [t.wait]: [group.wait[lang]], [t.ask]: all(group.ask).map(said), [t.hold]: [group.hold[lang]] };
         assert.deepEqual(printed.get(group.id), [group.name[lang], said_there], `${lang}: ${group.id}`);
         // The same words, open, on a page of its own for whoever comes from a search engine: when to stop, whether one may drive, and then the rest.
         assert.equal(own[i], `${base}codes/${group.id}${lang === 'ja' ? '.ja' : ''}.html`);
@@ -77,7 +77,8 @@ try {
         assert.deepEqual(rest, said_there, own[i]);
         // With a code that is by itself a reason not to drive, the milder line is not there. If the group has others, too, a line names the one that is.
         const halts = expand(group.halt ?? '').filter(Boolean), some = halts.length > 0 && group.halt !== group.codes;
-        assert.deepEqual(drive.map(line => line.split(/[：:]/)[0]), [...(some ? [halts.join(comma)] : []), t.light[0].name.slice(0, -1), ...(group.halt === group.codes ? [] : [t.light[1].name.slice(0, -1)])], own[i]);
+        if (halts.length) assert.equal(drive[0], (some ? halts.join(comma) + colon : '') + t.never, `${own[i]}: no is the first word below “May I drive?”`);
+        assert.deepEqual(drive.slice(halts.length ? 1 : 0).map(line => line.split(/[：:]/)[0]), [t.light[0].name.slice(0, -1), ...(group.halt === group.codes ? [] : [t.light[1].name.slice(0, -1)])], own[i]);
         assert.equal(next.length, t.steps.length, own[i]);
         for (const code of expand(group.codes)) assert.ok(codes[0].includes(code), `${own[i]}: ${code}`);
       }
@@ -94,7 +95,7 @@ try {
       assert.ok(urgent.y < 260 && urgent.y + urgent.height <= 640, `the danger is in sight: ${urgent.y} px`);
       assert.deepEqual([await page.locator('#stop-first .first').textContent(), await page.locator('#misfire .first').isVisible()], [`${t.stop_now}${colon}${words.groups.find(({ id }) => id === 'misfire').stop[lang]}`, false]);
       // May I drive? That stands above every explanation, in the words of the list for a light without a code. The way to the card takes the codes along.
-      const drive = await page.locator('#found > ul > li').evaluateAll(list => list.map(node => node.textContent.trim())), without = await page.locator('#where li').evaluateAll(list => list.map(node => node.textContent.trim()));
+      const drive = await page.locator('#found > ul > li:not(#never)').evaluateAll(list => list.map(node => node.textContent.trim())), without = await page.locator('#where li').evaluateAll(list => list.map(node => node.textContent.trim()));
       assert.deepEqual([drive.length, drive, await page.locator('#found > ul').isVisible()], [2, without.slice(0, 2), true]);
       for (const [i, line] of without.entries()) assert.ok(line.startsWith(`${t.light[i].name}${lang === 'en' ? ' ' : ''}${t.light[i].text}`), line); // Liquid prints no block that holds only a space
       assert.equal(await page.locator('#found-title').textContent(), `P0420${comma}P0430${comma}P0300`, 'the names of several stand on their cards');
@@ -122,7 +123,8 @@ try {
       // With a code that is by itself a reason not to drive, nobody reads to ask whether they may drive to the workshop; with its neighbor they do.
       for (const [code, milder] of [['P0217', false], ['P0171', true], ['P0171 P0524', false], ['P0520', true]]) {
         await look(page, code);
-        assert.equal(await page.locator('#only-orange').isVisible(), milder, code);
+        assert.deepEqual([await page.locator('#only-orange').isVisible(), await page.locator('#never').isVisible()], [milder, !milder], code);
+        if (!milder) assert.equal(await page.locator('#never').textContent(), code.split(' ').at(-1) + colon + t.never);
       }
       // Codes that nobody can explain here say so, and no other card is left from before.
       await look(page, 'P1171');

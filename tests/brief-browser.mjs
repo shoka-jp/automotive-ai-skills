@@ -1421,6 +1421,24 @@ try {
       assert.ok(await help.locator('main li').first().evaluate(node => parseFloat(getComputedStyle(node).fontSize) * 0.75) >= 9.5, `car-stopped${suffix}: letters of 9.5 points`);
       await help.emulateMedia({ media: 'screen' });
     }
+    // The car does not start: when not to try again begins on the first screen and ends soon below it, the jumps lead to a heading, and on
+    // paper it is one sheet at most.
+    for (const suffix of ['.ja', '']) {
+      await help.goto(`${base}docs/car-does-not-start${suffix}.html`);
+      const name = `car-does-not-start${suffix}`, first = help.locator('main h2').first(), points = await first.locator('xpath=following-sibling::ul[1]').boundingBox();
+      assert.ok(points.y <= 360 && points.y + points.height <= 640 * 1.5, `${name}: when not to try again stands at ${points.y} to ${points.y + points.height} px`);
+      const jumps = await help.locator('main a[href^="#"]').evaluateAll(links => links.map(a => document.getElementById(decodeURIComponent(a.hash.slice(1)))?.tagName));
+      assert.ok(jumps.length > 4 && jumps.every(tag => tag === 'H2'), String(jumps));
+      for (const width of [360, 180]) {
+        await help.setViewportSize({ width, height: 640 });
+        assert.ok(await help.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${name} at ${width} px`);
+      }
+      await help.setViewportSize({ width: 360, height: 640 });
+      await help.screenshot({ path: `browser-artifacts/${name}-360.png` });
+      await help.emulateMedia({ media: 'print' });
+      assert.ok((await help.pdf({ format: 'A4' })).toString('latin1').match(/\/Type \/Page\b/g).length <= 2, `${name}: pages of paper`);
+      await help.emulateMedia({ media: 'screen' });
+    }
   } finally { await roadside.close(); }
   // The questions to show at a counter: nothing sticks out on a small phone, and on paper each page is one sheet.
   for (const suffix of ['.ja', '']) {

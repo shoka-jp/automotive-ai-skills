@@ -7,7 +7,7 @@ urgent: true
 
 **English** | [日本語](./car-stopped.ja.md)
 
-[Traffic passes me](#on-an-expressway) · [I am in a safe place](#whom-to-call) · [Red light](#a-red-warning-light) · [Orange light](#an-orange-warning-light) · [Stuck in snow](#stuck-in-snow) · [The bill](#trouble-with-the-bill)
+[Traffic passes me](#on-an-expressway) · [I am in a safe place](#whom-to-call) · [Does not start](./car-does-not-start.md) · [Red light](#a-red-warning-light) · [Orange light](#an-orange-warning-light) · [Stuck in snow](#stuck-in-snow) · [The bill](#trouble-with-the-bill)
 
 ## On an expressway
 
@@ -28,6 +28,8 @@ urgent: true
 - When the engine stops, the brake and the steering get very heavy. With much more force, both still work.
 
 ## A red warning light
+
+The car is only switched on, and the engine has not started yet? Then several red lights are normal: [Car does not start?](./car-does-not-start.md)
 
 1. Hazard lights on. Stop in a safe place as soon as you can. Do not drive home first.
 2. **Switch the engine off at once. Do not start it again, not to look and not for the heater.** If you do not know the symbol, take one photo just before you switch off. On a hybrid or an electric car, switch the power off and see that READY is out.
@@ -53,6 +55,8 @@ An orange or yellow light, such as the engine, stays on: call before the next dr
 ## Whom to call
 
 **On an expressway, first get everybody behind the guard rail and call [110](tel:110). Smoke, fire or leaking fuel: first call [119](tel:119).**
+
+If the engine just does not start, [check five things](./car-does-not-start.md) before you call.
 
 Once you are in a safe place, call in this order.
 

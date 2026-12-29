@@ -52,6 +52,9 @@ comes into a place that it knows. {%- endcomment %}
       <div class="answers{% if part.short %} short{% elsif part.wide %} wide{% endif %}">
         {%- for option in part.options %}
         <label><input type="{% if part.one %}radio{% else %}checkbox{% endif %}" name="{{ part.id }}" value="{{ option.id }}"{% if option.alone %} data-alone{% endif %}><span>{% if option.color %}<i class="{{ option.color }}"></i>{% endif %}{{ option[lang] | replace: 'スタート', '<wbr>スタート' }}</span></label>
+        {%- if option.help %}
+        <a class="help" href="{{ option.help.url | append: suffix | append: '.html' | relative_url }}">{{ option.help[lang] }}&nbsp;→</a>
+        {%- endif %}
         {%- endfor %}
       </div>
       {%- if part.name %}</fieldset>{% endif %}

@@ -36,8 +36,12 @@ function show(codes) {
   const urgent = $('cards').querySelector('.first');
   $('stop-first').replaceChildren(...(urgent ? [urgent.cloneNode(true)] : []));
   if (urgent) urgent.hidden = true;
-  // Some codes are by themselves a reason not to drive. Then nobody reads below it to ask whether they may drive to the workshop.
-  $('only-orange').hidden = found.some(({ halt }) => halt);
+  // Some codes are by themselves a reason not to drive. The answer to “May I drive?” is then no, also for somebody who notices nothing else, and nobody
+  // reads below it to ask whether they may drive to the workshop.
+  const never = found.flatMap(({ halt = [] }) => halt);
+  $('never').textContent = never.length ? never.join(t.comma) + t.colon + $('never').dataset.text : '';
+  $('never').hidden = !never.length;
+  $('only-orange').hidden = never.length > 0;
   $('found').hidden = !found.length;
   const [only, ...others] = $('cards').children;
   $('found-title').textContent = codes.join(t.comma) + (only && !others.length ? t.colon + only.querySelector('summary strong').textContent : ''); // the answer first; the names of several stand on their cards
