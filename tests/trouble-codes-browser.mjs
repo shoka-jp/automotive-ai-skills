@@ -8,6 +8,7 @@ import { mkdir, readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { extname, resolve } from 'node:path';
 import assert from 'node:assert/strict';
+import { expand } from '../assets/js/trouble-codes-core.js';
 
 const yaml = spawnSync('python3', ['-c', 'import json, sys, yaml; json.dump(yaml.safe_load(sys.stdin), sys.stdout)'], { input: await readFile(new URL('../_data/trouble_codes.yml', import.meta.url), 'utf8'), encoding: 'utf8', maxBuffer: 2 ** 24 });
 assert.equal(yaml.status, 0, yaml.stderr);
@@ -55,18 +56,30 @@ try {
       assert.equal(await page.locator('#found').isVisible(), false);
       // Every sentence stands below its own heading, whole, and in the language of the page.
       const t = words.page[lang], said = text => (lang === 'ja' ? `「${text.replace(/。$/, '')}」` : `“${text}”`), all = list => list.map(one => one[lang]), colon = lang === 'ja' ? '：' : ': ';
-      const printed = new Map(await page.locator('#all > details').evaluateAll(cards => cards.map(card => {
+      const parts = (html, tag) => page.evaluate(([html, tag]) => new DOMParser().parseFromString(html, 'text/html').querySelectorAll(tag === 'h3' ? '#all > details' : '.one-code').values().map(card => {
         const parts = {};
         let heading = 'top';
-        for (const node of card.querySelectorAll('h3, h3 ~ p:not(.small), li, .first, .only')) {
-          if (node.matches('h3')) heading = node.textContent; else if (!node.closest('.each')) (parts[heading] ||= []).push(node.textContent.trim());
+        for (const node of card.querySelectorAll(`${tag}, ${tag} ~ p:not(.small), li, .first, .only`)) {
+          if (node.matches(tag)) heading = node.textContent; else if (!node.closest('.each')) (parts[heading] ||= []).push(node.textContent.trim());
         }
-        return [card.id, [card.querySelector('summary strong').textContent, parts]];
-      })));
-      for (const group of words.groups) {
+        return [card.id, card.querySelector('summary strong, h1').textContent, parts];
+      }).toArray(), [html, tag]);
+      const text = async url => (await context.request.get(url)).text(), printed = new Map((await parts(await text(address(lang)), 'h3')).map(([id, ...rest]) => [id, rest]));
+      const own = await page.locator('#all .own-page a').evaluateAll(links => links.map(link => link.href));
+      for (const [i, group] of words.groups.entries()) {
         const top = [...(group.only ? [t.only[group.only]] : []), ...(group.stop ? [t.stop_now + colon + group.stop[lang]] : [])];
-        assert.deepEqual(printed.get(group.id), [group.name[lang], { ...(top.length ? { top } : {}), [t.noticed]: [group.noticed[lang]], [t.free]: all(group.free), [t.causes]: all(group.causes), [t.wait]: [group.wait[lang]],
-          [t.ask]: all(group.ask).map(said), [t.hold]: [group.hold[lang]] }], `${lang}: ${group.id}`);
+        const said_there = { ...(top.length ? { top } : {}), [t.noticed]: [group.noticed[lang]], [t.free]: all(group.free), [t.causes]: all(group.causes), [t.wait]: [group.wait[lang]], [t.ask]: all(group.ask).map(said), [t.hold]: [group.hold[lang]] };
+        assert.deepEqual(printed.get(group.id), [group.name[lang], said_there], `${lang}: ${group.id}`);
+        // The same words, open, on a page of its own for whoever comes from a search engine: when to stop, whether one may drive, and then the rest.
+        assert.equal(own[i], `${base}codes/${group.id}${lang === 'ja' ? '.ja' : ''}.html`);
+        const [[, title, { [t.drive]: drive, [t.next]: next, [t.shared_title]: codes, [t.about]: _, ...rest }]] = await parts(await text(own[i]), 'h2');
+        assert.ok(title.endsWith(colon + group.name[lang]), title);
+        assert.deepEqual(rest, said_there, own[i]);
+        // With a code that is by itself a reason not to drive, the milder line is not there. If the group has others, too, a line names the one that is.
+        const halts = expand(group.halt ?? '').filter(Boolean), some = halts.length > 0 && group.halt !== group.codes;
+        assert.deepEqual(drive.map(line => line.split(/[：:]/)[0]), [...(some ? [halts.join(comma)] : []), t.light[0].name.slice(0, -1), ...(group.halt === group.codes ? [] : [t.light[1].name.slice(0, -1)])], own[i]);
+        assert.equal(next.length, t.steps.length, own[i]);
+        for (const code of expand(group.codes)) assert.ok(codes[0].includes(code), `${own[i]}: ${code}`);
       }
       assert.ok(await fits(page));
       assert.deepEqual(await small(page), []);
@@ -167,6 +180,20 @@ try {
       await page.locator('#lean summary').tap();
       assert.ok(await page.locator('#lean h3').first().isVisible());
       for (const link of await page.locator('.examples a').all()) assert.equal(await page.locator(await link.getAttribute('href')).count(), 1);
+      await context.close();
+    }
+    { // The page of one group: when to stop stands on the first screen of a small phone. It works without a script and fits on paper.
+      const { context, page, errors } = await visit(lang, { javaScriptEnabled: false, ready: false });
+      await page.goto(`${base}codes/oil-pressure${lang === 'ja' ? '.ja' : ''}.html`);
+      const stop = await page.locator('.one-code .first').boundingBox();
+      assert.ok(stop.y + stop.height <= 640, `${lang}: when to stop ends at ${stop.y + stop.height} px`);
+      assert.deepEqual(await page.locator('.doc-langs a').evaluateAll(links => links.map(link => link.getAttribute('href').split('/').pop())), ['oil-pressure.html', 'oil-pressure.ja.html']);
+      await page.screenshot({ path: `browser-artifacts/code-page-${lang}.png` });
+      for (const width of [360, 180]) {
+        await page.setViewportSize({ width, height: 640 });
+        assert.ok(await fits(page), `${lang}: the page of one group at ${width} px`);
+      }
+      assert.deepEqual(errors.filter(error => !/fonts\.g|ERR_/.test(error)), []);
       await context.close();
     }
     for (const [name, options] of [['320 px', { viewport: { width: 320, height: 568 } }], ['200 %', { viewport: { width: 180, height: 320 } }]]) { // Everything open, also with a wider font than ours.

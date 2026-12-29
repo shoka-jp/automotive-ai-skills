@@ -261,7 +261,7 @@ a:hover { color: var(--blue-deep); }
 /* Wide enough for a cold finger, but not wider than the screen when the letters are twice as large. */
 .doc.urgent a[href^="tel:"] { padding: 0.5rem min(0.6rem, 4vw - 5px); margin: 0 max(-0.45rem, 5px - 4vw); font-weight: 700; }
 /* The menu would take a fifth of a small screen, and two whole screens with large letters. The name of the site still leads to it. */
-@media screen and (max-width: 640px) { body:has(> main.urgent) .shell-nav { display: none; } }
+@media screen and (max-width: 640px) { body:has(> main.urgent, > main > .one-code) .shell-nav { display: none; } } /* what comes first there is a danger: it has the first screen of a phone */
 /* Questions to show at a counter (`ask: true` in docs/before-you-say-yes*.md): each one looks like the questions for the seller on the car pages.
    They are the first <ol> of the page: an older phone does not know :has() and would run question and explanation together. The title is small,
    so that the first question comes soon. */
