@@ -97,12 +97,15 @@ class ThePage(unittest.TestCase):
 class TheSkill(unittest.TestCase):
     """An AI with the skill asked for make, model and year first. What helps at once and what is dangerous comes before that, in the facts of the page."""
     SAYS = {
-        'en': ('- **A car that does not start**', ('before any question about the car', 'smell of fuel', 'rotten eggs', 'smoke', 'water', 'an accident', 'stall while driving', 'red warning light', 'wrong fuel', 'garage', 'exhaust gas can kill', 'READY already on',
-               'in neutral', 'harder than usual', 'against the start button', 'metal key', 'steering wheel', 'fuel gauge', 'spare key', 'Only then ask', '12-volt', 'three tries of ten seconds', "owner's manual", 'cannot help another car', 'frozen', 'red battery light')),
-        'ja': ('- **エンジンがかからない**', ('車種などを尋ねる前に', '燃料やこげたにおい', 'くさった卵', '煙', '水につかった', '事故', '走っている途中で止まった', '赤い警告灯', '違う燃料', '車庫の中', '排気ガスは命にかかわる', 'READYがもうついていないか',
-               'ニュートラル', 'いつもより強く踏む', 'ボタンに当てる', '金属の鍵', 'ハンドル', '燃料計', '予備のキー', 'そのあとで尋ねる', '12ボルト', '1回10秒、3回', '取扱説明書', 'ほかの車を助けられない', '凍った', '赤い電池のマーク')),
-        'es': ('- **El coche no arranca**', ('antes de preguntar nada sobre el coche', 'huele a combustible', 'huevos podridos', 'humo', 'agua', 'accidente', 'en marcha', 'testigo rojo', 'combustible equivocado', 'garaje', 'los gases de escape pueden matar', 'READY ya está encendido',
-               'punto muerto', 'más fuerza de lo normal', 'botón de arranque', 'llave metálica', 'volante', 'indicador de combustible', 'llave de repuesto', 'Solo entonces preguntar', '12 voltios', 'tres intentos de diez segundos', 'manual del coche', 'no puede ayudar a otro coche', 'congelada', 'testigo rojo de la batería')),
+        'en': ('- **A car that does not start**', ('before any question about the car', 'smoke', 'smell of fuel', 'rotten eggs', 'everybody away from the car first', 'stood in water', 'neither charged nor moved', 'wrong fuel', 'stalled', 'open the garage door', 'exhaust gas can kill',
+               'only the checks that fit', 'harder than usual', 'neutral', 'against the start button', 'metal key', 'steering wheel', '12-volt', 'spare key', 'fuel gauge', 'three tries of ten seconds', 'grinding', 'ask it together with the first check', 'READY on',
+               "owner's manual", 'cannot help another car', 'frozen', 'orange cables', 'red battery light', 'parking brake', 'brake lights')),
+        'ja': ('- **エンジンがかからない**', ('車種などを尋ねる前に', '煙', '燃料・こげた・くさった卵', '全員が車から離れる', '水につかった', '充電も移動もしない', '違う燃料', '走っている途中で止まった', '先にシャッターを開け', '排気ガスは命にかかわる',
+               '相手の話に合う確認だけ', 'いつもより強く踏み', 'ニュートラル', 'ボタンに当てる', '金属の鍵', 'ハンドル', '12ボルト', '予備のキー', '燃料計', '1回10秒、3回', 'ガガガ', '最初の確認といっしょに尋ねる', 'READYがついていれば',
+               '取扱説明書', 'ほかの車を助けられない', '凍った', 'オレンジ色の線', '赤い電池のマーク', '駐車ブレーキ', 'ブレーキランプ')),
+        'es': ('- **El coche no arranca**', ('antes de preguntar nada sobre el coche', 'humo', 'olor a combustible', 'huevos podridos', 'todos lejos del coche', 'en el agua', 'ni se carga ni se mueve', 'combustible equivocado', 'se caló', 'abrir la puerta del garaje', 'los gases de escape pueden matar',
+               'solo las comprobaciones que encajan', 'más fuerza de lo normal', 'punto muerto', 'botón de arranque', 'llave metálica', 'volante', '12 voltios', 'llave de repuesto', 'indicador de combustible', 'tres intentos de diez segundos', 'metal que roza', 'junto con la primera comprobación', 'READY encendido',
+               'manual del coche', 'no puede ayudar a otro coche', 'congelada', 'cables naranjas', 'testigo rojo de la batería', 'freno de mano', 'luces de freno')),
     }
 
     def test_help_and_danger_come_before_the_questions(self):
@@ -113,6 +116,10 @@ class TheSkill(unittest.TestCase):
                 self.assertIn(word, lines[0], lang)
             self.assertIn(f'docs/car-does-not-start{".ja" if lang == "ja" else ""}.html)', lines[0], lang)
         self.assertIn('does not start', read('skills/vehicle-troubleshooting/SKILL.md').split('\n---\n')[0])
+        # The combined prompt for a chat without skills has the short form, also before the questions.
+        danger = ' '.join(read('integrations/garage-assistant-system-prompt.md').split('## Danger first\n')[1].split('\n## Routing\n')[0].split())
+        for word in ('The car does not start: first what takes a minute', 'READY may be on already', 'harder than usual', 'held against the button', 'only with its door open: exhaust gas can kill', "no order of the jump leads from memory: point to the owner's manual"):
+            self.assertIn(word, danger)
 
 
 if __name__ == '__main__':

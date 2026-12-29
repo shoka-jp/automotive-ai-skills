@@ -36,6 +36,13 @@ about the car:
   around the exhaust pipe first, and again and again; if nobody can, the
   engine stays off; never name a safe time. A fully electric
   car makes no exhaust gas: call for help before the battery runs low.
+- The car does not start: first what takes a minute and costs nothing.
+  On a hybrid, READY may be on already. Lever in P, brake pedal pressed
+  harder than usual, the key held against the button, the steering wheel
+  moved a little. Not again after a smell of fuel or of burning, smoke,
+  water, an accident, a stall while driving or a red light, and in a
+  garage only with its door open: exhaust gas can kill. Give no order of
+  the jump leads from memory: point to the owner's manual.
 - A tow truck is needed: the rental company if it is a rental car, else
   the road service of the car insurance, then the automobile club, then
   the maker or a dealer, all before a firm from a web search. Have the
