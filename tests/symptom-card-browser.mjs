@@ -369,7 +369,7 @@ try {
       const { context, page } = await visit(lang, { javaScriptEnabled: false, ready: false });
       assert.deepEqual([await page.locator('#steps').isVisible(), await page.locator('#result').isVisible(), await page.locator('main button:visible').count(), await page.locator('#paper .block').count()], [false, false, 0, 12]);
       assert.ok((await box(page, '#paper .note')).end <= 640, 'the reason stands on the first screen');
-      assert.ok(await page.locator('.stop').isVisible() && await href(page.locator('.stop a')) === CALLS[lang]);
+      assert.ok(await page.locator('.stop').first().isVisible() && await href(page.locator('.stop a')) === CALLS[lang]);
       assert.equal(await href(page.locator('.star a')), CALLS[lang]);
       assert.ok(await fits(page));
       assert.equal(await sheets(page), 1);

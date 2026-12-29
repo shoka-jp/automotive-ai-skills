@@ -23,7 +23,7 @@ const texts = {
     steps: ['5つのうち1つ目：故障コード', '5つのうち2つ目：消しても残るコード', '5つのうち3つ目：コードが出たときの様子', '5つのうち4つ目：今の値', '5つのうち5つ目：車が自分でする検査'] },
 };
 // What stands below the statements for each practice car: a danger first, then a line for the code, which opens.
-const meanings = { catalyst: ['P0420'], cleared: ['P0420'], healthy: [], misfire: ['first', 'P0301'], evap: ['first', 'P0456'], diesel: ['P2463'], lean: ['P0171'], partial: ['P0128'] };
+const meanings = { catalyst: ['P0420'], cleared: ['P0420'], healthy: [], misfire: ['first', 'P0301'], evap: ['first', 'P0456'], diesel: ['P2463'], lean: ['first', 'P0171'], partial: ['P0128'] };
 const lights = { catalyst: true, cleared: false, healthy: false, misfire: true, evap: true, diesel: true, lean: true, partial: true };
 
 /** Reads a practice car whose connection breaks at a request, through the same function as the buttons. */

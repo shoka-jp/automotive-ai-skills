@@ -77,20 +77,22 @@ those of the typed codes up. The page that reads a car takes them from here, too
       </ul>
       {%- endif %}
       <h3>{{ t.free }}</h3>
+      <p class="small">{{ t.free_note }}</p>
       <ul>{% for one in group.free %}<li>{{ one[lang] }}</li>{% endfor %}</ul>
       <h3>{{ t.causes }}</h3>
       <ul>{% for one in group.causes %}<li>{{ one[lang] }}</li>{% endfor %}</ul>
       <h3>{{ t.wait }}</h3>
       <p>{{ group.wait[lang] }}</p>
       <h3>{{ t.ask }}</h3>
-      <ul class="said">{% for one in group.ask %}<li>{% if lang == 'ja' %}「{{ one.ja | remove: '。' }}」{% else %}“{{ one.en }}”{% endif %}</li>{% endfor %}</ul>
+      <p class="small">{{ t.ask_note }}</p>
+      <ul class="said">{% for one in group.ask %}<li>{% if lang == 'ja' %}{% assign end = one.ja.size | minus: 1 %}「{{ one.ja | slice: 0, end }}」{% else %}“{{ one.en }}”{% endif %}</li>{% endfor %}</ul>
       <h3>{{ t.hold }}</h3>
       <p>{{ group.hold[lang] }}</p>
       <p class="small numbers-all">{{ group.codes | replace: '-', '–' | replace: ' ', comma }}</p>
     </details>
     {%- endfor %}
     {%- for other in t.others %}
-    <details class="code" id="{{ other[0] }}" data-codes="" data-rank="90"{% if other[0] == 'unlisted' %} hidden{% endif %}>
+    <details class="code" id="{{ other[0] }}" data-codes="" data-rank="{% if other[0] == 'chassis' %}15{% else %}90{% endif %}"{% if other[0] == 'unlisted' %} hidden{% endif %}>
       <summary><span class="numbers">{% case other[0] %}{% when 'maker' %}P1…{{ comma }}P30–P33…{% when 'chassis' %}C…{% when 'body' %}B…{% when 'network' %}U…{% endcase %}</span> <strong>{{ other[1].name }}</strong></summary>
       <p>{{ other[1].text }}</p>
     </details>

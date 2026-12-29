@@ -6,7 +6,7 @@
 const { codesIn, explain, fit, questionFor } = await import(`./trouble-codes-core.js${new URL(import.meta.url).search}`);
 const $ = id => document.getElementById(id), t = JSON.parse($('words').textContent);
 const all = [...document.querySelectorAll('details.code')], groups = all.filter(({ dataset }) => dataset.codes).map(({ id, dataset }) => ({ id, codes: dataset.codes, rank: Number(dataset.rank) }));
-const field = $('code'), names = new Map(all.map(card => [card, card.querySelector('.numbers').textContent])), places = new Map(all.map((card, i) => [card, all[i + 1]])), hidden = all.filter(card => card.hidden);
+const field = $('code'), names = new Map(all.flatMap(card => [...card.querySelectorAll('.numbers, [data-each] strong')]).map(node => [node, node.textContent])), places = new Map(all.map((card, i) => [card, all[i + 1]])), hidden = all.filter(card => card.hidden);
 let shown = [];
 
 /** Every card goes back to its place in the list, closed, with all its lines and its own numbers. */
@@ -15,9 +15,9 @@ function reset() {
     $('all').insertBefore(card, places.get(card) ?? null);
     card.open = false;
     card.hidden = hidden.includes(card);
-    card.querySelector('.numbers').textContent = names.get(card);
     for (const line of card.querySelectorAll('.each, [data-each]')) line.hidden = false;
   }
+  for (const [node, text] of names) node.textContent = text;
 }
 
 /** The explanations of these codes, open and at the top. A line about another code of the same group would only confuse, so it goes. */

@@ -4,19 +4,21 @@
 #   id       part of a public address (tools/trouble-codes.html#lean), so keep it
 #   codes    single codes and ranges, separated by spaces. A code stands in one group only. Only codes whose meaning is the same on every make
 #            (SAE J2012, ISO 15031-6): P0..., P2..., P34 to P39..., U0...
-#   rank     with several codes at once, the smallest number is shown first: what is dangerous, then what can be the cause of the others
+#   rank     with several codes at once, the smallest number is shown first: what is dangerous, then what can be the cause of the others.
+#            Codes without a group have 90, those of brakes and steering (chassis) 15: see explain in the script
 #   only     diesel or hybrid, when no other car has it
 #   name     what the car found, not a broken part, in the words of an owner; the word of the workshop in brackets
 #   stop     (optional) when this code can go with a danger. It stands first, and says to stop, to switch off and to call
 #   noticed  what the car measured or compared
 #   each     (optional) what one code of the group adds
 #   free     what an owner can see or remember without tools, without money and without danger: engine off and cold, nothing to loosen
-#            but the fuel cap, nothing under the car
+#            but the fuel cap, nothing under the car. How to do it safely says free_note of the page below this heading, once for all groups
 #   causes   usual causes, never "the" cause. What costs little stands first
 #   wait     what can happen to somebody who does nothing. Never that it is safe to drive on
 #   ask      questions to read out at the workshop: a value or a test, not an opinion
 #   hold     what not to pay for until something else is known, and why
-# Say no price, no law, no "always", no "safe to drive" and no "just clear the code".
+# Say no price, no law, no "always", no "safe to drive" and no "just clear the code". 失火 is a fire in everyday Japanese, so say 燃え残り beside it.
+# Each card is read alone, on a phone, by somebody who is worried: explain a part in it, and keep a group within 560 Japanese characters.
 
 
 # Buttons for somebody who only wants to see how it works; without a script they lead to the group.
@@ -32,8 +34,9 @@ page:
     title: What does my car's trouble code mean?
     lead: What the car noticed, what to check before you spend money, and what to ask the workshop. Free, no account, nothing is sent.
     stop: >-
-      If a light is flashing, a red light stays on, or there is smoke, a smell of fuel, overheating, or something wrong with the brakes or the
-      steering, first stop where it is safe and switch the engine off.
+      If a warning light is flashing, a red light stays on, the engine stalls while driving or suddenly has no power, or there is smoke, a
+      smell of fuel, a smell of exhaust gas inside the car, overheating, or something wrong with the brakes or the steering, first stop
+      where it is safe and switch the engine off.
     whom: Whom to call in Japan, and what to ask
     field: Trouble code
     hint: "Several codes: P0171 P0300"
@@ -42,21 +45,26 @@ page:
     only_light: No code, only the light
     names_test: A code names the test that failed, not the part that is broken.
     shown_one: 1 explanation is shown below.
-    shown_many: NUMBER explanations are shown below, the most urgent first. One fault can bring up several codes.
+    shown_many: NUMBER explanations are shown below, the most urgent first. Codes that this page cannot explain stand last, but they may be urgent, too. One fault can bring up several codes.
     not_a_code: That is not a trouble code. It has one letter (P, C, B or U) and four digits or letters, such as P0420.
     empty: Type a code first, such as P0420.
     stop_now: Stop first
     noticed: What the car noticed
     each: What this code adds
     free: What you can look at yourself, for nothing
+    free_note: "Only when parked away from traffic, with the car switched off (on a hybrid, READY must be out) and cold. Keep hands and sleeves away from the fan: it can start by itself."
     causes: Usual causes
     wait: If you wait
     ask: What to ask the workshop
+    ask_note: "If the answer is a number, also ask: “What should it be?”"
     hold: Do not pay for this yet
     only: {diesel: Diesel cars only, hybrid: Hybrid and electric cars only}
     next: Before you pay
     steps:
     - {text: "Is there a recall on your car? The repair of a recall is free.", link: "Sold in Japan: look up the chassis number", url: /docs/recall-lookups.html}
+    - text: "Is the car still under warranty? In the US, the emissions warranty for the catalytic converter and the engine computer runs for 8 years or 80,000 miles, whichever comes first. In Japan, Toyota and Nissan cover parts of the engine and the exhaust for 5 years or 100,000 km, some models differ. Look into the warranty booklet, and ask a dealer."
+      link: The US rule (EPA, PDF)
+      url: https://www.epa.gov/sites/default/files/2013-08/documents/420f09048.pdf
     - {text: "You need words for the workshop?", link: Make a symptom card in Japanese and English, url: /tools/symptom-card.html}
     - {text: "You already have an estimate?", link: Six questions before you say yes, url: /docs/before-you-say-yes.html}
     ai: Copy a question for an AI
@@ -67,7 +75,7 @@ page:
       My car has stored this trouble code: CODES
       The car: (make, model, year, engine, mileage). What I notice: (…).
       Please answer briefly, in plain words and in this order:
-      1. Danger: anything that means I should not drive now. Ask me whether a light is flashing, a red light stays on, or there is smoke, a smell of fuel, overheating, or something wrong with the brakes or the steering.
+      1. Danger: anything that means I should not drive now. Ask me whether a warning light is flashing, a red light stays on, the engine stalls while driving or suddenly has no power, or there is smoke, a smell of fuel, a smell of exhaust gas inside the car, overheating, or something wrong with the brakes or the steering.
       2. What this code means on this car. If each maker gives this number a meaning of its own, say so and do not guess.
       3. What to check, in order: the cheapest check first, and no new part before the cause is confirmed.
       4. Two questions for the workshop: a value or a test that shows the cause.
@@ -90,24 +98,24 @@ page:
     others:
       maker:
         name: Meaning differs by maker
-        text: Each maker gives this number a meaning of its own, so this page cannot explain it. The dealer or a workshop with the maker's data can. Tell them the make, the model and the year.
+        text: Each maker gives this number a meaning of its own, so this page cannot explain it. That does not mean that it can wait. The dealer or a workshop with the maker's data can tell you more. Give them the make, the model and the year.
       unlisted:
         name: Not explained here yet
-        text: This code has the same meaning on every make, but this page has no explanation for it yet. A workshop can look it up. Ask which test failed, and what they will measure before they change a part.
+        text: This code has the same meaning on every make, but this page has no explanation for it yet. That does not mean that it can wait. A workshop can look it up. Ask which test failed, and what they will measure before they change a part.
       chassis:
         name: Brakes, steering, suspension
-        text: Codes that begin with C are about brakes (ABS), steering or suspension. If a red light stays on, or the brakes or the steering feel wrong, do not drive, not even to the workshop. Otherwise, have a workshop look at it soon.
+        text: Codes that begin with C are about brakes (ABS), steering, suspension or tire pressure. If a red light stays on, the brakes or the steering feel wrong, or a tire looks flat, do not drive, not even to the workshop. Otherwise, have a workshop look at it soon. While the yellow ABS light is on, the wheels can slide when you brake hard.
       body:
         name: Airbags, seat belts, doors, air conditioner
-        text: Codes that begin with B can be about the airbags. While the airbag light is on, they may not work in a crash. Have a workshop read the code, and do not touch the plugs under the seats yourself.
+        text: Codes that begin with B can be about the airbags. While the airbag light is on, they may not work in a crash. Before you drive, ask a workshop or the dealer by phone. Do not touch the plugs under the seats yourself.
       network:
         name: Talk between control units
-        text: Codes that begin with U say that one control unit did not hear another. A weak battery can be the reason. Ask the workshop to check the battery, the plugs and the ground wires before a control unit is changed.
+        text: Most codes that begin with U say that one control unit did not hear another, or got wrong data from it. If there are other codes, those come first. A weak battery can be the reason, or a device left in the diagnostic socket (such as a radar detector). Ask the workshop to check the battery, the plugs and the ground wires before a control unit is changed.
   ja:
     title: 故障コードの意味を<wbr>調べる
     lead: P0420のような番号を入れてください。車が何に気づいたのか、お金をかける前に見られる所、整備工場で聞くことが分かります。無料、登録なし。入れた番号は、どこにも送りません。
     stop: >-
-      警告灯の点滅、消えない赤い警告灯、煙、ガソリンのにおい、オーバーヒート、ブレーキやハンドルの異常があるときは、先に安全な所に止めて、エンジンを切ってください。
+      警告灯の点滅、消えない赤い警告灯、走行中のエンスト、急なパワー不足、煙、ガソリンや軽油のにおい、車内の排気ガスのにおい、オーバーヒート、ブレーキやハンドルの異常があるときは、先に安全な所に止めて、エンジンを切ってください。
     whom: 電話する順番と、来てもらう前に聞くこと
     field: 故障コード
     hint: いくつもあるときは、続けて入れます。例：P0171 P0300
@@ -116,21 +124,26 @@ page:
     only_light: コードはなく、警告灯だけ
     names_test: コードが示すのは、異常が見つかった検査の名前です。こわれた部品の名前ではありません。
     shown_one: 下に1件の説明があります。
-    shown_many: 下にNUMBER件の説明があります。急ぐものから順に並べました。1つの故障で、いくつもコードが出ることがあります。
+    shown_many: 下にNUMBER件の説明があります。急ぐものから順に並べました。説明のないコードは最後に出ますが、急がないという意味ではありません。1つの故障で、いくつもコードが出ることがあります。
     not_a_code: 故障コードの形ではありません。P0420のように、英字1つ（P、C、B、U）と、4けたの数字か英字です。
     empty: 先に、P0420のような番号を入れてください。
     stop_now: 先に止まる
     noticed: 車が気づいたこと
     each: この番号で分かること
     free: お金をかけずに、自分で見られること
+    free_note: 安全な駐車場所で、車の電源を切り（ハイブリッド車はREADYも消えたか確かめ）、冷えてから見ます。ファンは急に回ることがあるので、手や袖を近づけないでください。
     causes: よくある原因
     wait: 放っておくと
     ask: 整備工場で聞くこと
+    ask_note: 数字で答えてもらったら、「基準の値は、いくつですか」とも聞いてください。
     hold: まだお金をかけないもの
     only: {diesel: ディーゼル車だけ, hybrid: ハイブリッド車と電気自動車だけ}
     next: お金を払う前に
     steps:
     - {text: リコールではありませんか。リコールの修理は無料です。, link: 車台番号でリコールを調べる, url: /docs/recall-lookups.ja.html}
+    - text: "メーカーの保証が残っていませんか。トヨタや日産では、エンジンや排気の装置の保証は、新車の登録から5年、走行10万kmまでです（車種で違います）。保証書（メンテナンスノート）を見て、販売店に聞きます。"
+      link: トヨタの保証書の例（PDF）
+      url: https://toyota.jp/maintenance_note/t111_w101/pdf/w101_web_warranty_2210.pdf
     - {text: 工場でうまく説明できるか不安なら、, link: 症状カードを作る, url: /tools/symptom-card.ja.html}
     - {text: もう見積もりがあるなら、, link: 「はい」と言う前に聞く6つのこと, url: /docs/before-you-say-yes.ja.html}
     ai: AIに聞く文章をコピー
@@ -141,7 +154,7 @@ page:
       私の車に、この故障コードが記録されました：CODES
       車：（メーカー、車名、年式、エンジン、走行距離）。気づいたこと：（　）。
       短く、やさしい言葉で、この順に答えてください。
-      1. 危険：いま運転してはいけないことがあれば、最初に。警告灯の点滅、消えない赤い警告灯、煙、ガソリンのにおい、オーバーヒート、ブレーキやハンドルの異常がないかを、私に聞いてください。
+      1. 危険：いま運転してはいけないことがあれば、最初に。警告灯の点滅、消えない赤い警告灯、走行中のエンスト、急なパワー不足、煙、ガソリンや軽油のにおい、車内の排気ガスのにおい、オーバーヒート、ブレーキやハンドルの異常がないかを、私に聞いてください。
       2. この車で、このコードが意味すること。メーカーごとに意味が違う番号なら、そう書き、推測しないでください。
       3. 確かめる順番：お金のかからないものから。原因が確かめられるまで、部品の交換はすすめないでください。
       4. 整備工場への質問を2つ：原因が分かる数値か検査について。
@@ -162,40 +175,41 @@ page:
     others:
       maker:
         name: メーカーごとに意味が違うコード
-        text: この番号の意味は、メーカーが決めています。このページでは説明できません。販売店か、そのメーカーの資料がある整備工場なら分かります。車名と年式も伝えてください。
+        text: この番号の意味は、メーカーが決めています。このページでは説明できませんが、急がないという意味ではありません。販売店か、そのメーカーの資料がある整備工場なら分かります。車名と年式も伝えてください。
       unlisted:
         name: まだ説明のないコード
-        text: どのメーカーでも意味は同じですが、このページには、まだ説明がありません。整備工場で調べられます。どの検査で異常が出たのか、部品を換える前に何を測るのかを聞いてください。
+        text: どのメーカーでも意味は同じですが、このページには、まだ説明がありません。急がないという意味ではありません。整備工場で調べられます。どの検査で異常が出たのか、部品を換える前に何を測るのかを聞いてください。
       chassis:
         name: ブレーキ、ハンドル、足回り
-        text: Cで始まるコードは、ブレーキ（ABS）、ハンドル、足回りのものです。赤い警告灯が消えないときや、ブレーキやハンドルがおかしいときは、整備工場へも運転して行かないでください。それ以外でも、早めに整備工場で見てもらいます。
+        text: Cで始まるコードは、ブレーキ（ABS）、ハンドル、足回り、タイヤの空気圧のものです。赤い警告灯が消えない、ブレーキやハンドルがおかしい、タイヤがつぶれているときは、整備工場へも運転して行かないでください。それ以外でも、早めに整備工場で見てもらってください。黄色いABSの警告灯がついている間は、急ブレーキでタイヤがすべりやすくなります。
       body:
         name: エアバッグ、シートベルト、ドア、エアコン
-        text: Bで始まるコードには、エアバッグのものがあります。エアバッグの警告灯がついている間は、ぶつかったときに開かないおそれがあります。整備工場で読んでもらってください。座席の下のコネクターには、自分で触らないでください。
+        text: Bで始まるコードには、エアバッグのものがあります。エアバッグの警告灯がついている間は、ぶつかったときに開かないおそれがあります。運転する前に、整備工場か販売店に電話で相談してください。座席の下のコネクターには、自分で触らないでください。
       network:
         name: 制御ユニットどうしの通信
-        text: Uで始まるコードは、車の中のコンピューターどうしの通信が途切れたことを示します。弱ったバッテリーが原因のこともあります。コンピューターを換える前に、バッテリー、コネクター、アース線を確かめてもらってください。
+        text: Uで始まるコードの多くは、車の中のコンピューターどうしの通信が途切れたか、正しいデータが届かなかったことを示します。ほかのコードも出ていれば、そちらが先です。弱ったバッテリーや、故障診断の差込口に挿したままの機器（レーダー探知機など）が原因のこともあります。コンピューターを換える前に、バッテリー、コネクター、アース線を確かめてもらってください。
 
 groups:
 - id: oil-pressure
   codes: P0520-P0524
   rank: 10
-  name: {ja: "エンジンオイルの圧力の異常（油圧）", en: "Engine oil pressure"}
+  name: {ja: "エンジンオイルの圧力の異常（油圧）", en: "Engine oil pressure out of range"}
   stop:
-    ja: 赤い油圧の警告灯がついているときや、エンジンから大きな音がするときは、すぐ安全な所に止めて、エンジンを切ってください。かけ直さずに、ロードサービスを呼びます。油圧がないと、短い時間でもエンジンがこわれます。
-    en: If the red oil light is on, or the engine makes a loud noise, stop at once where it is safe and switch the engine off. Do not start it again, and call the road service. Without oil pressure, an engine can be ruined in a short time.
+    ja: エンジンをかけても赤い油圧警告灯（油さしのマーク）が消えない、大きな音がする、またはP0524のときは、すぐ安全な所に止めて、エンジンを切ってください。もう一度かけずに、ロードサービスを呼んでください。油圧がないと、短い時間でもエンジンがこわれることがあります。
+    en: If the red oil light (an oil can) stays on with the engine running, the engine makes a loud noise, or the code is P0524, stop at once where it is safe and switch the engine off. Do not start it again, and call the road service. Without oil pressure, an engine can be ruined in a short time.
   noticed:
     ja: エンジンオイルの圧力か、それを測るセンサーの信号が、決まった範囲から外れました。
     en: The pressure of the engine oil, or the signal of the sensor that measures it, was outside its range.
   each:
     P0524: {ja: "圧力が低すぎる", en: "the pressure was too low"}
   free:
-  - ja: 平らな所に止め、エンジンを切って数分待ってから、オイルの量を見ます（レベルゲージ、またはメーターの表示）。下限より少なければ、エンジンをかけずに電話で相談します。
-    en: On level ground, with the engine off for some minutes, check the oil level (dipstick, or the display of the car). If it is below the lower mark, do not start the engine, and ask by phone what to do.
-  - ja: 最後にオイルを換えた時期を、整備記録で見ます。
-    en: Look up when the oil was last changed.
+  - ja: 平らな所で、オイルの量を、差してある棒（レベルゲージ）か車の画面で見ます。エンジンをかけないと出ない画面なら、見ません。下限より少なければ、エンジンをかけずに電話で相談します。
+    en: On level ground, check the oil level on the dipstick or on the display of the car. If the display needs a running engine, leave it. If the level is below the lower mark, do not start the engine, and ask by phone what to do.
+  - ja: 最後にオイルを換えた時期を、整備記録で見ます。換えたばかりなら、先にその工場に電話します。
+    en: Look up in the service record when the oil was last changed. If that was only lately, call that workshop first.
   causes:
   - {ja: "オイルの不足や、長く換えていないオイル", en: "Too little oil, or oil that has not been changed for a long time"}
+  - {ja: "合わないオイルやフィルター（換えた直後に出たとき）", en: "The wrong oil or oil filter (if it began right after a change)"}
   - {ja: "油圧センサーや配線", en: "The oil pressure sensor or its wiring"}
   - {ja: "オイルポンプや、その吸い口のつまり", en: "The oil pump, or its clogged pickup"}
   - {ja: "エンジン内部の摩耗", en: "Wear inside the engine"}
@@ -203,170 +217,185 @@ groups:
     ja: 圧力が本当に低い場合は、エンジンが焼き付きます。センサーの故障だと決めつけずに、先に測ってもらいます。
     en: If the pressure really is low, the engine will seize. Do not assume that it is only the sensor; have the pressure measured first.
   ask:
-  - {ja: "油圧は、機械式の圧力計で測りましたか。いくつでしたか。", en: "Did you measure the oil pressure with a mechanical gauge, and what was it?"}
+  - {ja: "油圧は、機械式の圧力計でいくつでしたか。", en: "What was the oil pressure on a mechanical gauge?"}
   - {ja: "オイルが減っていたなら、どこへ減ったのですか（もれか、燃えているのか）。", en: "If oil was missing, where did it go: a leak, or does the engine burn it?"}
   hold:
-    ja: センサーだけの交換。実際の圧力を測ってからにします。
-    en: A new sensor alone, before the real pressure has been measured.
+    ja: センサーだけの交換や、エンジンの載せ換え。実際の圧力を測ってからにします。
+    en: A new sensor alone, or another engine, before the real pressure has been measured.
 
 - id: overheating
   codes: P0217
   rank: 10
   name: {ja: "エンジンの熱くなりすぎ（オーバーヒート）", en: "Engine too hot (overheating)"}
   stop:
-    ja: 安全な所に止めて、エンジンを切ってください。ボンネットと冷却水のキャップは、冷えるまで開けません。熱湯がふき出します。走らずに、ロードサービスを呼びます。
-    en: Stop where it is safe and switch the engine off. Do not open the hood or the cap of the coolant until everything is cold; boiling water can shoot out. Do not drive on, and call the road service.
+    ja: 安全な所に止めて、エンジンを切ってください。ボンネットと冷却水のキャップは、冷えるまで数時間、開けないでください。熱湯がふき出します。走らずに、ロードサービスを呼んでください。
+    en: Stop where it is safe and switch the engine off. Do not open the hood or the cap of the coolant until everything is cold, which takes hours; boiling water can shoot out. Do not drive on, and call the road service.
   noticed:
     ja: 冷却水の温度が、エンジンをこわすおそれのある高さまで上がりました。
     en: The coolant became so hot that it can damage the engine.
   free:
-  - ja: 完全に冷えてから、横のタンクの目盛りで冷却水の量を見ます。車の下に、色の付いた水のあとがないかも見ます。
-    en: Only when everything is cold, look at the marks of the coolant tank. Is there a puddle of colored water below the car?
+  - ja: 冷えてから、冷却水の半透明のタンクで、目盛りを見ます。足りていても、エンジンの中で減っていることがあります。車の下に、色の付いた水のあとがないかも見ます。
+    en: Only when everything is cold, look at the marks of the see-through coolant tank. Even if the level is right, coolant can be missing inside the engine. Is there a puddle of colored water below the car?
   - ja: いつ熱くなったかを書き留めます。渋滞中、高速道路、上り坂など。
     en: 'Write down when it got hot: in a traffic jam, on the expressway, uphill.'
   causes:
   - {ja: "冷却水の不足（もれ）", en: "Too little coolant (a leak)"}
-  - {ja: "回らないラジエーターのファン", en: "A radiator fan that does not turn"}
-  - {ja: "閉じたままのサーモスタット（冷却水の流れを変える弁）", en: "A thermostat that stays closed (the valve that lets the coolant flow)"}
+  - {ja: "ラジエーターキャップの劣化（圧力を保つふた）", en: "A worn radiator cap (it keeps the pressure)"}
+  - {ja: "ラジエーターのファンが回らない", en: "A radiator fan that does not turn"}
+  - {ja: "サーモスタットが閉じたまま（冷却水の流れを変える弁）", en: "A thermostat that stays closed (the valve that lets the coolant flow)"}
   - {ja: "ウォーターポンプ", en: "The water pump"}
-  - {ja: "傷んだガスケット（エンジンの合わせ目）", en: "A damaged head gasket (between the two halves of the engine)"}
+  - {ja: "ヘッドガスケットの傷み（エンジン本体と、上の部品の間をふさぐ板）", en: "A damaged head gasket (the seal between the engine block and the part on top of it)"}
   wait:
-    ja: そのまま走ると、エンジンがゆがみ、直せなくなることがあります。冷えたあとに普通に走れても、原因は残っています。
+    ja: そのまま走ると、エンジンがゆがみ、直せなくなることがあります。冷えて普通に走れても、原因は残っています。
     en: Driving on can warp the engine beyond repair. Even if the car drives normally after it has cooled down, the cause is still there.
   ask:
-  - {ja: "冷却水がもれていた場所は、どこですか。圧力をかけて調べましたか。", en: "Where did the coolant leak? Did you test the system under pressure?"}
-  - {ja: "ガスケットが傷んでいないかは、どうやって確かめましたか。", en: "How did you check that the head gasket is not damaged?"}
+  - {ja: "冷却水は減っていましたか。減っていたなら、圧力をかけて、もれている場所を調べましたか。", en: "Was coolant missing? If so, did you put the system under pressure to find the leak?"}
+  - {ja: "ヘッドガスケットの傷みは、どうやって調べましたか。", en: "How did you check whether the head gasket is damaged?"}
   hold:
-    ja: 冷却水の補充だけで終わりにすること。減った理由が分からなければ、また熱くなります。
-    en: Topping up the coolant and leaving it at that. If nobody knows why it was low, the engine will overheat again.
+    ja: 冷却水を足すだけで終わりにすること。減った理由が分からなければ、また熱くなります。ヘッドガスケットやエンジンは、検査で傷みが分かってからにします。
+    en: 'Topping up the coolant and leaving it at that. If nobody knows why it was low, the engine will overheat again. A head gasket or an engine: only after a test has shown the damage.'
 
 - id: voltage
   codes: P0560-P0563 P0620-P0622
   rank: 20
-  name: {ja: "電圧の異常（バッテリーと充電）", en: "Voltage (battery and charging)"}
+  name: {ja: "電圧の異常（バッテリーと充電）", en: "Voltage out of range (battery and charging)"}
   stop:
-    ja: 赤いバッテリーの警告灯がついているときは、充電できていません。走り続けると、途中でエンジンが止まり、ハンドルやブレーキが重くなることがあります。安全な所に止めて、ロードサービスを呼びます。
-    en: If the red battery light is on, the battery is not being charged. If you drive on, the engine can stop on the way, and steering and brakes can become heavy. Stop where it is safe and call the road service.
+    ja: エンジンをかけても赤いバッテリーの警告灯が消えないときは、エンジンが止まり、ハンドルやブレーキが重くなることがあります。安全な所に止めて、エンジンを切り、ロードサービスを呼んでください。バッテリーがふくらむか、くさった卵のようににおうなら、火を近づけず、離れて電話してください。
+    en: If the red battery light stays on with the engine running, the engine can stop, and steering and brakes can become heavy. Stop where it is safe, switch the engine off and call the road service. If the battery is swollen or smells of rotten eggs, keep flames away and call from a distance.
   noticed:
-    ja: 車の電気の電圧が、低すぎるか、高すぎるか、発電機（オルタネーター）の働きに異常がありました。
-    en: The voltage of the car was too low or too high, or the generator (alternator) did not work as it should.
+    ja: 12ボルトの電圧が低すぎるか高すぎたか、発電機（オルタネーター）の働きに異常がありました。
+    en: The 12-volt supply was too low or too high, or the generator (alternator) did not work as it should.
   each:
     P0562: {ja: "電圧が低い", en: "the voltage was too low"}
     P0563: {ja: "電圧が高い", en: "the voltage was too high"}
   free:
-  - ja: バッテリーが上がったことや、最近の交換はありましたか。そのときに、このコードが残ることがあります。
-    en: Did the battery run flat, or was it changed lately? This code can be left over from that.
-  - ja: バッテリーに書いてある年月か、換えた記録を見ます。
-    en: Look for the date on the battery, or for the record of the last change.
+  - ja: 最近、バッテリーが上がったか、換えましたか。そのときのコードかもしれません。
+    en: Did the battery run flat, or was it changed lately? The code may be left over from that.
+  - ja: 12ボルトのバッテリーにある年月か交換の記録を見ます。ハイブリッド車などの大きいバッテリーとオレンジ色の配線、端子の白い粉には触らないでください。
+    en: Look for the date on the 12-volt battery, or for the record of the last change. Do not touch the large battery of a hybrid or electric car, anything orange, or white powder on the terminals.
   causes:
-  - {ja: "古いバッテリー", en: "An old battery"}
-  - {ja: "ゆるんだり、白い粉がふいたりした端子", en: "Loose terminals, or white powder on them"}
-  - {ja: "発電機を回すベルト", en: "The belt that drives the generator"}
-  - {ja: "発電機（オルタネーター）", en: "The generator (alternator)"}
+  - {ja: "端子のゆるみや白い粉", en: "Loose terminals, or white powder on them"}
+  - {ja: "配線、ヒューズ、アース", en: "Wiring, a fuse or the ground"}
+  - {ja: "古い12ボルトのバッテリー", en: "An old 12-volt battery"}
+  - {ja: "発電機（オルタネーター）やそのベルト。電気自動車や多くのハイブリッド車は、別の充電装置", en: "The generator (alternator) or its belt; in electric cars and many hybrids, another unit that charges"}
   wait:
-    ja: 電圧が低いと、関係のないコードがいくつも出ることがあります。放っておくと、かからなくなったり、走行中に止まったりします。
-    en: Low voltage can bring up several other codes that have nothing to do with the real fault. In the end, the car may not start, or may stop while driving.
+    ja: 関係のないコードが出たり、エンジンがかからなくなったり、走行中に止まったりすることがあります。電圧が高すぎると、電気の部品が傷むこともあります。
+    en: Codes can come up that have nothing to do with the real fault, and the car may not start, or may stop while driving. Too much voltage can also damage the electronics.
   ask:
-  - {ja: "エンジンをかけた状態で、電圧は何ボルトですか。", en: "What is the voltage with the engine running?"}
-  - {ja: "バッテリーは、負荷をかけて調べましたか。", en: "Was the battery tested under load?"}
+  - {ja: "エンジンをかけると（ハイブリッド車はREADYで）、何ボルトですか。", en: "What is the voltage with the engine running (on a hybrid: in READY)?"}
+  - {ja: "バッテリーの検査の結果を見せてもらえますか。", en: "May I see the result of the battery test?"}
   hold:
-    ja: ほかのコードの部品。先に電圧を直し、コードがまた出るかを見ます。
+    ja: ほかのコードの部品。先に電圧を直し、また出るかを見ます。
     en: Parts for the other codes. Put the voltage right first, and see which codes come back.
 
 - id: misfire
   codes: P0300-P0312 P0313 P0314 P0316
   rank: 30
-  name: {ja: "失火（エンジンの中で、きちんと燃えない）", en: "Misfire (the fuel does not burn properly)"}
+  name: {ja: "失火（エンジンの中の燃え残り。火事ではない）", en: "Misfire (the fuel does not burn properly)"}
   stop:
-    ja: エンジン警告灯が点滅しているときや、エンジンが激しくふるえるときは、走り続けないでください。安全な所に止めて、エンジンを切り、ロードサービスを呼びます。
-    en: If the check-engine light flashes, or the engine shakes hard, do not drive on. Stop where it is safe, switch the engine off and call the road service.
+    ja: エンジン警告灯が点滅するときや、車が激しくふるえるときは、枯れ草のない安全な所に止めて（車の下が熱いため）、エンジンを切り、ロードサービスを呼んでください。
+    en: If the check-engine light flashes, or the car shakes hard, stop where it is safe, but not on dry grass (the car is hot underneath), switch the engine off and call the road service.
   noticed:
-    ja: 燃料を燃やす筒（シリンダー）の中で、きちんと燃えない回がありました。
+    ja: 燃料を燃やす筒（シリンダー）で、きちんと燃えない回がありました。
     en: In a cylinder, where the fuel burns, it did not burn properly every time.
   each:
-    P0300: {ja: "どのシリンダーか決まっていない、またはいくつもある", en: "not in one cylinder only, or not clear in which one"}
-    P0301-P0312: {ja: "最後の2けたが、シリンダーの番号（P0303なら3番）", en: "the last two digits are the number of the cylinder (P0303: number 3)"}
+    P0300: {ja: "いくつものシリンダーか、どれか分からない", en: "in several cylinders, or not clear in which one"}
+    P0301-P0312: {ja: "最後の2けたがシリンダーの番号（P0303なら3番）", en: "the last two digits are the number of the cylinder (P0303: number 3)"}
     P0313: {ja: "燃料が残り少ないときに起きた", en: "it happened with little fuel in the tank"}
     P0316: {ja: "エンジンをかけた直後に起きた", en: "it happened right after the start"}
   free:
-  - ja: いつ起きるかを書き留めます。冷えているとき、雨の日、上り坂や加速のときなど。原因を絞る手がかりになります。
-    en: 'Write down when it happens: with a cold engine, in the rain, uphill or when accelerating. That helps to find the cause.'
+  - ja: いつ起きるかを書き留めます（冷えているとき、雨の日、加速中など）。
+    en: Write down when it happens (with a cold engine, in the rain, when accelerating).
   - ja: 点火プラグを最後に換えた時期を、整備記録で見ます。
-    en: Look up when the spark plugs were last changed.
+    en: Look up in the service record when the spark plugs were last changed.
+  - ja: 給油の直後からではありませんか。レシートの燃料が違えば（軽自動車もガソリン）、エンジンをかけずに電話で相談します。
+    en: Did it begin right after refueling? If the receipt shows the wrong fuel (a Japanese kei car takes gasoline, too), do not start the engine, and ask by phone what to do.
   causes:
-  - {ja: "点火プラグの消耗", en: "Worn spark plugs"}
+  - {ja: "点火プラグの消耗（ガソリン車だけ）", en: "Worn spark plugs (gasoline cars only)"}
   - {ja: "点火コイル（プラグに電気を送る部品）", en: "An ignition coil (it feeds the spark plug)"}
+  - {ja: "ホースの割れ（余分な空気を吸う）", en: "A cracked hose (extra air gets in)"}
   - {ja: "インジェクター（燃料を吹く部品）", en: "An injector (it sprays the fuel)"}
-  - {ja: "途中から余分な空気を吸っている", en: "Extra air that gets in"}
   - {ja: "圧縮もれ（バルブやガスケットの傷み）", en: "Low compression (worn valves or gasket)"}
   wait:
-    ja: 燃えなかった燃料が触媒で燃え、触媒を熱で傷めます。触媒は、プラグやコイルより高い部品です。
-    en: The unburnt fuel burns in the catalytic converter and can ruin it. That part costs more than plugs or coils.
+    ja: 燃えなかった燃料が触媒（排気をきれいにする部品）で燃え、熱で傷めることがあります。高い部品です。
+    en: The unburnt fuel burns in the catalytic converter, the part that cleans the exhaust, and can ruin it. That is an expensive part.
   ask:
   - {ja: "コイルやプラグを別のシリンダーと入れ替えると、失火も移りますか。", en: "If you swap the coil or the plug with another cylinder, does the misfire move along?"}
-  - {ja: "プラグとコイルに問題がなければ、圧縮は測りましたか。", en: "If plugs and coils are fine, did you measure the compression?"}
+  - {ja: "インジェクターと圧縮の検査の値は、いくつでしたか。", en: "What were the values of the tests of the injector and the compression?"}
   hold:
-    ja: 全部のコイルの一括交換。先に、番号の付いたシリンダーで確かめられます。
-    en: All coils at once. The cylinder with the number can be tested first.
+    ja: 全部のコイルを、調べずに換えること。1本ずつ確かめられます。プラグはまとめて換えるのがふつうです。
+    en: 'All coils at once, before a test. They can be tested one by one. Spark plugs are different: they are usually changed as a set.'
 
 - id: lean
   codes: P0171 P0174 P2177 P2179 P2187 P2189 P2191 P2193
   rank: 40
-  name: {ja: "燃料がうすい（空気が多い）", en: "Too little fuel for the air (“lean”)"}
+  name: {ja: "燃料がうすい（リーン、空気が多い）", en: "Too little fuel for the air (“lean”)"}
+  stop:
+    ja: 走行中にエンジンが止まる、急に力が出ない、ブレーキペダルが重い、ガソリンがにおうときは、安全な所に止めて、エンジンを切り、ロードサービスを呼んでください。
+    en: If the engine stalls while driving or suddenly has no power, the brake pedal is hard, or you smell fuel, stop where it is safe, switch the engine off and call the road service.
   noticed:
     ja: 空気に対して、燃料が足りませんでした。車は燃料を足して補っていましたが、足せる限度を超えました。
     en: There was too little fuel for the air. The car added fuel to make up for it, and reached the limit of what it may add.
+  each:
+    P2187 P2189: {ja: "アイドリングのときに起きた", en: "it happened at idle"}
+    P2191 P2193: {ja: "力がいるときに起きた（加速、上り坂）", en: "it happened when the engine had to work hard (accelerating, uphill)"}
+    P0174 P2179 P2189 P2193: {ja: "シリンダーが2列のエンジンの、2列目の側", en: "the second side of an engine with two rows of cylinders"}
   free:
-  - ja: 最近、エアクリーナーの交換や整備をしましたか。エンジンを切って冷えてから、空気を吸う太いホースに、外れや割れがないかを見ます。
-    en: Was the air filter changed, or was other work done lately? With the engine off and cold, look at the wide hose that brings in the air. Is it loose or cracked?
+  - ja: 最近、エアクリーナーの交換や整備をしましたか。空気を吸う太いホースに、外れや割れがないかを見ます。
+    en: Was the air filter changed, or was other work done lately? Look at the wide hose that brings in the air. Is it loose or cracked?
+  - ja: オイルの注ぎ口のふたは、閉まっていますか。そこから空気を吸う車もあります。
+    en: Is the cap of the oil filler closed? On some cars, extra air gets in there.
   - ja: 燃料が残り少ないまま走っていませんでしたか。
     en: Did you drive with almost no fuel in the tank?
   causes:
-  - {ja: "ホースの割れや外れ（途中から余分な空気を吸う）", en: "A cracked or loose hose (extra air gets in)"}
-  - {ja: "エアフローセンサーの汚れ（吸った空気の量を測る部品）", en: "A dirty air flow sensor (it measures the air that the engine takes in)"}
-  - {ja: "低い燃料の圧力（ポンプ、フィルター）", en: "Low fuel pressure (pump, filter)"}
-  - {ja: "つまったインジェクター（燃料を吹く部品）", en: "A clogged injector (it sprays the fuel)"}
+  - {ja: "ホースの割れや外れ（余分な空気を吸う）", en: "A cracked or loose hose (extra air gets in)"}
+  - {ja: "エアフローセンサーの汚れ（空気の量を測る部品）", en: "A dirty air flow sensor (it measures the amount of air)"}
   - {ja: "排気もれ", en: "An exhaust leak"}
+  - {ja: "燃料の圧力の低下（ポンプ、フィルター）", en: "Low fuel pressure (pump, filter)"}
+  - {ja: "インジェクターのつまり（燃料を吹く部品）", en: "A clogged injector (it sprays the fuel)"}
   wait:
-    ja: 燃料がうすいまま走り続けると、失火が起き、その熱で触媒を傷めることがあります。
-    en: Driving on for a long time can lead to misfires, and their heat can ruin the catalytic converter.
+    ja: そのまま走ると、燃え残った燃料が触媒（排気をきれいにする部品）で燃え、熱で傷めることがあります。
+    en: If you drive on, unburnt fuel can burn in the catalytic converter, the part that cleans the exhaust, and ruin it.
   ask:
-  - {ja: "燃料補正の値は、アイドリングのときと、回転を上げたときで、それぞれいくつですか。", en: "What are the fuel trims at idle, and what are they at a higher engine speed?"}
+  - {ja: "燃料補正の値は、アイドリングと、回転を上げたときで、いくつですか。", en: "What are the fuel trims at idle and at a higher engine speed?"}
   - {ja: "余分な空気を吸う所がないかは、どうやって確かめましたか。", en: "How did you check for places where extra air gets in?"}
   hold:
-    ja: 酸素センサー。「燃料がうすい」と伝えている側なので、換えても直らないことがあります。
-    en: The oxygen sensor. It is the one that reports “too little fuel”, so a new one may change nothing.
+    ja: 酸素センサー（O2、A/Fセンサー）。「燃料がうすい」と伝えている側なので、換えても直らないことがあります。
+    en: The oxygen sensor (O2 or air-fuel sensor). It is the one that reports “too little fuel”, so a new one may change nothing.
 
 - id: rich
   codes: P0172 P0175 P2178 P2180 P2188 P2190 P2192 P2194
   rank: 40
-  name: {ja: "燃料が濃い（燃料が多い）", en: "Too much fuel for the air (“rich”)"}
+  name: {ja: "燃料が濃い（リッチ、空気が少ない）", en: "Too much fuel for the air (“rich”)"}
   stop:
-    ja: ガソリンのにおいがするときは、エンジンを切り、火を近づけず、車から離れて、ロードサービスを呼んでください。
-    en: If you smell fuel, switch the engine off, keep flames away, move away from the car and call the road service.
+    ja: ガソリンがにおうときは、安全な所に止めて、エンジンを切り、火を近づけず、全員が車から離れて、ロードサービスを呼んでください。もれや煙があれば、先に消防（日本では119番）です。
+    en: If you smell fuel, stop where it is safe, switch the engine off, keep flames away, get everybody away from the car and call the road service. If fuel leaks or there is smoke, call the fire service first (119 in Japan).
   noticed:
     ja: 空気に対して、燃料が多すぎました。車は燃料を減らして補っていましたが、減らせる限度を超えました。
     en: There was too much fuel for the air. The car took fuel away to make up for it, and reached the limit of what it may take away.
+  each:
+    P0175 P2180 P2190 P2194: {ja: "シリンダーが2列のエンジンの、2列目の側", en: "the second side of an engine with two rows of cylinders"}
   free:
-  - ja: エンジンを切って数分後に、オイルの量を見ます。上限より多く、ガソリンのにおいがするなら、燃料がオイルに混ざっているかもしれません。工場に伝えます。
-    en: With the engine off for some minutes, check the oil level. If it is above the upper mark and smells of fuel, there may be fuel in the oil. Tell the workshop.
-  - ja: エアクリーナーを最後に換えた時期を、整備記録で見ます。
-    en: Look up when the air filter was last changed.
+  - ja: オイルの量を見ます。上限より多く、ガソリンがにおうなら、燃料が混ざっているかもしれません。エンジンをかけずに、電話で相談します。
+    en: Check the oil level. If it is above the upper mark and smells of fuel, there may be fuel in the oil. Then do not start the engine, and ask by phone what to do.
+  - ja: 短い距離だけの運転が続いていませんか。燃料がオイルに混ざる原因です。
+    en: Have you been driving only short distances? That can bring fuel into the oil.
   causes:
-  - {ja: "エアフローセンサーの汚れやずれ（吸った空気の量を測る部品）", en: "A dirty or faulty air flow sensor (it measures the air that the engine takes in)"}
-  - {ja: "閉じなくなったパージバルブ（ガソリンの蒸気を吸わせる弁）", en: "A purge valve that does not close (it lets fuel vapor in)"}
-  - {ja: "燃料がもれるインジェクター（燃料を吹く部品）", en: "A leaking injector (it sprays the fuel)"}
-  - {ja: "高すぎる燃料の圧力", en: "Fuel pressure that is too high"}
   - {ja: "燃料が混ざったエンジンオイル", en: "Fuel in the engine oil"}
+  - {ja: "エアフローセンサーの汚れやずれ（空気の量を測る部品）", en: "A dirty or faulty air flow sensor (it measures the amount of air)"}
+  - {ja: "水温センサー（冷えていると間違って伝える）", en: "The coolant temperature sensor (it wrongly reports a cold engine)"}
+  - {ja: "パージバルブが閉じない（ガソリンの蒸気を吸わせる弁）", en: "A purge valve that does not close (it lets fuel vapor in)"}
+  - {ja: "インジェクターのもれ（燃料を吹く部品）", en: "A leaking injector (it sprays the fuel)"}
+  - {ja: "燃料の圧力が高すぎる", en: "Fuel pressure that is too high"}
   wait:
-    ja: 余った燃料が触媒で燃え、触媒を熱で傷めることがあります。燃費も悪くなります。
-    en: The extra fuel can burn in the catalytic converter and ruin it. The car also uses more fuel.
+    ja: 余った燃料が触媒（排気をきれいにする部品）で燃え、熱で傷めることがあります。燃費も悪くなります。
+    en: The extra fuel can burn in the catalytic converter, the part that cleans the exhaust, and ruin it. The car also uses more fuel.
   ask:
-  - {ja: "燃料補正の値は、アイドリングのときと、回転を上げたときで、それぞれいくつですか。", en: "What are the fuel trims at idle, and what are they at a higher engine speed?"}
-  - {ja: "燃料の圧力は測りましたか。エンジンを切ったあとも、圧力は保たれていますか。", en: "Did you measure the fuel pressure? Does it hold after the engine is switched off?"}
+  - {ja: "燃料補正の値は、アイドリングと、回転を上げたときで、いくつですか。", en: "What are the fuel trims at idle and at a higher engine speed?"}
+  - {ja: "燃料の圧力は、いくつでしたか。エンジンを切っても、保たれますか。", en: "What was the fuel pressure, and does it hold after the engine is switched off?"}
   hold:
-    ja: 酸素センサー。「燃料が濃い」と伝えている側なので、換えても直らないことがあります。
-    en: The oxygen sensor. It is the one that reports “too much fuel”, so a new one may change nothing.
+    ja: 酸素センサー（O2、A/Fセンサー）。「燃料が濃い」と伝えている側なので、換えても直らないことがあります。
+    en: The oxygen sensor (O2 or air-fuel sensor). It is the one that reports “too much fuel”, so a new one may change nothing.
 
 - id: thermostat
   codes: P0125 P0126 P0128
@@ -376,13 +405,13 @@ groups:
     ja: エンジンが、決まった時間のうちに、決まった温度まで上がりませんでした。
     en: The engine did not reach the right temperature in the time that it should.
   free:
-  - ja: 冷却水の量を見ます。エンジンが冷えているときに、横のタンクの目盛りで見ます。熱いうちは、キャップを開けないでください。熱湯がふき出します。
-    en: Check the coolant at the marks of its tank, with a cold engine. Never open the cap while it is hot; boiling water can shoot out.
+  - ja: 冷却水の量を、半透明のタンクの目盛りで見ます。下限より少なければ、エンジンをかけずに電話で相談します。冷却水が足りないと、水温計が低いまま、エンジンが熱くなりすぎることがあります。熱いうちは、キャップを開けないでください。熱湯がふき出します。
+    en: 'Check the coolant at the marks of its see-through tank. If it is below the lower mark, do not start the engine, and ask by phone what to do: without enough coolant, the engine can overheat while the gauge stays low. Do not open the cap while it is hot; boiling water can shoot out.'
   - ja: ヒーターの風が、前よりぬるくなっていませんか。
     en: Is the air of the heater less warm than before?
   causes:
   - {ja: "冷却水の不足", en: "Too little coolant"}
-  - {ja: "開いたままのサーモスタット（冷却水の流れを変える弁）", en: "A thermostat that stays open (the valve that lets the coolant flow)"}
+  - {ja: "サーモスタットが開いたまま（冷却水の流れを変える弁）", en: "A thermostat that stays open (the valve that lets the coolant flow)"}
   - {ja: "水温センサー", en: "The coolant temperature sensor"}
   wait:
     ja: 燃費が悪くなり、ヒーターも効きにくくなります。冷却水が減っているなら、いずれオーバーヒートします。
@@ -399,28 +428,31 @@ groups:
   rank: 60
   name: {ja: "ガソリンの蒸気のもれ（給油キャップなど、EVAP）", en: "Fuel vapor leak (fuel cap and others, EVAP)"}
   stop:
-    ja: ガソリンのにおいがするときは、エンジンを切り、火を近づけず、車から離れて、ロードサービスを呼んでください。
-    en: If you smell fuel, switch the engine off, keep flames away, move away from the car and call the road service.
+    ja: ガソリンがにおうときは、安全な所に止めて、エンジンを切り、火を近づけず、全員が車から離れて、ロードサービスを呼んでください。もれや煙があれば、先に消防（日本では119番）です。
+    en: If you smell fuel, stop where it is safe, switch the engine off, keep flames away, get everybody away from the car and call the road service. If fuel leaks or there is smoke, call the fire service first (119 in Japan).
   noticed:
-    ja: ガソリンの蒸気を外に出さない仕組みを、車が自分で調べたところ、もれがありました。
-    en: The car tested the system that keeps fuel vapor from getting out, and found a leak.
+    ja: ガソリンの蒸気を外に出さない仕組みを、車が自分で調べたところ、もれが疑われました。
+    en: The car tested the system that keeps fuel vapor from getting out, and suspects a leak.
   each:
+    P0440: {ja: "検査に通らなかった（もれとは限らない）", en: "the test failed (it need not be a leak)"}
     P0442: {ja: "小さなもれ", en: "a small leak"}
     P0455: {ja: "大きなもれ", en: "a large leak"}
     P0456: {ja: "ごく小さなもれ", en: "a very small leak"}
     P0457: {ja: "給油キャップがゆるんでいるか、外れている疑い", en: "the fuel cap may be loose or missing"}
   free:
-  - ja: 給油キャップを外し、ゴムの輪（パッキン）に割れやごみがないかを見ます。それから、カチッと鳴るまで締めます。
-    en: Take off the fuel cap and look at its rubber ring. Is it cracked or dirty? Then tighten the cap until it clicks.
+  - ja: 火の気（タバコも）のない屋外で、給油キャップをゆっくり外し、ゴムの輪（パッキン）に割れやごみがないかを見ます。カチッと鳴るか、止まるまで締めます。開けたときに少しにおうのは、ふつうです。キャップのない車もあります。
+    en: Outdoors, with no flame or cigarette near, open the fuel cap slowly and look at its rubber ring. Is it cracked or dirty? Tighten the cap until it clicks or stops. A short smell while it is open is normal. Some cars have no cap.
   - ja: 締め直しても、警告灯はすぐには消えません。車が何日か走って、もう一度調べてから消えます。
     en: The light does not go out at once. The car has to test the system again, and that can take some days of driving.
+  - ja: 警告灯は、給油のあとについたのではありませんか。
+    en: Did the light come on after refueling?
   causes:
-  - {ja: "ゆるんだ、または傷んだ給油キャップ", en: "A loose or worn fuel cap"}
-  - {ja: "割れたホース", en: "A cracked hose"}
-  - {ja: "閉じなくなった弁（パージバルブ、ベントバルブ）", en: "A valve that does not close (purge valve, vent valve)"}
+  - {ja: "給油キャップのゆるみや傷み", en: "A loose or worn fuel cap"}
+  - {ja: "ホースの割れ", en: "A cracked hose"}
+  - {ja: "弁が閉じない（パージバルブ、ベントバルブ）", en: "A valve that does not close (purge valve, vent valve)"}
   - {ja: "蒸気をためる箱（キャニスター）の割れ", en: "A cracked canister (the box that stores the vapor)"}
   wait:
-    ja: 走り方はほとんど変わりません。ただ、警告灯がついたままだと、次の故障が起きても気づけません。
+    ja: 車の走りは、ほとんど変わりません。ただ、警告灯がついたままだと、次の故障が起きても気づけません。
     en: The car drives almost as before. But while the light is on, you will not notice the next fault.
   ask:
   - {ja: "もれている場所は、どうやって見つけましたか（煙を入れる検査など）。", en: "How did you find the place of the leak (for example with a smoke test)?"}
@@ -431,49 +463,64 @@ groups:
 - id: evap-valve
   codes: P0441 P0443-P0449 P0496-P0499
   rank: 60
-  name: {ja: "ガソリンの蒸気を吸わせる弁の異常（EVAP）", en: "Valve for the fuel vapor (EVAP purge or vent)"}
+  name: {ja: "ガソリンの蒸気をためる仕組みの弁の異常（EVAP）", en: "Valve of the system for fuel vapor (EVAP purge or vent)"}
+  stop:
+    ja: ガソリンがにおうときは、安全な所に止めて、エンジンを切り、火を近づけず、全員が車から離れて、ロードサービスを呼んでください。もれや煙があれば、先に消防（日本では119番）です。
+    en: If you smell fuel, stop where it is safe, switch the engine off, keep flames away, get everybody away from the car and call the road service. If fuel leaks or there is smoke, call the fire service first (119 in Japan).
   noticed:
-    ja: ガソリンの蒸気をエンジンに吸わせる弁（パージバルブ、ベントバルブ）の流れか、その電気に異常がありました。
-    en: 'Something was wrong with the flow or the wiring of the valves that let fuel vapor into the engine (purge valve, vent valve).'
+    ja: ガソリンの蒸気をエンジンに吸わせる弁（パージバルブ）か、この仕組みに外の空気を入れる弁（ベントバルブ）の、流れか電気に異常がありました。
+    en: 'Something was wrong with the flow or the wiring of one of two valves: the one that lets fuel vapor into the engine (purge valve), or the one that lets outside air into this system (vent valve).'
+  each:
+    P0441 P0443-P0445 P0496 P0497: {ja: "パージバルブの側", en: "the purge valve"}
+    P0446-P0449 P0498 P0499: {ja: "ベントバルブの側", en: "the vent valve"}
   free:
-  - ja: 給油した直後に、エンジンがかかりにくくありませんか。弁が閉じなくなった車で、起きることがあります。
-    en: Is the engine hard to start right after refueling? That can happen when the valve does not close.
-  - ja: 給油が自動で止まったあとに、つぎ足していませんか。あふれたガソリンは、この仕組みを傷めます。
-    en: Do you top up after the pump has stopped by itself? Fuel that overflows can damage this system.
+  - ja: 給油した直後に、エンジンがかかりにくくありませんか。パージバルブが閉じなくなった車で、起きることがあります。
+    en: Is the engine hard to start right after refueling? That can happen when the purge valve does not close.
+  - ja: 満タンでないのに、給油が何度も止まりませんか。ベントバルブがつまった車で、起きることがあります。
+    en: Does the pump keep stopping although the tank is not full? That can happen when the vent valve is blocked.
+  - ja: 給油が自動で止まったあとに、つぎ足していませんか。入りすぎたガソリンは、この仕組みを傷めることがあります。
+    en: Do you top up after the pump has stopped by itself? Too much fuel in the tank can damage this system.
   causes:
   - {ja: "配線やコネクター", en: "Wiring or a connector"}
-  - {ja: "動かなくなった弁", en: "A valve that no longer moves"}
-  - {ja: "割れたホース", en: "A cracked hose"}
+  - {ja: "ホースの割れ", en: "A cracked hose"}
+  - {ja: "弁が動かない", en: "A valve that no longer moves"}
   - {ja: "ガソリンを吸った箱（キャニスター）", en: "A canister soaked with fuel (the box that stores the vapor)"}
   wait:
-    ja: 弁が開いたままだと、アイドリングが乱れたり、かかりにくくなったりします。
-    en: If the valve stays open, the engine may idle roughly or be hard to start.
+    ja: パージバルブが開いたままだと、アイドリングが乱れたり、かかりにくくなったりすることがあります。ベントバルブがつまると、給油しにくくなることがあります。
+    en: If the purge valve stays open, the engine may idle roughly or be hard to start. If the vent valve is blocked, refueling may become difficult.
   ask:
-  - {ja: "弁は、動かして確かめましたか。配線とコネクターも見ましたか。", en: "Did you test the valve itself, and look at its wiring and connector?"}
+  - {ja: "弁を動かしてみたとき、どうなりましたか。コネクターには、何ボルト来ていましたか。", en: "What happened when you operated the valve, and how many volts reached its connector?"}
   hold:
-    ja: 仕組み一式の交換。弁だけで直ることがあります。
-    en: The whole system. The valve alone may be enough.
+    ja: 部品一式の交換。弁だけで直ることがあります。
+    en: All parts of the system. The valve alone may be enough.
 
 - id: oxygen-heater
   codes: P0030-P0032 P0036-P0038 P0042-P0044 P0050-P0052 P0056-P0058 P0062-P0064 P0135 P0141 P0147 P0155 P0161 P0167
   rank: 50
-  name: {ja: "酸素センサーを温めるヒーターの異常", en: "Heater of an oxygen sensor"}
+  name: {ja: "酸素センサー（O2、A/F）を温めるヒーターの異常", en: "Heater of an oxygen sensor (O2 or air-fuel sensor)"}
   noticed:
-    ja: 排気の中の酸素を測るセンサーには、早く働くように、温めるヒーターが入っています。そこに電気が正しく流れていません。
-    en: The sensor that measures oxygen in the exhaust has a heater, so that it works soon after the start. The current in that heater was not right.
+    ja: 排気の中の酸素を測るセンサーは、多くの車で、触媒（排気をきれいにする部品）の前と後ろにあり、早く働くように、温めるヒーターが入っています。そこに電気が正しく流れていません。
+    en: On most cars, the sensors that measure oxygen sit before and behind the catalytic converter, the part that cleans the exhaust. Each has a heater, so that it works soon after the start. The current in that heater was not right.
+  each:
+    P0030-P0032 P0135: {ja: "触媒より前のセンサー", en: "the sensor before the converter"}
+    P0036-P0038 P0141: {ja: "触媒より後ろのセンサー", en: "the sensor behind the converter"}
+    P0042-P0044 P0147: {ja: "触媒より後ろの、3本目のセンサー", en: "the third sensor, behind the converter"}
+    P0050-P0052 P0155: {ja: "シリンダーが2列のエンジンの2列目の側、触媒より前", en: "on the second side of an engine with two rows of cylinders, before the converter"}
+    P0056-P0058 P0161: {ja: "シリンダーが2列のエンジンの2列目の側、触媒より後ろ", en: "on the second side of an engine with two rows of cylinders, behind the converter"}
+    P0062-P0064 P0167: {ja: "シリンダーが2列のエンジンの2列目の側、3本目", en: "on the second side of an engine with two rows of cylinders, the third one"}
   free:
   - ja: 同じときに、ほかの酸素センサーのヒーターのコードも出ていませんか。いくつも同時なら、センサーより、共通のヒューズや配線が疑わしくなります。工場に伝えます。
     en: Are there codes for the heaters of other oxygen sensors at the same time? Then a fuse or a wire that they share is more likely than the sensors. Tell the workshop.
   causes:
-  - {ja: "切れたヒューズ", en: "A blown fuse"}
+  - {ja: "ヒューズ切れ", en: "A blown fuse"}
   - {ja: "配線やコネクター（熱い排気管のそばを通る）", en: "Wiring or a connector (they run close to the hot exhaust)"}
   - {ja: "センサーの中のヒーター切れ", en: "A broken heater inside the sensor"}
   wait:
-    ja: エンジンが温まるまでの間、燃費と排気が悪くなります。
-    en: Until the engine is warm, it uses more fuel and its exhaust is dirtier.
+    ja: 古い車では、エンジンが温まるまでの間、燃費と排気が悪くなります。新しい車では、温まったあとも続くことがあります。
+    en: On older cars, the engine uses more fuel and its exhaust is dirtier until it is warm. On newer cars, this can go on after that.
   ask:
-  - {ja: "センサーのコネクターまで、電気は来ていますか。", en: "Does current reach the connector of the sensor?"}
-  - {ja: "ヒーターの抵抗は、測りましたか。", en: "Did you measure the resistance of the heater?"}
+  - {ja: "センサーのコネクターには、何ボルト来ていますか。", en: "How many volts reach the connector of the sensor?"}
+  - {ja: "ヒーターの抵抗は、何オームですか。", en: "How many ohms does the heater have?"}
   hold:
     ja: 全部の酸素センサー。コードの番号は、1本のセンサーを指しています。
     en: All oxygen sensors. The number of the code points to one of them.
@@ -481,15 +528,22 @@ groups:
 - id: oxygen-sensor
   codes: P0130-P0134 P0136-P0140 P0142-P0146 P0150-P0154 P0156-P0160 P0162-P0166 P2195-P2198 P2270-P2273
   rank: 50
-  name: {ja: "酸素センサーの信号の異常", en: "Signal of an oxygen sensor"}
+  name: {ja: "酸素センサー（O2、A/F）の信号の異常", en: "Signal of an oxygen sensor (O2 or air-fuel sensor)"}
   noticed:
-    ja: 排気の中の酸素を測るセンサーの信号が、決まった動き方をしませんでした。
-    en: The signal of the sensor that measures oxygen in the exhaust did not behave as it should.
+    ja: 排気の中の酸素を測るセンサーは、多くの車で、触媒（排気をきれいにする部品）の前と後ろにあります。その信号が、決まった動き方をしませんでした。
+    en: On most cars, the sensors that measure oxygen sit before and behind the catalytic converter, the part that cleans the exhaust. The signal of one of them did not behave as it should.
+  each:
+    P0130-P0134 P2195 P2196: {ja: "触媒より前のセンサー", en: "the sensor before the converter"}
+    P0136-P0140 P2270 P2271: {ja: "触媒より後ろのセンサー", en: "the sensor behind the converter"}
+    P0142-P0146: {ja: "触媒より後ろの、3本目のセンサー", en: "the third sensor, behind the converter"}
+    P0150-P0154 P2197 P2198: {ja: "シリンダーが2列のエンジンの2列目の側、触媒より前", en: "on the second side of an engine with two rows of cylinders, before the converter"}
+    P0156-P0160 P2272 P2273: {ja: "シリンダーが2列のエンジンの2列目の側、触媒より後ろ", en: "on the second side of an engine with two rows of cylinders, behind the converter"}
+    P0162-P0166: {ja: "シリンダーが2列のエンジンの2列目の側、3本目", en: "on the second side of an engine with two rows of cylinders, the third one"}
   free:
-  - ja: 燃料（P0171、P0172など）や失火（P0300など）のコードも出ていませんか。あれば、センサーは正しく伝えているだけかもしれません。
+  - ja: 燃料（P0171、P0172など）や、エンジンの中の燃え残り（失火、P0300など）のコードも出ていませんか。あれば、センサーは正しく伝えているだけかもしれません。
     en: Are there also codes for the fuel mixture (such as P0171 or P0172) or for a misfire (such as P0300)? Then the sensor may only be reporting the truth.
-  - ja: 排気の音が大きくなっていませんか。排気もれは、このセンサーを狂わせます。
-    en: Has the exhaust become louder? A leak there misleads this sensor.
+  - ja: 排気の音が大きくなっていませんか。排気もれは、このセンサーを狂わせることがあります。排気ガスが車内に入ると、命にかかわります。
+    en: Has the exhaust become louder? A leak there can mislead this sensor. Exhaust gas that gets into the car can kill.
   causes:
   - {ja: "配線やコネクター", en: "Wiring or a connector"}
   - {ja: "排気もれ", en: "An exhaust leak"}
@@ -500,36 +554,39 @@ groups:
     en: The car cannot set the right amount of fuel. It may use more, and the catalytic converter may suffer.
   ask:
   - {ja: "センサーの信号を、波形で見ましたか。どこがおかしいのですか。", en: "Did you look at the signal as a curve? What is wrong with it?"}
-  - {ja: "排気もれがないことは、確かめましたか。", en: "Did you make sure that there is no exhaust leak?"}
+  - {ja: "排気もれがないことは、どうやって確かめましたか。", en: "How did you make sure that there is no exhaust leak?"}
   hold:
     ja: 全部の酸素センサー。コードの番号は、1本のセンサーを指しています。
     en: All oxygen sensors. The number of the code points to one of them.
 
 - id: catalyst
-  codes: P0420-P0424 P0430-P0434
+  codes: P0420-P0423 P0430-P0433
   rank: 80
-  name: {ja: "触媒の働きが弱い（排気をきれいにする部品）", en: "Catalytic converter works too weakly"}
+  name: {ja: "触媒の働きが弱い（排気をきれいにする部品）", en: "Catalytic converter works poorly"}
   noticed:
-    ja: 触媒の働きが決まりより弱い、と車が判定しました。触媒の前と後ろにある酸素センサーの動きを比べた結果です。
-    en: The car judged that the catalytic converter cleans the exhaust less than it should. It compared the oxygen sensors before and behind it.
+    ja: 触媒の働きが基準より弱い、と車が判定しました。多くの車は、触媒の前と後ろにある酸素センサーの動きを比べます。温度で調べるディーゼル車もあります。
+    en: The car judged that the catalytic converter cleans the exhaust less than it should. Most cars compare the oxygen sensors before and behind it; some diesels go by the temperature.
+  each:
+    P0430-P0433: {ja: "シリンダーが2列のエンジンの、2列目の側", en: "the second side of an engine with two rows of cylinders"}
   free:
-  - ja: ほかのコードも出ていませんか。失火（P0300〜P0312）や燃料（P0171、P0172など）のコードがあれば、そちらが先です。
+  - ja: ほかのコードも出ていませんか。エンジンの中の燃え残り（失火、P0300〜P0312）や燃料（P0171、P0172など）のコードがあれば、そちらが先です。
     en: Are there other codes, too? Those for a misfire (P0300 to P0312) or the fuel mixture (such as P0171 or P0172) come first.
-  - ja: 排気の音が大きくなっていませんか。排気もれでも、このコードが出ることがあります。
-    en: Has the exhaust become louder? A leak there can bring up this code, too.
+  - ja: 排気の音が大きくなっていませんか。排気もれでも、このコードが出ることがあります。排気ガスが車内に入ると、命にかかわります。
+    en: Has the exhaust become louder? A leak there can bring up this code, too. Exhaust gas that gets into the car can kill.
   - ja: 保証書（メンテナンスノート）を見ます。触媒の保証は、ほかの部品より長いことがあります。
-    en: Look at the warranty booklet. The warranty on the catalytic converter is often longer than on other parts.
+    en: Look at the warranty booklet. The warranty on the catalytic converter can be longer than on other parts.
   causes:
   - {ja: "排気もれ", en: "An exhaust leak"}
-  - {ja: "後ろの酸素センサー", en: "The oxygen sensor behind the converter"}
-  - {ja: "失火などの熱で傷んだ触媒（元の原因は別にある）", en: "A converter damaged by the heat of misfires (the first cause lies elsewhere)"}
+  - {ja: "エンジンの制御プログラム（メーカーの更新がある車もある）", en: "The software of the engine computer (for some cars, the maker has an update)"}
+  - {ja: "燃え残った燃料の熱で傷んだ触媒（元の原因は別にある）", en: "A converter damaged by the heat of misfires (the first cause lies elsewhere)"}
   - {ja: "古くなった触媒", en: "A worn converter"}
+  - {ja: "まれに、後ろの酸素センサー", en: "Rarely, the oxygen sensor behind the converter"}
   wait:
-    ja: 排気ガスの検査に通らないことがあります。触媒がつまると、力が出なくなります。
-    en: The car may fail an emissions test. If the converter clogs up, the engine loses power.
+    ja: 車検に通らないことがあります。触媒がつまると、力が出なくなり、車の下が熱くなります。
+    en: The car may fail its inspection or an emissions test. If the converter clogs up, the engine loses power, and the car gets hot underneath.
   ask:
-  - {ja: "後ろの酸素センサーの動きと、排気もれは、確かめましたか。", en: "Did you check the signal of the rear oxygen sensor, and look for an exhaust leak?"}
-  - {ja: "触媒を傷めた原因は、ほかにありませんか。", en: "Is there something else that damaged the converter?"}
+  - {ja: "後ろの酸素センサーの動きと、排気もれは、どうやって確かめましたか。", en: "How did you check the signal of the rear oxygen sensor, and how did you look for an exhaust leak?"}
+  - {ja: "触媒が傷んだ原因は何ですか。失火の回数とオイルの減り方は、調べましたか。", en: "What damaged the converter? Did you check the misfire counts, and how much oil the engine burns?"}
   hold:
-    ja: 触媒。高い部品です。元の原因が残っていると、新しくしてもまた傷みます。
-    en: The converter. It is expensive, and a new one fails again if the first cause is still there.
+    ja: 触媒と、後ろの酸素センサー。検査で原因が分かってからにします。触媒は高い部品で、元の原因が残っていると、新しくしてもまた傷みます。
+    en: The converter and the rear oxygen sensor, before a test has shown the cause. The converter is expensive, and a new one fails again if the first cause is still there.
