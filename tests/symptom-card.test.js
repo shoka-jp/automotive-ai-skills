@@ -109,7 +109,7 @@ strange feel (ブレーキの感じは = How do the brakes feel?): ペダルが�
 strange liquid (もれた液の色は = Color of the leak): 水のように透明 = Clear like water | 緑かピンクか赤 = Green, pink or red | 茶色か黒 = Brown or black
 strange where (場所は（運転席から見て） = Where, seen from the driver’s seat?): 前 = Front | 左 = Left | 右 = Right | 後ろ = Rear | 車の下 = Under the car | 車の中 = Inside the car | 左前 = Front left | 右前 = Front right | 左後ろ = Rear left | 右後ろ = Rear right
 light: 警告灯 = Light | エンジンをかけても消えない警告灯は = Which warning light stays on after the engine has started?
-light light: ついていない = None | 黄色いエンジン = Yellow engine | 黄色（ほか） = Yellow (another one) | 赤いバッテリー = Red battery [赤い警告灯 = a red warning light] | 赤い温度計 = Red thermometer [赤い警告灯 = a red warning light] | 赤い油さし = Red oil can [赤い警告灯 = a red warning light] | 赤い（！） = Red (!) [赤い警告灯 = a red warning light] | 赤（ほか・不明） = Red (another one or not sure) [赤い警告灯 = a red warning light] | 点滅している = It flashes [点滅する警告灯 = a flashing light]
+light light: ついていない = None | オレンジや黄色のエンジン = Orange or yellow engine | オレンジや黄色（ほか） = Orange or yellow (another one) | 赤いバッテリー = Red battery [赤い警告灯 = a red warning light] | 赤い温度計 = Red thermometer [赤い警告灯 = a red warning light] | 赤い油さし = Red oil can [赤い警告灯 = a red warning light] | 赤い（！） = Red (!) [赤い警告灯 = a red warning light] | 赤（ほか・不明） = Red (another one or not sure) [赤い警告灯 = a red warning light] | 点滅している = It flashes [点滅する警告灯 = a flashing light]
 since: いつから = Since when | いつからですか = Since when?
 since since: 今日から = Today | 昨日から = Yesterday | 数日前から = A few days ago | 数週間前から = A few weeks ago | 1か月以上前から = More than a month ago | 分からない = I do not know
 often: 頻度 = How often | どのくらい起きますか = How often does it happen?
@@ -122,7 +122,7 @@ car: 車 = Car | どの車ですか = Which car is it?
 ask: 聞きたいこと = Questions | 工場に聞きたいことは = What do you want to know?
 ask ask: このまま運転しても安全ですか。 = Is it safe to drive as it is? | 作業の前に、合計の金額を教えてください。 = Please tell me the total before you begin any work. | 何日かかりますか。 = How many days will it take? | リコールも調べてください。 = Please check for recalls, too. | 答えを紙に書いてください。 = Please write your answers down.
 card: 症状カード = Symptom card | DAY記入 = filled in on DAY | 工場までも運転しないで、電話してください。 = Do not drive, not even to the workshop. Call. | 分からない = not known | 未記入 = not filled in | 警告灯がついている = A warning light is on | 「」の中は、本人が書いたままの言葉です。 = Words in 「」 are the owner’s own, as typed.
-together: タイヤ交換のあと = after a tire change
+together: タイヤ交換のあと = after a tire change | エンジンの警告灯とふるえ・加速の悪さ = the engine light with shaking or poor acceleration
 paper: ★に印をつけたら、工場までも運転しないで、電話してください。 = If you tick anything with a ★, do not drive, not even to the workshop. Call. | 分かるものに印をつけます。印のない質問は「未記入」です。「ない」という意味ではありません。 = Tick what you know. No tick means “not filled in”, not “no”. | 記入日 = Date | 車（メーカー、車種、年式、走行距離） = Car (maker, model, year, mileage)`;
 test('each Japanese line says what its English one says', () => {
   const pair = ({ ja, en }) => `${ja} = ${en}`, reason = option => pair(option) + (option.danger ? ` [${pair(option.danger)}]` : '');
@@ -141,7 +141,7 @@ test('whoever taps something dangerous reads first: do not drive there, call', (
   assert.deepEqual(Object.fromEntries(parts.map(part => [part.id, part.options.filter(option => option.danger).map(option => option.id)]).filter(([, ids]) => ids.length)), dangers);
   for (const lang of LANGS) {
     assert.equal(words.card.danger[lang], DO_NOT_DRIVE[lang]);
-    const calm = { ...harmless, work: harmless.work.filter(id => id !== 'after') }; // see the test about the tire change
+    const calm = { ...harmless, work: harmless.work.filter(id => id !== 'after'), light: harmless.light.filter(id => id !== 'engine') }; // see the test about what is a danger only together
     assert.ok(!text({ picked: calm }, lang).includes(DO_NOT_DRIVE[lang]), 'no alarm without a reason');
     for (const [part, ids] of Object.entries(dangers)) for (const id of ids) {
       const why = parts.find(({ id }) => id === part).options.find(option => option.id === id).danger;
@@ -162,7 +162,11 @@ test('a noise or shaking since a tire change can be a loose wheel', () => {
   for (const what of ['strange noise', 'strange shake']) assert.equal(danger(what, 'work tires', 'work after'), `${DO_NOT_DRIVE.en} (after a tire change)`);
   for (const calm of [['strange noise', 'work tires'], ['strange shake', 'work after'], ['strange shake', 'work oil', 'work after'], ['strange air', 'work tires', 'work after']]) assert.equal(danger(...calm), undefined, calm.join());
   for (const { all, any } of words.together) for (const id of [...all, ...any]) assert.ok(parts.some(part => part.options.some(option => `${part.id} ${option.id}` === id)), id);
+  // An engine light with an engine that shakes or is weak can be a misfire. Each of them alone is none.
+  for (const what of ['strange shake', 'strange power']) assert.equal(danger(what, 'light engine'), `${DO_NOT_DRIVE.en} (the engine light with shaking or poor acceleration)`);
+  for (const calm of [['light engine'], ['strange shake'], ['strange power', 'light yellow'], ['strange noise', 'light engine']]) assert.equal(danger(...calm), undefined, calm.join());
   // On paper nobody adds up answers: there it stands below the question.
+  assert.deepEqual(words.steps.find(step => step.id === 'light').star, { ja: 'エンジンのマークと、ふるえや加速の悪さが重なれば、★と同じです。', en: 'The engine light with shaking or poor acceleration counts as a ★.' });
   assert.deepEqual(words.steps.find(step => step.id === 'work').star, { ja: 'タイヤ交換のあとから音やふるえがあれば、★と同じです。', en: 'A noise or shaking since a tire change counts as a ★.' });
 });
 
@@ -434,4 +438,15 @@ test('no price, no law, no cause', () => {
 test('every car of the list has the page to which the line below the card leads', () => {
   assert.equal(Object.keys(cars).length >= 35, true);
   for (const id of Object.keys(cars)) for (const suffix of ['', '.ja']) assert.ok(existsSync(new URL(`cars/${id}${suffix}.md`, root)), id + suffix);
+});
+
+test('a light that stays on is no danger by itself, but somebody has to call before the next drive', () => {
+  const ring = (...ids) => makeCard(words, { picked: ids.reduce((all, id) => { const [part, option] = id.split(' '); (all[part] ||= []).push(option); return all; }, {}) }).ring;
+  for (const on of [['light engine'], ['light yellow'], ['light engine', 'strange noise']]) assert.equal(ring(...on), true, on.join());
+  for (const off of [[], ['light none'], ['strange noise'], ['light engine', 'light battery'], ['light engine', 'strange shake']]) assert.equal(ring(...off), false, off.join()); // the last two: the warning says more
+  // The same steps as on the page about trouble codes.
+  const codes = read('_data/trouble_codes.yml');
+  for (const [lang, sentences] of [['ja', ['次に乗る前に、販売店か整備工場に電話して、乗って行ってよいかを聞いてください。', '見てもらうまで、遠出はしません。']], ['en', ['before the next drive, call your dealer or a workshop, and ask whether you may drive it there.', 'No long trips until somebody has looked at it.']]]) {
+    for (const sentence of sentences) for (const text of [words.page[lang].ring, codes]) assert.ok(text.includes(sentence), `${lang}: ${sentence}`);
+  }
 });

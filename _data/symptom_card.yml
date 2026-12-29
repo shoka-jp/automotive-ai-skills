@@ -14,6 +14,7 @@
 #   one      only one answer is possible
 #   color    of the light, as a small square on its button
 #   star     of a question: a sentence that stands only on paper
+#   ring     of a light that is no danger by itself: without one, the page says below the card to call before the next drive ("ring" in "page")
 #   short, wide   three answers beside each other on a phone, or only one
 # The id of an answer is unique in its step.
 
@@ -110,6 +111,7 @@ steps:
 - id: light
   name: {ja: 警告灯, en: Light}
   ask: {ja: エンジンをかけても消えない警告灯は, en: 'Which warning light stays on after the engine has started?'}
+  star: {ja: エンジンのマークと、ふるえや加速の悪さが重なれば、★と同じです。, en: The engine light with shaking or poor acceleration counts as a ★.}
   # The light for the seat belt and the airbag warning light both show a person. So the hint ends with: whatever stays on counts, and which answer that is.
   hint:
     ja: 赤い（！）は、駐車ブレーキをかけている間もつきます。シートベルトをした赤い人のマークは、全員が締めると消えます。消えない赤いマークは、必ず選んでください。エアバッグなど、人のマークは「赤（ほか・不明）」です。
@@ -118,8 +120,8 @@ steps:
   - id: light
     options:
     - {id: none, ja: ついていない, en: None, alone: true}
-    - {id: engine, ja: 黄色いエンジン, en: Yellow engine, color: yellow}
-    - {id: yellow, ja: 黄色（ほか）, en: Yellow (another one), color: yellow}
+    - {id: engine, ja: オレンジや黄色のエンジン, en: Orange or yellow engine, color: yellow, ring: true}
+    - {id: yellow, ja: オレンジや黄色（ほか）, en: Orange or yellow (another one), color: yellow, ring: true}
     - {id: battery, ja: 赤いバッテリー, en: Red battery, color: red, danger: {ja: 赤い警告灯, en: a red warning light}}
     - {id: heat, ja: 赤い温度計, en: Red thermometer, color: red, danger: {ja: 赤い警告灯, en: a red warning light}}
     - {id: oil, ja: 赤い油さし, en: Red oil can, color: red, danger: {ja: 赤い警告灯, en: a red warning light}}
@@ -222,10 +224,12 @@ steps:
     name: {ja: ほかに聞きたいこと, en: Another question}
     length: 60
 
-# A danger only together: a noise or shaking that began after a tire change can be a loose wheel. "all" of these answers and "any" of those,
+# A danger only together: a noise or shaking that began after a tire change can be a loose wheel, and an engine light with an engine that shakes or is
+# weak can be a misfire, which a flashing light would show as well. "all" of these answers and "any" of those,
 # each as "question answer". On paper nobody adds up answers: there, "star" says it below the question.
 together:
 - {all: [work tires, work after], any: [strange noise, strange shake], danger: {ja: タイヤ交換のあと, en: after a tire change}}
+- {all: [light engine], any: [strange shake, strange power], danger: {ja: エンジンの警告灯とふるえ・加速の悪さ, en: the engine light with shaking or poor acceleration}}
 
 # The seventh question has a list of the cars with a page of their own (_data/cars.json) and four fields.
 car:
@@ -281,6 +285,7 @@ page:
       煙やにおいが今もあるときは、<strong>エンジンを切り、全員が車から離れます。火を近づけないでください。</strong>煙や火、燃料の漏れは<a href="tel:119">119番</a>です。
     card: あなたのカード
     empty: まだ何も押していません。今印刷すると、手書き用の用紙が出ます。
+    ring: 警告灯が消えないときは、次に乗る前に、販売店か整備工場に電話して、乗って行ってよいかを聞いてください。見てもらうまで、遠出はしません。点滅する、エンジンがふるえる、力が出ないときは、運転しないで電話してください。
     recall: この車のリコールも聞いてください：
     recalls: メーカーのリコール対象検索
     by_phone: 電話で話すときも、レッカーの人に見せるときも、このカードを使えます。
@@ -311,6 +316,7 @@ page:
       fuel: call <a href="tel:119">119</a>.
     card: Your card
     empty: You have not tapped anything yet. If you print now, you get a form to fill in by hand.
+    ring: 'A warning light stays on: before the next drive, call your dealer or a workshop, and ask whether you may drive it there. No long trips until somebody has looked at it. If it flashes, or the engine shakes or is weak, do not drive, and call.'
     recall: 'Ask about the recalls of this car, too:'
     recalls: Recall lookups of the makers in Japan
     by_phone: The card also helps on the phone, and you can show it to the tow truck driver.

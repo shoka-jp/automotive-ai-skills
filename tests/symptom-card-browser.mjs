@@ -140,7 +140,7 @@ try {
       await tap(page, 'light engine', 'light none');
       assert.equal((await card()).light, 'ついていない');
       await tap(page, 'light yellow');
-      assert.equal((await card()).light, '黄色（ほか）');
+      assert.equal((await card()).light, 'オレンジや黄色（ほか）');
       await tap(page, 'sound squeal', 'where left');
       assert.equal((await card()).strange, '音がする（キーキー・キュルキュル、左）、エンジンがかからない');
       await tap(page, 'strange noise');

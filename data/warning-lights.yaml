@@ -26,7 +26,7 @@ lights:
   hint: {en: red symbol of a person and an airbag, ja: 赤い、人とエアバッグのマーク}
 - id: engine
   name: {en: engine warning light, ja: エンジン警告灯}
-  hint: {en: yellow engine symbol, ja: 黄色いエンジンのマーク}
+  hint: {en: orange or yellow engine symbol, ja: オレンジや黄色のエンジンのマーク}
 - id: transmission_hot
   name: {en: message “トランスミッション高温” (transmission hot), ja: 「トランスミッション高温」の表示}
   in_text: {en: [トランスミッション高温], ja: [トランスミッション高温]}

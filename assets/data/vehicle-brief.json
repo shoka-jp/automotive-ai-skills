@@ -13437,7 +13437,7 @@
               {
                 "light": "engine",
                 "name": "engine warning light",
-                "hint": "yellow engine symbol"
+                "hint": "orange or yellow engine symbol"
               },
               {
                 "name": "hard starting"
@@ -13456,7 +13456,7 @@
               {
                 "light": "engine",
                 "name": "エンジン警告灯",
-                "hint": "黄色いエンジンのマーク"
+                "hint": "オレンジや黄色のエンジンのマーク"
               },
               {
                 "name": "エンジンがかかりにくい"
@@ -13648,7 +13648,7 @@
               {
                 "light": "engine",
                 "name": "engine warning light",
-                "hint": "yellow engine symbol"
+                "hint": "orange or yellow engine symbol"
               },
               {
                 "name": "loss of drive power for a short time"
@@ -13661,7 +13661,7 @@
               {
                 "light": "engine",
                 "name": "エンジン警告灯",
-                "hint": "黄色いエンジンのマーク"
+                "hint": "オレンジや黄色のエンジンのマーク"
               },
               {
                 "name": "短い間、動力がなくなる"
@@ -14231,7 +14231,7 @@
               {
                 "light": "engine",
                 "name": "engine warning light",
-                "hint": "yellow engine symbol"
+                "hint": "orange or yellow engine symbol"
               },
               {
                 "name": "hard starting"
@@ -14250,7 +14250,7 @@
               {
                 "light": "engine",
                 "name": "エンジン警告灯",
-                "hint": "黄色いエンジンのマーク"
+                "hint": "オレンジや黄色のエンジンのマーク"
               },
               {
                 "name": "エンジンがかかりにくい"

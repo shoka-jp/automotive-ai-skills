@@ -81,6 +81,7 @@ export function makeCard(words, { picked = {}, typed = {}, car = null, day = '' 
   return {
     danger: dangers.length ? both(lang => brackets(lang, words.card.danger[lang], [...new Set(dangers.map(answer => answer.danger[lang]))].join(lang === 'ja' ? '、' : ', '))) : null,
     now: dangers.some(answer => answer.now),
+    ring: !dangers.length && all.some(answer => answer.ring), // no danger by itself, but somebody has to call before the next drive
     title: both(lang => brackets(lang, words.card.title[lang], day && words.card.day[lang].replace('DAY', lang === 'ja' ? day.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, '$1年$2月$3日') : day))),
     lines,
     typed: marks ? words.card.typed : null,
