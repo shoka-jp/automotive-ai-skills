@@ -48,7 +48,7 @@ test('readers outside Japan are told what works for them, and only pages that do
   const links = [...outside.matchAll(/\]\((\S+?)\)/g)].map(([, href]) => place(href).split('?')[0]), onSite = [...card.matchAll(/href="([^"]+)"/g)].map(([, href]) => place(href.replace(/(\}\})(.*)$/, '$1')).split('?')[0]);
   assert.deepEqual(links, ['tools/trouble-codes', 'tools/obd2-reader', 'tools/vehicle-brief', 'skills']);
   assert.deepEqual(onSite, links);
-  const plain = text => text.replace(/<[^>]+>|\]\([^)]*\)|[[*]/g, '').replace('Outside Japan?', '').trim();
+  const plain = text => text.split(/<[^>]*>|\]\([^)]*\)|[[*]/).join('').replace('Outside Japan?', '').trim();
   assert.equal(plain(card), plain(outside));
 });
 test('the Japanese list leads to the same pages in the same order; one page in each list exists in its language only', () => {
