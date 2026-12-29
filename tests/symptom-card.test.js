@@ -187,7 +187,7 @@ test('whoever writes it instead of tapping it is warned, too', () => {
     タイヤ: ['パンクした', 'タイヤの空気が抜ける', 'flat tire', 'the wheel is loose'],
   })) for (const text of texts) assert.equal(written(text), why, text);
   // Each word does it alone, and each pair of the two lists.
-  for (const { danger, words: one = [], both = [] } of parts.flatMap(part => part.options)) {
+  for (const { danger, words: one = [], both = [] } of [...parts.flatMap(part => part.options).filter(({ danger }) => danger), ...words.together]) {
     for (const text of [...one, ...(both.length ? both[0].flatMap(a => both[1].map(b => `${b} ${a}`)) : [])]) assert.ok(written(text)?.includes(danger.ja), text);
   }
   // The question at the end counts as well, and what was done to the car does not.
@@ -210,7 +210,7 @@ test('the words about a danger are those of the other pages', () => {
     for (const sentence of sentences) for (const own of [plain(words.page[lang].now), markdown(file)]) assert.ok(own.toLowerCase().includes(sentence.toLowerCase()), `${file}: ${sentence}`);
   }
   // The list of the OBD-II skill. When it grows, the card needs an answer for the new sign.
-  assert.match(read('skills/obd2-diagnostic-assistant/README.md'), /A flashing engine light, a red oil pressure light, overheating, smoke that does not come from the exhaust, a fuel smell, and loss of braking or steering mean "tow it"/);
+  assert.match(read('skills/obd2-diagnostic-assistant/README.md'), /A flashing engine light, an engine light together with an engine that shakes or is weak, a red oil pressure light, overheating, smoke that does not come from the exhaust, a fuel smell, and loss of braking or steering mean "tow it"/);
   // A light has the same words as on the pages of the cars, to which the line below the card leads.
   const lights = read('data/warning-lights.yaml');
   for (const id of ['battery', 'heat', 'engine']) for (const lang of LANGS) assert.ok(lights.includes(parts.find(part => part.id === 'light').options.find(option => option.id === id)[lang].replace(/^[A-Z]/, letter => letter.toLowerCase())), `${id}, ${lang}`);
@@ -443,7 +443,11 @@ test('every car of the list has the page to which the line below the card leads'
 test('a light that stays on is no danger by itself, but somebody has to call before the next drive', () => {
   const ring = (...ids) => makeCard(words, { picked: ids.reduce((all, id) => { const [part, option] = id.split(' '); (all[part] ||= []).push(option); return all; }, {}) }).ring;
   for (const on of [['light engine'], ['light yellow'], ['light engine', 'strange noise']]) assert.equal(ring(...on), true, on.join());
-  for (const off of [[], ['light none'], ['strange noise'], ['light engine', 'light battery'], ['light engine', 'strange shake']]) assert.equal(ring(...off), false, off.join()); // the last two: the warning says more
+  for (const off of [[], ['light none'], ['strange light', 'light none'], ['strange noise'], ['light engine', 'light battery'], ['light engine', 'strange shake']]) assert.equal(ring(...off), false, off.join()); // the last two: the warning says more
+  // Somebody has tapped only that a light is on, or writes of it.
+  assert.equal(ring('strange light'), true);
+  for (const text of ['check engine light is on', 'エンジンの警告灯がついた']) assert.equal(makeCard(words, { typed: { strange: text } }).ring, true, text);
+  for (const text of ['the engine light is on and the car shakes', 'エンジン警告灯がついて、加速しない']) assert.match(makeCard(words, { typed: { strange: text } }).danger.en, /the engine light with shaking or no power/, text);
   // The same steps as on the page about trouble codes.
   const codes = read('_data/trouble_codes.yml');
   for (const [lang, sentences] of [['ja', ['次に乗る前に、販売店か整備工場に電話して、乗って行ってよいかを聞いてください。', '見てもらうまで、遠出はしません。']], ['en', ['before the next drive, call your dealer or a workshop, and ask whether you may drive it there.', 'No long trips until somebody has looked at it.']]]) {

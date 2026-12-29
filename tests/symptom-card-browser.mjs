@@ -141,6 +141,7 @@ try {
       assert.equal((await card()).light, 'ついていない');
       await tap(page, 'light yellow');
       assert.equal((await card()).light, 'オレンジや黄色（ほか）');
+      assert.ok(await page.locator('#ring').isVisible(), 'below the card: call before the next drive');
       await tap(page, 'sound squeal', 'where left');
       assert.equal((await card()).strange, '音がする（キーキー・キュルキュル、左）、エンジンがかからない');
       await tap(page, 'strange noise');

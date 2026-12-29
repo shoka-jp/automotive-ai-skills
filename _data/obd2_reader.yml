@@ -72,7 +72,7 @@ en:
       a rental car, call the rental company first.
     call: "In Japan: call JAF, 0570-00-8139"
     tel: "0570008139"
-  danger_where: In the US and Canada, call 911. In most of Europe, call 112. The numbers on the buttons are for Japan.
+  danger_where: In the US and Canada, call 911. In most of Europe, call 112. Elsewhere, call the emergency number there. The numbers on the buttons are for Japan.
   danger_back: Back to the question
   steps: Four steps before you connect
   steps_fit: You need an adapter for “ELM327”, with a USB cable (on a computer) or with Bluetooth. WiFi ones do not work here.
@@ -297,7 +297,7 @@ en:
     tests_not_done: But the car has not finished NUMBER of its own self-tests.
     tests_not_done_why: >-
       After a battery change, or after codes were cleared, that is normal. On a used car, ask whether codes were cleared, when and why. An
-      emissions inspection (smog check) can turn such a car away. Drive as usual for some days, and read it again.
+      emissions inspection (smog check) can turn such a car away. After some days of driving, read it again.
     code_is: A code names the test that failed, not the part that is broken.
     no_proof: No code does not mean no fault.
     ask: If something feels wrong, ask a workshop, code or no code.
@@ -561,7 +561,7 @@ ja:
     tests_open: 車が自分でする検査も、NUMBER項目が終わっていません（下の「レディネスモニター」）。
     tests_not_done: ただし、車が自分でする検査が、NUMBER項目終わっていません。
     tests_not_done_why: >-
-      バッテリー交換やコード消去のあとは、ふつうのことです。中古車なら、コードを消したのか、いつ、なぜかを聞いてください。車検のOBD検査でも見られる項目です。数日ふだんどおりに走ってから、もう一度読み取ってください。
+      バッテリー交換やコード消去のあとは、ふつうのことです。中古車なら、コードを消したのか、いつ、なぜかを聞いてください。車検のOBD検査でも見られる項目です。数日走ったあとで、もう一度読み取ってください。
     code_is: コードが示すのは、異常が見つかった検査の名前です。こわれた部品の名前ではありません。
     no_proof: コードがなくても、故障がないとは言えません。
     ask: おかしいと感じたら、コードがなくても整備工場に相談してください。
