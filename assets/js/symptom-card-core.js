@@ -84,8 +84,9 @@ export function makeCard(words, { picked = {}, typed = {}, car = null, day = '' 
   const tells = option => option.words?.some(says) || option.both?.every(list => list.some(says));
   const options = asked.flatMap(step => step.parts.flatMap(part => part.options));
   const beside = answer => has(...answer.split(' ')), alone = options.filter(option => option.danger && (all.includes(option) || tells(option)));
-  const halts = codes.filter(code => expand(words.halt).includes(code)), byCode = halts.length ? [{ danger: both(lang => `${words.card.codes[lang]} ${halts.join(lang === 'ja' ? '、' : ', ')}`) }] : [];
-  const dangers = alone.length || byCode.length ? [...alone, ...byCode] : words.together.filter(pair => (pair.all.every(beside) && pair.any.some(beside)) || tells(pair)); // one reason less on a small screen
+  // Some codes are by themselves a reason not to drive. What was done to the car (own.work) can be long ago, so a code there is none.
+  const now = [...new Set([...ownCodes, ...codesIn([own.strange, own.ask, own.guess].join(' '), { strict: true })])], halts = now.filter(code => expand(words.halt).includes(code)), byCode = halts.length ? [{ danger: both(lang => `${words.card.codes[lang]} ${halts.join(lang === 'ja' ? '、' : ', ')}`) }] : [];
+  const dangers = alone.length ? [...alone, ...byCode] : [...byCode, ...words.together.filter(pair => (pair.all.every(beside) && pair.any.some(beside)) || tells(pair))]; // one reason less on a small screen
   return {
     danger: dangers.length ? both(lang => brackets(lang, words.card.danger[lang], [...new Set(dangers.map(answer => answer.danger[lang]))].join(lang === 'ja' ? '、' : ', '))) : null,
     now: dangers.some(answer => answer.now),

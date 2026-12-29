@@ -30,9 +30,11 @@ urgent: true
 ## A red warning light
 
 1. Hazard lights on. Stop in a safe place as soon as you can. Do not drive home first.
-2. **Switch the engine off at once. Do not start it again, not to look and not for the heater.** If you do not know the symbol, take one photo just before you switch off. On a hybrid, see that READY is out.
-3. **A red warning light stays on, any warning light flashes, the engine light is on and the engine shakes or is weak, or the brakes or steering feel wrong:** do not drive on, not even to a workshop: [Whom to call](#whom-to-call).
+2. **Switch the engine off at once. Do not start it again, not to look and not for the heater.** If you do not know the symbol, take one photo just before you switch off. On a hybrid or an electric car, switch the power off and see that READY is out.
+3. On an expressway, everybody then gets out on the left and behind the guard rail: [On an expressway](#on-an-expressway).
+4. **A red warning light stays on, any warning light flashes, the engine light is on and the engine shakes or is weak, or the brakes or steering feel wrong:** do not drive on, not even to a workshop: [Whom to call](#whom-to-call).
 
+- Cold? Put on coats and blankets, or wait in a building nearby. If neither is possible, call [110](tel:110) before anybody gets too cold.
 - The light for a parking brake that is still on, a seat belt or an open door goes out when you put that right where you have stopped (lever in P, foot on the brake pedal).
 - The light with a skidding car that flashes on a slippery road is no fault.
 
