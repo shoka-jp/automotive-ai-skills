@@ -82,12 +82,16 @@ class ThePage(unittest.TestCase):
                                        ('ja', '工場までも運転しないで', '次に乗る前に電話します', '走らずに呼ぶよう案内しています')):
             red, orange = self.sections[lang][RED][1], self.sections[lang][ORANGE][1]
             self.assertIn(stay, self.steps[lang][RED][-1])
-            self.assertIn('READY', self.steps[lang][RED][0])
+            self.assertIn('READY', self.steps[lang][RED][1])
+            # Whoever has switched the engine off must not start it again to see whether the light is still there.
+            self.assertRegex(self.steps[lang][RED][1], r'do not start it again|かけ直さないでください')
             self.assertIn(first, orange)
+            # Links lead straight here, past the red light: what makes the orange one as urgent stands here, too.
+            self.assertRegex(orange.split('\n1. ')[0], r'flashes, or the engine shakes or is weak, do not drive at all|点滅する、エンジンがふるえる、力が出ないときは、運転しないでください')
             self.assertIn(jaf, self.steps[lang][ORANGE][1])
             self.assertIn('(tel:0570008139)', self.steps[lang][ORANGE][1])
             self.assertNotRegex(orange, r'大丈夫|問題ありません|safe|no problem')
-            self.assertEqual(re.findall(r'「([^」]+)」', orange), ['オレンジ色のエンジンの警告灯が消えません。乗って行ってよいですか。', '乗ってよいか、見てもらえますか。'])
+            self.assertEqual(re.findall(r'「([^」]+)」', orange), ['オレンジ色のエンジン警告灯が消えません。そちらまで乗って行ってよいですか。', '乗ってよいか、見てもらえますか。'])
 
     def test_the_form_for_the_glove_box_has_room_for_a_pen(self):
         for lang in ('en', 'ja'):

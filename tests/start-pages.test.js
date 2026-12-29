@@ -66,8 +66,8 @@ test('whoever must stop finds it in the first line, by the word "red"; no other 
   }
   // The page behind it says so, too, and its first line leads there: it begins with the expressway.
   for (const [path, jump] of [['docs/car-stopped.md', /\n\[Traffic passes me\].* · \[Red light\]\(#a-red-warning-light\) · \[Orange light\]\(#an-orange-warning-light\) · /], ['docs/car-stopped.ja.md', /\n\[道路で止まった\].* · \[赤い警告灯\]\(#赤い警告灯\) · \[オレンジの警告灯\]\(#オレンジの警告灯\) · /]]) assert.match(read(path), jump);
-  assert.match(read('docs/car-stopped.md'), /\n\d\. \*\*A red warning light still stays on, any warning light flashes, the engine light is on and the engine shakes or is weak, or the brakes or steering feel wrong:\*\* do not drive on/);
-  assert.match(read('docs/car-stopped.ja.md'), /\n\d\. \*\*それでも赤い警告灯が消えない、警告灯が点滅する、エンジンの警告灯がついてふるえる・力が出ない、ブレーキやハンドルがおかしい：\*\* 工場までも運転しないで/);
+  assert.match(read('docs/car-stopped.md'), /\n\d\. \*\*A red warning light stays on, any warning light flashes, the engine light is on and the engine shakes or is weak, or the brakes or steering feel wrong:\*\* do not drive on/);
+  assert.match(read('docs/car-stopped.ja.md'), /\n\d\. \*\*赤い警告灯が消えない、警告灯が点滅する、エンジンの警告灯がついてふるえる・力が出ない、ブレーキやハンドルがおかしい：\*\* 工場までも運転しないで/);
 });
 test('the line for a used car opens the checklist for buyers, and the older sample page is not offered to search engines', () => {
   for (const list of [en, landing, ja]) assert.equal(list.filter(({ href }) => /vehicle-brief(?:\.ja)?\.html.*\?task=buy$/.test(href)).length, 1);

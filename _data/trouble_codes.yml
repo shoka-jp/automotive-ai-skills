@@ -64,7 +64,7 @@ page:
     only: {diesel: Diesel cars only, hybrid: Hybrid and electric cars only}
     next: Before you pay
     steps:
-    - {text: "Bought it used a short time ago? Call the seller before you order a repair, and ask whether the warranty of the sale covers it.", link: If you do not get on, url: "/docs/before-you-sign.html#trouble-already"}
+    - {text: "Bought it used a short time ago? Call the seller before you order a repair, and ask whether the warranty of the sale covers it.", link: If the seller does not help, url: "/docs/before-you-sign.html#trouble-already"}
     - {text: "Is there a recall on your car? The repair of a recall is free.", link: "Sold in Japan: look up the chassis number", url: /docs/recall-lookups.html}
     - text: "Is the car still under warranty? In the US, the emissions warranty for the catalytic converter and the engine computer runs for 8 years or 80,000 miles, whichever comes first. In Japan, Toyota and Nissan cover parts of the engine and the exhaust for 5 years or 100,000 km, some models differ. A car bought used may need the warranty transferred first (保証継承). Look into the warranty booklet, and ask a dealer."
       link: The US rule (EPA, PDF)
@@ -89,10 +89,10 @@ page:
     where: Only the light, and no code?
     drive: May I drive?
     light:
-    - {name: "The engine light flashes, the engine shakes or is weak, or a red light is on, too:", text: "do not drive, not even to the workshop. Call the road service.", link: Whom to call in Japan, url: "/docs/car-stopped.html#whom-to-call"}
-    - {name: "None of these, only the orange (yellow) engine light stays on:", text: "before the next drive, call your dealer or a workshop, and ask whether you may drive it there. If they are closed, call a road service, such as that of your car insurance. No long trips until somebody has looked at it.", link: "In Japan: what to say", url: "/docs/car-stopped.html#an-orange-warning-light"}
+    - {name: "A flashing or a red light, a stall, overheating, shaking, no power, smoke, a smell of fuel, or something wrong with the brakes or the steering:", text: "do not drive, not even to the workshop. Call the road service.", link: Whom to call in Japan, url: "/docs/car-stopped.html#whom-to-call"}
+    - {name: "None of these, only the orange (yellow) engine light:", text: "before the next drive, call your dealer or a workshop, and ask whether you may drive it there. If they are closed, call a road service, such as that of your car insurance. No long trips until somebody has looked at it.", link: "In Japan: what to say", url: "/docs/car-stopped.html#an-orange-warning-light"}
     - {name: "It has gone out again:", text: "have the car looked at all the same. The code is often still stored."}
-    - {name: "No light, but a smog check soon:", text: "after a new battery, a repair or cleared codes, the car first has to finish its own self-tests. Drive as usual for some days, in the city and on the highway, and have it read whether they are finished before you go.", link: What the test accepts, url: "/tools/obd2-reader.html#soon"}
+    - {name: "No light, but a smog check soon:", text: "after a new battery, a repair or cleared codes, the car first has to finish its own self-tests. Some days of normal driving, in the city and on the highway, usually finish them. Where the rule of the EPA applies, a car of 2001 or newer may have one unfinished; California has limits of its own. Let a workshop check before you go.", link: The rule (40 CFR 85.2222), url: "https://www.law.cornell.edu/cfr/text/40/85.2222"}
     where_text: A workshop can read the code. With an adapter, an Android phone or a computer can, too.
     where_link: Read the codes in your browser
     about: About these explanations
@@ -149,7 +149,7 @@ page:
     only: {diesel: ディーゼル車だけ, hybrid: ハイブリッド車と電気自動車だけ}
     next: お金を払う前に
     steps:
-    - {text: 買ったばかりの中古車なら、修理を頼む前に、買った店に電話してください。「保証付き」で買ったなら、保証の範囲で、無料で直すよう求められます。, link: 話が進まないとき, url: "/docs/before-you-sign.ja.html#困ったとき"}
+    - {text: 買ったばかりの中古車なら、修理を頼む前に、買った店に電話してください。「保証付き」で買ったなら、保証で直せるかを聞いてください。, link: 話が進まないとき, url: "/docs/before-you-sign.ja.html#困ったとき"}
     - {text: リコールではありませんか。リコールの修理は無料です。, link: 車台番号でリコールを調べる, url: /docs/recall-lookups.ja.html}
     - text: "メーカーの保証が残っていませんか。トヨタや日産では、エンジンや排気の装置の保証は、新車の登録から5年、走行10万kmまでです（車種で違います）。中古で買った車でも、手続き（保証継承）をすれば、引き継げることがあります。保証書（メンテナンスノート）を見て、販売店に聞いてください。"
       link: トヨタの保証書の例（PDF）
@@ -174,8 +174,8 @@ page:
     where: コードは分からず、警告灯だけついているとき
     drive: 乗ってもよいか
     light:
-    - {name: "エンジンの警告灯が点滅する、ふるえる、力が出ない、赤い警告灯もついている：", text: "工場までも運転しないで、ロードサービスを呼んでください。", link: 電話する順番, url: "/docs/car-stopped.ja.html#電話する順番"}
-    - {name: "どれでもなく、オレンジ（黄色）のエンジンのマークだけがついている：", text: "次に乗る前に、販売店か整備工場に電話して、乗って行ってよいかを聞いてください。店が閉まっていたら、自動車保険などのロードサービスに電話してください。見てもらうまで、遠出はしないでください。", link: 電話で聞く言葉, url: "/docs/car-stopped.ja.html#オレンジの警告灯"}
+    - {name: "警告灯の点滅、赤い警告灯、エンスト、オーバーヒート、ふるえ、力不足、煙、燃料のにおい、ブレーキやハンドルの異常がある：", text: "工場までも運転しないで、ロードサービスを呼んでください。", link: 電話する順番, url: "/docs/car-stopped.ja.html#電話する順番"}
+    - {name: "どれもなく、オレンジ（黄色）のエンジンのマークだけがついている：", text: "次に乗る前に、販売店か整備工場に電話して、乗って行ってよいかを聞いてください。店が閉まっていたら、自動車保険などのロードサービスに電話してください。見てもらうまで、遠出はしないでください。", link: 電話での聞き方, url: "/docs/car-stopped.ja.html#オレンジの警告灯"}
     - {name: "一度ついて、消えた：", text: "消えても、点検を受けてください。コードが残っていることがあります。"}
     - {name: "ついていないが、車検が近い：", text: "バッテリーを換えたり、コードを消したりしたばかりなら、車が自分でする検査が終わっていないことがあります。数日ふだんどおりに走ってから、終わっているかを整備工場で見てもらってください。", link: 車検の前に見る所, url: /docs/ja/shaken-checklist.html}
     where_text: コードは整備工場で読めます。アダプタがあれば、Androidのスマートフォンやパソコンでも読めます。

@@ -41,7 +41,7 @@ test('the first lines say when not to drive, in the words of the symptom card an
       assert.ok(first[0].endsWith(colon + call), first[0]);
       for (const danger of dangers) assert.ok(first[0].toLowerCase().includes(danger[lang].toLowerCase()), `${own}: ${danger[lang]}`);
       // An English reader can be elsewhere, so the number of Japan says so. When nobody has said where, the two other best-known numbers stand beside it.
-      assert.equal(first[1], `- ${lang === 'ja' ? now : now.replace(/119\.$/, input.market === 'unknown' ? '119 in Japan, 911 in the US or Canada, 112 in Europe.' : '119 in Japan.')}`, own);
+      assert.equal(first[1], `- ${lang === 'ja' ? now : now.replace(/119\.$/, input.market === 'unknown' ? '119 in Japan, 911 in the US or Canada, 112 in Europe, elsewhere the emergency number there.' : '119 in Japan.')}`, own);
       // “Call.” needs whom to call, also for a car that still goes: here the link, and not the sentence for other countries.
       assert.equal(first[2], `- ${messages[lang].ring}`, `${own}: a light that stays on`);
       assert.equal(first.length, 5, own);

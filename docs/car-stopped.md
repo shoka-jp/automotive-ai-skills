@@ -29,17 +29,17 @@ urgent: true
 
 ## A red warning light
 
-1. Stop in a safe place while the car still runs, and switch the engine off at once. If you do not know the symbol, take one photo just before you do. On a hybrid, see that READY is out.
-2. The lights for the parking brake, a seat belt or an open door go out once you release the brake, fasten the belt or close the door again.
-3. **A red warning light still stays on, any warning light flashes, the engine light is on and the engine shakes or is weak, or the brakes or steering feel wrong:** do not drive on, not even to a workshop: [Whom to call](#whom-to-call).
+1. Stop in a safe place while the car still runs. The lights for the parking brake, a seat belt or an open door go out once you release the brake, fasten the belt or close the door again.
+2. Any other red light: switch the engine off at once, and do not start it again, not even to look. If you do not know the symbol, take one photo just before you switch off. On a hybrid, see that READY is out.
+3. **A red warning light stays on, any warning light flashes, the engine light is on and the engine shakes or is weak, or the brakes or steering feel wrong:** do not drive on, not even to a workshop: [Whom to call](#whom-to-call).
 
 - The light with a skidding car that flashes on a slippery road is no fault.
 
 ## An orange warning light
 
-An orange or yellow light, such as the engine, stays on: call before the next drive, even if the car seems to run as usual.
+An orange or yellow light, such as the engine, stays on: call before the next drive, even if the car seems to run as usual. **If it flashes, or the engine shakes or is weak, do not drive at all:** [A red warning light](#a-red-warning-light), number 3.
 
-1. **Ask your dealer or a workshop:** 「オレンジ色のエンジンの警告灯が消えません。乗って行ってよいですか。」 *Orenji-iro no enjin no keikokutō ga kiemasen. Notte itte yoi desu ka?* (The orange engine light stays on. May I drive it to you?)
+1. **Ask your dealer or a workshop:** 「オレンジ色のエンジン警告灯が消えません。そちらまで乗って行ってよいですか。」 *Orenji-iro no enjin keikokutō ga kiemasen. Sochira made notte itte yoi desu ka?* (The orange engine light stays on. May I drive it to you?)
 2. **Closed? Ask the road service of the car insurance or [JAF](tel:0570008139):** 「乗ってよいか、見てもらえますか。」 *Notte yoi ka, mite moraemasu ka?* (Can somebody check whether I may drive?) JAF advises against driving with the engine light on, and asks you to call ([its page, in Japanese](https://jaf.or.jp/common/car-trouble-qa/warning-lamp/yellow/faq11)).
 3. No long trips until somebody has looked at it. Take a train or another car.
 
@@ -119,7 +119,7 @@ Print this page for the glove box, or copy these four lines into the notes of yo
 
 ## Sources
 
-Checked on 2026-12-25. The pages of Nissan and the transport ministry were read in full before; of the others we read the text that came up in the search. All but JAF's page are in Japanese.
+Checked on 2026-12-25. The pages of Nissan and the transport ministry were read in full before; of the others we read the text that came up in the search. All but JAF's page on calls are in Japanese.
 
 - Expressway: [NEXCO East](https://www.driveplaza.com/safetydrive/happening/on_accident.html), [NEXCO Central](https://www.c-nexco.co.jp/safety/justincase/accident/), [Nissan](https://www.nissan.co.jp/RECALL/DATA/report5269.html)
 - Brake and steering: [transport ministry](https://renrakuda.mlit.go.jp/renrakuda/carsafety002.html)

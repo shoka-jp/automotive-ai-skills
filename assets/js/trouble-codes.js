@@ -15,7 +15,7 @@ function reset() {
     $('all').insertBefore(card, places.get(card) ?? null);
     card.open = false;
     card.hidden = hidden.includes(card);
-    for (const line of card.querySelectorAll('.each, [data-each]')) line.hidden = false;
+    for (const line of card.querySelectorAll('.each, [data-each], .first')) line.hidden = false;
   }
   for (const [node, text] of names) node.textContent = text;
 }
@@ -32,6 +32,10 @@ function show(codes) {
     fit(card, own, t.comma);
     return card;
   }));
+  // When to stop with this very code stands above everything else, and not a screen further down in its card. With several codes it is that of the most urgent one.
+  const urgent = $('cards').querySelector('.first');
+  $('stop-first').replaceChildren(...(urgent ? [urgent.cloneNode(true)] : []));
+  if (urgent) urgent.hidden = true;
   $('found').hidden = !found.length;
   const [only, ...others] = $('cards').children;
   $('found-title').textContent = codes.join(t.comma) + (only && !others.length ? t.colon + only.querySelector('summary strong').textContent : ''); // the answer first; the names of several stand on their cards

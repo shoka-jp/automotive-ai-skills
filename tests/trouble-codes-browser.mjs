@@ -76,10 +76,14 @@ try {
       assert.deepEqual(await cards(page), [['P0300', true, ['P0300']], [`P0420${comma}P0430`, true, ['P0430']]]);
       assert.equal(await page.evaluate(() => document.activeElement.id), 'found-title', 'the reading position is at the answer');
       assert.ok((await page.locator('#found-title').boundingBox()).y < 200, 'and so is the screen');
-      assert.equal(await page.locator('#cards .first').first().isVisible(), true, 'the danger is in sight');
+      // When to stop with the most urgent of these codes stands right below the heading, once, and not a screen further down in its card.
+      const urgent = await page.locator('#stop-first .first').boundingBox();
+      assert.ok(urgent.y < 260 && urgent.y + urgent.height <= 640, `the danger is in sight: ${urgent.y} px`);
+      assert.deepEqual([await page.locator('#stop-first .first').textContent(), await page.locator('#misfire .first').isVisible()], [`${t.stop_now}${colon}${words.groups.find(({ id }) => id === 'misfire').stop[lang]}`, false]);
       // May I drive? That stands above every explanation, in the words of the list for a light without a code. The way to the card takes the codes along.
       const drive = await page.locator('#found > ul > li').evaluateAll(list => list.map(node => node.textContent.trim())), without = await page.locator('#where li').evaluateAll(list => list.map(node => node.textContent.trim()));
       assert.deepEqual([drive.length, drive, await page.locator('#found > ul').isVisible()], [2, without.slice(0, 2), true]);
+      for (const [i, line] of without.entries()) assert.ok(line.startsWith(`${t.light[i].name}${lang === 'en' ? ' ' : ''}${t.light[i].text}`), line); // Liquid prints no block that holds only a space
       assert.equal(await page.locator('#found-title').textContent(), `P0420${comma}P0430${comma}P0300`, 'the names of several stand on their cards');
       assert.equal(new URL(await page.locator('#next a[href*="symptom-card"]').evaluate(link => link.href)).hash, '#P0420,P0430,P0300');
       assert.match(await page.locator('#said').textContent(), /2/);

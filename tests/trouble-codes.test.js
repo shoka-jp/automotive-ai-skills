@@ -156,7 +156,9 @@ test('both languages of the page have the same parts, and the words of the page 
     const { light } = page[lang];
     assert.match(light[0].text, stay);
     assert.match(light[1].text, call);
-    assert.deepEqual(light.map(({ url }) => url?.split('#')[0].replace('.ja', '')), ['/docs/car-stopped.html', '/docs/car-stopped.html', undefined, lang === 'ja' ? '/docs/ja/shaken-checklist.html' : '/tools/obd2-reader.html']);
+    assert.deepEqual(light.map(({ url }) => url?.split('#')[0].replace('.ja', '')), ['/docs/car-stopped.html', '/docs/car-stopped.html', undefined, lang === 'ja' ? '/docs/ja/shaken-checklist.html' : 'https://www.law.cornell.edu/cfr/text/40/85.2222']);
+    // The same signs as in the checklist and on the card: whoever has one of them must not end up at “only the orange light”.
+    for (const sign of lang === 'ja' ? ['点滅', 'エンスト', 'オーバーヒート', 'ふるえ', '力不足', '赤い警告灯', '煙', '燃料のにおい', 'ブレーキやハンドル'] : ['flashing', 'stall', 'overheating', 'shaking', 'no power', 'red light', 'smoke', 'smell of fuel', 'brakes or the steering']) assert.ok(light[0].name.includes(sign), `${lang}: ${sign}`);
     // No light is no proof for an inspection either: the self-tests of the car.
     assert.match(light[3].text, lang === 'ja' ? /自分でする検査が終わっていない/ : /has to finish its own self-tests/);
     assert.doesNotMatch(JSON.stringify(light), /大丈夫|問題ありません|you can drive|safe/);

@@ -306,7 +306,7 @@ export const messages = {
     dangers: 'Brakes or steering feel wrong, the engine stalls, smoke or a burning smell, a smell of fuel, overheating, flat or damaged tires, a noise or shaking after a tire change, a red warning light, a flashing light, the engine light with shaking or no power',
     'do-not-drive': 'Do not drive, not even to the workshop. Call.',
     'right-now': 'If there is smoke or a smell right now: engine off, everybody away from the car, no flames. Smoke, fire or leaking fuel: call ',
-    fire: '119 in Japan.', 'fire-anywhere': '119 in Japan, 911 in the US or Canada, 112 in Europe.', 'fire-abroad': 'the fire service.',
+    fire: '119 in Japan.', 'fire-anywhere': '119 in Japan, 911 in the US or Canada, 112 in Europe, elsewhere the emergency number there.', 'fire-abroad': 'the fire service.',
     ring: 'An orange or yellow light stays on: before the next drive, call your dealer or a workshop, and ask whether you may drive it there. If they are closed, call a road service, such as that of your car insurance. No long trips until somebody has looked at it.',
     whom: 'Whom to call in Japan, and what to ask', 'whom-abroad': 'Otherwise, call the road service of your car insurance first.',
     signs: 'Signs that can go with a recall of this car',

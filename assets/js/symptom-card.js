@@ -98,7 +98,7 @@ function start({ makeCard, cardText, codesIn }) {
       }
     } catch { /* storage is blocked, or an older page has written it */ }
     // The page about trouble codes leads here with the codes behind the #. They go into their field, once.
-    const field = form.elements['own-light'], named = codesIn(location.hash.slice(1), { strict: true }), known = codesIn(field.value);
+    const field = form.elements['own-light'], named = codesIn(location.hash.slice(1).replace(/%2C/gi, ','), { strict: true }), known = codesIn(field.value);
     if (named.length) {
       field.value = [field.value.trim(), ...named.filter(code => !known.includes(code))].filter(Boolean).join(' ');
       history.replaceState(null, '', location.pathname + location.search);
