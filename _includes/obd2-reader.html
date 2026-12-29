@@ -159,9 +159,9 @@ start, prepare (before a real car is connected), reading (or checking), result, 
     <p id="mark" class="mark">{{ t.mark }}</p>
     <div id="lacks" class="gap" hidden><p id="gap"></p> <button id="why" class="btn" type="button">{{ t.find_out }}</button></div>
     <div id="now" hidden>
+      <p id="light-stay" class="gap" data-halt="{{ site.data.symptom_card.halt }}" data-stay="{{ t.light_stay }}" hidden></p>
       <p class="unplug"><strong>{{ t.unplug }}</strong>{{ t.script.space }}{{ t.unplug_text }}<span id="stays">{{ t.script.space }}{{ t.stays }}</span></p>
       <p id="light-now" class="gap" hidden>{{ t.light_now }}</p>
-      <p id="light-stay" class="gap" data-halt="{{ site.data.symptom_card.halt }}" data-stay="{{ t.light_stay }}" hidden></p>
       <p id="fits"></p>
     </div>
     <ul id="said" class="said">

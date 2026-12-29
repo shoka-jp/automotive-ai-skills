@@ -120,7 +120,8 @@ function result(report, name, learn = '') {
   $('mark').hidden = $('another').hidden = !practice;
   $('now').hidden = $('own-actions').hidden = practice;
   $('fits').hidden = !fits;
-  // A code that is by itself a reason not to drive: this line says so, also when the page about codes does not come (no reception beside the road).
+  // A code that is by itself a reason not to drive: this line says so, also when the page about codes does not come (no reception beside the road),
+  // and also for a code that only stays in the memory after clearing: nobody knows whether the car was repaired, so the line speaks to both.
   const { halt, stay } = $('light-stay').dataset, never = said.codes.filter(code => halt.split(' ').some(part => { const [from, to = from] = part.split('-'); return from <= code && code <= to; }));
   $('light-stay').textContent = never.length ? stay.replace('CODES', never.join(t.comma)) : '';
   $('light-stay').hidden = !never.length;

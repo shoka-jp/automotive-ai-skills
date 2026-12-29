@@ -66,6 +66,7 @@ try {
       await page.screenshot({ path: `browser-artifacts/reader-result-${lang}.png` });
       // The mark comes first, then the three statements and the danger that this code can go with, all on the first screen of the result. What
       // the code means and the button to copy are one swipe further, never more: the danger may take their place, and nothing else.
+      await page.locator('#meanings details').waitFor(); // the explanations are fetched, and come a little later
       const at = await page.locator('#result-title, #mark, #said, #meanings .first, #meanings details, #copy').evaluateAll(list => list.map(node => { const { top, bottom } = node.getBoundingClientRect(); return [node.id || node.className, Math.round(top), Math.round(bottom)]; }));
       assert.deepEqual(at.map(([id]) => id), ['result-title', 'mark', 'said', 'first', 'code', 'copy']);
       assert.ok(at.every(([id, top, bottom], i) => top >= (i ? at[i - 1][2] : 0) && (i > 3 ? bottom <= 640 + 280 : top <= 640 - 60 && (i === 3 || bottom <= 640))), `${lang}: ${JSON.stringify(at)}`);
