@@ -56,6 +56,6 @@ details.code .numbers-all { margin-top: 0.9rem; color: var(--grease); overflow-w
 .codes textarea { width: 100%; margin-top: 0.6rem; padding: 0.6rem; border: 1px solid var(--grease); background: var(--paper-raised); color: var(--ink); font: 0.875rem/1.5 var(--body); }
 
 @media print {
-  #look, .examples, .go, #all > :not(details[open]), #where, .codes textarea { display: none !important; }
+  #look, .examples, .go, .counter, #all > :not(details[open]), #where, .codes textarea { display: none !important; }
   details.code { break-inside: avoid; }
 }

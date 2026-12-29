@@ -65,6 +65,9 @@ export function plainWords(report, t) {
     light: light === undefined ? 'unknown' : light ? 'on' : 'off',
     count: count || none ? String(count) : '?',
     codes: [...stored, ...once, ...kept],
+    // For an inspection every unfinished one counts, that of the fuel vapor, too.
+    // A car that reports none of them has not finished any.
+    soon: Object.values(said(tests, 'readiness_monitors') ?? {}).some(state => state !== 'not_supported') ? (open.length > 1 ? about(t.soon_open, open) : open.length ? t.soon_one : t.soon_done) : t.soon_unknown,
     three: [
       { main: [light === undefined ? t.light_unknown : light ? t.light_on : t.light_off], more: [light === false && live(report, 'rpm') === 0 && t.light_test] },
       { main: [main, once.length && about(t.codes_once, once), kept.length && about(t.codes_stay, kept), notDone && about(t.tests_not_done, open)],

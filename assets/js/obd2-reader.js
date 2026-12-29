@@ -93,7 +93,7 @@ function cards(text, mark) {
 }
 /** Nothing of the car before may be left on the page. */
 function clear() {
-  for (const node of [...['report', 'copy-status', 'pass-status', 'result-car', 'moving', 'gap', 'fits', 'count', 'driving', 'verdict-text', 'sent', 'tell-sent', 'table-status', 'record-status', 'meanings'].map($), ...all('#said p')]) node.replaceChildren();
+  for (const node of [...['report', 'copy-status', 'pass-status', 'result-car', 'moving', 'gap', 'fits', 'count', 'driving', 'verdict-text', 'sent', 'tell-sent', 'table-status', 'record-status', 'meanings', 'soon-open'].map($), ...all('#said p')]) node.replaceChildren();
   $('copied').value = '';
   $('meanings').hidden = true;
   $('form').href = FORM;
@@ -126,6 +126,8 @@ function result(report, name, learn = '') {
   $('light').classList.toggle('unknown', said.light === 'unknown');
   $('count').textContent = said.count;
   all('#said p').forEach((node, i) => line(node, said.three[i]));
+  $('soon-open').textContent = said.soon;
+  $('soon').open = false;
   $('learn').hidden = !learn;
   $('learn').querySelector('span').textContent = learn;
   $('copy-see').open = false;

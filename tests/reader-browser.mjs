@@ -23,7 +23,7 @@ const texts = {
     steps: ['5つのうち1つ目：故障コード', '5つのうち2つ目：消しても残るコード', '5つのうち3つ目：コードが出たときの様子', '5つのうち4つ目：今の値', '5つのうち5つ目：車が自分でする検査'] },
 };
 // What stands below the statements for each practice car: a danger first, then a line for the code, which opens.
-const meanings = { catalyst: ['P0420'], cleared: ['P0420'], healthy: [], misfire: ['first', 'P0301'], evap: ['first', 'P0456'], diesel: ['P2463'], lean: ['first', 'P0171'], partial: ['P0128'] };
+const meanings = { catalyst: ['P0420'], cleared: ['P0420'], healthy: [], misfire: ['first', 'P0301'], evap: ['first', 'P0456'], diesel: ['first', 'P2463'], lean: ['first', 'P0171'], partial: ['P0128'] };
 const lights = { catalyst: true, cleared: false, healthy: false, misfire: true, evap: true, diesel: true, lean: true, partial: true };
 
 /** Reads a practice car whose connection breaks at a request, through the same function as the buttons. */
@@ -73,11 +73,11 @@ try {
       const card = page.locator('#meanings details');
       assert.deepEqual([await card.count(), await card.evaluate(node => node.open), await card.locator('.numbers').textContent()], [1, false, 'P0420']);
       await press(page, '#meanings summary');
-      assert.ok(await card.getByRole('heading').count() >= 5 && await card.locator('a').getAttribute('href') === new URL(address(lang)).pathname.replace('obd2-reader', 'trouble-codes'));
+      assert.ok(await card.getByRole('heading').count() >= 5 && await card.locator('a:not(.counter a)').getAttribute('href') === new URL(address(lang)).pathname.replace('obd2-reader', 'trouble-codes'));
       assert.ok(await fits(page));
       assert.deepEqual(await small(page), []);
       await page.emulateMedia({ media: 'print' });
-      assert.equal(await page.locator('#meanings').isVisible(), false, 'no advice to the owner on the paper for the workshop');
+      for (const id of ['#meanings', '#soon']) assert.equal(await page.locator(id).isVisible(), false, `${id}: no advice to the owner on the paper for the workshop`);
       await page.emulateMedia({ media: 'screen' });
       await press(page, '#meanings summary');
       assert.equal(await page.locator('#mark').textContent(), t.mark);
@@ -160,6 +160,8 @@ try {
         if (id === 'partial') assert.ok(await page.locator('#report td', { hasText: t.unread }).first().isVisible(), 'a value that was not read is not folded away');
         assert.equal(await page.locator('#gap').isVisible(), false);
         assert.deepEqual(await page.locator('#meanings').evaluate(node => [node.hidden, [...node.children].map(child => (child.open === false ? child.querySelector('.numbers').textContent : child.className))]), [!meanings[id].length, meanings[id]], `${id}: what its code means`);
+        // What an inspection accepts is there for every car, closed; the first line in it is about this car.
+        assert.deepEqual([await page.locator('#soon').isVisible(), await page.locator('#soon').evaluate(node => node.open), /unfinished|終わっていません/.test(await page.locator('#soon-open').textContent())], [true, false, id !== 'healthy'], `${id}: before an inspection`);
         assert.equal(await page.locator('#copy-status').textContent(), '');
         assert.equal((await page.locator('#copied').inputValue()).includes('P0420'), ['catalyst', 'cleared'].includes(id), id);
         assert.equal(page.url(), `${address(lang)}#${id}`, 'the address holds no code of the car');

@@ -94,7 +94,7 @@ test('the words of the explanations', () => {
     for (const [place, { ja, en }] of pairs(group)) {
       const at = `${group.id} ${place}`;
       assert.ok(ja.trim() && en?.trim(), at);
-      for (const [text, bad] of [[ja, /[¥￥]|\d円|法律|違法|義務|必ず|絶対|問題ありません|大丈夫|心配(?:ありません|いりません)|コードを消し|安心/], [en, /[$€£]|\blaw\b|\blegal|\balways\b|safe to drive|no problem|don't worry|\b(?:clear|erase|reset)\b[^.]*\bcode/i]]) assert.doesNotMatch(text, bad, at);
+      for (const [text, bad] of [[ja, /[¥￥]|[\d万千百]円|法律|違法|義務|必ず|絶対|問題ありません|大丈夫|心配(?:ありません|いりません)|コードを消し|安心/], [en, /[$€£]|\blaw\b|\blegal|\balways\b|safe to drive|no problem|don't worry|\b(?:clear|erase|reset)\b[^.]*\bcode/i]]) assert.doesNotMatch(text, bad, at);
       assert.doesNotMatch(en, /[\u3000-\u9fff\uff00-\uffef]|\b(?:bonnet|petrol|tyre|colour|centre)\b/, at);
       if (/^(?:stop|noticed|wait|hold|free)/.test(place)) { assert.match(ja, /。$/, at); assert.match(en, /[.?]$/, at); }
       // The page takes the last 。 of a question away, and leaves the one between two sentences.
@@ -121,13 +121,14 @@ test('danger first: it says to stop and to call, and never sends anybody to a wo
     assert.doesNotMatch(stop.en, /slowly|to the nearest/i, id);
     assert.match(stop.ja, /ロードサービス/, id);
     assert.match(stop.en, /road service/, id);
-    assert.doesNotMatch(stop.ja, /工場|販売店|運転して/, id);
-    assert.doesNotMatch(stop.en, /workshop|garage|dealer|(?<!not )\bdriv(?:e|ing) (?:it |the car )?(?:to|on|there)\b/i, id);
+    assert.doesNotMatch(stop.ja, /工場(?!に電話)|販売店|運転して/, id); // a timing chain: ask by phone before the engine turns
+    assert.doesNotMatch(stop.en, /(?<!ask a )workshop|garage|dealer|(?<!not |if you )\bdriv(?:e|ing) (?:it |the car )?(?:to|on|there)\b/i, id);
     assert.ok(rank <= 60, id);
   }
   // What can ruin the engine or stop the car in traffic comes before everything else.
   const first = groups.filter(({ rank }) => rank <= 12).map(({ id }) => id);
   for (const id of ['oil-pressure', 'overheating']) assert.ok(first.includes(id), id);
+  assert.deepEqual(groups.filter(({ rank }) => rank <= 20).sort((a, b) => a.rank - b.rank).map(({ id }) => id), ['oil-pressure', 'overheating', 'transmission-heat', 'cooling-fan', 'timing-chain', 'brake-switch', 'voltage'], 'whoever moves one of them changes this line, too');
 });
 
 test('both languages of the page have the same parts, and the words of the page that reads a car', () => {

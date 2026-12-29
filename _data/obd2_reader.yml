@@ -157,6 +157,17 @@ en:
   stays: The result stays in this tab until you close it or delete the result.
   mark: Practice data. This is not your car.
   mark_short: Practice
+  # Below the buttons, closed: which unfinished self-tests an inspection accepts. Numbers only with their official page. Never "you will pass".
+  soon: "Smog check soon?"
+  soon_lines:
+  - text: "With the check-engine light on, a car fails. In states that follow the rule of the EPA, model years 1996 to 2000 may have up to two unfinished self-tests, 2001 and newer up to one."
+    link: The rule (40 CFR 85.2222)
+    url: https://www.law.cornell.edu/cfr/text/40/85.2222
+  - text: "California has limits of its own. Gasoline, 1996 to 1999: any one may be unfinished; 2000 and newer: only the one of the evaporative system (EVAP). Diesel, 1998 to 2006: none; 2007 and newer: only those of the particulate filter and the NMHC catalyst. Stricter limits can come for some cars."
+    link: The table of its Bureau of Automotive Repair
+    url: https://www.bar.ca.gov/arsc/newsletters/newsletter/fall-2025/new-obd-readiness-monitor-regulations-explained
+  - text: "A new battery, a repair or cleared codes start all self-tests again. If the light is off, some days of normal driving, in the city and on the highway, usually finish them. Then read the car once more. Do not clear codes before the check."
+  soon_note: Each state has its own rules, and this page cannot tell you whether your car will pass.
   light_now: "The engine light is on: before the next drive, call your dealer or a workshop, and ask whether you may drive it there. If it flashes, or the engine shakes or is weak, do not drive, and call."
   meanings: What the code means
   meanings_more: What to do
@@ -295,6 +306,10 @@ en:
     why_stay: Perhaps the codes were cleared or the car was repaired a short time ago. Find out why.
     tests_open: The car has also not finished NUMBER of its own self-tests (see “Readiness monitors” below).
     tests_not_done: But the car has not finished NUMBER of its own self-tests.
+    soon_open: "This car has NUMBER unfinished self-tests. The report below names them under “Readiness monitors”."
+    soon_one: "This car has one unfinished self-test. The report below names it under “Readiness monitors”."
+    soon_done: All self-tests that this reading shows are finished.
+    soon_unknown: The self-tests of this car could not be read.
     tests_not_done_why: >-
       After a battery change, or after codes were cleared, that is normal. On a used car, ask whether codes were cleared, when and why. An
       emissions inspection (smog check) can turn such a car away. After some days of driving, read it again.
@@ -445,6 +460,17 @@ ja:
   stays: 結果は、このタブを閉じるか、消すまで残ります。
   mark: 練習用のデータです。あなたの車ではありません。
   mark_short: 練習用
+  # Below the buttons, closed: what counts at the inspection, as docs/ja/shaken-checklist.md has it. Never 「通ります」.
+  soon: 車検が近いとき
+  soon_lines:
+  - text: エンジン警告灯がついたままの車は、車検に通りません。
+    link: 車検の前に、自分で確かめられる所
+    url: /docs/ja/shaken-checklist.html
+  - text: 車検証の備考に「OBD検査対象」とある車は、決められた故障コードも調べられます。いつも点検に出している整備工場に、車検の数週間前に確かめてもらえるか、聞いてください。
+    link: OBD検査の対象かを確かめる
+    url: /docs/ja/shaken-checklist.html#obd検査対象の車だけ
+  - text: バッテリーの交換、修理、コードの消去のあとは、車が自分でする検査がやり直しになります。警告灯が消えていれば、ふだんの運転を数日続けるうちに、たいてい終わります。そのあと、もう一度読み取ってください。車検の前に、コードだけを消さないでください。
+  soon_note: このページでは、車検に通るかどうかは分かりません。
   light_now: エンジン警告灯がついています。次に乗る前に、販売店か整備工場に電話して、乗って行ってよいかを聞いてください。点滅する、エンジンがふるえる、力が出ないときは、運転しないで電話してください。
   meanings: コードの意味
   meanings_more: 何をすればいい？
@@ -560,6 +586,10 @@ ja:
     why_stay: 最近、コードを消したか、修理をしたのかもしれません。理由を確かめてください。
     tests_open: 車が自分でする検査も、NUMBER項目が終わっていません（下の「レディネスモニター」）。
     tests_not_done: ただし、車が自分でする検査が、NUMBER項目終わっていません。
+    soon_open: この車では、車が自分でする検査が、NUMBER項目終わっていません。下のレポートの「レディネスモニター」にあります。
+    soon_one: この車では、車が自分でする検査が、1項目終わっていません。下のレポートの「レディネスモニター」にあります。
+    soon_done: この読み取りに出た検査（レディネスモニター）は、すべて終わっています。
+    soon_unknown: この車では、車が自分でする検査の結果を読めませんでした。
     tests_not_done_why: >-
       バッテリー交換やコード消去のあとは、ふつうのことです。中古車なら、コードを消したのか、いつ、なぜかを聞いてください。車検のOBD検査でも見られる項目です。数日走ったあとで、もう一度読み取ってください。
     code_is: コードが示すのは、異常が見つかった検査の名前です。こわれた部品の名前ではありません。
