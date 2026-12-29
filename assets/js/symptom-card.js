@@ -9,7 +9,7 @@ const make = (tag, props = {}, ...inside) => { const node = Object.assign(docume
 const today = () => { const now = new Date(); return [now.getFullYear(), now.getMonth() + 1, now.getDate()].map(part => String(part).padStart(2, '0')).join('-'); };
 const say = text => { $('status').textContent = text; };
 
-function start({ makeCard, cardText }) {
+function start({ makeCard, cardText, codesIn }) {
   const recall = $('recall').querySelector('a'), lookups = recall.getAttribute('href'), checklist = $('for-ai').querySelector('a'), address = checklist.getAttribute('href');
   let day = '', card;
 
@@ -29,7 +29,9 @@ function start({ makeCard, cardText }) {
   function draw() {
     const { danger, title, lines, typed } = card;
     $('alarm').hidden = !danger;
-    $('ring').hidden = !card.ring;
+    const ring = $('ring'), here = $('ring-here');
+    ring.hidden = !card.ring;
+    if (Boolean(here.childElementCount) !== card.ring) here.replaceChildren(...(card.ring ? [make('p', { className: 'stop' }, ...ring.cloneNode(true).childNodes)] : [])); // read out when it comes, and not at each tap
     $('first').replaceChildren(...(danger ? texts(danger) : []));
     $('lines').replaceChildren(
       make('p', { className: 'made' }, ...texts(title)),
@@ -95,6 +97,12 @@ function start({ makeCard, cardText }) {
         }
       }
     } catch { /* storage is blocked, or an older page has written it */ }
+    // The page about trouble codes leads here with the codes behind the #. They go into their field, once.
+    const field = form.elements['own-light'], named = codesIn(location.hash.slice(1), { strict: true }), known = codesIn(field.value);
+    if (named.length) {
+      field.value = [field.value.trim(), ...named.filter(code => !known.includes(code))].filter(Boolean).join(' ');
+      history.replaceState(null, '', location.pathname + location.search);
+    }
     day = kept?.day || today();
     update();
     history.scrollRestoration = 'manual'; // the browser knows the place only on a page without the answers

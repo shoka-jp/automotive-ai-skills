@@ -39,6 +39,13 @@ those of the typed codes up. The page that reads a car takes them from here, too
 
   <section id="found" aria-labelledby="found-title" hidden>
     <h2 id="found-title" tabindex="-1"></h2>
+    {%- comment -%} A code alone does not say whether one may drive, and not every explanation has a danger. So these stand above each of them. {%- endcomment %}
+    <h3 id="drive">{{ t.drive }}</h3>
+    <ul aria-labelledby="drive">
+      {%- for one in t.light limit: 2 %}
+      <li><strong>{{ one.name }}</strong>{% if lang == 'en' %} {% endif %}{{ one.text }} <a href="{{ one.url | relative_url }}">{{ one.link }}&nbsp;→</a></li>
+      {%- endfor %}
+    </ul>
     <p class="small">{{ t.names_test }}</p>
     <div id="cards"></div>
     <p class="go"><button id="ai" class="btn" type="button">{{ t.ai }}</button> <span class="small">{{ t.ai_note }}</span></p>
@@ -107,7 +114,7 @@ those of the typed codes up. The page that reads a car takes them from here, too
     <h2 id="where-title">{{ t.where }}</h2>
     <ul>
       {%- for one in t.light %}
-      <li><strong>{{ one.name }}</strong>{% if lang == 'en' %} {% endif %}{{ one.text }}{% if forloop.index == 2 %} <a href="{{ whom | relative_url }}">{{ t.whom }}&nbsp;→</a>{% endif %}</li>
+      <li><strong>{{ one.name }}</strong>{% if lang == 'en' %} {% endif %}{{ one.text }}{% if one.url %} <a href="{{ one.url | relative_url }}">{{ one.link }}&nbsp;→</a>{% endif %}</li>
       {%- endfor %}
     </ul>
     <p>{{ t.where_text }} <a href="{{ '/tools/obd2-reader' | append: suffix | append: '.html' | relative_url }}">{{ t.where_link }}&nbsp;→</a></p>

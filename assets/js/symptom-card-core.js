@@ -5,6 +5,7 @@
  * mechanic asks once more about the first and not about the second. The tests are in tests/symptom-card.test.js.
  */
 import { codesIn } from './trouble-codes-core.js';
+export { codesIn }; // for the page, which gets codes in its address
 
 const ORDER = ['car', 'strange', 'since', 'often', 'when', 'light', 'work', 'ask'];
 const LANGS = ['ja', 'en'];

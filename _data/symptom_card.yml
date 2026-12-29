@@ -225,6 +225,7 @@ steps:
     - {id: total, ja: 作業の前に、合計の金額を教えてください。, en: Please tell me the total before you begin any work.}
     - {id: days, ja: 何日かかりますか。, en: 'How many days will it take?'}
     - {id: recall, ja: リコールも調べてください。, en: 'Please check for recalls, too.'}
+    - {id: warranty, ja: 保証が使えるか、調べてください。, en: Please check whether a warranty covers it.}
     - {id: paper, ja: 答えを紙に書いてください。, en: Please write your answers down.}
   own:
     name: {ja: ほかに聞きたいこと, en: Another question}
@@ -294,10 +295,12 @@ page:
       煙やにおいが今もあるときは、<strong>エンジンを切り、全員が車から離れます。火を近づけないでください。</strong>煙や火、燃料の漏れは<a href="tel:119">119番</a>です。
     card: あなたのカード
     empty: まだ何も押していません。今印刷すると、手書き用の用紙が出ます。
-    ring: 警告灯が消えないときは、次に乗る前に、販売店か整備工場に電話して、乗って行ってよいかを聞いてください。店が休みなら、車の保険などのロードサービスに電話します。見てもらうまで、遠出はしません。点滅する、エンジンがふるえる、力が出ないときは、運転しないで電話してください。
+    ring: 警告灯が消えないときは、次に乗る前に、販売店か整備工場に電話して、乗って行ってよいかを聞いてください。店が休みなら、車の保険などのロードサービスに電話してください。見てもらうまで、遠出はしないでください。点滅する、エンジンがふるえる、力が出ないときは、運転しないで電話してください。
     recall: この車のリコールも聞いてください：
     recalls: メーカーのリコール対象検索
+    ring_link: 電話する相手と、言う言葉
     by_phone: 電話で話すときも、レッカーの人に見せるときも、このカードを使えます。
+    by_phone_link: 電話で言うこと
     copy: コピー
     share: 共有
     print: 印刷
@@ -338,7 +341,9 @@ page:
     ring: 'A warning light stays on: before the next drive, call your dealer or a workshop, and ask whether you may drive it there. If they are closed, call a road service, such as that of your car insurance. No long trips until somebody has looked at it. If it flashes, or the engine shakes or is weak, do not drive, and call.'
     recall: 'Ask about the recalls of this car, too:'
     recalls: Recall lookups of the makers in Japan
-    by_phone: The card also helps on the phone, and you can show it to the tow truck driver.
+    ring_link: Whom to call, and what to say
+    by_phone: You can show the card to the tow truck driver. For the phone, there are sentences to read out.
+    by_phone_link: What to say on the phone
     copy: Copy
     share: Share
     print: Print

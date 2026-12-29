@@ -22,7 +22,7 @@ For a repair or the inspection (車検, *shaken*) in Japan: show the Japanese li
 5. **リコールや保証で無料にならないか、車台番号で調べて、結果を書いてください。**<br>*Rikōru ya hoshō de muryō ni naranai ka, shadai bangō de shirabete, kekka o kaite kudasai.*<br>Please check with the chassis number whether a recall or the warranty makes this free, and write down the result. Up to 5 years after its first registration, show the warranty booklet (メンテナンスノート, *mentenansu nōto*), too. You can check recalls yourself: [lookups of the makers](./recall-lookups.md).
 6. **この作業に保証はありますか。いつまで、何が対象か、書いてください。**<br>*Kono sagyō ni hoshō wa arimasu ka? Itsu made, nani ga taishō ka, kaite kudasai.*<br>Is the work guaranteed? Please write down for how long, and what it covers.
 
-- **To compare workshops,** get estimates for the same work before you order any. If the answer to number 1 is “not safe”, do not drive the car from one to the next.
+- **To compare workshops,** get estimates for the same work before you order any. If a [trouble code](../tools/trouble-codes.html) is the reason, do not ask for the same part: give the code and what you noticed, and let them look for the cause. Ask first what that costs. If the answer to number 1 is “not safe”, do not drive the car from one to the next.
 - **To ask an AI,** make a question with the [checklist](../tools/vehicle-brief.html?task=estimate). For Claude and others there is a [skill that goes through an estimate](../skills/repair-estimate-reviewer/). Before you send a photo, cover name, address, phone number, license plate and chassis number.
 
 ## When the work is done

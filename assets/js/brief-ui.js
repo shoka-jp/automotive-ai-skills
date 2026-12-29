@@ -224,10 +224,9 @@ function untilDone({ until }) {
 function danger({ stop, guide }) {
   $('danger').replaceChildren();
   if (!stop) return;
-  const box = fill('danger', stop.title, 'danger'), what = element('p', stop.signs + t(': ', '：')), now = element('p'), call = element('a', '119'), [before, after] = stop.now.split('119');
-  call.href = 'tel:119';
+  const box = fill('danger', stop.title, 'danger'), what = element('p', stop.signs + t(': ', '：')), now = element('p');
   what.append(element('strong', stop.call));
-  now.append(before, ...(after ? [call, after] : []));
+  now.append(...stop.now.split(/\b(119|911|112)\b/).map((part, i) => (i % 2 ? Object.assign(element('a', part), { href: `tel:${part}` }) : part)));
   box.append(what, now, ...(stop.others ? [element('p', stop.others)] : []), ...(guide ? [link(stop.whom + ' →', '../' + guide.path)] : []));
   $('danger').append(element('p', stop.ring, 'ring')); // below the box, which has to fit on the first screen
 }

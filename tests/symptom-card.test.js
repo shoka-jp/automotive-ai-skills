@@ -120,7 +120,7 @@ work: 最近の作業 = Recent work | 最近、車にした作業は = What was 
 work work: バッテリー交換 = New battery | ジャンプスタート = Jump start | 故障コード消去 = Trouble codes cleared | オイル交換 = Oil change | タイヤ交換 = Tires changed | 車検・点検 = Shaken or service | 事故の修理 = Repair after an accident | ほかの作業 = Something else | 症状はこの作業の後から = It began after this | 知る限り、なし = Nothing that I know of
 car: 車 = Car | どの車ですか = Which car is it?
 ask: 聞きたいこと = Questions | 工場に聞きたいことは = What do you want to know?
-ask ask: このまま運転しても安全ですか。 = Is it safe to drive as it is? | 作業の前に、合計の金額を教えてください。 = Please tell me the total before you begin any work. | 何日かかりますか。 = How many days will it take? | リコールも調べてください。 = Please check for recalls, too. | 答えを紙に書いてください。 = Please write your answers down.
+ask ask: このまま運転しても安全ですか。 = Is it safe to drive as it is? | 作業の前に、合計の金額を教えてください。 = Please tell me the total before you begin any work. | 何日かかりますか。 = How many days will it take? | リコールも調べてください。 = Please check for recalls, too. | 保証が使えるか、調べてください。 = Please check whether a warranty covers it. | 答えを紙に書いてください。 = Please write your answers down.
 card: 症状カード = Symptom card | DAY記入 = filled in on DAY | 工場までも運転しないで、電話してください。 = Do not drive, not even to the workshop. Call. | 分からない = not known | 故障コード = trouble code | 未記入 = not filled in | 警告灯がついている = A warning light is on | 「」の中は、本人が書いたままの言葉です。 = Words in 「」 are the owner’s own, as typed.
 together: タイヤ交換のあと = after a tire change | エンジンの警告灯とふるえ・加速の悪さ = the engine light with shaking or no power
 paper: ★に印をつけたら、工場までも運転しないで、電話してください。 = If you tick anything with a ★, do not drive, not even to the workshop. Call. | 分かるものに印をつけます。印のない質問は「未記入」です。「ない」という意味ではありません。 = Tick what you know. No tick means “not filled in”, not “no”. | 記入日 = Date | 車（メーカー、車種、年式、走行距離） = Car (maker, model, year, mileage)`;
@@ -470,7 +470,7 @@ test('a light that stays on is no danger by itself, but somebody has to call bef
   for (const text of ['the engine light is on and the car shakes', 'エンジン警告灯がついて、加速しない']) assert.match(makeCard(words, { typed: { strange: text } }).danger.en, /the engine light with shaking or no power/, text);
   // The same steps wherever a light that stays on is named, also for a night, a Sunday or the days around New Year, when no workshop answers.
   const others = ['_data/trouble_codes.yml', '_data/car_texts.yml', 'assets/js/brief-core.js'].map(read), reader = read('_data/obd2_reader.yml');
-  for (const [lang, first, last] of [['ja', '次に乗る前に、販売店か整備工場に電話して、乗って行ってよいかを聞いてください。店が休みなら、車の保険などのロードサービスに電話します。', '見てもらうまで、遠出はしません。'],
+  for (const [lang, first, last] of [['ja', '次に乗る前に、販売店か整備工場に電話して、乗って行ってよいかを聞いてください。店が休みなら、車の保険などのロードサービスに電話してください。', '見てもらうまで、遠出はしないでください。'],
     ['en', 'before the next drive, call your dealer or a workshop, and ask whether you may drive it there. If they are closed, call a road service, such as that of your car insurance.', 'No long trips until somebody has looked at it.']]) {
     for (const text of [words.page[lang].ring, reader, ...others]) assert.ok(text.includes(first), `${lang}: ${first}`);
     for (const text of [words.page[lang].ring, ...others]) assert.ok(text.includes(last), `${lang}: ${last}`);

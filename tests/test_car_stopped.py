@@ -25,6 +25,10 @@ def paragraph(text, start):
     return found[0]
 
 
+# The parts of the page, in their order.
+EXPRESSWAY, ROAD, RED, ORANGE, SMOKE, WHOM, PHONE, QUESTIONS, SNOW, BILL, TRIP, SOURCES = range(12)
+
+
 class ThePage(unittest.TestCase):
     texts = {lang: read(f'docs/car-stopped{LANGUAGES[lang]}.md') for lang in ('en', 'ja')}
     sections = {lang: [part.split('\n', 1) for part in text.split('\n## ')[1:]] for lang, text in texts.items()}
@@ -39,44 +43,60 @@ class ThePage(unittest.TestCase):
     def test_out_of_the_car_first_then_110_and_only_then_the_insurer(self):
         for lang, words in (('en', (('Hazard lights', 'shoulder'), ('Everybody out on the left and behind the guard rail', 'Do not wait in the car'), ('[110](tel:110)', '#9910', 'emergency phone', '[119](tel:119)'), ('insurer', 'JAF'))),
                             ('ja', (('ハザードランプ', '路肩'), ('全員、左側のドアから降りて、ガードレールの外に出ます', '車の中で待たないでください'), ('[110番](tel:110)', '#9910', '非常電話', '[119番](tel:119)'), ('保険会社', 'JAF')))):
-            self.assertEqual(len(self.steps[lang][0]), len(words))
-            for step, own in zip(self.steps[lang][0], words):
+            self.assertEqual(len(self.steps[lang][EXPRESSWAY]), len(words))
+            for step, own in zip(self.steps[lang][EXPRESSWAY], words):
                 for word in own:
                     self.assertIn(word, step)
             # When the whole road stands still in snow, this part would send people out into it.
-            self.assertRegex(self.points[lang][0][0], r'\(#(?:stuck-in-snow|雪で動けない)\)')
+            self.assertRegex(self.points[lang][EXPRESSWAY][0], r'\(#(?:stuck-in-snow|雪で動けない)\)')
 
     def test_whom_to_call_in_this_order(self):
         for lang, words in (('en', ('rental', 'insurance', 'JAF', 'maker')), ('ja', ('レンタカー', '自動車保険', 'JAF', 'メーカー'))):
-            for step, word in zip(self.steps[lang][3], words, strict=True):
+            for step, word in zip(self.steps[lang][WHOM], words, strict=True):
                 self.assertIn(word, step)
-            self.assertIn('(tel:0570008139)', self.steps[lang][3][2])
+            self.assertIn('(tel:0570008139)', self.steps[lang][WHOM][2])
         # An iPhone does not dial a link with this sign.
         for text in self.texts.values():
             self.assertNotRegex(text, r'tel:[^)]*(?:#|%23)')
 
     def test_the_four_questions_can_be_read_out_without_japanese(self):
-        japanese = [re.fullmatch(r'\*\*([^*]+。)\*\*', question)[1] for question in self.steps['ja'][4]]
+        japanese = [re.fullmatch(r'\*\*([^*]+。)\*\*', question)[1] for question in self.steps['ja'][QUESTIONS]]
         self.assertEqual(len(japanese), 4)
-        for question, own in zip(self.steps['en'][4], japanese, strict=True):
+        for question, own in zip(self.steps['en'][QUESTIONS], japanese, strict=True):
             original, letters, english = question.split('<br>')
             self.assertEqual(original, f'**{own}**')
             self.assertRegex(letters, r'^\*[A-Z].*[.?]\*$')
             self.assertNotRegex(letters + english, JAPANESE)
         for question, word in zip(japanese, ('出張、夜間や休日、作業', '最大で', '断ると', 'SMS')):
             self.assertIn(word, question)
-        # What the English page wants somebody to say has Latin letters, too.
+        # What the English page wants somebody to say has Latin letters, too. A sentence in which a name has to be filled in begins with a bracket.
         for sentence in re.findall(r'「[^」]+」(.*)', self.texts['en']):
-            self.assertRegex(sentence, r'^ \*[A-Z]')
+            self.assertRegex(sentence, r'^ \*[A-Z(]')
+
+    def test_a_light_what_to_do_and_what_to_say(self):
+        # The same sentences for the phone in both languages, and the same light sends nobody to a workshop on their own wheels.
+        said = {lang: [re.match(r'「([^」]+)」', point)[1] for point in self.points[lang][PHONE]] for lang in ('en', 'ja')}
+        self.assertEqual(said['en'], said['ja'])
+        self.assertEqual(len(said['ja']), 5)
+        for lang, stay, first, jaf in (('en', 'do not drive on, not even to a workshop', 'call before the next drive', 'advises against driving'),
+                                       ('ja', '工場までも運転しないで', '次に乗る前に電話します', '走らずに呼ぶよう案内しています')):
+            red, orange = self.sections[lang][RED][1], self.sections[lang][ORANGE][1]
+            self.assertIn(stay, self.steps[lang][RED][-1])
+            self.assertIn('READY', self.steps[lang][RED][0])
+            self.assertIn(first, orange)
+            self.assertIn(jaf, self.steps[lang][ORANGE][1])
+            self.assertIn('(tel:0570008139)', self.steps[lang][ORANGE][1])
+            self.assertNotRegex(orange, r'大丈夫|問題ありません|safe|no problem')
+            self.assertEqual(re.findall(r'「([^」]+)」', orange), ['オレンジ色のエンジンの警告灯が消えません。乗って行ってよいですか。', '乗ってよいか、見てもらえますか。'])
 
     def test_the_form_for_the_glove_box_has_room_for_a_pen(self):
         for lang in ('en', 'ja'):
-            self.assertEqual([bool(re.search('＿{8}$', point)) for point in self.points[lang][7]], [True, True, True, False])
+            self.assertEqual([bool(re.search('＿{8}$', point)) for point in self.points[lang][TRIP]], [True, True, True, False])
 
     def test_what_has_no_source_yet_says_so(self):
         for lang, words in (('en', 'Everything else has no source yet, such as railway crossings, smoke and fuel, how to say where you are, feeling ill, hybrids and electric cars, rental cars.'),
                             ('ja', 'このほかのこと（踏切、煙やガソリンのにおい、電話で伝える場所、体の具合が悪いとき、ハイブリッド車と電気自動車、レンタカーなど）には、まだ出典がありません。')):
-            self.assertIn(words, self.points[lang][8][-1])
+            self.assertIn(words, self.points[lang][SOURCES][-1])
 
     def test_what_the_page_leaves_out(self):
         body = {lang: text.split('\n## ')[1:-1] for lang, text in self.texts.items()}  # without the sources
@@ -206,13 +226,12 @@ class OneAnswer(unittest.TestCase):
         self.assertLess(template.index('{{ s.first }}'), template.index('{{ s.now }}'))
 
     def test_the_page_says_it_too_and_begins_the_calls_with_110_and_119(self):
-        for lang, start, words, before in (('en', '- **A red warning light stays on', ('any warning light flashes', 'engine off', 'not even to a workshop', 'brakes or steering'), 'On an expressway, first'),
-                                           ('ja', '- **赤い警告灯が消えない', ('警告灯が点滅する', 'エンジンを切り', '工場までも運転しないで', 'ブレーキやハンドル'), '高速道路では、先に')):
-            point = paragraph(ThePage.texts[lang], start)
+        for lang, words, before in (('en', ('any warning light flashes', 'switch the engine off', 'not even to a workshop', 'brakes or steering'), 'On an expressway, first'),
+                                    ('ja', ('警告灯が点滅する', 'エンジンを切り', '工場までも運転しないで', 'ブレーキやハンドル'), '高速道路では、先に')):
             for word in words:
-                self.assertIn(word, point)
+                self.assertIn(word, '\n'.join(ThePage.steps[lang][RED]))
             # The card and the skills lead to this heading, below the steps for the expressway and for smoke.
-            calls = ThePage.sections[lang][3][1].split('\n1. ')[0]
+            calls = ThePage.sections[lang][WHOM][1].split('\n1. ')[0]
             self.assertIn(before, calls)
             self.assertLess(0, calls.index('(tel:110)'))
             self.assertLess(calls.index('(tel:110)'), calls.index('(tel:119)'))

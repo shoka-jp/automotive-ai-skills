@@ -140,18 +140,25 @@ test('both languages of the page have the same parts, and the words of the page 
     assert.equal(t.names_test, reader[lang].script.code_is);
     const [signs] = t.stop.match(lang === 'en' ? /a warning light.+steering/ : /^.+異常/);
     for (const question of [t.question, reader[lang].script.question]) assert.ok(question.includes(signs), `${lang}: the question for an AI has the same signs`);
-    // Before anybody pays: a recall, the maker's warranty, the counter and the estimate, in this order.
-    assert.equal(t.steps.length, 4);
-    assert.match(t.steps[1].text, lang === 'en' ? /8 years or 80,000 miles, whichever comes first.*5 years or 100,000 km, some models differ.*warranty booklet, and ask a dealer/ : /5年、走行10万kmまでです（車種で違います）。保証書.*販売店に聞きます/);
-    assert.match(t.steps[1].url, /^https:\/\/(?:www\.epa\.gov|toyota\.jp)\//, 'the source, not a page of ours');
+    // Before anybody pays: who has sold the car, a recall, the maker's warranty, the counter and the estimate, in this order.
+    assert.equal(t.steps.length, 5);
+    assert.match(t.steps[0].text, lang === 'en' ? /^Bought it used .*Call the seller before you order a repair/ : /^買ったばかりの中古車なら、修理を頼む前に、買った店に電話してください。/);
+    assert.match(t.steps[2].text, lang === 'en' ? /8 years or 80,000 miles, whichever comes first.*5 years or 100,000 km, some models differ.*transferred first.*warranty booklet, and ask a dealer/ : /5年、走行10万kmまでです（車種で違います）。.*保証継承.*保証書.*販売店に聞いてください/);
+    assert.match(t.steps[2].url, /^https:\/\/(?:www\.epa\.gov|toyota\.jp)\//, 'the source, not a page of ours');
     assert.equal(questionFor(['P0171', 'P0300'], t.question, ', ').match(/P0171, P0300/g).length, 1);
     assert.doesNotMatch(questionFor(['P0171'], t.question, ', '), /CODES/);
   }
-  // The orange light without a code: call before the next drive; with anything worse, no drive at all.
+  // A code does not say whether one may drive. So the first two lines of this list stand above every explanation, too: anything worse than the orange
+  // light alone, and no drive at all; the light alone, and a call before the next drive. No explanation is milder, such as with “shakes hard”.
+  assert.match(include, /<h3 id="drive">[^]*?for one in t\.light limit: 2[^]*?<div id="cards">/);
+  for (const { id, stop } of groups.filter(({ stop }) => stop)) assert.doesNotMatch(stop.ja + stop.en, /激しく|shakes hard/, id);
   for (const [lang, call, stay] of [['ja', /電話して、乗って行ってよいかを聞いて/, /工場までも運転しないで、ロードサービスを呼んで/], ['en', /call your dealer or a workshop, and ask whether you may drive it there/, /do not drive, not even to the workshop\. Call the road service/]]) {
     const { light } = page[lang];
-    assert.match(light[0].text, call);
-    assert.match(light[1].text, stay);
+    assert.match(light[0].text, stay);
+    assert.match(light[1].text, call);
+    assert.deepEqual(light.map(({ url }) => url?.split('#')[0].replace('.ja', '')), ['/docs/car-stopped.html', '/docs/car-stopped.html', undefined, lang === 'ja' ? '/docs/ja/shaken-checklist.html' : '/tools/obd2-reader.html']);
+    // No light is no proof for an inspection either: the self-tests of the car.
+    assert.match(light[3].text, lang === 'ja' ? /自分でする検査が終わっていない/ : /has to finish its own self-tests/);
     assert.doesNotMatch(JSON.stringify(light), /大丈夫|問題ありません|you can drive|safe/);
   }
   assert.match(page.ja.about_text, /整備士の確認は受けていません/);

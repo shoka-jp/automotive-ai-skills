@@ -34,7 +34,7 @@ function show(codes) {
   }));
   $('found').hidden = !found.length;
   $('found-title').textContent = codes.join(t.comma);
-  for (const link of document.querySelectorAll('.doc-langs a')) link.hash = codes.join(','); // the Japanese page is the one for the counter
+  for (const link of document.querySelectorAll('.doc-langs a, #next a[href*="symptom-card"]')) link.hash = codes.join(','); // the Japanese page is the one for the counter, and the card has a field for the codes
   $('question').hidden = true;
   $('ai-said').textContent = '';
   $('said').textContent = !found.length ? '' : found.length === 1 ? t.shown_one : t.shown_many.replace('NUMBER', found.length);

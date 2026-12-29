@@ -306,7 +306,7 @@ export const messages = {
     dangers: 'Brakes or steering feel wrong, the engine stalls, smoke or a burning smell, a smell of fuel, overheating, flat or damaged tires, a noise or shaking after a tire change, a red warning light, a flashing light, the engine light with shaking or no power',
     'do-not-drive': 'Do not drive, not even to the workshop. Call.',
     'right-now': 'If there is smoke or a smell right now: engine off, everybody away from the car, no flames. Smoke, fire or leaking fuel: call ',
-    fire: '119 in Japan.', 'fire-abroad': 'the fire service.',
+    fire: '119 in Japan.', 'fire-anywhere': '119 in Japan, 911 in the US or Canada, 112 in Europe.', 'fire-abroad': 'the fire service.',
     ring: 'An orange or yellow light stays on: before the next drive, call your dealer or a workshop, and ask whether you may drive it there. If they are closed, call a road service, such as that of your car insurance. No long trips until somebody has looked at it.',
     whom: 'Whom to call in Japan, and what to ask', 'whom-abroad': 'Otherwise, call the road service of your car insurance first.',
     signs: 'Signs that can go with a recall of this car',
@@ -358,8 +358,8 @@ export const messages = {
     dangers: 'ブレーキやハンドルの異常、エンスト、煙・焦げたにおい、ガソリンのにおい、オーバーヒート、タイヤのパンク・傷み、タイヤ交換のあとの音・ふるえ、赤い警告灯、点滅する警告灯、エンジンの警告灯とふるえ・加速の悪さ',
     'do-not-drive': '工場までも運転しないで、電話してください。',
     'right-now': '煙やにおいが今もあるときは、エンジンを切り、全員が車から離れます。火を近づけないでください。煙や火、燃料の漏れは',
-    fire: '119番です。', 'fire-abroad': '消防に通報してください。',
-    ring: 'オレンジや黄色の警告灯が消えないとき：次に乗る前に、販売店か整備工場に電話して、乗って行ってよいかを聞いてください。店が休みなら、車の保険などのロードサービスに電話します。見てもらうまで、遠出はしません。',
+    fire: '119番です。', 'fire-anywhere': '119番です。', 'fire-abroad': '消防に通報してください。',
+    ring: 'オレンジや黄色の警告灯が消えないとき：次に乗る前に、販売店か整備工場に電話して、乗って行ってよいかを聞いてください。店が休みなら、車の保険などのロードサービスに電話してください。見てもらうまで、遠出はしないでください。',
     whom: '電話する順番と、聞くこと', 'whom-abroad': 'それ以外は、まず自動車保険のロードサービスに電話してください。',
     signs: 'この車のリコールなどで出ることがある症状',
     'signs-first': '上の「運転してはいけないとき」に当てはまれば、下の「今すること」より、そちらが優先です。運転しないでください。',
@@ -570,7 +570,7 @@ export function makeBrief(data, input, options = {}) {
   const official = abroad || (owner && result.profile) ? null : recallLists(result, input);
   const colon = ja ? '：' : ': ';
   // The page that says whom to call is for Japan. Elsewhere one sentence says it, below the one on smoke and fire: there the fire service comes first.
-  const stop = owner ? { title: say.danger, signs: say.dangers, call: say['do-not-drive'], now: say['right-now'] + say[abroad ? 'fire-abroad' : 'fire'], ring: say.ring, whom: guide ? say.whom : null, others: abroad ? say['whom-abroad'] : null } : null;
+  const stop = owner ? { title: say.danger, signs: say.dangers, call: say['do-not-drive'], now: say['right-now'] + say[abroad ? 'fire-abroad' : input.market === 'Japan' ? 'fire' : 'fire-anywhere'], ring: say.ring, whom: guide ? say.whom : null, others: abroad ? say['whom-abroad'] : null } : null;
   const signs = owner ? signsOf(data, result, selectedCode(result.profile, input), Number(input.year) || null, lang) : [];
   // Before anybody pays: ask a dealer, because only a recall is free. A sign is no proof, and no sign is no all-clear.
   const signWords = data.signs?.texts[lang];
