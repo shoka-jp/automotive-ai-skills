@@ -1139,7 +1139,8 @@ try {
     }
     // Whose car does not go on right now finds the way there, too.
     const now = await page.locator('main p > a[href*="car-stopped"], .hero .now a').all();
-    assert.equal(now.length, start ? 1 : 2, start);
+    assert.equal(now.length, start ? 2 : 3, start);
+    assert.ok(decodeURI(await now[0].getAttribute('href')).endsWith(start === 'README.ja.html' ? '#赤い警告灯' : '#a-red-warning-light'), `${start}: a red light first, straight to what to do`);
     for (const line of now) {
       const { y, height } = await line.boundingBox();
       assert.ok(y + height <= 844, `${start || 'index.html'}: ${await line.textContent()} ends at ${y + height} px, below the first phone screen`);

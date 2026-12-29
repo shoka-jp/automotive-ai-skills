@@ -4,7 +4,7 @@
 
 A warning light, a trouble code, an estimate, a used car: see what to check and what to ask before you pay. You also get a question to paste into ChatGPT, Claude or another AI. **Free, no account.**
 
-**Car broke down in Japan, or a red warning light?** [Whom to call](./docs/car-stopped.md)
+**A red warning light?** [What to do now](./docs/car-stopped.md#a-red-warning-light)<br>**Broke down in Japan?** [Whom to call](./docs/car-stopped.md)
 
 <div class="cta-row">
 <a class="btn btn-primary" href="https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html">Make a checklist&nbsp;→</a>

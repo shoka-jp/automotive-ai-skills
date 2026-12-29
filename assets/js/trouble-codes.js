@@ -3,7 +3,7 @@
  * and puts them back into the list for the next question. Nothing is sent. The codes stand behind the # of the address, which stays in the
  * browser, so that somebody can send the page to the family with the code in it.
  */
-const { codesIn, explain, fit, questionFor } = await import(`./trouble-codes-core.js${new URL(import.meta.url).search}`);
+const { codesIn, expand, explain, fit, questionFor } = await import(`./trouble-codes-core.js${new URL(import.meta.url).search}`);
 const $ = id => document.getElementById(id), t = JSON.parse($('words').textContent);
 const all = [...document.querySelectorAll('details.code')], groups = all.filter(({ dataset }) => dataset.codes).map(({ id, dataset }) => ({ id, codes: dataset.codes, rank: Number(dataset.rank) }));
 const field = $('code'), names = new Map(all.flatMap(card => [...card.querySelectorAll('.numbers, [data-each] strong')]).map(node => [node, node.textContent])), places = new Map(all.map((card, i) => [card, all[i + 1]])), hidden = all.filter(card => card.hidden);
@@ -36,6 +36,8 @@ function show(codes) {
   const urgent = $('cards').querySelector('.first');
   $('stop-first').replaceChildren(...(urgent ? [urgent.cloneNode(true)] : []));
   if (urgent) urgent.hidden = true;
+  // Some codes are by themselves a reason not to drive. Then nobody reads below it to ask whether they may drive to the workshop.
+  $('only-orange').hidden = found.some(({ id, codes: own }) => { const { halt } = $(id).dataset; return halt && own.some(code => expand(halt).includes(code)); });
   $('found').hidden = !found.length;
   const [only, ...others] = $('cards').children;
   $('found-title').textContent = codes.join(t.comma) + (only && !others.length ? t.colon + only.querySelector('summary strong').textContent : ''); // the answer first; the names of several stand on their cards

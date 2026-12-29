@@ -4,7 +4,7 @@
 
 警告灯、故障コード、見積もり、中古車。お金を払う前に、確かめることと聞くことが分かります。ChatGPTやClaudeに貼り付ける質問文も作れます。**無料・会員登録なし。**
 
-**車が動かない方・赤い警告灯がついた方：** [電話する順番](./docs/car-stopped.ja.md)
+**赤い警告灯がついた方：** [すぐすること](./docs/car-stopped.ja.md#赤い警告灯)<br>**車が動かない方：** [電話する順番](./docs/car-stopped.ja.md)
 
 <div class="cta-row">
 <a class="btn btn-primary" href="https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.ja.html">チェックリストを作る&nbsp;→</a>

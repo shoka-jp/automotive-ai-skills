@@ -106,6 +106,11 @@ try {
       await page.locator('#ai').tap();
       await page.locator('#question').waitFor({ state: 'visible' });
       assert.equal(await page.locator('#question').inputValue(), question);
+      // With a code that is by itself a reason not to drive, nobody reads to ask whether they may drive to the workshop; with its neighbor they do.
+      for (const [code, milder] of [['P0217', false], ['P0171', true], ['P0171 P0524', false], ['P0520', true]]) {
+        await look(page, code);
+        assert.equal(await page.locator('#only-orange').isVisible(), milder, code);
+      }
       // Codes that nobody can explain here say so, and no other card is left from before.
       await look(page, 'P1171');
       assert.deepEqual((await cards(page)).map(([code]) => code), ['P1171']);
