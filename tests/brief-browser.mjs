@@ -1139,8 +1139,9 @@ try {
     }
     // Whose car does not go on right now finds the way there, too.
     const now = await page.locator('main p > a[href*="car-stopped"], .hero .now a').all();
-    assert.equal(now.length, start ? 2 : 3, start);
-    assert.ok(decodeURI(await now[0].getAttribute('href')).endsWith(start === 'README.ja.html' ? '#赤い警告灯' : '#a-red-warning-light'), `${start}: a red light first, straight to what to do`);
+    assert.equal(now.length, 2, start);
+    // A red light first, straight to what to do. The landing page has both languages and no room for it; there the page behind it says it in its first line.
+    if (start) assert.ok(decodeURI(await now[0].getAttribute('href')).endsWith(start === 'README.ja.html' ? '#赤い警告灯' : '#a-red-warning-light'), start);
     for (const line of now) {
       const { y, height } = await line.boundingBox();
       assert.ok(y + height <= 844, `${start || 'index.html'}: ${await line.textContent()} ends at ${y + height} px, below the first phone screen`);
