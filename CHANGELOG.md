@@ -28,6 +28,7 @@ invalidates existing links or skill usage patterns.
 
 ### Changed
 
+- [Recall lookups](docs/recall-lookups.md) and the start page tell the owner of a car sold in the US to use the lookup of the US authority; the makers' lookups in Japan do not know such a car.
 - The start pages begin with the situation of the reader: a warning light, a trouble code, an estimate, a used car. “What brings you here?” / 「困りごとから選ぶ」 stands right below the first sentence and the buttons, and what this project is follows it. On a small phone the list was two screens down in English and one in Japanese. A new line tells readers outside Japan what works for cars everywhere, and the menu has “Trouble codes” in place of “Examples”, which the documents still list.
 - [Before you say yes to an estimate](docs/before-you-say-yes.md) / [日本語](docs/before-you-say-yes.ja.md): the fifth question asks for the warranty as well as for a recall, with sources for how long the makers cover the engine and the exhaust. The third one has a sentence for an estimate that rests on a trouble code: which test showed that this part is the cause?
 - The older page with sample data (`tools/obd2-preview.html`) is no longer offered to search engines. The page that reads a car has taken its place and still links to it for old browsers.
