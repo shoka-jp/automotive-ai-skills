@@ -70,6 +70,8 @@ try {
       const { x, y: top } = await page.locator('#connect').boundingBox();
       for (const wait of [0, 0, 700]) { await page.waitForTimeout(wait); await page.touchscreen.tap(x + 40, top + 20); }
       await shown(page, 'result');
+      await page.locator('#meanings details').waitFor({ timeout: 3000 }); // with a real car, too, not only after loading the page again
+      assert.equal(await page.locator('#meanings .numbers').textContent(), 'P0420');
       assert.equal(await page.evaluate(() => dialogs), 1);
       const { sent, opened, state } = await adapter(page);
       assert.deepEqual([opened, state], [near ? 1 : [38400, 38400], 'closed'], 'the speed, if it has one, then the car, and the adapter is free again');
@@ -327,6 +329,27 @@ try {
       await car(page, { way: 'near' });
       await press(page, '#connect');
       await shown(page, 'result');
+      await context.close();
+    }
+    { // Several codes: the urgent one first, one line for those that share an explanation, each danger once, and no address with a code in it.
+      const { context, page } = await visit(lang, { prepare: dialog }), asked = [], comma = lang === 'ja' ? '、' : ', ';
+      page.on('request', request => asked.push(request.url()));
+      await page.evaluate(async () => {
+        const obd = await import(document.getElementById('reader').dataset.code), { report } = await obd.readCar(new obd.MockTransport('catalyst'), { mock: true, progress: async () => {} });
+        const { simulated, ...own } = report, { data } = own.sections.read_dtcs;
+        for (const from of [data, ...(data.modules ?? [])]) if (from.stored_dtcs) from.stored_dtcs = ['P0420', 'P0456', 'P0171', 'P0174', 'P0441'];
+        sessionStorage.setItem('obd2-reader', JSON.stringify({ at: Date.now(), report: own, device: {}, version: 'x' }));
+      });
+      await page.goto(`${address(lang)}#my-result`);
+      await page.reload();
+      await page.locator('#meanings details').first().waitFor();
+      const shown = () => page.locator('#meanings').evaluate(node => [...node.children].map(child => child.querySelector('.numbers')?.textContent ?? child.className));
+      const several = await shown(), codes = several.filter(name => name !== 'first');
+      assert.deepEqual(codes, [`P0171${comma}P0174`, 'P0456', 'P0441', 'P0420'], 'the order of the ranks');
+      assert.equal(several[0], 'first', 'what stops the car stands above everything');
+      const dangers = await page.locator('#meanings > .first').allTextContents();
+      assert.equal(new Set(dangers).size, dangers.length, 'the same danger is not said twice');
+      assert.deepEqual(asked.filter(url => /[PCBU]\d{4}/i.test(url.replace(/\?v=[\da-f]+$/, ''))), []);
       await context.close();
     }
     { // Text at 200 %, both themes, and a keyboard.

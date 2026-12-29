@@ -24,6 +24,7 @@ start, prepare (before a real car is connected), reading (or checking), result, 
   <link rel="alternate" hreflang="ja" href="{{ page.langs.ja | absolute_url }}">
   <link rel="alternate" hreflang="x-default" href="{{ page.langs.en | absolute_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/trouble-codes.css' | relative_url }}{{ version }}">
   <link rel="stylesheet" href="{{ '/assets/css/obd2-reader.css' | relative_url }}{{ version }}">
   <link rel="icon" type="image/svg+xml" href="{{ '/assets/automotive-ai-skills-logo.svg' | relative_url }}">
   {%- comment -%} All files at once. Without these lines the browser finds the next ones only when it has read the ones before. {%- endcomment %}
@@ -164,6 +165,10 @@ start, prepare (before a real car is connected), reading (or checking), result, 
       <li><span class="sign" id="count" aria-hidden="true"></span><p></p></li>
       <li><span class="sign" aria-hidden="true">?</span><p></p></li>
     </ul>
+    {%- comment -%} One line for each explanation; it opens. The explanations come from the page about trouble codes, the note goes to the end of each. {%- endcomment %}
+    {%- capture meanings -%}{{ '/tools/trouble-codes' | append: suffix | append: '.html' | relative_url }}{%- endcapture %}
+    <div id="meanings" role="group" aria-label="{{ t.meanings }}" data-page="{{ meanings }}" data-more="{{ t.meanings_more }}" hidden></div>
+    <template id="meaning-note"><p class="small">{{ t.meanings_note }}{{ t.script.space }}<a href="{{ meanings }}">{{ t.meanings_all }}&nbsp;→</a></p></template>
     <div class="actions">
       <button id="copy" class="btn btn-primary" type="button" aria-describedby="copy-text">{{ t.copy }}</button>
       <p id="copy-text" class="small">{{ t.copy_text }}</p>

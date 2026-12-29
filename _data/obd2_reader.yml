@@ -23,8 +23,9 @@ en:
   own_start: Read my own car
   own_start_note: An experiment. Needs an adapter in the car.
   stop_first: >-
-    If a light is flashing, a red light stays on, or there is smoke, a smell of fuel, overheating, or something wrong with the brakes or the
-    steering, first stop where it is safe and switch the engine off.
+    If a warning light is flashing, a red light stays on, the engine stalls while driving or suddenly has no power, or there is smoke, a
+    smell of fuel, a smell of exhaust gas inside the car, overheating, or something wrong with the brakes or the steering, first stop where
+    it is safe and switch the engine off.
   whom_to_call: Whom to call in Japan, and what to ask
   own: To read your own car
   not_here: This browser cannot reach an adapter.
@@ -46,7 +47,7 @@ en:
     text: WiFi adapters. A page in a browser cannot reach them.
   question: "Before you connect: is any of this true right now?"
   signs:
-  - Smoke, a smell of fuel, or the engine overheats
+  - Smoke, a smell of fuel, a smell of exhaust gas inside the car, or the engine overheats
   - A warning light flashes, or a red one stays on after the engine has started
   - The brakes or the steering do not feel right
   - The car has stood in water up to its floor, even if it is dry now
@@ -156,6 +157,10 @@ en:
   stays: The result stays in this tab until you close it or delete the result.
   mark: Practice data. This is not your car.
   mark_short: Practice
+  meanings: What the code means
+  meanings_more: What to do
+  meanings_note: This is general knowledge about the code, not a result of this reading.
+  meanings_all: All codes explained here
   copy: Copy the text to ask an AI
   copy_text: It holds a question and the whole report. Paste it into ChatGPT, Claude or another AI app.
   copy_see: See the text that is copied
@@ -305,7 +310,7 @@ en:
     not_copied: This browser did not copy it. The text is selected below, so you can copy it yourself.
     question: |-
       Below is what was read from a car. Please answer briefly, in plain words and in this order:
-      1. Danger: anything that means I should stop the car now comes first. Ask me whether a light is flashing, a red light stays on, or there is smoke, a smell of fuel, overheating, or something wrong with the brakes or the steering.
+      1. Danger: anything that means I should stop the car now comes first. Ask me whether a warning light is flashing, a red light stays on, the engine stalls while driving or suddenly has no power, or there is smoke, a smell of fuel, a smell of exhaust gas inside the car, overheating, or something wrong with the brakes or the steering.
       2. Facts: only what this reading shows.
       3. Guesses: possible causes, apart from the facts and marked as guesses.
       4. What to check, in order: the cheapest check first, and no new part before the cause is confirmed.
@@ -320,7 +325,7 @@ ja:
   own_start: 自分の車で読み取る
   own_start_note: 実験中です。車に挿すアダプタが必要です。
   stop_first: >-
-    警告灯の点滅、消えない赤い警告灯、煙、ガソリンのにおい、オーバーヒート、ブレーキやハンドルの異常があるときは、先に安全な所に止めて、エンジンを切ってください。
+    警告灯の点滅、消えない赤い警告灯、走行中のエンスト、急なパワー不足、煙、ガソリンや軽油のにおい、車内の排気ガスのにおい、オーバーヒート、ブレーキやハンドルの異常があるときは、先に安全な所に止めて、エンジンを切ってください。
   whom_to_call: 電話する順番と、来てもらう前に聞くこと
   own: 自分の車で読み取るには
   not_here: このブラウザーは、アダプタにつながりません。
@@ -339,7 +344,7 @@ ja:
     text: WiFiのものです。ブラウザーのページからは、つなげません。
   question: つなぐ前に：今、当てはまるものはありますか
   signs:
-  - 煙、ガソリンのにおい、オーバーヒート
+  - 煙、ガソリンのにおい、車内の排気ガスのにおい、オーバーヒート
   - 点滅する警告灯、エンジンをかけても消えない赤い警告灯
   - ブレーキやハンドルの異常
   - 床まで水につかった（今は乾いていても）
@@ -434,6 +439,10 @@ ja:
   stays: 結果は、このタブを閉じるか、消すまで残ります。
   mark: 練習用のデータです。あなたの車ではありません。
   mark_short: 練習用
+  meanings: コードの意味
+  meanings_more: 何をすればいい？
+  meanings_note: コードについての一般的な説明です。この車を調べた結果ではありません。
+  meanings_all: 説明のあるコードをすべて見る
   copy: AIに聞く文章をコピー
   copy_text: 質問と、レポートの全文が入ります。ChatGPTやClaudeなどのAIアプリに貼り付けてください。
   copy_see: コピーされる文章を見る
@@ -560,7 +569,7 @@ ja:
     not_copied: このブラウザーではコピーできませんでした。下の文章を選んであるので、端末の操作でコピーしてください。
     question: |-
       車から読み取った結果が下にあります。専門用語をさけて、次の順に短く答えてください。
-      1. 危険：すぐに車を止めるべきことがあれば、最初に教えてください。警告灯の点滅、消えない赤い警告灯、煙、ガソリンのにおい、オーバーヒート、ブレーキやハンドルの異常がないか、私に確かめてください。
+      1. 危険：すぐに車を止めるべきことがあれば、最初に教えてください。警告灯の点滅、消えない赤い警告灯、走行中のエンスト、急なパワー不足、煙、ガソリンや軽油のにおい、車内の排気ガスのにおい、オーバーヒート、ブレーキやハンドルの異常がないか、私に確かめてください。
       2. 事実：この結果から確かに言えることだけ。
       3. 推測：考えられる原因。事実と分けて、推測だと書いてください。
       4. 確かめる順番：お金のかからない確認から。部品の交換は、原因を確かめてからにします。

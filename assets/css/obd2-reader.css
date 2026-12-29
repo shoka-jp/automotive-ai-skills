@@ -126,6 +126,15 @@
 .said li + li { border-top: 1px solid var(--rule); }
 .said p { align-self: center; margin: 0; font-size: 0.9375rem; line-height: 1.55; }
 .said strong { font-size: 1rem; }
+#meanings { margin-top: 0.7rem; }
+#meanings:not([hidden]) + template + .actions { margin-top: 0.7rem; }
+#meanings details.code { margin-top: 0.5rem; }
+#meanings summary { padding: 0.5rem 0.8rem; }
+#meanings .first { margin: 0; padding: 0.6rem 0.8rem; border-left: 4px solid var(--orange); background: var(--caution-b); color: var(--ink); font-size: 0.9375rem; line-height: 1.55; }
+#meanings details + .first { margin-top: 0.9rem; }
+#meanings .more { color: var(--blue); font-size: 0.875rem; font-weight: 600; text-decoration: underline 1px; text-underline-offset: 3px; white-space: nowrap; }
+#meanings [open] .more { display: none; }
+.doc.reader #meanings h3 { font-size: 1rem; }
 .actions { display: grid; justify-items: start; margin: 1.1rem 0 0; }
 .actions details { width: 100%; }
 .actions summary { width: fit-content; padding: 0.7rem 0; color: var(--blue); font-size: 0.875rem; cursor: pointer; }
@@ -175,7 +184,7 @@
 @media (max-width: 18em) { .said li, .cars button { grid-template-columns: minmax(0, 1fr); } .go .sign { display: none; } .doc.reader :is(th, td) { padding: 0.45rem 0.2rem; } .part { padding: 0 0.6rem; } .doc.reader #sent :is(th, td) { min-width: 0; } }
 @media (forced-colors: active) { .mark { background: none; } .lamp.lit svg { filter: none; } }
 @media print {
-  #reading, #now, #moving, #units, .actions, .reader .foot { display: none; }
+  #reading, #now, #moving, #units, #meanings, .actions, .reader .foot { display: none; }
   .address { display: block; font-size: 0.8rem; }
   .doc.reader h1 { margin: 0; padding: 0; border: 0; font-size: 1.1rem; }
   .reader section { margin-top: 0.6rem; }

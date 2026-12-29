@@ -62,6 +62,7 @@ export function plainWords(report, t) {
     light: light === undefined ? 'unknown' : light ? 'on' : 'off',
     // Nought only if every list of codes says so.
     count: count || (sure && whole('pending_dtcs') && !stay.is_error) ? String(count) : '?',
+    codes: [...stored, ...once, ...kept],
     three: [
       { main: [light === undefined ? t.light_unknown : light ? t.light_on : t.light_off], more: [light === false && live(report, 'rpm') === 0 && t.light_test] },
       { main: [main, once.length && about(t.codes_once, once), kept.length && about(t.codes_stay, kept)], more: cleared ? [t.why_stay, open.length && about(t.tests_open, open)] : [count && t.code_is] },

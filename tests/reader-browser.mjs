@@ -22,6 +22,8 @@ const texts = {
     simulated: '> **模擬データです。** 実車には接続しておらず、', unread: '読み取れず',
     steps: ['5つのうち1つ目：故障コード', '5つのうち2つ目：消しても残るコード', '5つのうち3つ目：コードが出たときの様子', '5つのうち4つ目：今の値', '5つのうち5つ目：車が自分でする検査'] },
 };
+// What stands below the statements for each practice car: a danger first, then a line for the code, which opens.
+const meanings = { catalyst: ['P0420'], cleared: ['P0420'], healthy: [], misfire: ['first', 'P0301'], evap: ['first', 'P0456'], diesel: ['P2463'], lean: ['first', 'P0171'], partial: ['P0128'] };
 const lights = { catalyst: true, cleared: false, healthy: false, misfire: true, evap: true, diesel: true, lean: true, partial: true };
 
 /** Reads a practice car whose connection breaks at a request, through the same function as the buttons. */
@@ -62,10 +64,22 @@ try {
       assert.deepEqual(await heard(page), t.steps, 'each part is announced once');
       assert.equal(await focused(page), 'result-title');
       await page.screenshot({ path: `browser-artifacts/reader-result-${lang}.png` });
-      // The mark comes first, then the three statements, then the button, all on the first screen of the result.
-      const at = await page.locator('#result-title, #mark, #said, #copy').evaluateAll(list => list.map(node => { const { top, bottom } = node.getBoundingClientRect(); return [node.id, top, bottom]; }));
-      assert.deepEqual(at.map(([id]) => id), ['result-title', 'mark', 'said', 'copy']);
-      assert.ok(at.every(([, top, bottom], i) => top >= (i ? at[i - 1][2] : 0) && bottom <= 640), JSON.stringify(at));
+      // The mark comes first, then the three statements, what the code means, and the button, all on the first screen of the result. The
+      // words of the button are still on it, and its edge may be a little below: that depends on the font.
+      const at = await page.locator('#result-title, #mark, #said, #meanings, #copy').evaluateAll(list => list.map(node => { const { top, bottom } = node.getBoundingClientRect(); return [node.id, top, bottom]; }));
+      assert.deepEqual(at.map(([id]) => id), ['result-title', 'mark', 'said', 'meanings', 'copy']);
+      assert.ok(at.every(([id, top, bottom], i) => top >= (i ? at[i - 1][2] : 0) && bottom <= (id === 'copy' ? 640 + 28 : 640)), JSON.stringify(at));
+      // The explanation opens, says that it is no result of this reading, and leads to all others. It is on no paper and in no text to pass on.
+      const card = page.locator('#meanings details');
+      assert.deepEqual([await card.count(), await card.evaluate(node => node.open), await card.locator('.numbers').textContent()], [1, false, 'P0420']);
+      await press(page, '#meanings summary');
+      assert.ok(await card.getByRole('heading').count() >= 5 && await card.locator('a').getAttribute('href') === new URL(address(lang)).pathname.replace('obd2-reader', 'trouble-codes'));
+      assert.ok(await fits(page));
+      assert.deepEqual(await small(page), []);
+      await page.emulateMedia({ media: 'print' });
+      assert.equal(await page.locator('#meanings').isVisible(), false, 'no advice to the owner on the paper for the workshop');
+      await page.emulateMedia({ media: 'screen' });
+      await press(page, '#meanings summary');
       assert.equal(await page.locator('#mark').textContent(), t.mark);
       assert.deepEqual(await small(page), []);
       for (const own of ['#now', '#moving', '#own-actions']) assert.equal(await page.locator(own).isVisible(), false, `${own} is for a real car`);
@@ -145,6 +159,7 @@ try {
         assert.ok(learn.length > 20 && await page.locator('#learn').isVisible() && (await page.locator('#learn').textContent()).endsWith(learn), `${id}: what this car shows`);
         if (id === 'partial') assert.ok(await page.locator('#report td', { hasText: t.unread }).first().isVisible(), 'a value that was not read is not folded away');
         assert.equal(await page.locator('#gap').isVisible(), false);
+        assert.deepEqual(await page.locator('#meanings').evaluate(node => [node.hidden, [...node.children].map(child => (child.open === false ? child.querySelector('.numbers').textContent : child.className))]), [!meanings[id].length, meanings[id]], `${id}: what its code means`);
         assert.equal(await page.locator('#copy-status').textContent(), '');
         assert.equal((await page.locator('#copied').inputValue()).includes('P0420'), ['catalyst', 'cleared'].includes(id), id);
         assert.equal(page.url(), `${address(lang)}#${id}`, 'the address holds no code of the car');
@@ -207,6 +222,15 @@ try {
       assert.equal(await page.locator('main a.button').first().getAttribute('href'), `/automotive-ai-skills/tools/obd2-reader${lang === 'ja' ? '.ja' : ''}.html`);
       await context.close();
     }
+    { // The page with the explanations does not come: the result is complete without them.
+      const { context, page, start } = await visit(lang, { prepare: page => page.route('**/tools/trouble-codes*', route => route.abort()) });
+      await ready(page);
+      await press(page, start);
+      await shown(page, 'result');
+      await page.waitForTimeout(300);
+      assert.deepEqual([await page.locator('#meanings').isVisible(), await page.locator('#trouble').isVisible(), await page.locator('#report details').count()], [false, false, 4]);
+      await context.close();
+    }
     for (const [file, late] of [['obd2-reader.js', true], ['readings.js', false], ['obd2-reader-core.js', false]]) { // A script does not come.
       const { context, page, start } = await visit(lang, { prepare: page => page.route(`**/${file}*`, route => route.abort()) });
       // When nothing of ours runs, the message comes after ten seconds.
@@ -254,6 +278,8 @@ try {
       await page.waitForFunction(() => document.activeElement.dataset.car === 'catalyst');
       await page.keyboard.press('Enter');
       await page.waitForFunction(() => document.activeElement.id === 'result-title');
+      await page.keyboard.press('Tab');
+      assert.ok(await page.evaluate(() => document.activeElement.matches('#meanings summary')), 'first what the code means');
       await page.keyboard.press('Tab');
       assert.equal(await focused(page), 'copy');
       await context.close();
