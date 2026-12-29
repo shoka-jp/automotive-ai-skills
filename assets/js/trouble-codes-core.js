@@ -1,6 +1,6 @@
 /**
- * Which explanation belongs to a trouble code. No page and no network, so tests/trouble-codes.test.js runs it in Node. The explanations are in
- * _data/trouble_codes.yml; the page (tools/trouble-codes*.html) has all of them, each with its codes in data-codes.
+ * Which explanation belongs to a trouble code. The explanations are in _data/trouble_codes.yml; the page (tools/trouble-codes*.html) has all of
+ * them, each with its codes in data-codes. Only the last two functions need a browser, so tests/trouble-codes.test.js runs the others in Node.
  */
 
 /** 'P0300-P0312 P0316' as a list. A range counts in ordinary numbers, so it never holds a code with a letter, such as P030A. */
@@ -56,3 +56,23 @@ export function explain(codes, groups) {
 
 /** The question for an AI, with the codes in it. What the owner knows about the car goes into the empty brackets. */
 export const questionFor = (codes, text, comma) => text.replaceAll('CODES', codes.join(comma)).trim() + '\n';
+
+/**
+ * Makes a card of the page (details.code) speak of these codes only: their numbers in its heading, and no line about another code of its group.
+ */
+export function fit(card, codes, comma) {
+  card.querySelector('.numbers').textContent = codes.join(comma);
+  for (const line of card.querySelectorAll('[data-each]')) line.hidden = !expand(line.dataset.each).some(code => codes.includes(code));
+  for (const list of card.querySelectorAll('.each')) list.hidden = !list.querySelector('[data-each]:not([hidden])');
+}
+
+/**
+ * The cards of the page at this address, by their names, for the page that reads a car. It asks for the whole page and says nothing else, so
+ * nobody can see from it which codes a car has.
+ */
+export async function cardsOf(address) {
+  const answer = await fetch(address);
+  if (!answer.ok) throw new Error(`${address}: ${answer.status}`);
+  const page = new DOMParser().parseFromString(await answer.text(), 'text/html');
+  return new Map([...page.querySelectorAll('details.code')].map(card => [card.id, card]));
+}

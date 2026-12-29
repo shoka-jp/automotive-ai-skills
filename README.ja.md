@@ -20,7 +20,8 @@
 ## 困りごとから選ぶ
 
 - [**車が動かない・赤い警告灯がついた**](./docs/car-stopped.ja.md)<br>先に安全な所に止めます。点滅する警告灯、煙、ブレーキの異常も同じです。電話する順番と、来てもらう前に聞くこと。
-- [**黄色い警告灯・変な音・いつもと違う**](https://shoka-jp.github.io/automotive-ai-skills/tools/symptom-card.ja.html)<br>分かるものを押すだけで、整備工場で見せるカードができます。
+- [**オレンジや黄色の警告灯・変な音・いつもと違う**](https://shoka-jp.github.io/automotive-ai-skills/tools/symptom-card.ja.html)<br>分かるものを押すだけで、整備工場で見せるカードができます。
+- [**故障コードを言われた（P0420など）**](https://shoka-jp.github.io/automotive-ai-skills/tools/trouble-codes.ja.html)<br>番号を入れると、車が気づいたこと、お金をかける前に見られる所、整備工場で聞くことが分かります。
 - [**故障コードを見てみたい**](https://shoka-jp.github.io/automotive-ai-skills/tools/obd2-reader.ja.html)<br>練習用の車なら、ブラウザーですぐに試せます。自分の車にはアダプタが必要で、iPhoneでは読めません（実験中）。
 - [**リコールの対象か調べたい**](./docs/recall-lookups.ja.md)<br>車台番号を、メーカーのページに入力します。
 - [**修理や車検の見積もりをもらった**](./docs/before-you-say-yes.ja.md)<br>「お願いします」と言う前に聞く、6つの質問。

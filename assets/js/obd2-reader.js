@@ -9,6 +9,8 @@ const $ = id => document.getElementById(id), all = selector => [...document.quer
 const reader = $('reader'), t = JSON.parse($('words').textContent), lang = document.documentElement.lang;
 const core = new URL('./obd2-reader-core.js', import.meta.url);
 core.search = new URL(import.meta.url).search; // from the same deployment as this file
+const codesCore = new URL('./trouble-codes-core.js', import.meta.url);
+codesCore.search = core.search;
 $('trouble').hidden = true; // the script is here, and this browser can run it
 $('trouble').classList.remove('late');
 $('reload').hidden = false;
@@ -91,8 +93,9 @@ function cards(text, mark) {
 }
 /** Nothing of the car before may be left on the page. */
 function clear() {
-  for (const node of [...['report', 'copy-status', 'pass-status', 'result-car', 'moving', 'gap', 'fits', 'count', 'driving', 'verdict-text', 'sent', 'tell-sent', 'table-status', 'record-status'].map($), ...all('#said p')]) node.replaceChildren();
+  for (const node of [...['report', 'copy-status', 'pass-status', 'result-car', 'moving', 'gap', 'fits', 'count', 'driving', 'verdict-text', 'sent', 'tell-sent', 'table-status', 'record-status', 'meanings'].map($), ...all('#said p')]) node.replaceChildren();
   $('copied').value = '';
+  $('meanings').hidden = true;
   $('form').href = FORM;
   $('tell-how').href = $('tell-nothing').href;
   checked = null;
@@ -131,6 +134,35 @@ function result(report, name, learn = '') {
   $('save').hidden = !$('share').hidden && matchMedia('(pointer: coarse)').matches;
   $('status').textContent = $('moving').textContent;
   show('result', 'result-title');
+  explainCodes(said.codes);
+}
+/**
+ * What the codes mean stands in a page of its own (tools/trouble-codes*.html), once for both. It is fetched while the car is being read. Without
+ * it the result is complete, too, so nothing is said when it does not come.
+ */
+let book;
+const openBook = () => (book ??= import(codesCore).then(async shared => ({ ...shared, cards: await shared.cardsOf($('meanings').dataset.page) }))
+  .catch(error => { console.error(error); book = undefined; }));
+/** Below the three sentences: one line for each code, which opens. A danger stands above its line, and once. Only on the screen, for the owner. */
+async function explainCodes(codes) {
+  const own = turn, place = $('meanings');
+  const { cards, explain, fit } = (codes.length && await openBook()) || {};
+  if (!cards || own !== turn) return;
+  const groups = [...cards.values()].filter(({ dataset }) => dataset.codes).map(({ id, dataset }) => ({ id, codes: dataset.codes, rank: Number(dataset.rank) }));
+  const dangers = new Set();
+  place.replaceChildren(...explain(codes, groups).flatMap(({ id, codes: these }) => {
+    const card = document.importNode(cards.get(id), true), danger = card.querySelector('.first');
+    card.removeAttribute('id'); // the practice cars have names like these
+    card.hidden = false;
+    fit(card, these, t.comma);
+    card.querySelector('summary').append(' ', make('span', { className: 'more' }, place.dataset.more));
+    card.append($('meaning-note').content.cloneNode(true));
+    danger?.remove();
+    if (!danger || dangers.has(danger.textContent)) return [card];
+    dangers.add(danger.textContent);
+    return [danger, card];
+  }));
+  place.hidden = false;
 }
 /** Everything of the result that holds a value with a unit: the speed of a car that moved, the report, and the texts to copy and to pass on. */
 function values() {
@@ -162,6 +194,7 @@ function begin(kind) {
   $('halt').hidden = kind === 'practice';
   names = kind === 'check' ? t.checks : t.parts;
   $('steps').replaceChildren(...Object.values(names).map(name => make('li', {}, name)));
+  if (kind !== 'check') openBook();
   tell('step', '');
   show('reading', 'reading-title');
   return turn;

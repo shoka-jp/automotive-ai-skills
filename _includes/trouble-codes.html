@@ -33,7 +33,7 @@ those of the typed codes up. The page that reads a car takes them from here, too
     <p id="hint" class="small">{{ t.hint }}</p>
     <p id="said" role="status"></p>
   </form>
-  <p class="examples">{{ t.try }}{% for one in words.examples %} <a href="#{{ one.group }}" data-code="{{ one.code }}">{{ one.code }}</a>{% endfor %}</p>
+  <p class="examples">{{ t.try }}{% for one in words.examples %} <a href="#{{ one.group }}" data-code="{{ one.code }}">{{ one.code }}</a>{% endfor %} <a class="only-light" href="#where">{{ t.only_light }}&nbsp;↓</a></p>
   {%- comment -%} Whoever looks for a code may have a light on right now. {%- endcomment %}
   <p class="stop">{{ t.stop }} <a href="{{ whom | relative_url }}">{{ t.whom }}&nbsp;→</a></p>
 
@@ -99,6 +99,11 @@ those of the typed codes up. The page that reads a car takes them from here, too
 
   <section id="where" aria-labelledby="where-title">
     <h2 id="where-title">{{ t.where }}</h2>
+    <ul>
+      {%- for one in t.light %}
+      <li><strong>{{ one.name }}</strong>{% if lang == 'en' %} {% endif %}{{ one.text }}{% if forloop.index == 2 %} <a href="{{ whom | relative_url }}">{{ t.whom }}&nbsp;→</a>{% endif %}</li>
+      {%- endfor %}
+    </ul>
     <p>{{ t.where_text }} <a href="{{ '/tools/obd2-reader' | append: suffix | append: '.html' | relative_url }}">{{ t.where_link }}&nbsp;→</a></p>
   </section>
   <section id="about" aria-labelledby="about-title">

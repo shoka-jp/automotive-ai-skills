@@ -1,0 +1,136 @@
+// What the page about trouble codes (tools/trouble-codes*.html) says, and which explanation a code gets. tests/trouble-codes-browser.mjs tests the page.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+import { codesIn, expand, explain, kindOf, questionFor } from '../assets/js/trouble-codes-core.js';
+
+const root = new URL('../', import.meta.url);
+const toJSON = 'import json, sys, yaml; print(json.dumps([yaml.safe_load(open(path, encoding="utf-8")) for path in sys.argv[1:]]))';
+const yaml = ['python3', 'python'].map(python => spawnSync(python, ['-c', toJSON, '_data/trouble_codes.yml', '_data/obd2_reader.yml'], { cwd: root, encoding: 'utf8', maxBuffer: 1e8 })).find(run => !run.error);
+assert.equal(yaml.status, 0, yaml.stderr);
+const [{ examples, page, groups }, reader] = JSON.parse(yaml.stdout), LANGS = ['ja', 'en'];
+/** Every { ja, en } of a group with its place. */
+const pairs = (value, place = '') => (value && typeof value === 'object'
+  ? typeof value.ja === 'string' ? [[place.trim(), value]] : Object.entries(value).flatMap(([key, inner]) => pairs(inner, `${place} ${key}`)) : []);
+const keys = value => (value && typeof value === 'object' ? Object.fromEntries(Object.entries(value).map(([key, inner]) => [key, keys(inner)])) : typeof value);
+
+test('people write a code in many ways', () => {
+  for (const [typed, codes] of [
+    ['P0171', ['P0171']], ['p0171', ['P0171']], ['Ｐ０１７１', ['P0171']], ['P 0171', ['P0171']], ['P-0171', ['P0171']], ['PO171', ['P0171']], ['P171', ['P0171']],
+    ['0171', ['P0171']], ['171', ['P0171']], ['420 430', ['P0420', 'P0430']], ['0171、0300', ['P0171', 'P0300']], ['P0171-00 P0300:16', ['P0171', 'P0300']],
+    ['P0171P0300', ['P0171', 'P0300']], ['P0171, P0300, P0171', ['P0171', 'P0300']], ['P20EE', ['P20EE']], ['P0A80 P0171', ['P0A80', 'P0171']], ['u0100 C1201 b1234', ['U0100', 'C1201', 'B1234']],
+    ['コードは P0420 と P0171、2019年式 走行 123456km', ['P0420', 'P0171']], ['P0420 Catalyst System Efficiency Below Threshold (Bank 1)', ['P0420']],
+    ['2019年', []], ['P9999', []], ['P01710', []], ['P0171B', []], ['xP0171', []], ['エンジン警告灯', []], ['', []], ['   ', []],
+  ]) assert.deepEqual(codesIn(typed), codes, typed);
+});
+
+test('a range counts in ordinary numbers', () => {
+  assert.deepEqual(expand('P0300-P0303 P0316'), ['P0300', 'P0301', 'P0302', 'P0303', 'P0316']);
+  assert.deepEqual(expand('P20EE U0100'), ['P20EE', 'U0100']);
+});
+
+test('several codes: the urgent one first, one explanation for codes that lead to the same steps', () => {
+  const found = typed => explain(codesIn(typed), groups).map(({ id, codes }) => `${id} ${codes.join(' ')}`);
+  assert.deepEqual(found('P0420 P0171 P0174 P0300'), ['misfire P0300', 'lean P0171 P0174', 'catalyst P0420']);
+  assert.deepEqual(found('P0456 P0217 P0420'), ['overheating P0217', 'evap-leak P0456', 'catalyst P0420']);
+  assert.deepEqual(found('P0300 P0562'), ['voltage P0562', 'misfire P0300'], 'a low voltage can bring up the others');
+  assert.deepEqual(found('P1234 C1201 P0171'), ['lean P0171', 'maker P1234', 'chassis C1201']);
+  assert.deepEqual(found(''), []);
+});
+
+test('a code without an explanation is never explained by guessing', () => {
+  for (const [code, kind] of [['P1171', 'maker'], ['P3000', 'maker'], ['P3400', 'unlisted'], ['P0999', 'unlisted'], ['C0035', 'chassis'], ['C1201', 'chassis'], ['B0001', 'body'], ['U0999', 'network'], ['U1000', 'maker']]) {
+    assert.equal(kindOf(code), kind, code);
+  }
+  for (const lang of LANGS) assert.deepEqual(Object.keys(page[lang].others), ['maker', 'unlisted', 'chassis', 'body', 'network']);
+});
+
+test('each group is complete, in both languages, and each code stands in one group', () => {
+  const seen = new Map(), ids = new Set(Object.keys(page.en.others));
+  for (const group of groups) {
+    const { id, codes, rank, only, each = {} } = group;
+    assert.match(id, /^[a-z][a-z0-9-]+$/);
+    assert.ok(!ids.has(id), `${id} stands there twice`);
+    ids.add(id);
+    assert.ok(Number.isInteger(rank) && rank > 0 && rank < 90, `${id}: rank`);
+    assert.ok([undefined, 'diesel', 'hybrid'].includes(only), `${id}: only`);
+    assert.deepEqual(Object.keys(group).filter(key => !['id', 'codes', 'rank', 'only', 'name', 'stop', 'noticed', 'each', 'free', 'causes', 'wait', 'ask', 'hold'].includes(key)), [], id);
+    for (const [name, least, most] of [['free', 1, 3], ['causes', 2, 6], ['ask', 1, 2]]) assert.ok(group[name].length >= least && group[name].length <= most, `${id}: ${group[name].length} × ${name}`);
+    for (const name of ['name', 'noticed', 'wait', 'hold']) assert.ok(group[name]?.ja && group[name]?.en, `${id}: ${name}`);
+    for (const code of expand(codes)) {
+      assert.match(code, /^[PU][0-3][\dA-F]{3}$/, id);
+      assert.notEqual(kindOf(code), 'maker', `${code} means something else on each make`);
+      assert.ok(!seen.has(code), `${code} stands in ${seen.get(code)} and ${id}`);
+      seen.set(code, id);
+    }
+    for (const some of Object.keys(each)) for (const code of expand(some)) assert.equal(seen.get(code), id, `${id}: each ${code}`);
+  }
+  for (const { code, group } of examples) assert.equal(seen.get(code), group);
+});
+
+test('the words of the explanations', () => {
+  for (const group of groups) {
+    for (const [place, { ja, en }] of pairs(group)) {
+      const at = `${group.id} ${place}`;
+      assert.ok(ja.trim() && en?.trim(), at);
+      for (const [text, bad] of [[ja, /[¥￥]|\d円|法律|違法|義務|必ず|絶対|問題ありません|大丈夫|心配(?:ありません|いりません)|コードを消し|安心/], [en, /[$€£]|\blaw\b|\blegal|\balways\b|safe to drive|no problem|don't worry|\b(?:clear|erase|reset)\b[^.]*\bcode/i]]) assert.doesNotMatch(text, bad, at);
+      assert.doesNotMatch(en, /[\u3000-\u9fff\uff00-\uffef]|\b(?:bonnet|petrol|tyre|colour|centre)\b/, at);
+      if (/^(?:stop|noticed|wait|hold|free)/.test(place)) { assert.match(ja, /。$/, at); assert.match(en, /[.?]$/, at); }
+      if (/^ask/.test(place)) { assert.match(ja, /か。$|か（.+）。$/, at); assert.match(en, /\?$/, at); }
+      if (/^(?:name|causes|each)/.test(place)) { assert.doesNotMatch(ja, /。$/, at); assert.doesNotMatch(en, /\.$/, at); }
+    }
+    // A card is one and a half screens of a phone. The page shows the first line of it on the result of a reading, so the name is short.
+    const length = pairs(group).reduce((sum, [, { ja }]) => sum + ja.length, 0);
+    assert.ok(length <= 620, `${group.id}: ${length} characters`);
+    assert.ok(group.name.ja.length <= 30 && group.name.en.length <= 60, `${group.id}: its name`);
+  }
+});
+
+test('danger first: it says to stop and to call, and never sends anybody to a workshop on their own wheels', () => {
+  for (const id of ['oil-pressure', 'overheating', 'voltage', 'misfire', 'rich', 'evap-leak']) assert.ok(groups.find(group => group.id === id).stop, id);
+  for (const { id, stop, rank } of groups.filter(group => group.stop)) {
+    assert.match(stop.ja, /ロードサービス|電話/, id);
+    assert.match(stop.en, /\bcall\b|\bby phone\b/, id);
+    assert.match(stop.ja, /止め|エンジンを切|エンジンをかけ|運転し/, id);
+    assert.match(stop.en, /\bstop\b|switch the engine off|do not (?:start|drive)/i, id);
+    assert.doesNotMatch(stop.ja, /ゆっくり|近くの(?:整備)?工場まで/, id);
+    assert.doesNotMatch(stop.en, /slowly|to the nearest/i, id);
+    assert.ok(rank <= 60, id);
+  }
+  // What can ruin the engine or stop the car in traffic comes before everything else.
+  const first = groups.filter(({ rank }) => rank <= 12).map(({ id }) => id);
+  for (const id of ['oil-pressure', 'overheating']) assert.ok(first.includes(id), id);
+});
+
+test('both languages of the page have the same parts, and the words of the page that reads a car', () => {
+  assert.deepEqual(keys(page.ja), keys(page.en));
+  for (const lang of LANGS) {
+    const t = page[lang];
+    assert.equal(t.stop, reader[lang].stop_first, 'the signs of danger are the same on both pages');
+    assert.equal(t.whom, reader[lang].whom_to_call);
+    assert.equal(t.names_test, reader[lang].script.code_is);
+    assert.equal(t.steps.length, 3);
+    assert.equal(questionFor(['P0171', 'P0300'], t.question, ', ').match(/P0171, P0300/g).length, 1);
+    assert.doesNotMatch(questionFor(['P0171'], t.question, ', '), /CODES/);
+  }
+  // The orange light without a code: call before the next drive; with anything worse, no drive at all.
+  for (const [lang, call, stay] of [['ja', /電話して、乗って行ってよいかを聞いて/, /工場までも運転しないで、ロードサービスを呼んで/], ['en', /call your dealer or a workshop, and ask whether you may drive it there/, /do not drive, not even to the workshop\. Call the road service/]]) {
+    const { light } = page[lang];
+    assert.match(light[0].text, call);
+    assert.match(light[1].text, stay);
+    assert.doesNotMatch(JSON.stringify(light), /大丈夫|問題ありません|you can drive|safe/);
+  }
+  assert.match(page.ja.about_text, /整備士の確認は受けていません/);
+  assert.match(page.en.about_text, /no mechanic has/);
+});
+
+test('the pages ask for nothing but the page with the explanations, and never say which code it is for', () => {
+  const plain = name => readFileSync(new URL(`assets/js/${name}`, root), 'utf8').replace(/\/\*[\s\S]*?\*\/|\/\/ .*$/gm, '');
+  const core = plain('trouble-codes-core.js'), asks = script => script.match(/fetch\(|XMLHttpRequest|sendBeacon|WebSocket|EventSource|localStorage|sessionStorage|cookie/g) ?? [];
+  assert.deepEqual(asks(core), ['fetch(']);
+  assert.match(core, /export async function cardsOf\(address\) \{\s+const answer = await fetch\(address\);/);
+  assert.deepEqual(asks(plain('trouble-codes.js')), []);
+  assert.doesNotMatch(plain('trouble-codes.js'), /innerHTML|outerHTML|insertAdjacentHTML|document\.write/);
+  assert.match(plain('obd2-reader.js'), /cardsOf\(\$\('meanings'\)\.dataset\.page\)/, 'the address in the page, without anything added');
+});

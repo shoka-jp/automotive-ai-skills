@@ -156,6 +156,10 @@ en:
   stays: The result stays in this tab until you close it or delete the result.
   mark: Practice data. This is not your car.
   mark_short: Practice
+  meanings: What the code means
+  meanings_more: What to do
+  meanings_note: This is general knowledge about the code, not a result of this reading.
+  meanings_all: All codes explained here
   copy: Copy the text to ask an AI
   copy_text: It holds a question and the whole report. Paste it into ChatGPT, Claude or another AI app.
   copy_see: See the text that is copied
@@ -434,6 +438,10 @@ ja:
   stays: 結果は、このタブを閉じるか、消すまで残ります。
   mark: 練習用のデータです。あなたの車ではありません。
   mark_short: 練習用
+  meanings: コードの意味
+  meanings_more: 何をすればいい？
+  meanings_note: コードについての一般的な説明です。この車を調べた結果ではありません。
+  meanings_all: 説明のあるコードをすべて見る
   copy: AIに聞く文章をコピー
   copy_text: 質問と、レポートの全文が入ります。ChatGPTやClaudeなどのAIアプリに貼り付けてください。
   copy_see: コピーされる文章を見る

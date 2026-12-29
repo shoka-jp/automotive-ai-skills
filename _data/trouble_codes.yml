@@ -30,15 +30,16 @@ examples:
 page:
   en:
     title: What does my car's trouble code mean?
-    lead: Type a code such as P0420. You see what the car noticed, what you can check before you spend money, and what to ask the workshop. Free, no account, and nothing is sent.
+    lead: What the car noticed, what to check before you spend money, and what to ask the workshop. Free, no account, nothing is sent.
     stop: >-
       If a light is flashing, a red light stays on, or there is smoke, a smell of fuel, overheating, or something wrong with the brakes or the
       steering, first stop where it is safe and switch the engine off.
     whom: Whom to call in Japan, and what to ask
     field: Trouble code
-    hint: "Several codes? Type them one after the other: P0171 P0300"
+    hint: "Several codes: P0171 P0300"
     look_up: Look it up
-    try: "Examples:"
+    try: "Try:"
+    only_light: No code, only the light
     names_test: A code names the test that failed, not the part that is broken.
     shown_one: 1 explanation is shown below.
     shown_many: NUMBER explanations are shown below, the most urgent first. One fault can bring up several codes.
@@ -73,8 +74,12 @@ page:
       Do not suggest clearing the code before the cause is found.
     list: The codes explained here
     list_note: Press a line to open it.
-    where: You do not know the code yet?
-    where_text: A workshop can read it. With an adapter, an Android phone or a computer can, too.
+    where: Only the light, and no code?
+    light:
+    - {name: "The orange (yellow) engine light stays on:", text: "before the next drive, call your dealer or a workshop, and ask whether you may drive it there. No long trips until somebody has looked at it."}
+    - {name: "It flashes, the engine shakes or is weak, or a red light is on, too:", text: "do not drive, not even to the workshop. Call the road service."}
+    - {name: "It has gone out again:", text: "have the car looked at all the same. The code is often still stored."}
+    where_text: A workshop can read the code. With an adapter, an Android phone or a computer can, too.
     where_link: Read the codes in your browser
     about: About these explanations
     about_text: >-
@@ -108,6 +113,7 @@ page:
     hint: いくつもあるときは、続けて入れます。例：P0171 P0300
     look_up: 調べる
     try: 例：
+    only_light: コードはなく、警告灯だけ
     names_test: コードが示すのは、異常が見つかった検査の名前です。こわれた部品の名前ではありません。
     shown_one: 下に1件の説明があります。
     shown_many: 下にNUMBER件の説明があります。急ぐものから順に並べました。1つの故障で、いくつもコードが出ることがあります。
@@ -142,8 +148,12 @@ page:
       原因が分かる前に、コードを消すことはすすめないでください。
     list: このページで説明しているコード
     list_note: 行を押すと開きます。
-    where: コードがまだ分からないとき
-    where_text: 整備工場で読めます。アダプタがあれば、Androidのスマートフォンやパソコンでも読めます。
+    where: コードは分からず、警告灯だけついているとき
+    light:
+    - {name: "オレンジ（黄色）のエンジンのマークがついたまま：", text: "次に乗る前に、販売店か整備工場に電話して、乗って行ってよいかを聞いてください。見てもらうまで、遠出はしません。"}
+    - {name: "点滅する、ふるえる、力が出ない、赤い警告灯もついている：", text: "工場までも運転しないで、ロードサービスを呼んでください。"}
+    - {name: "一度ついて、消えた：", text: "消えても、点検を受けてください。コードが残っていることがあります。"}
+    where_text: コードは整備工場で読めます。アダプタがあれば、Androidのスマートフォンやパソコンでも読めます。
     where_link: ブラウザーで故障コードを見る
     about: この説明について
     about_text: >-
@@ -275,6 +285,7 @@ groups:
     en: In a cylinder, where the fuel burns, it did not burn properly every time.
   each:
     P0300: {ja: "どのシリンダーか決まっていない、またはいくつもある", en: "not in one cylinder only, or not clear in which one"}
+    P0301-P0312: {ja: "最後の2けたが、シリンダーの番号（P0303なら3番）", en: "the last two digits are the number of the cylinder (P0303: number 3)"}
     P0313: {ja: "燃料が残り少ないときに起きた", en: "it happened with little fuel in the tank"}
     P0316: {ja: "エンジンをかけた直後に起きた", en: "it happened right after the start"}
   free:

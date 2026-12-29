@@ -3,7 +3,7 @@
  * and puts them back into the list for the next question. Nothing is sent. The codes stand behind the # of the address, which stays in the
  * browser, so that somebody can send the page to the family with the code in it.
  */
-const { codesIn, expand, explain, questionFor } = await import(`./trouble-codes-core.js${new URL(import.meta.url).search}`);
+const { codesIn, explain, fit, questionFor } = await import(`./trouble-codes-core.js${new URL(import.meta.url).search}`);
 const $ = id => document.getElementById(id), t = JSON.parse($('words').textContent);
 const all = [...document.querySelectorAll('details.code')], groups = all.filter(({ dataset }) => dataset.codes).map(({ id, dataset }) => ({ id, codes: dataset.codes, rank: Number(dataset.rank) }));
 const field = $('code'), names = new Map(all.map(card => [card, card.querySelector('.numbers').textContent])), places = new Map(all.map((card, i) => [card, all[i + 1]])), hidden = all.filter(card => card.hidden);
@@ -29,10 +29,7 @@ function show(codes) {
     const card = $(id);
     card.open = true;
     card.hidden = false;
-    card.querySelector('.numbers').textContent = own.join(t.comma);
-    for (const line of card.querySelectorAll('[data-each]')) line.hidden = !expand(line.dataset.each).some(code => own.includes(code));
-    const list = card.querySelector('.each');
-    if (list) list.hidden = !list.querySelector('[data-each]:not([hidden])');
+    fit(card, own, t.comma);
     return card;
   }));
   $('found').hidden = !found.length;
