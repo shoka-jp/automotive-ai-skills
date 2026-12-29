@@ -91,7 +91,7 @@ class ThePage(unittest.TestCase):
 
     def test_the_form_for_the_glove_box_has_room_for_a_pen(self):
         for lang in ('en', 'ja'):
-            self.assertEqual([bool(re.search('＿{8}$', point)) for point in self.points[lang][TRIP]], [True, True, True, False])
+            self.assertEqual([bool(re.search('＿{8}</span>$', point)) for point in self.points[lang][TRIP]], [True, True, True, False])
 
     def test_what_has_no_source_yet_says_so(self):
         for lang, words in (('en', 'Everything else has no source yet, such as railway crossings, smoke and fuel, how to say where you are, feeling ill, hybrids and electric cars, rental cars.'),

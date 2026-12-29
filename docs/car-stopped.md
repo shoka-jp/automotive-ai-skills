@@ -110,9 +110,9 @@ A case: a dead battery, an advert “from 1,980 yen”, a signed form with an em
 
 Print this page for the glove box, or copy these four lines into the notes of your phone. Keep them out of AI chats.
 
-- Phone number of the insurance's road service: ＿＿＿＿＿＿＿＿＿＿＿＿
-- Insurance contract number: ＿＿＿＿＿＿＿＿＿＿＿＿
-- License plate: ＿＿＿＿＿＿＿＿＿＿＿＿
+- Phone number of the insurance's road service: <span class="pen">＿＿＿＿＿＿＿＿＿＿＿＿</span>
+- Insurance contract number: <span class="pen">＿＿＿＿＿＿＿＿＿＿＿＿</span>
+- License plate: <span class="pen">＿＿＿＿＿＿＿＿＿＿＿＿</span>
 - Does it come when I am stuck in snow? (ask them): yes · no
 
 **In the car:** warning triangle and flare. In winter also a shovel, a blanket and warm clothes.

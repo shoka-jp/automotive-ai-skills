@@ -1412,6 +1412,12 @@ try {
       }
       await help.setViewportSize({ width: 360, height: 640 });
       await help.screenshot({ path: `browser-artifacts/car-stopped${suffix}-360.png` });
+      // For the glove box: both sides of one sheet, in letters for a dark car, and with the sentences for the phone.
+      await help.emulateMedia({ media: 'print' });
+      const margin = '10mm', paper = await help.pdf({ format: 'A4', margin: { top: margin, right: margin, bottom: margin, left: margin } });
+      assert.equal(paper.toString('latin1').match(/\/Type \/Page\b/g)?.length, 2, `car-stopped${suffix}: pages of paper`);
+      assert.ok(await help.locator('main li').first().evaluate(node => parseFloat(getComputedStyle(node).fontSize) * 0.75) >= 10, `car-stopped${suffix}: letters of 10 points`);
+      await help.emulateMedia({ media: 'screen' });
     }
   } finally { await roadside.close(); }
   // The questions to show at a counter: nothing sticks out on a small phone, and on paper each page is one sheet.
