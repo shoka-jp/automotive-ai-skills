@@ -57,6 +57,7 @@ page:
     causes: Usual causes
     wait: If you wait
     ask: What to ask the workshop
+    shared: "This explanation is for all of these codes:"
     ask_note: "If the answer is a number, also ask: “What should it be?”"
     hold: Do not pay for this yet
     only: {diesel: Diesel cars only, hybrid: Hybrid and electric cars only}
@@ -105,7 +106,8 @@ page:
         text: This code has the same meaning on every make, but this page has no explanation for it yet. That does not mean that it can wait. A workshop can look it up. Ask which test failed, and what they will measure before they change a part.
       chassis:
         name: Brakes, steering, suspension
-        text: Codes that begin with C are about brakes (ABS), steering, suspension or tire pressure. If a red light stays on, the brakes or the steering feel wrong, or a tire looks flat, do not drive, not even to the workshop. Otherwise, have a workshop look at it soon. While the yellow ABS light is on, the wheels can slide when you brake hard.
+        stop: If a red light stays on, the brakes or the steering feel wrong, or a tire looks flat, do not drive, not even to the workshop, and call the road service.
+        text: Codes that begin with C are about brakes (ABS), steering, suspension or tire pressure. Without such a sign, too, have a workshop look at it soon. While the yellow ABS light is on, the wheels can slide when you brake hard.
       body:
         name: Airbags, seat belts, doors, air conditioner
         text: Codes that begin with B can be about the airbags. While the airbag light is on, they may not work in a crash. Before you drive, ask a workshop or the dealer by phone. Do not touch the plugs under the seats yourself.
@@ -114,7 +116,7 @@ page:
         text: Most codes that begin with U say that one control unit did not hear another, or got wrong data from it. If there are other codes, those come first. A weak battery can be the reason, or a device left in the diagnostic socket (such as a radar detector). Ask the workshop to check the battery, the plugs and the ground wires before a control unit is changed.
   ja:
     title: 故障コードの意味を<wbr>調べる
-    lead: P0420のような番号を入れてください。車が何に気づいたのか、お金をかける前に見られる所、整備工場で聞くことが分かります。無料、登録なし。入れた番号は、どこにも送りません。
+    lead: 車が何に気づいたのか、お金をかける前に見られる所、工場で聞くことが分かります。無料、登録なし。番号はどこにも送りません。
     stop: >-
       警告灯の点滅、消えない赤い警告灯、走行中のエンスト、急なパワー不足、煙、ガソリンや軽油のにおい、車内の排気ガスのにおい、オーバーヒート、ブレーキやハンドルの異常があるときは、先に安全な所に止めて、エンジンを切ってください。
     whom: 電話する順番と、来てもらう前に聞くこと
@@ -136,6 +138,7 @@ page:
     causes: よくある原因
     wait: 放っておくと
     ask: 整備工場で聞くこと
+    shared: この説明は、次のコードに共通です：
     ask_note: 数字で答えてもらったら、「基準の値は、いくつですか」とも聞いてください。
     hold: まだお金をかけないもの
     only: {diesel: ディーゼル車だけ, hybrid: ハイブリッド車と電気自動車だけ}
@@ -182,7 +185,8 @@ page:
         text: どのメーカーでも意味は同じですが、このページには、まだ説明がありません。急がないという意味ではありません。整備工場で調べられます。どの検査で異常が出たのか、部品を換える前に何を測るのかを聞いてください。
       chassis:
         name: ブレーキ、ハンドル、足回り
-        text: Cで始まるコードは、ブレーキ（ABS）、ハンドル、足回り、タイヤの空気圧のものです。赤い警告灯が消えない、ブレーキやハンドルがおかしい、タイヤがつぶれているときは、整備工場へも運転して行かないでください。それ以外でも、早めに整備工場で見てもらってください。黄色いABSの警告灯がついている間は、急ブレーキでタイヤがすべりやすくなります。
+        stop: 赤い警告灯が消えない、ブレーキやハンドルがおかしい、タイヤがつぶれているときは、整備工場までも運転しないで、ロードサービスを呼んでください。
+        text: Cで始まるコードは、ブレーキ（ABS）、ハンドル、足回り、タイヤの空気圧のものです。それ以外でも、早めに整備工場で見てもらってください。黄色いABSの警告灯がついている間は、急ブレーキでタイヤがすべりやすくなります。
       body:
         name: エアバッグ、シートベルト、ドア、エアコン
         text: Bで始まるコードには、エアバッグのものがあります。エアバッグの警告灯がついている間は、ぶつかったときに開かないおそれがあります。運転する前に、整備工場か販売店に電話で相談してください。座席の下のコネクターには、自分で触らないでください。

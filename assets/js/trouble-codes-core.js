@@ -9,6 +9,7 @@ export function expand(codes) {
     const [first, last] = part.split('-');
     if (!last) return [first];
     const from = Number(first.slice(1)), to = Number(last.slice(1));
+    if (!(first[0] === last[0] && from <= to)) throw new Error(`${part} is no range`);
     return Array.from({ length: to - from + 1 }, (_, i) => first[0] + String(from + i).padStart(4, '0'));
   });
 }
@@ -20,15 +21,16 @@ export function expand(codes) {
  * is a car and B230F an engine.
  */
 export function codesIn(text, { strict = false } = {}) {
-  const plain = text.normalize('NFKC').toUpperCase(), found = [];
+  // P0171/0174: the letter stands only before the first one.
+  const plain = text.normalize('NFKC').toUpperCase().replace(/([PCBU])([\dO][\dA-FO]{3})((?:\/[\dO][\dA-FO]{3})+)(?![\dA-Z])/g, (_, letter, one, more) => letter + one + more.replaceAll('/', ` ${letter}`)), found = [];
   if (strict) return [...new Set([...plain.matchAll(/(?<![A-Z\d])(?:[PU][0-3][\dA-F]{3}|[CB][0-3]\d{3})(?![\dA-Z])/g)].map(([code]) => code))];
   const add = (letter, digits) => {
     const code = letter + digits.replaceAll('O', '0').padStart(4, '0');
-    if (/^[PCBU][0-3][\dA-F]{3}$/.test(code) && !found.includes(code)) found.push(code);
+    if (/\d/.test(digits) && /^[PCBU][0-3][\dA-F]{3}$/.test(code) && !found.includes(code)) found.push(code); // the word "code" has the shape, too
   };
-  for (const [, letter, digits] of plain.matchAll(/(?<![A-Z])([PCBU])[ -]?([\dO][\dA-FO]{2,3})(?![\dA-OQ-TV-Z])/g)) add(letter, digits);
+  for (const [, letter, digits, short] of plain.matchAll(/(?<![A-Z])(?:([PCBU])[ -]?([\dO][\dA-FO]{3})|P[ -]?([1-9][\dA-F]{2}))(?=[PCBU][\dO][\dA-FO]{3}|[^\dA-Z]|$)/g)) add(letter ?? 'P', digits ?? short);
   if (!found.length && /^[\s\dA-FO,、。・;:/-]+$/.test(plain)) {
-    for (const [digits] of plain.matchAll(/(?<![A-Z\d])[\dO][\dA-FO]{2,3}(?![\dA-Z])/g)) add('P', digits);
+    for (const [digits] of plain.matchAll(/(?<![A-Z\d])(?:[\dO][\dA-FO]{3}|[1-9][\dA-F]{2})(?![\dA-Z])/g)) add('P', digits);
   }
   return found;
 }
@@ -82,5 +84,7 @@ export async function cardsOf(address) {
   const answer = await fetch(address);
   if (!answer.ok) throw new Error(`${address}: ${answer.status}`);
   const page = new DOMParser().parseFromString(await answer.text(), 'text/html');
-  return new Map([...page.querySelectorAll('details.code')].map(card => [card.id, card]));
+  const cards = new Map([...page.querySelectorAll('details.code')].map(card => [card.id, card]));
+  if (!cards.size) throw new Error(`${address}: another page`); // of a WiFi that wants a sign-in
+  return cards;
 }
