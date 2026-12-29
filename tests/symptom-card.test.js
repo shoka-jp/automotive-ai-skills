@@ -410,8 +410,11 @@ test('whoever wants to ask an AI finds the field of the checklist and the button
 test('the question for an AI asks for danger first, and for no number of the car', () => {
   const points = LANGS.map(lang => words.page[lang].question.split('\n').filter(text => /^\d\. /.test(text)));
   assert.deepEqual(points.map(list => list.length), [4, 4]);
-  assert.match(points[LANGS.indexOf('ja')][0], /^1\. 危険：.*最初に.*点滅.*赤い警告灯.*煙.*ガソリンのにおい.*オーバーヒート.*ブレーキやハンドル/);
+  assert.match(points[LANGS.indexOf('ja')][0], /^1\. 危険：.*最初に.*点滅.*赤い警告灯.*煙.*ガソリンや軽油のにおい.*オーバーヒート.*ブレーキやハンドル/);
   assert.match(points[LANGS.indexOf('en')][0], /^1\. Danger: .*should not drive now.*flashing.*red light.*smoke.*smell of fuel.*overheating.*brakes or the steering/);
+  // The same signs of danger as in the questions of the pages about codes and for reading a car.
+  const codes = read('_data/trouble_codes.yml').replace(/\s+/g, ' ');
+  for (const [lang, signs] of [['ja', /警告灯の点滅.+?異常/], ['en', /a warning light is flashing.+?steering/]]) assert.ok(codes.includes(signs.exec(words.page[lang].question.replace(/\s+/g, ' '))[0]), lang);
   assert.match(words.page.ja.question, /車台番号は聞かないで/);
   assert.match(words.page.en.question, /Do not ask for the VIN or chassis number/);
 });

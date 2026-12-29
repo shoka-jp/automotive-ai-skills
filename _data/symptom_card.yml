@@ -306,7 +306,7 @@ page:
     ai_copied: 質問をつけてコピーしました。ChatGPTやClaudeなどのAIアプリに貼り付けてください。
     question: |-
       これは、私の車の症状のメモです。短く、やさしい言葉で、この順に答えてください。
-      1. 危険：いま運転してはいけないことがあれば、最初に。警告灯の点滅、消えない赤い警告灯、煙、ガソリンのにおい、オーバーヒート、ブレーキやハンドルの異常がないかを、私に聞いてください。
+      1. 危険：いま運転してはいけないことがあれば、最初に。警告灯の点滅、消えない赤い警告灯、走行中のエンスト、急なパワー不足、煙、ガソリンや軽油のにおい、車内の排気ガスのにおい、オーバーヒート、ブレーキやハンドルの異常がないかを、私に聞いてください。
       2. 考えられる原因を3つまで。推測だと書いてください。
       3. 自分で確かめられること：工具を使わず、止めた車でできることだけ。
       4. 整備工場への質問を2つ：原因が分かる数値か検査について。
@@ -347,7 +347,7 @@ page:
     ai_copied: Copied, with a question in front. Paste it into ChatGPT, Claude or another AI app.
     question: |-
       This is a note about a problem with my car. Please answer briefly, in plain words and in this order:
-      1. Danger: anything that means I should not drive now. Ask me whether a light is flashing, a red light stays on, or there is smoke, a smell of fuel, overheating, or something wrong with the brakes or the steering.
+      1. Danger: anything that means I should not drive now. Ask me whether a warning light is flashing, a red light stays on, the engine stalls while driving or suddenly has no power, or there is smoke, a smell of fuel, a smell of exhaust gas inside the car, overheating, or something wrong with the brakes or the steering.
       2. Up to three possible causes, marked as guesses.
       3. What I can check myself: only without tools and with the car parked.
       4. Two questions for the workshop: a value or a test that shows the cause.

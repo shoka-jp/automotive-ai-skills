@@ -77,7 +77,7 @@ try {
       assert.ok(await fits(page));
       assert.deepEqual(await small(page), []);
       await page.emulateMedia({ media: 'print' });
-      assert.equal(await page.locator('#meanings').isVisible(), false, 'no advice to the owner on the paper for the workshop');
+      for (const id of ['#meanings', '#soon']) assert.equal(await page.locator(id).isVisible(), false, `${id}: no advice to the owner on the paper for the workshop`);
       await page.emulateMedia({ media: 'screen' });
       await press(page, '#meanings summary');
       assert.equal(await page.locator('#mark').textContent(), t.mark);

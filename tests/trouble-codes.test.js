@@ -30,6 +30,9 @@ test('in a text about something else only a whole code counts', () => {
   for (const [text, codes] of [['P0171と言われた。', ['P0171']], ['Light on, p0420 and ｐ０３０１', ['P0420', 'P0301']], ['U0100/C1201', ['U0100', 'C1201']],
     ['C200 with a B230F, B4 and P 0420', []], ['B0100000, XP0171, GP5-1234567, 2015', []]]) assert.deepEqual(codesIn(text, { strict: true }), codes, text);
 });
+test('no script has a look-behind: Safari before 16.4 refuses the whole file, and with it the checklist', () => {
+  for (const name of ['brief-core', 'brief-ui', 'symptom-card-core', 'symptom-card', 'trouble-codes-core', 'trouble-codes', 'obd2-reader-core', 'obd2-reader']) assert.doesNotMatch(readFileSync(new URL(`assets/js/${name}.js`, root), 'utf8'), /\(\?<[!=]/, name);
+});
 test('a range counts in ordinary numbers', () => {
   assert.deepEqual(expand('P0300-P0303 P0316'), ['P0300', 'P0301', 'P0302', 'P0303', 'P0316']);
   assert.deepEqual(expand('P20EE U0100'), ['P20EE', 'U0100']);
@@ -125,6 +128,7 @@ test('danger first: it says to stop and to call, and never sends anybody to a wo
   // What can ruin the engine or stop the car in traffic comes before everything else.
   const first = groups.filter(({ rank }) => rank <= 12).map(({ id }) => id);
   for (const id of ['oil-pressure', 'overheating']) assert.ok(first.includes(id), id);
+  assert.deepEqual(groups.filter(({ rank }) => rank <= 20).sort((a, b) => a.rank - b.rank).map(({ id }) => id), ['oil-pressure', 'overheating', 'transmission-heat', 'cooling-fan', 'timing-chain', 'brake-switch', 'voltage'], 'whoever moves one of them changes this line, too');
 });
 
 test('both languages of the page have the same parts, and the words of the page that reads a car', () => {
