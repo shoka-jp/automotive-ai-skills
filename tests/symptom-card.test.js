@@ -121,7 +121,7 @@ work work: バッテリー交換 = New battery | ジャンプスタート = Jump
 car: 車 = Car | どの車ですか = Which car is it?
 ask: 聞きたいこと = Questions | 工場に聞きたいことは = What do you want to know?
 ask ask: このまま運転しても安全ですか。 = Is it safe to drive as it is? | 作業の前に、合計の金額を教えてください。 = Please tell me the total before you begin any work. | 何日かかりますか。 = How many days will it take? | リコールも調べてください。 = Please check for recalls, too. | 答えを紙に書いてください。 = Please write your answers down.
-card: 症状カード = Symptom card | DAY記入 = filled in on DAY | 工場までも運転しないで、電話してください。 = Do not drive, not even to the workshop. Call. | 分からない = not known | 未記入 = not filled in | 警告灯がついている = A warning light is on | 「」の中は、本人が書いたままの言葉です。 = Words in 「」 are the owner’s own, as typed.
+card: 症状カード = Symptom card | DAY記入 = filled in on DAY | 工場までも運転しないで、電話してください。 = Do not drive, not even to the workshop. Call. | 分からない = not known | 故障コード = trouble code | 未記入 = not filled in | 警告灯がついている = A warning light is on | 「」の中は、本人が書いたままの言葉です。 = Words in 「」 are the owner’s own, as typed.
 together: タイヤ交換のあと = after a tire change | エンジンの警告灯とふるえ・加速の悪さ = the engine light with shaking or no power
 paper: ★に印をつけたら、工場までも運転しないで、電話してください。 = If you tick anything with a ★, do not drive, not even to the workshop. Call. | 分かるものに印をつけます。印のない質問は「未記入」です。「ない」という意味ではありません。 = Tick what you know. No tick means “not filled in”, not “no”. | 記入日 = Date | 車（メーカー、車種、年式、走行距離） = Car (maker, model, year, mileage)`;
 test('each Japanese line says what its English one says', () => {
@@ -187,7 +187,7 @@ test('whoever writes it instead of tapping it is warned, too', () => {
     タイヤ: ['パンクした', 'タイヤの空気が抜ける', 'flat tire', 'the wheel is loose'],
   })) for (const text of texts) assert.equal(written(text), why, text);
   // Each word does it alone, and each pair of the two lists.
-  for (const { danger, words: one = [], both = [] } of parts.flatMap(part => part.options)) {
+  for (const { danger, words: one = [], both = [] } of [...parts.flatMap(part => part.options).filter(({ danger }) => danger), ...words.together]) {
     for (const text of [...one, ...(both.length ? both[0].flatMap(a => both[1].map(b => `${b} ${a}`)) : [])]) assert.ok(written(text)?.includes(danger.ja), text);
   }
   // The question at the end counts as well, and what was done to the car does not.
@@ -210,7 +210,7 @@ test('the words about a danger are those of the other pages', () => {
     for (const sentence of sentences) for (const own of [plain(words.page[lang].now), markdown(file)]) assert.ok(own.toLowerCase().includes(sentence.toLowerCase()), `${file}: ${sentence}`);
   }
   // The list of the OBD-II skill. When it grows, the card needs an answer for the new sign.
-  assert.match(read('skills/obd2-diagnostic-assistant/README.md'), /A flashing engine light, a red oil pressure light, overheating, smoke that does not come from the exhaust, a fuel smell, and loss of braking or steering mean "tow it"/);
+  assert.match(read('skills/obd2-diagnostic-assistant/README.md'), /A flashing engine light, an engine light together with an engine that shakes or is weak, a red oil pressure light, overheating, smoke that does not come from the exhaust, a fuel smell, and loss of braking or steering mean "tow it"/);
   // A light has the same words as on the pages of the cars, to which the line below the card leads.
   const lights = read('data/warning-lights.yaml');
   for (const id of ['battery', 'heat', 'engine']) for (const lang of LANGS) assert.ok(lights.includes(parts.find(part => part.id === 'light').options.find(option => option.id === id)[lang].replace(/^[A-Z]/, letter => letter.toLowerCase())), `${id}, ${lang}`);
@@ -392,6 +392,15 @@ test('whatever somebody types gets onto its own line of the card', () => {
   for (const [id, text] of Object.entries({ strange: '「a whine」', work: '「in May」', ask: '「how long?」', guess: '「belt」', car: '「Alto」（HA36S、82000km）' })) assert.equal(lines.find(line => line.id === id).text.ja, text);
 });
 
+test('a trouble code stands on the card as a workshop writes it, and leads to its explanation', () => {
+  const line = (typed, picked = {}) => { const card = makeCard(words, { typed, picked }); return [card.lines.find(({ id }) => id === 'light').text, card.codes, Boolean(card.typed)]; };
+  assert.deepEqual(line({ light: 'p0171 ｐ０３００' }, { light: ['engine'] }), [{ ja: 'オレンジや黄色のエンジン、故障コード P0171、P0300', en: 'Orange or yellow engine · trouble code P0171, P0300' }, ['P0171', 'P0300'], false]);
+  assert.deepEqual(line({ light: '0420' }), [{ ja: '故障コード P0420', en: 'trouble code P0420' }, ['P0420'], false]);
+  // Other words in this field stay the words of the owner. A code in another field gets its link, but no second place on the card.
+  assert.deepEqual(line({ light: 'EPB' }), [{ ja: '「EPB」', en: '「EPB」' }, [], true]);
+  assert.deepEqual(line({ strange: 'P0455と言われた', code: 'C200', km: '2015' }).slice(1), [['P0455'], true]);
+});
+
 test('whoever wants to ask an AI finds the field of the checklist and the button by their names', () => {
   for (const [lang, file, open, close] of [['ja', 'tools/vehicle-brief.ja.html', '「', '」'], ['en', 'tools/vehicle-brief.html', '“', '”']]) {
     const [, label] = /<label for="concern">([^<]+?) </.exec(read(file)), [, press] = /<button id="generate"[^>]*>([^<]+?) →</.exec(read(file));
@@ -451,7 +460,11 @@ test('every car of the list has the page to which the line below the card leads'
 test('a light that stays on is no danger by itself, but somebody has to call before the next drive', () => {
   const ring = (...ids) => makeCard(words, { picked: ids.reduce((all, id) => { const [part, option] = id.split(' '); (all[part] ||= []).push(option); return all; }, {}) }).ring;
   for (const on of [['light engine'], ['light yellow'], ['light engine', 'strange noise']]) assert.equal(ring(...on), true, on.join());
-  for (const off of [[], ['light none'], ['strange noise'], ['light engine', 'light battery'], ['light engine', 'strange shake']]) assert.equal(ring(...off), false, off.join()); // the last two: the warning says more
+  for (const off of [[], ['light none'], ['strange light', 'light none'], ['strange noise'], ['light engine', 'light battery'], ['light engine', 'strange shake']]) assert.equal(ring(...off), false, off.join()); // the last two: the warning says more
+  // Somebody has tapped only that a light is on, or writes of it.
+  assert.equal(ring('strange light'), true);
+  for (const text of ['check engine light is on', 'エンジンの警告灯がついた']) assert.equal(makeCard(words, { typed: { strange: text } }).ring, true, text);
+  for (const text of ['the engine light is on and the car shakes', 'エンジン警告灯がついて、加速しない']) assert.match(makeCard(words, { typed: { strange: text } }).danger.en, /the engine light with shaking or no power/, text);
   // The same steps wherever a light that stays on is named, also for a night, a Sunday or the days around New Year, when no workshop answers.
   const others = ['_data/trouble_codes.yml', '_data/car_texts.yml', 'assets/js/brief-core.js'].map(read), reader = read('_data/obd2_reader.yml');
   for (const [lang, first, last] of [['ja', '次に乗る前に、販売店か整備工場に電話して、乗って行ってよいかを聞いてください。店が休みなら、車の保険などのロードサービスに電話します。', '見てもらうまで、遠出はしません。'],

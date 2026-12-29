@@ -141,6 +141,7 @@ try {
       assert.equal((await card()).light, 'ついていない');
       await tap(page, 'light yellow');
       assert.equal((await card()).light, 'オレンジや黄色（ほか）');
+      assert.ok(await page.locator('#ring').isVisible(), 'below the card: call before the next drive');
       await tap(page, 'sound squeal', 'where left');
       assert.equal((await card()).strange, '音がする（キーキー・キュルキュル、左）、エンジンがかからない');
       await tap(page, 'strange noise');
@@ -345,6 +346,13 @@ try {
       assert.ok(text.startsWith('症状カード（') && text.includes('エンジンがかからない'));
       await page.locator('#share').tap();
       assert.deepEqual(await page.evaluate(() => window.shared), [{ text }]);
+      // A trouble code that somebody was told: it stands on the card, and a link below leads to what it means.
+      assert.equal(await page.locator('#code-means').isVisible(), false);
+      await page.fill('[name=own-light]', 'p0171');
+      const means = page.locator('#code-means a');
+      assert.deepEqual([await page.locator('#card .light dd').textContent().then(text => /故障コード P0171/.test(text)), await means.isVisible(), (await means.textContent()).includes('P0171'), new URL(await means.evaluate(link => link.href)).hash], [true, true, true, '#P0171']);
+      await page.fill('[name=own-light]', '');
+      assert.equal(await page.locator('#code-means').isVisible(), false);
       // For an AI the question stands in front of the same card, and the card on the screen stays as it is.
       const said = await page.locator('#status').textContent(), { question, ai_copied } = await page.locator('#words').evaluate((node, lang) => JSON.parse(node.textContent).page[lang], lang);
       await page.locator('#ai').tap();

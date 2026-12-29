@@ -97,6 +97,7 @@ comes into a place that it knows. {%- endcomment %}
     </div>
     <p id="ring" class="stop" hidden>{{ t.ring }}</p>
     <p id="recall">{{ t.recall }} <a href="{{ lookups | relative_url }}" data-cars="{{ '/cars/' | relative_url }}" data-suffix="{{ suffix }}.html" data-all="{{ t.recalls }}">{{ t.recalls }}</a></p>
+    <p id="code-means" hidden><a href="{{ '/tools/trouble-codes' | append: suffix | append: '.html' | relative_url }}" target="_blank" rel="noopener"></a></p>
     <p class="notes for-paper">{{ words.paper.notes.ja }}{% if lang == 'en' %} {{ words.paper.notes.en }}{% endif %}<i></i><i></i><i></i><i></i></p>
     <p id="by-phone" class="small">{{ t.by_phone }}</p>
     <p class="actions">

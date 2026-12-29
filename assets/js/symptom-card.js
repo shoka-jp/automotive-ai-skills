@@ -40,6 +40,10 @@ function start({ makeCard, cardText }) {
     recall.href = own ? `${recall.dataset.cars}${value}${recall.dataset.suffix}` : lookups;
     recall.textContent = own ? selectedOptions[0].dataset[lang] : recall.dataset.all;
     checklist.href = own ? `${address}&vehicle=${value}&market=Japan` : address;
+    const about = $('code-means'), [link] = about.children;
+    about.hidden = !card.codes.length;
+    link.hash = card.codes.join(',');
+    link.textContent = `${t.code_means.replace('CODES', card.codes.join(lang === 'ja' ? '、' : ', '))} →`;
     $('copied').value = cardWords();
   }
 

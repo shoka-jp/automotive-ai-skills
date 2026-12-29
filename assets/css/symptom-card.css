@@ -91,8 +91,8 @@ html { overflow-anchor: none; } /* the script keeps the tapped answer in its pla
 :root:lang(en) #card dl > div { padding: 0.1rem 0; }
 :root:lang(en) #card dt { line-height: 1.56; }
 :root:lang(en) #card .made { padding: 0.2rem 0.75rem; line-height: 1.4; }
-#recall { font-weight: 600; }
-#recall a { display: inline-block; padding: 0.6rem 0; }
+#recall, #code-means { font-weight: 600; }
+:is(#recall, #code-means) a { display: inline-block; padding: 0.6rem 0; }
 .actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(6rem, 100%), 1fr)); gap: 0.6rem; }
 .symptom .actions .btn { padding: 0.7rem 0.4rem; }
 #status { font-weight: 600; color: var(--ink); }
@@ -128,7 +128,7 @@ html:not(.js) :is(.jumps, #steps, #result) { display: none; }
 
 /* One sheet of A4: the card with room for notes, or, as long as nothing was tapped, the form. */
 @media print {
-  #danger, .jumps, #steps, #empty, #by-phone, .actions, #status, #see, .symptom :is(h1, h2, .lead, .stop, .small, .btn, .note, .foot):not(#paper-title) { display: none !important; }
+  #danger, .jumps, #steps, #empty, #by-phone, #code-means, .actions, #status, #see, .symptom :is(h1, h2, .lead, .stop, .small, .btn, .note, .foot):not(#paper-title) { display: none !important; }
   .js:not(.filled) #result, .js.blank #result, .js.filled:not(.blank) #paper { display: none; }
   .js.blank #paper, .js:not(.filled) #paper { display: block; animation: none; }
   .symptom :is(.address, .for-paper) { display: block; font-size: 0.75rem; }

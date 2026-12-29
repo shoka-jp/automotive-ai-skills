@@ -73,7 +73,7 @@ try {
       const card = page.locator('#meanings details');
       assert.deepEqual([await card.count(), await card.evaluate(node => node.open), await card.locator('.numbers').textContent()], [1, false, 'P0420']);
       await press(page, '#meanings summary');
-      assert.ok(await card.getByRole('heading').count() >= 5 && await card.locator('a').getAttribute('href') === new URL(address(lang)).pathname.replace('obd2-reader', 'trouble-codes'));
+      assert.ok(await card.getByRole('heading').count() >= 5 && await card.locator('a:not(.counter a)').getAttribute('href') === new URL(address(lang)).pathname.replace('obd2-reader', 'trouble-codes'));
       assert.ok(await fits(page));
       assert.deepEqual(await small(page), []);
       await page.emulateMedia({ media: 'print' });

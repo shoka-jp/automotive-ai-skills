@@ -72,7 +72,7 @@ en:
       a rental car, call the rental company first.
     call: "In Japan: call JAF, 0570-00-8139"
     tel: "0570008139"
-  danger_where: In the US and Canada, call 911. In most of Europe, call 112. The numbers on the buttons are for Japan.
+  danger_where: In the US and Canada, call 911. In most of Europe, call 112. Elsewhere, call the emergency number there. The numbers on the buttons are for Japan.
   danger_back: Back to the question
   steps: Four steps before you connect
   steps_fit: You need an adapter for “ELM327”, with a USB cable (on a computer) or with Bluetooth. WiFi ones do not work here.
@@ -166,7 +166,7 @@ en:
   - text: "California has limits of its own. Gasoline, 1996 to 1999: any one may be unfinished; 2000 and newer: only the one of the evaporative system (EVAP). Diesel, 1998 to 2006: none; 2007 and newer: only those of the particulate filter and the NMHC catalyst. Stricter limits can come for some cars."
     link: The table of its Bureau of Automotive Repair
     url: https://www.bar.ca.gov/arsc/newsletters/newsletter/fall-2025/new-obd-readiness-monitor-regulations-explained
-  - text: "A new battery, a repair or cleared codes start all self-tests again. If the light is off, drive as usual for some days, in the city and on the highway, and read the car once more. Do not clear codes before the check."
+  - text: "A new battery, a repair or cleared codes start all self-tests again. If the light is off, some days of normal driving, in the city and on the highway, usually finish them. Then read the car once more. Do not clear codes before the check."
   soon_note: Each state has its own rules, and this page cannot tell you whether your car will pass.
   light_now: "The engine light is on: before the next drive, call your dealer or a workshop, and ask whether you may drive it there. If they are closed, call a road service, such as that of your car insurance. If it flashes, or the engine shakes or is weak, do not drive, and call."
   meanings: What the code means
@@ -312,7 +312,7 @@ en:
     soon_unknown: The self-tests of this car could not be read.
     tests_not_done_why: >-
       After a battery change, or after codes were cleared, that is normal. On a used car, ask whether codes were cleared, when and why. An
-      emissions inspection (smog check) can turn such a car away. Drive as usual for some days, and read it again.
+      emissions inspection (smog check) can turn such a car away. After some days of driving, read it again.
     code_is: A code names the test that failed, not the part that is broken.
     no_proof: No code does not mean no fault.
     ask: If something feels wrong, ask a workshop, code or no code.
@@ -469,7 +469,7 @@ ja:
   - text: 車検証の備考に「OBD検査対象」とある車は、決められた故障コードも調べられます。いつも点検に出している整備工場に、車検の数週間前に確かめてもらえるか、聞いてください。
     link: OBD検査の対象かを確かめる
     url: /docs/ja/shaken-checklist.html#obd検査対象の車だけ
-  - text: バッテリーの交換、修理、コードの消去のあとは、車が自分でする検査がやり直しになります。警告灯が消えていれば、数日ふだんどおりに走ってから、もう一度読み取ってください。車検の前に、コードだけを消さないでください。
+  - text: バッテリーの交換、修理、コードの消去のあとは、車が自分でする検査がやり直しになります。警告灯が消えていれば、ふだんの運転を数日続けるうちに、たいてい終わります。そのあと、もう一度読み取ってください。車検の前に、コードだけを消さないでください。
   soon_note: このページでは、車検に通るかどうかは分かりません。
   light_now: エンジン警告灯がついています。次に乗る前に、販売店か整備工場に電話して、乗って行ってよいかを聞いてください。店が休みなら、車の保険などのロードサービスに電話します。点滅する、エンジンがふるえる、力が出ないときは、運転しないで電話してください。
   meanings: コードの意味
@@ -591,7 +591,7 @@ ja:
     soon_done: この車では、車が自分でする検査は、すべて終わっています。
     soon_unknown: この車では、車が自分でする検査の結果を読めませんでした。
     tests_not_done_why: >-
-      バッテリー交換やコード消去のあとは、ふつうのことです。中古車なら、コードを消したのか、いつ、なぜかを聞いてください。車検のOBD検査でも見られる項目です。数日ふだんどおりに走ってから、もう一度読み取ってください。
+      バッテリー交換やコード消去のあとは、ふつうのことです。中古車なら、コードを消したのか、いつ、なぜかを聞いてください。車検のOBD検査でも見られる項目です。数日走ったあとで、もう一度読み取ってください。
     code_is: コードが示すのは、異常が見つかった検査の名前です。こわれた部品の名前ではありません。
     no_proof: コードがなくても、故障がないとは言えません。
     ask: おかしいと感じたら、コードがなくても整備工場に相談してください。

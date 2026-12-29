@@ -19,6 +19,7 @@ invalidates existing links or skill usage patterns.
 - Page that reads a car: “Smog check soon?” / 「車検が近いとき」 below a result. It says how many self-tests of this car are not finished, which of them the EPA's rule and California accept, with the official pages, and what to do; in Japanese what counts at the 車検 and how to see whether a car gets the OBD inspection. It never says that a car will pass.
 - Checklist: a trouble code that somebody writes into the notes or the concern (such as P0171) gets a line with a link to its explanation, on the page, in the copied and saved texts and in the CLI.
 - Symptom card: a button copies the card with a question for an AI in front of it: danger first, up to three guesses, what one can check without tools, and two questions for the workshop. Until now this took a way through the checklist.
+- Symptom card: a field for a trouble code that somebody was told, for example at another workshop. It stands on the card as a workshop writes it (故障コード P0171), and a link below the card leads to what it means.
 
 ### Changed
 
@@ -29,7 +30,8 @@ invalidates existing links or skill usage patterns.
 
 ### Fixed
 
-- An orange or yellow warning light that stays on had no next step anywhere, and an engine that shakes or has no power drew no warning on the symptom card as long as the light was not red. Now the card, the checklist for the goal “Explain a symptom” and the pages of the cars say it: call before the next drive and ask whether the car may be driven to the workshop, no long trips until then, and the engine light together with shaking or no power means not to drive.
+- With a warning light on, the pages told an owner to call the dealer or a workshop and had no answer for a night, a Sunday or the days around New Year. The symptom card, the checklist, the pages of the cars, the page about trouble codes and the page that reads a car now name the road service of the car insurance for that case.
+- An orange or yellow warning light that stays on had no next step anywhere, and an engine that shakes or has no power drew no warning on the symptom card as long as the light was not red. Now the card, the checklist for the goal “Explain a symptom” and the pages of the cars say it: call before the next drive and ask whether the car may be driven to the workshop, no long trips until then, and the engine light together with shaking or no power means not to drive, also for somebody who writes it instead of tapping. The guide for a car that has stopped and three skills (OBD-II Diagnostic Assistant, Vehicle Troubleshooting, Service Intake Assistant; English, Japanese, Spanish) name this sign, too.
 - Page that reads a car: “no codes, light off” no longer looks like an all-clear while the car has not finished its own self-tests, for example after a battery change or after somebody has cleared the codes. The first lines say so, with what to ask when buying a used car, and the question for an AI asks what it means here. The practice car for this case is called “Codes cleared, or battery changed, a short time ago”. When the engine light was on in your own car, the first lines say to call before the next drive.
 - Page that reads a car, English: the buttons for an emergency led to the Japanese numbers 119 and 110 and did not say so on the button. 911 and 112 now stand above them, and each button begins with “In Japan”.
 - Checklist: the full model codes that begin with 7BA-, 7BF-, 3LA- or another newer prefix, as on the registration certificate, were refused although the car is in the list.

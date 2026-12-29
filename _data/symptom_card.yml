@@ -15,6 +15,7 @@
 #   color    of the light, as a small square on its button
 #   star     of a question: a sentence that stands only on paper
 #   ring     of a light that is no danger by itself: without one, the page says below the card to call before the next drive ("ring" in "page")
+#   typed    of such a light: the words that do the same for somebody who writes instead of tapping
 #   short, wide   three answers beside each other on a phone, or only one
 # The id of an answer is unique in its step.
 
@@ -47,7 +48,7 @@ steps:
     - {id: leak, ja: 液がもれる, en: Something leaks}
     - {id: air, ja: エアコンの不調, en: Air conditioner or heater}
     - {id: electric, ja: ライト・窓など, en: 'Headlights, windows etc.'}
-    - {id: light, ja: 警告灯がついている, en: A warning light is on}
+    - {id: light, ja: 警告灯がついている, en: A warning light is on, ring: true}
     - {id: tires, ja: タイヤのパンク・傷み, en: A flat or damaged tire, danger: {ja: タイヤ, en: tires},
        words: [パンク, バースト, タイヤの空気が抜, タイヤの空気が減, ナットがゆる, ナットが緩, flat tire, flat tyre, tire is flat, tyre is flat, puncture, blowout, loose wheel, wheel is loose, lug nut, wheel nut]}
   - id: sound
@@ -120,7 +121,7 @@ steps:
   - id: light
     options:
     - {id: none, ja: ついていない, en: None, alone: true}
-    - {id: engine, ja: オレンジや黄色のエンジン, en: Orange or yellow engine, color: yellow, ring: true}
+    - {id: engine, ja: オレンジや黄色のエンジン, en: Orange or yellow engine, color: yellow, ring: true, typed: [警告灯, 警告ランプ, エンジンランプ, エンジンのランプ, エンジンマーク, エンジンのマーク, チェックランプ, チェックエンジン, engine light, check engine, engine warning, engine symbol, warning light, warning lamp]}
     - {id: yellow, ja: オレンジや黄色（ほか）, en: Orange or yellow (another one), color: yellow, ring: true}
     - {id: battery, ja: 赤いバッテリー, en: Red battery, color: red, danger: {ja: 赤い警告灯, en: a red warning light}}
     - {id: heat, ja: 赤い温度計, en: Red thermometer, color: red, danger: {ja: 赤い警告灯, en: a red warning light}}
@@ -129,6 +130,11 @@ steps:
     - {id: red, ja: 赤（ほか・不明）, en: Red (another one or not sure), color: red, danger: {ja: 赤い警告灯, en: a red warning light},
        words: [赤い警告灯, 赤いランプ, 赤いマーク, 赤ランプ, 充電警告灯, 油圧警告灯, 水温警告灯, バッテリーランプ, バッテリーのランプ, バッテリー警告灯, オイルランプ, オイルのランプ, red warning, red lamp, red symbol, red light came, red light is on, red light on the dash, red light on my dash, battery light, battery warning, oil light, oil warning, oil pressure light]}
     - {id: flashes, ja: 点滅している, en: It flashes, danger: {ja: 点滅する警告灯, en: a flashing light}, words: [点滅, flashing, flashes, blinking, blinks]}
+  # Codes stand on the card as they are, in the form that a workshop knows. Below the card, a link leads to what they mean.
+  own:
+    name: {ja: 故障コードを言われていれば、その番号, en: 'Trouble code, if somebody has told you one'}
+    hint: {ja: 例：P0420, en: 'For example: P0420'}
+    length: 60
 
 - id: since
   name: {ja: いつから, en: Since when}
@@ -226,10 +232,12 @@ steps:
 
 # A danger only together: a noise or shaking that began after a tire change can be a loose wheel, and an engine light with an engine that shakes or is
 # weak can be a misfire, which a flashing light would show as well. "all" of these answers and "any" of those,
-# each as "question answer". On paper nobody adds up answers: there, "star" says it below the question.
+# each as "question answer", or what somebody writes ("both"). On paper nobody adds up answers: there, "star" says it below the question.
 together:
 - {all: [work tires, work after], any: [strange noise, strange shake], danger: {ja: タイヤ交換のあと, en: after a tire change}}
-- {all: [light engine], any: [strange shake, strange power], danger: {ja: エンジンの警告灯とふるえ・加速の悪さ, en: the engine light with shaking or no power}}
+- {all: [light engine], any: [strange shake, strange power], danger: {ja: エンジンの警告灯とふるえ・加速の悪さ, en: the engine light with shaking or no power},
+   both: [[エンジン警告灯, エンジンの警告灯, エンジンランプ, エンジンのランプ, エンジンマーク, エンジンのマーク, チェックランプ, チェックエンジン, engine light, check engine, engine warning, engine symbol],
+     [ふるえ, 震え, 振動, ガタガタ, ガクガク, ブルブル, 加速し, 加速が悪, 力が出, 力がな, パワーが, 進まない, shak, shudder, vibrat, judder, runs rough, running rough, no power, loses power, lost power, loss of power, losing power, is weak, sluggish, won't accelerate, poor acceleration]]}
 
 # The seventh question has a list of the cars with a page of their own (_data/cars.json) and four fields.
 car:
@@ -253,6 +261,7 @@ card:
   day: {ja: DAY記入, en: filled in on DAY}
   danger: {ja: 工場までも運転しないで、電話してください。, en: 'Do not drive, not even to the workshop. Call.'}
   unknown: {ja: 分からない, en: not known}
+  codes: {ja: 故障コード, en: trouble code}
   blank: {ja: 未記入, en: not filled in}
   light: {ja: 警告灯がついている, en: A warning light is on}
   typed: {ja: 「」の中は、本人が書いたままの言葉です。, en: 'Words in 「」 are the owner’s own, as typed.'}
@@ -304,6 +313,7 @@ page:
       足りないことは、推測しないで私に聞いてください。車台番号は聞かないでください。原因が確かめられるまで、部品の交換はすすめないでください。
     for_ai: リコールも確かめるなら、「コピー」を押し、チェックリストの上にある「気になっていること」に貼り付けて、「チェックリストを作る」を押してください。
     checklist: チェックリストを開く
+    code_means: CODESの意味と、整備工場で聞くこと
     copied: コピーしました。メッセージに貼り付けて、店や家族に送れます。
     not_copied: このブラウザーではコピーできませんでした。下の文章を選んであるので、端末の操作でコピーしてください。
     keep: このタブを閉じると、カードは消えます。残すには、スクリーンショットを撮るか、コピーか印刷をしてください。
@@ -344,6 +354,7 @@ page:
       If something is missing, ask me and do not guess. Do not ask for the VIN or chassis number, and suggest no new part before the cause is confirmed.
     for_ai: To check the recalls, too, press “Copy”, paste the card under “What needs checking?” above the checklist, and press “Make my checklist”.
     checklist: Open the checklist
+    code_means: What CODES means, and what to ask the workshop
     copied: Copied. You can paste it into a message to the workshop or to your family.
     not_copied: This browser did not copy it. The text is selected below, so you can copy it yourself.
     keep: The card is gone when you close this tab. To keep it, take a screenshot, copy it or print it.
