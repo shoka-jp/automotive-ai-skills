@@ -1,4 +1,5 @@
 """Offline tests for the page of each group of trouble codes (scripts/build_code_pages.py). npm test runs this file too (tests/code-pages.test.js)."""
+import re
 import sys
 import tempfile
 import unittest
@@ -39,6 +40,10 @@ class CodePages(unittest.TestCase):
                 self.assertTrue(page['title'].startswith(page['heading']), name)
                 self.assertIn(group['name'][lang], page['heading'])
                 self.assertIn(group['noticed'][lang], page['description'])
+                # A search engine shows the beginning. With a code that by itself forbids driving, it says so there, and invites nobody to look at the car.
+                never = re.match('With P[^.]+, do not drive, and call the road service[.] |P[^。]+のときは、運転しないで、ロードサービスを呼んでください。', page['description'])
+                self.assertEqual(bool(never), group.get('halt') == group['codes'], name)
+                self.assertNotEqual(bool(never), bool(re.search('look at for nothing|お金をかけずに見られる所', page['description'])), name)
         for field in ('title', 'description'):
             texts = [page[field] for page in pages.values()]
             self.assertEqual(len(texts), len(set(texts)), f'two pages with the same {field}')

@@ -14,9 +14,12 @@ WORDS = '_data/trouble_codes.yml'
 FOLDER = 'codes'
 SAYS = {
     'en': {'and': ', ', 'colon': ': ', 'space': ' ', 'title': '{heading}. May I drive, and what to ask', 'more': ' and others',
-           'description': '{numbers}: {noticed} When not to drive, what to look at for nothing, usual causes, and what to ask the workshop.'},
+           'description': '{numbers}: {noticed} When not to drive, what to look at for nothing, usual causes, and what to ask the workshop.',
+           # Every code of the group is by itself a reason not to drive. A search engine shows only the beginning, so that comes first.
+           'never': 'With {numbers}, do not drive, and call the road service. {noticed} Usual causes, and what to ask the workshop.'},
     'ja': {'and': '・', 'colon': '：', 'space': '', 'title': '{heading}。乗ってよいか、工場で聞くこと', 'more': 'など',
-           'description': '{numbers}。{noticed}運転してはいけないとき、お金をかけずに見られる所、よくある原因、整備工場で聞くことが分かります。'},
+           'description': '{numbers}。{noticed}運転してはいけないとき、お金をかけずに見られる所、よくある原因、整備工場で聞くことが分かります。',
+           'never': '{numbers}のときは、運転しないで、ロードサービスを呼んでください。{noticed}よくある原因と、整備工場で聞くことが分かります。'},
 }
 
 
@@ -46,7 +49,7 @@ def pages(groups):
             heading = f"{numbers}{say['colon']}{group['name'][lang]}"
             files[f"{FOLDER}/{group['id']}{suffix}.md"] = {
                 'layout': 'code', 'group': group['id'], 'heading': heading, 'title': say['title'].format(heading=heading),
-                'description': say['description'].format(numbers=numbers, noticed=group['noticed'][lang]), 'numbers': codes}
+                'description': say['never' if group.get('halt') == group['codes'] else 'description'].format(numbers=numbers, noticed=group['noticed'][lang]), 'numbers': codes}
     return {name: '\n'.join(['---', '# Made by scripts/build_brief_data.py. Do not edit.',
                              *(f'{key}: {json.dumps(value, ensure_ascii=False)}' for key, value in values.items()), '---', ''])
             for name, values in files.items()}
