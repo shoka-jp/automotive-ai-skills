@@ -105,11 +105,13 @@ start, prepare (before a real car is connected), reading (or checking), result, 
     </div>
     <div id="danger" class="note" hidden>
       <h3 id="danger-title" tabindex="-1">{{ t.danger }}</h3>
+      {%- comment -%} An English reader can be anywhere, so other countries come before the buttons for Japan. {%- endcomment %}
+      {% if include.lang == 'en' %}<p><strong>{{ t.danger_where }}</strong></p>{% endif %}
       {%- for call in t.danger_calls %}
       <p><strong>{{ call.name }}</strong>{{ t.script.space }}{{ call.text }}</p>
       <a class="btn" href="tel:{{ call.tel }}">{{ call.call }}</a>
       {%- endfor %}
-      <p class="small">{{ t.danger_where }}</p>
+      {% unless include.lang == 'en' %}<p class="small">{{ t.danger_where }}</p>{% endunless %}
       <p><a href="{{ stopped | relative_url }}">{{ t.whom_to_call }}</a></p>
       <button id="danger-back" class="btn" type="button">{{ t.danger_back }}</button>
     </div>
@@ -158,6 +160,7 @@ start, prepare (before a real car is connected), reading (or checking), result, 
     <div id="lacks" class="gap" hidden><p id="gap"></p> <button id="why" class="btn" type="button">{{ t.find_out }}</button></div>
     <div id="now" hidden>
       <p class="unplug"><strong>{{ t.unplug }}</strong>{{ t.script.space }}{{ t.unplug_text }}<span id="stays">{{ t.script.space }}{{ t.stays }}</span></p>
+      <p id="light-now" class="gap" hidden>{{ t.light_now }}</p>
       <p id="fits"></p>
     </div>
     <ul id="said" class="said">

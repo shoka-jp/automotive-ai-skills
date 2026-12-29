@@ -57,15 +57,18 @@ export function plainWords(report, t) {
   const main = !stored.length ? (sure ? t.codes_none : t.codes_unknown) : about(!sure ? t.codes_some : stored.length === 1 ? t.codes_one : t.codes_many, stored);
   const count = stored.length + once.length + kept.length;
   // Only a list that was read and is empty is a sign that somebody has cleared the codes. Self-tests that have not run since are the other one.
-  const cleared = kept.length > 0 && kept.length === count && sure, open = Object.values(said(tests, 'readiness_monitors') ?? {}).filter(state => state === 'incomplete');
+  const cleared = kept.length > 0 && kept.length === count && sure, open = Object.entries(said(tests, 'readiness_monitors') ?? {}).filter(([, state]) => state === 'incomplete');
+  // Nought only if every list of codes says so. Then self-tests that have not run are the only sign that there may be more: a new battery, or codes
+  // that somebody has cleared. The one of the fuel vapor alone says nothing, because on some cars it hardly ever finishes.
+  const none = !count && sure && whole('pending_dtcs') && !stay.is_error, notDone = none && light === false && open.some(([name]) => name !== 'evaporative_system');
   return {
     light: light === undefined ? 'unknown' : light ? 'on' : 'off',
-    // Nought only if every list of codes says so.
-    count: count || (sure && whole('pending_dtcs') && !stay.is_error) ? String(count) : '?',
+    count: count || none ? String(count) : '?',
     codes: [...stored, ...once, ...kept],
     three: [
       { main: [light === undefined ? t.light_unknown : light ? t.light_on : t.light_off], more: [light === false && live(report, 'rpm') === 0 && t.light_test] },
-      { main: [main, once.length && about(t.codes_once, once), kept.length && about(t.codes_stay, kept)], more: cleared ? [t.why_stay, open.length && about(t.tests_open, open)] : [count && t.code_is] },
+      { main: [main, once.length && about(t.codes_once, once), kept.length && about(t.codes_stay, kept), notDone && about(t.tests_not_done, open)],
+        more: cleared ? [t.why_stay, open.length && about(t.tests_open, open)] : [count && t.code_is, notDone && t.tests_not_done_why] },
       stored.length || !sure ? { main: [t.engine_only], more: [t.not_seen, t.no_proof] } : { main: [t.no_proof], more: [t.engine_only, t.not_seen, t.ask] },
     ].map(({ main, more }) => ({ main: main.filter(Boolean).join(t.space), more: more.filter(Boolean).join(t.space) })),
   };

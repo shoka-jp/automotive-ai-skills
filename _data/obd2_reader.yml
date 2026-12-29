@@ -57,21 +57,21 @@ en:
   danger_calls:
   - name: "Smoke, fire or a smell of fuel:"
     text: engine off, everybody away from the car, no flames. With smoke, fire or leaking fuel, call at once. Only a smell? Leave the engine off and call the road service below, from a distance.
-    call: Call 119 (fire, ambulance)
+    call: "In Japan: call 119 (fire, ambulance)"
     tel: "119"
   - name: "On a road or its shoulder:"
     text: >-
       hazard lights on, everybody out and away from the traffic. Do not wait in the car. On an expressway, leave on the side away from the
       traffic, go behind the guard rail and call from there. On other roads, call if the car blocks the road and is a danger.
-    call: Call 110 (police)
+    call: "In Japan: call 110 (police)"
     tel: "110"
   - name: "Otherwise:"
     text: >-
       stop in a safe place and switch the engine off. Do not drive on to a workshop. Call the road service of the car insurance, or JAF. With
       a rental car, call the rental company first.
-    call: "Call JAF: 0570-00-8139"
+    call: "In Japan: call JAF, 0570-00-8139"
     tel: "0570008139"
-  danger_where: These numbers are for Japan. In another country, call the emergency number there.
+  danger_where: In the US and Canada, call 911. In most of Europe, call 112. The numbers on the buttons are for Japan.
   danger_back: Back to the question
   steps: Four steps before you connect
   steps_fit: You need an adapter for “ELM327”, with a USB cable (on a computer) or with Bluetooth. WiFi ones do not work here.
@@ -122,7 +122,7 @@ en:
       name: Warning light on, catalyst code
       learn: The code names the test that failed. It does not say which part is broken.
     cleared:
-      name: Codes cleared a short time ago (a used car, for example)
+      name: Codes cleared, or battery changed, a short time ago
       learn: The light is off. Still, one code stays after clearing, and some self-tests are not finished.
     healthy:
       name: No warning light, no codes
@@ -156,6 +156,7 @@ en:
   stays: The result stays in this tab until you close it or delete the result.
   mark: Practice data. This is not your car.
   mark_short: Practice
+  light_now: "The engine light is on: before the next drive, call your dealer or a workshop, and ask whether you may drive it there. If it flashes, or the engine shakes or is weak, do not drive, and call."
   meanings: What the code means
   meanings_more: What to do
   meanings_note: This is general knowledge about the code, not a result of this reading.
@@ -292,6 +293,10 @@ en:
     codes_stay: "Codes that stay even after clearing: LIST."
     why_stay: Perhaps the codes were cleared or the car was repaired a short time ago. Find out why.
     tests_open: The car has also not finished NUMBER of its own self-tests (see “Readiness monitors” below).
+    tests_not_done: But the car has not finished NUMBER of its own self-tests.
+    tests_not_done_why: >-
+      After a battery change, or after codes were cleared, that is normal. On a used car, ask whether codes were cleared, when and why. An
+      emissions inspection (smog check) can turn such a car away. Drive as usual for some days, and read it again.
     code_is: A code names the test that failed, not the part that is broken.
     no_proof: No code does not mean no fault.
     ask: If something feels wrong, ask a workshop, code or no code.
@@ -313,6 +318,7 @@ en:
       2. Facts: only what this reading shows.
       3. Guesses: possible causes, apart from the facts and marked as guesses.
       4. What to check, in order: the cheapest check first, and no new part before the cause is confirmed.
+      5. Self-tests that are not finished (readiness monitors): what that means here, for example after a battery change, on a used car, or before an inspection. Ask me for the country and the model year.
       “Not available” and “Not read” do not mean normal. Do not suggest clearing the codes, and do not ask for the VIN or chassis number.
     question_practice: The car is made up, for practice. Answer as if it were real.
 
@@ -406,7 +412,7 @@ ja:
       name: 警告灯がついた車（触媒のコード）
       learn: コードが示すのは、異常が見つかった検査の名前です。どの部品がこわれたかは分かりません。
     cleared:
-      name: コードを消したばかりの車（中古車の下見など）
+      name: コードを消したか、バッテリーを換えたばかりの車
       learn: 警告灯は消えています。それでも、消しても残るコードと、終わっていない検査が見えます。
     healthy:
       name: 警告灯もコードもない車
@@ -438,6 +444,7 @@ ja:
   stays: 結果は、このタブを閉じるか、消すまで残ります。
   mark: 練習用のデータです。あなたの車ではありません。
   mark_short: 練習用
+  light_now: エンジン警告灯がついています。次に乗る前に、販売店か整備工場に電話して、乗って行ってよいかを聞いてください。点滅する、エンジンがふるえる、力が出ないときは、運転しないで電話してください。
   meanings: コードの意味
   meanings_more: 何をすればいい？
   meanings_note: コードについての一般的な説明です。この車を調べた結果ではありません。
@@ -551,6 +558,9 @@ ja:
     codes_stay: 消しても残るコードがあります：LIST。
     why_stay: 最近、コードを消したか、修理をしたのかもしれません。理由を確かめてください。
     tests_open: 車が自分でする検査も、NUMBER項目が終わっていません（下の「レディネスモニター」）。
+    tests_not_done: ただし、車が自分でする検査が、NUMBER項目終わっていません。
+    tests_not_done_why: >-
+      バッテリー交換やコード消去のあとは、ふつうのことです。中古車なら、コードを消したのか、いつ、なぜかを聞いてください。車検のOBD検査でも見られる項目です。数日ふだんどおりに走ってから、もう一度読み取ってください。
     code_is: コードが示すのは、異常が見つかった検査の名前です。こわれた部品の名前ではありません。
     no_proof: コードがなくても、故障がないとは言えません。
     ask: おかしいと感じたら、コードがなくても整備工場に相談してください。
@@ -572,5 +582,6 @@ ja:
       2. 事実：この結果から確かに言えることだけ。
       3. 推測：考えられる原因。事実と分けて、推測だと書いてください。
       4. 確かめる順番：お金のかからない確認から。部品の交換は、原因を確かめてからにします。
+      5. 終わっていない検査（レディネスモニター）：バッテリー交換のあと、中古車、車検の前など、この場合にどういう意味があるか。国と年式を、私に聞いてください。
       「取得できず」と「読み取れず」は、正常という意味ではありません。コードの消去はすすめないでください。車台番号は聞かないでください。
     question_practice: これは練習用の架空の車です。本物の車のつもりで答えてください。

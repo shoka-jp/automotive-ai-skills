@@ -79,7 +79,8 @@ try {
       await page.screenshot({ path: `browser-artifacts/reader-own-${lang}.png` });
       assert.equal(await focused(page), 'result-title');
       const lines = await page.locator('#result > :visible, #now > *').evaluateAll(list => list.map(node => [node.id || node.className, node.textContent.trim()]));
-      assert.deepEqual(lines.map(([id]) => id).slice(0, 5), ['result-title', 'now', 'unplug', 'fits', 'said']);
+      assert.deepEqual(lines.map(([id]) => id).slice(0, 6), ['result-title', 'now', 'unplug', 'light-now', 'fits', 'said']);
+      assert.ok(await visible(page, 'light-now'), 'the light is on: call before the next drive');
       assert.ok(lines[2][1].startsWith(t.unplug) && lines[3][1].startsWith(t.compare), lines.join('\n'));
       assert.deepEqual([await visible(page, 'mark'), await page.locator('#report .tag').count(), await visible(page, 'another'), await visible(page, 'again')], [false, 0, false, true]);
       const report = await page.locator('#copied').inputValue();
