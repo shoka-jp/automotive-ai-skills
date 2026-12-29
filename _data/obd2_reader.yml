@@ -308,7 +308,7 @@ en:
     tests_not_done: But the car has not finished NUMBER of its own self-tests.
     soon_open: "This car has NUMBER unfinished self-tests. The report below names them under “Readiness monitors”."
     soon_one: "This car has one unfinished self-test. The report below names it under “Readiness monitors”."
-    soon_done: This car has finished all of its own self-tests.
+    soon_done: All self-tests that this reading shows are finished.
     soon_unknown: The self-tests of this car could not be read.
     tests_not_done_why: >-
       After a battery change, or after codes were cleared, that is normal. On a used car, ask whether codes were cleared, when and why. An
@@ -588,7 +588,7 @@ ja:
     tests_not_done: ただし、車が自分でする検査が、NUMBER項目終わっていません。
     soon_open: この車では、車が自分でする検査が、NUMBER項目終わっていません。下のレポートの「レディネスモニター」にあります。
     soon_one: この車では、車が自分でする検査が、1項目終わっていません。下のレポートの「レディネスモニター」にあります。
-    soon_done: この車では、車が自分でする検査は、すべて終わっています。
+    soon_done: この読み取りに出た検査（レディネスモニター）は、すべて終わっています。
     soon_unknown: この車では、車が自分でする検査の結果を読めませんでした。
     tests_not_done_why: >-
       バッテリー交換やコード消去のあとは、ふつうのことです。中古車なら、コードを消したのか、いつ、なぜかを聞いてください。車検のOBD検査でも見られる項目です。数日走ったあとで、もう一度読み取ってください。

@@ -128,6 +128,7 @@ test('danger first: it says to stop and to call, and never sends anybody to a wo
   // What can ruin the engine or stop the car in traffic comes before everything else.
   const first = groups.filter(({ rank }) => rank <= 12).map(({ id }) => id);
   for (const id of ['oil-pressure', 'overheating']) assert.ok(first.includes(id), id);
+  assert.deepEqual(groups.filter(({ rank }) => rank <= 20).sort((a, b) => a.rank - b.rank).map(({ id }) => id), ['oil-pressure', 'overheating', 'transmission-heat', 'cooling-fan', 'timing-chain', 'brake-switch', 'voltage'], 'whoever moves one of them changes this line, too');
 });
 
 test('both languages of the page have the same parts, and the words of the page that reads a car', () => {

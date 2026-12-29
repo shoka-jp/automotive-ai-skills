@@ -436,6 +436,7 @@ test('before an inspection: how many self-tests are open, the official limits wi
     assert.equal(said(open('evaporative_system'), lang)[0], t.soon_one);
     assert.equal(said(() => {}, lang)[0], t.soon_done);
     assert.equal(said(sections => { sections.read_readiness = { is_error: true, data: {} }; }, lang)[0], t.soon_unknown);
+    assert.equal(said(({ read_readiness: { data } }) => { for (const name in data.readiness_monitors) data.readiness_monitors[name] = 'not_supported'; }, lang)[0], t.soon_unknown, 'a car that has none of them has not finished them');
     const { soon_lines, soon_note } = words[lang], text = soon_lines.map(one => one.text).join(' ');
     assert.match(soon_note, lang === 'en' ? /cannot tell you whether your car will pass/ : /車検に通るかどうかは分かりません/);
     assert.doesNotMatch(text, /will pass|通ります|合格/);
