@@ -98,7 +98,7 @@ en:
       name: One that needs a number for pairing
       text: >-
         First pair it in the settings of this device. The number is often 1234 or 0000. Are there two names, such as Android-Vlink and
-        IOS-Vlink? Take the one with “Android”, also on a computer.
+        IOS-Vlink? Take the one with “Android”, also on a Mac or a Windows computer.
     near:
       name: One that has never asked for pairing, or you do not know
       text: >-
@@ -410,7 +410,7 @@ ja:
       text: ケーブルを、このパソコンに挿してください。
     paired:
       name: ペアリングで番号を入れるもの
-      text: 先に、この端末の設定でペアリングしてください。番号は1234か0000が多いです。「Android-Vlink」と「IOS-Vlink」のように名前が2つ出たら、パソコンでも「Android」のほうを選んでください。
+      text: 先に、この端末の設定でペアリングしてください。番号は1234か0000が多いです。「Android-Vlink」と「IOS-Vlink」のように名前が2つ出たら、MacやWindowsでも「Android」のほうを選んでください。
     near:
       name: ペアリングを求められたことがないもの、分からないもの
       text: iPhone用に売られている小さなものに多いタイプです（Bluetooth LE）。BluetoothをONにしてください。設定ではペアリングしないでください。最初の1回は、つながらないことがあります。そのときは、もう一度試してください。
