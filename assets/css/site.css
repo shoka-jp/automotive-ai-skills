@@ -363,7 +363,7 @@ a:hover { color: var(--blue-deep); }
 }
 /* For somebody whose car does not go on right now. */
 .hero .now { margin: 0 0 1rem; font-size: 0.9rem; }
-.hero .now a, .doc h1 ~ p > strong + a:is([href*="car-stopped"], [href*="car-does-not-start"]) { display: inline-block; margin-right: 0.7rem; padding: 0.3rem 0; font-weight: 600; }
+.hero .now a, .doc h1 ~ p > strong + a:is([href*="car-stopped"], [href*="car-does-not-start"], [href*="flat-tire"]) { display: inline-block; margin-right: 0.7rem; padding: 0.3rem 0; font-weight: 600; }
 .doc h1 ~ p > strong + a[href*="car-stopped"] { padding: 0.6rem 0; } /* for a thumb: whoever needs it is beside a road. The landing page has no room for more */
 .hero .lang-row {
   font-family: var(--mono);
@@ -667,7 +667,7 @@ a:hover { color: var(--blue-deep); }
      helps nobody on paper stays on the page, whose address stands at the top: the sources, which are links, the words about printing, the
      English page and the symptom card, the example of a bill, and the first sentence of the calls, for whoever comes by a link: on the sheet, the expressway and the
      smoke stand above it. */
-  .doc.urgent h2:last-of-type, .doc.urgent h2:last-of-type ~ *, #before-a-trip + p, #出かける前に + p, #whom-to-call + p, #電話する順番 + p, .doc.urgent p:has(> a[href*="#four-questions"]), .doc.urgent p:has(> a[href*="symptom-card"]), .doc.urgent p:has(> a[href*="car-does-not-start"]), .doc.urgent p:has(> a[href*="kokusen.go.jp/news"]) { display: none; }
+  .doc.urgent h2:last-of-type, .doc.urgent h2:last-of-type ~ *, #before-a-trip + p, #出かける前に + p, #whom-to-call + p, #電話する順番 + p, .doc.urgent:lang(ja) p:has(> a[href*="#four-questions"]), .doc.urgent p:has(> a[href*="symptom-card"]), .doc.urgent p:has(> a:is([href*="car-does-not-start"], [href*="flat-tire"])), .doc.urgent p:has(> a[href*="kokusen.go.jp/news"]) { display: none; }
   .doc.urgent { columns: 2; column-gap: 1.5rem; padding: 0; font-size: 0.9rem; line-height: 1.4; }
   .doc.urgent:lang(en) { font-size: 0.8rem; line-height: 1.3; }
   .doc.urgent h1 { column-span: all; margin: 0 0 0.3rem; padding-bottom: 0.15rem; font-size: 1.15rem; }
@@ -677,6 +677,7 @@ a:hover { color: var(--blue-deep); }
   .doc.urgent p { margin: 0.25rem 0; }
   .doc.urgent ol, .doc.urgent ul { margin: 0.2rem 0; padding-left: 1.1rem; }
   .doc.urgent li { margin-bottom: 0.08rem; break-inside: avoid; }
+  .doc.urgent blockquote { break-inside: avoid; } /* what to say on the phone, with its meaning */
   #before-a-trip + p + ul > li, #出かける前に + p + ul > li { padding-top: 0.35rem; }
   /* One sheet for the counter, with a line for each answer, also with margins of half an inch. The point on AI, whose links nobody can press
      there, and the reasons for the questions stay on the site. The Japanese page is shorter and gets larger letters. */

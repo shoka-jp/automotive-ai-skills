@@ -4,10 +4,10 @@ schema_version: 1
 name: tire-wheel-advisor
 title: "Tire & Wheel Advisor"
 summary: >-
-  Dedicated tire and wheel guidance: sizing math, fitment, seasonal strategy, wear-pattern diagnosis, and TPMS behavior.
-claude_ai_description: "Tires and wheels: sizing and fitment math, load and speed ratings, seasonal strategy, wear patterns and TPMS. Use for tire buying, wheel upgrades, winter changeovers, or wear and vibration."
-audience: "Anyone buying tires or wheels, seasonal-swap households"
-tags: [tires, wheels, fitment, tpms, winter-tires]
+  Dedicated tire and wheel guidance: flat tires, sizing math, fitment, seasonal strategy, wear-pattern diagnosis, and TPMS behavior.
+claude_ai_description: "Tires and wheels: flat tires, sizing and fitment math, load and speed ratings, seasonal strategy, wear patterns and TPMS. Use for tire buying, wheel upgrades, winter changeovers, wear or vibration."
+audience: "Anyone buying tires or wheels, seasonal-swap households, drivers with a flat tire"
+tags: [tires, wheels, flat-tire, fitment, tpms, winter-tires]
 languages:
   en: README.md
   ja: README.ja.md

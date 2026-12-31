@@ -49,6 +49,8 @@ class ThePage(unittest.TestCase):
                     self.assertIn(word, step)
             # When the whole road stands still in snow, this part would send people out into it.
             self.assertRegex(self.points[lang][EXPRESSWAY][0], r'\(#(?:stuck-in-snow|雪で動けない)\)')
+            # A car that is hit is pushed forward, so nobody waits in front of it.
+            self.assertRegex(self.points[lang][EXPRESSWAY][2], '^(?:Behind the guard rail, go back past the rear of the car and wait there|待つのは、ガードレールの外で、自分の車より後ろ)')
 
     def test_whom_to_call_in_this_order(self):
         for lang, words in (('en', ('rental', 'insurance', 'JAF', 'maker')), ('ja', ('レンタカー', '自動車保険', 'JAF', 'メーカー'))):
@@ -184,7 +186,7 @@ class TheSkills(unittest.TestCase):
         self.says(danger, ('before any question about the car', *SNOW['en'][1:4], 'doors open', RUNNING['en'][0].split(', and')[0], 'again and again', 'never name a safe time', r'starts its engine by itself: switch it off until READY is out', *CALLS['en']), 'garage prompt')
 
     def test_every_text_that_sends_people_to_a_tow_truck_says_whom_to_call(self):
-        sends = {'en': r'"tow it"|tow truck|roadside assistance|\*\*A car that does not go on', 'ja': r'レッカー|ロードサービス', 'es': r'grúa»|asistencia en carretera'}
+        sends = {'en': r'"tow it"|tow truck|roadside assistance|\*\*A car that does not go on|\*\*A flat tire', 'ja': r'レッカー|ロードサービス', 'es': r'grúa»|asistencia en carretera'}
         found = []
         for path in sorted([*ROOT.glob('skills/*/README*.md'), ROOT / 'integrations/garage-assistant-system-prompt.md']):
             lang = {'.ja': 'ja', '.es': 'es'}.get(Path(path.stem).suffix, 'en')
@@ -201,7 +203,7 @@ class TheSkills(unittest.TestCase):
                 for number in ('110', '119', 'JAF', '188'):
                     self.assertIn(number, japan, name)
                     self.assertNotIn(number, before, name)
-        self.assertEqual(len(found), 10, found)
+        self.assertEqual(len(found), 13, found)
 
 
 # Where a car must not go on: the page, the three skills for a symptom, the garage prompt and the page of each car. The words differ, the answer does not.

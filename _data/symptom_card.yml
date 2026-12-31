@@ -52,6 +52,7 @@ steps:
     - {id: electric, ja: ライト・窓など, en: 'Headlights, windows etc.'}
     - {id: light, ja: 警告灯がついている, en: A warning light is on, ring: true}
     - {id: tires, ja: タイヤのパンク・傷み, en: A flat or damaged tire, danger: {ja: タイヤ, en: tires},
+       help: {ja: パンクしたとき、まずすること, en: What to do first with a flat tire, url: /docs/flat-tire},
        words: [パンク, バースト, タイヤの空気が抜, タイヤの空気が減, ナットがゆる, ナットが緩, flat tire, flat tyre, tire is flat, tyre is flat, puncture, blowout, loose wheel, wheel is loose, lug nut, wheel nut]}
   - id: sound
     name: {ja: どんな音ですか, en: 'What kind of noise?'}

@@ -4,7 +4,7 @@
 
 A warning light, a trouble code, an estimate, a used car: see what to check and what to ask before you pay. You also get a question to paste into ChatGPT, Claude or another AI. **Free, no account.**
 
-**A red warning light?** [What to do now](./docs/car-stopped.md#a-red-warning-light)<br>**Broke down in Japan?** [Whom to call](./docs/car-stopped.md)<br>**Does not start?** [Check for one minute](./docs/car-does-not-start.md)
+**A red warning light?** [What to do now](./docs/car-stopped.md#a-red-warning-light)<br>**Broke down in Japan?** [Whom to call](./docs/car-stopped.md)<br>**Does not start?** [Check for one minute](./docs/car-does-not-start.md)<br>**A flat tire?** [What to do first](./docs/flat-tire.md)
 
 <div class="cta-row">
 <a class="btn btn-primary" href="https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.html">Make a checklist&nbsp;→</a>
@@ -15,7 +15,7 @@ A warning light, a trouble code, an estimate, a used car: see what to check and 
 
 ## What brings you here?
 
-- [**My car broke down in Japan, does not start, or shows a red warning light**](./docs/car-stopped.md)<br>Stop in a safe place first, also with a flashing light, smoke or failing brakes. Whom to call, and what to ask before anybody comes.
+- [**My car broke down in Japan, has a flat tire, does not start, or shows a red warning light**](./docs/car-stopped.md)<br>Stop in a safe place first, also with a flashing light, smoke or failing brakes. Whom to call, and what to ask before anybody comes.
 - [**An orange or yellow warning light, a noise, or something feels wrong**](https://shoka-jp.github.io/automotive-ai-skills/tools/symptom-card.html)<br>Tap what you know, and get a card in Japanese to show at a workshop in Japan.
 - [**I was told a trouble code, such as P0420**](https://shoka-jp.github.io/automotive-ai-skills/tools/trouble-codes.html)<br>Type it in: what the car noticed, what to check before you spend money, and what to ask the workshop.
 - [**I want to see the trouble codes**](https://shoka-jp.github.io/automotive-ai-skills/tools/obd2-reader.html)<br>A practice car works at once in your browser. Your own needs an adapter, and an iPhone cannot read it; that is still an experiment.
@@ -91,7 +91,7 @@ The skills are **platform-agnostic**: they work with Claude, ChatGPT, local mode
 | 🛢️ [Diesel Specialist](./skills/diesel-specialist/) | Common rail, DPF/EGR/SCR aftertreatment, glow plugs, turbos |
 | 🕰️ [Classic Car Restorer](./skills/classic-car-restorer/) | Points ignition, carburetors, rust assessment, parts sourcing |
 | 🚛 [Fleet Manager](./skills/fleet-manager/) | Multi-vehicle scheduling, cost tracking, downtime planning |
-| 🛞 [Tire & Wheel Advisor](./skills/tire-wheel-advisor/) | Sizing math, fitment, seasonal strategy, wear diagnosis, TPMS |
+| 🛞 [Tire & Wheel Advisor](./skills/tire-wheel-advisor/) | Flat tires, sizing math, fitment, seasonal strategy, wear diagnosis, TPMS |
 | 🚚 [Commercial Vehicle & Truck Assistant](./skills/commercial-vehicle-assistant/) | Air brakes, pre-trip inspections, load securing, weight awareness |
 | 🎨 [Body & Paint Assistant](./skills/body-paint-assistant/) | Dent/scratch assessment, repair paths, paint matching, DIY limits |
 | 🪝 [Towing & Trailer Advisor](./skills/towing-trailer-advisor/) | Hitches, tongue weight, trailer wiring and brakes, sway prevention |
