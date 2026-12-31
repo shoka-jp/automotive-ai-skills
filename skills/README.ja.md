@@ -17,7 +17,7 @@
 | [Diesel Specialist（ディーゼル専門）](./diesel-specialist/README.ja.md) | コモンレール、DPF・EGR・アドブルー、グロープラグ、ディーゼルの診断 | ディーゼル車のオーナー、車両管理者 |
 | [Classic Car Restorer（旧車レストア）](./classic-car-restorer/README.ja.md) | ポイント点火、キャブレター、錆、部品探し、レストアの進め方 | 旧車のオーナー、レストアをする人 |
 | [Fleet Manager（フリート管理）](./fleet-manager/README.ja.md) | 複数車両の整備予定、費用の記録、稼働できない時間の計画 | 事業者、車が複数ある家庭 |
-| [Tire & Wheel Advisor（タイヤ&ホイール）](./tire-wheel-advisor/README.ja.md) | サイズ計算、取り付けの可否、夏冬の使い分け、摩耗の診断、TPMS | タイヤやホイールを買う人 |
+| [Tire & Wheel Advisor（タイヤ&ホイール）](./tire-wheel-advisor/README.ja.md) | パンク、サイズ計算、取り付けの可否、夏冬の使い分け、摩耗の診断、TPMS | タイヤやホイールを買う人、パンクした人 |
 | [Commercial Vehicle & Truck Assistant（商用車・トラック）](./commercial-vehicle-assistant/README.ja.md) | エアブレーキ、運行前点検、荷物の固縛、重量の基礎 | 個人事業主、仕事で車を使う人 |
 | [Body & Paint Assistant（板金・塗装）](./body-paint-assistant/README.ja.md) | へこみ・傷の見極め、直し方の選択、色合わせ、DIYの限界 | オーナー、磨きの作業をする人、中古車を買う人 |
 | [Towing & Trailer Advisor（牽引・トレーラー）](./towing-trailer-advisor/README.ja.md) | ヒッチ、垂直荷重、トレーラーの配線とブレーキ、蛇行の予防 | 初めて牽引する人、ボートやキャンピングトレーラーのオーナー |
@@ -30,6 +30,7 @@
 ## どのスキルを使えばよいですか？
 
 - **「エンジンがかからない」** → まず[1分で確かめること](../docs/car-does-not-start.ja.md)、それから[症状別トラブルシュート](./vehicle-troubleshooting/README.ja.md)
+- **「タイヤがパンクした」「釘が刺さっている」** → まず[最初にすること](../docs/flat-tire.ja.md)、それから[タイヤ&ホイール](./tire-wheel-advisor/README.ja.md)
 - **「車が動かない」「雪で動けない」** → まず[電話する順番と、来てもらう前に聞くこと](../docs/car-stopped.ja.md)、それから[症状別トラブルシュート](./vehicle-troubleshooting/README.ja.md)
 - **「警告灯がついた」「故障コードが出た」** → [OBD-II診断](./obd2-diagnostic-assistant/README.ja.md)
 - **「異音・におい・漏れ・振動がある」** → [症状別トラブルシュート](./vehicle-troubleshooting/README.ja.md)

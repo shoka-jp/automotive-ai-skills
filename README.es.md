@@ -53,7 +53,7 @@ Las 20 habilidades están **disponibles en español**: sigue los enlaces de la c
 | 🛢️ [Diesel Specialist](./skills/diesel-specialist/) | Common rail, DPF/EGR/SCR (AdBlue), calentadores (bujías de precalentamiento) | [✔](./skills/diesel-specialist/README.es.md) |
 | 🕰️ [Classic Car Restorer](./skills/classic-car-restorer/) | Encendido por platinos, carburadores, óxido, piezas descatalogadas | [✔](./skills/classic-car-restorer/README.es.md) |
 | 🚛 [Fleet Manager](./skills/fleet-manager/) | Gestión de flotas: calendarios, costes, tiempo de inactividad | [✔](./skills/fleet-manager/README.es.md) |
-| 🛞 [Tire & Wheel Advisor](./skills/tire-wheel-advisor/) | Cálculo de medidas, estrategia estacional, desgaste, TPMS | [✔](./skills/tire-wheel-advisor/README.es.md) |
+| 🛞 [Tire & Wheel Advisor](./skills/tire-wheel-advisor/) | Pinchazos, cálculo de medidas, estrategia estacional, desgaste, TPMS | [✔](./skills/tire-wheel-advisor/README.es.md) |
 | 🚚 [Commercial Vehicle & Truck Assistant](./skills/commercial-vehicle-assistant/) | Frenos neumáticos (de aire), inspección previa al viaje, sujeción de carga | [✔](./skills/commercial-vehicle-assistant/README.es.md) |
 | 🎨 [Body & Paint Assistant](./skills/body-paint-assistant/) | Evaluación de golpes y arañazos, pintura, límites del bricolaje | [✔](./skills/body-paint-assistant/README.es.md) |
 | 🪝 [Towing & Trailer Advisor](./skills/towing-trailer-advisor/) | Enganches, carga sobre la bola, cableado y frenos de remolque, prevención del serpenteo | [✔](./skills/towing-trailer-advisor/README.es.md) |

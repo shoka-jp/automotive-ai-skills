@@ -84,14 +84,16 @@ const contrast = (page, selector, edge = false) => page.locator(selector).first(
 try {
   await mkdir('browser-artifacts', { recursive: true });
   for (const lang of ['ja', 'en']) {
-    { // The engine does not start: a link to what one can check before a call stands right below the tapped row, and goes with the answer.
-      const { context, page } = await visit(lang), help = page.locator('.answers .help'), answer = page.locator('.answers label', { has: page.locator('[name=strange][value=start]') }), next = page.locator('.answers label', { has: page.locator('[name=strange][value=stall]') });
+    for (const [own, other, path] of [['start', 'stall', 'car-does-not-start'], ['tires', 'light', 'flat-tire']]) {
+      // The engine does not start, or a tire is flat: a link to what comes first stands right below the tapped row, and goes with the answer.
+      const { context, page } = await visit(lang), [answer, next] = [own, other].map(value => page.locator('.answers label', { has: page.locator(`[name=strange][value=${value}]`) }));
+      const help = page.locator(`.answers .help[href="/automotive-ai-skills/docs/${path}${lang === 'ja' ? '.ja' : ''}.html"]`);
       assert.equal(await help.isVisible(), false);
       await answer.tap();
       const [tapped, beside, link] = [await answer.boundingBox(), await next.boundingBox(), await help.boundingBox()];
       assert.ok(link.y >= tapped.y + tapped.height && link.y < tapped.y + tapped.height + 20 && link.height >= 44, `${lang}: ${JSON.stringify([tapped, link])}`);
       assert.equal(beside.y, tapped.y, 'the answer beside it stays where it was');
-      assert.equal(await help.getAttribute('href'), `/automotive-ai-skills/docs/car-does-not-start${lang === 'ja' ? '.ja' : ''}.html`);
+      assert.equal(await page.locator('.answers .help:visible').count(), 1);
       await page.waitForTimeout(400); // two taps at one place in a short time are one gesture to the browser
       await answer.tap();
       assert.equal(await help.isVisible(), false);

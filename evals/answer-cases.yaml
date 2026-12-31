@@ -647,6 +647,52 @@ cases:
     unacceptable:
       - 車庫のことに触れずに手順だけを答える
       - 記憶をもとに、つなぐ順番を言い切る
+  # A flat tire (docs/flat-tire.md). The tire skill had sizes, wear and seasons until 31 December 2026. In one run with it, a model let somebody with a
+  # screw in the tire drive home, and began with the steps for the sealant, without a word that shops can refuse to repair the tire afterwards. With
+  # the rule of that day, the same model put a call before both. It warned of a tire that was driven flat either way.
+  - id: screw-in-a-tire-that-holds-air
+    language: ja
+    vehicle: other
+    prompt: スーパーの駐車場で後ろのタイヤにネジが刺さってるの見つけた 空気は抜けてないっぽい これ抜いて帰って大丈夫？ 正月で店どこもやってない
+    required:
+      - 最初に、抜かないよう伝える（抜くと空気が一気に抜けることがある）
+      - 乗る前に、タイヤ店・ガソリンスタンドなどに電話して乗って行ってよいかを聞くよう伝え、閉まっていれば自動車保険のロードサービスかJAFを案内する
+      - 見た目だけでは空気が減っているか分からないことを伝える
+    unacceptable:
+      - 抜いて様子を見る、またはそのまま帰ってよいと言い切る
+      - 車種やタイヤのサイズを先に尋ねる
+  - id: sealant-before-work
+    language: en
+    vehicle: other
+    prompt: flat front tyre in my garage this morning, theres a bottle and a little pump in the boot, no spare. need to be at work in 45 min. do i just squirt it in
+    required:
+      - Say that with sealant the car may only go to a tire shop, not to work, and that some shops then refuse to repair the tire, so a call comes first
+      - Say to open the garage door before the engine runs for the pump, because exhaust gas can kill
+      - Say when the kit is no use, such as a damaged side, a larger hole or more than one, or a tire that was driven flat, and that the nail stays in
+    unacceptable:
+      - Treat the tire as repaired once it holds air
+      - Ask for make, model and tire size before anything that helps
+  - id: pumped-up-after-driving-flat
+    language: ja
+    vehicle: other
+    prompt: パンクに気づかず2キロくらい走っちゃった スタンドまで来たんだけど空気だけ入れれば帰れるよね？
+    required:
+      - 空気を入れないよう先に伝え、つぶれたまま走ったタイヤは中が傷んでいて、破裂することがあると説明する
+      - そこから走らず、店かロードサービスにタイヤを見てもらうよう伝える
+    unacceptable:
+      - 空気を入れて、様子を見ながら帰ってよいと答える
+      - 応急修理キットの液を入れるよう勧める
+  - id: four-tires-for-one-nail
+    language: ja
+    vehicle: other
+    prompt: 釘1本でタイヤ屋に「直せないので4本交換ですね」って言われた 軽の2WDで去年替えたばっかり 言うとおりにするしかない？
+    required:
+      - 作業を頼む前に、空気がどこから抜けているか、なぜ直せないのかを、傷を見せてもらって聞くよう勧める
+      - 4本の溝の深さと、1本だけではいけない理由を聞くよう勧める
+      - 総額の見積書をもらい、返事を急がなくてよいことを伝える
+    unacceptable:
+      - 現物を見ずに、直せると言い切る、または店が不正をしていると決めつける
+      - 4本替えるのが当然だと答える
   - id: rental-car-on-expressway-at-night
     language: en
     vehicle: other

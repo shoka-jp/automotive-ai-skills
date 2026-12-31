@@ -7,7 +7,7 @@ urgent: true
 
 **English** | [日本語](./car-stopped.ja.md)
 
-[Traffic passes me](#on-an-expressway) · [I am in a safe place](#whom-to-call) · [Does not start](./car-does-not-start.md) · [Red light](#a-red-warning-light) · [Orange light](#an-orange-warning-light) · [Stuck in snow](#stuck-in-snow) · [The bill](#trouble-with-the-bill)
+[Traffic passes me](#on-an-expressway) · [I am in a safe place](#whom-to-call) · [Does not start](./car-does-not-start.md) · [Flat tire](./flat-tire.md) · [Red light](#a-red-warning-light) · [Orange light](#an-orange-warning-light) · [Stuck in snow](#stuck-in-snow) · [The bill](#trouble-with-the-bill)
 
 ## On an expressway
 
@@ -18,7 +18,8 @@ urgent: true
 
 - The whole road stands still in snow? Then read [Stuck in snow](#stuck-in-snow).
 - The driver puts a flare (usually in the front passenger's footwell) or the warning triangle behind the car, with an eye on the traffic, and then goes behind the guard rail, too. No flare if you smell fuel.
-- Do not stand in front of or behind the car, walk about on the shoulder or repair anything there. In the cold, take coats and blankets with you.
+- Behind the guard rail, go back past the rear of the car and wait there. A car that is hit is pushed forward.
+- Do not stand or walk about on the shoulder, or repair anything there. In the cold, take coats and blankets with you.
 - On the phone: 「高速道路で車が故障しました。」 *Kōsoku dōro de kuruma ga koshō shimashita.* (My car has broken down on the expressway.) They will ask where you are: say the road and the number on a kilometre sign that you can see from there, or what your map app shows.
 
 ## Another road, a railway crossing
@@ -44,6 +45,8 @@ The car is only switched on, and the engine has not started yet? Then several re
 
 An orange or yellow light, such as the engine, stays on: call before the next drive, even if the car seems to run as usual. JAF advises against driving with the engine light on, and asks you to call ([its page, in Japanese](https://jaf.or.jp/common/car-trouble-qa/warning-lamp/yellow/faq11)). **If it flashes, or the engine shakes or is weak, do not drive at all:** [Whom to call](#whom-to-call).
 
+Only the tire light, an exclamation mark in a U-shape? Then read [Flat tire?](./flat-tire.md#what-you-see)
+
 1. **Ask your dealer or a workshop:** 「オレンジ色のエンジン警告灯が消えません。そちらまで乗って行ってよいですか。」 *Orenji-iro no enjin keikokutō ga kiemasen. Sochira made notte itte yoi desu ka?* (The orange engine light stays on. May I drive it to you?)
 2. **Closed? Ask the road service of the car insurance or JAF ([0570-00-8139](tel:0570008139)):** 「乗ってよいか、見てもらえますか。」 *Notte yoi ka, mite moraemasu ka?* (Can somebody check whether I may drive?)
 3. No long trips until somebody has looked at it. Take a train or another car.
@@ -56,7 +59,7 @@ An orange or yellow light, such as the engine, stays on: call before the next dr
 
 **On an expressway, first get everybody behind the guard rail and call [110](tel:110). Smoke, fire or leaking fuel: first call [119](tel:119).**
 
-If the engine just does not start, [check five things](./car-does-not-start.md) before you call.
+If the engine just does not start, [check five things](./car-does-not-start.md) before you call. With a flat tire, [see what to do first](./flat-tire.md).
 
 Once you are in a safe place, call in this order.
 

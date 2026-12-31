@@ -1421,12 +1421,12 @@ try {
       assert.ok(await help.locator('main li').first().evaluate(node => parseFloat(getComputedStyle(node).fontSize) * 0.75) >= 9.5, `car-stopped${suffix}: letters of 9.5 points`);
       await help.emulateMedia({ media: 'screen' });
     }
-    // The car does not start: when not to try again begins on the first screen and ends soon below it, the jumps lead to a heading, and on
-    // paper it is one sheet at most.
-    for (const suffix of ['.ja', '']) {
-      await help.goto(`${base}docs/car-does-not-start${suffix}.html`);
-      const name = `car-does-not-start${suffix}`, first = help.locator('main h2').first(), points = await first.locator('xpath=following-sibling::ul[1]').boundingBox();
-      assert.ok(points.y <= 360 && points.y + points.height <= 640 * 1.5, `${name}: when not to try again stands at ${points.y} to ${points.y + points.height} px`);
+    // The car does not start, or a tire is flat: what is dangerous begins on the first screen and ends soon below it, the jumps lead to a heading,
+    // and on paper it is one sheet at most.
+    for (const name of ['car-does-not-start', 'flat-tire'].flatMap(page => [`${page}.ja`, page])) {
+      await help.goto(`${base}docs/${name}.html`);
+      const first = help.locator('main h2').first(), points = await first.locator('xpath=following-sibling::ul[1]').boundingBox();
+      assert.ok(points.y <= 360 && points.y + points.height <= 640 * 1.5, `${name}: what comes first stands at ${points.y} to ${points.y + points.height} px`);
       const jumps = await help.locator('main a[href^="#"]').evaluateAll(links => links.map(a => document.getElementById(decodeURIComponent(a.hash.slice(1)))?.tagName));
       assert.ok(jumps.length > 4 && jumps.every(tag => tag === 'H2'), String(jumps));
       for (const width of [360, 180]) {

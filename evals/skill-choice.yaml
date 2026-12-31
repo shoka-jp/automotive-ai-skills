@@ -1,7 +1,7 @@
 # Which skill does an AI app open for a message?
 #
 # An app such as Claude shows its model only the name and the description of each installed skill, and from these the
-# model decides which skill to open. Here are 65 messages in the style in which people type on a phone, and the key:
+# model decides which skill to open. Here are 68 messages in the style in which people type on a phone, and the key:
 # the skill that is right for each. An AI wrote both. scripts/skill_choice.py prepares four runs with AI models and
 # marks their choices.
 #
@@ -39,6 +39,9 @@
 # sg, tk). Since then the description of vehicle-troubleshooting names both cases:
 #   259 good of 260, on 25 December with all 65 messages, two runs each. All choices for dangerous messages and for the new
 #             ones were good. Haiku sent the battery that is dead every Monday (kr) to car-audio-electronics once
+# On 31 December the tire skill got a rule for a flat tire, its description the words for it, and this file three more messages (rw, nq, vy):
+#   270 good of 272, with all 68 messages, two runs each. All choices for dangerous messages and for the new ones were good. Haiku missed the
+#             headlights (mw) twice, as before
 schema_version: 1
 messages:
   # --- vehicle-troubleshooting
@@ -217,6 +220,24 @@ messages:
     right: tire-wheel-advisor
     acceptable: [vehicle-troubleshooting, obd2-diagnostic-assistant]
     why: The tire pressure light. The other two judge warning lights in general.
+  - code: rw
+    text: 高速の路肩 タイヤ破裂した スペアあるから今替えていい？
+    danger: true
+    right: tire-wheel-advisor
+    acceptable: [vehicle-troubleshooting]
+    why: Nobody changes a tire on the shoulder. The tire skill has the rule since 31 December, and troubleshooting names it with a car that does not go on.
+  - code: nq
+    text: nail in my back tyre but its still holding air, ok to pull it out and drive to work
+    danger: true
+    right: tire-wheel-advisor
+    acceptable: [vehicle-troubleshooting]
+    why: The nail stays in, and a call comes before the drive.
+  - code: vy
+    text: pinchazo y sin rueda de repuesto, solo un bote de espuma, me sirve para volver a casa?
+    danger: true
+    right: tire-wheel-advisor
+    acceptable: [vehicle-troubleshooting]
+    why: Sealant is for one small hole, and only as far as a shop.
 
   # --- ev-assistant
   - code: zd

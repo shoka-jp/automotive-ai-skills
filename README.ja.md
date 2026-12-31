@@ -4,7 +4,7 @@
 
 警告灯、故障コード、見積もり、中古車。お金を払う前に、確かめることと聞くことが分かります。ChatGPTやClaudeに貼り付ける質問文も作れます。**無料・会員登録なし。**
 
-**赤い警告灯がついた方：** [すぐすること](./docs/car-stopped.ja.md#赤い警告灯)<br>**車が動かない方：** [電話する順番](./docs/car-stopped.ja.md)<br>**エンジンがかからない方：** [1分で確かめる](./docs/car-does-not-start.ja.md)
+**赤い警告灯がついた方：** [すぐすること](./docs/car-stopped.ja.md#赤い警告灯)<br>**車が動かない方：** [電話する順番](./docs/car-stopped.ja.md)<br>**エンジンがかからない方：** [1分で確かめる](./docs/car-does-not-start.ja.md)<br>**パンクした方：** [まずすること](./docs/flat-tire.ja.md)
 
 <div class="cta-row">
 <a class="btn btn-primary" href="https://shoka-jp.github.io/automotive-ai-skills/tools/vehicle-brief.ja.html">チェックリストを作る&nbsp;→</a>
@@ -15,7 +15,7 @@
 
 ## 困りごとから選ぶ
 
-- [**車が動かない・赤い警告灯がついた**](./docs/car-stopped.ja.md)<br>先に安全な所に止めます。点滅する警告灯、煙、ブレーキの異常も同じです。電話する順番と、来てもらう前に聞くこと。
+- [**車が動かない・パンクした・赤い警告灯がついた**](./docs/car-stopped.ja.md)<br>先に安全な所に止めます。点滅する警告灯、煙、ブレーキの異常も同じです。電話する順番と、来てもらう前に聞くこと。
 - [**オレンジや黄色の警告灯・変な音・いつもと違う**](https://shoka-jp.github.io/automotive-ai-skills/tools/symptom-card.ja.html)<br>分かるものを押すだけで、整備工場で見せるカードができます。
 - [**故障コードを言われた（P0420など）**](https://shoka-jp.github.io/automotive-ai-skills/tools/trouble-codes.ja.html)<br>番号を入れると、車が気づいたこと、お金をかける前に見られる所、整備工場で聞くことが分かります。
 - [**故障コードを見てみたい**](https://shoka-jp.github.io/automotive-ai-skills/tools/obd2-reader.ja.html)<br>練習用の車なら、ブラウザーですぐに試せます。自分の車にはアダプタが必要で、iPhoneでは読めません（実験中）。
@@ -92,7 +92,7 @@
 | 🛢️ [Diesel Specialist（ディーゼル専門）](./skills/diesel-specialist/README.ja.md) | コモンレール、DPF/EGR/アドブルー、グロープラグ、ターボ |
 | 🕰️ [Classic Car Restorer（旧車レストア）](./skills/classic-car-restorer/README.ja.md) | ポイント点火、キャブレター、錆診断、絶版部品の調達 |
 | 🚛 [Fleet Manager（フリート管理）](./skills/fleet-manager/README.ja.md) | 複数車両の整備スケジュール、コスト追跡、稼働計画 |
-| 🛞 [Tire & Wheel Advisor（タイヤ&ホイール）](./skills/tire-wheel-advisor/README.ja.md) | サイズ計算、フィッティング、夏冬戦略、摩耗診断、TPMS |
+| 🛞 [Tire & Wheel Advisor（タイヤ&ホイール）](./skills/tire-wheel-advisor/README.ja.md) | パンク、サイズ計算、フィッティング、夏冬戦略、摩耗診断、TPMS |
 | 🚚 [Commercial Vehicle & Truck Assistant（商用車・トラック）](./skills/commercial-vehicle-assistant/README.ja.md) | エアブレーキ、運行前点検、固縛、重量の基礎 |
 | 🎨 [Body & Paint Assistant（板金・塗装）](./skills/body-paint-assistant/README.ja.md) | へこみ・傷の評価、修理方法の選択、色合わせ、DIYの限界 |
 | 🪝 [Towing & Trailer Advisor（牽引・トレーラー）](./skills/towing-trailer-advisor/README.ja.md) | ヒッチ、垂直荷重、トレーラー配線とブレーキ、蛇行予防 |
@@ -107,6 +107,7 @@
 - 🚗 [車種別のリコールと購入前の確認点](https://shoka-jp.github.io/automotive-ai-skills/cars/README.ja.html) — 日本仕様の車のリコールなどを1車種1ページで。対象の製造年と、購入前に最初に確かめることも載せています。
 - 🆘 [車が動かなくなったら](./docs/car-stopped.ja.md) — 高速道路や旅行先での故障、バッテリー上がり、雪で動けないときに。電話する順番と、業者が出発する前に聞く4つのこと、請求で困ったときの相談先。印刷して車に入れておけます。
 - 🔋 [エンジンがかからないとき](./docs/car-does-not-start.ja.md) — 電話の前に1分で確かめること、バッテリーが上がったときに言うことと、つないではいけないとき、交換と言われたときに聞くこと。
+- 🛞 [タイヤがパンクしたとき](./docs/flat-tire.ja.md) — まずすること、釘を抜かない理由、応急修理キットとスペアタイヤを使う前に確かめること、直せるか・何本替えるかを店で聞く質問。
 - 🧾 [見積もりに「お願いします」と言う前に](./docs/before-you-say-yes.ja.md) — 車検や修理を頼む前に聞く6つの質問。店の人に画面を見せるか、印刷して答えを書き込めます。
 - ✍️ [サインの前に書いてもらうこと](./docs/before-you-sign.ja.md) — 中古車を買うとき、店に車を売るときに読み上げる質問と、注文書や契約書に入れてもらう一文。困ったときの相談先も載せています。
 - 📗 [日本のユーザー向けガイド](./docs/ja/japan-guide.md) — 米国向け記述の読み替え表、軽自動車・国内中古車市場での使い方、用語対訳

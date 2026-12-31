@@ -17,7 +17,7 @@ Each skill is a self-contained folder with a `README.md` describing what it does
 | [Diesel Specialist](./diesel-specialist/) | Common rail, DPF/EGR/SCR, glow plugs, diesel diagnosis | Diesel owners & fleets |
 | [Classic Car Restorer](./classic-car-restorer/) | Points, carburetors, rust, parts sourcing, restoration strategy | Classic owners & restorers |
 | [Fleet Manager](./fleet-manager/) | Multi-vehicle scheduling, cost tracking, downtime planning | Businesses & multi-car households |
-| [Tire & Wheel Advisor](./tire-wheel-advisor/) | Sizing math, fitment, seasonal strategy, wear diagnosis, TPMS | Anyone buying tires or wheels |
+| [Tire & Wheel Advisor](./tire-wheel-advisor/) | Flat tires, sizing math, fitment, seasonal strategy, wear diagnosis, TPMS | Anyone buying tires or wheels, or with a flat tire |
 | [Commercial Vehicle & Truck Assistant](./commercial-vehicle-assistant/) | Air brakes, pre-trip inspection, load securing, weight awareness | Owner-operators & work-vehicle drivers |
 | [Body & Paint Assistant](./body-paint-assistant/) | Dent/scratch assessment, repair paths, paint matching, DIY limits | Owners, detailers, used-car buyers |
 | [Towing & Trailer Advisor](./towing-trailer-advisor/) | Hitches, tongue weight, trailer wiring/brakes, sway prevention | First-time towers, boat & camper owners |
@@ -30,6 +30,7 @@ Each skill is a self-contained folder with a `README.md` describing what it does
 ## Which skill do I need?
 
 - **"My car does not start"** → first [what to check for one minute](../docs/car-does-not-start.md), then Vehicle Troubleshooting
+- **"I have a flat tire / a nail in my tire"** → first [what to do now](../docs/flat-tire.md), then Tire & Wheel Advisor
 - **"My car does not go on / I am stuck in snow"** → in Japan first [whom to call and what to ask](../docs/car-stopped.md), then Vehicle Troubleshooting
 - **"A light is on / I have a code"** → OBD-II Diagnostic Assistant
 - **"It makes a noise / smells / leaks / shakes"** → Vehicle Troubleshooting
