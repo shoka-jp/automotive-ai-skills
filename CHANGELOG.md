@@ -9,6 +9,10 @@ invalidates existing links or skill usage patterns.
 
 ## [Unreleased]
 
+### Changed
+
+- The car-free demo command (English, Japanese and Spanish) uses obd2-mcp v0.12.0, and the page that reads a car names this version in its report. The code with which the page reads a car is the same as before.
+
 ## [1.9.0] - 2026-12-31
 
 New pages say what to do when a car does not start, has a flat tire or shows a red or an orange warning light, and what a trouble code means. Please update Vehicle Troubleshooting and Tire & Wheel Advisor above all, or paste them or the combined prompt again if you use them that way: with a car that does not start or has a flat tire, an AI now says what to do before it asks for make, model and year. OBD-II Diagnostic Assistant and Service Intake Assistant know one more reason not to drive on: the engine light together with an engine that shakes or is weak. No mechanic has checked the new pages; an AI wrote them and others checked them.

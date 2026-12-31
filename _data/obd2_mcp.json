@@ -1,8 +1,8 @@
 {
   "about": "Made by scripts/copy_obd2_mcp.py from https://github.com/shoka-jp/obd2-mcp (MIT License). Do not edit.",
-  "version": "0.11.0",
-  "commit": "44a511c084b33c77f4252e7fcdf62fb017a6a6c1",
-  "folder": "0.11.0-44a511c",
+  "version": "0.12.0",
+  "commit": "545adf01258dbc8faa99f4c99ede096dfeefce30",
+  "folder": "0.12.0-545adf0",
   "files": {
     "adapter-note.js": "f955611b4470a62815680d0ebad952ddedfc57eac76cf0e8bc2a2eceb5119cde",
     "ble-layouts.js": "b29bfb5b240fd3823ee54bd6e86ea66374cf2e825d3e6a5bf1f3ca2ee6f7d8b5",
@@ -12,7 +12,7 @@
     "dtc.js": "10a094105cf807bd741091557a1730f4d1174ca9f03d4a77b60f8d0fa534b85a",
     "elm327.js": "01f8a9a93bb0c795929a603d0a3e220f9f4ec4095aa24384ea0f91d45d2c6ea2",
     "hide.js": "9e67885c53868fca8d08c7efe1b36befa441b510e664e67650688e3aca360a4a",
-    "hints.js": "3653706b62d38425cd4c8bfba64044d9e365cc568284076916d0ccb5683e6426",
+    "hints.js": "46b6cb4fce87949bcfe36c5169474558b3ceff6f2a12cef505c3b30c5ba9ab7b",
     "identify.js": "cd416bfe62e01b46c89ab1d2bee318aeeca2a1c1c6689aa139f932861cfe3dd4",
     "mock.js": "6e4337eb30d62c5a81763a69f4f3e8f79432efad422d170e7ac5ae799dc87ab5",
     "mode06.js": "6e03a1163d2b704f198cb0576f76fec6ae8b798f70fe41d3e880eca25df569e7",
@@ -28,11 +28,11 @@
     "supported-pids.js": "2dfacaf7fea642182ac25b159205650c6d0038733f1066b9bb8ca1e08d890280",
     "units.js": "e5488b3d4b535072f3902294ac3c55c2ad731ea27f0b33049b3bbe0ab2a769e4",
     "vehicle-info.js": "f5e134d7a0c89445845ebd4659d7baa4257c0be8de1b89bb76f94f1d591cb4f6",
-    "version.js": "56ddccfe6e0dcb3d85a9da8418e6382b3b6020dc0bacaf036fc6970866b3a69d",
+    "version.js": "a37986236818776c35a82b54d63edf324b71e6ce794fef2c5f9baf60365e0cac",
     "vin.js": "44fb3a254117b2d14dc5524ea96f23633460f39d7d692c2aac018d687d46bc9f",
     "web.js": "40e389dc9e7b578f9e731a402c7520d4e7f4570f112f2428a66982853be721f9",
     "LICENSE.txt": "8ac17a8065fc05213f46911c320e102d9d0b2a54fad9946773b26c08510ca138"
   },
   "fakes": "da2ce1109659d43d65cbd69664695bea9625c0bf05bc4905f1fb990039df64e5",
-  "form": "cd56a8d0fcd2938e4ad91f626cb6aa7d8f9f3192d030dd09ee7026a5048f355e"
+  "form": "72679dd76ae2d9cad65652d033119731a157648678f6a25a8862556f852e3fb5"
 }
