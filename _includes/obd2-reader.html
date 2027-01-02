@@ -57,6 +57,11 @@ start, prepare (before a real car is connected), reading (or checking), result, 
       <p id="kept-text"></p>
       <p id="kept-buttons" class="two"><button id="kept-show" class="btn" type="button" aria-describedby="kept-text">{{ t.show }}</button> <button id="kept-delete" class="btn" type="button" aria-describedby="kept-text">{{ t.delete_it }}</button></p>
     </div>
+    {%- comment -%} The result from before a repair. Only its owner puts it there and takes it away. {%- endcomment %}
+    <div id="before" class="kept" hidden>
+      <p id="before-text"></p>
+      <p id="before-buttons" class="two"><button id="before-show" class="btn" type="button" aria-describedby="before-text">{{ t.show_before }}</button> <button id="before-drop" class="btn" type="button" aria-describedby="before-text">{{ t.delete_it }}</button></p>
+    </div>
     <p class="go own" hidden><button id="own-start" class="btn btn-primary" type="button" aria-describedby="own-start-note" disabled><span class="sign"><svg class="socket" viewBox="0 0 120 52" aria-hidden="true" focusable="false">{{ socket }}</svg></span> {{ t.own_start }}</button> <span id="own-start-note" class="small">{{ t.own_start_note }}</span></p>
     <p class="go"><button class="btn btn-primary" type="button" data-car="{{ cars[0].id }}" aria-describedby="start-note" disabled><span class="sign lamp{% if cars[0].light %} lit{% endif %}">{{ lamp }}</span> {{ t.start }}</button> <span id="start-note" class="small">{{ t.start_note }}</span></p>
     <section id="own" aria-labelledby="own-title">
@@ -159,11 +164,28 @@ start, prepare (before a real car is connected), reading (or checking), result, 
     <p id="mark" class="mark">{{ t.mark }}</p>
     <div id="lacks" class="gap" hidden><p id="gap"></p> <button id="why" class="btn" type="button">{{ t.find_out }}</button></div>
     <div id="now" hidden>
-      <p id="light-stay" class="gap" data-halt="{{ site.data.symptom_card.halt }}" data-stay="{{ t.light_stay }}" hidden></p>
-      <p class="unplug"><strong>{{ t.unplug }}</strong>{{ t.script.space }}{{ t.unplug_text }}<span id="stays">{{ t.script.space }}{{ t.stays }}</span></p>
-      <p id="light-now" class="gap" hidden>{{ t.light_now }}</p>
+      {%- comment -%} Opened long after the reading: this stands there instead of what to do with the adapter, and ".yet" before the two warnings. {%- endcomment %}
+      <div id="past" class="kept" hidden><p id="past-text"></p> <button id="past-again" class="btn btn-primary" type="button" data-again="{{ t.again }}" data-compare="{{ t.again_compare }}"></button></div>
+      <p id="light-stay" class="gap" data-halt="{{ site.data.symptom_card.halt }}" data-stay="{{ t.light_stay }}" hidden><span class="yet">{{ t.not_yet }}{{ t.script.space }}</span><span id="light-stay-text"></span></p>
+      <p id="unplug" class="unplug"><strong>{{ t.unplug }}</strong>{{ t.script.space }}{{ t.unplug_text }}{{ t.script.space }}<span id="stays"></span></p>
+      <p id="light-now" class="gap" hidden><span class="yet">{{ t.not_yet }}{{ t.script.space }}</span>{{ t.light_now }}</p>
+      {%- comment -%} Here, where somebody decides what to do with the car: after the repair, this result cannot be read any more. {%- endcomment %}
+      <div id="keep" role="group" aria-labelledby="keep-title" hidden>
+        <h3 id="keep-title">{{ t.keep }}</h3>
+        <button id="keep-it" class="btn" type="button" aria-describedby="keep-text">{{ t.keep_it }}</button>
+        <p id="keep-text" class="small">{{ t.keep_text }}</p>
+        <p id="keep-status" tabindex="-1"></p>
+      </div>
       <p id="fits"></p>
     </div>
+    {%- comment -%} After a repair: what has become of the codes from before, and both readings in one table. data-ask: faults that nobody feels. {%- endcomment %}
+    <section id="since" aria-labelledby="since-title" data-ask="{{ site.data.symptom_card.halt }} {{ site.data.obd2_reader.unfelt }}" hidden>
+      <h3 id="since-title"></h3>
+      <ul id="since-said" class="said"></ul>
+      <details id="since-see"><summary>{{ t.since_both }}</summary><div id="since-both"></div></details>
+      <button id="since-drop" class="btn quiet" type="button">{{ t.before_delete }}</button>
+    </section>
+    <p id="since-status" tabindex="-1"></p>
     <ul id="said" class="said">
       <li><span class="sign lamp" id="light">{{ lamp }}</span><p></p></li>
       <li><span class="sign" id="count" aria-hidden="true"></span><p></p></li>
@@ -173,6 +195,7 @@ start, prepare (before a real car is connected), reading (or checking), result, 
     {%- capture meanings -%}{{ '/tools/trouble-codes' | append: suffix | append: '.html' | relative_url }}{%- endcapture %}
     <div id="meanings" role="group" aria-label="{{ t.meanings }}" data-page="{{ meanings }}" data-more="{{ t.meanings_more }}" hidden></div>
     <template id="meaning-note"><p class="small">{{ t.meanings_note }}{{ t.script.space }}<a href="{{ meanings }}">{{ t.meanings_all }}&nbsp;→</a></p></template>
+    <p id="next-car" hidden><button class="btn" type="button"></button></p>
     <div class="actions">
       <button id="copy" class="btn btn-primary" type="button" aria-describedby="copy-text">{{ t.copy }}</button>
       <p id="copy-text" class="small">{{ t.copy_text }}</p>
@@ -182,7 +205,7 @@ start, prepare (before a real car is connected), reading (or checking), result, 
         <h3 id="pass-title">{{ t.pass }}</h3>
         <p class="two"><button id="share" class="btn" type="button" aria-describedby="pass-text">{{ t.share }}</button> <button id="print" class="btn" type="button" aria-describedby="pass-text">{{ t.print }}</button> <button id="save" class="btn" type="button" aria-describedby="pass-text">{{ t.save }}</button></p>
         <p id="pass-status"></p>
-        <p id="pass-text" class="small">{{ t.pass_text }}</p>
+        <p id="pass-text" class="small" data-alone="{{ t.pass_text }}" data-since="{{ t.pass_text_since }}"></p>
       </div>
       <button id="another" class="btn" type="button">{{ t.another }}</button>
       <div id="own-actions" hidden>

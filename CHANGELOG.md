@@ -9,9 +9,15 @@ invalidates existing links or skill usage patterns.
 
 ## [Unreleased]
 
+### Added
+
+- Page that reads a car: [before and after a repair](https://shoka-jp.github.io/automotive-ai-skills/tools/obd2-reader.html#catalyst) ([日本語](https://shoka-jp.github.io/automotive-ai-skills/tools/obd2-reader.ja.html#catalyst)). One button keeps a result in this browser until its owner deletes it. The next reading stands beside it: which codes are back, new or gone, and both in one table. A workshop clears the codes after a repair, so the page calls a code that is gone a good sign only when the car has finished its own test of that part again or, for codes without such a test, was driven enough. Otherwise it says what is missing, and how much further to drive. After a fault that nobody feels, such as the brake light switch, it sends its reader to the phone and not to the road. A practice car shows all of it. Tried with simulated cars only.
+- What a trouble code means: what to ask when you pick the car up after a repair.
+
 ### Changed
 
-- The car-free demo command (English, Japanese and Spanish) uses obd2-mcp v0.12.0, and the page that reads a car names this version in its report. The code with which the page reads a car is the same as before.
+- The car-free demo command (English, Japanese and Spanish) uses obd2-mcp v0.12.0.
+- Page that reads a car: the report has the distance and the warm-ups since the codes were cleared, if the car counts them.
 
 ## [1.9.0] - 2026-12-31
 

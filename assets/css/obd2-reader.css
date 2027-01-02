@@ -21,6 +21,7 @@
 .reader .btn:hover { border-color: var(--blue); }
 .reader .btn-primary { background: var(--ink); color: var(--paper); }
 .reader .btn-primary:hover { background: var(--blue-deep); border-color: var(--blue-deep); }
+.reader .btn.quiet { width: auto; padding: 0.7rem 0; border-color: transparent; color: var(--blue); font-size: 0.875rem; font-weight: 400; text-decoration: underline 1px; text-underline-offset: 3px; } /* what deletes something does not stand out */
 .reader button:disabled { opacity: 0.55; cursor: wait; }
 .go { display: grid; justify-items: start; gap: 0.4rem; }
 .own:not([hidden]) ~ .go { margin-top: 0.9rem; }
@@ -126,8 +127,25 @@
 .said li + li { border-top: 1px solid var(--rule); }
 .said p { align-self: center; margin: 0; font-size: 0.9375rem; line-height: 1.55; }
 .said strong { font-size: 1rem; }
+.reader #since { margin-top: 1.1rem; }
+.doc.reader #since h3 { margin: 0; font-size: 1.05rem; }
+#since .said { margin-top: 0.5rem; }
+#since .sign:not(.lamp) { color: #fff; }
+.said :is(.next, .why) { margin-top: 0.45rem; }
+.said .next { color: var(--ink); }
+:is(#since-status, #keep-status):focus { outline: none; }
+#past .btn { margin-top: 0.6rem; }
+#since summary { width: fit-content; padding: 0.7rem 0; color: var(--blue); font-size: 0.875rem; cursor: pointer; }
+#since details[open] { margin-bottom: 0.9rem; padding: 0 0.8rem 0.8rem; border: 1px solid var(--rule); background: var(--paper-raised); }
+.doc.reader #since h4 { margin: 0.9rem 0 0; font-size: 1rem; }
+.doc.reader #since h4:first-child { margin-top: 0.2rem; }
+.doc.reader #since table { table-layout: fixed; font-size: 0.875rem; }
+.doc.reader #since :is(th, td) { padding: 0.35rem 0.4rem 0.35rem 0; white-space: normal; overflow-wrap: anywhere; }
+.doc.reader #since thead th { padding: 0.3rem 0.4rem; }
+.doc.reader #since :is(tbody th, td) { padding: 0.35rem 0.1rem 0.35rem 0.4rem; background: none; }
+.doc.reader #since th:first-child { width: 37%; }
 #meanings { margin-top: 0.7rem; }
-#meanings:not([hidden]) + template + .actions { margin-top: 0.7rem; }
+#next-car { margin-top: 0.9rem; }
 #meanings details.code { margin-top: 0.5rem; }
 #meanings summary { padding: 0.5rem 0.8rem; }
 #meanings .first { margin: 0; padding: 0.6rem 0.8rem; border-left: 4px solid var(--orange); background: var(--caution-b); color: var(--ink); font-size: 0.9375rem; line-height: 1.55; }
@@ -139,8 +157,11 @@
 .actions details { width: 100%; }
 .actions summary { width: fit-content; padding: 0.7rem 0; color: var(--blue); font-size: 0.875rem; cursor: pointer; }
 .actions textarea { width: 100%; padding: 0.7rem; border: 1px solid var(--grease); background: var(--paper); color: var(--ink); font: 1rem/1.5 var(--body); resize: vertical; }
-:is(#copy-status, #pass-status, #table-status, #record-status) { font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
-:is(#copy-status, #pass-status, #table-status, #record-status):empty { display: none; }
+:is(#copy-status, #pass-status, #table-status, #record-status, #keep-status, #since-status) { font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+:is(#copy-status, #pass-status, #table-status, #record-status, #keep-status, #since-status):empty { display: none; }
+#keep { margin-top: 0.9rem; }
+.doc.reader #keep h3 { margin: 0 0 0.5rem; font-size: 1rem; }
+#keep p { margin-top: 0.4rem; }
 .actions .two { width: 100%; max-width: 34rem; }
 .group { width: 100%; margin: 0.8rem 0; padding: 0.9rem 0; border: solid var(--rule); border-width: 1px 0; }
 .doc.reader .group h3 { margin: 0; font-size: 1rem; }
@@ -185,16 +206,16 @@
 
 @media (max-width: 560px) { .doc.reader { padding-top: 1rem; } .reader .btn { width: 100%; } }
 /* A phone with the text at 200 %: the sign stands above its text and not beside it. */
-@media (max-width: 18em) { .said li, .cars button { grid-template-columns: minmax(0, 1fr); } .go .sign { display: none; } .doc.reader :is(th, td) { padding: 0.45rem 0.2rem; } .part { padding: 0 0.6rem; } .doc.reader #sent :is(th, td) { min-width: 0; } }
+@media (max-width: 18em) { .doc.reader #since tr { display: flex; flex-wrap: wrap; } .doc.reader #since thead th:first-child { display: none; } .doc.reader #since tbody th:first-child { width: 100%; border-bottom: 0; } .doc.reader #since :is(td, thead th) { width: 50%; } .said li, .cars button { grid-template-columns: minmax(0, 1fr); } .go .sign { display: none; } .doc.reader :is(th, td) { padding: 0.45rem 0.2rem; } .part { padding: 0 0.6rem; } .doc.reader #sent :is(th, td) { min-width: 0; } }
 @media (forced-colors: active) { .mark { background: none; } .lamp.lit svg { filter: none; } }
 @media print {
-  #reading, #now, #moving, #units, #meanings, #soon, .actions, .reader .foot { display: none; }
+  #reading, #now, #moving, #units, #meanings, #soon, #keep, #next-car, .actions, .reader .foot, .said .next, #since .btn, #since-see > summary, #since-both .part, #since-status { display: none; } /* the values of the sensors stand in the report */
   .address { display: block; font-size: 0.8rem; }
   .doc.reader h1 { margin: 0; padding: 0; border: 0; font-size: 1.1rem; }
   .reader section { margin-top: 0.6rem; }
   .said, .part { box-shadow: none; break-inside: avoid; }
   .said li { padding: 0.4rem 0.75rem; }
-  .said .sign, #count, .lamp.lit { background: none; border-color: #000; color: #000; }
+  .said .sign, #since .sign:not(.lamp), #count, .lamp.lit { background: none; border-color: #000; color: #000; }
   .doc.reader #report h3 { margin-top: 0.8rem; padding-top: 0.6rem; }
   .part { margin-top: 0.5rem; }
   .part summary { padding: 0.4rem 0; list-style: none; }

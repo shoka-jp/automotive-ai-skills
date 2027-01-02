@@ -80,10 +80,11 @@ try {
       // Unplug first, then compare with the dashboard, then the three statements. Nothing says that this is practice.
       await page.screenshot({ path: `browser-artifacts/reader-own-${lang}.png` });
       assert.equal(await focused(page), 'result-title');
-      const lines = await page.locator('#result > :visible, #now > *').evaluateAll(list => list.map(node => [node.id || node.className, node.textContent.trim()]));
-      assert.deepEqual(lines.map(([id]) => id).slice(0, 7), ['result-title', 'now', 'light-stay', 'unplug', 'light-now', 'fits', 'said']);
-      assert.deepEqual([await visible(page, 'light-now'), await visible(page, 'light-stay')], [true, false], 'the light is on: call before the next drive');
-      assert.ok(lines[3][1].startsWith(t.unplug) && lines[5][1].startsWith(t.compare), lines.join('\n'));
+      const lines = await page.locator('#result > :visible, #now > :visible').evaluateAll(list => list.map(node => [node.id || node.className, node.innerText.trim()]));
+      assert.deepEqual(lines.map(([id]) => id).slice(0, 8), ['result-title', 'now', 'unplug', 'light-now', 'keep', 'fits', 'said', 'meanings'], 'the light is on: call before the next drive, and keep the result for after the repair');
+      assert.ok(lines[2][1].startsWith(t.unplug) && lines[5][1].startsWith(t.compare), lines.join('\n'));
+      const { y: keepTop, height: keepHigh } = await page.locator('#keep-it').boundingBox();
+      assert.ok(keepTop + keepHigh <= 640, `after the repair it is too late, so the button ends at ${keepTop + keepHigh} px, on the first screen`);
       assert.deepEqual([await visible(page, 'mark'), await page.locator('#report .tag').count(), await visible(page, 'another'), await visible(page, 'again')], [false, 0, false, true]);
       const report = await page.locator('#copied').inputValue();
       assert.ok(report.includes('P0420') && !/Practice|練習用|made up|架空/.test(report));
@@ -273,6 +274,207 @@ try {
       assert.deepEqual([await kept(page), await visible(page, 'own-start')], [[0, 0, ''], true]);
       await context.close();
     }
+    { // Before and after a repair: one tap keeps the result in the browser, and days later, in another tab, the next reading stands beside it.
+      const { context, page, asked, errors } = await visit(lang, { prepare: dialog }), questions = [];
+      const follow = page => { page.on('pageerror', error => errors.push(error.message)); page.on('dialog', question => { questions.push(question.message()); question.accept(); }); };
+      follow(page);
+      await ready(page);
+      const said = JSON.parse(await text(page, 'words')), mains = page => page.locator('#since-said strong').allTextContents(), line = (name, list = 'P0420') => said.since_said[name].replace('LIST', list), { drive, watch } = said.since_said;
+      const next = page => page.locator('#since-said .next').allTextContents(), at = text => text.match(/[（(](.*)[）)]$/)[1];
+      await button(page);
+      await car(page);
+      await press(page, '#connect');
+      await shown(page, 'result');
+      assert.deepEqual([await visible(page, 'keep-it'), await visible(page, 'keep-text'), await visible(page, 'since'), await visible(page, 'past'), await text(page, 'stays'), await kept(page)], [true, true, false, false, '', [1, 0, '']], 'nothing stays in the browser without the tap');
+      await page.screenshot({ path: `browser-artifacts/reader-keep-${lang}.png` });
+      await listen(page);
+      await page.locator('#keep-it').focus();
+      await page.keyboard.press('Enter');
+      await page.waitForFunction(() => document.getElementById('keep-it').hidden);
+      assert.deepEqual([await kept(page), await text(page, 'keep-status'), (await heard(page)).at(-1), await focused(page), await text(page, 'stays'), await visible(page, 'keep-title')], [[1, 1, ''], said.keep_done, said.keep_done, 'keep-status', '', false]);
+      // What is kept holds no chassis number, and the page says the same after it was loaded again.
+      assert.doesNotMatch(await page.evaluate(() => localStorage.getItem('obd2-reader-before')), /\b[A-HJ-NPR-Z0-9]{17}\b|"vin"/i);
+      await page.reload();
+      await shown(page, 'keep-status');
+      assert.deepEqual([await visible(page, 'since'), await visible(page, 'keep-it'), await small(page)], [false, false, []], 'not beside itself');
+      // The next morning: nobody stands at the car with the adapter in it any more.
+      await page.clock.install({ time: Date.now() + 13 * 3_600_000 });
+      await page.reload();
+      await shown(page, 'past');
+      assert.deepEqual([await text(page, 'past-text'), await visible(page, 'unplug'), await visible(page, 'fits'), await text(page, 'past-again')], [said.past_before, false, false, await page.locator('#past-again').getAttribute('data-compare')]);
+      assert.ok((await page.locator('#light-now').innerText()).startsWith(await page.locator('#light-now .yet').textContent()), 'the light may be off by now');
+      await page.goto(`${address(lang)}#nothing`);
+      await shown(page, 'before');
+      assert.deepEqual([await visible(page, 'kept'), (await text(page, 'before')).includes('P0420')], [false, false], 'one box for one result, without a code');
+      // Another tab.
+      const later = await context.newPage();
+      follow(later);
+      await dialog(later);
+      await later.goto(address(lang));
+      await shown(later, 'before');
+      await ready(later);
+      await later.screenshot({ path: `browser-artifacts/reader-before-${lang}.png` });
+      await press(later, '#before-show');
+      await shown(later, 'result');
+      const car_before = await text(later, 'result-car');
+      assert.deepEqual([car_before, await visible(later, 'since'), await visible(later, 'past'), await visible(later, 'unplug'), await visible(later, 'delete'), await text(later, 'keep-status')], [said.before_car.replace('TIME', at(car_before)), false, true, false, true, said.keep_done], 'also on the same day: this is not the car of now');
+      // The button there leads to the question, like every way to a car. The codes were cleared, and this car knows no permanent codes any more.
+      await comeToTheButton(later, '#past-again', way);
+      await plug(later, { way, car: 'cleared', says: { '0A': '4A00' } });
+      await press(later, '#connect');
+      await shown(later, 'since');
+      assert.deepEqual([await mains(later), await next(later)], [[line('open')], [`${drive}${said.space}${watch}`]], 'gone, and still nobody can say that it is repaired');
+      assert.deepEqual((await later.locator('#result > :visible').evaluateAll(list => list.map(node => node.id))).slice(0, 4), ['result-title', 'now', 'since', 'said'], 'unplug first, then this, then the state of today');
+      const { y: sinceTop } = await later.locator('#since-said li').first().boundingBox();
+      assert.ok(sinceTop < 480, `it begins on the first screen: ${sinceTop} px`);
+      assert.deepEqual([await visible(later, 'keep'), await visible(later, 'since-drop'), await visible(later, 'next-car'), await visible(later, 'past'), await text(later, 'stays'), await small(later), await fits(later)], [false, true, false, false, said.stays_both, [], true]);
+      const below = await text(later, 'said');
+      assert.ok(!below.includes(said.why_stay) && !below.includes(said.tests_not_done_why), 'nobody has to find out why the codes were cleared');
+      await later.screenshot({ path: `browser-artifacts/reader-after-${lang}.png` });
+      // What the workshop gets has it, without the advice to the owner.
+      await press(later, '#share');
+      await later.waitForFunction(() => sent.length);
+      const passed = (await later.evaluate(() => sent[0].text));
+      assert.ok(passed.includes(`\n- ${line('open')}`) && /P0420 → (?:none|なし)/.test(passed) && !passed.includes(drive) && !passed.includes(watch) && !passed.includes(said.question_after), passed);
+      assert.equal(await text(later, 'pass-text'), await later.locator('#pass-text').getAttribute('data-since'));
+      assert.ok((await later.locator('#copied').inputValue()).includes(said.question_after));
+      // Loaded again, after a locked phone: the same. Some days later the car has finished its tests.
+      await later.reload();
+      await shown(later, 'since');
+      assert.deepEqual(await mains(later), [line('open')]);
+      const again = async (fake, from = '#again') => { await comeToTheButton(later, from, way); await plug(later, { way, ...fake }); await press(later, '#connect'); await later.waitForFunction(() => !document.getElementById('result').hidden); };
+      await again({ car: 'healthy', says: { '0A': '4A00', '0130': '41300F', '0131': '41310142' } });
+      assert.deepEqual([await mains(later), await later.locator('#since-said .lamp').count()], [[line('good')], 1]);
+      // It has come back; or nobody has cleared it; or it is another car, and then neither the workshop nor an AI gets a comparison.
+      await again({ car: 'catalyst', says: { '0130': '413001', '0131': '4131000C' } });
+      assert.deepEqual([await mains(later), await visible(later, 'light-now')], [[line('back')], true]);
+      assert.ok(!(await text(later, 'since-said')).includes(watch), 'nobody is sent out to drive');
+      await again({ car: 'catalyst' });
+      assert.deepEqual(await mains(later), [line('still')]);
+      await again({ car: 'misfire' });
+      assert.deepEqual([await mains(later), await visible(later, 'since-see'), await visible(later, 'since-drop')], [[said.since_said.other_car], false, true]);
+      await press(later, '#share');
+      await later.waitForFunction(() => sent.length);
+      for (const passed of [await later.evaluate(() => sent[0].text), await later.locator('#copied').inputValue()]) assert.ok(!passed.includes('P0420') && !passed.includes(said.question_after), passed);
+      // A wrong tap deletes nothing: the page asks first. Then it is gone here, in the browser and in the texts. The result of today stays where it is.
+      assert.deepEqual(questions, []);
+      later.removeAllListeners('dialog');
+      later.once('dialog', question => question.dismiss());
+      await press(later, '#since-drop');
+      assert.deepEqual([await kept(later), await visible(later, 'since')], [[1, 1, ''], true]);
+      follow(later);
+      await listen(later);
+      await press(later, '#since-drop');
+      await later.waitForFunction(() => document.getElementById('since').hidden);
+      assert.deepEqual([questions, await kept(later), await visible(later, 'result'), await visible(later, 'keep-it'), await focused(later), await text(later, 'since-status'), (await heard(later)).at(-1)], [[said.before_sure], [1, 0, ''], true, true, 'since-status', said.before_deleted, said.before_deleted]);
+      const { y: statusTop } = await later.locator('#since-status').boundingBox();
+      assert.ok(statusTop >= 0 && statusTop < 640, `what has happened stands on the screen: ${statusTop} px`);
+      assert.ok(!(await text(later, 'reader')).includes('P0420') && !(await later.locator('#copied').inputValue()).includes('P0420'), 'also not where nobody sees it');
+      // The other tab, which shows the start, has lost its box.
+      await page.waitForFunction(() => document.getElementById('before').hidden);
+      // This one is kept in turn, and the other tab has the box again. There, another reading stands beside it; deleting that one leaves the one from before.
+      await press(later, '#keep-it');
+      await shown(page, 'before');
+      await again({ car: 'misfire', says: { '03': '4300', '07': '4700', '0A': '4A00', '0101': '410100076500' } });
+      await press(later, '#delete');
+      assert.deepEqual([await kept(later), await visible(later, 'before'), await text(later, 'kept-text'), questions.length], [[0, 1, ''], true, said.deleted_one, 1]);
+      await press(later, '#before-drop');
+      assert.deepEqual([await kept(later), await text(later, 'before-text'), await visible(later, 'before-buttons'), await focused(later), questions.length], [[0, 0, ''], said.before_deleted, false, 'own-start', 2]);
+      // One delete for one result, also when it is in the tab and in the browser.
+      await comeToTheButton(later, '#own-start', way);
+      await plug(later, { way });
+      await press(later, '#connect');
+      await shown(later, 'result');
+      await press(later, '#keep-it');
+      await press(later, '#delete');
+      assert.deepEqual([await kept(later), await visible(later, 'result'), await text(later, 'before-text'), questions.length], [[0, 0, ''], false, said.before_deleted, 3]);
+      // Somebody forgets to keep it and comes back with the tab still open: the page asks before the next reading takes its place, whatever way leads
+      // there, and not right after the reading. Without an answer that it can follow, it goes back to the result.
+      const read = async fake => { await plug(later, { way, ...fake }); await press(later, '#connect'); await shown(later, 'result'); };
+      await comeToTheButton(later, '#own-start', way);
+      await read({});
+      let asks = questions.length;
+      await comeToTheButton(later, '#again', way);
+      assert.equal(questions.length, asks, 'not right after the reading');
+      await later.evaluate(() => { const last = JSON.parse(sessionStorage.getItem('obd2-reader')); sessionStorage.setItem('obd2-reader', JSON.stringify({ ...last, at: last.at - 2 * 3_600_000 })); });
+      for (const from of ['again', 'loaded', 'back', 'start']) {
+        asks = questions.length;
+        if (from === 'start') { await later.goto(address(lang)); await ready(later); await press(later, '#own-start'); }
+        if (from !== 'start') { await later.goto(`${address(lang)}#my-result`); await later.reload(); await shown(later, 'result'); }
+        if (from === 'again') await press(later, '#again');
+        if (from === 'back') { await press(later, '#again'); await shown(later, 'question'); await later.goBack(); await shown(later, 'result'); await later.goForward(); }
+        if (from === 'loaded') { await later.goto(`${address(lang)}#my-car`); await later.reload(); }
+        await shown(later, 'question');
+        if (from === 'again') await later.evaluate(() => { window.whole = Storage.prototype.setItem; Storage.prototype.setItem = () => { throw new DOMException('The quota has been exceeded.', 'QuotaExceededError'); }; });
+        await press(later, '#signs-no');
+        if (from === 'again') { // kept it shall be, and this browser does not
+          await shown(later, 'result');
+          assert.deepEqual([questions.slice(asks), await kept(later)], [[said.keep_ask, said.before_not_kept], [1, 0, '']]);
+          continue;
+        }
+        await shown(later, 'connect');
+        assert.deepEqual([questions.slice(asks), await kept(later)], [[said.keep_ask], [1, 1, '']], from);
+        if (from === 'start') break;
+        await later.evaluate(() => localStorage.clear());
+      }
+      await press(later, `#way-${way}`);
+      await read({ car: 'cleared' });
+      await shown(later, 'since');
+      assert.deepEqual(await mains(later), [line('stays')]);
+      // The tab stays open all night: when somebody looks at it again, it no longer speaks of a car of now.
+      await later.evaluate(() => { const now = Date.now; Date.now = () => now() + 13 * 3_600_000; document.dispatchEvent(new Event('visibilitychange')); });
+      assert.deepEqual([await visible(later, 'past'), await visible(later, 'unplug'), await next(later)], [true, false, []]);
+      await later.goto(`${address(lang)}#my-result`);
+      await later.reload();
+      await shown(later, 'since');
+      await press(later, '#since-drop');
+      await press(later, '#delete');
+      // Nothing to compare, nothing to keep: a car without a code.
+      await comeToTheButton(later, '#own-start', way);
+      await plug(later, { way, car: 'healthy' });
+      await press(later, '#connect');
+      await shown(later, 'result');
+      assert.deepEqual([await visible(later, 'keep'), await text(later, 'stays')], [false, said.stays]);
+      // A browser that keeps nothing says so.
+      await again({});
+      await later.evaluate(() => { window.whole = Storage.prototype.setItem; Storage.prototype.setItem = () => { throw new DOMException('The quota has been exceeded.', 'QuotaExceededError'); }; });
+      await press(later, '#keep-it');
+      await later.waitForFunction(() => document.getElementById('keep-status').textContent);
+      assert.deepEqual([await text(later, 'keep-status'), await visible(later, 'keep-it')], [said.before_not_kept, true]);
+      await later.evaluate(() => { Storage.prototype.setItem = whole; });
+      assert.deepEqual(errors, []);
+      // Something that this page cannot read is no result, and does no harm to a new one.
+      for (const strange of ['{"at": 1, "report": {"another": "form"}}', 'no JSON', '{"at": 1, "report": {"sections": {"read_dtcs": 5}}}', '{"at": 1, "report": {"started_at": {}, "sections": {"read_dtcs": {"data": {"stored_dtcs": [7, null], "modules": [null, 5]}}, "read_live_data": {"data": {"live_data": [1]}}}}}']) {
+        await later.evaluate(strange => localStorage.setItem('obd2-reader-before', strange), strange);
+        await later.goto(`${address(lang)}#my-result`);
+        await later.reload();
+        await shown(later, 'result');
+        assert.deepEqual([(await kept(later))[0], await visible(later, 'said'), (await text(later, 'report')).includes('P0420')], [1, true, true], strange);
+        await later.goto(`${address(lang)}#before-the-repair`);
+        await later.reload();
+        await later.waitForFunction(() => !document.getElementById('start').hidden || !document.getElementById('result').hidden);
+        assert.equal(await visible(later, 'trouble'), false, strange);
+      }
+      assert.deepEqual(asked.filter(url => !url.startsWith(base)), []);
+      await context.close();
+    }
+    { // After a repair, nobody is sent out to drive with a fault that nobody feels, or one that is a reason not to drive.
+      const { context, page } = await visit(lang, { prepare: dialog });
+      const show = codes => page.evaluate(async codes => {
+        const obd = await import(document.getElementById('reader').dataset.code), { report } = await obd.readCar(new obd.MockTransport('cleared'), { mock: true, progress: async () => {} }), { simulated, ...now } = report, was = structuredClone(now);
+        now.sections.read_permanent_dtcs.data.permanent_dtcs = [];
+        was.sections.read_permanent_dtcs.data.permanent_dtcs = codes;
+        was.sections.read_dtcs.data.stored_dtcs = codes;
+        localStorage.setItem('obd2-reader-before', JSON.stringify({ at: Date.now() - 9e8, report: was }));
+        sessionStorage.setItem('obd2-reader', JSON.stringify({ at: Date.now(), report: now, device: {}, version: 'x' }));
+      }, codes).then(() => page.goto(`${address(lang)}#my-result`)).then(() => page.reload()).then(() => page.locator('#since').waitFor());
+      const say = JSON.parse(await text(page, 'words')).since_said, next = async () => [...new Set(await page.locator('#since-said .next').allTextContents())];
+      for (const code of ['P0217', 'P0504', 'C0035']) { await show([code, 'P0420']); assert.deepEqual(await next(), [say.ask_first], code); }
+      await show(['P0420']);
+      const advice = await next();
+      assert.ok(advice.length === 1 && advice[0].startsWith(say.drive) && advice[0].endsWith(say.watch), advice.join());
+      await context.close();
+    }
     { // A browser without the interface: no dead button, the reason on the first screen, the address to open elsewhere, and the practice car.
       const { context, page, errors, start } = await visit(lang, { serial: false, hash: '#my-car' });
       await ready(page);
@@ -362,12 +564,12 @@ try {
       await again(['P0171', 'P0217']);
       await page.locator('#meanings details').first().waitFor();
       assert.deepEqual([await lines(), (await shown()).filter(name => name !== 'first')], [[false, true, true], ['P0217', 'P0171', 'P0420']]); // this car has P0420 among its permanent codes, too
-      assert.ok((await text(page, 'light-stay')).startsWith('P0217'));
+      assert.ok((await page.locator('#light-stay').innerText()).startsWith('P0217'));
       await page.route(/tools\/trouble-codes/, route => route.abort());
       await again(['P0171', 'P0217']);
       assert.deepEqual(await lines(), [false, true, false], 'without the page about codes');
       await again(['P0171']);
-      assert.deepEqual([await lines(), await text(page, 'light-stay')], [[true, false, false], '']);
+      assert.deepEqual([await lines(), await text(page, 'light-stay-text')], [[true, false, false], '']);
       await context.close();
     }
     { // Text at 200 %, both themes, and a keyboard.

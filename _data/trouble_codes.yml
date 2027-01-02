@@ -82,6 +82,9 @@ page:
       url: https://www.epa.gov/sites/default/files/2013-08/documents/420f09048.pdf
     - {text: "You need words for the workshop?", link: Make a symptom card in Japanese and English, url: /tools/symptom-card.html}
     - {text: "You already have an estimate?", link: Six questions before you say yes, url: /docs/before-you-say-yes.html}
+    - text: "Picking the car up after the repair? Ask: “How did you check that the repair worked?” The workshop normally clears the codes, so “no code” says little on that day. Ask, too, whether they can read the car once more after some days of normal driving, to see whether it has finished its own tests (readiness monitors), and whether that costs anything. If the light comes on before that, call them before the next drive."
+      link: "With an adapter: compare before and after yourself"
+      url: /tools/obd2-reader.html
     ai: Copy a question for an AI
     ai_note: For ChatGPT, Claude or another AI app. Fill in the car in the brackets.
     copied: Copied. Now paste it into your AI app.
@@ -174,6 +177,9 @@ page:
       url: https://toyota.jp/maintenance_note/t111_w101/pdf/w101_web_warranty_2210.pdf
     - {text: 工場でうまく説明できるか不安なら、, link: 症状カードを作る, url: /tools/symptom-card.ja.html}
     - {text: もう見積もりがあるなら、, link: 「お願いします」と言う前に聞く6つのこと, url: /docs/before-you-say-yes.ja.html}
+    - text: 修理が終わって車を受け取るときは、「修理のあと、どんな確認をしましたか」と聞いてください。工場は修理のあとにコードを消すのがふつうなので、その日の「コードなし」は、まだ決め手になりません。ふだんどおりに数日走ったあとで、もう一度読んで、車が自分でする検査（レディネスコード、レディネスモニター）が終わったかを見てもらえるかと、料金がかかるかも聞いてください。その前に警告灯がついたら、次に乗る前に電話してください。
+      link: アダプタがあれば、修理の前と後を自分で比べる
+      url: /tools/obd2-reader.ja.html
     ai: AIに聞く文章をコピー
     ai_note: ChatGPTやClaudeなどのAIアプリに貼り付けて、かっこの中に車のことを書いてください。
     copied: コピーしました。AIアプリに貼り付けてください。

@@ -15,6 +15,12 @@ cars:
 - {id: lean, light: true}
 - {id: partial, light: true}
 
+# Faults that nobody feels until it is too late: the switch of the brake light, the brake booster, the cooling of the engine and of a hybrid, the sensor
+# of the oil pressure, and everything about airbags, ABS and steering (B and C). After a repair, the page sends nobody out to drive with these codes,
+# nor with those of `halt` in _data/symptom_card.yml: it says to ask the workshop by phone. Leave out what is frequent, or what a driver feels anyway,
+# such as a misfire: otherwise nobody takes that sentence seriously.
+unfelt: P0480-P0485 P0504 P050F P0520-P0523 P0555-P0559 P0571-P0573 P0691-P0694 P0703 P0719 P0724 P0A93 P2600-P2603 B0000-C3FFF
+
 en:
   title: Read a car's trouble codes in your browser
   lead: No app, no account. The result stays on this device unless you send it.
@@ -156,7 +162,6 @@ en:
   learn: "What this car shows:"
   unplug: Before you drive off, switch off and unplug the adapter.
   unplug_text: It can get in the way of your feet and, left in, drain the battery.
-  stays: The result stays in this tab until you close it or delete the result.
   mark: Practice data. This is not your car.
   mark_short: Practice
   # Below the buttons, closed: which unfinished self-tests an inspection accepts. Numbers only with their official page. Never "you will pass".
@@ -179,16 +184,28 @@ en:
   copy: Copy the text to ask an AI
   copy_text: It holds a question and the whole report. Paste it into ChatGPT, Claude or another AI app.
   copy_see: See the text that is copied
-  pass: For the workshop, or to keep
+  pass: For the workshop
   share: Send it
   print: Print
   save: Save as a file
   pass_text: This holds the date, the three statements above and the whole report, without the question for an AI.
+  pass_text_since: This holds the date, the comparison with before the repair, the three statements above and the whole report, without the question for an AI.
   another: Read another practice car
   units_us: Show US units (°F, mph, miles, psi)
   units_metric: Show metric units (°C, km/h, km, kPa)
+  # Before and after a repair. A code that is gone is never called "repaired": the workshop clears the codes, so it is gone in any case.
+  keep: Before the repair
+  keep_it: Keep this result
+  keep_text: >-
+    Close this tab, and the result is gone. If you keep it and read the car again after the repair, you see both results side by side. It stays
+    only in this browser until you delete it. Whoever opens this page here can see it. It holds no chassis number (VIN).
+  before_delete: Delete the result from before the repair
+  since_both: See both side by side
+  not_yet: "If it is not repaired yet:"
+  again_compare: Read and compare
   again: Read again
   show: Show it
+  show_before: Show the old result
   delete_it: Delete it
   delete: Delete the result
   verdict: Is it the adapter or the car?
@@ -254,6 +271,108 @@ en:
     your_car: Your car (TIME)
     kept: The result of your car (TIME) is still in this tab.
     deleted: The result is deleted.
+    deleted_one: This result is deleted. The one from before the repair is still here.
+    stays: The result stays in this tab until you close it or delete the result.
+    stays_both: This result goes when you close the tab. The one from before the repair stays.
+    keep_done: This result is kept. Bookmark this page. After the repair, open it on this device in the same browser, and press “Read my own car”.
+    keep_ask: Keep the present result, to compare it with the next one? If not, the next reading takes its place.
+    past: This result does not show the car as it is now.
+    past_before: This result does not show the car as it is now. Once it is repaired, read it again.
+    before_car: Your car before the repair (TIME)
+    before_kept: The result from before the repair (TIME) is on this device. After the repair, press “Read my own car”, and you see both side by side.
+    before_not_kept: This browser keeps nothing. Send, print or save the result instead.
+    before_sure: Delete the result from before the repair? After the repair, it cannot be read again.
+    before_deleted: The result from before the repair is deleted.
+    before_broken: The result from before the repair cannot be read any more, so it is not compared.
+    next_after: See the same car after the repair
+    next_later: See the same car some days later
+    after_car: The same car, right after the repair
+    after_learn: The light is off, and no code is stored. That alone does not show that the repair has worked.
+    later_car: The same car, some days after the repair
+    later_learn: >-
+      Only now that the car has finished its own tests does a code that is gone mean something. With your own car, press “Keep this result”
+      before the repair, and you can compare like this.
+    since: Compared with before the repair (TIME)
+    since_practice: Compared with the same car before the repair
+    # LIST: the codes. PART: the tests of the car itself, by the names below. NUMBER: a distance. The first sentence of a line stands in bold and alone
+    # has to be right, because some read only that one. Then comes what to do, for the owner alone, and last the reason, for the workshop, too: "…_fact",
+    # "normal" to "soot", "unclear", "confirmed", "tested" and "driven".
+    since_said:
+      other_car: The result from before the repair does not fit this car.
+      other_car_more: >-
+        Either it is from another car, or the engine computer was replaced or got new software in the repair. If a workshop did it, ask there.
+        Only two results of one car can be compared. If it was another car, delete the old result below.
+      lit: The engine light is on, although no stored code could be read.
+      lit_more: Show this to a workshop.
+      gone_lit: "Gone: LIST. But while the light is on, that says little."
+      back: "There again: LIST."
+      back_more: One code can have several causes, so this does not show that the work was wrong. Show this result to the workshop that did it.
+      back_fact: The codes were cleared in between, and the car has found it once more.
+      still: "Still there: LIST."
+      still_more: >-
+        Not repaired yet? Then nothing has changed. After a repair, either nobody has cleared the codes, and this is the old entry, or a cause is
+        still there. If a workshop did it, ask whether it has cleared them.
+      new: "New, not there before the repair: LIST."
+      there: "There now: LIST. The result from before the repair could not show whether it was there then."
+      new_more: This alone does not show whether it has to do with the repair. Tell the workshop that did it.
+      unknown: "This result cannot show whether this is gone: LIST."
+      unknown_more: Read again. If that does not help, ask a workshop to read the codes.
+      unknown_fact: Not all trouble codes could be read.
+      stays: "The car still remembers: LIST. It is too early to say whether it is repaired."
+      stays_fact: >-
+        A scan tool cannot clear a code of this kind, so after a repair it is normal that it is still there. The car removes it itself when its
+        own test has passed.
+      stays_test: It has not finished its test of PART yet.
+      stays_long: It is still there after this distance. Ask a workshop to look at it again.
+      open: "Gone: LIST. It is too early to say whether it is repaired."
+      drive: If nothing feels wrong, drive as usual for some days, then read it again.
+      drive_more: If nothing feels wrong, drive as usual, and read it again after about NUMBER more.
+      uncounted: >-
+        If nothing feels wrong, drive as usual. It is not known how far it was driven since. If the light stays off and no code comes for some
+        weeks, that is a good sign.
+      watch: >-
+        If the light comes on or something feels wrong on the way, call the workshop before the next drive. If it flashes, or the engine shakes
+        or is weak, stop where it is safe and call.
+      ask_first: "Even if nothing feels wrong: before the next drive, ask the workshop by phone whether you may drive, and how it checked the repair."
+      long_test: >-
+        Some of these tests need special conditions, such as a cold start, steady speed, or a tank that is neither full nor nearly empty. Ask a
+        workshop what this car needs, and whether it can run the test.
+      normal: That is normal after a repair, because the codes are cleared then.
+      uncleared: The car's counters do not show that its codes were cleared since the first result.
+      test: The car has not finished its own test of PART yet.
+      driving: With a code like this, it is a good sign if it has not come back after about NUMBER.
+      uncounted_fact: With a code like this, what counts is driving without it coming back.
+      so_far: "Driven so far: NUMBER."
+      since_clear: NUMBER since the codes were cleared
+      since_earlier: NUMBER since the first result
+      same_kind: "Another code of the same kind is there: LIST."
+      soot: It is about the soot in the filter. Right after the work there is little in any case, and it can come back over hundreds of kilometers.
+      soot_more: Ask the workshop how much soot was in the filter before and after the work, and why it had filled up.
+      unclear: Either the car's own tests could not be read, or the car still holds the data that it saved with this code.
+      unclear_more: Read again. If this stays so, ask a workshop.
+      good: "Gone: LIST. A good sign, but no proof that it is repaired."
+      good_more: If the trouble from before is there, tell the workshop, code or no code. Some faults come back only after weeks.
+      confirmed: The car has tested this itself and has removed the code, which a scan tool cannot do.
+      tested: The car has finished its own test of PART, and the code has not come back.
+      driven: It was driven NUMBER, and the code has not come back.
+    since_tests:
+      catalyst: the catalyst
+      nmhc_catalyst: the catalyst
+      evaporative_system: the fuel vapor system (EVAP)
+      secondary_air_system: the secondary air system
+      egr_system: the EGR system
+      egr_vvt_system: the EGR system
+      oxygen_sensor: the oxygen sensors
+      exhaust_gas_sensor: the exhaust gas sensors
+      oxygen_sensor_heater: the heaters of the oxygen sensors
+      pm_filter: the soot filter (DPF)
+      ac_refrigerant: the soot filter (GPF)
+      nox_scr: the NOx treatment
+      boost_pressure: the boost pressure (turbo)
+      misfire: the cylinders (misfire)
+      fuel_system: the fuel mixture
+    km: NUMBER km
+    miles: NUMBER miles
     moving: The car was moving (NUMBER km/h). Do not read while you drive. Use this only when parked.
     moving_us: The car was moving (NUMBER mph). Do not read while you drive. Use this only when parked.
     units_now_us: The values are now in °F, mph, miles and psi.
@@ -322,6 +441,7 @@ en:
     engine_only: This looks mainly at the engine.
     not_seen: It has not looked at brakes, airbags, tires or steering.
     comma: ", "
+    colon: ": "
     space: " "
     address_copied: Copied. Paste it into the address bar of a browser that can do it.
     address_not_copied: This browser did not copy it. Press and hold the address below.
@@ -339,6 +459,9 @@ en:
       4. What to check, in order: the cheapest check first, and no new part before the cause is confirmed.
       5. Self-tests that are not finished (readiness monitors): what that means here, for example after a battery change, on a used car, or before an inspection. Ask me for the country and the model year.
       “Not available” and “Not read” do not mean normal. Do not suggest clearing the codes, and do not ask for the VIN or chassis number.
+    question_after: >-
+      This was read after a repair, and it is compared with the result from before. Right after the danger, tell me what these results show about
+      the repair, and what is still missing. Do not call it repaired only because a code is gone, and do not judge the workshop.
     question_practice: The car is made up, for practice. Answer as if it were real.
 
 ja:
@@ -460,7 +583,6 @@ ja:
   learn: この車で分かること：
   unplug: 走る前に、電源を切ってアダプタを抜いてください。
   unplug_text: 足もとのじゃまになり、挿したままだとバッテリーが上がることもあります。
-  stays: 結果は、このタブを閉じるか、消すまで残ります。
   mark: 練習用のデータです。あなたの車ではありません。
   mark_short: 練習用
   # Below the buttons, closed: what counts at the inspection, as docs/ja/shaken-checklist.md has it. Never 「通ります」.
@@ -483,16 +605,27 @@ ja:
   copy: AIに聞く文章をコピー
   copy_text: 質問と、レポートの全文が入ります。ChatGPTやClaudeなどのAIアプリに貼り付けてください。
   copy_see: コピーされる文章を見る
-  pass: 整備工場に見せる、残しておく
+  pass: 整備工場に見せる
   share: メールなどで送る
   print: 印刷
   save: ファイルに保存
   pass_text: 日時、上の3つの文、レポートの全文が入ります。AIへの質問は入りません。
+  pass_text_since: 日時、修理の前との比較、上の3つの文、レポートの全文が入ります。AIへの質問は入りません。
   another: 別の練習用の車で試す
   units_us: 米国の単位で表示（°F・mph・マイル・psi）
   units_metric: メートル法で表示（°C・km/h・km・kPa）
+  # Before and after a repair. A code that is gone is never called 「直った」: the workshop clears the codes, so it is gone in any case.
+  # 前 and 後 alone also mean the front and the rear of a car.
+  keep: 修理の前に
+  keep_it: この結果を残す
+  keep_text: このタブを閉じると、結果は消えます。残しておくと、修理のあとにもう一度読み取ったとき、前回と今回を並べて見られます。消すまで、このブラウザーだけに残ります。ここでこのページを開く人は、だれでも見られます。車台番号は入っていません。
+  before_delete: 修理の前の結果を消す
+  since_both: 前回と今回を並べて見る
+  not_yet: まだ修理していないなら：
+  again_compare: 読み取って比べる
   again: もう一度読み取る
   show: 見る
+  show_before: 前の結果を見る
   delete_it: 消す
   delete: 結果を消す
   verdict: アダプタと車の、どちらが原因か
@@ -535,6 +668,94 @@ ja:
     your_car: あなたの車（TIME）
     kept: あなたの車の結果（TIME）が、このタブに残っています。
     deleted: 結果を消しました。
+    deleted_one: この結果を消しました。修理の前の結果は、まだあります。
+    stays: 結果は、このタブを閉じるか、消すまで残ります。
+    stays_both: この結果は、このタブを閉じると消えます。修理の前の結果は残ります。
+    keep_done: この結果を残しました。このページをブックマークしておいてください。修理のあとに、この端末の同じブラウザーで開いて、「自分の車で読み取る」を押します。
+    keep_ask: 今の結果を、次の結果と比べるために残しますか。残さないと、次の読み取りで消えます。
+    past: 今の車の状態ではありません。
+    past_before: 今の車の状態ではありません。修理がすんだら、もう一度読み取ってください。
+    before_car: 修理の前の、あなたの車（TIME）
+    before_kept: 修理の前の結果（TIME）が、この端末に残っています。修理がすんだら、「自分の車で読み取る」を押してください。前回と今回を並べて見られます。
+    before_not_kept: このブラウザーには残せませんでした。かわりに、送るか、印刷するか、ファイルに保存してください。
+    before_sure: 修理の前の結果を消しますか。修理のあとでは、もう読み取れません。
+    before_deleted: 修理の前の結果を消しました。
+    before_broken: 修理の前の結果を読み込めないので、比べていません。
+    next_after: 同じ車の、修理のあとを見る
+    next_later: 同じ車の、数日後を見る
+    after_car: 同じ車の、修理のすぐあと
+    after_learn: 警告灯は消え、記録されたコードもありません。でも、それだけでは、直ったかどうかは分かりません。
+    later_car: 同じ車の、修理から数日後
+    later_learn: 車が自分でする検査が終わって、はじめて「コードがない」ことに意味が出ます。自分の車では、修理の前に「この結果を残す」を押しておくと、こうして比べられます。
+    since: 修理の前（TIME）と比べると
+    since_practice: 同じ車の、修理の前と比べると
+    # LIST: the codes. PART: the tests of the car itself, by the names below. NUMBER: a distance. The first sentence of a line stands in bold and alone
+    # has to be right, because some read only that one. Then comes what to do, for the owner alone, and last the reason, for the workshop, too: "…_fact",
+    # "normal" to "soot", "unclear", "confirmed", "tested" and "driven". 検査 alone can be taken for 車検.
+    since_said:
+      other_car: 修理の前の結果と、この車とが合いません。
+      other_car_more: 別の車の結果か、修理でエンジンのコンピューターを交換したり書き換えたりしたかの、どちらかです。工場で修理したなら、聞いてください。同じ車の結果どうしでないと、比べられません。別の車だったときは、下で前の結果を消してください。
+      lit: エンジン警告灯がついているのに、記録されたコードは読めませんでした。
+      lit_more: 工場に見せてください。
+      gone_lit: 消えています：LIST。ただ、警告灯がついているうちは、よい知らせとは言えません。
+      back: また出ています：LIST。
+      back_more: 1つのコードに、原因がいくつもあることがあります。作業が悪かったとは限りません。この結果を、修理した工場に見せてください。
+      back_fact: コードは一度消されていて、そのあとに、車がもう一度見つけました。
+      still: 今もあります：LIST。
+      still_more: まだ修理していないなら、前と同じということです。修理したあとなら、コードを消していなくて前の記録が残っているか、原因がまだ残っているかの、どちらかです。工場で修理したなら、コードを消したかを聞いてください。
+      new: 修理の前にはなかったコードがあります：LIST。
+      there: 今、出ています：LIST。修理の前にもあったかどうかは、前の結果からは分かりません。
+      new_more: 修理と関係があるかどうかは、これだけでは分かりません。修理した工場に伝えてください。
+      unknown: 消えたかどうか、分かりません：LIST。
+      unknown_more: もう一度読み取ってください。それでも同じなら、整備工場で読んでもらってください。
+      unknown_fact: 故障コードを、全部は読み取れませんでした。
+      stays: 車がまだ覚えています：LIST。直ったかどうかは、まだ分かりません。
+      stays_fact: この種類のコードは、診断機では消せないので、修理のあとに残っていても、ふつうのことです。車が自分でする検査（車検とは別のものです）に合格すると、車が消します。
+      stays_test: 「PART」の検査は、まだ終わっていません。
+      stays_long: この距離を走っても、まだ残っています。もう一度、工場に見てもらってください。
+      open: 消えています：LIST。直ったかどうかは、まだ分かりません。
+      drive: おかしい所がなければ、ふだんどおりに数日走って、もう一度読み取ってください。
+      drive_more: おかしい所がなければ、ふだんどおりに乗り、あとNUMBERくらい走ったら、もう一度読み取ってください。
+      uncounted: おかしい所がなければ、ふだんどおりに乗ってください。コードを消してから走った距離は、分かりません。何週間か乗っても、警告灯がつかず、コードも出なければ、よい知らせです。
+      watch: 途中で警告灯がついたり、おかしいと感じたりしたら、次に乗る前に工場に電話してください。点滅する、エンジンがふるえる、力が出ないときは、安全な所に止めて、電話してください。
+      ask_first: おかしい所がなくても、次に乗る前に、修理した工場に電話して、乗ってよいかと、修理をどう確かめたかを聞いてください。
+      long_test: 冷えた状態からの始動、一定の速さでの走行、燃料が満タンでも空に近くもないことなど、条件がそろわないと始まらない検査があります。この車では何が要るかと、工場で検査できるかを、聞いてください。
+      normal: 修理のあとは、ふつうのことです。そのときにコードを消すからです。
+      uncleared: 車が数えている走行距離などには、前回のあとでコードを消した形跡がありません。
+      test: 車が自分でする「PART」の検査（車検とは別のものです）は、まだ終わっていません。
+      driving: この種類のコードは、NUMBERくらい走ってもまた出なければ、よい知らせです。
+      uncounted_fact: この種類のコードは、走ってもまた出ないことが、手がかりになります。
+      so_far: 走ったのは、NUMBERです。
+      since_clear: コードを消してからNUMBER
+      since_earlier: 前回の読み取りからNUMBER
+      same_kind: 同じ種類の別のコードが出ています：LIST。
+      soot: フィルターにたまった、すすについてのコードです。作業のすぐあとは少なくて当たり前で、何百kmも走るうちに、またたまることがあります。
+      soot_more: すすの量が作業の前と後でいくつだったかと、たまった原因を、工場に聞いてください。
+      unclear: 車が自分でする検査を読めなかったか、このコードと一緒に保存したデータが、車にまだ残っています。
+      unclear_more: もう一度読み取ってください。それでも同じなら、工場に聞いてください。
+      good: 消えています：LIST。よい知らせですが、直った証明ではありません。
+      good_more: 前と同じ症状があれば、コードがなくても、修理した工場に伝えてください。何週間もたってから、また出る故障もあります。
+      confirmed: 車が自分で検査をして、診断機では消せないこのコードを、自分で消しました。
+      tested: 車が自分でする「PART」の検査は終わっていて、このコードはまた出てはいません。
+      driven: NUMBER走りましたが、このコードはまた出てはいません。
+    since_tests:
+      catalyst: 触媒
+      nmhc_catalyst: 触媒
+      evaporative_system: ガソリン蒸気のもれ（EVAP）
+      secondary_air_system: 二次空気
+      egr_system: EGR
+      egr_vvt_system: EGR
+      oxygen_sensor: O2センサー
+      exhaust_gas_sensor: 排気のセンサー
+      oxygen_sensor_heater: O2センサーのヒーター
+      pm_filter: すすのフィルター（DPF）
+      ac_refrigerant: すすのフィルター（GPF）
+      nox_scr: NOxの浄化
+      boost_pressure: 過給圧（ターボ）
+      misfire: 失火
+      fuel_system: 燃料の濃さ
+    km: NUMBER km
+    miles: NUMBERマイル
     moving: 読み取りのとき、車が動いていました（時速NUMBER km）。走りながら使わないでください。必ず車を止めてから使ってください。
     moving_us: 読み取りのとき、車が動いていました（時速NUMBERマイル）。走りながら使わないでください。必ず車を止めてから使ってください。
     units_now_us: 値を°F・mph・マイル・psiで表示しています。
@@ -602,6 +823,7 @@ ja:
     engine_only: ここで分かるのは、おもにエンジンのことです。
     not_seen: ブレーキ、エアバッグ、タイヤ、ハンドルは見ていません。
     comma: 、
+    colon: ：
     space: ""
     address_copied: コピーしました。使えるブラウザーで、アドレスの欄に貼り付けてください。
     address_not_copied: このブラウザーではコピーできませんでした。下のアドレスを長押ししてください。
@@ -619,4 +841,5 @@ ja:
       4. 確かめる順番：お金のかからない確認から。部品の交換は、原因を確かめてからにします。
       5. 終わっていない検査（レディネスモニター）：バッテリー交換のあと、中古車、車検の前など、この場合にどういう意味があるか。国と年式を、私に聞いてください。
       「取得できず」と「読み取れず」は、正常という意味ではありません。コードの消去はすすめないでください。車台番号は聞かないでください。
+    question_after: これは修理のあとの結果で、修理の前の結果と比べてあります。危険の次に、この2つの結果から修理について言えることと、まだ足りないものを教えてください。コードが消えたことだけを理由に「直った」と言わないでください。工場の仕事の良し悪しも、決めつけないでください。
     question_practice: これは練習用の架空の車です。本物の車のつもりで答えてください。
