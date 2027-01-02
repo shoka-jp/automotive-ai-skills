@@ -145,7 +145,6 @@
 .doc.reader #since :is(tbody th, td) { padding: 0.35rem 0.1rem 0.35rem 0.4rem; background: none; }
 .doc.reader #since th:first-child { width: 37%; }
 #meanings { margin-top: 0.7rem; }
-#next-car { margin-top: 0.9rem; }
 #meanings details.code { margin-top: 0.5rem; }
 #meanings summary { padding: 0.5rem 0.8rem; }
 #meanings .first { margin: 0; padding: 0.6rem 0.8rem; border-left: 4px solid var(--orange); background: var(--caution-b); color: var(--ink); font-size: 0.9375rem; line-height: 1.55; }
@@ -154,6 +153,8 @@
 #meanings [open] .more { display: none; }
 .doc.reader #meanings h3 { font-size: 1rem; }
 .actions { display: grid; justify-items: start; margin: 1.1rem 0 0; }
+#next-car { margin-top: 0.6rem; }
+#next-car:not([hidden]) + .actions { margin-top: 0.6rem; }
 .actions details { width: 100%; }
 .actions summary { width: fit-content; padding: 0.7rem 0; color: var(--blue); font-size: 0.875rem; cursor: pointer; }
 .actions textarea { width: 100%; padding: 0.7rem; border: 1px solid var(--grease); background: var(--paper); color: var(--ink); font: 1rem/1.5 var(--body); resize: vertical; }

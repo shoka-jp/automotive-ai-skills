@@ -284,8 +284,8 @@ en:
     before_sure: Delete the result from before the repair? After the repair, it cannot be read again.
     before_deleted: The result from before the repair is deleted.
     before_broken: The result from before the repair cannot be read any more, so it is not compared.
-    next_after: See the same car after the repair
-    next_later: See the same car some days later
+    next_after: See this car after the repair
+    next_later: See this car some days later
     after_car: The same car, right after the repair
     after_learn: The light is off, and no code is stored. That alone does not show that the repair has worked.
     later_car: The same car, some days after the repair

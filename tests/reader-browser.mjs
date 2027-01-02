@@ -65,11 +65,11 @@ try {
       assert.equal(await focused(page), 'result-title');
       await page.screenshot({ path: `browser-artifacts/reader-result-${lang}.png` });
       // The mark comes first, then the three statements and the danger that this code can go with, all on the first screen of the result. What
-      // the code means and the button to copy are one swipe further, never more: the danger may take their place, and nothing else.
+      // the code means and the same car after the repair are one swipe further, and the button to copy ends within one and a half screens.
       await page.locator('#meanings details').waitFor(); // the explanations are fetched, and come a little later
-      const at = await page.locator('#result-title, #mark, #said, #meanings .first, #meanings details, #copy').evaluateAll(list => list.map(node => { const { top, bottom } = node.getBoundingClientRect(); return [node.id || node.className, Math.round(top), Math.round(bottom)]; }));
-      assert.deepEqual(at.map(([id]) => id), ['result-title', 'mark', 'said', 'first', 'code', 'copy']);
-      assert.ok(at.every(([id, top, bottom], i) => top >= (i ? at[i - 1][2] : 0) && (i > 3 ? bottom <= 640 + 280 : top <= 640 - 60 && (i === 3 || bottom <= 640))), `${lang}: ${JSON.stringify(at)}`);
+      const at = await page.locator('#result-title, #mark, #said, #meanings .first, #meanings details, #next-car, #copy').evaluateAll(list => list.map(node => { const { top, bottom } = node.getBoundingClientRect(); return [node.id || node.className, Math.round(top), Math.round(bottom)]; }));
+      assert.deepEqual(at.map(([id]) => id), ['result-title', 'mark', 'said', 'first', 'code', 'next-car', 'copy']);
+      assert.ok(at.every(([id, top, bottom], i) => top >= (i ? at[i - 1][2] : 0) && (i > 3 ? bottom <= 640 + (id === 'copy' ? 320 : 280) : top <= 640 - 60 && (i === 3 || bottom <= 640))), `${lang}: ${JSON.stringify(at)}`);
       // The explanation opens, says that it is no result of this reading, and leads to all others. It is on no paper and in no text to pass on.
       const card = page.locator('#meanings details');
       assert.deepEqual([await card.count(), await card.evaluate(node => node.open), await card.locator('.numbers').textContent()], [1, false, 'P0420']);

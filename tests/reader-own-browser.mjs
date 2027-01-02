@@ -325,8 +325,8 @@ try {
       await shown(later, 'since');
       assert.deepEqual([await mains(later), await next(later)], [[line('open')], [`${drive}${said.space}${watch}`]], 'gone, and still nobody can say that it is repaired');
       assert.deepEqual((await later.locator('#result > :visible').evaluateAll(list => list.map(node => node.id))).slice(0, 4), ['result-title', 'now', 'since', 'said'], 'unplug first, then this, then the state of today');
-      const { y: sinceTop } = await later.locator('#since-said li').first().boundingBox();
-      assert.ok(sinceTop < 480, `it begins on the first screen: ${sinceTop} px`);
+      const { y: mainTop, height: mainHigh } = await later.locator('#since-said strong').first().boundingBox();
+      assert.ok(mainTop + mainHigh <= 640, `the answer ends at ${mainTop + mainHigh} px, on the first screen`);
       assert.deepEqual([await visible(later, 'keep'), await visible(later, 'since-drop'), await visible(later, 'next-car'), await visible(later, 'past'), await text(later, 'stays'), await small(later), await fits(later)], [false, true, false, false, said.stays_both, [], true]);
       const below = await text(later, 'said');
       assert.ok(!below.includes(said.why_stay) && !below.includes(said.tests_not_done_why), 'nobody has to find out why the codes were cleared');
