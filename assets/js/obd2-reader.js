@@ -2,7 +2,8 @@
  * The page that reads a car (_includes/obd2-reader.html): a practice car, or a real one through an adapter. When that fails, it finds out whether
  * the adapter or the car is the reason. The reading, the check and their texts come from obd2-mcp, unchanged (assets/obd2-mcp, see
  * scripts/copy_obd2_mcp.py); what the page says about them is in obd2-reader-core.js. Nothing is sent: a link takes what the check has found to
- * GitHub, when its owner opens it. Only the last report of a real car is kept, in this tab, until it is closed or somebody deletes it.
+ * GitHub, when its owner opens it. The last report of a real car is kept in this tab until it is closed or somebody deletes it, and one from
+ * before a repair in this browser, when its owner asks for that.
  * All that a car or an adapter says is put into the page as text, never as HTML. No code that clears trouble codes belongs here.
  */
 const $ = id => document.getElementById(id), all = selector => [...document.querySelectorAll(selector)];
@@ -23,7 +24,7 @@ let pass; // what can be sent, saved or printed: { title, text, name }
 let checked; // what the last check has found, for the form and for a file: { found, table, record, name }
 // Metric, as the car says it, or "imperial" after the button below a result (English page only). It holds for this visit and is kept nowhere.
 let system = 'metric';
-let drawn; // the result on the screen, to write its values once more in the other units: { report, name, practice }
+let drawn; // the result on the screen, to write its values once more in the other units: { report, name, practice, earlier }
 // When somebody has answered that nothing is dangerous. The answer holds until the car has been read, for another try after a failure, and not
 // for long: whoever comes back after a drive, or has pressed the wrong button, is asked again.
 let safe = -Infinity;
@@ -40,10 +41,16 @@ function come(id) { $(id).focus({ preventScroll: true }); $(id).scrollIntoView({
 function tell(id, text) { $(id).textContent = text; $('status').textContent = text; }
 
 const time = at => new Date(at).toLocaleString(lang, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
-function start(heading) {
-  const last = kept();
-  $('kept').hidden = $('kept-buttons').hidden = !last;
+/** The two boxes for a result that is still here: the last one in this tab, and the one from before a repair in this browser. */
+function boxes() {
+  const last = kept(), old = before();
+  $('kept').hidden = $('kept-buttons').hidden = !last || last.at === old?.at; // one box for one result
   if (last) $('kept-text').textContent = say.fill(t.kept, { TIME: time(last.at) });
+  $('before').hidden = $('before-buttons').hidden = !old;
+  if (old) $('before-text').textContent = say.fill(t.before_kept, { TIME: time(old.at) });
+}
+function start(heading) {
+  boxes();
   show('start', heading);
 }
 function trouble(text) {
@@ -93,9 +100,9 @@ function cards(text, mark) {
 }
 /** Nothing of the car before may be left on the page. */
 function clear() {
-  for (const node of [...['report', 'copy-status', 'pass-status', 'result-car', 'moving', 'gap', 'fits', 'count', 'driving', 'verdict-text', 'sent', 'tell-sent', 'table-status', 'record-status', 'meanings', 'light-stay', 'soon-open'].map($), ...all('#said p')]) node.replaceChildren();
+  for (const node of [...['report', 'copy-status', 'pass-status', 'result-car', 'moving', 'gap', 'fits', 'count', 'driving', 'verdict-text', 'sent', 'tell-sent', 'table-status', 'record-status', 'meanings', 'light-stay-text', 'soon-open', 'since-title', 'since-said', 'since-both', 'since-status', 'past-text', 'keep-status'].map($), ...all('#said p')]) node.replaceChildren();
   $('copied').value = '';
-  $('meanings').hidden = true;
+  $('meanings').hidden = $('since').hidden = $('keep').hidden = $('next-car').hidden = true;
   $('form').href = FORM;
   $('tell-how').href = $('tell-nothing').href;
   checked = drawn = null;
@@ -106,36 +113,43 @@ const fieldsOf = (found, adapter, device, { version = reader.dataset.version, sy
 const listed = fields => draw({ list: fields.map(([field, value]) => ({ text: t.sent[field] + t.space + value, items: [] })) });
 const line = (node, { main, more }) => node.replaceChildren(make('strong', {}, main), more && t.space + more);
 
-/** The result of a reading. The report says itself whether it is from a practice car; then the mark stands on everything that comes from it, and `learn` says what it shows. */
-function result(report, name, learn = '') {
+/**
+ * The result of a reading. The report says itself whether it is from a practice car; then the mark stands on everything that comes from it, and
+ * `learn` says what it shows. `earlier`: { at, report } of the same car from before a repair. `past`: nobody has read the car just now, and then
+ * this sentence says so, where it would otherwise say what to do with the adapter.
+ */
+function result(report, name, { learn = '', earlier, past = '' } = {}) {
   const practice = Boolean(report.simulated), moving = say.movingText(report, t);
   const gap = say.gapText(report, obd.partsOf(report), t), said = say.plainWords(report, t);
-  const fits = !moving && say.fitsText(report, t);
+  const fits = !moving && !past && say.fitsText(report, t);
   clear();
-  drawn = { report, name, practice };
+  drawn = { report, name, practice, earlier };
   $('result-car').textContent = name;
   $('lacks').hidden = !gap;
   $('gap').textContent = gap;
   $('why').hidden = practice; // there is no adapter that could be the reason
   $('mark').hidden = $('another').hidden = !practice;
   $('now').hidden = $('own-actions').hidden = practice;
+  $('past').hidden = !past;
+  $('past-text').textContent = past;
+  $('unplug').hidden = Boolean(past);
   $('fits').hidden = !fits;
   // A code that is by itself a reason not to drive: this line says so, also when the page about codes does not come (no reception beside the road),
   // and also for a code that only stays in the memory after clearing: nobody knows whether the car was repaired, so the line speaks to both.
-  const { halt, stay } = $('light-stay').dataset, never = said.codes.filter(code => halt.split(' ').some(part => { const [from, to = from] = part.split('-'); return from <= code && code <= to; }));
-  $('light-stay').textContent = never.length ? stay.replace('CODES', never.join(t.comma)) : '';
+  const { halt, stay } = $('light-stay').dataset, never = say.codesIn(said.codes, halt);
+  $('light-stay-text').textContent = never.length ? stay.replace('CODES', never.join(t.comma)) : '';
   $('light-stay').hidden = !never.length;
   $('light-now').hidden = said.light !== 'on' || never.length > 0; // nobody reads both, and drives to the workshop
+  for (const node of all('.yet')) node.hidden = !past; // perhaps the car was repaired meanwhile
   if (fits) line($('fits'), fits);
   $('light').classList.toggle('lit', said.light === 'on');
   $('light').classList.toggle('unknown', said.light === 'unknown');
   $('count').textContent = said.count;
-  all('#said p').forEach((node, i) => line(node, said.three[i]));
   $('soon-open').textContent = said.soon;
   $('soon').open = false;
   $('learn').hidden = !learn;
   $('learn').querySelector('span').textContent = learn;
-  $('copy-see').open = false;
+  $('copy-see').open = $('since-see').open = false;
   values();
   // Whoever has a phone that can send does not look for a file. At a computer, somebody attaches it to a mail.
   $('share').hidden = !navigator.share || !navigator.canShare?.({ title: pass.title, text: pass.text });
@@ -172,24 +186,63 @@ async function explainCodes(codes) {
   }));
   place.hidden = false;
 }
-/** Everything of the result that holds a value with a unit: the speed of a car that moved, the report, and the texts to copy and to pass on. */
+/** Everything of the result that holds a value with a unit, or that the one from before a repair changes. */
 function values() {
   const { report, name, practice } = drawn, us = system === 'imperial', mark = practice ? $('mark').textContent : '';
-  const text = obd.renderReport(report, lang, system), gap = $('gap').textContent, moving = say.movingText(report, t, us);
+  const text = obd.renderReport(report, lang, system), gap = $('gap').textContent, moving = say.movingText(report, t, us), since = beside(us);
+  const { three } = say.plainWords(report, t, Boolean(since));
   $('moving').hidden = !moving;
   $('moving').textContent = moving;
+  all('#said p').forEach((node, i) => line(node, three[i]));
   $('report').replaceChildren(...cards(text, mark));
-  $('copied').value = say.textForAI(text, t, { mark, gap });
+  $('copied').value = say.textForAI(text, t, { mark, gap, since });
+  $('pass-text').textContent = $('pass-text').dataset[since ? 'since' : 'alone'];
   const at = Date.parse(report.started_at), first = practice ? [mark, name] : [say.fill(t.pass_title, { TIME: new Date(at).toLocaleString(lang, { dateStyle: 'long', timeStyle: 'short' }) })];
-  pass = { title: first[0], text: say.textToPass(text, t, { first, gap, three: say.plainWords(report, t).three, address: $('page-address').textContent }), name: say.fileName(practice ? 'reading-practice' : 'reading', at) };
+  pass = { title: first[0], text: say.textToPass(text, t, { first, gap, three, address: $('page-address').textContent, since }), name: say.fileName(practice ? 'reading-practice' : 'reading', at) };
   if ($('units-switch')) $('units-switch').textContent = $('units-switch').dataset[us ? 'metric' : 'us'];
+}
+/**
+ * After a repair: what has become of the codes from before, and both readings in one table. Gives { title, lines, both } for what is passed on, or
+ * nothing when the two are not of one car. When the one from before cannot be read any more, the new one stands there alone.
+ */
+function beside(us) {
+  const { report, earlier, practice } = drawn;
+  for (const id of ['since-title', 'since-said', 'since-both']) $(id).replaceChildren(); // nothing of a result that was deleted
+  $('since').hidden = !earlier;
+  if (!earlier) return undefined;
+  const title = practice ? t.since_practice : say.fill(t.since, { TIME: time(earlier.at) });
+  let compared, lines, both;
+  try {
+    compared = obd.compareReports({ report: earlier.report }, { report });
+    lines = say.sinceText(compared, say.plainWords(report, t), t, { us, ask: $('since').dataset.ask, past: !$('past').hidden });
+    both = say.sideBySide(obd.renderComparison(earlier.report, report, lang, system));
+  } catch (error) { // somebody else has written there, or an older page in another form
+    console.error(error);
+    $('since').hidden = true;
+    $('since-status').textContent = t.before_broken;
+    return undefined;
+  }
+  $('since-title').textContent = title;
+  $('since-said').replaceChildren(...lines.map(({ sign, main, more, fact }) => {
+    const mark = sign === 'lamp' ? make('span', { className: 'sign lamp' }, $('light').firstElementChild.cloneNode(true)) : make('span', { className: 'sign' }, sign);
+    mark.setAttribute('aria-hidden', 'true');
+    return make('li', {}, mark, make('div', {}, make('p', {}, make('strong', {}, main)), ...[['next', more], ['why', fact]].flatMap(([className, text]) => (text ? [make('p', { className }, text)] : []))));
+  }));
+  // A date is not broken in two at its hyphens. The table with numbers, those of the sensors, is folded.
+  $('since-both').replaceChildren(...say.cut(`# ${title}\n${both.replace(/(\d{4})-(\d\d)-(\d\d)/g, '$1\u2011$2\u2011$3')}`).parts.flatMap(({ title, lines }, i) => {
+    const found = say.blocks(lines), inside = found.map(draw);
+    return i && found.some(({ table }) => table?.rows.some(([, value]) => /\d/.test(value))) ? [make('details', { className: 'part' }, make('summary', {}, make('h4', {}, title)), ...inside)] : [make('h4', {}, title), ...inside];
+  }));
+  $('since-see').hidden = Boolean(compared.different_car);
+  $('since-drop').hidden = practice;
+  return compared.different_car ? undefined : { title, lines, both };
 }
 /** The same result in the other units. What was unfolded stays so, and the button keeps its place under the finger. */
 function otherUnits() {
-  const open = all('#report details').map(part => part.open);
+  const parts = '#report details, #since-both details', open = all(parts).map(part => part.open);
   system = system === 'imperial' ? 'metric' : 'imperial';
   values();
-  all('#report details').forEach((part, i) => { part.open = open[i]; });
+  all(parts).forEach((part, i) => { part.open = open[i]; });
   for (const id of ['copy-status', 'pass-status']) $(id).replaceChildren(); // what was copied or saved before had the other units
   $('status').textContent = system === 'imperial' ? t.units_now_us : t.units_now_metric;
 }
@@ -217,8 +270,8 @@ function part(number, total, name) {
 // A practice car answers at once. A short stop at each part shows what is read; nobody waits who has asked for less motion.
 const STOP = 280, still = matchMedia('(prefers-reduced-motion: reduce)');
 const wait = ms => new Promise(done => setTimeout(done, ms));
-/** Reads a practice car. Exported for the tests, which break its connection. */
-export async function practise(transport, name, learn) {
+/** Reads a practice car. Exported for the tests, which break its connection. `days`: so long ago it had its code, before a repair. */
+export async function practise(transport, name, learn, days) {
   const own = begin('practice');
   try {
     const { report, problem } = await obd.readCar(transport, { mock: true, progress: async (...step) => {
@@ -227,7 +280,17 @@ export async function practise(transport, name, learn) {
       if (!still.matches) await wait(STOP);
     } });
     if (!report) throw new Error(problem.error);
-    if (own === turn) result(report, name, learn);
+    const earlier = days && { report: (await obd.readCar(new obd.MockTransport('catalyst'), { mock: true })).report };
+    if (earlier) {
+      earlier.report.started_at = new Date(Date.parse(report.started_at) - days * 86_400_000).toISOString();
+      const { distance_since_clear: km, warmups_since_clear: warmups } = earlier.report.sections.read_live_data.data.live_data;
+      [km.value, warmups.value] = [5200, 240]; // nobody had cleared its codes for a long time
+    }
+    if (own !== turn) return;
+    result(report, name, { learn, earlier });
+    const next = NEXT[location.hash];
+    $('next-car').hidden = !next;
+    if (next) $('next-car').firstElementChild.textContent = next.text;
   } catch (error) {
     console.error(error);
     if (own === turn) trouble(t.not_read);
@@ -274,7 +337,11 @@ async function stayAwake() {
     if (own === running) awake = lock; else lock.release();
   } catch { /* then the sentence below the parts has to be enough */ }
 }
-document.addEventListener('visibilitychange', () => { if (running && document.visibilityState === 'visible') stayAwake(); }); // hiding the page ends it
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState !== 'visible') return;
+  if (running) stayAwake(); // hiding the page ends it
+  if (drawn && !drawn.practice && !$('result').hidden && $('past').hidden && Date.now() - mine.at > LONG_AGO) ownResult(mine); // the tab was open all night
+});
 
 // Two interfaces of the browser lead to an adapter. `ask` opens its dialog. `still` says whether the page may have the same device once more
 // without one. `reach` gives the transport of obd2-mcp for it, or beside that the reason why nobody answers there.
@@ -416,37 +483,96 @@ function kept() { try { return JSON.parse(sessionStorage.getItem(KEPT)); } catch
 function keep(last) {
   try { sessionStorage.removeItem(KEPT); if (last) sessionStorage.setItem(KEPT, JSON.stringify(last)); } catch { /* the browser keeps nothing: it is on the screen only */ }
 }
-function ownResult({ at, report, device = {}, version }) { // `version` read the car; the page may be a newer one by now
-  $('stays').hidden = !kept();
-  result(report, say.fill(t.your_car, { TIME: time(at) }));
+// The one from before a repair has to outlast the days in the workshop, so it stays in the browser, but only if its owner wants that.
+const BEFORE = 'obd2-reader-before', EARLIER = '#before-the-repair';
+function before() { try { const old = JSON.parse(localStorage.getItem(BEFORE)); return old?.report?.sections ? old : null; } catch { return null; } }
+function keepBefore(own) {
+  try { if (own) localStorage.setItem(BEFORE, JSON.stringify(own)); else localStorage.removeItem(BEFORE); } catch { /* the browser keeps nothing */ }
+  return before()?.at === own?.at;
+}
+const LONG_AGO = 12 * 3_600_000; // whoever opens a result after that does not stand at the car with the adapter in
+let mine; // the result of a real car on the screen: { at, report, device, version }
+function ownResult(own) { // `version` read the car; the page may be a newer one by now
+  const { at, report, device = {}, version } = mine = own, old = before(), same = old?.at === at;
+  const past = location.hash === EARLIER || Date.now() - at > LONG_AGO ? (same ? t.past_before : t.past) : '';
+  result(report, say.fill(same ? t.before_car : t.your_car, { TIME: time(at) }), { earlier: old?.at < at ? old : undefined, past });
+  keeping();
   const fields = fieldsOf($('lacks').hidden ? 'works' : 'partly', '', device, { version });
   $('tell-how').href = say.formAddress(FORM, fields).address;
   $('tell-sent').replaceChildren(listed(fields));
   $('tell-see').open = false;
 }
-function forget() {
-  keep(null);
-  clear();
-  history.replaceState(null, '', HERE);
+/** Without a code there is nothing to compare after a repair, and one result from before it is enough. */
+const canKeep = own => { try { return !before() && say.plainWords(own.report, t).codes.length > 0; } catch { return false; } };
+/** The button that keeps the result on the screen for the time after the repair, or that it is kept, and what becomes of it otherwise. */
+function keeping() {
+  const old = before(), same = old?.at === mine.at, offer = canKeep(mine);
+  $('keep').hidden = !same && !offer;
+  $('keep-title').hidden = $('keep-it').hidden = $('keep-text').hidden = same;
+  $('keep-status').textContent = same ? t.keep_done : '';
+  $('stays').textContent = same || offer || kept()?.at !== mine.at ? '' : old ? t.stays_both : t.stays;
+  $('past-again').textContent = $('past-again').dataset[old ? 'compare' : 'again'];
+}
+/**
+ * Before a reading, which takes the place of the last one. When that is older than an hour and has a code, somebody may have come back after a
+ * repair with the tab still open, and then there would be nothing to compare. False when it shall be kept, and this browser does not keep anything.
+ */
+function askToKeep() {
+  const last = kept();
+  return !last || Date.now() - last.at < 3_600_000 || !canKeep(last) || !confirm(t.keep_ask) || keepBefore(last);
+}
+/**
+ * Deletes a result wherever it is: in this tab and, if it was kept for the time after a repair, in the browser. Then its owner is asked first,
+ * because after the repair it cannot be read again. When another one is on the screen, that one stays, and the page does not move.
+ */
+function forget(at) {
+  const old = before(), isOld = old !== null && old.at === at;
+  if (isOld && !confirm(t.before_sure)) return;
+  if (isOld) keepBefore(null);
+  if (kept()?.at === at) keep(null);
+  const text = isOld ? t.before_deleted : before() ? t.deleted_one : t.deleted, shown = !$('result').hidden;
+  if (shown && mine.at !== at) {
+    drawn.earlier = undefined;
+    values();
+    keeping();
+    tell('since-status', text);
+    return $('since-status').focus({ preventScroll: true });
+  }
+  if (shown) { clear(); history.replaceState(null, '', HERE); }
   start();
-  $('kept').hidden = false;
-  tell('kept-text', t.deleted);
+  const place = isOld ? 'before' : 'kept';
+  $(place).hidden = false;
+  tell(`${place}-text`, text);
   $('own-start').focus();
 }
 
 // The address says which practice car is shown (#cleared), so "back", "load again" and a link from another page work.
 const HERE = location.pathname + location.search;
 function follow() {
-  const id = obd.MOCK_SCENARIOS.find(car => `#${car}` === location.hash), last = kept();
+  const id = obd.MOCK_SCENARIOS.find(car => `#${car}` === location.hash), repaired = REPAIRED[location.hash], last = kept(), old = before();
   leave();
   if (id) return practise(new obd.MockTransport(id), $(`${id}-name`).textContent, $(`${id}-learn`).textContent);
+  if (repaired) return practise(new obd.MockTransport(repaired.car), repaired.name, repaired.learn, repaired.days);
   if (location.hash === PREPARE && choices.length) return prepare();
   if (location.hash === RESULT && last) {
-    try { return ownResult(last); } catch { return forget(); } // a page from before a deployment has kept it in another form
+    try { return ownResult(last); } catch { keep(null); } // a page from before a deployment has kept it in another form
+  }
+  if (location.hash === EARLIER && old) {
+    try { return ownResult(old); } catch (error) {
+      console.error(error);
+      start();
+      return tell('before-text', t.before_broken); // the button that deletes it stays
+    }
   }
   start();
   chosen?.focus();
 }
+// Three practice cars are one car: with its code, right after the repair, and some days later, when its tests are finished.
+const REPAIRED = {
+  '#after-the-repair': { car: 'cleared', name: t.after_car, learn: t.after_learn, days: 4 },
+  '#days-after-the-repair': { car: 'healthy', name: t.later_car, learn: t.later_learn, days: 14 },
+};
+const NEXT = { '#catalyst': { to: '#after-the-repair', text: t.next_after }, '#after-the-repair': { to: '#days-after-the-repair', text: t.next_later } };
 const go = address => { history.pushState(null, '', address); follow(); };
 const on = (id, work) => $(id).addEventListener('click', work);
 
@@ -488,7 +614,11 @@ try {
   on('own-start', () => { chosen = $('own-start'); safe = -Infinity; suspect = null; aim = readOwn; go(PREPARE); });
   on('signs-yes', () => prepare('danger', 'danger-title'));
   on('danger-back', () => prepare('question'));
-  on('signs-no', () => { safe = Date.now(); prepare('ready', 'ready-title'); });
+  on('signs-no', () => { // every way to a reading comes through here
+    if (!askToKeep()) { alert(t.before_not_kept); return go(RESULT); }
+    safe = Date.now();
+    prepare('ready', 'ready-title');
+  });
   on('connect', () => connect(readOwn));
   on('find-out', () => connect(checkOwn, true));
   on('why', () => { aim = checkOwn; go(PREPARE); }); // the page has just said to unplug the adapter: the four steps again
@@ -496,10 +626,28 @@ try {
   on('other', () => { suspect = null; aim = checkOwn; prepare(); }); // a borrowed one: without this, the one of before would be asked again
   on('read-now', () => { if (checked.found !== 'no_adapter') return connect(readOwn, true); aim = readOwn; prepare(); }); // perhaps it is another device, or another kind
   on('stop', stop);
-  on('again', () => { aim = readOwn; go(PREPARE); });
+  for (const id of ['again', 'past-again']) on(id, () => { aim = readOwn; go(PREPARE); });
   on('kept-show', () => go(RESULT));
-  on('delete', forget);
-  on('kept-delete', forget);
+  on('delete', () => forget(mine.at));
+  on('kept-delete', () => forget(kept()?.at));
+  on('before-drop', () => forget(before()?.at));
+  on('since-drop', () => forget(drawn.earlier.at));
+  on('keep-it', () => {
+    if (!before() && !keepBefore(mine)) return tell('keep-status', t.before_not_kept); // what another tab has kept meanwhile stays
+    keeping();
+    tell('keep-status', $('keep-status').textContent);
+    $('keep-status').focus({ preventScroll: true }); // the button is gone
+  });
+  // The same browser in another tab has kept a result, or deleted it.
+  addEventListener('storage', ({ key }) => {
+    if (key !== null && key !== BEFORE) return;
+    if (!$('start').hidden) return boxes();
+    if ($('result').hidden || drawn.practice) return;
+    if (drawn.earlier && !before()) { drawn.earlier = undefined; values(); }
+    keeping();
+  });
+  on('before-show', () => go(EARLIER));
+  on('next-car', () => go(NEXT[location.hash].to));
   on('another', () => { leave(); history.pushState(null, '', HERE); start('cars-title'); });
   on('copy', () => copy($('copied').value, 'copy-status', t.copied, () => {
     const field = $('copied');
@@ -528,7 +676,7 @@ try {
   // On paper nothing is folded. The title of the page is the name of a PDF, and stands on the edge of each sheet.
   let folded = [];
   const { title } = document;
-  addEventListener('beforeprint', () => { folded = all('#report details:not([open])'); for (const part of folded) part.open = true; if (!$('result').hidden) document.title = pass.name; });
+  addEventListener('beforeprint', () => { folded = all('#report details:not([open]), #since details:not([open])'); for (const part of folded) part.open = true; if (!$('result').hidden) document.title = pass.name; });
   addEventListener('afterprint', () => { for (const part of folded) part.open = false; document.title = title; });
   if (location.hash) follow(); else start();
 } catch (error) {

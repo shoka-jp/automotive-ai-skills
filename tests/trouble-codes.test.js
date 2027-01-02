@@ -148,8 +148,10 @@ test('both languages of the page have the same parts, and the words of the page 
     assert.equal(t.names_test, reader[lang].script.code_is);
     const [signs] = t.stop.match(lang === 'en' ? /a warning light.+steering/ : /^.+異常/);
     for (const question of [t.question, reader[lang].script.question]) assert.ok(question.includes(signs), `${lang}: the question for an AI has the same signs`);
-    // Before anybody pays: who has sold the car, a recall, the maker's warranty, the counter and the estimate, in this order.
-    assert.equal(t.steps.length, 5);
+    // Before anybody pays: who has sold the car, a recall, the maker's warranty, the counter, the estimate and the day of picking it up, in this order.
+    assert.equal(t.steps.length, 6);
+    assert.match(t.steps[5].text, lang === 'en' ? /Ask: “How did you check that the repair worked\?” The workshop normally clears the codes, so “no code” says little on that day\./ : /「修理のあと、どんな確認をしましたか」と聞いてください。工場は修理のあとにコードを消すのがふつうなので、/, 'a question, and no blame');
+    assert.equal(t.steps[5].url, `/tools/obd2-reader${lang === 'en' ? '' : '.ja'}.html`);
     assert.match(t.steps[0].text, lang === 'en' ? /^Bought it used .*Call the seller before you order a repair/ : /^買ったばかりの中古車なら、修理を頼む前に、買った店に電話してください。/);
     assert.match(t.steps[2].text, lang === 'en' ? /8 years or 80,000 miles, whichever comes first.*5 years or 100,000 km, some models differ.*transferred first.*warranty booklet, and ask a dealer/ : /5年、走行10万kmまでです（車種で違います）。.*保証継承.*保証書.*販売店に聞いてください/);
     assert.match(t.steps[2].url, /^https:\/\/(?:www\.epa\.gov|toyota\.jp)\//, 'the source, not a page of ours');

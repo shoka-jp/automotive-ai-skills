@@ -65,11 +65,11 @@ try {
       assert.equal(await focused(page), 'result-title');
       await page.screenshot({ path: `browser-artifacts/reader-result-${lang}.png` });
       // The mark comes first, then the three statements and the danger that this code can go with, all on the first screen of the result. What
-      // the code means and the button to copy are one swipe further, never more: the danger may take their place, and nothing else.
+      // the code means and the same car after the repair are one swipe further, and the button to copy ends within one and a half screens.
       await page.locator('#meanings details').waitFor(); // the explanations are fetched, and come a little later
-      const at = await page.locator('#result-title, #mark, #said, #meanings .first, #meanings details, #copy').evaluateAll(list => list.map(node => { const { top, bottom } = node.getBoundingClientRect(); return [node.id || node.className, Math.round(top), Math.round(bottom)]; }));
-      assert.deepEqual(at.map(([id]) => id), ['result-title', 'mark', 'said', 'first', 'code', 'copy']);
-      assert.ok(at.every(([id, top, bottom], i) => top >= (i ? at[i - 1][2] : 0) && (i > 3 ? bottom <= 640 + 280 : top <= 640 - 60 && (i === 3 || bottom <= 640))), `${lang}: ${JSON.stringify(at)}`);
+      const at = await page.locator('#result-title, #mark, #said, #meanings .first, #meanings details, #next-car, #copy').evaluateAll(list => list.map(node => { const { top, bottom } = node.getBoundingClientRect(); return [node.id || node.className, Math.round(top), Math.round(bottom)]; }));
+      assert.deepEqual(at.map(([id]) => id), ['result-title', 'mark', 'said', 'first', 'code', 'next-car', 'copy']);
+      assert.ok(at.every(([id, top, bottom], i) => top >= (i ? at[i - 1][2] : 0) && (i > 3 ? bottom <= 640 + (id === 'copy' ? 320 : 280) : top <= 640 - 60 && (i === 3 || bottom <= 640))), `${lang}: ${JSON.stringify(at)}`);
       // The explanation opens, says that it is no result of this reading, and leads to all others. It is on no paper and in no text to pass on.
       const card = page.locator('#meanings details');
       assert.deepEqual([await card.count(), await card.evaluate(node => node.open), await card.locator('.numbers').textContent()], [1, false, 'P0420']);
@@ -284,7 +284,69 @@ try {
       await page.keyboard.press('Tab');
       assert.ok(await page.evaluate(() => document.activeElement.matches('#meanings summary')), 'first what the code means');
       await page.keyboard.press('Tab');
+      assert.ok(await page.evaluate(() => document.activeElement.matches('#next-car button')), 'then the same car after the repair');
+      await page.keyboard.press('Tab');
       assert.equal(await focused(page), 'copy');
+      await context.close();
+    }
+    { // Before and after a repair: a button leads from a practice car with its code to the same one right after the repair, and then to some days later.
+      const { context, page, asked, errors } = await visit(lang, { hash: '#catalyst' });
+      await shown(page, 'next-car');
+      const said = JSON.parse(await page.locator('#words').textContent()), line = text => text.replace('LIST', 'P0420'), mains = () => page.locator('#since-said strong').allTextContents();
+      assert.deepEqual([await page.locator('#since').isVisible(), await page.locator('#next-car').textContent(), await page.locator('#keep').isVisible()], [false, said.next_after, false], 'of a practice car nothing is kept');
+      await press(page, '#next-car button');
+      await shown(page, 'since');
+      assert.deepEqual([new URL(page.url()).hash, await page.locator('#result-car').textContent()], ['#after-the-repair', said.after_car]);
+      assert.deepEqual((await page.locator('#result > :visible').evaluateAll(list => list.map(node => node.id))).slice(0, 4), ['result-title', 'mark', 'since', 'said'], 'before the state of today');
+      const { y, height } = await page.locator('#since-said .next').boundingBox();
+      assert.ok(y + height <= 640, `the answer and what to do end at ${y + height} px, on the first screen`);
+      assert.deepEqual([await mains(), (await page.locator('#since-said .next').textContent()).startsWith(said.since_said.drive), await page.locator('#since-said p').evaluateAll(list => list.map(node => node.className))], [[line(said.since_said.stays)], true, ['', 'next', 'why']]);
+      assert.deepEqual([await page.locator('#since-both').isVisible(), await page.locator('#since-drop').isVisible(), await page.locator('#keep').isVisible()], [false, false, false]);
+      await page.screenshot({ path: `browser-artifacts/reader-since-${lang}.png` });
+      await press(page, '#since-see > summary');
+      const rows = () => page.locator('#since-both tbody tr').evaluateAll(list => list.map(row => [...row.cells].map(cell => cell.textContent)));
+      const row = async what => (await rows()).find(([name]) => what.test(name))?.slice(1);
+      assert.deepEqual([await row(/^Stored codes|^記録された/), await row(/^Driven|走行距離/), await row(/^Catalyst$|^触媒$/)], lang === 'en' ? [['P0420', 'none'], ['5200 km', '12 km'], ['complete', 'not finished']] : [['P0420', 'なし'], ['5200 km', '12 km'], ['完了', '未完了']]);
+      assert.deepEqual([await small(page), await fits(page), await page.locator('#since-both details').evaluateAll(list => list.map(node => node.open))], [[], true, [false]], 'only the values of the sensors are folded');
+      assert.ok(await contrast(page, '#since-both td') >= 4.5 && await contrast(page, '#since-said .next') >= 4.5);
+      await page.locator('#since').screenshot({ path: `browser-artifacts/reader-since-table-${lang}.png` });
+      if (lang === 'en') { // miles here, too, and what was opened stays open
+        await press(page, '#since-both summary');
+        await press(page, '#units-switch');
+        assert.deepEqual([await row(/^Driven/), await page.locator('#since-both').isVisible(), await page.locator('#since-both details').evaluateAll(list => list.map(node => node.open))], [['3231.13 mi', '7.46 mi'], true, [true]]);
+        assert.ok((await page.locator('#since-said').textContent()).includes('7 miles since the codes were cleared'));
+      }
+      assert.ok((await page.locator('#copied').inputValue()).includes(said.question_after));
+      await press(page, '#next-car button');
+      await page.waitForFunction(name => document.getElementById('result-car').textContent === name, said.later_car);
+      assert.deepEqual([await mains(), await page.locator('#since-said .lamp svg').count(), await page.locator('#since-see').evaluate(node => node.open)], [[line(said.since_said.good)], 1, false], 'a lamp that is off, and no tick');
+      assert.deepEqual([await page.locator('#next-car').isVisible(), await page.locator('#mark').isVisible(), new URL(page.url()).hash], [false, true, '#days-after-the-repair']);
+      await page.reload();
+      await shown(page, 'since');
+      assert.equal(await page.locator('#result-car').textContent(), said.later_car);
+      // A workshop may get the paper: the tables are there, the signs can be read, and there is no advice to the owner, nothing to press and no value twice.
+      const paper = async () => {
+        await page.emulateMedia({ media: 'print' });
+        await page.evaluate(() => dispatchEvent(new Event('beforeprint')));
+        assert.deepEqual([await page.locator('#since-both table:visible').count(), await page.locator('#since .why:visible').count(), await page.locator('#since button:visible, #since summary:visible, #since .next:visible, #next-car:visible').count()], [2, 1, 0]);
+        assert.deepEqual(await page.locator('#result .said .sign').evaluateAll(list => [...new Set(list.map(node => getComputedStyle(node).color))]), ['rgb(0, 0, 0)']);
+        await page.emulateMedia({ media: 'screen' });
+        await page.evaluate(() => dispatchEvent(new Event('afterprint')));
+      };
+      await paper();
+      await page.goBack();
+      await page.waitForFunction(name => document.getElementById('result-car').textContent !== name && !document.getElementById('since').hidden, said.later_car);
+      await paper();
+      // Every other practice car stands alone, also the used one whose codes somebody has cleared.
+      for (const id of ['healthy', 'cleared']) { await page.goto(`${address(lang)}#${id}`); await page.waitForFunction(id => document.getElementById('result-car').textContent === document.getElementById(`${id}-name`).textContent, id); assert.deepEqual([await page.locator('#since').isVisible(), await page.locator('#next-car').isVisible()], [false, false], id); }
+      assert.deepEqual([await page.evaluate(() => [sessionStorage.length, localStorage.length]), asked.filter(url => !url.startsWith(base)), errors], [[0, 0], [], []]);
+      assert.ok((await page.locator('#said').textContent()).includes(said.why_stay));
+      await page.goto(`${address(lang)}#after-the-repair`);
+      await shown(page, 'since');
+      await page.setViewportSize({ width: 180, height: 640 });
+      await fitsAtLarge(page, assert, 'before and after');
+      const [name, was, is] = await page.locator('#since-both tbody tr').first().evaluate(row => [...row.cells].map(cell => { const { top, left } = cell.getBoundingClientRect(); return [Math.round(top), Math.round(left)]; }));
+      assert.ok(name[0] < was[0] && was[0] === is[0] && was[1] < is[1], 'large text: the name above, and the two values side by side');
       await context.close();
     }
     { // On paper: every card has the whole mark, because the sheets get separated, and nothing is folded.

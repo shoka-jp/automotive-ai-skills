@@ -3,17 +3,17 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
-import { blocks, cut, fileName, firstSentence, fitsText, forFile, formAddress, formFields, gapText, lackingText, movingIn, movingText, plainWords, stepText, systemOf, tableOf, textForAI, textToPass } from '../assets/js/obd2-reader-core.js';
+import { blocks, codesIn, cut, fileName, firstSentence, fitsText, forFile, formAddress, formFields, gapText, lackingText, movingIn, movingText, plainWords, sideBySide, sinceText, stepText, systemOf, tableOf, textForAI, textToPass } from '../assets/js/obd2-reader-core.js';
 
 const root = new URL('../', import.meta.url), { folder } = JSON.parse(readFileSync(new URL('_data/obd2_mcp.json', root), 'utf8'));
-const { checkCar, MockTransport, MOCK_SCENARIOS, partsOf, readCar, Recording, renderCheck, renderReport, verdict, verdictText } = await import(new URL(`assets/obd2-mcp/${folder}/browser.js`, root));
+const { checkCar, codesSince, compareReports, MockTransport, MOCK_SCENARIOS, partsOf, readCar, Recording, renderCheck, renderComparison, renderReport, verdict, verdictText } = await import(new URL(`assets/obd2-mcp/${folder}/browser.js`, root));
 const toJSON = 'import json, sys, yaml; print(json.dumps(yaml.safe_load(open(sys.argv[1], encoding="utf-8"))))';
 function readYaml(path) {
   const run = ['python3', 'python'].map(python => spawnSync(python, ['-c', toJSON, path], { cwd: root, encoding: 'utf8' })).find(run => !run.error);
   assert.equal(run.status, 0, run.stderr);
   return JSON.parse(run.stdout);
 }
-const { cars, ...words } = readYaml('_data/obd2_reader.yml'), langs = Object.keys(words);
+const { cars, unfelt, ...words } = readYaml('_data/obd2_reader.yml'), langs = Object.keys(words);
 Math.random = () => 0.5; // the practice cars vary their values a little
 
 const parts = report => Object.values(report.sections);
@@ -278,6 +278,187 @@ test('what goes to a workshop, the family or a file: the mark or the time first,
   assert.deepEqual([...file.slice(0, 3)], [0xef, 0xbb, 0xbf]);
   assert.equal(new TextDecoder().decode(file), '車\r\nP0420\r\n');
 });
+// ---------- Before and after a repair ----------
+const ask = `${readYaml('_data/symptom_card.yml').halt} ${unfelt}`;
+/** What the page says about a reading beside the one from before the repair: [{ sign, main, more, fact }]. */
+const since = (before, now, lang, options) => { const t = words[lang].script; return sinceText(compareReports({ report: before }, { report: now }), plainWords(now, t), t, { ask, ...options }); };
+/**
+ * A reading of one car. `tests`: states of its self-tests, `driven`: [warm-ups, km] since the codes were cleared, or null. Before the repair, nobody
+ * has cleared them for a long time.
+ */
+const reading = ({ stored = [], pending = [], permanent = null, light = stored.length > 0, tests = {}, driven = [18, 350] } = {}) => {
+  const report = withCodes({ mil_on: light, stored_dtcs: stored, pending_dtcs: pending }, { permanent_dtcs: permanent }), { live_data: live } = report.sections.read_live_data.data;
+  Object.assign(report.sections.read_readiness.data, { mil_on: light });
+  Object.assign(report.sections.read_readiness.data.readiness_monitors, tests);
+  delete live.warmups_since_clear;
+  delete live.distance_since_clear;
+  if (driven) Object.assign(live, Object.fromEntries([['warmups_since_clear', 'count', driven[0]], ['distance_since_clear', 'km', driven[1]]].filter(([, , value]) => value !== null).map(([name, unit, value]) => [name, { value, unit }])));
+  return report;
+};
+const broken = state => reading({ driven: [240, 5200], ...state }), later = (state = {}) => reading(state), unfinished = { catalyst: 'incomplete' };
+const lines = (...args) => since(...args).map(({ sign, main }) => `${sign} ${main}`), everything = (...args) => since(...args).map(({ main, more, fact }) => [main, more, fact].filter(Boolean).join(' ')).join(' ');
+/** The sentences of the page, with a space between them where the language has one. */
+const say = (lang, ...names) => names.map(name => words[lang].script.since_said[name] ?? name).join(words[lang].script.space);
+test('after a repair: a code that is gone is a good sign only when the car has looked at that part again', () => {
+  const before = broken({ stored: ['P0420'] }), open = later({ tests: unfinished, driven: [1, 12] });
+  // First the answer, then what to do, then the reason.
+  assert.deepEqual(since(before, open, 'ja'), [{ sign: '?', main: '消えています：P0420。直ったかどうかは、まだ分かりません。',
+    more: 'おかしい所がなければ、ふだんどおりに数日走って、もう一度読み取ってください。途中で警告灯がついたり、おかしいと感じたりしたら、次に乗る前に工場に電話してください。点滅する、エンジンがふるえる、力が出ないときは、安全な所に止めて、電話してください。',
+    fact: '修理のあとは、ふつうのことです。そのときにコードを消すからです。車が自分でする「触媒」の検査（車検とは別のものです）は、まだ終わっていません。走ったのは、コードを消してから12 kmです。' }]);
+  assert.deepEqual(since(before, open, 'en', { us: true }), [{ sign: '?', main: 'Gone: P0420. It is too early to say whether it is repaired.',
+    more: 'If nothing feels wrong, drive as usual for some days, then read it again. If the light comes on or something feels wrong on the way, call the workshop before the next drive. If it flashes, or the engine shakes or is weak, stop where it is safe and call.',
+    fact: 'That is normal after a repair, because the codes are cleared then. The car has not finished its own test of the catalyst yet. Driven so far: 7 miles since the codes were cleared.' }]);
+  // The first sentence of the good news has the doubt in it: some read only that.
+  assert.deepEqual(since(before, later(), 'ja'), [{ sign: 'lamp', main: '消えています：P0420。よい知らせですが、直った証明ではありません。', more: say('ja', 'good_more'), fact: '車が自分でする「触媒」の検査は終わっていて、このコードはまた出てはいません。' }]);
+  assert.deepEqual(since(before, later(), 'en'), [{ sign: 'lamp', main: 'Gone: P0420. A good sign, but no proof that it is repaired.', more: say('en', 'good_more'), fact: 'The car has finished its own test of the catalyst, and the code has not come back.' }]);
+  // The three practice cars are one car: with its code, right after the repair, and some days later. Only the car itself can take back one kind of code.
+  const was = structuredClone(readings.catalyst), { distance_since_clear: km } = was.sections.read_live_data.data.live_data; km.value = 5200;
+  assert.deepEqual(since(was, readings.cleared, 'en'), [{ sign: '?', main: 'The car still remembers: P0420. It is too early to say whether it is repaired.', more: say('en', 'drive', 'watch'),
+    fact: say('en', 'stays_fact', 'It has not finished its test of the catalyst yet.', 'Driven so far: 12 km since the codes were cleared.') }]);
+  assert.deepEqual(since(was, readings.healthy, 'en'), [{ sign: 'lamp', main: 'Gone: P0420. A good sign, but no proof that it is repaired.', more: say('en', 'good_more'), fact: say('en', 'confirmed') }]);
+  // Still there long after that, although its test has finished: then nobody says that the test has not, and nobody drives on for ever.
+  const [stays] = since(broken({ stored: ['P0420'], permanent: ['P0420'] }), later({ permanent: ['P0420'], driven: [60, 2000] }), 'ja');
+  assert.deepEqual([stays.more, stays.fact], [say('ja', 'stays_long'), say('ja', 'stays_fact', '走ったのは、コードを消してから2,000 kmです。')]);
+});
+test('after a repair: for a code without a test of its own, such as misfire, the driving counts, and the page says how much is missing', () => {
+  const before = broken({ stored: ['P0301'] });
+  const [soon] = since(before, later({ driven: [4, 52] }), 'ja');
+  assert.equal(soon.more, `おかしい所がなければ、ふだんどおりに乗り、あと270 kmくらい走ったら、もう一度読み取ってください。${say('ja', 'watch')}`);
+  assert.equal(soon.fact, `${say('ja', 'normal')}この種類のコードは、320 kmくらい走ってもまた出なければ、よい知らせです。走ったのは、コードを消してから52 kmです。`);
+  const [miles] = since(before, later({ driven: [4, 52] }), 'en', { us: true });
+  assert.ok(miles.more.startsWith('If nothing feels wrong, drive as usual, and read it again after about 170 miles more.') && miles.fact.includes('after about 200 miles. Driven so far: 32 miles since the codes were cleared.'), JSON.stringify(miles));
+  assert.equal(since(before, later(), 'ja')[0].fact, 'コードを消してから350 km走りましたが、このコードはまた出てはいません。');
+  assert.equal(since(before, later(), 'en', { us: true })[0].fact, 'It was driven 217 miles since the codes were cleared, and the code has not come back.');
+  for (const lang of langs) {
+    const told = (state, code, was = {}) => { const [{ sign, more }] = since(broken({ stored: [code], ...was }), later(state), lang); assert.equal(sign, '?', code); return more; };
+    // Far enough, but it has hardly warmed up; a car that does not count that; a distance that nobody knows; and a test that does not finish.
+    assert.equal(told({ driven: [6, 400] }, 'P0301'), say(lang, 'drive', 'watch'));
+    assert.ok(told({ driven: [null, 400] }, 'P0301').includes(lang === 'en' ? 'about 600 km more' : 'あと600 kmくらい'));
+    assert.equal(told({ driven: null }, 'P0301'), say(lang, 'uncounted', 'watch'));
+    assert.equal(since(broken({ stored: ['P0301'] }), later({ driven: null }), lang)[0].fact, say(lang, 'normal', 'uncounted_fact'));
+    assert.equal(told({ driven: null, tests: unfinished }, 'P0420'), say(lang, 'drive', 'watch', 'long_test'), 'otherwise it would be some days for ever');
+    assert.deepEqual([told({ tests: unfinished }, 'P0420'), told({ tests: unfinished, driven: [14, 350] }, 'P0420')], [say(lang, 'long_test'), say(lang, 'drive', 'watch')]);
+    // Nobody has cleared anything: then only what was driven since the first result counts, and nobody says that the codes were cleared.
+    const [same] = since(before, later({ driven: [242, 5250] }), lang);
+    assert.ok(same.sign === '?' && same.fact.startsWith(say(lang, 'uncleared')) && same.fact.includes(lang === 'en' ? '50 km since the first result' : '前回の読み取りから50 km') && !same.fact.includes(say(lang, 'normal')), same.fact);
+    assert.ok(since(broken({ stored: ['P0301'], driven: [100, 2000] }), later({ driven: [180, 3200] }), lang)[0].fact.includes('1,200 km'));
+    // The self-tests were not read, soot in the filter, and another code of the same kind: each one has a sentence of its own.
+    const unread = later(); unread.sections.read_readiness = { is_error: true, data: { error: 'NO DATA' } };
+    assert.deepEqual(since(broken({ stored: ['P0420'] }), unread, lang).map(({ more, fact }) => [more, fact]), [[say(lang, 'unclear_more'), say(lang, 'unclear')]]);
+    assert.deepEqual(since(broken({ stored: ['P2463'] }), later(), lang).map(({ more, fact }) => [more, fact]), [[say(lang, 'soot_more'), say(lang, 'soot')]]);
+    const kind = since(broken({ stored: ['P0455'] }), later({ pending: ['P0456'] }), lang);
+    assert.deepEqual(kind.map(({ sign, more }) => [sign, more]), [['+', say(lang, 'new_more')], ['?', '']]);
+    assert.ok(kind[1].fact.includes('P0456') && !kind[1].fact.includes(say(lang, 'normal')));
+  }
+});
+test('after a repair: the same code, a new one, a list that was not read, another car; the most urgent comes first', () => {
+  const before = broken({ stored: ['P0420'] }), ja = (...names) => say('ja', ...names);
+  // Perhaps nothing has been repaired yet, or the one who did it has not cleared the code.
+  assert.deepEqual(since(before, later({ stored: ['P0420'], driven: [241, 5230] }), 'ja'), [{ sign: '!', main: '今もあります：P0420。', more: ja('still_more'), fact: '' }]);
+  // Only when the car has begun to count anew is it sure that somebody has cleared the codes. Nobody is blamed: one code can have several causes.
+  assert.deepEqual(since(before, later({ pending: ['P0420'], driven: [2, 40] }), 'ja'), [{ sign: '!', main: 'また出ています：P0420。', more: ja('back_more'), fact: ja('back_fact') }]);
+  assert.deepEqual(lines(before, later({ stored: ['P0420'], tests: unfinished, driven: null }), 'en'), ['! Still there: P0420.']);
+  const four = broken({ stored: ['P0420', 'P0301', 'P0456'], tests: { oxygen_sensor: 'incomplete' } });
+  assert.deepEqual(lines(four, later({ stored: ['P0301'], pending: ['P0113'], tests: { evaporative_system: 'incomplete' }, driven: [25, 900] }), 'en'), ['! There again: P0301.', '+ New, not there before the repair: P0113.',
+    '? Gone: P0456. It is too early to say whether it is repaired.', 'lamp Gone: P0420. A good sign, but no proof that it is repaired.']);
+  // A new code that only stays in the memory, and one that the result from before could not show.
+  assert.equal(lines(broken({ stored: ['P0420'], permanent: [] }), later({ permanent: ['P0300'] }), 'en')[0], '+ New, not there before the repair: P0300.');
+  assert.equal(lines(broken({ stored: ['P0420'], pending: null }), later({ pending: ['P0113'] }), 'ja')[0], '+ 今、出ています：P0113。修理の前にもあったかどうかは、前の結果からは分かりません。');
+  const lost = later(); lost.sections.read_dtcs.data.stored_dtcs = null;
+  assert.deepEqual(since(before, lost, 'ja'), [{ sign: '?', main: '消えたかどうか、分かりません：P0420。', more: ja('unknown_more'), fact: ja('unknown_fact') }]);
+  // The light is on, and no stored code says why, also when another one was found once: no good news then.
+  for (const pending of [[], ['P0301']]) {
+    const [first, ...rest] = lines(before, later({ light: true, pending }), 'ja');
+    assert.deepEqual([first, rest.at(-1)], ['! エンジン警告灯がついているのに、記録されたコードは読めませんでした。', '? 消えています：P0420。ただ、警告灯がついているうちは、よい知らせとは言えません。']);
+  }
+  // Two cars, or a new engine control: one line, and nothing about any code.
+  assert.deepEqual(since(readings.catalyst, readings.misfire, 'ja'), [{ sign: '?', main: ja('other_car'), more: ja('other_car_more'), fact: '' }]);
+  // Opened long after the reading: then nobody is sent anywhere, because this is not the car of now.
+  assert.deepEqual(since(before, later({ tests: unfinished, driven: [1, 12] }), 'ja', { past: true }).map(({ more }) => more), ['']);
+});
+test('after a repair: nothing ever says that the car is repaired, nobody is sent out to drive with a light or a code, and nobody hears the same twice', () => {
+  const states = [{}, { tests: unfinished }, { driven: [1, 12] }, { driven: [1, 12], tests: unfinished }, { driven: null }, { driven: null, tests: unfinished }, { stored: ['P0420'] }, { stored: ['P0113'] }, { pending: ['P0301'], tests: unfinished }, { pending: ['P0113'], tests: unfinished }, { pending: ['P0113'], driven: [1, 12] },
+    { light: true }, { light: true, tests: unfinished }, { light: true, driven: null }, { light: null, driven: [1, 12], tests: unfinished }, { light: null, driven: null }, { permanent: ['P0420'] }, { permanent: ['P0420', 'P0113'], driven: [1, 12] }, { permanent: ['P0420'], light: true }, { permanent: ['P0420'], driven: [1, 12] }];
+  const lost = later({ permanent: ['P0420'], driven: [1, 12] }); lost.sections.read_dtcs.data.stored_dtcs = null;
+  const cars = [broken({ stored: ['P0420', 'P0301'] }), broken({ stored: ['P0420', 'P0128'], permanent: ['P0420'] }), broken({ pending: ['P0420', 'P2463'] }), broken({ stored: ['P0420'], pending: null })];
+  let drives = 0;
+  for (const lang of langs) for (const before of cars) for (const now of [...states.map(later), lost]) {
+    const said = since(before, now, lang), text = said.map(({ main, more, fact }) => `${main} ${more} ${fact}`).join(' '), name = `${lang} ${JSON.stringify(now.sections.read_dtcs.data)}: ${text}`, { stored_dtcs: stored, pending_dtcs: pending, mil_on: light } = now.sections.read_dtcs.data;
+    const without = text.replace(lang === 'en' ? /no proof that it is repaired|too early to say whether it is repaired|Not repaired yet\?/g : /直ったかどうかは、まだ分かりません|直った証明ではありません/g, '');
+    assert.doesNotMatch(without, lang === 'en' ? /\brepaired\b|\bfixed\b|all right|safe to drive/i : /直った|直りました|修理できました|大丈夫|異常なし/, name);
+    const sent = text.includes(say(lang, 'watch')), onlyStays = (now.sections.read_permanent_dtcs.data.permanent_dtcs ?? []).every(code => code === 'P0420');
+    drives += sent;
+    if (sent) assert.ok(light === false && stored?.length === 0 && pending.length === 0 && onlyStays, name);
+    for (const advice of ['drive', 'uncounted']) if (text.includes(say(lang, advice))) assert.ok(sent, `never without what to do when something happens on the way: ${name}`);
+    for (const sentence of Object.values(words[lang].script.since_said).filter(text => text.length > 20)) assert.ok(text.split(sentence).length < 3, `twice: ${name}`);
+    // No blame: nobody can see from here who has done what.
+    assert.doesNotMatch(text, lang === 'en' ? /\bbad(?:ly)?\b|cheat|fraud|refund/i : /手抜き|だまし|返金|悪質/, name);
+  }
+  assert.ok(drives > 10, 'and otherwise somebody is told what to do next');
+});
+test('after a repair: with a fault that nobody feels, or one that is a reason not to drive, the page sends its reader to the phone and not to the road', () => {
+  const { groups } = readYaml('_data/trouble_codes.yml'), all = Array.from({ length: 0x4000 }, (_, i) => `P${i.toString(16).toUpperCase().padStart(4, '0')}`);
+  // The switch of the brake light and the cooling fan, as the page about codes has them. What a driver feels, or what is frequent, is not on the list.
+  for (const code of ['P0504', 'P0480']) { const { codes } = groups.find(({ codes }) => codesIn([code], codes).length); assert.deepEqual(codesIn(codesIn(all, codes), unfelt), codesIn(all, codes)); }
+  assert.deepEqual(codesIn(['P0300', 'P0171', 'P0420', 'P0455', 'P0128', 'P0562', 'P2135', 'P0551', 'P0335'], ask), []);
+  assert.deepEqual(codesIn(['P0217', 'P0015', 'P0016', 'P0019', 'P001A', 'C0035', 'B0001', 'U0100'], 'P0016-P0019 P0217 B0000-C3FFF'), ['P0217', 'P0016', 'P0019', 'C0035', 'B0001']);
+  assert.deepEqual(codesIn(['P0217'], ''), []);
+  const states = [{ driven: [1, 12] }, { driven: [1, 12], tests: unfinished }, { driven: null }, { tests: unfinished, driven: [6, 100] }, { driven: [1, 12], pending: ['P0302'] }, { driven: [1, 12], light: null }, { driven: [1, 12], stored: ['P0113'] }];
+  for (const lang of langs) for (const code of ['P0217', 'P0524', 'P0016', 'P0480', 'P0504', 'P0572', 'P0693', 'P0522', 'P0556', 'P0A93', 'C0035', 'B0001']) {
+    const before = broken({ stored: [code, 'P0420', 'P0301'], permanent: [code] }), check = (now, name) => {
+      const [first, ...rest] = since(before, now, lang), text = [first, ...rest].map(({ more }) => more).join(' ');
+      assert.ok(first.more.startsWith(say(lang, 'ask_first')) && ![say(lang, 'watch'), say(lang, 'drive')].some(advice => text.includes(advice)), `${code} ${lang} ${name}: ${JSON.stringify(first)}`);
+    };
+    for (const state of states) for (const permanent of [[], [code]]) check(later({ permanent, ...state }), JSON.stringify(state));
+    check(later({ pending: [code], light: false, driven: [1, 12] }), 'there again');
+    const lost = later({ permanent: [] }); lost.sections.read_dtcs.data.stored_dtcs = null;
+    check(lost, 'the codes were not read');
+    const other = later({ permanent: [] }); other.sections.read_readiness.data.readiness_monitors.secondary_air_system = 'complete';
+    check(other, 'a new engine control');
+    // New since the repair; and once the car has looked again, the other sentences are back.
+    assert.ok(since(broken({ stored: ['P0420'] }), later({ pending: [code], driven: [1, 12] }), lang)[0].more.startsWith(say(lang, 'ask_first')), code);
+    assert.equal(since(broken({ stored: [code] }), later(), lang)[0].more, say(lang, 'good_more'));
+    const settled = since(broken({ stored: [code, 'P0420'] }), later({ tests: unfinished }), lang);
+    assert.deepEqual(settled.map(({ more }) => more), [say(lang, 'long_test'), say(lang, 'good_more')], 'nothing about the phone for the other code then');
+  }
+});
+test('every test of a car that stands for a code has its name in both languages', () => {
+  const codes = Array.from({ length: 0x4000 }, (_, i) => `P${i.toString(16).toUpperCase().padStart(4, '0')}`), names = Object.keys(words.en.script.since_tests), seen = new Set();
+  // A car that has only this one test, finished or not.
+  for (const name of [...names, 'heated_catalyst', 'components']) for (const state of ['complete', 'incomplete']) {
+    const car = reading(); car.sections.read_readiness.data.readiness_monitors = { misfire: 'complete', fuel_system: 'complete', components: 'complete', [name]: state };
+    for (const { self_test } of codesSince(codes, car)) if (self_test) seen.add(self_test.monitor);
+  }
+  assert.deepEqual([...seen].sort(), [...names].sort());
+  assert.deepEqual(Object.keys(words.ja.script.since_tests), names);
+});
+test('after a repair: a workshop gets what has become of the codes and both readings as lines, without the advice; an AI gets the table and a question of its own', () => {
+  const before = broken({ stored: ['P0420'] }), now = later({ tests: unfinished, driven: [1, 12] });
+  for (const lang of langs) {
+    const t = words[lang].script, text = renderReport(now, lang), said = since(before, now, lang), both = sideBySide(renderComparison(before, now, lang)), title = 'TITLE', [{ main, fact, more }] = said;
+    assert.ok(both.startsWith('## ') && both.endsWith('|') && both.includes('| P0420 |') && !/obd2-mcp|^# |---$/m.test(both.replace(/^\|---.*$/gm, '')));
+    const passed = textToPass(text, t, { first: ['FIRST'], gap: '', three: plainWords(now, t, true).three, address: 'ADDRESS', since: { title, lines: said, both } });
+    assert.ok(passed.startsWith(`FIRST\n\n${title}\n- ${main}${t.space}${fact}\n\n- `), 'what has become of the codes comes first');
+    assert.ok(passed.includes(lang === 'en' ? '\n- Check-engine light: on → off\n- Stored codes: P0420 → none\n' : '\n- エンジン警告灯：点灯 → 消灯\n- 記録されたコード：P0420 → なし\n'), passed.slice(0, 900));
+    assert.ok(passed.includes(lang === 'en' ? '\n- Catalyst: complete → not finished\n' : '\n- 触媒：完了 → 未完了\n'));
+    const [above] = passed.split(text.trim());
+    assert.doesNotMatch(above, /^\||\*\*|^#/m, 'no marks of Markdown above the report');
+    for (const left of [more, t.question_after]) assert.ok(!passed.includes(left), left);
+    const asked = textForAI(text, t, { mark: '', gap: '', since: { title, lines: said, both } });
+    assert.ok(asked.startsWith(`${t.question}\n\n${t.question_after}`) && asked.endsWith(`----\n\n${title}\n- ${main}${t.space}${fact}\n\n${both}\n\n----\n\n${text.trim()}\n`));
+    assert.match(t.question_after, lang === 'en' ? /Do not call it repaired only because a code is gone/ : /コードが消えたことだけを理由に「直った」と言わないでください/);
+    assert.ok(!textForAI(text, t, { mark: '', gap: '' }).includes(t.question_after));
+    // Beside the result from before, nobody has to find out why the codes were cleared, and nobody is buying a used car.
+    for (const state of [{ permanent: ['P0420'] }, { tests: unfinished }]) {
+      const [alone, beside] = [false, true].map(repaired => plainWords(later(state), t, repaired).three.map(({ main, more }) => main + more).join(' '));
+      assert.ok([t.why_stay, t.tests_not_done_why].some(text => alone.includes(text)) && ![t.why_stay, t.tests_not_done_why].some(text => beside.includes(text)), beside);
+    }
+    // The cards of the page hold every line of the table.
+    const { parts } = cut(`# ${title}\n${both}`);
+    assert.equal(parts.length, 3);
+    for (const { lines } of parts) for (const { table } of blocks(lines)) if (table) assert.ok(table.head.length === 3 && table.rows.every(row => row.length === 3));
+  }
+});
 // ---------- Is it the adapter or the car? ----------
 /** An adapter on a practice car, which the check takes for a real one. `change(command)` can give another answer, or throw. */
 const checkOf = (change = () => undefined, car = new MockTransport('catalyst')) => checkCar({ transport: { describe: () => 'serial:browser@38400', open: () => car.open(), close: () => car.close(), sendRaw: async command => change(command) ?? car.sendRaw(command) } });
@@ -377,9 +558,18 @@ test('the form for real cars is filled in with its own words, and its address ho
   const brands = [{ brand: 'Not;A=Brand', version: '99' }, { brand: 'Google Chrome', version: '159' }, { brand: 'Chromium', version: '159' }];
   assert.deepEqual([systemOf({ platform: 'Android', brands }), systemOf({ platform: 'Linux', brands: brands.toSpliced(1, 1) }), systemOf({ platform: 'macOS' }), systemOf(undefined)], ['Android, Google Chrome 159', 'Linux, Chromium 159', 'macOS', '']);
 });
-test('the scripts of the page write what a car says as text, send nothing and clear nothing; only a tab keeps the last result', () => {
+test('the scripts of the page write what a car says as text, send nothing and clear nothing; a tab keeps the last result, and the browser only what its owner keeps', () => {
   for (const name of ['obd2-reader.js', 'obd2-reader-core.js']) {
-    const script = readFileSync(new URL(`assets/js/${name}`, root), 'utf8').replace(/\/\*[\s\S]*?\*\/|\/\/ .*$/gm, '');
+    let script = readFileSync(new URL(`assets/js/${name}`, root), 'utf8').replace(/\/\*[\s\S]*?\*\/|\/\/ .*$/gm, '');
+    if (name === 'obd2-reader.js') {
+      // One result from before a repair, under one name, and only the button puts it there.
+      assert.deepEqual(script.match(/localStorage\.\w+\(BEFORE/g), ['localStorage.getItem(BEFORE', 'localStorage.setItem(BEFORE', 'localStorage.removeItem(BEFORE']);
+      assert.deepEqual(script.match(/keepBefore\([^)]*\)/g), ['keepBefore(own)', 'keepBefore(last)', 'keepBefore(null)', 'keepBefore(mine)']);
+      assert.match(script, /\|\| !confirm\(t\.keep_ask\) \|\| keepBefore\(last\);/);
+      assert.match(script, /on\('keep-it', \(\) => \{\s*if \(!before\(\) && !keepBefore\(mine\)\)/);
+      assert.match(script, /if \(isOld && !confirm\(t\.before_sure\)\) return;\s*if \(isOld\) keepBefore\(null\);/, 'nobody loses it by a wrong tap');
+      script = script.replace(/localStorage\.\w+\(BEFORE/g, '');
+    }
     assert.doesNotMatch(script, /innerHTML|outerHTML|insertAdjacentHTML|document\.write|DOMParser|setAttribute\(.on/, name);
     assert.doesNotMatch(script, /fetch\(|XMLHttpRequest|sendBeacon|WebSocket|EventSource|localStorage|indexedDB|caches|cookie|sendRaw|['"`]04/, name);
     assert.equal(/sessionStorage/.test(script), name === 'obd2-reader.js', name);
